@@ -1,0 +1,136 @@
+{
+  "origin": "https://iyagi-sogeuro.vercel.app",
+  "scope": "Public Chrome headless, fresh anonymous contexts; five representative openings plus father selection and teacher opening; no real-device, classroom or full-branch claim",
+  "cases": [
+    {
+      "type": "representative-opening",
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "images": [
+        {
+          "src": "assets/reading/tokki-rabbit-ride-v2.webp",
+          "width": 1672
+        }
+      ]
+    },
+    {
+      "type": "father-selection",
+      "width": 1024,
+      "src": {
+        "url": "https://iyagi-sogeuro.vercel.app/assets/portraits/father-scholar-v2.webp",
+        "width": 1024
+      }
+    },
+    {
+      "type": "father-selection",
+      "width": 1366,
+      "src": {
+        "url": "https://iyagi-sogeuro.vercel.app/assets/portraits/father-scholar-v2.webp",
+        "width": 1024
+      }
+    },
+    {
+      "type": "representative-opening",
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "images": [
+        {
+          "src": "assets/scenes/gildong-father-pov-v2.webp",
+          "width": 1672
+        }
+      ]
+    },
+    {
+      "type": "representative-opening",
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "images": [
+        {
+          "src": "assets/scenes/prince-swallow-pov-v1.webp",
+          "width": 1672
+        }
+      ]
+    },
+    {
+      "type": "representative-opening",
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "images": [
+        {
+          "src": "assets/scenes/shirt-speak-v1.webp",
+          "width": 1168
+        }
+      ]
+    },
+    {
+      "type": "representative-opening",
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "images": [
+        {
+          "src": "assets/scenes/emperor-report-v1.webp",
+          "width": 1168
+        }
+      ]
+    },
+    {
+      "type": "teacher-opening",
+      "image": {
+        "src": "assets/scenes/teacher-changnam-pov-v2.webp",
+        "width": 1376
+      }
+    }
+  ],
+  "errors": [],
+  "failedAssets": [],
+  "hashes": [
+    {
+      "path": "tools-dialog.css",
+      "match": true,
+      "actual": "461b9384b5f02c784c797c114c583056b966f65b13f0f5fa7de86c047f3fa3f4",
+      "expected": "461b9384b5f02c784c797c114c583056b966f65b13f0f5fa7de86c047f3fa3f4"
+    },
+    {
+      "path": "story-app.js",
+      "match": true,
+      "actual": "90d8c70cc1ddc4795dfa9bfde6d1950d071ef6b449b2a434a646bf313de646e0",
+      "expected": "90d8c70cc1ddc4795dfa9bfde6d1950d071ef6b449b2a434a646bf313de646e0"
+    },
+    {
+      "path": "conversation-stage.css",
+      "match": true,
+      "actual": "5c11c90d228b324d751960df676c2ea7dd07a52d8efb505dacb8d80e186d9367",
+      "expected": "5c11c90d228b324d751960df676c2ea7dd07a52d8efb505dacb8d80e186d9367"
+    },
+    {
+      "path": "role-scene-art.js",
+      "match": true,
+      "actual": "aecf66ec7248e488d490f8b091c6f637eb282fc072b107c7633c23d0305d9718",
+      "expected": "aecf66ec7248e488d490f8b091c6f637eb282fc072b107c7633c23d0305d9718"
+    },
+    {
+      "path": "book-selection.css",
+      "match": true,
+      "actual": "288440b055ca80d0177d2740dcc4b270844efce5b85854383c5ea6ae0c52a4fc",
+      "expected": "288440b055ca80d0177d2740dcc4b270844efce5b85854383c5ea6ae0c52a4fc"
+    },
+    {
+      "path": "assets/portraits/father-scholar-v2.webp",
+      "match": true,
+      "actual": "41bc069a1a4b32478dd55f25950e24103dfcb04525b647f719b636606c30e1f8",
+      "expected": "41bc069a1a4b32478dd55f25950e24103dfcb04525b647f719b636606c30e1f8"
+    },
+    {
+      "path": "assets/scenes/gildong-father-pov-v2.webp",
+      "match": true,
+      "actual": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4",
+      "expected": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+    },
+    {
+      "path": "assets/scenes/teacher-changnam-pov-v2.webp",
+      "match": true,
+      "actual": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080",
+      "expected": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+    }
+  ]
+}

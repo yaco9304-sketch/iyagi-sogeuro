@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-12",
+  "source_commit": "55d62385780826e85a358f157c793b4bb54c4b69",
+  "github": "https://github.com/yaco9304-sketch/iyagi-sogeuro",
+  "branch": "main",
+  "deployment_id": "dpl_97mSnc9raprDy8bdENvMviJMV3LC",
+  "deployment_url": "https://iyagi-sogeuro-j5d4jfcww-yaco9304-1355s-projects.vercel.app",
+  "public_url": "https://iyagi-sogeuro.vercel.app",
+  "target": "production",
+  "verified_status": "Ready",
+  "git_integration": false,
+  "method": "Authenticated Vercel CLI using existing linked project and allowlisted application stage",
+  "checks": {
+    "unit": {
+      "passed": 548,
+      "failed": 0
+    },
+    "ui": "pass",
+    "multi": "pass",
+    "public_browser_cases": 8,
+    "matching_public_asset_hashes": 8,
+    "public_browser_errors": []
+  },
+  "limits": [
+    "no physical device validation",
+    "no full public classroom retest",
+    "new multi-event literature candidates not newly registered in student catalogue"
+  ]
+}
