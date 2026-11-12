@@ -1,5 +1,5 @@
-export const princePrototypeEdition = 'prince-three-nights-prototype-v1';
-export const princePrototypeStoragePrefix = 'iyagi-internal-prince-three-nights-v1:';
+export const princePrototypeEdition = 'prince-three-nights-prototype-v2';
+export const princePrototypeStoragePrefix = 'iyagi-internal-prince-three-nights-v2:';
 
 export function createPrincePrototype(id = crypto.randomUUID(), parentId = null) {
   return { edition: princePrototypeEdition, id, parentId, events: [], state: {
@@ -43,7 +43,7 @@ function commitNight(s, action) {
 
 function closeNight(s) {
   if (s.night === 3) {
-    s.closureReason = s.eyes === 0 ? 'cannot_see' : 'swallow_leaves_after_night';
+    s.closureReason = s.eyes === 0 ? 'blind_stays' : 'swallow_initiated_departure';
     s.phase = s.eyes === 0 ? 'closure_blind' : 'closure_sighted';
   } else {
     s.night++;
@@ -61,7 +61,7 @@ export function advancePrincePrototype(attempt, command) {
     case 'request': s.agreedNights++; s.phase = 'acceptance'; break;
     case 'finish_request':
       commitNight(s, 'F'); s.currentTarget = null;
-      s.closureReason = 'student_ends_request'; s.phase = 'closure_sighted'; break;
+      s.closureReason = 'student_stop_request'; s.phase = 'closure_sighted'; break;
     case 'target_writer': case 'target_matchgirl':
       s.currentTarget = command.type.slice(7); s.phase = 'n3_request'; break;
     case 'change_target': s.currentTarget = null; s.phase = 'target_choice'; break;

@@ -54,7 +54,8 @@
     "eye_refusal": "eyes2면 두눈 중 하나 거절. eyes1이면 마지막눈 거절. 수락에 거절 문장 중복 없음.",
     "return_response": "night1/2→다음밤, night3 eyes0→closure_blind, 아니면 closure_sighted.",
     "closure_sighted": "F로 왔으면 student_stop_request, night3 D/K이면 swallow_initiated_departure. 아직 떠나지 않았음.",
-    "reading": "공통 보석/행선지 기록 + 모든 원작 대목. 맥락만 경로별 변경."
+    "reading": "공통 보석/행선지 기록 + 모든 원작 대목. 맥락만 경로별 변경.",
+    "closure_reason": "closureReason은 마무리 진입 대사 배정 id: F=student_stop_request, 셋째 밤 eyes0=blind_stays, 셋째 밤 eyes>0=swallow_initiated_departure. closure_response/reading까지 유지. 학생 행동인 closureAction과 구분."
   },
   "stages": {
     "n1_context": {

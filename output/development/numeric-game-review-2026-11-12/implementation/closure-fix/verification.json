@@ -1,0 +1,35 @@
+{
+  "executed_by": "main",
+  "isolatedGitExport": true,
+  "unitExit": 0,
+  "unitTests": {
+    "passed": 526,
+    "failed": 0
+  },
+  "unchangedCursorDriverExit": 0,
+  "driverSummary": {
+    "pass": 89,
+    "fail": 0,
+    "note": 3
+  },
+  "files": [
+    {
+      "path": "web/experiments/prince-three-nights.js",
+      "sha256": "949c4ff97767d3eb61c01e49e73324b1acb4f383cc8b70f6d00a1b1bf347b9d5"
+    },
+    {
+      "path": "web/tests/prince-three-nights.test.js",
+      "sha256": "27da26aa505c2874b23d3419b1a1a9e4bfc87ca3e1f817ad3327dbc36a30dd7a"
+    },
+    {
+      "path": "output/development/numeric-game-review-2026-11-12/transition-r3/model.json",
+      "sha256": "0b79d22029fcf7a2f016ff42ddd80ebd438438ba777d8f729b734118f19451c4"
+    },
+    {
+      "path": "output/development/numeric-game-review-2026-11-12/transition-r3/paths.json",
+      "sha256": "045508ac8ce8ee9fa271d60a1cacf7db196ec3db94074ed0dcbef9ecf27f7a57"
+    }
+  ],
+  "studentUI": "not connected",
+  "ClaudeReview": "pending"
+}

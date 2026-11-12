@@ -1,0 +1,570 @@
+{
+  "executed_on": "2026-11-12",
+  "ui_checked": false,
+  "product_code_modified": false,
+  "engine": "web/experiments/prince-three-nights.js",
+  "engine_sha256": "cbfd1aca5c79d91418283dd4c5318f056793ee4946d4d5f81806a744b8bd1450",
+  "model": "output/development/numeric-game-review-2026-11-12/transition-r3/model.json",
+  "paths": "output/development/numeric-game-review-2026-11-12/transition-r3/paths.json",
+  "summary": {
+    "pass": 74,
+    "fail": 15,
+    "note": 3
+  },
+  "failures": [
+    {
+      "id": "path-p1-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "path-p2-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "path-p3-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "path-p4-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine cannot_see / paths.json after_third_night"
+    },
+    {
+      "id": "path-p5-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p5-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "path-p6-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "path-p7-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p7-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "path-p8-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p8-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "path-p9-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p9-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "path-p10-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p10-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    }
+  ],
+  "notes": [
+    {
+      "id": "path-p4-blind-reason-token",
+      "status": "note",
+      "detail": "phase는 closure_blind라 배정 blind_stays를 단계로 고를 수 있다. 엔진 closureReason은 cannot_see이고 paths.json은 after_third_night이다. model.json은 이 필드 값을 정하지 않는다."
+    },
+    {
+      "id": "cross-tab-clobber-is-not-atomic",
+      "status": "note",
+      "detail": "README가 말한 대로 검사와 쓰기 사이에 다른 탭의 값이 있으면 성공으로 보고하면서 그 값을 덮어쓴다. 기존 테스트는 쓰기 전에 어긋난 경우만 본다."
+    },
+    {
+      "id": "duplicate-turn-throws-on-tampered-history",
+      "status": "note",
+      "detail": "합법 재입력은 revision이 같은 객체를 돌려준다. 같은 turnId를 이력에 억지로 넣은 뒤에만 advance가 Night already committed를 던지며, 그 상태는 restore로 만들어지지 않는다."
+    }
+  ],
+  "checks": [
+    {
+      "id": "path-p1-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p1-closure-reason-paths",
+      "status": "pass",
+      "detail": "engine student_ends_request / paths.json student_ends_request"
+    },
+    {
+      "id": "path-p1-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "ending-p1-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p1-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p2-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p2-closure-reason-paths",
+      "status": "pass",
+      "detail": "engine student_ends_request / paths.json student_ends_request"
+    },
+    {
+      "id": "path-p2-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "ending-p2-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p2-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p3-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p3-closure-reason-paths",
+      "status": "pass",
+      "detail": "engine student_ends_request / paths.json student_ends_request"
+    },
+    {
+      "id": "path-p3-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "ending-p3-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p3-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p4-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_blind/closure_blind actions true"
+    },
+    {
+      "id": "path-p4-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine cannot_see / paths.json after_third_night"
+    },
+    {
+      "id": "path-p4-blind-reason-token",
+      "status": "note",
+      "detail": "phase는 closure_blind라 배정 blind_stays를 단계로 고를 수 있다. 엔진 closureReason은 cannot_see이고 paths.json은 after_third_night이다. model.json은 이 필드 값을 정하지 않는다."
+    },
+    {
+      "id": "ending-p4-ask_city_report",
+      "status": "pass",
+      "detail": "phase reading action ask_city_report restore ok"
+    },
+    {
+      "id": "ending-p4-ask_leave_for_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_leave_for_egypt restore ok"
+    },
+    {
+      "id": "path-p5-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p5-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p5-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "ending-p5-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p5-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p6-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p6-closure-reason-paths",
+      "status": "pass",
+      "detail": "engine student_ends_request / paths.json student_ends_request"
+    },
+    {
+      "id": "path-p6-closure-reason-model",
+      "status": "fail",
+      "detail": "engine student_ends_request / model assignment student_stop_request"
+    },
+    {
+      "id": "ending-p6-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p6-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p7-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p7-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p7-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "ending-p7-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p7-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p8-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p8-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p8-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "ending-p8-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p8-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p9-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p9-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p9-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "ending-p9-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p9-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "path-p10-history-numbers-phase",
+      "status": "pass",
+      "detail": "history true numbers true deliveries true phase closure_sighted/closure_sighted actions true"
+    },
+    {
+      "id": "path-p10-closure-reason-paths",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / paths.json after_third_night"
+    },
+    {
+      "id": "path-p10-closure-reason-model",
+      "status": "fail",
+      "detail": "engine swallow_leaves_after_night / model assignment swallow_initiated_departure"
+    },
+    {
+      "id": "ending-p10-ask_about_egypt",
+      "status": "pass",
+      "detail": "phase reading action ask_about_egypt restore ok"
+    },
+    {
+      "id": "ending-p10-say_goodbye",
+      "status": "pass",
+      "detail": "phase reading action say_goodbye restore ok"
+    },
+    {
+      "id": "ending-count-20",
+      "status": "pass",
+      "detail": "endings 20"
+    },
+    {
+      "id": "path-count-10",
+      "status": "pass",
+      "detail": "paths 10"
+    },
+    {
+      "id": "invariants-every-visited-state",
+      "status": "pass",
+      "detail": "no resource, target, vision, or action-set break"
+    },
+    {
+      "id": "all-16-phases-visited",
+      "status": "pass",
+      "detail": "visited acceptance,closure_blind,closure_response,closure_sighted,delivery_pending,eye_refusal,n1_context,n2_context,n2_eye_offer,n3_context,n3_request,reading,return_response,target_choice,utterance_preview,withdraw_response missing none"
+    },
+    {
+      "id": "invalid-and-stale-commands-do-not-mutate",
+      "status": "pass",
+      "detail": "same object, resources unchanged"
+    },
+    {
+      "id": "resume-n1_context",
+      "status": "pass",
+      "detail": "restore and session round-trip then request"
+    },
+    {
+      "id": "resume-closure_sighted",
+      "status": "pass",
+      "detail": "restore and session round-trip then ask_about_egypt"
+    },
+    {
+      "id": "resume-closure_response",
+      "status": "pass",
+      "detail": "restore and session round-trip then read_original"
+    },
+    {
+      "id": "resume-reading",
+      "status": "pass",
+      "detail": "restore and session round-trip"
+    },
+    {
+      "id": "resume-acceptance",
+      "status": "pass",
+      "detail": "restore and session round-trip then continue"
+    },
+    {
+      "id": "resume-delivery_pending",
+      "status": "pass",
+      "detail": "restore and session round-trip then continue"
+    },
+    {
+      "id": "resume-return_response",
+      "status": "pass",
+      "detail": "restore and session round-trip then continue"
+    },
+    {
+      "id": "resume-n2_context",
+      "status": "pass",
+      "detail": "restore and session round-trip then request"
+    },
+    {
+      "id": "resume-n2_eye_offer",
+      "status": "pass",
+      "detail": "restore and session round-trip then continue"
+    },
+    {
+      "id": "resume-eye_refusal",
+      "status": "pass",
+      "detail": "restore and session round-trip then maintain"
+    },
+    {
+      "id": "resume-utterance_preview",
+      "status": "pass",
+      "detail": "restore and session round-trip then confirm"
+    },
+    {
+      "id": "resume-n3_context",
+      "status": "pass",
+      "detail": "restore and session round-trip then request"
+    },
+    {
+      "id": "resume-closure_blind",
+      "status": "pass",
+      "detail": "restore and session round-trip then ask_city_report"
+    },
+    {
+      "id": "resume-withdraw_response",
+      "status": "pass",
+      "detail": "restore and session round-trip then continue"
+    },
+    {
+      "id": "resume-target_choice",
+      "status": "pass",
+      "detail": "restore and session round-trip then target_writer"
+    },
+    {
+      "id": "resume-n3_request",
+      "status": "pass",
+      "detail": "restore and session round-trip then request"
+    },
+    {
+      "id": "resume-count-16",
+      "status": "pass",
+      "detail": "resumed 16"
+    },
+    {
+      "id": "uncommitted-target-switch",
+      "status": "pass",
+      "detail": "switch true final target writer"
+    },
+    {
+      "id": "draft-length-boundary",
+      "status": "pass",
+      "detail": "len 2000 reject2001 true rejectNumber true"
+    },
+    {
+      "id": "draft-overwrite-and-discard",
+      "status": "pass",
+      "detail": "cleared true authored undefined"
+    },
+    {
+      "id": "delivery-atomicity-with-draft",
+      "status": "pass",
+      "detail": "pendingEyes 2 returnedEyes 1 phase return_response"
+    },
+    {
+      "id": "empty-draft-still-delivers",
+      "status": "pass",
+      "detail": "phase return_response recipient writer"
+    },
+    {
+      "id": "ruby-and-last-eye-commit-together",
+      "status": "pass",
+      "detail": "ruby 0 lastEyes 0 afterReturn closure_blind"
+    },
+    {
+      "id": "retry-second-night-preserves-first-delivery",
+      "status": "pass",
+      "detail": "phase n2_context events 4/19"
+    },
+    {
+      "id": "retry-from-mid-night-drops-later-choice",
+      "status": "pass",
+      "detail": "early n2_context mid stays eye_refusal"
+    },
+    {
+      "id": "retry-rejects-unreached-or-bad-id",
+      "status": "pass",
+      "detail": "night1 finish, same id, blank, 101 chars, and untouched start return null"
+    },
+    {
+      "id": "retry-divergence-does-not-rewrite-original",
+      "status": "pass",
+      "detail": "diverged eyes 2 original eyes 0"
+    },
+    {
+      "id": "save-failure-keeps-draft-and-resources",
+      "status": "pass",
+      "detail": "reason save_failed phase delivery_pending"
+    },
+    {
+      "id": "silent-and-read-errors-are-not-success",
+      "status": "pass",
+      "detail": "silent save_failed read save_failed"
+    },
+    {
+      "id": "transformed-write-is-not-reported-as-session-success",
+      "status": "pass",
+      "detail": "session stays n2_context; reopened acceptance"
+    },
+    {
+      "id": "existing-storage-keys-unchanged",
+      "status": "pass",
+      "detail": "records, bare prefix, and other id stayed"
+    },
+    {
+      "id": "other-session-change-does-not-overwrite",
+      "status": "pass",
+      "detail": "blocked storage_changed stored acceptance secondStill n1_context wrongRev invalid_or_stale_action"
+    },
+    {
+      "id": "stored-copy-wins-over-newer-argument",
+      "status": "pass",
+      "detail": "loaded n1_context rev 0"
+    },
+    {
+      "id": "cross-tab-clobber-is-not-atomic",
+      "status": "note",
+      "detail": "README가 말한 대로 검사와 쓰기 사이에 다른 탭의 값이 있으면 성공으로 보고하면서 그 값을 덮어쓴다. 기존 테스트는 쓰기 전에 어긋난 경우만 본다."
+    },
+    {
+      "id": "malformed-storage-throws-syntax-error",
+      "status": "pass",
+      "detail": "error SyntaxError"
+    },
+    {
+      "id": "invalid-records-do-not-resume",
+      "status": "pass",
+      "detail": "stored Invalid stored prototype"
+    },
+    {
+      "id": "duplicate-turn-throws-on-tampered-history",
+      "status": "note",
+      "detail": "합법 재입력은 revision이 같은 객체를 돌려준다. 같은 turnId를 이력에 억지로 넣은 뒤에만 advance가 Night already committed를 던지며, 그 상태는 restore로 만들어지지 않는다."
+    }
+  ]
+}

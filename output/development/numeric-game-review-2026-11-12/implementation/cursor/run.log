@@ -1,0 +1,93 @@
+pass	path-p1-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+pass	path-p1-closure-reason-paths	engine student_ends_request / paths.json student_ends_request
+fail	path-p1-closure-reason-model	engine student_ends_request / model assignment student_stop_request
+pass	ending-p1-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p1-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p2-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+pass	path-p2-closure-reason-paths	engine student_ends_request / paths.json student_ends_request
+fail	path-p2-closure-reason-model	engine student_ends_request / model assignment student_stop_request
+pass	ending-p2-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p2-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p3-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+pass	path-p3-closure-reason-paths	engine student_ends_request / paths.json student_ends_request
+fail	path-p3-closure-reason-model	engine student_ends_request / model assignment student_stop_request
+pass	ending-p3-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p3-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p4-history-numbers-phase	history true numbers true deliveries true phase closure_blind/closure_blind actions true
+fail	path-p4-closure-reason-paths	engine cannot_see / paths.json after_third_night
+note	path-p4-blind-reason-token	phase는 closure_blind라 배정 blind_stays를 단계로 고를 수 있다. 엔진 closureReason은 cannot_see이고 paths.json은 after_third_night이다. model.json은 이 필드 값을 정하지 않는다.
+pass	ending-p4-ask_city_report	phase reading action ask_city_report restore ok
+pass	ending-p4-ask_leave_for_egypt	phase reading action ask_leave_for_egypt restore ok
+pass	path-p5-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+fail	path-p5-closure-reason-paths	engine swallow_leaves_after_night / paths.json after_third_night
+fail	path-p5-closure-reason-model	engine swallow_leaves_after_night / model assignment swallow_initiated_departure
+pass	ending-p5-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p5-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p6-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+pass	path-p6-closure-reason-paths	engine student_ends_request / paths.json student_ends_request
+fail	path-p6-closure-reason-model	engine student_ends_request / model assignment student_stop_request
+pass	ending-p6-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p6-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p7-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+fail	path-p7-closure-reason-paths	engine swallow_leaves_after_night / paths.json after_third_night
+fail	path-p7-closure-reason-model	engine swallow_leaves_after_night / model assignment swallow_initiated_departure
+pass	ending-p7-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p7-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p8-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+fail	path-p8-closure-reason-paths	engine swallow_leaves_after_night / paths.json after_third_night
+fail	path-p8-closure-reason-model	engine swallow_leaves_after_night / model assignment swallow_initiated_departure
+pass	ending-p8-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p8-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p9-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+fail	path-p9-closure-reason-paths	engine swallow_leaves_after_night / paths.json after_third_night
+fail	path-p9-closure-reason-model	engine swallow_leaves_after_night / model assignment swallow_initiated_departure
+pass	ending-p9-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p9-say_goodbye	phase reading action say_goodbye restore ok
+pass	path-p10-history-numbers-phase	history true numbers true deliveries true phase closure_sighted/closure_sighted actions true
+fail	path-p10-closure-reason-paths	engine swallow_leaves_after_night / paths.json after_third_night
+fail	path-p10-closure-reason-model	engine swallow_leaves_after_night / model assignment swallow_initiated_departure
+pass	ending-p10-ask_about_egypt	phase reading action ask_about_egypt restore ok
+pass	ending-p10-say_goodbye	phase reading action say_goodbye restore ok
+pass	ending-count-20	endings 20
+pass	path-count-10	paths 10
+pass	invariants-every-visited-state	no resource, target, vision, or action-set break
+pass	all-16-phases-visited	visited acceptance,closure_blind,closure_response,closure_sighted,delivery_pending,eye_refusal,n1_context,n2_context,n2_eye_offer,n3_context,n3_request,reading,return_response,target_choice,utterance_preview,withdraw_response missing none
+pass	invalid-and-stale-commands-do-not-mutate	same object, resources unchanged
+pass	resume-n1_context	restore and session round-trip then request
+pass	resume-closure_sighted	restore and session round-trip then ask_about_egypt
+pass	resume-closure_response	restore and session round-trip then read_original
+pass	resume-reading	restore and session round-trip
+pass	resume-acceptance	restore and session round-trip then continue
+pass	resume-delivery_pending	restore and session round-trip then continue
+pass	resume-return_response	restore and session round-trip then continue
+pass	resume-n2_context	restore and session round-trip then request
+pass	resume-n2_eye_offer	restore and session round-trip then continue
+pass	resume-eye_refusal	restore and session round-trip then maintain
+pass	resume-utterance_preview	restore and session round-trip then confirm
+pass	resume-n3_context	restore and session round-trip then request
+pass	resume-closure_blind	restore and session round-trip then ask_city_report
+pass	resume-withdraw_response	restore and session round-trip then continue
+pass	resume-target_choice	restore and session round-trip then target_writer
+pass	resume-n3_request	restore and session round-trip then request
+pass	resume-count-16	resumed 16
+pass	uncommitted-target-switch	switch true final target writer
+pass	draft-length-boundary	len 2000 reject2001 true rejectNumber true
+pass	draft-overwrite-and-discard	cleared true authored undefined
+pass	delivery-atomicity-with-draft	pendingEyes 2 returnedEyes 1 phase return_response
+pass	empty-draft-still-delivers	phase return_response recipient writer
+pass	ruby-and-last-eye-commit-together	ruby 0 lastEyes 0 afterReturn closure_blind
+pass	retry-second-night-preserves-first-delivery	phase n2_context events 4/19
+pass	retry-from-mid-night-drops-later-choice	early n2_context mid stays eye_refusal
+pass	retry-rejects-unreached-or-bad-id	night1 finish, same id, blank, 101 chars, and untouched start return null
+pass	retry-divergence-does-not-rewrite-original	diverged eyes 2 original eyes 0
+pass	save-failure-keeps-draft-and-resources	reason save_failed phase delivery_pending
+pass	silent-and-read-errors-are-not-success	silent save_failed read save_failed
+pass	transformed-write-is-not-reported-as-session-success	session stays n2_context; reopened acceptance
+pass	existing-storage-keys-unchanged	records, bare prefix, and other id stayed
+pass	other-session-change-does-not-overwrite	blocked storage_changed stored acceptance secondStill n1_context wrongRev invalid_or_stale_action
+pass	stored-copy-wins-over-newer-argument	loaded n1_context rev 0
+note	cross-tab-clobber-is-not-atomic	README가 말한 대로 검사와 쓰기 사이에 다른 탭의 값이 있으면 성공으로 보고하면서 그 값을 덮어쓴다. 기존 테스트는 쓰기 전에 어긋난 경우만 본다.
+pass	malformed-storage-throws-syntax-error	error SyntaxError
+pass	invalid-records-do-not-resume	stored Invalid stored prototype
+note	duplicate-turn-throws-on-tampered-history	합법 재입력은 revision이 같은 객체를 돌려준다. 같은 turnId를 이력에 억지로 넣은 뒤에만 advance가 Night already committed를 던지며, 그 상태는 restore로 만들어지지 않는다.
+SUMMARY pass=74 fail=15 note=3

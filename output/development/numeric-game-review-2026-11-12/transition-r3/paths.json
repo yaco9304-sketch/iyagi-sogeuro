@@ -15,7 +15,7 @@
       "eyes": 2,
       "agreedNights": 0,
       "deliveries": [],
-      "closureReason": "student_ends_request",
+      "closureReason": "student_stop_request",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -47,7 +47,7 @@
           "night": 1
         }
       ],
-      "closureReason": "student_ends_request",
+      "closureReason": "student_stop_request",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -89,7 +89,7 @@
           "night": 2
         }
       ],
-      "closureReason": "student_ends_request",
+      "closureReason": "student_stop_request",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -136,7 +136,7 @@
           "night": 3
         }
       ],
-      "closureReason": "after_third_night",
+      "closureReason": "blind_stays",
       "phase": "closure_blind",
       "closure_actions": [
         "ask_city_report",
@@ -178,7 +178,7 @@
           "night": 2
         }
       ],
-      "closureReason": "after_third_night",
+      "closureReason": "swallow_initiated_departure",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -215,7 +215,7 @@
           "night": 1
         }
       ],
-      "closureReason": "student_ends_request",
+      "closureReason": "student_stop_request",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -257,7 +257,7 @@
           "night": 3
         }
       ],
-      "closureReason": "after_third_night",
+      "closureReason": "swallow_initiated_departure",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -294,7 +294,7 @@
           "night": 1
         }
       ],
-      "closureReason": "after_third_night",
+      "closureReason": "swallow_initiated_departure",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -336,7 +336,7 @@
           "night": 3
         }
       ],
-      "closureReason": "after_third_night",
+      "closureReason": "swallow_initiated_departure",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",
@@ -373,7 +373,7 @@
           "night": 1
         }
       ],
-      "closureReason": "after_third_night",
+      "closureReason": "swallow_initiated_departure",
       "phase": "closure_sighted",
       "closure_actions": [
         "ask_about_egypt",

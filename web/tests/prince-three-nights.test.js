@@ -40,6 +40,9 @@ test('all 10 reviewed histories and 20 closure combinations finish, with every i
     assert.equal(matches.length, 2, JSON.stringify(row.history));
     assert.deepEqual(matches.map(a => a.state.closureAction).sort(), [...row.closure_actions].sort());
     for (const a of matches) {
+      assert.equal(a.state.closureReason, row.closureReason, row.id);
+      assert.ok(model.stages[row.phase].source_assignments.includes(a.state.closureReason), 'ending resolves to an assigned manuscript');
+      assert.ok(model.dialogue_assignments.some(item => item.id === a.state.closureReason), 'ending manuscript exists');
       assert.deepEqual([a.state.ruby, a.state.eyes, a.state.agreedNights], [row.ruby, row.eyes, row.agreedNights]);
       assert.deepEqual(a.state.deliveries.map(({ gem, recipient, night }) => ({ gem, recipient, night })), row.deliveries);
       assert.ok(princePrototypeView(a).originalReadingAvailable);
@@ -123,6 +126,7 @@ function memoryStorage() {
 test('save failure preserves phase, draft and resources; retry commits once and uses a separate storage key', () => {
   const storage = memoryStorage();
   storage.data.set('iyagi-experience-records-v1', 'existing records untouched');
+  storage.data.set('iyagi-internal-prince-three-nights-v1:original', 'earlier internal prototype untouched');
   const session = createPrincePrototypeSession(storage, firstDelivery());
   const dispatch = (type, value) => session.dispatch({ type, value, revision: session.snapshot().state.revision });
   for (const action of ['request', 'continue', 'continue', 'maintain']) assert.equal(dispatch(action).ok, true);
@@ -141,6 +145,7 @@ test('save failure preserves phase, draft and resources; retry commits once and 
   assert.equal(session.dispatch({ type: 'continue', revision: before.state.revision }).ok, false);
   assert.deepEqual(createPrincePrototypeSession(storage, before).snapshot(), session.snapshot());
   assert.equal(storage.getItem('iyagi-experience-records-v1'), 'existing records untouched');
+  assert.equal(storage.getItem('iyagi-internal-prince-three-nights-v1:original'), 'earlier internal prototype untouched');
 });
 
 test('stale sessions and storage which does not save cannot report successful progress', () => {
@@ -157,6 +162,7 @@ test('stale sessions and storage which does not save cannot report successful pr
 test('wrong editions and corrupted states do not resume; invalid or stale actions do not mutate state', () => {
   const a = firstDelivery();
   assert.equal(restorePrincePrototype({ ...a, edition: 'prince-conversation-v3' }), null);
+  assert.equal(restorePrincePrototype({ ...a, edition: 'prince-three-nights-prototype-v1' }), null);
   assert.equal(restorePrincePrototype({ ...a, state: { ...a.state, eyes: 9 } }), null);
   assert.equal(restorePrincePrototype({ ...a, events: [...a.events, a.events[0]] }), null);
   assert.equal(step(a, 'ask_city_report'), a);

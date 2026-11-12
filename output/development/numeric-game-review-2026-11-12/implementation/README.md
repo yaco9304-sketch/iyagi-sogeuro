@@ -31,3 +31,9 @@ node --test web/tests/*.test.js → 526/526 통과, 실패0. unit.log 보존. �
 3. 내부 화면 연결, 기존 글·읽기 위치 저장 정책과의 실제 통합. 현재 엔진은 초안과 단계의 보존만 구현했다.
 4. Cursor가 패드 가로/노트북/휴대폰 및 경로별 실행·캡처. Claude는 그 결과와 코드를 검수하고 메인이 수정.
 5. 원고/실행 검수 전에 학생 기본 경로에 연결하지 않는다.
+
+## Cursor 독립 검사 이후 종료 사유 수정
+
+독립 검사에서 종료 사유가 모델의 대사 배정 id 및 paths.json과 다른 실패15건을 발견했다. 사건·수치·행선지·학생 행동은 같았지만 원고 연결에 쓰려는 식별자가 일치하지 않았다. 메인이 종료 사유를 student_stop_request / swallow_initiated_departure / blind_stays로 통일하고 20개 끝 조합에서 경로표 및 실제 대사 배정 존재까지 검사하도록 보강했다. paths.json에도 눈0과 시야 있는 마무리를 구별했다. 원고 문장·문학 근거·단계는 바꾸지 않았다.
+
+새 내부 판본은 prince-three-nights-prototype-v2, 저장 키는 iyagi-internal-prince-three-nights-v2:<id>다. 이전 실험 키와 본편 기록은 읽거나 덮어쓰지 않는다. v1→v2 자동 변환은 하지 않는다. 위 1차 구현 기록의 v1은 당시 상태다. Cursor 초기 실패 원본은 cursor/에 보존하며 보완 결과는 closure-fix/에 따로 기록한다.

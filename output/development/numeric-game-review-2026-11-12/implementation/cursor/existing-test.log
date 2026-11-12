@@ -1,0 +1,16 @@
+✔ all 10 reviewed histories and 20 closure combinations finish, with every intermediate phase restorable (9.304583ms)
+✔ second night offers the eyes only after acceptance, with one night increment and a real withdrawal (0.137458ms)
+✔ last-eye delivery changes vision and available closure actions in the same commit (0.184416ms)
+✔ changing an uncommitted target or speech does not consume another night or retain discarded speech (0.284875ms)
+✔ retrying from the second night preserves the first delivery and leaves the completed original unchanged (8.630458ms)
+✔ save failure preserves phase, draft and resources; retry commits once and uses a separate storage key (0.475708ms)
+✔ stale sessions and storage which does not save cannot report successful progress (0.093875ms)
+✔ wrong editions and corrupted states do not resume; invalid or stale actions do not mutate state (0.103958ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.384167

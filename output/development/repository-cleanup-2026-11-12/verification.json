@@ -27,5 +27,9 @@
       "path": "assets/video/tokki-recap-v2.mp4",
       "status": 200
     }
-  ]
+  ],
+  "freshExportBuilds": {
+    "build:credits": 0,
+    "build:usb": 0
+  }
 }
