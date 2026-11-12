@@ -146,7 +146,7 @@ test('reading screens state context once, the composer states the meaning once, 
   ui.sourcePage=0;assert(ui.sourceText(p).includes(p.context));
   for(const page of [1,2]){ui.sourcePage=page;assert(!ui.sourceText(p).includes(p.context));}
   assert.equal(ui.comparePage(),1);
-  const c=composer();assert(!c.view().includes('이야기에 전할 뜻'));
+  const c=composer();assert.equal((c.view().match(/이야기에 전할 뜻/g) || []).length, 1);
   const summary=ui.passage(1);assert.equal(summary.readingLabel,'제작진 요약');assert.match(summary.title,/요약/);assert(!summary.title.includes('망설임'));
   assert.equal(work.extraReadingsLabel,'요약과 다른 대목 읽기');
 });

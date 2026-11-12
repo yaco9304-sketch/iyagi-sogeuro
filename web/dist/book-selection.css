@@ -87,7 +87,7 @@ html[data-contrast="contrast"] .group-book-stage .physical-book:is(:focus-visibl
 .experience [data-portrait="king"] { --portrait: url('assets/portraits/king.jpg'); }
 .experience [data-portrait="minister"] { --portrait: url('assets/portraits/minister.jpg'); }
 .experience [data-portrait="gildong"] { --portrait: url('assets/portraits/gildong.jpg'); }
-.experience [data-portrait="father"] { --portrait: url('assets/portraits/father.jpg'); }
+.experience [data-portrait="father"] { --portrait: url('assets/portraits/father-scholar-v2.webp'); }
 .experience [data-portrait="mother"] { --portrait: url('assets/portraits/mother.jpg'); }
 .experience [data-portrait="brother"] { --portrait: url('assets/portraits/brother.jpg'); }
 .solo-book-details .role-detail { margin: 0; padding-top: 12px; border-top: 1px solid #7b472f35; }

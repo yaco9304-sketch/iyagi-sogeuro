@@ -1,0 +1,58 @@
+{
+  "recorded_date": "2026-11-12",
+  "scope": "local product only; no Vercel deployment",
+  "records": [
+    {
+      "id": "M01",
+      "source": "output/assets/flow-refresh-2026-11-12/M01-gpt-expanded-original.png",
+      "target": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "source_sha256": "ee1f9d8f6e429ef014e3044b06bd714bc8c1cd3d8f12891ee71f3263cdecdfca",
+      "target_sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4",
+      "target_bytes": 382886,
+      "conversion": "cwebp -q 90; no resize/crop/content edits",
+      "review": "output/development/media-refresh-2026-11-12/claude-fable-review/report.md",
+      "conditions": "새 배치, 정면 시선 대체 글, 전체 흐름 확인"
+    },
+    {
+      "id": "M02",
+      "source": "output/assets/flow-refresh-2026-11-12/M02-flow-v2.jpg",
+      "target": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+      "source_sha256": "c68622e9aa69f0bc9acf2fc51eb6dbbbef607f10c6a6a9d07b34fce2645add8e",
+      "target_sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080",
+      "target_bytes": 156012,
+      "conversion": "cwebp -q 90; no resize/crop/content edits",
+      "review": "output/development/media-refresh-2026-11-12/claude-fable-review/report.md",
+      "conditions": "contain 유지, 실제 크기, 입모양을 단정하지 않는 대체 글, 전체 흐름 확인"
+    },
+    {
+      "id": "M05",
+      "source": "output/assets/flow-refresh-2026-11-12/M05-flow-portrait-v1.jpg",
+      "target": "web/dist/assets/portraits/father-scholar-v2.webp",
+      "source_sha256": "523126a3cfc31f539c99f7e2a28dcab1a2fb226063df5a4710bb4cd3972798f9",
+      "target_sha256": "41bc069a1a4b32478dd55f25950e24103dfcb04525b647f719b636606c30e1f8",
+      "target_bytes": 125980,
+      "conversion": "cwebp -q 90; no resize/crop/content edits",
+      "review": "output/development/media-refresh-2026-11-12/claude-fable-review/M05-review.md",
+      "verification": "output/development/media-refresh-2026-11-12/M05-applied-results.json",
+      "conditions": "실제 Fable 후보 조건부 통과, 미술 수정 필수 없음. 메인이 출처 기록·선택 화면 1024/1366·길동 장면 연결 유지 확인. 적용 후 새 Claude 재검수를 수행했다고 표시하지 않음.",
+      "mapping": "CSS 표시 URL만 변경; character-experience-data 및 role-scene-art의 논리 키 assets/portraits/father.jpg 유지"
+    }
+  ],
+  "not_adopted": {
+    "M03": "현행 대비 이득 없음. 기존 왕자 유지.",
+    "M04": "인물 연속성·표정의 이득이 작아 후보 보류. 기존 선생님 유지."
+  },
+  "final_review": {
+    "path": "output/development/media-refresh-2026-11-12/claude-fable-review/applied-review.md",
+    "provider": "Anthropic Claude agent (Claude Code)",
+    "model": "claude-fable-5-2",
+    "outcome": "M01 mandatory 4 and M02 mandatory 3 resolved; no remaining mandatory items within this local two-asset adoption scope",
+    "scope_excludes": [
+      "physical devices",
+      "mobile scrolling",
+      "M05 portrait",
+      "four missing recap videos",
+      "external publication rights"
+    ]
+  }
+}

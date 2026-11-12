@@ -1,3 +1,4 @@
+import { selectSoloRole } from './book-selection-journey.mjs';
 import { openSoloBook, ensureSoloBook } from './book-selection-journey.mjs';
 import { readingLayout } from './reading-layout.mjs';
 import { chooseInterpretation, showThought } from './reading-steps.mjs';
@@ -24,12 +25,14 @@ async function shot(name) {
   await page.screenshot({ path: `${output}${name}.png`, fullPage: true });
 }
 async function fits(name, primary) {
-  const geometry = await readingLayout(page, { maxScroll: name.startsWith('scene') || name.startsWith('response') ? 64 : 0, action: primary });
+  let geometry;
+  try { geometry = await readingLayout(page, { maxScroll: name.startsWith('scene') || name.startsWith('response') ? 64 : 0, action: primary }); }
+  catch (error) { await shot(`failure-${name.replace('#','')}`); error.message=`${name}: ${error.message}`; throw error; }
   layouts.push({ name, ...geometry });
 }
 async function complete(role) {
   await page.goto(`${origin}/#solo`); await ensureSoloBook(page);
-  await page.locator(`[name="role"][value="${role}"]`).check();
+  await selectSoloRole(page,role);
   await click('start-solo');
   await page.locator('.scene-reading').waitFor();
   for (let i = 0; i < 4; i++) {
@@ -60,7 +63,7 @@ try {
   await page.locator('.role-picker').waitFor();
   await fits('preparation-desktop', '[data-action="start-solo"]');
   await shot('preparation-desktop');
-  await page.locator('[name="role"][value="rabbit"]').check();
+  await selectSoloRole(page,'rabbit');
   await restoreSavedRabbit();
   await page.locator('[name="choice"]').first().check();
   await page.locator('[name="choice"]').nth(1).check();
@@ -95,10 +98,11 @@ try {
   await click('retry');
   assert(await page.locator('[name="role"][value="rabbit"]').isChecked(), 'retry defaults to a different role');
   assert(!(await page.locator('[name="role"][value="turtle"]').isChecked()));
-  await page.locator('[name="role"][value="turtle"]').check();
+  await selectSoloRole(page,'turtle');
   assert(await page.locator('[name="role"][value="turtle"]').isChecked(), 'the previous role remains available');
   await complete('king');
   await click('finish');
+  await click('retry'); // The fourth role is retained in this legacy activity's retry flow.
   await complete('minister');await click('finish');
   assert.equal((await library()).attempts.length, 4);
   await click('read-record');
@@ -160,7 +164,7 @@ try {
   await recover.goto(origin);
   await recover.evaluate(raw=>localStorage.setItem('iyagi-attempts-v1',raw),mixed);
   await recover.goto(`${origin}/#solo`); await recover.reload(); await openSoloBook(recover);
-  await recover.locator('[name="role"][value="turtle"]').check();
+  await selectSoloRole(recover,'turtle');
   await recover.locator('[data-action="start-solo"]').click();
   const recovered = await recover.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-attempts-v1')));
   assert.equal(recovered.attempts.length,2);
@@ -170,10 +174,16 @@ try {
   const blocked = await browser.newPage();
   await blocked.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('blocked');};});
   await blocked.goto(`${origin}/#solo`); await openSoloBook(blocked);
-  await blocked.locator('[name="role"][value="turtle"]').check();
+  await selectSoloRole(blocked,'turtle');
   await blocked.locator('[data-action="start-solo"]').click();
-  assert((await blocked.locator('#story-save-status').textContent()).includes('보관하지 못했어요'));
-  assert(await blocked.locator('#story-save-status').evaluate(element => { const box = element.getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; }));
+  await blocked.locator('.character-work').waitFor();
+  for (let i = 0; i < 8 && !await blocked.locator('[name="character-action"]:visible').count(); i++) {
+    await blocked.locator('[data-conversation="next"]:visible, [data-character="begin"]:visible').first().click();
+  }
+  await blocked.locator('[name="character-action"]').first().check();
+  await blocked.locator('.experience-save-status').waitFor();
+  assert((await blocked.locator('.experience-save-status').textContent()).includes('보관하지 못했어요'));
+  assert(await blocked.locator('.experience-save-status').evaluate(element => { const box = element.getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; }));
   await blocked.close();
   results.push('normal records recovered from mixed damaged data; storage failure shown');
   assert.deepEqual(errors,[]);

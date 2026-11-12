@@ -71,7 +71,7 @@ test('the minister does not present a source comparison the scan reading cannot 
 
 test('each scene belongs to the place the node is in', () => {
   const gildong = characterWorkFor('honggildong-v3', 'gildong');
-  assert.equal(shown(gildong, 'courtyard').src, 'assets/scenes/gildong-father-pov-v1.webp');
+  assert.equal(shown(gildong, 'courtyard').src, 'assets/scenes/gildong-father-pov-v2.webp');
   assert.equal(shown(gildong, 'mother').src, 'assets/scenes/gildong-mother-pov-v1.webp');
   assert.equal(shown(characterWorkFor('honggildong-v3', 'father'), 'start').src, 'assets/scenes/father-gildong-pov-v1.webp');
   assert.equal(shown(characterWorkFor('honggildong-v3', 'brother'), 'start').src, 'assets/scenes/brother-gildong-pov-v2.webp');
@@ -121,7 +121,7 @@ test('a class that uses the shared character view gets the same pictures without
   const view = new ClassroomDialogue({ snapshot: null });
   view.work = characterWorkFor('honggildong-v3', 'gildong');
   assert.match(view.image(view.work.nodes.mother.image), /gildong-mother-pov-v1\.webp/);
-  assert.match(view.image(view.work.art), /gildong-father-pov-v1\.webp/);
+  assert.match(view.image(view.work.art), /gildong-father-pov-v2\.webp/);
   view.work = characterWorkFor('everlasting-shirt-v1', 'shirt-mother');
   assert.match(view.image(view.work.art), /data-role-senses/);
   assert.doesNotMatch(view.image(view.work.art), /<img/);

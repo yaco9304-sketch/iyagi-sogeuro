@@ -3,8 +3,8 @@ export async function showShelfWork(page, selector) {
 }
 // Real buttons only; retries already on the character sheet keep their default role.
 export async function openSoloBook(page, id = 'palace-draft-v4') {
-  await page.locator('.solo-book-stage').waitFor({ state: 'visible' });
   if (await page.locator('.solo-book-details').isVisible()) await page.locator('[data-action="pick-book"]:not([data-book-back-nav])').click();
+  await page.locator('.solo-book-stage').waitFor({ state: 'visible' });
   await showShelfWork(page, `[data-action="open-book"][data-book="${id}"]`);
   await page.locator(`[data-action="open-book"][data-book="${id}"]`).click();
   await page.locator('.solo-book-details').waitFor({ state: 'visible' });
@@ -13,6 +13,12 @@ export async function openSoloBook(page, id = 'palace-draft-v4') {
   }
 }
 export async function ensureSoloBook(page) {
-  await page.locator('.solo-book-stage').waitFor({ state: 'visible' });
+  await page.locator('.solo-book-stage:visible, .solo-book-details:visible').first().waitFor();
   if (!await page.locator('.solo-book-details').isVisible()) await openSoloBook(page);
+}
+
+export async function selectSoloRole(page, role) {
+  const input = page.locator(`[name="role"][value="${role}"]`);
+  if (await input.count() && !await input.isVisible()) await page.locator('.role-alternatives > summary').click();
+  await input.check();
 }

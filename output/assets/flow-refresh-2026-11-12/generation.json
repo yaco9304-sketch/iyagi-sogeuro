@@ -1,0 +1,94 @@
+{
+  "service_url": "https://flow.google.com/project/a7b54b56-9de9-432c-b181-bac55a1cbf7b",
+  "rights_review": "미확인; 기존 참조 이력 evidence/media/ 참조",
+  "items": [
+    {
+      "id": "M01",
+      "submitted_at": "2026-11-12T20:48:04+09:00",
+      "status": "completed",
+      "model_ui": "Nano Banana Pro",
+      "ratio_ui": "16:9",
+      "cost_ui": "0 credits per generation",
+      "resolution_downloaded": "1376x768",
+      "prompt": "Create a refined 16:9 watercolor and delicate ink storybook illustration, matching the supplied references. First-person view from young Gildong's standing eye level in the same moonlit Joseon household courtyard. His father stands close, facing the viewer, looking slightly downward toward the viewer's eyes. Show him from around the waist upward, not head to toe. Preserve the original father's facial identity: mature Korean face, slightly furrowed brows, dark moustache and short beard with only a little grey. His expression is restrained, serious and conflicted, not villainous. Give him dignified, carefully layered ivory scholar's domestic robes with broad sleeves, a clean white collar and a simple dark narrow tie. Use restrained dark traditional headwear without ornate wings, jewels or fantasy additions. This is an illustrative interpretation of noble domestic clothing, not official ceremonial dress: no royal dragons, rank badge, armour, Japanese kimono or modern clothing. Leave at least one tenth of the canvas above the highest part of the headwear. His face must be comfortably readable at tablet size and positioned above the lower dialogue zone. Hands rest quietly within the sleeves. Preserve the courtyard geography: tree and low wall on the left, timber pillars and softly glowing paper doors on the right, cool blue moonlight with subdued warm window light. The viewer's body is not visible. No other person, no lettering, no interface, no decorative frame. Keep the fine ink and textured watercolor style rather than a glossy digital painting.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v1.webp",
+          "sha256": "cdb65e4b03c1d186973e4f5f04b19be48a7664a179cdda75acc16664a7b25b61"
+        },
+        {
+          "path": "output/assets/father-redesign-2026-11-11/father-close-v2.png",
+          "sha256": "2c957528b430c3a7ec37f8b064f48342812406c0bd3069ac62ad80bc4c6ef0f7"
+        }
+      ],
+      "output": {
+        "path": "output/assets/flow-refresh-2026-11-12/M01-flow-original.jpg",
+        "sha256": "ce00f63c631922db7f7427ecb239985852340ec42b567feaecf82b0795454928"
+      },
+      "issues": "모자 상단이 잘리고 약 10% 여백 없음. 인물은 요청보다 멀게 보이며 우하단 반짝임 표시가 있음."
+    },
+    {
+      "id": "M02",
+      "submitted_at": "2026-11-12T20:50:55+09:00",
+      "status": "completed",
+      "model_ui": "Nano Banana Pro",
+      "ratio_ui": "16:9",
+      "cost_ui": "0 credits per generation (동일 설정)",
+      "resolution_downloaded": "1376x768",
+      "prompt": "Recompose the reference as an intimate first-person conversation in a 16:9 watercolor and fine ink illustration. The viewer is the standing schoolteacher. Changnam is close in front of the viewer, visible from approximately the waist upward, looking slightly upward toward the teacher's eyes. Keep exactly the same boy's identity, age, short dark hair and worn brown school outer jacket. The jacket remains closed; he has not removed it. His expression is hesitant but composed, with no exaggerated tears or humiliation. Leave generous clearance above his hair and place his face high enough to remain visible above a lower dialogue panel. Preserve the cold schoolyard, bare tree, pale plaster wall and subdued winter daylight. If other boys are visible far behind, show only a few, small and out of focus, wearing plain opaque light inner shirts after removing their outer jackets; no bare torsos, no undressing action, no modern T-shirts or modern school logos. Do not draw the teacher or the teacher's shoulder in the foreground. The main boy should dominate the conversation, not stand as a tiny full-length figure in an empty yard. Same muted watercolor paper texture and delicate ink linework; no text, frame, interface or photorealism.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v1.webp",
+          "sha256": "1c493f5c8aed18ea2a7183bba03f7e28c1c0d5543ea6e196953312f6a3a9b583"
+        }
+      ],
+      "output": {
+        "path": "output/assets/flow-refresh-2026-11-12/M02-flow-original.jpg",
+        "sha256": "a9a8647391ddb193d5c215b2cafec4e6da4708de196a6f1f0c7ade6c9f720259"
+      },
+      "issues": "인물 얼굴과 옷의 세부 형태가 원본과 완전히 같지는 않음. 배경 학생 네 명의 옅은 셔츠는 불투명."
+    },
+    {
+      "id": "M03",
+      "submitted_at": "2026-11-12T20:54:19+09:00",
+      "status": "completed",
+      "model_ui": "Nano Banana Pro",
+      "ratio_ui": "16:9",
+      "cost_ui": "0 credits per generation (동일 설정)",
+      "resolution_downloaded": "1376x768",
+      "prompt": "Refine the supplied illustration into a 16:9 first-person view from the swallow perched near the Happy Prince statue. Preserve the same golden metal face, gently sorrowful expression, carved hair, crown and two blue sapphire eyes. This moment is AFTER the ruby was delivered but BEFORE either sapphire eye is removed. Do not add a ruby or change the eyes. The statue is inanimate gold, not a living man. Show the crowned head and upper torso at conversational distance. Most importantly leave generous night sky above the whole crown, about ten percent of image height, with no crown tips or hair clipped by the frame. Preserve moonlit slate rooftops and a deep blue sky. Keep the expression clearly readable, with balanced breathing room at the left and right edges. Do not show the swallow's body or any second bird in this first-person view. Retain restrained watercolor textures and fine ink outlines, no text, no frame, no UI, no 3D rendering.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/prince-depart-v1.webp",
+          "sha256": "dbe4ab4f7ec293f5e0f06d605332040c68bf3633286d2d0b3b9d3e36f2ce989f"
+        }
+      ],
+      "output": {
+        "path": "output/assets/flow-refresh-2026-11-12/M03-flow-original.jpg",
+        "sha256": "d041472dd7a15e5466423c5f224405117f910d4c460488e0373de5521445a2e5"
+      },
+      "issues": "양쪽 눈은 푸르지만 보석 세공보다 살아 있는 눈처럼 보임. 원래 얼굴·왕관의 세부 형태가 달라졌고 얼굴 하부가 낮은 대화 영역에 걸릴 수 있음."
+    },
+    {
+      "id": "M04",
+      "submitted_at": "2026-11-12T20:57:39+09:00",
+      "status": "completed",
+      "model_ui": "Nano Banana Pro",
+      "ratio_ui": "16:9",
+      "cost_ui": "0 credits per generation (동일 설정)",
+      "resolution_downloaded": "1376x768",
+      "prompt": "Make a carefully composed 16:9 watercolor and delicate ink illustration using the reference's exact teacher identity, clothing and winter schoolyard. First-person view from Changnam's slightly lower eye level. The teacher is speaking directly to the viewer at a natural close conversation distance, framed around the waist upward. Preserve his short dark hair, mature face, dark buttoned traditional jacket, serious but non-threatening expression. Leave approximately ten percent clear space above his hair; no head cropping. Keep a natural restrained open-hand gesture, anatomically correct, without making it dominate the frame. His face and gesture must remain visible above the lower dialogue area. Retain the pale plaster wall, bare tree and cool soft daylight. Keep background students out of frame so their clothing does not introduce contradictory story information. Do not show Changnam from behind or add a shoulder in front of the viewer. No text, no logo, no decorative frame, no interface, no photorealism. Match the existing subtle watercolor palette and ink texture.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/shirt-speak-v1.webp",
+          "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+        }
+      ],
+      "output": {
+        "path": "output/assets/flow-refresh-2026-11-12/M04-flow-original.jpg",
+        "sha256": "f3be528d39e202acba05d298af5124e8aa18734e9af81bfe0a1221f46b20d57f"
+      },
+      "issues": "기준 교사와 달리 수염이 생기고 얼굴·옷의 여밈이 달라 인물 일관성 실패. 손동작은 화면 아래쪽에 걸림."
+    }
+  ]
+}

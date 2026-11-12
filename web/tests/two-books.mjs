@@ -1,3 +1,4 @@
+import { selectSoloRole } from './book-selection-journey.mjs';
 import { openRoomCreate } from './room-entry-journey.mjs';
 import { openSoloBook, ensureSoloBook } from './book-selection-journey.mjs';
 import { legacyCreation } from './legacy-browser.mjs';
@@ -46,7 +47,7 @@ try {
     await page.goto(`${origin}/#solo`);
     assert.deepEqual(await page.locator('[data-action="open-book"]').evaluateAll(books => books.map(book => book.dataset.book)), ['palace-draft-v4', 'honggildong-v3']);
     await openSoloBook(page, 'honggildong-v3');
-    await page.locator(`[name="role"][value="${role}"]`).check();
+    await selectSoloRole(page,role);
     assert((await page.locator('.role-detail').innerText()).length > 0);
     await layout(page, `hong-preparation-${index}`);
     await click(page, 'start-solo');

@@ -1,0 +1,55 @@
+#tools-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px));
+  overflow: hidden;
+  background: #fbfaf6;
+}
+
+#tools-dialog[open] { display: flex; flex-direction: column; }
+#tools-dialog:modal, #tools-dialog .dialog-body { overscroll-behavior: contain; }
+#tools-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+#tools-dialog .dialog-header { padding: 14px 24px; flex-shrink: 0; }
+#tools-dialog .dialog-header h2 { font-size: calc(24px * var(--read-scale)); }
+#tools-dialog .dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 24px 8px;
+  scrollbar-gutter: stable;
+  font-size: calc(17px * var(--read-scale));
+  line-height: 1.65;
+}
+#tools-dialog .tools-group + .tools-group { margin-top: 18px; }
+#tools-dialog .tools-group > h3 {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: calc(14px * var(--read-scale));
+  font-weight: 600;
+  color: #62695f;
+}
+#tools-dialog .tools-group > details { padding: 0; border-bottom: 1px solid #deded4; }
+#tools-dialog .tools-group > details:last-child { border-bottom: 0; }
+#tools-dialog .tools-group > details > summary {
+  min-height: 48px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  font-size: calc(18px * var(--read-scale));
+  font-weight: 600;
+  line-height: 1.5;
+}
+#tools-dialog .tools-group > details[open] { padding-bottom: 14px; }
+#tools-dialog .tools-group > details[open] > summary { color: #984329; }
+#tools-dialog .tools-group > details > :not(summary) { overflow-wrap: anywhere; }
+#tools-dialog .tools-help ol { margin: 8px 0; padding-left: 1.5em; }
+#tools-dialog .tools-help li + li { margin-top: 8px; }
+#tools-dialog .tools-footer {
+  margin: 0;
+  padding: 12px 24px 16px;
+  border-top: 1px solid #deded4;
+  flex-shrink: 0;
+}
+#tools-dialog .tools-footer button { width: 100%; min-height: 48px; margin: 0; }
+#tools-dialog :is(button, a, summary, textarea):focus-visible { outline: 2px solid #984329; outline-offset: 3px; }
+@media (forced-colors: active) {
+  #tools-dialog .tools-group > details[open] > summary { color: LinkText; }
+  #tools-dialog :is(button, a, summary, textarea):focus-visible { outline-color: Highlight; }
+}

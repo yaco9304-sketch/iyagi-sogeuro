@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {rolePaths} from '../dist/role-paths.js';
+import {selectSoloRole} from './book-selection-journey.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -35,10 +37,10 @@ try {
       await page.locator('[data-mode="solo"]').click();
       await openSoloBook(page, id);
       await page.evaluate(() => document.fonts.ready);
-      const roles = getEpisode(id).roles;
+      const roles = getEpisode(id).roles.filter(r=>!rolePaths[id].reading.includes(r.id));
       for (const role of roles) {
         const input = page.locator(`[name="role"][value="${role.id}"]`);
-        await input.check();
+        await selectSoloRole(page,role.id);
         const result = await page.locator(`.solo-book-details [data-portrait="${role.id}"]`).evaluate(async element => {
           const style = getComputedStyle(element);
           const src = style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];

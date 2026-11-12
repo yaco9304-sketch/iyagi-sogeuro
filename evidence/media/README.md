@@ -163,3 +163,19 @@ GPT 내장 image_gen으로 용왕·길동 아버지·길동 어머니·체조 �
 ### 2026-11-12 폴더 정리
 
 재생성 가능한 USB/서버 배포 묶음, OS·Python 캐시와 취소된 랜딩 시안의 미사용 배포용 복사본을 삭제했다. [삭제 전 경로·크기·SHA256·보존 사본](../../output/development/repository-cleanup-2026-11-12/deleted-files.json)을 기록했다. 실제 실행 자산·생성 원본·출처·검수 기록과 학생 저장 데이터는 유지한다. GitHub에는 실행 소스와 선별한 근거를 올리며, 전체 로컬 미디어 전수 목록·이력·검증 캡처는 로컬 보존이다.
+
+2026-11-12 읽기·쓰기/세 밤 내부 체험: [메인 Chrome 실행 캡처·기존 삽화 재사용 해시](../../output/development/reading-and-three-nights-2026-11-12/media-registration.json). 새 이미지 생성 없음. 왕자가 제비를 바라보는 GPT 적용본의 기존 생성/검수 이력을 유지하며 실제 합성 모델 ID를 추정하지 않는다. 실제 학생/기기 검증 아님.
+
+2026-11-12 적용 미디어 재점검: [64파일 크기·해시 및 비교판6개/로컬 시작 화면8개](../../output/development/media-refresh-2026-11-12/media-registration.json). Pillow 비교판과 Chrome 검증 캡처이며 새 AI 생성이 아니다. [교체 목록·Flow 제작 지시](../../output/development/media-refresh-2026-11-12/README.md). 생성 후보와 적용 완료를 구분하고 기존 원본/권리 이력을 유지한다.
+
+2026-11-12 Flow 교체 후보4장: 실제 Terra가 Google Flow의 Nano Banana Pro 표시 모델로 순차 생성했다. [입력·참조·원본 해시](../../output/assets/flow-refresh-2026-11-12/generation.json), [메인 직접 시각 검토](../../output/development/media-refresh-2026-11-12/main-candidate-review.md). 네 후보 모두 수정 필요로 미채택이며 본편 교체 없음. 서비스 권리 세부 미확인, 추론 모델Terra와 합성 모델을 구별한다.
+
+2026-11-12 아버지 확장 대안: Flow의 확인한 UI에서 영역 확장 기능을 발견하지 못한 뒤, GPT 내장 image_gen 편집1회로 후보를 생성했다. [프롬프트·참조/출력 해시·실제 도구](../../output/assets/flow-refresh-2026-11-12/generation-gpt-expand.json). Flow 결과와 구분, 실제 합성 모델ID 미반환, 앱 미반영.
+
+### 2026-11-12 아버지·창남 교체 적용
+
+실제 Claude Fable 5.2 검수 뒤 아버지 GPT 후보와 창남 Flow Nano Banana Pro 후보를 cwebp로 변환해 로컬 제품에 연결했다. [반영·검증 범위](../../output/development/media-refresh-2026-11-12/implementation.md), [원본/적용본 해시](../../output/development/media-refresh-2026-11-12/applied-media.json). 원본·이전 적용본 보존. 왕자 현행 유지·선생님 후보 보류. 외부 배포 없음.
+
+### 2026-11-12 아버지 선택 초상 적용
+
+Flow Nano Banana Pro 표시 모델로 실제 Terra가 생성한 M05를 실제 Claude Fable 5.2 후보 검수 후 로컬 적용했다. [입력·참조·원본](../../output/assets/flow-refresh-2026-11-12/generation-M05.json), [검수](../../output/development/media-refresh-2026-11-12/claude-fable-review/M05-review.md), [변환/해시](../../output/development/media-refresh-2026-11-12/applied-media.json). cwebp 품질90 변환만 수행. 원본·기존 초상 유지. 실제 내부 합성 모델ID와 권리 세부는 미확인이고 관모·복식은 삽화적 해석이다. 외부 재배포 없음.

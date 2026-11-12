@@ -18,13 +18,14 @@ export function bindComparison(container, owner, signal) {
   };
   fitWriting();
   (viewport || window).addEventListener('resize', fitWriting, { signal });
-  // Wide and tall windows show the work beside the chosen experience (see tokki-experience.css). The pressed state
+  // Wide windows show the work beside the chosen experience (see tokki-experience.css). The pressed state
   // then names both visible columns, and the work's button does not hide the experience beside it.
-  const wide = window.matchMedia('(min-width: 1100px) and (min-height: 850px)');
+  const wide = window.matchMedia('(min-width: 1080px)');
   const syncPressed = () => {
     const grid = container.querySelector('.palace-compare-grid[data-comparison-current]');
     if (!grid) return;
     const current = grid.dataset.comparisonCurrent, side = wide.matches && current === 'source' ? 'experience' : current;
+    grid.dataset.comparisonWide = String(wide.matches);
     grid.parentElement.querySelectorAll('.palace-compare-switch [data-comparison-pane]').forEach(button => {
       const id = button.dataset.comparisonPane;
       button.setAttribute('aria-pressed', String(id === side || (wide.matches && id === 'source')));

@@ -105,7 +105,7 @@ try {
   const gildong = await newPage();
   await startSolo(gildong, 'honggildong-v3', 'gildong');
   await character(gildong, 'begin');
-  assert.equal((await stage(gildong)).src, 'assets/scenes/gildong-father-pov-v1.webp');
+  assert.equal((await stage(gildong)).src, 'assets/scenes/gildong-father-pov-v2.webp');
   await shot(gildong, 'gildong-courtyard');
   await say(gildong, 'g-chance');
   await say(gildong, 'g-mother');
@@ -122,7 +122,7 @@ try {
   assert.equal((await stage(gildong)).src, 'assets/scenes/gildong-mother-pov-v1.webp', 'the ending in her room stays in her room');
   await shot(gildong, 'gildong-mother-ending');
   await readAndFinish(gildong, 'gildong', '어머니 방에서 든 생각', '아버지 대목');
-  proof.journeys.push({ role: 'gildong', courtyard: 'gildong-father-pov-v1', motherRoom: 'gildong-mother-pov-v1', finished: true });
+  proof.journeys.push({ role: 'gildong', courtyard: 'gildong-father-pov-v2', motherRoom: 'gildong-mother-pov-v1', finished: true });
   await gildong.context().close();
 
   // The blind mother gets the voice and the touch; no image, and not a black screen.
@@ -152,7 +152,7 @@ try {
   }
 
   // Older art for the other roles must still arrive through the same path.
-  for (const [episode, role, src] of [['honggildong-v3', 'father', 'assets/scenes/father-gildong-pov-v1.webp'], ['palace-draft-v4', 'king', 'assets/scenes/king-rabbit-pov-v1.webp'], ['everlasting-shirt-v1', 'shirt-teacher', 'assets/scenes/teacher-changnam-pov-v1.webp']]) {
+  for (const [episode, role, src] of [['honggildong-v3', 'father', 'assets/scenes/father-gildong-pov-v1.webp'], ['palace-draft-v4', 'king', 'assets/scenes/king-rabbit-pov-v1.webp'], ['everlasting-shirt-v1', 'shirt-teacher', 'assets/scenes/teacher-changnam-pov-v2.webp']]) {
     const page = await newPage();
     await startSolo(page, episode, role);
     await character(page, 'begin');

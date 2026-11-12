@@ -1,3 +1,4 @@
+import {rolePaths} from '../dist/role-paths.js';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -45,7 +46,7 @@ try{
      await openRoomCreate(p,episode.id);assert((await p.locator('#room-dialog-title').innerText()).includes(episode.title));
      await p.keyboard.press('Escape');assert(await p.locator(`[data-work="${episode.id}"]`).evaluate(e=>e===document.activeElement));
     }else{
-     await openSoloBook(p,episode.id);assert.equal(await p.locator('.role-option').count(),4);
+     await openSoloBook(p,episode.id);assert.equal(await p.locator('.role-option').count(),1+rolePaths[episode.id].contrast.length);assert.equal(await p.locator('[data-action=perspective-reading]').count(),rolePaths[episode.id].reading.length);
      assert((await p.locator('.solo-book-details').innerText()).includes(episode.title));
      await p.locator('[data-action="pick-book"]:not([data-book-back-nav])').click();assert.equal(await p.locator('.book-title-button:visible').count(),5);
     }

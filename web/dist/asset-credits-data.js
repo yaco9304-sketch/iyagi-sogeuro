@@ -34,6 +34,14 @@ export const mediaCredits = {
     },
     {
       "label": "인물 그림",
+      "tool": "Google Flow",
+      "model": "Nano Banana Pro",
+      "files": [
+        "father-scholar-v2.webp"
+      ]
+    },
+    {
+      "label": "인물 그림",
       "tool": "사용자 제공 AI 이미지. Google Flow 표정 수정 프롬프트 안내 후 제공된 결과; 실제 모델 실행 로그 미제공.",
       "files": [
         "king.jpg"
@@ -63,12 +71,30 @@ export const mediaCredits = {
     },
     {
       "label": "체험 장면",
+      "tool": "GPT built-in image_gen.imagegen; Pillow WebP conversion",
+      "files": [
+        "brother-gildong-pov-v2.webp",
+        "gildong-father-pov-v1.webp",
+        "gildong-mother-pov-v1.webp",
+        "king-rabbit-pov-v1.webp",
+        "minister-court-pov-v1.webp",
+        "parent-child-pov-v1.webp",
+        "prince-swallow-pov-v1.webp",
+        "seamstress-arrival-pov-v6.webp",
+        "seamstress-departed-pov-v3.webp",
+        "seamstress-table-pov-v6.webp",
+        "turtle-court-pov-v1.webp"
+      ]
+    },
+    {
+      "label": "체험 장면",
       "tool": "OpenAI built-in image_gen.imagegen",
       "files": [
         "child-procession-pov-v1.webp",
         "emperor-check-v1.webp",
         "emperor-child-v1.webp",
         "emperor-report-v1.webp",
+        "gildong-father-pov-v2.webp",
         "prince-depart-v1.webp",
         "prince-listen-v1.webp",
         "shirt-class-v1.webp",
@@ -87,26 +113,17 @@ export const mediaCredits = {
     },
     {
       "label": "체험 장면",
-      "tool": "GPT built-in image_gen.imagegen; Pillow WebP conversion",
+      "tool": "GPT built-in image_gen__imagegen (edit of v1 candidate)",
       "files": [
-        "king-rabbit-pov-v1.webp",
-        "turtle-court-pov-v1.webp",
-        "minister-court-pov-v1.webp",
-        "seamstress-arrival-pov-v6.webp",
-        "seamstress-table-pov-v6.webp",
-        "seamstress-departed-pov-v3.webp",
-        "gildong-father-pov-v1.webp",
-        "gildong-mother-pov-v1.webp",
-        "brother-gildong-pov-v2.webp",
-        "prince-swallow-pov-v1.webp",
-        "parent-child-pov-v1.webp"
+        "mayor-square-winter-pov-v2.webp"
       ]
     },
     {
       "label": "체험 장면",
-      "tool": "GPT built-in image_gen__imagegen (edit of v1 candidate)",
+      "tool": "Google Flow",
+      "model": "Nano Banana Pro",
       "files": [
-        "mayor-square-winter-pov-v2.webp"
+        "teacher-changnam-pov-v2.webp"
       ]
     },
     {

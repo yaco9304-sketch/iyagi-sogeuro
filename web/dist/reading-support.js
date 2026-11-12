@@ -19,6 +19,37 @@ export function readingMark(work, attempt, passage, mark) {
   return mark?.turn === undefined ? markedPassageLine(passage, mark) : markedConversationLine(work, attempt, mark);
 }
 
+// Reading prompts are presentation support; changing them must not invalidate saved manuscripts.
+const expressionQuestions = {
+  'honggildong-name': '“아버지를 아버지라” 되풀이하는 말에서 길동의 어떤 마음이 느껴지나요?',
+  'honggildong-father': '가엾어하는 마음과 꾸짖는 말 사이에서 아버지는 어떻게 보이나요?',
+  'honggildong-mother': '떠나려는 길동에게 어머니가 한 말은 어떻게 들리나요?',
+  'role-father-moon': '가엾어하는 마음과 꾸짖는 말 사이에서 아버지는 어떻게 보이나요?',
+  'role-mother-leaving': '“마음을 태우느냐”라는 말은 길동에게 어떻게 들렸을까요?',
+  'brother-family-first': '눈물을 흘리면서도 “집안을 지키기 위함”이라고 하는 부인과 형의 말은 어떻게 들리나요?',
+  'prince-feet': '거듭되는 “제비야”와 “하룻밤”에서 두 인물의 어떤 마음이 느껴지나요?',
+  'prince-useful': '“더는 쓸모가 없군”이라던 동상의 납 심장과 죽은 제비가 귀한 것으로 뽑힌 까닭을 어디에서 찾을 수 있나요?',
+  'prince-seamstress-sleep': '“게으르다”는 말과 잠든 어머니의 모습을 함께 읽으면 어떤 느낌인가요?',
+  'swallow-another-night': '“한밤 더” 머무는 제비의 거절과 왕자의 명령을 함께 읽으면 어떤 생각이 드나요?',
+  'mayor-shabby-statue': '시장의 말을 따라 하던 시의원들은 왜 “내 동상”을 두고 다툴까요?',
+  'shirt-hesitation': '“만년 샤쓰”라는 말은 앞뒤에서 어떻게 다르게 들리나요?',
+  'shirt-concern': '“둘을 포개 입을 것을”이라는 어머니의 말은 창남이에게 어떻게 들렸을까요?',
+  'role-shirt-mother': '한 벌뿐인 줄 모르고 한 “둘을 포개 입을 것을”이라는 말은 어떻게 들리나요?',
+  'friend-shirt-laughter': '아이들의 웃음이 멎는 앞뒤에서 창남이를 바라보는 눈은 어떻게 달라지나요?',
+  'role-teacher-shirt': '“벗어랏”과 “용감한 사람”을 함께 읽으면 선생님은 어떻게 보이나요?',
+  'emperor-fear': '보이지 않는다는 속생각과 아름답다는 칭찬이 나란히 나오니 어떤 느낌인가요?',
+  'role-emperor-loom': '두려워하면서도 만족한 듯 고개를 끄덕이는 임금은 어떻게 보이나요?',
+  'child-procession-voice': '아이의 한마디 뒤에도 없는 옷자락을 드는 모습은 어떻게 보이나요?',
+  'role-parent-voice': '아이의 말이 속삭임에서 외침으로 번지는 모습은 어떻게 느껴지나요?',
+};
+
+export function literaryReadingQuestion(work, attempt, passage) {
+  const focus = expressionQuestions[passage.passage] || passage.question;
+  const support = readingSupport(work, attempt, passage);
+  if (!support || !attempt.state.history.length) return focus;
+  return support.question || focus;
+}
+
 export function readingSupport(work, attempt, passage) {
   const actions = new Set(attempt.state.history.map(h => h.action));
   if (work.role === 'shirt-changnam' && passage.passage === 'shirt-hesitation') return {
@@ -26,7 +57,7 @@ export function readingSupport(work, attempt, passage) {
     character: '창남이는 셔츠를 어머니께 드렸다는 것을 알아요. 운동장의 다른 사람들에게는 아직 말하지 않았어요.',
     reader: '독자는 첫날 체조를 읽고, 다음 날 회상에서 화재와 어머니 이야기를 알게 돼요.',
   };
-  if (work.role === 'shirt-teacher') return {
+  if (work.role === 'shirt-teacher' && passage.passage === 'role-teacher-shirt') return {
     question: !['st-ask-first', 'st-insist', 'st-why-shirt'].some(id => actions.has(id)) ? '나는 창남이에게 어떤 말을 건넸나요? 원작의 선생님은 무엇을 듣고 말이 달라지나요?' : '내가 알게 된 사정과 원작 선생님의 말투 변화를 함께 보면 어떤 생각이 드나요?',
     character: '체조 시간의 선생님은 창남이가 말해 준 만큼만 알아요. 화재와 어머니 사정은 다음 날 듣게 돼요.',
     reader: '독자는 창남이의 빨개진 얼굴과 선생님의 눈물을 서술에서도 읽어요. 그 밖의 속마음은 짐작과 구별해요.',
@@ -37,7 +68,7 @@ export function readingSupport(work, attempt, passage) {
     reader: '독자는 빈 베틀이라는 서술과 신하·임금의 속생각을 읽어요. 인물의 두려움이 사실이라는 뜻은 아니에요.',
   };
   if (['gildong', 'father'].includes(work.role) && ['honggildong-name', 'honggildong-father', 'role-father-moon'].includes(passage.passage)) return {
-    question: work.role === 'father' ? passage.question : actions.has('g-name') ? '나는 “아버지”라고 불렀어요. 원작의 꾸짖는 말과 속마음을 함께 읽으면 어떤 느낌인가요?' : '나는 마음이나 바람을 먼저 전했어요. 원작 길동이 부르고 싶었던 말은 어떻게 들리나요?',
+    question: work.role === 'father' ? passage.question : passage.passage === 'honggildong-father' ? '내 말에 돌아온 꾸중과, 원작이 밝힌 아버지의 마음은 어떻게 다른가요?' : actions.has('g-name') ? '내가 부른 아버지와 원작의 “아버지를 아버지라”는 어떻게 다르게 들리나요?' : actions.has('g-chance') ? '나는 기회를 달라고 했어요. 원작에서 길동이 부르고 싶었던 말에는 어떤 바람이 담겼나요?' : '나는 말하기 두렵다고 했어요. 원작 길동의 호소와 꾸중을 함께 읽으면 어떻게 들리나요?',
     character: '길동은 아버지가 실제로 한 말을 들어요. 아버지가 속으로 느낀 마음을 그대로 들은 것은 아니에요.',
     reader: '독자는 길동이 가엾었지만 달래면 버릇이 나빠질까 걱정했다는 서술도 읽어요. 그 마음과 꾸짖는 말을 함께 살펴봐요.',
   };
@@ -46,22 +77,22 @@ export function readingSupport(work, attempt, passage) {
     character: '왕자는 작은 집의 사정을 보지만, 받침대에 붙어 있어 직접 갈 수 없어요. 제비에게서 이집트의 친구 이야기를 들어요.',
     reader: '독자는 왕자가 슬퍼 보여 제비가 안타까웠다는 서술도 읽어요. 제비의 대답과 그 서술을 함께 살펴봐요.',
   };
-  if (work.role === 'prince-mother') return {
+  if (work.role === 'prince-mother' && passage.passage === 'prince-seamstress-sleep') return {
     question: '나는 제비와 말을 나누었어요. 원작에서 잠들어 있는 어머니와 궁전 아가씨의 말을 함께 읽으니 어떤 느낌인가요?',
     character: '원작의 어머니는 몹시 지쳐 잠들어 있어요. 이 대목에는 어머니가 제비에게 하는 말이 없어요.',
     reader: '독자는 제비가 궁전에서 들은 “게으르다”는 말과 잠든 어머니의 사정을 함께 읽어요. 체험의 대화는 원작에 없는 상상이에요.',
   };
-  if (work.role === 'emperor-king') return {
+  if (work.role === 'emperor-king' && passage.passage === 'role-emperor-loom') return {
     question: actions.has('ek-agree') || actions.has('ek-go') ? '내가 한 말과 원작 임금의 칭찬을 함께 읽으면, 속으로 한 말은 어떻게 들리나요?' : '나는 옷을 정하기 전에 말을 건넸어요. 원작 임금의 속생각과 칭찬 사이에는 무엇이 있나요?',
     character: '임금은 아무것도 보지 못해요. 신하들이 칭찬하는 말은 듣지만, 신하들도 못 본다는 속사정은 듣지 못해요.',
     reader: '독자는 빈 베틀과 임금·신하들이 모두 못 보았다는 서술을 읽어요. 그들이 말하는 칭찬과 함께 살펴봐요.',
   };
-  if (work.role === 'turtle') return {
+  if (work.role === 'turtle' && ['role-turtle-court', 'role-turtle-shore'].includes(passage.passage)) return {
     question: passage.question,
     character: '자라는 토끼의 간을 직접 보지 못했어요. 육지에서는 토끼가 웃는 것을 수궁 구경을 잘했다는 인사로 여겨요.',
     reader: '독자는 자라가 목이 두 동강 날 것이라며 매달리는 말과, 토끼가 “요술”이라고 하는 말을 함께 읽어요. 내 체험이 이 결과를 만들었다는 뜻은 아니에요.',
   };
-  if (work.role === 'king') return {
+  if (work.role === 'king' && passage.passage === 'role-king-proof') return {
     question: '내가 확인하려던 것과, 내가 없던 육지에서 토끼가 한 말을 함께 읽으니 어떤 생각이 드나요?',
     character: '용왕은 토끼에게 증거를 물어요. 육지의 토끼·자라 대화에 용왕이 함께 있지는 않아요.',
     reader: '독자는 뒤에 육지에서 토끼가 “요술”이라고 하는 말도 읽어요. 용왕이 이때 그 말을 알았다고 보지는 않아요.',

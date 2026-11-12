@@ -103,12 +103,10 @@ html[data-contrast="contrast"] .palace-source-text .palace-source-context, html[
   .palace-compare-switch { gap: 8px; }
   .palace-retry-grid { grid-template-columns: 1fr; gap: 12px; }
 }
-@media (min-width: 1100px) and (min-height: 850px) {
-  .palace-compare-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
-  .palace-compare-grid > [data-comparison-panel="source"] { display: block; }
-  .palace-compare-grid[data-comparison-current="source"] > [data-comparison-panel="experience"] { display: block; }
-  .palace-compare-grid > :not([data-comparison-panel="source"]) { border-left: 1px solid var(--book-line); padding-left: 24px; }
-}
+.palace-compare-grid[data-comparison-wide="true"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.palace-compare-grid[data-comparison-wide="true"] > [data-comparison-panel="source"] { display: block; }
+.palace-compare-grid[data-comparison-wide="true"][data-comparison-current="source"] > [data-comparison-panel="experience"] { display: block; }
+.palace-compare-grid[data-comparison-wide="true"] > :not([data-comparison-panel="source"]) { border-left: 1px solid var(--book-line); padding-left: 24px; }
 /* The book receives the remaining viewport. Reading scrolls, the next action stays in the page flow. */
 .experience:has(.palace-reflection) { height: calc(min(100svh, var(--comparison-viewport-height, 100svh)) - 72px); }
 /* On a wide window the settings button sits left of the text column, so the comparison may use the height kept for it. */

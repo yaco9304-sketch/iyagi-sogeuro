@@ -6,7 +6,7 @@ import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
 import {episodes} from '../dist/episode-registry.js';
 const variant = process.env.CONVERSATION_DRAFT || 'short';
-const out = new URL(`../../output/development/solo-ux-clarity-2026-11-11/implementation/verification/${variant}/`, import.meta.url);
+const out = new URL(process.env.IYAGI_REVIEW_OUT || `../../output/development/solo-ux-clarity-2026-11-11/implementation/verification/${variant}/`, import.meta.url);
 await mkdir(out, {recursive:true});
 const server = createServer({store:new RoomStore()});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -75,6 +75,7 @@ try {
       await layout(page,`${label}/preview`);
       assert(await page.locator('input:checked').isVisible());
       await page.locator(rabbit?'[data-palace="edit-speech"]':'[data-character="edit"]').click();
+      assert(await page.locator('[data-character-meaning], [data-palace-meaning]').isVisible(),`${label} current intent is visible without expanding choices`);
       const input=page.locator(rabbit?'#palace-authored':'#character-authored');
       const draft=variant === 'dense' ? '제이야기를먼저끝까지들어주시면좋겠습니다'.repeat(6).slice(0,100) : variant === 'long' ? '제 이야기를 먼저 끝까지 들어 주시면 좋겠습니다. '.repeat(5).slice(0,100) : '제 이야기를 잠깐 들어 주세요.'; await input.fill(draft);
       await layout(page,`${label}/editor`);

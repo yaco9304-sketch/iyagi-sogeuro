@@ -1,3 +1,5 @@
+import { rolePaths } from './role-paths.js';
+import { openPerspectiveReading } from './perspective-reading.js';
 import { ClassReadingWriting } from './class-reading-writing.js';
 import { mountConversationStage } from './conversation-stage.js';
 import { mountReflectionStage } from './reflection-stage.js';
@@ -263,19 +265,33 @@ function workPicker() {
 }
 
 function roleCards() {
+  const plan = !pendingParent && rolePaths[episode.id];
+  const available = plan ? episode.roles.filter(r => r.id === plan.main || plan.contrast.includes(r.id)) : episode.roles;
+  if (!available.some(r => r.id === chosenRole)) chosenRole = available[0].id;
   const role = roleById(chosenRole);
-  return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend><div class="role-options">${episode.roles.map(item => `<label class="role-option"><input type="radio" name="role" value="${item.id}" ${item.id === chosenRole ? 'checked' : ''}><span class="portrait-stamp" data-portrait="${item.id}" aria-hidden="true">${item.name[0]}</span><span class="choice-title">${item.name}</span></label>`).join('')}</div></fieldset><section class="role-detail" aria-label="인물의 처지"><p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p><p class="small-note" data-role-format>${escape(roleActivityInfo(episode.id, role.id).label)}</p></section>`;
+  const option = item => `<label class="role-option"><input type="radio" name="role" value="${item.id}" ${item.id === chosenRole ? 'checked' : ''}><span class="portrait-stamp" data-portrait="${item.id}" aria-hidden="true">${item.name[0]}</span><span class="choice-title">${item.name}</span></label>`;
+  const choices = plan ? `<div class="role-main-block"><p class="role-main-label">먼저 ${escape(available.find(r=>r.id===plan.main).name)}의 자리에서</p><div class="role-options role-main">${option(available.find(r=>r.id===plan.main))}</div></div><details class="role-alternatives" ${chosenRole !== plan.main ? 'open' : ''}><summary>같은 일을 다른 인물로 체험하기</summary><div class="role-options role-contrasts">${available.filter(r=>r.id!==plan.main).map(option).join('')}</div></details>` : `<div class="role-options">${available.map(option).join('')}</div>`;
+  return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend>${choices}</fieldset><section class="role-detail" aria-label="인물의 처지"><p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p><p class="small-note" data-role-format>${escape(roleActivityInfo(episode.id, role.id).label)}</p></section>${plan ? `<details class="role-source-perspectives"><summary>다른 인물은 원작에서 읽기</summary>${plan.reading.map(id=>button('perspective-reading',escape(roleById(id).name),'quiet',`data-role="${id}" data-episode="${episode.id}" aria-haspopup="dialog"`)).join('')}</details>` : ''}`;
+}
+
+function perspectiveAfter(episodeId, currentRole) {
+  const plan = rolePaths[episodeId], book = getEpisode(episodeId);
+  if (!plan) return '';
+  const name = id => book.roles.find(r=>r.id===id).name;
+  const links = [plan.main,...plan.contrast].filter(id=>id!==currentRole).map(id=>`<a class="reader-preview-link" href="${id==='rabbit'?'#tokki-experience':characterLink(episodeId,id)}">${escape(name(id))}의 자리에서 체험하기</a>`).join('');
+  return `<details class="perspective-after"><summary>다른 인물의 자리도 살펴보기</summary><nav aria-label="다른 인물 체험">${links}</nav><p>원작에서 다른 인물 읽기</p>${plan.reading.map(id=>button('perspective-reading',escape(name(id)),'quiet',`data-role="${id}" data-episode="${episodeId}" aria-haspopup="dialog"`)).join('')}</details>`;
 }
 
 function preparation() {
   const current = active();
   const parent = library.attempts.find(item => item.id === pendingParent && item.episode === selectedEpisodeId);
   const parentName = parent && roleById(parent.role, parent).name;
+  const cards = roleCards();
   const roleName = roleById(chosenRole).name;
   const particle = (roleName.charCodeAt(roleName.length - 1) - 0xAC00) % 28 ? '이' : '가';
   const recapEntry = episode.id === defaultEpisode.id && tokkiEntry === 'recap' && !parent;
   const content = recapEntry ? recapMarkup(true) : `<p class="chapter-eyebrow">${episode.title}</p><header class="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabindex="-1">${parent ? `지난번에는 ${parentName}${(parentName.charCodeAt(parentName.length - 1) - 0xAC00) % 28 ? '이었어요' : '였어요'}` : '누가 되어 볼까요?'}</h1></header>
-    ${roleCards()}<div class="chapter-actions" data-ui-layer="start">${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}${button('start-solo', `${roleName}${particle} 되어 시작`)}${parent ? button('cancel-retry', '취소', 'quiet') : ''}</div>${episode.id === 'happy-prince-v1' ? '<a class="reader-preview-link" href="#reading-preview">제비로 길게 읽기 · 시안</a>' : ''}`;
+    ${cards}<div class="chapter-actions" data-ui-layer="start">${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}${button('start-solo', `${roleName}${particle} 되어 시작`)}${parent ? button('cancel-retry', '취소', 'quiet') : ''}</div>${episode.id === 'happy-prince-v1' ? '<a class="reader-preview-link" href="#reading-preview">제비로 길게 읽기 · 시안</a>' : ''}`;
   const resume = current ? `<aside class="resume-card">${current.stage === 'finish' ? button('read-record', `${episodeFor(current).title} · 지난 기록 보기`, 'quiet', `data-id="${escape(current.id)}"`) : button('resume', `${episodeFor(current).title} · 지난 이야기 이어하기`, 'quiet')}</aside>` : '';
   return books.markup(episodes, content, resume, { roleDialog: !recapEntry });
 }
@@ -766,8 +782,8 @@ function render({ focus = true } = {}) {
   let content;
   let preparationPage = false;
   if (location.protocol === 'file:' && (['#group', '#room', '#lobby'].includes(hash) || hash.startsWith('#class'))) content = `${title('모둠 수업', '모둠 수업은 서버 실행이 필요해요')}<p><a href="#solo">혼자 하기</a></p>`;
-  else if (isPalaceExperience) content = tokkiExperience.view();
-  else if (isCharacterExperience) content = characterExperience.view();
+  else if (isPalaceExperience) content = tokkiExperience.view() + (tokkiExperience.page==='done' ? perspectiveAfter(defaultEpisode.id,'rabbit') : '');
+  else if (isCharacterExperience) content = characterExperience.view() + (characterExperience.page==='done' ? perspectiveAfter(characterExperience.work.episode,characterExperience.work.role) : '');
   else if (hash === '#reading-preview') content = literaryReader.view();
   else if (hash === '#reading-records') content = readingRoom.recordsView();
   else if (hash === '#solo') { content = preparation(); preparationPage = true; }
@@ -1063,6 +1079,11 @@ container.addEventListener('click', event => {
   else if (action === 'next-event') { reviewIndex++; renderPager('next-event', 'previous-event'); }
   else if (action === 'newer-record') { recordIndex--; renderPager('newer-record', 'older-record'); }
   else if (action === 'older-record') { recordIndex++; renderPager('older-record', 'newer-record'); }
+  else if (action === 'perspective-reading') {
+    const source = getEpisode(target.dataset.episode);
+    const role = source?.roles.find(r=>r.id===target.dataset.role);
+    if (role) openPerspectiveReading(source,role,target);
+  }
   else if (action === 'start-solo' && books.claimStart()) {
     target.disabled = true;
     const role = container.querySelector('[name="role"]:checked').value;

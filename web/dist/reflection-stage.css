@@ -1,6 +1,6 @@
 .reflection-stage { max-width: 1160px; margin-inline: auto; gap: 12px; }
 .reflection-stage > .reflection-heading { font-size: calc(28px * var(--read-scale)); line-height: 1.4; margin: 0 0 8px; }
-.reflection-stage > .palace-compare-workspace { min-height: min(54svh, 27rem); }
+.reflection-stage > .palace-compare-workspace { min-height: min(40svh, 20rem); }
 .reflection-stage .palace-compare-switch .story-button { font-size: calc(18px * var(--read-scale)); padding: 8px 12px; }
 .reflection-stage .palace-compare-grid > [data-comparison-panel] { padding: 20px 20px 12px; }
 .reflection-stage .palace-compare-grid h2 { font-size: calc(16px * var(--read-scale)); }
@@ -15,20 +15,36 @@
 .reflection-dialog { width: min(760px, calc(100vw - 32px)); max-height: 88svh; padding: clamp(20px, 4vw, 40px); overflow: auto; background: var(--book-paper); color: var(--book-ink); border: 1px solid var(--book-line); font: inherit; }
 .reflection-dialog:modal { overscroll-behavior: contain; }
 .reflection-dialog::backdrop { background: #182c2770; overflow: hidden; overscroll-behavior: contain; }
+.reflection-dialog[data-reflection-writing] { width: min(1180px, calc(100vw - 32px)); }
+.reflection-writing-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.reflection-references, .reflection-editor { min-width: 0; }
+.reflection-reference { border-block-start: 1px solid var(--book-line); padding-block: 12px; }
+.reflection-reference > summary { cursor: pointer; font-size: calc(17px * var(--read-scale)); min-height: 44px; align-content: center; }
+.reflection-reference-text { font-size: calc(18px * var(--read-scale)); line-height: 1.8; overflow-wrap: anywhere; }
+.reflection-reference-text :is(p, blockquote) { font-size: inherit; line-height: inherit; }
+.reflection-reference-text h2 { font-size: calc(17px * var(--read-scale)); }
+.reflection-reference-text blockquote { margin-inline: 0; }
+.reflection-reference-turns { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.reflection-writing-question { font-size: calc(21px * var(--read-scale)); line-height: 1.6; margin-block: 0 16px; }
+.reflection-editor > label { display: block; margin-block: 16px 8px; font-size: calc(17px * var(--read-scale)); }
 .reflection-dialog h2 { font-size: calc(26px * var(--read-scale)); line-height: 1.55; margin: 0; text-wrap: pretty; }
-.reflection-dialog-close { margin: 8px 0 24px; text-align: right; }
+.reflection-dialog-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-block-end: 20px; }
+.reflection-dialog-close { margin: 0; text-align: right; }
 .reflection-dialog .story-button { font-size: calc(17px * var(--read-scale)); min-height: 48px; }
 .reflection-dialog-close .story-button { background: transparent; color: var(--book-ink); text-decoration: underline; text-underline-offset: 4px; }
 .reflection-dialog > label { display: block; margin: 12px 0; font-size: calc(17px * var(--read-scale)); }
 .reflection-dialog .experience-finish { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; }
 .reflection-dialog textarea { flex: 1 0 100%; min-height: 150px; font-size: calc(20px * var(--read-scale)); line-height: 1.7; }
 .reflection-dialog [data-record-action="finish-activity"] { color: #fffdf7; background: #29473c; }
-.reflection-dialog .palace-reading-support { border-top: 1px solid var(--book-line); padding-top: 16px; margin-top: 24px; }
+.reflection-dialog .palace-reading-support { border-top: 1px solid var(--book-line); padding-top: 12px; margin-block: 12px; }
 .reflection-dialog .palace-reading-support > .story-button { background: transparent; color: var(--book-ink); text-decoration: underline; text-underline-offset: 4px; }
 .reflection-dialog .palace-reflection-tools, .reflection-dialog .palace-topics { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
 .reflection-dialog .palace-reflection-tools > details { flex: none; }
 .reflection-dialog .character-extra-readings { position: static; }
 .reflection-stage :focus-visible { outline: 3px solid var(--book-accent); outline-offset: 4px; }
+@media (max-width: 850px) {
+  .reflection-writing-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
 @media (max-width: 700px) {
   .reflection-stage { gap: 8px; }
   .reflection-stage > .reflection-heading { font-size: calc(24px * var(--read-scale)); }

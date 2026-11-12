@@ -1,0 +1,22 @@
+import http from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const root = new URL('../../', import.meta.url);
+const files = new Map([
+ ['/', ['web/experiments/prince-preview.html','text/html; charset=utf-8']],
+ ...['prince-preview.js','prince-preview-state.js','prince-preview-content.js','prince-three-nights.js'].map(name=>['/'+name,['web/experiments/'+name,'text/javascript; charset=utf-8']]),
+ ['/prince-preview.css',['web/experiments/prince-preview.css','text/css; charset=utf-8']],
+ ...['dialogue-draft','reading-pages'].map(name=>['/'+name+'.json',['output/development/numeric-game-review-2026-11-12/manuscript/'+name+'.json','application/json; charset=utf-8']]),
+ ['/scene.webp',['web/dist/assets/scenes/prince-swallow-pov-v1.webp','image/webp']],
+]);
+export function createPreviewServer() {
+ return http.createServer(async (req,res)=>{
+  const file=files.get(new URL(req.url,'http://localhost').pathname);
+  if(!file || !['GET','HEAD'].includes(req.method)){res.writeHead(404);res.end();return;}
+  try {const data=await readFile(new URL(file[0],root));res.writeHead(200,{'Content-Type':file[1],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}
+  catch {res.writeHead(500);res.end('Internal preview file unavailable');}
+ });
+}
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+ const server=createPreviewServer();server.listen(Number(process.env.PRINCE_PREVIEW_PORT||4317),'127.0.0.1',()=>console.log(`Internal preview: http://127.0.0.1:${server.address().port}`));
+}

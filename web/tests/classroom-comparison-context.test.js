@@ -11,6 +11,18 @@ import { CharacterExperience } from '../dist/character-experience.js';
 const defs = Object.values(dialogueDefinitions);
 const midPage = defs.filter(d => (d.work.readings[0].comparePage || 0) > 0);
 
+test('classes without learning support retain each edition’s original reading questions', () => {
+  for (const definition of defs) {
+    const ui = new ClassroomDialogue({ snapshot: null });
+    ui.configure(definition.work);
+    ui.definition = { ...definition, learningSupport: false };
+    for (let topic = 0; topic < definition.work.readings.length; topic++) {
+      ui.topic = topic;
+      assert.equal(ui.readingQuestion(), ui.passage().question, `${definition.role}: ${ui.passage().id}`);
+    }
+  }
+});
+
 test('class comparisons that open mid-passage show the context once and name a first reading', () => {
   assert.deepEqual([...new Set(midPage.map(d => d.role))].sort(), ['brother', 'emperor-child', 'emperor-minister', 'father', 'gildong', 'prince-mayor', 'prince-mother', 'prince-statue', 'prince-swallow', 'shirt-changnam', 'shirt-friend']);
   for (const d of midPage) {

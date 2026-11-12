@@ -1,0 +1,27 @@
+{
+  "status": "generated_downloaded",
+  "tool": "Google Flow via Chrome UI and orca computer",
+  "displayed_model": "Nano Banana Pro",
+  "underlying_model_id": "not provided",
+  "settings": {
+    "mode": "image",
+    "aspect_ratio": "1:1",
+    "output_count": 1,
+    "displayed_cost": "0 credits"
+  },
+  "prompt": "Create a square character-selection portrait of exactly the same Korean father in the reference image. This is an identity-and-costume continuity edit, not a redesign. Preserve his age, facial proportions, slightly furrowed eyebrows, narrow dark moustache, short dark beard, the complete angular black scholar's headpiece, ivory robe, dark collar edging, and white inner collar exactly as seen in the reference. Do not replace his headwear with a topknot or a different hat. Do not change the robe to blue. The clothing is an illustrative interpretation, not a historically certified reconstruction.\n\nFrame him from the upper chest upward, looking directly toward the viewer with the same restrained serious expression. The entire headpiece must fit comfortably inside the image with visible space above and on both sides; the shoulders and collar must also fit. The face should be large enough to read in a small character-selection thumbnail. Use a quiet, warm off-white paper background with a soft watercolor edge. Remove the courtyard setting from this portrait. Keep the reference's restrained watercolor washes and delicate ink drawing. No dramatic expression, smile, new accessories, lettering, title, border, UI, or extra person.",
+  "reference": {
+    "path": "output/assets/flow-refresh-2026-11-12/M01-gpt-expanded-original.png",
+    "sha256": "ee1f9d8f6e429ef014e3044b06bd714bc8c1cd3d8f12891ee71f3263cdecdfca"
+  },
+  "generation_time": "2026-11-12 approximately 22:24 Asia/Seoul; precise service timestamp not shown",
+  "output": {
+    "path": "output/assets/flow-refresh-2026-11-12/M05-flow-portrait-v1.jpg",
+    "sha256": "523126a3cfc31f539c99f7e2a28dcab1a2fb226063df5a4710bb4cd3972798f9",
+    "dimensions": "1024x1024",
+    "download_original_name": "Character_selection_portrait_cre…_011c1ef6.jpg"
+  },
+  "service_url": "https://flow.google.com/project/a7b54b56-9de9-432c-b181-bac55a1cbf7b",
+  "rights": "unverified",
+  "submissions": 1
+}

@@ -1,8 +1,16 @@
 {
   "dialogue_assignments": 30,
   "drafts": 30,
-  "basis_fields_per_entry": 9,
+  "entry_basis_fields": 6,
+  "shared_basis_fields": [
+    "7_reading_trace",
+    "8_accessibility",
+    "9_production_review",
+    "alternatives",
+    "comparison"
+  ],
   "original_reading_pages": 13,
-  "source_hash_matches": true,
-  "review": "미검수. 연결 누락/해시만 확인, 문학 적합성/효과 확인 아님."
+  "review": "실제 Fable 5.2 1차 지적 수정 후 재검수 대기. 아래는 현재 파일 지문이며 문학 승인 아님.",
+  "manuscript_sha256": "e10d8d067a0df1c63ee20cec5fa15c00f2548254849575937f520bfab37d7451",
+  "reading_sha256": "fcce88a3874ac6bc99288485520ce7dfb12913fa315fcf27194c169422f65558"
 }

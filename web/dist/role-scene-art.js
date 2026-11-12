@@ -12,7 +12,7 @@ const roleScenes = {
   'palace-draft-v4/turtle': { [portrait('rabbit')]: scene('turtle-court-pov-v1', '바닥 가까이 낮은 내 눈앞, 왕좌에 앉아 나를 내려다보는 용왕과 곁에 선 토끼') },
   'palace-draft-v4/minister': { [portrait('rabbit')]: scene('minister-court-pov-v1', '왕좌 옆에 선 내 눈앞, 왼쪽에 앉은 용왕과 바닥에 선 토끼와 자라') },
   'honggildong-v3/gildong': {
-    [portrait('father')]: scene('gildong-father-pov-v1', '달밤의 마당에서 내 앞에 서서 나를 내려다보는 아버지'),
+    [portrait('father')]: scene('gildong-father-pov-v2', '달밤의 마당에서 상아색 포를 입고 소매에 팔을 모은 채 나를 마주 보는 아버지'),
     [portrait('mother')]: scene('gildong-mother-pov-v1', '등잔이 켜진 방에서 내 앞에 앉아 내 말을 기다리는 어머니'),
   },
   'honggildong-v3/father': { [portrait('gildong')]: scene('father-gildong-pov-v1', '아버지인 내 앞에서 마음을 전하는 길동') },
@@ -25,7 +25,7 @@ const roleScenes = {
     message: seamstressAlone,
     needle: seamstressAlone,
   } } },
-  'everlasting-shirt-v1/shirt-teacher': { 'assets/scenes/shirt-speak-v1.webp': scene('teacher-changnam-pov-v1', '선생님인 내 앞에서 셔츠가 없다고 말하는 창남') },
+  'everlasting-shirt-v1/shirt-teacher': { 'assets/scenes/shirt-speak-v1.webp': scene('teacher-changnam-pov-v2', '선생님인 내 앞에서 갈색 겉옷을 목까지 여민 채 서 있는 창남', 1376, 768) },
   // The mother cannot see, so no picture stands in for her view: a picture of the room would hand her sight, and a
   // picture of her is the outside view this role must not have.
   'everlasting-shirt-v1/shirt-mother': { 'assets/scenes/shirt-home-v1.webp': {

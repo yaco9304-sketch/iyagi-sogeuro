@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="experience-records.css">
   <link rel="stylesheet" href="conversation-stage.css">
   <link rel="stylesheet" href="reflection-stage.css">
+  <link rel="stylesheet" href="tools-dialog.css">
 </head>
 <body>
   <a class="skip-link" href="#play-modes">이야기 시작 메뉴로 이동</a>
@@ -48,7 +49,7 @@
   <main class="landing">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <p class="audience">초등 5~6학년</p>
+        <p class="audience">초등 6학년</p>
         <h1 id="page-title"><span>이야기</span><span><em>속</em>으로</span></h1>
         <svg class="flourish" viewBox="0 0 450 36" aria-hidden="true"><path d="M2 17C-3 5 11 6 12 15c0 15-16 5-7-2 22-13 43 25 145 15S347 18 418 10"/><path d="M417 10c8-11 15-8 12 0-2 5-7 7-12 0Zm3 3c10 0 15 7 9 10-6 1-10-4-9-10Z" fill="currentColor" stroke="none"/></svg>
         <p class="subtitle">인물이 되어 만나고,<br class="mobile-break"> 나의 선택으로 다시 읽는 이야기</p>
@@ -118,15 +119,23 @@
     <div class="dialog-header"><h2 id="tools-title">도구모음</h2><button class="close-button" type="button" data-close aria-label="도구모음 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
     <div class="dialog-body">
       <p class="small-note" data-room-turn-notice role="status" hidden></p>
-      <p><a class="text-button" href="#" data-close>첫 화면으로</a></p>
-      <details open><summary>어떻게 시작하나요?</summary><p>인물을 고르고 행동을 골라요. 고른 뒤에는 상대의 반응을 읽어요.</p></details>
-      <details><summary>이야기를 경험한 뒤에는?</summary><p>내 행동과 원작의 대목을 나란히 읽고, 내 생각을 남겨요.</p></details>
-      <details><summary>원작과 출처</summary><div id="tool-source"></div></details>
+      <section class="tools-group" aria-labelledby="tools-reading-title">
+      <h3 id="tools-reading-title">이야기 살펴보기</h3>
       <details><summary>등장인물</summary><div id="tool-characters"></div></details>
+      <details><summary>원작과 출처</summary><div id="tool-source"></div></details>
+      </section>
+      <section class="tools-group" aria-labelledby="tools-activity-title">
+      <h3 id="tools-activity-title">내 활동</h3>
       <details><summary>사건 기록</summary><div id="tool-history"></div><a class="text-button" href="#records" data-tool-link>시도별 기록 보기</a></details>
-      <details><summary>내 메모</summary><label for="private-memo">나만 보는 짧은 생각</label><textarea id="private-memo" rows="5" maxlength="2000" placeholder="체험을 시작하면 메모할 수 있어요."></textarea><p class="small-note" id="memo-status">이 기기의 브라우저에만 보관해요. 자동 공유하지 않아요.</p></details>
+      <details><summary>내 메모</summary><label for="private-memo">나만 보는 짧은 생각</label><textarea id="private-memo" rows="4" maxlength="2000" placeholder="체험을 시작하면 메모할 수 있어요."></textarea><p class="small-note" id="memo-status">이 기기의 브라우저에만 보관해요. 자동 공유하지 않아요.</p></details>
+      </section>
+      <section class="tools-group tools-help" aria-labelledby="tools-help-title">
+      <h3 id="tools-help-title">도움이 필요할 때</h3>
+      <details><summary>사용 방법</summary><ol><li>인물을 고르고 상황을 읽어요.</li><li>내가 할 말을 전하고, 상대의 반응을 읽어요.</li><li>원작과 내 체험을 비교하고, 내 생각을 남겨요.</li></ol></details>
       <details><summary>수업 도움</summary><p><a href="classroom.html">선생님 · 수업 열기</a> / <a href="index.html#class">학생 · 수업 코드로 참가</a></p><p><a href="teacher-guide.html" target="_blank" rel="noopener noreferrer">교사용 읽기·대화 안내 열기</a></p><p>선생님 수업에서 제출한 대사·감상·표시한 말·생각 변화는 선생님만 읽어요. 쓰는 중인 글은 보내지 않아요.</p><p>친구끼리 방은 방을 만든 사람이 진행자예요. 모두 준비하면 시작하고, 필요하면 잠시 멈출 수 있어요. 같은 탭에서 새로고침하면 역할이 그대로예요. 친구끼리 방에서 쓴 생각과 내 메모는 이 기기에만 남아요. 기록 화면에서 텍스트로 내려받을 수 있어요.</p></details>
+      </section>
     </div>
+    <form method="dialog" class="tools-footer"><button class="story-button primary" type="submit">닫고 계속하기</button></form>
   </dialog>
 
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">

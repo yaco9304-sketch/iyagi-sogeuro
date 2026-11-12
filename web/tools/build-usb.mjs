@@ -79,7 +79,7 @@ for (const file of (await files(usb)).filter(file => file.endsWith('.css'))) {
 }
 const serverNotice = '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>모둠 수업 안내</title><body><main><h1>모둠 수업은 서버 실행이 필요해요</h1><a href="index.html">첫 화면으로</a></main></body></html>\n';
 await writeFile(join(usb, 'classroom.html'), serverNotice);
-await writeFile(join(usb, 'README.txt'), '이야기 속으로 · 초등 5~6학년 · USB 혼자 하기\n\nindex.html을 웹 브라우저로 열어 주세요.\nNode.js 설치와 서버 실행 없이 혼자 하기를 사용할 수 있습니다.\n개인 글은 이 기기의 브라우저에 보관됩니다. USB를 옮겨도 글은 자동 이동하지 않습니다. 필요한 기록은 내려받아 주세요.\n\n교사·모둠 수업을 하려면 함께 제공된 source 폴더에서 서버를 실행합니다.\nNode.js 설치 후 source 폴더에서 node server.js를 실행하고 http://127.0.0.1:4173을 엽니다.\n다른 학생 기기의 접속, 교사·학생 복구, 제출 글 보관과 삭제는 source/README.md를 읽어 주세요.\nteacher-guide.html에는 교사용 읽기·대화 안내가 있습니다.\n');
+await writeFile(join(usb, 'README.txt'), '이야기 속으로 · 초등 6학년 · USB 혼자 하기\n\nindex.html을 웹 브라우저로 열어 주세요.\nNode.js 설치와 서버 실행 없이 혼자 하기를 사용할 수 있습니다.\n개인 글은 이 기기의 브라우저에 보관됩니다. USB를 옮겨도 글은 자동 이동하지 않습니다. 필요한 기록은 내려받아 주세요.\n\n교사·모둠 수업을 하려면 함께 제공된 source 폴더에서 서버를 실행합니다.\nNode.js 설치 후 source 폴더에서 node server.js를 실행하고 http://127.0.0.1:4173을 엽니다.\n다른 학생 기기의 접속, 교사·학생 복구, 제출 글 보관과 삭제는 source/README.md를 읽어 주세요.\nteacher-guide.html에는 교사용 읽기·대화 안내가 있습니다.\n');
 const manifest = {
   schemaVersion: 1, algorithm: 'SHA-256',
   rebuild: 'npm ci && npm run build:usb', rebuildFrom: 'source/',

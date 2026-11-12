@@ -1,6 +1,8 @@
 // Transient reading position never changes an attempt, edition, or saved student writing.
 const positions = new WeakMap();
 const sceneComposition = {
+  'assets/scenes/gildong-father-pov-v2.webp': 'portrait-dialogue',
+  'assets/scenes/gildong-mother-pov-v1.webp': 'full-stage',
   'assets/scenes/prince-depart-v1.webp': 'left',
   'assets/scenes/emperor-report-v1.webp': 'below-faces',
   'assets/scenes/emperor-check-v1.webp': 'below-faces',
@@ -75,6 +77,16 @@ export function mountConversationStage(container, owner) {
   const stage = element('div', 'conversation-stage');
   stage.dataset.composition = sceneComposition[art.querySelector('img')?.getAttribute('src')] || 'right';
   const backdrop = element('div', 'conversation-art'); backdrop.append(art);
+  const currentNode = owner.work?.nodes?.[owner.attempt.state.node];
+  const previousTurn = owner.attempt.state.history.at(-1);
+  let previousArt;
+  if (currentNode?.sceneChangeAfterReply && previousTurn && previousTurn.node !== owner.attempt.state.node && owner.image) {
+    const previousNode = owner.work.nodes[previousTurn.node];
+    const holder = document.createElement('div');
+    holder.innerHTML = owner.image(previousNode.image || owner.work.art, 'play');
+    previousArt = holder.firstElementChild;
+  }
+
   const heading = sheet.querySelector('#chapter-title');
   const status = sheet.querySelector('.palace-status') || sheet.querySelector('.palace-kicker');
   const headingRow = element('header', 'conversation-heading');
@@ -150,7 +162,13 @@ export function mountConversationStage(container, owner) {
   function draw(focus = false) {
     const choosing = memory.index === lastIndex;
     const current = frames[memory.index];
-    const spoken = current?.classList.contains('palace-utterance') ? current : choosing ? frames.slice(0, memory.index).findLast(frame => frame.classList.contains('palace-utterance')) : null;
+    const spoken = current?.classList.contains('palace-utterance') ? current : null;
+    if (previousArt) {
+      const frameArt = spoken ? previousArt : art;
+      backdrop.replaceChildren(frameArt);
+      stage.dataset.composition = sceneComposition[frameArt.querySelector('img')?.getAttribute('src')] || 'right';
+    }
+
     other.replaceChildren(...(spoken ? [...(speakerPortrait ? [speakerPortrait] : []), spoken] : []));
     narration.replaceChildren(...(current && current !== spoken ? [current] : []));
     other.hidden = !spoken;

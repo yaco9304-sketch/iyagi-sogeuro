@@ -1,5 +1,6 @@
 import {getStudentWriting,putStudentWriting,getTeacherWriting,deleteTeacherWriting,teacherWritingText} from './server/class-writing-store.js';
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { createClassroom, classroomInfo, getClassroom, joinClassroom, classroomCommand, recoverTeacher } from './server/classroom-store.js';
 import { readFile } from 'node:fs/promises';
 import { existsSync, realpathSync } from 'node:fs';
@@ -63,10 +64,15 @@ export function requestHandler(store) {
       const file = resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
       if (!file.startsWith(root.endsWith(sep) ? root : root + sep)) throw new RoomError(404, '파일을 찾을 수 없어요.');
       const content = await readFile(file);
-      const headers = { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' };
+      const etag = '"' + createHash('sha256').update(content).digest('base64url') + '"';
+      const headers = { ETag: etag, 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' };
+      const matches = request.headers['if-none-match']?.split(',').some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === etag);
+      if (matches) { response.writeHead(304, headers); return response.end(); }
+      // A stale or weak If-Range validator must return the complete representation.
+      const allowRange = !request.headers['if-range'] || request.headers['if-range'] === etag;
       // Safari plays video only when byte ranges are honoured.
       const range = request.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
-      if (range && (range[1] || range[2])) {
+      if (allowRange && request.method === 'GET' && range && (range[1] || range[2])) {
         const start = range[1] ? Number(range[1]) : Math.max(0, content.length - Number(range[2]));
         const end = range[1] && range[2] ? Math.min(Number(range[2]), content.length - 1) : content.length - 1;
         if (start > end || start >= content.length) {
@@ -76,7 +82,7 @@ export function requestHandler(store) {
         response.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${content.length}`, 'Content-Length': end - start + 1 });
         return response.end(request.method === 'HEAD' ? undefined : content.subarray(start, end + 1));
       }
-      response.writeHead(200, headers);
+      response.writeHead(200, { ...headers, 'Content-Length': content.length });
       response.end(request.method === 'HEAD' ? undefined : content);
     } catch (error) {
       if (error instanceof RoomError) send(response, error.status, { message: error.message });

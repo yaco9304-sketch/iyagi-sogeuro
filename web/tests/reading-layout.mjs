@@ -14,7 +14,7 @@ export async function readingLayout(page, { maxScroll = 0, action } = {}) {
     const scrollTop = await page.locator('#experience').evaluate(e => e.scrollTop);
     await control.scrollIntoViewIfNeeded();
     const visible = await control.evaluate(el => {
-      const r = el.getBoundingClientRect(), pane = document.querySelector('#experience').getBoundingClientRect();
+      const r = el.getBoundingClientRect(), pane = (el.closest('dialog:modal') || document.querySelector('#experience')).getBoundingClientRect();
       return r.top >= pane.top - 1 && r.bottom <= pane.bottom + 1 && el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
     });
     assert(visible, `action obscured in reading pane: ${action}`);

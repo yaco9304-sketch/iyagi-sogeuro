@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
-const out=new URL('../../output/development/father-and-reading-ux-2026-11-11/verification/',import.meta.url);
+const out=new URL(process.env.IYAGI_REVIEW_OUT || '../../output/development/reading-and-three-nights-2026-11-12/verification/',import.meta.url);
 await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
@@ -25,8 +25,23 @@ try{
    const panel=el.querySelector('[data-comparison-panel=source]'),footer=el.querySelector('.reflection-footer'),r=panel.getBoundingClientRect(),f=footer.getBoundingClientRect();
    return {panelHeight:r.height,footerBottom:f.bottom,screenHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,screenWidth:innerWidth};
   });
-  assert(geometry.panelHeight>=300,JSON.stringify(geometry));assert(geometry.footerBottom<=height+1,JSON.stringify(geometry));assert(geometry.documentWidth<=width+1);
-  await shot(`read-${width}`);await writing();await shot(`write-${width}`);
+  assert(geometry.panelHeight>=250,JSON.stringify(geometry));assert(geometry.footerBottom<=height+1,JSON.stringify(geometry));assert(geometry.documentWidth<=width+1);
+  if(width>=1080){
+   assert(await p.locator('[data-comparison-panel=source]').isVisible());
+   assert(await p.locator('[data-comparison-panel=experience]').isVisible(),'a low laptop shows both comparison panels');
+   assert.equal(await p.locator('[data-comparison-pane=source]').getAttribute('aria-pressed'),'true');
+   assert.equal(await p.locator('[data-comparison-pane=experience]').getAttribute('aria-pressed'),'true');
+  }
+  assert.notEqual(await p.locator('.reflection-heading').textContent(), '작품과 내 말');
+  const sourceText = await p.locator('[data-comparison-panel=source] .palace-source-text').textContent();
+  await shot(`read-${width}`);await writing();
+  assert.equal(await p.locator('.reflection-reference-text .palace-source-text').textContent(), sourceText);
+  assert.equal(await p.locator('.reflection-references [id], .reflection-reference-text button, .reflection-references [data-comparison-panel]').count(), 0);
+  assert(await p.locator('.reflection-editor').evaluate(e => {
+    const support=e.querySelector('.palace-reading-support'), finish=e.querySelector('.experience-finish');
+    return Boolean(support.compareDocumentPosition(finish) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }));
+  await shot(`write-${width}`);
   await p.keyboard.press('Escape');assert(await p.locator('[data-reflection=write]').evaluate(e=>e===document.activeElement));
   checks.push({width,height,...geometry,modalEscapeReturnsFocus:true});
   await p.locator('[data-comparison-pane=source]').click();
@@ -34,6 +49,15 @@ try{
  await p.setViewportSize({width:1024,height:768});await writing();
  const text='아버지의 꾸짖는 말 뒤에 걱정도 있었을까? 길동의 처지도 함께 생각했다.';
  await p.locator('.experience-finish textarea').fill(text);await p.keyboard.press('Escape');await writing();assert.equal(await p.locator('.experience-finish textarea').inputValue(),text);
+ const currentSource=await p.locator('.reflection-reference-text .palace-source-text').textContent();
+ const back=p.locator('[data-reflection=source-prev]');
+ const direction=await back.isEnabled()?'source-prev':'source-next';
+ await p.locator(`[data-reflection=${direction}]`).click();
+ assert(await p.locator('[data-reflection-writing]:modal').isVisible(),'page navigation keeps the writing modal open');
+ assert.notEqual(await p.locator('.reflection-reference-text .palace-source-text').textContent(),currentSource);
+ assert.equal(await p.locator('.experience-finish textarea').inputValue(),text);
+ await p.locator(`[data-reflection=${direction==='source-prev'?'source-next':'source-prev'}]`).click();
+ assert.equal(await p.locator('.reflection-reference-text .palace-source-text').textContent(),currentSource);
  await p.setViewportSize({width:768,height:1024});assert.equal(await p.locator('.experience-finish textarea').inputValue(),text);await shot('write-portrait');
  await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale','2'));
  await p.locator('[data-record-action=finish-activity]').scrollIntoViewIfNeeded();await shot('write-200-percent');

@@ -398,3 +398,23 @@ html[data-contrast="contrast"] .thought-writing textarea { background: #fff; bor
 .dialogue-peer-moments { margin-block: 1.2rem 0; display: grid; gap: .8rem; }
 .dialogue-peer-moment { padding-block: .6rem; border-top: 1px solid var(--book-line, #c7c3b9); }
 .dialogue-peer-moment summary { cursor: pointer; }
+
+/* The primary encounter leads; alternatives remain available without a completion lock. */
+.experience .role-main { grid-template-columns: minmax(0, 1fr); max-width: 240px; margin-inline: auto; }
+.experience .role-contrasts { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin-top: 12px; }
+.role-alternatives, .role-source-perspectives { margin-block: 12px; }
+.role-alternatives > summary, .role-source-perspectives > summary { cursor: pointer; padding-block: 10px; }
+.perspective-reader { width: min(780px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: clamp(18px, 3vw, 32px); overflow: auto; overscroll-behavior: contain; color: var(--book-ink); background: var(--book-paper); font: inherit; border: 1px solid var(--book-line); }
+.perspective-reader::backdrop { background: #182c2770; }
+.perspective-reader header, .perspective-reader footer nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.perspective-reader h2 { font-size: calc(26px * var(--read-scale, 1)); }
+.perspective-reader article { font-family: var(--book-reading-font); font-size: calc(22px * var(--read-scale, 1)); line-height: 1.85; }
+.perspective-reader button { font: inherit; min-height: 48px; padding: 10px 16px; }
+.perspective-context, .perspective-reader footer, .perspective-reader details { font-size: calc(16px * var(--read-scale, 1)); line-height: 1.6; }
+.perspective-time { font-size: calc(15px * var(--read-scale, 1)); }
+.perspective-question { font-size: calc(20px * var(--read-scale, 1)); line-height: 1.65; border-top: 1px solid var(--book-line); padding-top: 16px; }
+html[data-contrast="contrast"] .perspective-reader { background: white; color: black; border-color: black; }
+
+.perspective-after { max-width: 800px; margin: 16px auto; padding: 16px; }
+.perspective-after summary { cursor: pointer; min-height: 48px; }
+.perspective-after nav { display: flex; flex-wrap: wrap; gap: 16px; }

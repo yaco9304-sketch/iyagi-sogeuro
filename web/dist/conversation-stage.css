@@ -3,7 +3,7 @@ body.in-story .experience.conversation-experience { height: calc(100svh - 80px -
 .conversation-experience .book-copy { padding: 0; }
 .conversation-experience .palace-sheet { max-width: none; }
 .conversation-experience .chapter-nav { position: relative; z-index: 2; margin: 0; padding: 10px 0; min-height: 56px; }
-.conversation-stage { position: relative; isolation: isolate; min-height: calc(100svh - 156px - env(safe-area-inset-bottom, 0px)); display: grid; grid-template-rows: auto minmax(150px, 1fr) auto; gap: 12px; padding: 16px 24px; }
+.conversation-stage { position: relative; isolation: isolate; min-height: calc(100svh - 156px - env(safe-area-inset-bottom, 0px)); display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; gap: 12px; padding: 16px 24px; }
 .conversation-art { grid-column: 1 / 2; grid-row: 2 / 3; position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .conversation-art > figure, .conversation-art .palace-stage { display: block; width: 100% !important; height: 100%; max-width: none; aspect-ratio: auto; margin: 0; background: transparent; }
 .conversation-art :is(.palace-stage-backdrop, .palace-scene-art > img), .conversation-art .palace-pov .palace-stage img.palace-stage-backdrop { width: 100%; height: 100%; object-fit: contain; object-position: center; mix-blend-mode: normal; animation: none; }
@@ -109,4 +109,65 @@ html[data-contrast="contrast"] .conversation-mine { border: 2px solid #000; padd
 @media (orientation: landscape) and (min-width: 801px) {
   .conversation-stage[data-composition="left"] .conversation-art { container-type: size; background: #193653; }
   .conversation-stage[data-composition="left"] .conversation-art > figure { width: min(100%, 350cqh) !important; margin-inline: auto; }
+}
+
+/* This full-body scene needs the whole stage; keep other compositions intact. */
+@media (orientation: landscape) and (min-width: 801px) {
+  .conversation-stage[data-composition="full-stage"] .conversation-art { grid-row: 1 / -1; }
+  .conversation-stage[data-composition="full-stage"] .conversation-art .palace-stage img.palace-stage-backdrop { max-height: none; object-fit: cover; object-position: center top; }
+}
+@media (orientation: portrait), (max-width: 800px) {
+  .conversation-stage[data-composition="full-stage"] .conversation-art { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .conversation-stage[data-composition="full-stage"] .conversation-art .palace-stage img.palace-stage-backdrop { max-height: none; }
+  .conversation-stage[data-composition="full-stage"][data-step="act"] .conversation-art { max-height: 34svh; }
+  .conversation-stage[data-composition="full-stage"][data-step="act"] .conversation-art .palace-stage img.palace-stage-backdrop { object-fit: cover; object-position: center top; }
+}
+
+@media (orientation: landscape) and (min-width: 801px) {
+  .conversation-stage[data-composition="portrait-dialogue"] {
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, 1fr);
+    grid-template-rows: auto minmax(400px, 1fr);
+    gap: 12px 24px;
+  }
+  .conversation-stage[data-composition="portrait-dialogue"] .conversation-heading {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .conversation-stage[data-composition="portrait-dialogue"] .conversation-art {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    z-index: auto;
+    min-width: 0;
+  }
+  .conversation-stage[data-composition="portrait-dialogue"] .conversation-art .palace-stage img.palace-stage-backdrop {
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+  }
+  .conversation-stage[data-composition="portrait-dialogue"] .conversation-lower {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    width: 100%;
+    padding: 18px;
+  }
+  .conversation-stage[data-composition="portrait-dialogue"] .palace-choices fieldset {
+    flex-direction: column;
+  }
+  .conversation-stage[data-composition="portrait-dialogue"] .palace-choices label {
+    flex: auto;
+  }
+}
+@media (orientation: portrait), (max-width: 800px) {
+  .conversation-stage[data-composition="portrait-dialogue"] .conversation-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 36svh;
+  }
+  .conversation-stage[data-composition="portrait-dialogue"] .conversation-art .palace-stage img.palace-stage-backdrop {
+    max-height: none;
+    object-fit: contain;
+  }
 }

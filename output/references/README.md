@@ -247,3 +247,17 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 2026-11-12 [수치형 규칙3안](../development/literary-depth-reset-2026-11-11/cursor/game-systems/numeric-systems.md), [조사 정정](../development/literary-depth-reset-2026-11-11/cursor/game-systems/errata.md), [메인 원문 대조와 추천](../development/literary-depth-reset-2026-11-11/cursor/game-systems/numeric-main-decision.md). 보관 원작의 관련 부분만 확인했다. 숫자·임계값은 설계 가설이며 제품 미적용.
 
 2026-11-12 [와일드 연구 대조·토끼전 오독 확인](../development/numeric-game-review-2026-11-12/cursor-wilde-research/report.md): Cursor가 학술지3편과 대학 독립 에세이1편의 관련 부분 열람. 메인은 보고서만 확인. 원작 읽기와 게임 규칙 가설을 구분하며 학생 효과 근거가 아니다. [수정 설계 재검수](../development/numeric-game-review-2026-11-12/revised-review.md)는 아직 구현 승인 불가.
+
+- 2026-11-12 [세 밤 원작·논문 직접 대조 및 읽기/쓰기 기술 근거](../development/reading-and-three-nights-2026-11-12/source-check.md): 기존 Cursor 조사에 메인 직접 열람을 추가. 열람 범위와 문학 해석/사건 사실을 구분.
+
+- 2026-11-12 [아버지 장면 이미지 크기·MDN object-fit](../development/scene-size-2026-11-12/implementation.md): 화면비와 얼굴 위치 점검.
+
+- 2026-11-12 [Carbon·Fable 분석 채택 판단](../development/cursor-project-analysis-2026-11-12/main-adoption-plan.md): 내부 분석, 학술/학생 효과 증거와 구별.
+
+- 2026-11-12 [개편안 통합 구현 및 관련 범위 재대조](../development/literary-refinement-2026-11-12/source-check.md): 기존 문헌 재활용과 열람 한계, MDN 정적 응답 참고.
+
+2026-11-12 [도구모음 구조·접근성 적용](../development/tools-menu-2026-11-12/implementation.md): W3C Accordion Pattern 및 기술 가이드 직접 열람. [대상 학년 선정 검토](../../docs/planning/대상학년-선정검토-2026-11-12.md): 기존 교육과정과 제공 6학년 지도서 일부 재독, 6학년 추천은 미확정. 새 논문 추가 없음.
+
+2026-11-12 후속 확정: 사용자가 대상 학년을 **초등학교 6학년**으로 승인했다. 앞선 미확정 상태를 갱신한다. [선정 근거·지도서 쪽수·개발 기준](../../docs/planning/대상학년-선정검토-2026-11-12.md), 중앙 E1 결정 이력에 기록. 교육과정의 5~6학년군 표현과 과거 연구 기록은 보존한다.
+
+- 2026-11-12 아버지 장면 비중첩 배치 기술 참고: `UI-MEDIA-NONOVERLAP-20261112` — [시안 및 열람·검증 범위](../development/media-refresh-2026-11-12/father-layout-preview/README.md). 제품 미적용.

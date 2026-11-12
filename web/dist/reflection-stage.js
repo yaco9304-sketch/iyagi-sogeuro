@@ -18,14 +18,36 @@ function dialog(title, id) {
   heading.id = id; heading.tabIndex = -1; heading.autofocus = true;
   const close = element('form', 'reflection-dialog-close'); close.method = 'dialog';
   close.append(element('button', 'story-button', '읽기로 돌아가기'));
-  node.append(heading, close);
+  const header = element('header', 'reflection-dialog-header');
+  header.append(heading, close);
+  node.append(header);
   return node;
+}
+function reference(panel, title) {
+  const section = element('details', 'reflection-reference');
+  section.open = window.matchMedia('(min-width: 851px)').matches;
+  section.append(element('summary', '', title));
+  const copy = panel.cloneNode(true);
+  copy.querySelectorAll('button, input, textarea, select, dialog, nav, form').forEach(node => node.remove());
+  for (const node of [copy, ...copy.querySelectorAll('*')]) {
+    for (const attribute of [...node.attributes]) {
+      if (attribute.name !== 'class') node.removeAttribute(attribute.name);
+    }
+  }
+  copy.className = 'reflection-reference-text';
+  section.append(copy);
+  return section;
 }
 export function mountReflectionStage(container, owner) {
   const sheet = container.querySelector('.palace-reflection');
   const writing = sheet?.querySelector('.experience-finish');
   const field = writing?.querySelector('textarea');
-  if (!sheet || !field || sheet.dataset.reflectionMounted) return;
+  if (!sheet || !field) {
+    owner.cleanupReflection?.();
+    owner.cleanupReflection = null;
+    return;
+  }
+  if (sheet.dataset.reflectionMounted) return;
   sheet.dataset.reflectionMounted = 'true'; sheet.classList.add('reflection-stage');
   const key = `${owner.attempt.id}:${owner.topic}`;
   let memory = positions.get(owner);
@@ -36,19 +58,26 @@ export function mountReflectionStage(container, owner) {
   const tools = sheet.querySelector('.palace-reflection-tools');
   const support = sheet.querySelector('.palace-reading-support');
   const label = sheet.querySelector(`label[for="${field.id}"]`);
-  const heading = element('h1', 'reflection-heading', '작품과 내 말');
+  const heading = element('h1', 'reflection-heading', question.textContent);
   heading.id = 'chapter-title'; heading.tabIndex = -1;
-  const writeDialog = dialog(question.textContent, 'reflection-question');
+  const writeDialog = dialog('작품을 보며 내 생각 쓰기', 'reflection-question');
   writeDialog.dataset.reflectionWriting = '';
   const focusedHeading = document.activeElement === question;
   question.replaceWith(heading);
   if (focusedHeading) heading.focus({ preventScroll: true });
   const writeLabel = label || element('label', '', '내 느낌과 그 까닭 · 말로 이야기해도 좋아요.');
   writeLabel.htmlFor = field.id;
-  writeDialog.append(writeLabel, writing);
-  if (support) writeDialog.append(support);
+  const columns = element('div', 'reflection-writing-columns');
+  const references = element('aside', 'reflection-references');
+  references.setAttribute('aria-label', '글을 쓸 때 참고할 대목');
+  const editor = element('section', 'reflection-editor');
+  editor.append(element('p', 'reflection-writing-question', question.textContent));
+  if (support) editor.append(support);
   // Rabbit's reading support predates the shared wrapper. Keep its live controls and listeners.
-  if (!support) [...sheet.children].filter(node => node.matches('[data-palace="reading-support"], [data-rabbit-reading-support], [data-marked-line]')).forEach(node => writeDialog.append(node));
+  if (!support) [...sheet.children].filter(node => node.matches('[data-palace="reading-support"], [data-rabbit-reading-support], [data-marked-line]')).forEach(node => editor.append(node));
+  editor.append(writeLabel, writing);
+  columns.append(references, editor);
+  writeDialog.append(columns);
   const resources = dialog('다른 대목과 내 기록', 'reflection-resources-title');
   resources.dataset.reflectionResources = '';
   if (topics) resources.append(topics);
@@ -58,7 +87,7 @@ export function mountReflectionStage(container, owner) {
   const next = button('next', '내 말과 견주기');
   const write = button('write', field.value.trim() ? '쓰던 생각 이어 쓰기' : '내 생각 남기기'); write.setAttribute('aria-haspopup', 'dialog');
   footer.append(more, next, write); sheet.append(footer, writeDialog, resources);
-  const wide = window.matchMedia('(min-width: 1100px) and (min-height: 850px)');
+  const wide = window.matchMedia('(min-width: 1080px)');
   const sync = () => {
     const sourceOnly = !wide.matches && workspace.querySelector('[data-comparison-current]').dataset.comparisonCurrent === 'source';
     next.hidden = !sourceOnly; write.hidden = sourceOnly;
@@ -69,7 +98,34 @@ export function mountReflectionStage(container, owner) {
   owner.cleanupReflection?.();
   owner.cleanupReflection = () => { observer.disconnect(); wide.removeEventListener('change', sync); };
   next.addEventListener('click', () => { workspace.querySelector('[data-comparison-pane="experience"]').click(); workspace.querySelector('[data-comparison-panel="experience"]').focus({ preventScroll: true }); });
-  const openWriting = () => { memory.writing = true; writeDialog.showModal(); };
+  const openWriting = () => {
+    const sourcePanel = workspace.querySelector('[data-comparison-panel="source"]');
+    const source = reference(sourcePanel, '지금 읽은 작품 대목');
+    if (memory.sourceOpen !== undefined) source.open = memory.sourceOpen;
+    source.addEventListener('toggle', () => { if (source.isConnected) memory.sourceOpen = source.open; });
+    const turns = element('nav', 'reflection-reference-turns');
+    turns.setAttribute('aria-label', '쓰면서 원작 쪽 넘기기');
+    sourcePanel.querySelectorAll('[data-character="source-prev"], [data-character="source-next"]').forEach(original => {
+      const action = original.dataset.character;
+      const turn = button(action, original.textContent);
+      turn.disabled = original.disabled;
+      turn.addEventListener('click', () => {
+        memory.sourceOpen = true;
+        memory.referenceTurn = action;
+        original.click();
+      });
+      turns.append(turn);
+    });
+    if (turns.childElementCount) source.append(turns);
+    references.replaceChildren(source, reference(workspace.querySelector('[data-comparison-panel="experience"]'), '내 체험에서 한 말'));
+    memory.writing = true;
+    writeDialog.showModal();
+    if (memory.referenceTurn) {
+      const turn = turns.querySelector(`[data-reflection="${memory.referenceTurn}"]:not(:disabled)`) || turns.querySelector('button:not(:disabled)');
+      turn?.focus();
+      memory.referenceTurn = null;
+    }
+  };
   write.addEventListener('click', openWriting);
   more.addEventListener('click', () => { memory.resources = true; resources.showModal(); });
   writeDialog.addEventListener('close', () => { memory.writing = false; });

@@ -1,0 +1,23 @@
+{
+  "service": "OpenAI built-in image_gen",
+  "actual_model_id": "미반환·미확인",
+  "recorded_at": "2026-11-12T12:23:22.008266+00:00",
+  "mode": "edit / canvas extension request",
+  "prompt": "Use case: identity-preserve. Edit target: the attached existing watercolor illustration of Gildong's father, 1821 by 864 pixels. This is a CANVAS EXTENSION, not a new portrait. Produce a landscape 16:9 image by extending ONLY the TOP of the original scene with roughly 160 additional pixels of matching background (target proportions equivalent to 1821 by 1024). Keep the existing original picture intact below the new top band. Preserve the father's exact face, age, eyebrows, eyes, moustache, beard, headpiece, ivory clothing, pose, size relative to the old scene, original watercolor and ink texture, and the entire existing courtyard. Do not move the man upward or enlarge him. Continue the existing roof, tree foliage and moonlit sky naturally into the new band. The whole headpiece must remain visible with clear background above it, about one tenth of the final image height. Do not crop the bottom or sides to make room. Do not alter the headpiece design. No new person, object, text, label or decorative border. Maintain the gentle original expression, not an older, angrier or more stylized face.",
+  "reference": {
+    "path": "output/assets/father-redesign-2026-11-11/father-close-v2.png",
+    "sha256": "2c957528b430c3a7ec37f8b064f48342812406c0bd3069ac62ad80bc4c6ef0f7"
+  },
+  "original_tool_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-3c81d846-6001-45fb-bb22-a61f3f223016.png",
+  "output": {
+    "path": "output/assets/flow-refresh-2026-11-12/M01-gpt-expanded-original.png",
+    "sha256": "ee1f9d8f6e429ef014e3044b06bd714bc8c1cd3d8f12891ee71f3263cdecdfca",
+    "pixels": [
+      1672,
+      941
+    ]
+  },
+  "rights_review": "이번 호출에서 약관/공개배포 권리 별도 미확인; 기존 참조 이력 유지",
+  "status": "candidate, not applied",
+  "main_visual_review": "관모 전체와 위 배경 여유 확보. 기존 얼굴/옷/포즈/수채 톤이 시각적으로 유지됨. 픽셀 동일 보존이나 실제 UI 통과를 뜻하지 않음."
+}
