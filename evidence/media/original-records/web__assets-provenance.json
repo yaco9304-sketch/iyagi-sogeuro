@@ -1,0 +1,31 @@
+{
+  "hero": {
+    "file": "dist/assets/story-hero.png",
+    "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/efd192ea-90f2-4ae0-978e-166808353f31/home/generated_images/01a17c4b-6f06-7dd0-82ea-cd4994c4aea8/exec-cec1df4a-f839-4f83-9ddf-c8c6b45c08e0.png",
+    "tool": "built-in image_gen",
+    "reference": "../output/ui-mockups/02-literary-journal.png",
+    "prompt": "Use case: ui-mockup asset / illustration-story.\nEdit the supplied reference UI mockup to produce ONLY the standalone large editorial hero illustration needed to rebuild that same page as responsive HTML. Preserve its distinctive beautiful Korean literary-journal watercolor/ink art: a young reader seen from the back, in an earthy rust vest with dark hair, sitting on a large open book; the book's sweeping ivory pages become winding paths through misty Korean mountains, a small village, a river with a boat and distant literary figures, restrained flowers and leaves, charcoal/olive greens with muted terracotta accents, warm ivory #F8F5ED background.\nComposition: landscape 3:2, book and seated reader anchored in lower half, distant story landscapes rising in the right half. The book and scenery must fit fully inside the canvas with soft fading ivory edges; avoid cropping book ends. Art should feel like the same fine ink and gouache illustration as the reference, printed on subtle paper, rich detail and restrained color.\nCrucial: REMOVE ALL typography, Korean and English letters, titles, captions, interface controls, boxes, borders, buttons, UI and logos. No text anywhere, no simulated writing on the book pages. Deliver a complete illustration asset, not a screenshot of a website. The page title and controls will be real HTML positioned separately. Opaque warm ivory background, no transparency needed."
+  },
+  "fullscreen_backgrounds": [
+  {
+    "file": "dist/assets/scene-landscape.png",
+    "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/efd192ea-90f2-4ae0-978e-166808353f31/home/generated_images/01a17c4b-6f06-7dd0-82ea-cd4994c4aea8/exec-2a9a4144-18ea-4da2-812c-cec1602df2ed.png",
+    "tool": "built-in image_gen",
+    "reference": "dist/assets/story-hero.png",
+    "prompt": "Edit the provided illustration into a true edge-to-edge game title-screen BACKGROUND, not a hero illustration or a UI screenshot. Preserve the same Korean literary watercolor/ink style, the same rust-vest young reader with dark ponytail seen from behind, large open book whose pages lead into Korean mountains, misty river, small village, and distant literary figures. Keep the warm ivory, muted olive and rust palette and fine ink/gouache craftsmanship. This must be scenery across the ENTIRE canvas; no plain blank paper border, no rectangular illustration inset, no faded-to-white edges, no vignette, no text or lettering or logos or interface controls. Extend the same world naturally into every edge using soft sky, mist, layered landscapes and foreground botanical forms. Key characters, faces and the open book's central spine must be comfortably inside safe margins, so responsive backgrounds will not cut heads or the book center. Outer edges can contain only expendable scenery. Landscape canvas 16:9, target 1920x1080. Keep the central story scene and book in the middle-right and lower-right, with all important figures inside the central 65 percent of the width and central 70 percent of the height. Leave the left 35 percent visually quiet and light for a large dark Korean title and two mode buttons, but fill it with believable pale sky, distant hills, a riverbank and a few restrained branches; it must remain part of the same full-screen painting, not a blank cream column. Wide cinematic depth, natural composition. Do not crowd the frame with additional characters or symbolic objects. Scene should occupy the frame from top to bottom and left to right."
+  },
+  {
+    "file": "dist/assets/scene-portrait.png",
+    "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/efd192ea-90f2-4ae0-978e-166808353f31/home/generated_images/01a17c4b-6f06-7dd0-82ea-cd4994c4aea8/exec-9e3474a4-86dd-43d8-9731-29d6ec54121e.png",
+    "tool": "built-in image_gen",
+    "reference": "dist/assets/story-hero.png",
+    "prompt": "Edit the provided illustration into a true edge-to-edge game title-screen BACKGROUND, not a hero illustration or a UI screenshot. Preserve the same Korean literary watercolor/ink style, the same rust-vest young reader with dark ponytail seen from behind, large open book whose pages lead into Korean mountains, misty river, small village, and distant literary figures. Keep the warm ivory, muted olive and rust palette and fine ink/gouache craftsmanship. This must be scenery across the ENTIRE canvas; no plain blank paper border, no rectangular illustration inset, no faded-to-white edges, no vignette, no text or lettering or logos or interface controls. Extend the same world naturally into every edge using soft sky, mist, layered landscapes and foreground botanical forms. Key characters, faces and the open book's central spine must be comfortably inside safe margins, so responsive backgrounds will not cut heads or the book center. Outer edges can contain only expendable scenery. Portrait canvas 9:16, target 1080x1920, for a mobile game title screen. Recompose the existing same scene vertically. Put the seated reader, large open book and principal landscape in the middle and lower half, all faces safely at least 18 percent from the left/right edge. The top 35 percent is softly painted bright sky and distant misty peaks with gentle low-contrast detail, offering space for a dark title. The bottom 20 percent is a calm riverbank and paper/foliage textures with no faces, providing space for menu overlays. Important figures and book spine stay in the central 60 percent width, middle 55 percent height. No dominant objects at the very top or bottom. This is a full-screen background that remains an unbroken artwork behind overlaid HTML. No writing, letters, UI or labels."
+  }
+],
+  "font": {
+    "name": "Gowun Batang Bold",
+    "source": "https://github.com/google/fonts/tree/main/ofl/gowunbatang",
+    "license": "SIL Open Font License 1.1",
+    "subset": "Characters used in dist/index.html"
+  }
+}

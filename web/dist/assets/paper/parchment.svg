@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384">
+<filter id="skin"><feTurbulence type="fractalNoise" baseFrequency=".018 .027" numOctaves="4" seed="41" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<path fill="#756c61" opacity=".12" filter="url(#skin)" d="M0 0h384v384H0z"/>
+<filter id="fine"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="11" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<path opacity=".045" filter="url(#fine)" d="M0 0h384v384H0z"/>
+</svg>

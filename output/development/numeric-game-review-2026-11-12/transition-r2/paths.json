@@ -1,0 +1,262 @@
+{
+  "status": "설계 미승인; 제품 테스트 아님",
+  "event_legend": {
+    "F": "수락 전 작별",
+    "D": "전달 완료",
+    "K": "눈에 관한 거절을 듣고 철회"
+  },
+  "paths": [
+    {
+      "id": "p1",
+      "events": [
+        "F"
+      ],
+      "ruby": 1,
+      "eyes": 2,
+      "agreedNights": 0,
+      "deliveries": [],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p2",
+      "events": [
+        "D",
+        "F"
+      ],
+      "ruby": 0,
+      "eyes": 2,
+      "agreedNights": 1,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p2-n1"
+        }
+      ],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p3",
+      "events": [
+        "D",
+        "D",
+        "F"
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 2,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p3-n1"
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 2,
+          "turnId": "p3-n2"
+        }
+      ],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p4",
+      "events": [
+        "D",
+        "K",
+        "F"
+      ],
+      "ruby": 0,
+      "eyes": 2,
+      "agreedNights": 2,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p4-n1"
+        }
+      ],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p5",
+      "events": [
+        "D",
+        "D",
+        "D:matchgirl"
+      ],
+      "ruby": 0,
+      "eyes": 0,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p5-n1"
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 2,
+          "turnId": "p5-n2"
+        },
+        {
+          "gem": "eye",
+          "recipient": "matchgirl",
+          "night": 3,
+          "turnId": "p5-n3"
+        }
+      ],
+      "end_phase": "closure_blind",
+      "closure_actions": [
+        "ask_city_report",
+        "ask_leave_for_egypt"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p6",
+      "events": [
+        "D",
+        "D",
+        "K"
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p6-n1"
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 2,
+          "turnId": "p6-n2"
+        }
+      ],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p7",
+      "events": [
+        "D",
+        "K",
+        "D:matchgirl"
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p7-n1"
+        },
+        {
+          "gem": "eye",
+          "recipient": "matchgirl",
+          "night": 3,
+          "turnId": "p7-n3"
+        }
+      ],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p8",
+      "events": [
+        "D",
+        "K",
+        "D:writer"
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p8-n1"
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 3,
+          "turnId": "p8-n3"
+        }
+      ],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p9",
+      "events": [
+        "D",
+        "K",
+        "K"
+      ],
+      "ruby": 0,
+      "eyes": 2,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1,
+          "turnId": "p9-n1"
+        }
+      ],
+      "end_phase": "closure_sighted",
+      "closure_actions": [
+        "observe_city",
+        "inspect_ornaments"
+      ],
+      "reading_access": "all_passages"
+    }
+  ],
+  "terminal_combinations": 18
+}

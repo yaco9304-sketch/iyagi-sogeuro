@@ -1,0 +1,168 @@
+{
+  "scope": "문서 설계 모델만 계산. 제품 테스트 아님.",
+  "rule": "each night farewell | stay_keep | stay_deliver; refusal then withdrawal commits stay_keep",
+  "terminal_path_count": 15,
+  "paths": [
+    {
+      "actions": [
+        "farewell"
+      ],
+      "ruby": 1,
+      "sapphire_eyes": 2,
+      "agreed_nights": 0,
+      "ending": "farewell"
+    },
+    {
+      "actions": [
+        "stay_keep",
+        "farewell"
+      ],
+      "ruby": 1,
+      "sapphire_eyes": 2,
+      "agreed_nights": 1,
+      "ending": "farewell"
+    },
+    {
+      "actions": [
+        "stay_keep",
+        "stay_keep",
+        "farewell"
+      ],
+      "ruby": 1,
+      "sapphire_eyes": 2,
+      "agreed_nights": 2,
+      "ending": "farewell"
+    },
+    {
+      "actions": [
+        "stay_keep",
+        "stay_keep",
+        "stay_keep"
+      ],
+      "ruby": 1,
+      "sapphire_eyes": 2,
+      "agreed_nights": 3,
+      "ending": "three_nights_end"
+    },
+    {
+      "actions": [
+        "stay_keep",
+        "stay_keep",
+        "stay_deliver"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 2,
+      "agreed_nights": 3,
+      "ending": "three_nights_end"
+    },
+    {
+      "actions": [
+        "stay_keep",
+        "stay_deliver",
+        "farewell"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 2,
+      "agreed_nights": 2,
+      "ending": "farewell"
+    },
+    {
+      "actions": [
+        "stay_keep",
+        "stay_deliver",
+        "stay_keep"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 2,
+      "agreed_nights": 3,
+      "ending": "three_nights_end"
+    },
+    {
+      "actions": [
+        "stay_keep",
+        "stay_deliver",
+        "stay_deliver"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 1,
+      "agreed_nights": 3,
+      "ending": "three_nights_end"
+    },
+    {
+      "actions": [
+        "stay_deliver",
+        "farewell"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 2,
+      "agreed_nights": 1,
+      "ending": "farewell"
+    },
+    {
+      "actions": [
+        "stay_deliver",
+        "stay_keep",
+        "farewell"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 2,
+      "agreed_nights": 2,
+      "ending": "farewell"
+    },
+    {
+      "actions": [
+        "stay_deliver",
+        "stay_keep",
+        "stay_keep"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 2,
+      "agreed_nights": 3,
+      "ending": "three_nights_end"
+    },
+    {
+      "actions": [
+        "stay_deliver",
+        "stay_keep",
+        "stay_deliver"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 1,
+      "agreed_nights": 3,
+      "ending": "three_nights_end"
+    },
+    {
+      "actions": [
+        "stay_deliver",
+        "stay_deliver",
+        "farewell"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 1,
+      "agreed_nights": 2,
+      "ending": "farewell"
+    },
+    {
+      "actions": [
+        "stay_deliver",
+        "stay_deliver",
+        "stay_keep"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 1,
+      "agreed_nights": 3,
+      "ending": "three_nights_end"
+    },
+    {
+      "actions": [
+        "stay_deliver",
+        "stay_deliver",
+        "stay_deliver"
+      ],
+      "ruby": 0,
+      "sapphire_eyes": 0,
+      "agreed_nights": 3,
+      "ending": "cannot_see"
+    }
+  ]
+}

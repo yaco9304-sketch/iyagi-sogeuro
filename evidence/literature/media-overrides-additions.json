@@ -1,0 +1,58 @@
+{
+  "evidence/literature/tosaeng-scan.pdf": {
+    "category": "download",
+    "source_url": "https://commons.wikimedia.org/w/index.php?title=File:CNTS-00047982738_兎生傳.pdf&oldid=1081086617",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/CNTS-00047982738_%E5%85%8E%E7%94%9F%E5%82%B3.pdf",
+    "copyright": "원전 및 기계적 스캔 Public Domain, Commons PD-South Korea/PD-scan 표시",
+    "license": "Public Domain",
+    "tool": "curl",
+    "usage": "원문 발췌 직접 전사 및 검수 증빙. 제품 배경이나 삽화로 사용하지 않음",
+    "evidence": [
+      "evidence/literature/tosaeng-scan-license.html"
+    ],
+    "checked_at": "2026-10-30",
+    "sha256": "593d6d40201fb391d5e126ad91bd3835f847a5fa5ee01abc47f6a5b78086fd16"
+  },
+  "evidence/literature/tosaeng-pages/pdf-23-printed-22.png": {
+    "category": "derived",
+    "source_url": "https://commons.wikimedia.org/w/index.php?title=File:CNTS-00047982738_兎生傳.pdf&oldid=1081086617",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/CNTS-00047982738_%E5%85%8E%E7%94%9F%E5%82%B3.pdf",
+    "copyright": "원전 및 기계적 스캔 Public Domain, Commons PD-South Korea/PD-scan 표시",
+    "license": "Public Domain",
+    "tool": "Poppler pdftoppm 원본 PDF 페이지 렌더",
+    "usage": "원문 발췌 직접 전사 및 검수 증빙. 제품 배경이나 삽화로 사용하지 않음",
+    "evidence": [
+      "evidence/literature/tosaeng-scan-license.html"
+    ],
+    "checked_at": "2026-10-30",
+    "sha256": "216942a915507850f4bd876b5fd314d3a1a47354d9053db636764b61ba960575"
+  },
+  "evidence/literature/tosaeng-pages/pdf-32-printed-31.png": {
+    "category": "derived",
+    "source_url": "https://commons.wikimedia.org/w/index.php?title=File:CNTS-00047982738_兎生傳.pdf&oldid=1081086617",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/CNTS-00047982738_%E5%85%8E%E7%94%9F%E5%82%B3.pdf",
+    "copyright": "원전 및 기계적 스캔 Public Domain, Commons PD-South Korea/PD-scan 표시",
+    "license": "Public Domain",
+    "tool": "Poppler pdftoppm 원본 PDF 페이지 렌더",
+    "usage": "원문 발췌 직접 전사 및 검수 증빙. 제품 배경이나 삽화로 사용하지 않음",
+    "evidence": [
+      "evidence/literature/tosaeng-scan-license.html"
+    ],
+    "checked_at": "2026-10-30",
+    "sha256": "f37c5de95a59659c2442adad917852e34f58186388d5ec7b64a5083005b0b969"
+  },
+  "evidence/literature/tosaeng-pages/pdf-27-printed-26.png": {
+    "category": "derived",
+    "source_url": "https://commons.wikimedia.org/w/index.php?title=File:CNTS-00047982738_兎生傳.pdf&oldid=1081086617",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/CNTS-00047982738_%E5%85%8E%E7%94%9F%E5%82%B3.pdf",
+    "copyright": "원전 및 기계적 스캔 Public Domain, Commons PD-South Korea/PD-scan 표시",
+    "license": "Public Domain",
+    "tool": "Poppler pdftoppm 원본 PDF 페이지 렌더",
+    "usage": "원문 발췌 직접 전사 및 검수 증빙. 제품 배경이나 삽화로 사용하지 않음",
+    "evidence": [
+      "evidence/literature/tosaeng-scan-license.html"
+    ],
+    "checked_at": "2026-10-30",
+    "sha256": "aa5812e8020aa7e52d5c66d03af92af430623974f553293257078e8c5b14bf62"
+  }
+}

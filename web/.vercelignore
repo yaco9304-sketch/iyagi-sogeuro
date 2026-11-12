@@ -1,0 +1,11 @@
+**
+!dist
+!dist/**
+!server
+!server/**
+!api
+!api/**
+!server.js
+!package.json
+!package-lock.json
+!vercel.json

@@ -1,0 +1,16 @@
+{
+  "scripts": {
+    "honggildong-v3": "gildong-conversation-v3#7e3980f8",
+    "happy-prince-v1": "prince-conversation-v2#aec51b80",
+    "everlasting-shirt-v1": "changnam-conversation-v2#90e87115",
+    "emperor-clothes-v1": "minister-conversation-v2#baaac98c",
+    "tokki-palace": "tokki-palace-experience-v4#17536bab"
+  },
+  "episodes": {
+    "palace-draft-v4": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+    "honggildong-v3": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+    "happy-prince-v1": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+    "everlasting-shirt-v1": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+    "emperor-clothes-v1": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d"
+  }
+}

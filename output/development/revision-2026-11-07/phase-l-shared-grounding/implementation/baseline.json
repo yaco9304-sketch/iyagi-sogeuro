@@ -1,0 +1,97 @@
+{
+  "definitions": {
+    "gildong-dialogue-v1": "gildong-conversation-v3#7e3980f8",
+    "prince-dialogue-v1": "prince-conversation-v2#aec51b80",
+    "changnam-dialogue-v1": "changnam-conversation-v2#90e87115",
+    "minister-dialogue-v1": "minister-conversation-v2#baaac98c",
+    "tokki-court-dialogue-v1": "tokki-court-class-v1#48d5f94f",
+    "king-perspective-dialogue-v1": "king-perspective-v1#bc6a5fd5",
+    "father-perspective-dialogue-v1": "father-perspective-v1#14c6f95d",
+    "mother-perspective-dialogue-v1": "mother-perspective-v1#65f4d454",
+    "shirt-teacher-perspective-dialogue-v1": "teacher-perspective-v1#c1f18623",
+    "shirt-mother-perspective-dialogue-v1": "shirt-mother-perspective-v1#8ff15280",
+    "emperor-king-perspective-dialogue-v1": "emperor-perspective-v1#7e9280d2",
+    "emperor-parent-perspective-dialogue-v1": "parent-perspective-v1#0c904c7e",
+    "seamstress-dialogue-v1": "seamstress-conversation-v1#6be2d56d",
+    "shirt-friend-dialogue-v1": "shirt-friend-conversation-v1#026cf949",
+    "father-perspective-dialogue-v2": "father-perspective-v2#6d6aff4d",
+    "emperor-king-perspective-dialogue-v2": "emperor-perspective-v2#aba1166e",
+    "father-perspective-dialogue-v3": "father-perspective-v3#977af19a",
+    "shirt-friend-dialogue-v2": "shirt-friend-conversation-v2#c5a42e00",
+    "brother-grounded-dialogue-v1": "brother-grounded-conversation-v1#67aee7f0",
+    "mayor-grounded-dialogue-v1": "mayor-grounded-conversation-v1#0c5ad524",
+    "tokki-court-dialogue-v2": "tokki-court-class-v2#4dc2031f",
+    "mayor-grounded-dialogue-v2": "mayor-grounded-conversation-v2#4a69f6c9"
+  },
+  "works": {
+    "king-perspective-v1": "king-perspective-v1#bc6a5fd5",
+    "gildong-conversation-v3": "gildong-conversation-v3#7e3980f8",
+    "father-perspective-v3": "father-perspective-v3#977af19a",
+    "mother-perspective-v1": "mother-perspective-v1#65f4d454",
+    "brother-grounded-conversation-v1": "brother-grounded-conversation-v1#67aee7f0",
+    "prince-conversation-v2": "prince-conversation-v2#aec51b80",
+    "seamstress-conversation-v1": "seamstress-conversation-v1#6be2d56d",
+    "mayor-grounded-conversation-v2": "mayor-grounded-conversation-v2#4a69f6c9",
+    "changnam-conversation-v2": "changnam-conversation-v2#90e87115",
+    "shirt-friend-conversation-v2": "shirt-friend-conversation-v2#c5a42e00",
+    "teacher-perspective-v1": "teacher-perspective-v1#c1f18623",
+    "shirt-mother-perspective-v1": "shirt-mother-perspective-v1#8ff15280",
+    "minister-conversation-v2": "minister-conversation-v2#baaac98c",
+    "emperor-perspective-v2": "emperor-perspective-v2#aba1166e",
+    "parent-perspective-v1": "parent-perspective-v1#0c904c7e"
+  },
+  "episodes": {
+    "palace-draft-v4": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+    "honggildong-v3": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+    "happy-prince-v1": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+    "everlasting-shirt-v1": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+    "emperor-clothes-v1": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d"
+  },
+  "catalogue": [
+    {
+      "id": "palace-draft-v4",
+      "roles": [
+        "rabbit",
+        "turtle",
+        "king",
+        "minister"
+      ]
+    },
+    {
+      "id": "honggildong-v3",
+      "roles": [
+        "gildong",
+        "father",
+        "mother",
+        "brother"
+      ]
+    },
+    {
+      "id": "happy-prince-v1",
+      "roles": [
+        "prince-statue",
+        "prince-mother",
+        "prince-swallow",
+        "prince-mayor"
+      ]
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "roles": [
+        "shirt-changnam",
+        "shirt-friend",
+        "shirt-teacher",
+        "shirt-mother"
+      ]
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "roles": [
+        "emperor-minister",
+        "emperor-king",
+        "emperor-child",
+        "emperor-parent"
+      ]
+    }
+  ]
+}

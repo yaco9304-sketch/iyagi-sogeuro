@@ -1,0 +1,51 @@
+{
+  "recorded_on": "2026-11-12",
+  "reader": "Cursor",
+  "scope": "Fable R2 review.md 5절이 지목한 두 요약만 재확인. report.md와 sources.json은 수정하지 않음.",
+  "id_mapping": {
+    "incorrect_id": "GS-WILDE-POORGHORDAN-2022",
+    "correct_id": "GS-WILDE-POORGHORBAN-2022",
+    "central_status": "library.json이 올바른 ID를 쓰고 previous_ids에 오타 ID를 넣음. 이번 작업에서 중앙 파일은 수정하지 않음.",
+    "central_paths_not_modified": [
+      "output/references/library.json",
+      "output/references/참고문헌.md",
+      "output/references/references.bib"
+    ]
+  },
+  "checks": [
+    {
+      "author": "Younes Poorghorban",
+      "url": "https://sciendo.com/pdf/10.2478/pjes-2022-0003",
+      "doi": "10.2478/pjes-2022-0003",
+      "accessed_on": "2026-11-12",
+      "access": "이번 세션에 PDF를 받아 해당 쪽을 읽음.",
+      "section": "번호 절 없음. 러닝헤더 THE COMMODIFIED HAPPINESS. The Happy Prince 문단이 나이팅게일 문단으로 넘어가기 직전.",
+      "printed_page": 58,
+      "page_basis": "PDF 해당 면 하단 숫자 58. 파일 첫 면 숫자는 51.",
+      "paper_sentence_kind": "저자 서술. 직전 와일드 인용 밖.",
+      "quote": "The body of the Prince is melted and replaced by the statue of the mayor",
+      "quote_word_count": 15,
+      "prior_survey_wording": "동상이 녹여져 시장의 동상으로 바뀐다. sources.json direct에 포함.",
+      "prior_survey_kind": "조사자 요약. 저자 문장을 원작 확정 결말처럼 적음.",
+      "happy_prince_lines": "965-974",
+      "difference": "원작은 동상을 녹인 뒤 회의에서 시장의 동상을 제안하고, 시의원들이 다투다 아직 결말이 나지 않는다. 시장의 동상이 세워졌다고 말하지 않는다."
+    },
+    {
+      "author": "Yiğit Sümbül",
+      "url": "https://dergipark.org.tr/en/download/article-file/411609",
+      "accessed_on": "2026-11-12",
+      "access": "이번 세션에 DergiPark PDF를 받아 해당 쪽을 읽음.",
+      "section": "3. Wilde’s “The Happy Prince” at a Marxist glance",
+      "printed_page": 166,
+      "page_basis": "PDF 6면 하단 숫자 166. 학술지 표기 범위는 161-168.",
+      "paper_sentence_kind": "저자 풀이. 따옴표로 된 와일드 인용이 아님.",
+      "quote": "can the Swallow feel the warmth in his heart",
+      "quote_word_count": 9,
+      "quote_context_not_counted": "Only when he helps the poor mother and her ill son, ... and accept staying in the city for a little more.",
+      "prior_survey_wording": "마음에서 따뜻함을 느낀다. sources.json은 마음속 따뜻함.",
+      "prior_survey_kind": "조사자 요약. 저자의 heart 풀이를 따라간 말.",
+      "happy_prince_lines": "683-691",
+      "difference": "제비의 말은 I feel quite warm now, although it is so cold. heart는 없다. 따뜻함의 자리를 원작이 정하지 않는다."
+    }
+  ]
+}

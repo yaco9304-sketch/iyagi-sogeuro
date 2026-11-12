@@ -1,0 +1,130 @@
+{
+  "recorded_at": "2026-10-31T04:19:20.083373+00:00",
+  "authorization": "사용자: 파일 이름 변경하고, 불필요한건 다 지워.",
+  "scope": "images 폴더의 직전 시각 검토 후보22개",
+  "renamed": [
+    {
+      "role": "rabbit",
+      "from": "images/Rabbit_character_portrait_illust…_a21a0111.jpg",
+      "to": "images/토끼전_토끼.jpg",
+      "sha256": "0d6d232051c5eedbb3aec884b79c0cf9c6006b9f44e7283de4bdf0f2852ed5df"
+    },
+    {
+      "role": "king",
+      "from": "images/Portrait_of_Dragon_King_92b7835a.jpg",
+      "to": "images/토끼전_용왕.jpg",
+      "sha256": "f4d23fd7290200a8d0d66fe81fec792e0780e99463fa2a0ebef2141a07424e4d"
+    },
+    {
+      "role": "minister",
+      "from": "images/Fish_court_minister_portrait_eaf4f036.jpg",
+      "to": "images/토끼전_대신.jpg",
+      "sha256": "fc4dbd1785efd3de444f17fd9ec0f374069472e753a6442ef87ed56ee00b9972"
+    },
+    {
+      "role": "palace",
+      "from": "images/Create_underwater_palace_illustr…_6ba59beb.jpg",
+      "to": "images/토끼전_용궁.jpg",
+      "sha256": "b3379755e0ca5d5dd6765c05aeeceb6808921895a5cafe48413cabed4e1a8921"
+    },
+    {
+      "role": "gildong",
+      "from": "images/Boy_character_portrait_illustration_b84c6149.jpg",
+      "to": "images/홍길동전_길동.jpg",
+      "sha256": "e7b7a189b40e0839bb46d4b1551313a76c683df82bbd32ef507fc57d0dcb633c"
+    },
+    {
+      "role": "father",
+      "from": "images/Portrait_of_man_for_book_f20554a8.jpg",
+      "to": "images/홍길동전_아버지.jpg",
+      "sha256": "2f1c41633ed7f849aca87289ec91eefd843f262e10d12a1b5fbaefade31f853f"
+    },
+    {
+      "role": "mother",
+      "from": "images/Woman_portrait_illustration_0a25c9d5.jpg",
+      "to": "images/홍길동전_어머니.jpg",
+      "sha256": "12ab1bb10fbc5c07176314440f17436fe54ff9afb16197dcdfc0be0186508f95"
+    },
+    {
+      "role": "brother",
+      "from": "images/Man_wearing_traditional_robe_por…_ca0ad5ec.jpg",
+      "to": "images/홍길동전_형.jpg",
+      "sha256": "5835ca207eac11da046a885d59224a7dd205960f9501a50d8228af22c012df65"
+    },
+    {
+      "role": "house",
+      "from": "images/Hanok_courtyard_illustration_design_6c37a7f0.jpg",
+      "to": "images/홍길동전_집.jpg",
+      "sha256": "e749fa70184a894ba44000ed3d19ff16dea075cf0de2383c228d4e957a9f154d"
+    }
+  ],
+  "trashed": [
+    {
+      "from": "images/Boy_character_portrait_illustration_b84c6149 copy.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Boy_character_portrait_illustration_b84c6149 copy.jpg",
+      "sha256": "e7b7a189b40e0839bb46d4b1551313a76c683df82bbd32ef507fc57d0dcb633c"
+    },
+    {
+      "from": "images/Boy_portrait_for_folktale_app_ee290b8c.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Boy_portrait_for_folktale_app_ee290b8c.jpg",
+      "sha256": "861f953ded5c474a3cc5f5c018fe9a34564f80ebda5797c1ed70df3ba88419fa"
+    },
+    {
+      "from": "images/Create_Korean_household_illustra…_87f96760.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Create_Korean_household_illustra…_87f96760.jpg",
+      "sha256": "9c2f88444af4e849bbefe5bce96023010c1822ff6e033d4398f2e678a051c277"
+    },
+    {
+      "from": "images/Create_softshell_turtle_portrait_10d49acc.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Create_softshell_turtle_portrait_10d49acc.jpg",
+      "sha256": "77bd7cc65f6b02ee086b79dedcc846b81fac097d577e6a703eeb72c41aa991aa"
+    },
+    {
+      "from": "images/Dragon_King_portrait_illustration_622c0161.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Dragon_King_portrait_illustration_622c0161.jpg",
+      "sha256": "dcf18f6f7522d87f412de84de0e357459ffaca5bb94158bd7d1033726155e860"
+    },
+    {
+      "from": "images/Fish_court_minister_portrait_3efea4f4.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Fish_court_minister_portrait_3efea4f4.jpg",
+      "sha256": "0de645d76d76176941d8968fbdb33eba3a7dee4f68c152f991826736442ab407"
+    },
+    {
+      "from": "images/Illustrating_underwater_Dragon_K…_4412cea2.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Illustrating_underwater_Dragon_K…_4412cea2.jpg",
+      "sha256": "fbf1dc5cd8c6c255088ae0a85cc3a4222c203d08b45d47d329783159f4cbbb14"
+    },
+    {
+      "from": "images/Portrait_of_man_for_book_bccd87d4.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Portrait_of_man_for_book_bccd87d4.jpg",
+      "sha256": "6e7f051f2515e822ed91f1cdb1004b8f402bd6bbbbce30cf8102d66790e47324"
+    },
+    {
+      "from": "images/Portrait_of_woman_08c552d4.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Portrait_of_woman_08c552d4.jpg",
+      "sha256": "abfb3ec3649b63d420fd8bd970b70ec6f95ab14f5df47b73af9cc3c59989752b"
+    },
+    {
+      "from": "images/Portrait_of_young_man_ee44945c.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Portrait_of_young_man_ee44945c.jpg",
+      "sha256": "706d9c7d31a5fafc86b4ef9ea8c324310423b08416cf69a6d170023dc0067848"
+    },
+    {
+      "from": "images/Rabbit_character_portrait_illust…_a21a0111 copy.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Rabbit_character_portrait_illust…_a21a0111 copy.jpg",
+      "sha256": "0d6d232051c5eedbb3aec884b79c0cf9c6006b9f44e7283de4bdf0f2852ed5df"
+    },
+    {
+      "from": "images/Rabbit_portrait_for_children's_app_4fdd5049.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Rabbit_portrait_for_children's_app_4fdd5049.jpg",
+      "sha256": "020b3edd6ccd9b11573e7c1f6415ae5bbe94f1ef9a449a91e560bfb9c6ea26fc"
+    },
+    {
+      "from": "images/Turtle_portrait_illustration_85816885.jpg",
+      "to": "/Users/yaco/.Trash/iyagi-images-20261031T131920186502/Turtle_portrait_illustration_85816885.jpg",
+      "sha256": "7eaf56496f31be87f4a6e9bb3a36bc6dda99136f88224e6d768bf9b395918ed2"
+    }
+  ],
+  "status": "complete",
+  "hash_verification": "all22 unchanged"
+}

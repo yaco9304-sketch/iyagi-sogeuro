@@ -1,0 +1,416 @@
+body.in-story:has(.experience.tokki-experience)::before { background: var(--book-paper); background-image: var(--book-texture); }
+.experience.tokki-experience > .book-spread { width: min(1080px,100%); background: transparent; box-shadow: none; padding: 4px 20px; }
+.experience.tokki-experience > .book-spread::before { display: none; }
+.tokki-experience .palace-sheet { max-width: 1080px; margin: auto; color: var(--book-ink); font-family: var(--book-reading-font); font-size: calc(18px * var(--read-scale)); line-height: var(--reader-line-height, 1.65); }
+.palace-status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--book-line); padding: 8px 0; font-size: calc(14px * var(--read-scale)); }
+.palace-layout { display: grid; grid-template-columns: minmax(200px,.85fr) minmax(0,1.2fr); align-items: center; gap: clamp(22px,4vw,60px); }
+.palace-figure { margin: 0; min-width: 0; text-align: start; }
+.palace-figure img { display: block; width: 100%; height: min(43vh,360px); object-fit: contain; mix-blend-mode: multiply; }
+.palace-figure figcaption { font-size: calc(15px * var(--read-scale)); padding: 10px; border-top: 1px solid var(--book-line); }
+.palace-copy { min-width: 0; padding: 9px 0; }
+.palace-sheet h1 { font-size: calc(clamp(23px,2.3vw,32px) * var(--read-scale)); line-height: 1.4; margin: 8px 0 18px; word-break: keep-all; overflow-wrap: anywhere; }
+.palace-kicker { color: var(--book-accent); font-size: calc(13px * var(--read-scale)); margin: 0; }
+.palace-dialogue { margin: 0 0 16px; white-space: pre-line; }
+.palace-rule { padding-left: 14px; border-left: 2px solid var(--book-line); font-size: calc(15px * var(--read-scale)); }
+.palace-caption { display: block; margin-top: 12px; font-size: calc(13px * var(--read-scale)); }
+.palace-choices fieldset { border: 0; padding: 0; margin: 0; }
+.palace-choices legend { font-size: calc(14px * var(--read-scale)); margin-bottom: 6px; }
+.palace-choices label { display: flex; align-items: flex-start; gap: 10px; min-height: 46px; padding: 9px 4px; border-bottom: 1px solid var(--book-line); cursor: pointer; }
+.palace-choices label:has(:checked) { border-bottom-color: var(--book-accent); color: var(--book-accent); font-weight: 700; }
+.palace-choices input { flex: 0 0 auto; accent-color: var(--book-accent); width: 18px; height: 18px; margin: .3em 0 0; }
+.palace-speech { font-size: calc(15px * var(--read-scale)); min-height: 2.6em; margin: 10px 0; }
+.palace-sheet .story-button { margin: 4px 10px 4px 0; font-size: calc(15px * var(--read-scale)); }
+.palace-sheet .story-button:disabled { opacity: .55; cursor: default; }
+.palace-tools { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0; border-top: 1px solid var(--book-line); font-size: calc(14px * var(--read-scale)); }
+.palace-tools > details { flex: 1 1 220px; padding: 0; border: 0; margin-top: 4px; }
+.palace-sheet details { margin-top: 12px; }
+.palace-sheet summary { cursor: pointer; min-height: 36px; padding: 5px 0; }
+.palace-memory li { margin-bottom: 16px; }
+.palace-memory li p { margin: 4px 0; }
+.palace-original { max-width: 700px; margin: 24px auto; }
+.palace-original blockquote { margin: 18px 0; padding: 12px 20px; border-left: 2px solid var(--book-accent); }
+.palace-original cite { display: block; font-size: calc(13px * var(--read-scale)); font-style: normal; margin-top: 6px; }
+.palace-turns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.palace-original textarea { width: 100%; margin-top: 10px; padding: 12px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--book-line); resize: vertical; }
+.palace-sheet :focus-visible { outline: 2px solid var(--book-accent); outline-offset: 4px; }
+html[data-contrast="contrast"] .palace-figure img { mix-blend-mode: normal; }
+html[data-contrast="contrast"] .palace-sheet { background: white; color: black; }
+html[data-spacing="wide"] .palace-sheet { line-height: 1.95; }
+@media (max-width: 700px) {
+  .solo-book-details .chapter-actions:has([data-action="watch-tokki-recap"]) { justify-content: space-between; gap: 8px; }
+  .solo-book-details .chapter-actions:has([data-action="watch-tokki-recap"]) .primary { width: auto; padding-inline: 8px; font-size: calc(15px * var(--read-scale)); }
+  .experience.tokki-experience .book-spread { padding: 4px 0; }
+  .palace-layout { grid-template-columns: 1fr; gap: 0; }
+  .palace-figure { display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 10px; }
+  .palace-figure img { width: 90px; height: 95px; flex-shrink: 0; }
+  .palace-figure figcaption { border-top: 0; padding: 0; font-size: calc(13px * var(--read-scale)); }
+  .palace-copy { padding: 14px 0 8px; }
+  .palace-sheet h1 { margin-bottom: 12px; }
+  .palace-dialogue { min-height: 0; margin-bottom: 12px; }
+  .palace-choices label { padding-block: 7px; }
+  .palace-sheet { overflow-wrap: anywhere; }
+  .palace-status { font-size: calc(12px * var(--read-scale)); }
+}
+.palace-topics { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 16px; }
+.palace-topics .story-button { background: transparent; color: inherit; padding: 6px 2px; border-radius: 0; border-bottom: 2px solid transparent; margin: 0; }
+.palace-topics [aria-pressed="true"] { border-bottom-color: var(--book-accent); font-weight: 700; }
+.palace-original .palace-source-text p { margin: 12px 0; }
+/* The passage context shown once when a comparison opens mid-passage: marked apart from the excerpt itself. */
+.palace-source-text .palace-source-context, .palace-source-text .palace-source-lead { color: var(--book-muted); padding-left: 12px; border-left: 2px solid var(--book-line); }
+.palace-source-context small, .palace-source-lead small { display: block; font-size: calc(13px * var(--read-scale)); font-weight: 700; color: var(--book-accent); }
+html[data-contrast="contrast"] .palace-source-text .palace-source-context, html[data-contrast="contrast"] .palace-source-text .palace-source-lead { color: black; border-left-color: black; }
+.palace-original .palace-source-text blockquote { margin: 12px 0; padding-block: 6px; }
+.palace-reflection > label { display: block; font-size: calc(14px * var(--read-scale)); margin-top: 8px; }
+.palace-reflection textarea { min-height: 76px; }
+.palace-reflection > details { padding: 0; margin-top: 4px; }
+.palace-reflection .palace-turns { margin-top: 12px; }
+.palace-reread .story-button { min-height: 44px; margin: 0; padding: 6px 0; background: transparent; color: var(--book-accent); text-decoration: underline; text-underline-offset: 4px; }
+.palace-tools > .story-button { font-weight: 400; background: transparent; color: var(--book-accent); padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 701px) {
+  .palace-tools > details { flex-basis: 150px; }
+}
+.palace-reflection-tools { display: flex; flex-wrap: wrap; gap: 0 24px; border-top: 1px solid var(--book-line); margin-top: 12px; }
+.palace-reflection-tools > details { flex: 1 1 220px; margin: 0; padding: 0; font-size: calc(15px * var(--read-scale)); }
+.palace-reflection-tools > details[open] { flex-basis: 100%; }
+.palace-reflection-tools summary { min-height: 44px; }
+.palace-reflection { margin-block: 8px; }
+@media (max-width: 700px) { .palace-reflection-tools > details { flex-basis: 100%; } }
+
+.palace-reflection { max-width: 1020px; }
+.palace-compare-workspace { display: flex; flex-direction: column; min-height: 12rem; flex: 1 1 auto; }
+.palace-compare-grid { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; flex: 1 1 auto; }
+.palace-compare-grid > [data-comparison-panel] { min-width: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 12px 12px 12px 4px; scroll-padding-block: 16px; }
+.palace-compare-grid > [data-comparison-panel] > :is(section, details) { max-width: 42rem; margin-inline: auto; }
+.palace-compare-grid > [data-comparison-panel]:focus-visible { outline-offset: -3px; }
+.palace-compare-switch { display: flex; flex-shrink: 0; gap: 8px 20px; border-bottom: 1px solid var(--book-line); }
+.palace-compare-switch .story-button { flex: 0 1 auto; display: flex; flex-direction: column; align-items: start; justify-content: center; min-height: 48px; margin: 0; padding: 6px 4px; border: 0; border-bottom: 2px solid transparent; color: var(--book-ink); background: transparent; text-align: start; text-decoration: none; }
+.palace-compare-switch .story-button small { display: block; max-width: 24em; font-size: calc(12px * var(--read-scale)); line-height: 1.5; font-weight: 400; color: var(--book-muted); }
+.palace-compare-switch .story-button[aria-pressed="true"] { border-bottom-color: var(--book-accent); color: var(--book-accent); font-weight: 700; }
+[data-comparison-current="source"] > :not([data-comparison-panel="source"]),
+[data-comparison-current="experience"] > :not([data-comparison-panel="experience"]),
+[data-comparison-current="friends"] > :not([data-comparison-panel="friends"]) { display: none; }
+.palace-retry-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
+.palace-retry-grid h3 { font-size: inherit; color: var(--book-accent); margin: 12px 0 8px; }
+.palace-retry-grid section { min-width: 0; }
+.palace-retry-grid p { margin: 8px 0; }
+.palace-retry-response { white-space: pre-wrap; overflow-wrap: anywhere; }
+.palace-retry-comparison > .palace-kicker { margin-top: 8px; }
+.palace-compare-grid h2 { font-size: calc(14px * var(--read-scale)); line-height: 1.5; margin: 0; color: var(--book-accent); }
+.palace-comparison { padding: 0; }
+.palace-comparison p { margin: 12px 0; }
+.palace-source-summary { padding: 0; border: 0; }
+@media (max-width: 700px) {
+  .palace-compare-switch { gap: 8px; }
+  .palace-retry-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (min-width: 1100px) and (min-height: 850px) {
+  .palace-compare-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .palace-compare-grid > [data-comparison-panel="source"] { display: block; }
+  .palace-compare-grid[data-comparison-current="source"] > [data-comparison-panel="experience"] { display: block; }
+  .palace-compare-grid > :not([data-comparison-panel="source"]) { border-left: 1px solid var(--book-line); padding-left: 24px; }
+}
+/* The book receives the remaining viewport. Reading scrolls, the next action stays in the page flow. */
+.experience:has(.palace-reflection) { height: calc(min(100svh, var(--comparison-viewport-height, 100svh)) - 72px); }
+/* On a wide window the settings button sits left of the text column, so the comparison may use the height kept for it. */
+@media (min-width: 1000px) {
+  body.in-story .experience:has(.palace-reflection) { height: calc(min(100svh, var(--comparison-viewport-height, 100svh)) - 8px); padding-bottom: 8px; }
+}
+/* The passage opens as soon as the pane does: labels are tight, and a long production note folds when the window is short. */
+.palace-compare-grid > [data-comparison-panel] { padding-top: 8px; }
+.palace-compare-grid .palace-source-text > .palace-kicker { margin-block: 2px 4px; }
+.palace-compare-grid .palace-source-text p, .palace-compare-grid .palace-source-text blockquote { margin-block: 8px; }
+.palace-source-text details.palace-context-fold { margin-block: 8px; padding: 0 0 0 12px; border-bottom: 0; }
+.palace-context-fold > summary { display: block; min-height: 0; list-style: none; cursor: default; }
+.palace-context-fold > summary::-webkit-details-marker { display: none; }
+@media (min-width: 701px) {
+  .palace-compare-switch .story-button { min-width: 0; }
+  .palace-compare-switch .story-button small { max-width: min(34em, 42vw); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+.experience:has(.palace-reflection) > .book-spread,
+.experience .book-copy:has(.palace-reflection),
+.palace-sheet:has(.palace-reflection),
+.palace-reflection { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.experience:has(.palace-reflection) > .book-spread { flex-shrink: 1; }
+.palace-sheet:has(.palace-reflection) { width: 100%; }
+.palace-reflection { width: 100%; }
+.palace-reflection > :not(.palace-compare-workspace) { flex-shrink: 0; }
+.palace-reflection .experience-finish { padding-block: 8px; }
+.palace-reflection .palace-topics { margin-block: 0 8px; }
+.palace-reflection > h1 { margin-block: 4px 12px; }
+.palace-reflection .palace-reflection-tools { margin-top: 4px; }
+.class-writing-disclosure { flex-shrink: 0; border-top: 1px solid var(--book-line); margin-top: 8px; padding-block: 0; font-size: calc(14px * var(--read-scale)); }
+.class-writing-disclosure > summary { min-height: 48px; }
+.palace-compare-grid .dialogue-peer-moments { margin-top: 0; }
+/* The reading window edge is drawn, so a passage cut by it reads as "scroll for more", not as the end. */
+.palace-compare-grid { border-bottom: 1px solid var(--book-line); }
+/* Page turns stay at the bottom of a reading window tall enough to spare them, instead of hiding below its fold.
+   A short window keeps every line for the passage and leaves the turns in the flow. */
+.palace-compare-grid > [data-comparison-panel] { container-type: size; }
+@container (min-height: 480px) {
+  .palace-turns { position: sticky; bottom: -12px; z-index: 1; margin-top: 12px; padding-block: 8px 20px; background: var(--book-paper); border-top: 1px solid var(--book-line); }
+}
+@container (max-height: 440px) {
+  .palace-context-fold > summary { cursor: pointer; }
+  .palace-context-fold:not([open]) > summary > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .palace-context-fold > summary > small::after { content: ' · 눌러서 모두 읽기'; font-weight: 400; }
+  .palace-context-fold[open] > summary > small::after { content: ' · 눌러서 접기'; }
+}
+/* A short or enlarged-text window keeps several lines of the passage visible. The book scrolls as a whole instead of
+   squeezing the reading window to a slit; ancestors may grow past the viewport rather than overlap what follows. */
+@media (min-height: 501px) {
+  .experience:has(.palace-reflection) > .book-spread, .experience .book-copy:has(.palace-reflection), .palace-sheet:has(.palace-reflection), .palace-reflection { min-height: auto; }
+  .palace-compare-workspace { min-height: calc(13rem * var(--read-scale, 1)); }
+}
+@media (max-height: 500px) {
+  .experience:has(.palace-reflection) > .book-spread { flex-shrink: 0; }
+  .palace-compare-workspace { flex: none; height: 18rem; }
+}
+.palace-illustrated { max-width: 1020px; margin-block: 16px; }
+.palace-scene-spread { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); gap: clamp(24px,3vw,44px); align-items: center; }
+.palace-scene-art { margin: 0; min-width: 0; }
+.palace-scene-art img { display: block; width: 100%; height: auto; max-height: 48vh; object-fit: contain; }
+.palace-scene-copy { min-width: 0; }
+.palace-scene-copy > p:first-child, .palace-scene-copy .palace-source-text > p:first-child { margin-top: 0; }
+.palace-source h2 { font-size: calc(16px * var(--read-scale)); margin: 18px 0 8px; }
+.palace-source ul { padding-left: 20px; }
+@media (max-width: 700px) {
+  .palace-illustrated { margin-block: 12px; }
+  .palace-scene-spread { grid-template-columns: 1fr; gap: 16px; }
+  .palace-scene-art img { max-height: 180px; }
+  .palace-scene-copy .palace-turns { gap: 6px; margin-top: 12px; }
+}
+
+@media (max-width: 420px) {
+  .palace-scene-copy > .story-button, .palace-scene-copy > .palace-turns { margin-left: 56px; }
+  .palace-scene-copy > .story-button { max-width: calc(100% - 56px); }
+  .palace-scene-copy .palace-turns .story-button { max-width: 100%; }
+}
+
+.palace-sheet :is(p, blockquote) {
+  text-align: start;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.palace-introduction { max-width: 32em; margin-block: 20px; }
+.palace-introduction p { margin: 0; }
+.palace-introduction p + p { margin-top: .7em; }
+
+.palace-situation img { mix-blend-mode: normal; }
+@media (max-width: 700px) {
+  .palace-figure.palace-situation { display: block; }
+  .palace-situation img { width: 100%; height: min(22vh, 160px); object-fit: contain; }
+  .palace-situation figcaption { padding: 6px 0; font-size: calc(13px * var(--read-scale)); }
+}
+
+.palace-spoken { white-space: pre-wrap; overflow-wrap: anywhere; }
+.palace-meaning, .palace-write-note { font-size: calc(13px * var(--read-scale)); line-height: 1.6; margin: 6px 0; }
+.palace-spoken + .palace-meaning { margin-top: -8px; }
+.palace-composer label { display: block; margin-block: 10px 6px; }
+.palace-composer .palace-choices label { display: flex; margin: 0; }
+.palace-composer textarea { display: block; width: 100%; min-height: 88px; max-height: 220px; padding: 10px; resize: vertical; font: inherit; color: inherit; background: transparent; border: 1px solid var(--book-line); }
+.palace-compose-tools { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.palace-compose-tools .story-button { background: transparent; color: var(--book-accent); margin: 0; padding: 5px 0; min-height: 40px; text-decoration: underline; text-underline-offset: 4px; }
+.palace-compose-tools .story-button[hidden] { display: none; }
+@media (max-width: 420px) {
+  .palace-composer, .palace-choices { margin-left: 56px; }
+  .palace-copy > .story-button { margin-left: 56px; max-width: calc(100% - 56px); }
+}
+
+.palace-situation figcaption:has(.palace-spoken) { text-align: start; }
+.palace-situation figcaption .palace-spoken { font-size: calc(16px * var(--read-scale)); margin: 4px 0 10px; }
+.palace-situation figcaption .palace-meaning { margin: 0; }
+.palace-composer #palace-write-error:empty { margin: 0; }
+
+.palace-sheet :is(.palace-dialogue, .palace-speech, .palace-rule, .palace-meaning, .palace-write-note) { text-wrap: balance; }
+.palace-sheet :is(h1, h2, .palace-choices label span) { text-wrap: balance; }
+.palace-sheet .palace-choices label { text-align: start; }
+.palace-figure figcaption { padding-inline: 0; }
+.palace-memory ol { padding-inline-start: 1.4em; }
+.palace-memory small { display: block; }
+.palace-observe { width: min(520px, calc(100vw - 32px)); max-width: calc(100vw - 32px); color: var(--book-ink); font: calc(18px * var(--read-scale))/var(--reader-line-height, 1.65) var(--book-reading-font); text-align: start; }
+.palace-observe .dialog-header { padding: 16px 20px; flex-wrap: wrap; }
+.palace-observe .dialog-header h2 { flex: 1 1 8em; font: inherit; font-weight: 700; margin: 0; letter-spacing: normal; }
+.palace-observe .dialog-header .story-button { flex-shrink: 0; min-height: 44px; padding: 6px 12px; margin: 0 0 0 auto; }
+.palace-observe .dialog-body { padding: 20px; font: inherit; }
+.palace-observe p { margin: 0; text-wrap: balance; }
+html[data-spacing="wide"] .palace-observe { line-height: 1.95; }
+html[data-contrast="contrast"] .palace-observe { color: black; background: white; border-color: black; }
+
+.palace-sheet[data-palace-page="play"] .palace-layout { align-items: start; }
+
+.palace-pov-heading { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The scene heading stays hidden for screen readers to announce. While it holds keyboard focus after speaking, show where that focus is: on the reply it introduces. */
+.palace-sheet:has(.palace-pov-heading :focus-visible) .palace-reply .palace-dialogue { outline: 2px solid var(--book-accent); outline-offset: 4px; }
+.palace-place { margin: 10px 0; }
+/* The place line labels the scene in its own column, so the reply column starts beside the status line. */
+.palace-performance > .palace-place { margin: 10px 0; }
+.palace-encounter[data-encounter="rabbit"] { margin-top: 10px; }
+.palace-encounter { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, 1fr); gap: clamp(24px, 3vw, 42px); align-items: start; }
+.palace-performance, .palace-reply { min-width: 0; }
+.palace-reply { padding-top: 0; }
+.palace-reply > .palace-my-line { margin: 0 0 12px; padding: 0; border: 0; color: var(--book-muted); }
+.palace-reply > .palace-my-line small { display: block; }
+.palace-reply button[data-character="commit"]:not(:disabled), .palace-reply button[data-palace="commit"]:not(:disabled) { background: var(--book-accent); color: var(--book-paper); border-color: var(--book-accent); padding-inline: 20px; min-height: 48px; }
+.palace-pov { display: block; margin: 0; }
+.palace-stage { position: relative; width: min(100%, clamp(355px, 53.3vh, 497px)); aspect-ratio: 1672 / 941; margin-inline: auto; overflow: hidden; isolation: isolate; background: #dce6e0; }
+.palace-stage[hidden] { display: none; }
+.palace-pov .palace-stage img { display: block; width: 100%; height: 100%; max-height: none; mix-blend-mode: normal; object-fit: contain; }
+.palace-pov .palace-stage img.palace-stage-backdrop { position: absolute; inset: 0; object-fit: contain; }
+.palace-stage[data-stage-enter="true"] .palace-stage-backdrop { animation: palace-arrive 280ms ease-out both; }
+body:has(dialog[open]) .palace-stage-backdrop { animation-play-state: paused; }
+@keyframes palace-arrive { from { opacity: .4; } to { opacity: 1; } }
+html[data-motion="reduce"] .palace-stage[data-stage-enter="true"] .palace-stage-backdrop { animation: none; }
+@media (prefers-reduced-motion: reduce) { .palace-stage[data-stage-enter="true"] .palace-stage-backdrop { animation: none; } }
+.palace-reply .palace-dialogue { margin: 0 0 18px; white-space: normal; }
+.palace-utterance { position: relative; background: #fcfbf7; border: 1px solid #adb8ad; border-left: 3px solid #496658; padding: 10px 16px 12px; }
+.palace-speaker { display: block; font-size: calc(14px * var(--read-scale)); font-weight: 700; color: #496658; line-height: 1.4; margin-bottom: 5px; }
+.palace-utterance p { margin: 0; font-size: calc(20px * var(--read-scale)); line-height: var(--reader-line-height, 1.65); }
+.palace-reply .palace-observation { margin: 0 0 8px; font-size: calc(15px * var(--read-scale)); line-height: var(--reader-line-height, 1.65); }
+.palace-line-label { display: block; font-size: calc(12px * var(--read-scale)); color: #5d6a60; margin-bottom: 2px; }
+.palace-my-line { border-top: 1px solid var(--book-line); margin: 12px 0; padding-top: 9px; }
+.palace-my-line .palace-spoken { margin: 0; font-size: calc(15px * var(--read-scale)); }
+.palace-my-line .palace-meaning { margin: 5px 0 0; }
+.palace-reply .palace-choices legend { font-size: calc(17px * var(--read-scale)); font-weight: 700; margin-bottom: 12px; }
+.palace-reply .palace-choices label { padding: 12px 4px; min-height: 48px; }
+.palace-reply .palace-speech { background: #fcfbf7; padding: 12px; border-left: 2px solid var(--book-line); min-height: 3em; }
+.palace-reply .palace-compose-tools { margin-block: 8px; }
+.palace-answer-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.palace-answer-actions .palace-compose-tools { margin: 0; }
+.palace-answer-actions > .story-button { margin-inline-end: 0; }
+.palace-reply .palace-composer { background: #fcfbf7; padding: 14px; border: 1px solid var(--book-line); }
+.palace-encounter + .palace-tools { margin-top: 14px; }
+/* Rabbit play: the reading tools sit under the scene in the left column, so the reply column ends with its own
+   action on low laptops and tablets. In the one-column layout they follow the reply, as before. */
+/* My last line follows the scene in the same column (scene, my words, then the reply and my next turn); the DOM
+   order, and so the one-column order and reading order, is unchanged. */
+.palace-encounter[data-encounter="rabbit"] { grid-template-rows: auto auto 1fr; row-gap: 0; }
+.palace-encounter[data-encounter="rabbit"] > .palace-performance { grid-column: 1; grid-row: 1; }
+.palace-encounter[data-encounter="rabbit"] > .palace-my-line { grid-column: 1; grid-row: 2; min-width: 0; margin: 14px 0 0; padding: 0; border: 0; color: var(--book-muted); }
+.palace-encounter[data-encounter="rabbit"] > .palace-my-line small { display: block; }
+.palace-encounter[data-encounter="rabbit"] > .palace-reply { grid-column: 2; grid-row: 1 / span 3; }
+.palace-encounter[data-encounter="rabbit"] > .palace-tools { grid-column: 1; grid-row: 3; align-self: start; min-width: 0; margin-top: 14px; }
+.palace-pov figcaption { font-size: calc(14px * var(--read-scale)); padding: 8px 0 0; border: 0; }
+html[data-contrast="contrast"] .palace-utterance,
+html[data-contrast="contrast"] .palace-reply .palace-speech,
+html[data-contrast="contrast"] .palace-reply .palace-composer { background: white; color: black; border-color: black; }
+html[data-contrast="contrast"] :is(.palace-speaker, .palace-line-label) { color: black; }
+@media (min-width: 701px) {
+  body.in-story .experience.tokki-experience:has(.palace-encounter) { padding-bottom: 8px; }
+}
+@media (max-width: 900px) {
+  .palace-encounter { grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr); gap: 22px; }
+}
+@media (max-width: 700px) {
+  .palace-encounter { display: block; }
+  .palace-reply .palace-dialogue { margin: 0 0 14px; }
+  .palace-performance .palace-stage { width: min(100%, 320px, 34svh); }
+  .palace-reply { margin-top: 12px; }
+  .palace-encounter[data-encounter="rabbit"] > .palace-my-line { margin: 12px 0 0; }
+  .palace-reply .palace-choices, .palace-reply .palace-composer { margin-left: 0; }
+  .palace-reply .palace-choices label { padding-block: 9px; }
+  .palace-encounter + .palace-tools, .palace-encounter[data-encounter="rabbit"] > .palace-tools { padding-bottom: 52px; }
+  .palace-sheet[data-palace-page="ending"] .palace-reply { padding-bottom: 52px; }
+}
+
+.palace-recap { width: min(1100px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; color: var(--book-ink); background: var(--book-paper, #fcfbf7); border: 1px solid var(--book-line); }
+.palace-recap::backdrop { background: rgb(15 30 28 / .65); }
+.palace-recap .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; }
+.palace-recap .dialog-header button { flex-shrink: 0; white-space: nowrap; }
+.palace-recap h2 { font-size: calc(20px * var(--read-scale)); margin: 0; }
+.palace-recap .dialog-body { padding: 0 20px 16px; }
+.palace-recap video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #233b38; margin-top: 10px; }
+.palace-recap-note, .palace-recap [data-recap-error] { font-size: calc(14px * var(--read-scale)); line-height: 1.6; margin: 10px 0; }
+@media (max-width: 700px) { .palace-recap .dialog-header { padding: 10px 12px; } .palace-recap .dialog-body { padding: 0 12px 14px; } }
+html[data-contrast="contrast"] .palace-recap { background: white; color: black; border-color: black; }
+
+.palace-recap video::cue { font-size: clamp(14px, 1.8vw, 22px); line-height: 1.5; color: #fff; background: transparent; text-shadow: -1px -1px 1px #172522, 1px -1px 1px #172522, -1px 1px 1px #172522, 1px 1px 1px #172522, 0 2px 3px #172522; }
+
+.palace-recap-entry { margin: 0 auto; width: 100%; max-height: none; border: 0; background: transparent; }
+.palace-recap-entry h1 { margin: 0; font-size: calc(28px * var(--read-scale)); }
+.palace-recap-entry .palace-recap-player { width: min(100%, max(240px, calc((100dvh - 340px) * 16 / 9))); margin-inline: auto; }
+.palace-recap-entry video { max-height: none; }
+.palace-recap-player { position: relative; width: min(100%, max(240px, calc((100dvh - 220px) * 16 / 9))); margin-inline: auto; }
+.palace-recap .palace-recap-caption { position: absolute; inset: auto 4% 64px; margin: 0; color: white; background: transparent; font: 500 clamp(14px, 1.8vw, 22px)/1.6 sans-serif; text-align: center; white-space: pre-line; text-wrap: balance; pointer-events: none; text-shadow: -1px -1px 1px #172522, 1px -1px 1px #172522, -1px 1px 1px #172522, 1px 1px 1px #172522, 0 2px 3px #172522; }
+
+button.reader-preview-link[data-action="watch-tokki-recap"] { border: 0; background: transparent; color: inherit; font: inherit; font-size: calc(14px * var(--read-scale)); padding: 8px 0; min-height: 44px; cursor: pointer; }
+
+.solo-book-stage[data-stage="details"]:has(.palace-recap-entry) { width: min(1180px,100%); margin-block: 12px 8px; }
+.solo-book-stage .solo-book-details:has(.palace-recap-entry) { padding: 16px 24px 18px 40px; }
+.solo-book-details:has(.palace-recap-entry) .book-back { position: absolute; grid-column: auto; grid-row: auto; width: max-content; white-space: nowrap; top: 12px; right: 24px; z-index: 1; }
+.palace-recap-entry .dialog-header { padding: 0 180px 8px 0; border: 0; }
+.palace-recap-entry .dialog-body { padding: 0; }
+@media (max-width:700px) {
+ .solo-book-stage .solo-book-details:has(.palace-recap-entry) { padding: 16px 12px 18px 22px; }
+ .solo-book-details:has(.palace-recap-entry) .book-back { position: static; justify-self: end; }
+ .palace-recap-entry .dialog-header { padding: 4px 0 8px; }
+}
+
+.palace-dialogue[data-new-reaction="true"] { animation: dialogue-reaction 180ms ease-out; }
+@keyframes dialogue-reaction { from { opacity: .55; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+html[data-motion="reduce"] .palace-dialogue[data-new-reaction] { animation: none; }
+@media (prefers-reduced-motion: reduce) { .palace-dialogue[data-new-reaction] { animation: none; } }
+
+/* The book opens into a scene, without an inset paper/player frame. */
+body:has(.solo-book-stage[data-stage="details"] .palace-recap-entry) .chapter-nav,
+body:has(.solo-book-stage[data-stage="details"] .palace-recap-entry) .utility-nav .tools-launcher,
+body:has(.solo-book-stage[data-stage="details"] .palace-recap-entry) .resume-card { visibility: hidden; }
+body:has(.solo-book-details:not([hidden]) .palace-recap-entry) .experience { overflow: visible; scrollbar-gutter: auto; }
+.solo-book-stage:has(.palace-recap-entry) { isolation: auto; }
+.solo-book-details:not([hidden]):has(.palace-recap-entry) { background: transparent; box-shadow: none; }
+.solo-book-details:not([hidden]) .palace-recap-entry { position: fixed; z-index: 90; inset: 0; width: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #243c3b; color: #fffdf5; overflow: hidden; }
+.solo-book-details:not([hidden]):has(.palace-recap-entry) > .book-back { position: fixed; top: max(16px, env(safe-area-inset-top)); left: max(20px, env(safe-area-inset-left)); right: auto; z-index: 94; min-height: 48px; margin: 0; padding: 8px 12px; border: 0; color: #fffdf5; background: #142b2ac9; text-shadow: none; }
+.palace-recap-entry .dialog-header { position: absolute; z-index: 3; inset: max(16px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) auto auto; max-width: calc(100% - 240px); padding: 0; text-align: right; pointer-events: none; }
+.experience .palace-recap-entry h1 { font-size: calc(20px * var(--read-scale)); line-height: 1.5; margin: 0; color: #fffdf5; text-shadow: 0 1px 4px #142b2a; }
+.palace-recap-entry .dialog-body { position: absolute; inset: 0; padding: 0; }
+.palace-recap-entry .palace-recap-player { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; isolation: isolate; background: var(--recap-poster) center / cover; }
+.palace-recap-entry .recap-ambience { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; filter: blur(26px) brightness(.7); transform: scale(1.12); }
+.palace-recap-entry video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; background: transparent; object-fit: contain; }
+.palace-recap-entry .palace-recap-player::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#10252260,transparent 18%,transparent 68%,#102522d9); pointer-events: none; }
+.palace-recap-entry .recap-controls { position: absolute; z-index: 3; left: max(24px, env(safe-area-inset-left)); right: max(24px, env(safe-area-inset-right)); bottom: max(84px, calc(68px + env(safe-area-inset-bottom))); display: flex; align-items: center; gap: 12px; }
+.palace-recap-entry .recap-controls button { min-width: 48px; min-height: 48px; padding: 6px 10px; color: #fffdf5; border: 1px solid #fff5; border-radius: 4px; background: #142b2a99; font: inherit; font-size: calc(14px * var(--read-scale)); white-space: nowrap; }
+.palace-recap-entry .recap-controls input { flex: 1; min-width: 48px; height: 48px; accent-color: #e8dfc0; }
+.palace-recap-entry .recap-controls output { font-size: calc(13px * var(--read-scale)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.palace-recap-entry .recap-controls button[aria-pressed="false"][data-recap-control="captions"] { opacity: .7; }
+.palace-recap-entry .recap-start { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%,-50%); min-height: 60px; padding: 14px 24px; border: 1px solid #fff9; border-radius: 4px; background: #142b2ad9; color: #fffdf5; font: inherit; font-size: calc(20px * var(--read-scale)); white-space: nowrap; cursor: pointer; }
+.palace-recap-entry [data-palace="recap-continue"] { position: absolute; z-index: 4; right: max(24px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); margin: 0; min-height: 48px; padding: 8px 18px; background: #f6f1e3; color: #24352f; font-size: calc(17px * var(--read-scale)); }
+.palace-recap-entry .palace-recap-note { position: absolute; z-index: 3; left: max(24px, env(safe-area-inset-left)); bottom: max(20px, env(safe-area-inset-bottom)); max-width: calc(100% - 260px); margin: 0; color: #fffdf5; font-size: calc(13px * var(--read-scale)); line-height: 1.6; }
+.palace-recap-entry .palace-recap-caption { z-index: 3; bottom: 152px; font-size: calc(clamp(18px,2vw,26px) * var(--read-scale)); }
+.palace-recap-entry [data-recap-error]:not([hidden]) { position: absolute; z-index: 5; bottom: 210px; left: 12%; right: 12%; margin: 0; padding: 12px 16px; background: #142b2aeb; color: white; }
+.palace-recap-entry :focus-visible, .solo-book-details:has(.palace-recap-entry) > .book-back:focus-visible { outline: 3px solid #fff4be; outline-offset: 3px; }
+html[data-contrast="contrast"] .palace-recap-entry .recap-controls button,
+html[data-contrast="contrast"] .palace-recap-entry [data-palace="recap-continue"] { background: #fff; color: #000; border: 2px solid #000; }
+@media (max-width: 700px) {
+ .palace-recap-entry .dialog-header { left: auto; right: 16px; max-width: calc(100% - 180px); }
+ .experience .palace-recap-entry h1 { font-size: calc(17px * var(--read-scale)); }
+ .palace-recap-entry .recap-controls { left: 12px; right: 12px; gap: 4px; bottom: calc(18px + 72px * var(--read-scale)); flex-wrap: wrap; }
+ .palace-recap-entry .recap-controls input { order: -1; flex-basis: 100%; }
+ .palace-recap-entry .recap-controls output { margin-right: auto; }
+ .palace-recap-entry .palace-recap-caption { bottom: calc(148px + 72px * var(--read-scale)); }
+ .palace-recap-entry .palace-recap-note { left: 16px; max-width: calc(100% - 180px); font-size: calc(12px * var(--read-scale)); }
+ .palace-recap-entry [data-palace="recap-continue"] { right: 12px; bottom: 20px; padding-inline: 10px; }
+}
+.palace-recap-entry .palace-recap-player::before { content: ''; position: absolute; z-index: 0; inset: -32px; background: var(--recap-poster) center / cover; filter: blur(26px) brightness(.7); }
+.palace-recap-entry .recap-ambience { z-index: 0; }
+.palace-recap-entry video { z-index: 1; }
+.palace-recap-entry .palace-recap-player::after { z-index: 2; }
+.palace-recap-entry .recap-controls output { color: #fffdf5; }
+body:has(.solo-book-stage[data-stage="details"] .palace-recap-entry) .experience { height: 100dvh; position: fixed; inset: 0; width: 100%; padding: 0; }
+body:has(.solo-book-stage[data-stage="details"] .palace-recap-entry) .chapter-nav { display: none; }
+body:has(.solo-book-stage[data-stage="details"] .palace-recap-entry) .experience > .book-spread { min-height: 0; padding: 0; background: transparent; box-shadow: none; }
+@media (max-width: 700px) {
+ html[data-contrast="contrast"] .palace-recap-entry { overflow-y: auto; }
+ html[data-contrast="contrast"] .palace-recap-entry .dialog-header { position: relative; inset: auto; max-width: none; margin: 90px 16px 16px; }
+ html[data-contrast="contrast"] .palace-recap-entry .dialog-body { position: relative; inset: auto; display: flex; flex-direction: column; min-height: 0; gap: 16px; padding: 0 16px 24px; }
+ html[data-contrast="contrast"] .palace-recap-entry .palace-recap-player { position: relative; inset: auto; height: auto; padding-top: 56.25%; background: #182e2b; }
+ html[data-contrast="contrast"] .palace-recap-entry .palace-recap-player::before,
+ html[data-contrast="contrast"] .palace-recap-entry .palace-recap-player::after,
+ html[data-contrast="contrast"] .palace-recap-entry .recap-ambience { display: none; }
+ html[data-contrast="contrast"] .palace-recap-entry video { height: auto; aspect-ratio: 16 / 9; }
+ html[data-contrast="contrast"] .palace-recap-entry .recap-controls { position: relative; inset: auto; padding: 8px; }
+ html[data-contrast="contrast"] .palace-recap-entry .palace-recap-caption { position: relative; inset: auto; padding: 12px; background: #000; }
+ html[data-contrast="contrast"] .palace-recap-entry .palace-recap-note { color: #000; }
+ html[data-contrast="contrast"] .palace-recap-entry .palace-recap-note,
+ html[data-contrast="contrast"] .palace-recap-entry [data-palace="recap-continue"],
+ html[data-contrast="contrast"] .palace-recap-entry [data-recap-error]:not([hidden]) { position: relative; inset: auto; max-width: 100%; margin: 0; }
+}

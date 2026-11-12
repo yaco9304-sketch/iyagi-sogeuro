@@ -1,0 +1,121 @@
+{
+  "recorded_at": "2026-11-06T17:26:00.405650+00:00",
+  "purpose": "N4a UI actual capture evidence; failed/intermediate and final outputs distinguished by directory",
+  "tool": "Playwright + macOS Google Chrome headless",
+  "ai_generated": false,
+  "new_application_media": false,
+  "existing_application_media_sha_unchanged": 69,
+  "source_asset_history": "evidence/media/inventory.json and existing asset generation/copyright records",
+  "files": [
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser/comparison-1366.png",
+      "sha256": "3dd42c090aa9eb84773fa99c0c756bc1230be36be9b6ded048555cbf703f9617",
+      "bytes": 810556
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser/comparison-320-large-contrast.png",
+      "sha256": "63f060ffdebf2b37d222e4359e5684a836aae265e03395cca49a2df31c7a10b4",
+      "bytes": 63365
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser/discussion-390.png",
+      "sha256": "8d0fdeb45c00b52dc5a7d6d9dace8f30f644e17e06ac797033f2536cd93fca8f",
+      "bytes": 223563
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser/early-ending.png",
+      "sha256": "3fa5dfe715d9b0dd97b2f98fd3e08e94ad0b6433d1e560d7f61a771fa97ebf46",
+      "bytes": 260884
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser/recovered-unknown.png",
+      "sha256": "55e3b31d6dbfd269505a41c7b05d3d57efd6d965f74785bee4766eb8741068ec",
+      "bytes": 256193
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser/summary-selector-attempt/failure-screen.png",
+      "sha256": "709c90eb9a04dd234c8ee80d89a81a7baf026ea0465d9ce8ab7188d475f1e761",
+      "bytes": 864126
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser-before-readability/async-wait-diagnosis/failure-screen.png",
+      "sha256": "5352b06aa689be7f0f9b95cd4214c8dd13182fa6a2f9176ad00fe62c3bcf5c08",
+      "bytes": 197204
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser-before-readability/comparison-1366.png",
+      "sha256": "83dcf80fb5210e58604d9165ec3a77b809683ced1c1309eaac56ebfe72acc990",
+      "bytes": 769644
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser-before-readability/comparison-320-large-contrast.png",
+      "sha256": "53babcd9431e6af41cbf4972457598484ce2e4a7bb6da070e4961b70be8f6cb6",
+      "bytes": 39173
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser-before-readability/discussion-390.png",
+      "sha256": "8d0fdeb45c00b52dc5a7d6d9dace8f30f644e17e06ac797033f2536cd93fca8f",
+      "bytes": 223563
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser-before-readability/early-ending.png",
+      "sha256": "3fa5dfe715d9b0dd97b2f98fd3e08e94ad0b6433d1e560d7f61a771fa97ebf46",
+      "bytes": 260884
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser-before-readability/lost-response-attempt/failure-screen.png",
+      "sha256": "c0f8813d7a673ed5ad17b2451092f9608845fcb3c05e32897d3ebbd5c84ffb50",
+      "bytes": 840036
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/main-browser-before-readability/recovered-unknown.png",
+      "sha256": "55e3b31d6dbfd269505a41c7b05d3d57efd6d965f74785bee4766eb8741068ec",
+      "bytes": 256193
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n1-regression/emperor-minister-record.png",
+      "sha256": "86b92107a00ece931f12ebabd29ff571520cc5c4a10d075dee40dd1663af7819",
+      "bytes": 693322
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n1-regression/gildong-record.png",
+      "sha256": "59f009c68f15c6b151e01646bbccc3bad519e458221a82896bfecc365b519374",
+      "bytes": 690032
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n1-regression/prince-statue-record.png",
+      "sha256": "da3bc222354517756c4104da2242d7dca704eb3bea007a492bcff85832b39515",
+      "bytes": 701437
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n1-regression/rabbit-record.png",
+      "sha256": "a8690f87a48b392f123d1a34191e62928e1d7957bb4afda37866b7af919648ce",
+      "bytes": 690092
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n1-regression/shirt-changnam-record.png",
+      "sha256": "001a0b59f3dbd126a8652703e4a45598f769dca12dda20f71aaa3b7020ea9519",
+      "bytes": 568363
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n2-regression/composer.png",
+      "sha256": "093aade5308fe03d6a953b93a1e8b72d620f7021a26c56ff149427d399147a0b",
+      "bytes": 801642
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n2-regression/original-1-320.png",
+      "sha256": "8981774454a74266f5c01c644851c0c9c51ae54dabbe7d6bf5424746284a1fdc",
+      "bytes": 199669
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n2-regression/original-2-320.png",
+      "sha256": "becd44856dd3efd0f7f34844d9c81572a8e8fc5148f626e1f22532a76b44048e",
+      "bytes": 181987
+    },
+    {
+      "path": "output/development/n4a-gildong-classroom-2026-11-07/n2-regression/original-3-320.png",
+      "sha256": "4288f20532ebd05dfdf7eca37581b54d6a9624348c71f74567330269cb00ae87",
+      "bytes": 168281
+    }
+  ]
+}

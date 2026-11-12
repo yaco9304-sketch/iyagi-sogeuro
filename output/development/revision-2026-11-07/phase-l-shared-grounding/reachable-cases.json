@@ -1,0 +1,438 @@
+{
+  "scope": "Current four shared-role default replay paths. Units and paths are not literary approvals. The optional deep-swallow reader is separate.",
+  "roles": [
+    "turtle",
+    "minister",
+    "prince-swallow",
+    "emperor-child"
+  ],
+  "paths": 8,
+  "inputs": {
+    "web/dist/story-app.js": "fc91924229cf35f399f48a31496f4e56ba3bda9cff86f010041eed6d4d7efb48",
+    "web/dist/story-engine.js": "2779ec7e98f7551ceef3019668e8dbdcf3ea5a42ab9ceae7109be544b79ec257",
+    "web/dist/discussion-engine.js": "ab2d0802579543fbb78fb42e90a66ff8e75dfe8fa3d7e1b8c62040a18fde44a8",
+    "web/dist/episode-registry.js": "6cd8a1dd777380f5f437a8d36e07598fa4c255fb58a87e4a8a9377be3e665067",
+    "web/dist/own-reading-data.js": "849936eeebf17fe28f1a507bc533620b98e2e4c441bbcbcf6b4bfd2d44a917c4",
+    "web/dist/happy-prince-data.js": "f14df45efefe54d756c9a0296fcd1a98c90505b3b4a5190f72369ad545e03d7a",
+    "web/dist/emperor-clothes-data.js": "04a2c1d6d3ecfd03ec28e51eead5f93dc09895e0c5e9477c2063b65e752e3d9c",
+    "web/dist/character-experience-data.js": "93d54b6dd35d9bbd649474270743e59090774cc9e6dd719b11af14a9b4a10f11"
+  },
+  "cases": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "roleName": "자라",
+      "choice": "check",
+      "actions": [
+        "ask",
+        "check",
+        "investigate",
+        "verify"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "explain",
+          "actor": "rabbit",
+          "situation": "용왕이 토끼의 간을 약으로 쓰려 해요. 토끼는 이제야 그 말을 들었어요.",
+          "action": "ask",
+          "label": "약이 된다는 말은 누가 했는지 묻는다.",
+          "response": "자라가 용왕을 바라봐요. 자라가 토끼에게 약 이야기를 설명해야 해요.",
+          "responseSha256": "d8c3762dc85aac98d3dcfa92c32bb2a7735568a934543e41e99696c5081064be"
+        },
+        {
+          "scene": "relay",
+          "actor": "turtle",
+          "situation": "용왕이 자라에게 고개를 돌려요. 자라는 토끼의 말을 듣고 답하려 해요.",
+          "action": "check",
+          "label": "토끼의 말을 전하며 용왕에게 묻는다.",
+          "response": "자라가 약 이야기를 누가 전했는지 물어요. 용왕은 그 말을 다시 확인해야 해요.",
+          "responseSha256": "7a2e74c4d1f199bb7dd2bad083ef3cd8ebef62c3b3e97c1969c718b02a0d5d6c"
+        },
+        {
+          "scene": "decide",
+          "actor": "king",
+          "situation": "용왕은 병을 고치고 싶어요. 토끼와 자라의 말을 듣고 다음 일을 정하려 해요.",
+          "action": "investigate",
+          "label": "자라에게 약 이야기를 확인해 오라고 한다.",
+          "response": "자라가 약 이야기를 알아보러 떠나요. 토끼는 용궁에 남아 기다려요.",
+          "responseSha256": "6b413fd13ca03fae3760784adc646c36272dcec5416cf7413cd79fb2e2ea1fd7"
+        },
+        {
+          "scene": "follow-through",
+          "actor": "minister",
+          "situation": "용왕이 다음 일을 정했어요. 곁에서 이야기를 들은 대신이 그 일을 도우려 해요.",
+          "action": "verify",
+          "label": "약 이야기를 한 이에게 이유를 묻자고 한다.",
+          "response": "대신은 떠난 자라에게 약이 된다는 이유도 알아봐 달라고 전해요. 자라는 그 부탁을 듣고 확인할 내용을 더해요.",
+          "responseSha256": "67747c76ed48cb0756bf286194b60f66a36c5acd5916f23264a6769542bd2ac6"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "roleName": "자라",
+      "choice": "request",
+      "actions": [
+        "ask",
+        "request",
+        "listen",
+        "protect"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "explain",
+          "actor": "rabbit",
+          "situation": "용왕이 토끼의 간을 약으로 쓰려 해요. 토끼는 이제야 그 말을 들었어요.",
+          "action": "ask",
+          "label": "약이 된다는 말은 누가 했는지 묻는다.",
+          "response": "자라가 용왕을 바라봐요. 자라가 토끼에게 약 이야기를 설명해야 해요.",
+          "responseSha256": "d8c3762dc85aac98d3dcfa92c32bb2a7735568a934543e41e99696c5081064be"
+        },
+        {
+          "scene": "relay",
+          "actor": "turtle",
+          "situation": "용왕이 자라에게 고개를 돌려요. 자라는 토끼의 말을 듣고 답하려 해요.",
+          "action": "request",
+          "label": "토끼에게 병이 급하니 설명을 더 부탁한다.",
+          "response": "자라는 토끼에게 무슨 점이 궁금한지 물어요. 토끼가 약 이야기를 더 물을 기회가 생겨요.",
+          "responseSha256": "cc961ed9a0a28c3c8502df05a1bae55a9c7cdddc66320b3f660f81850d1d4b46"
+        },
+        {
+          "scene": "decide",
+          "actor": "king",
+          "situation": "용왕은 병을 고치고 싶어요. 토끼와 자라의 말을 듣고 다음 일을 정하려 해요.",
+          "action": "listen",
+          "label": "토끼의 설명을 직접 듣는다.",
+          "response": "용왕은 급한 마음을 잠시 누르고 토끼의 말을 들어요. 자라도 함께 그 설명을 듣게 돼요.",
+          "responseSha256": "aa537b145d2dc38aec0ab6b3de02c16c82b2dec319d619a1d9af73ab8c5da422"
+        },
+        {
+          "scene": "follow-through",
+          "actor": "minister",
+          "situation": "용왕이 다음 일을 정했어요. 곁에서 이야기를 들은 대신이 그 일을 도우려 해요.",
+          "action": "protect",
+          "label": "확인하는 동안 토끼를 해치지 말자고 한다.",
+          "response": "대신이 토끼 곁에 서서 말을 마칠 때까지 기다려 달라고 해요. 토끼는 자기 사정을 끝까지 설명해요.",
+          "responseSha256": "ab8506a5469905d3d41392162beeec17b7bcf2706cac3a6306ff71babc211e69"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "minister",
+      "roleName": "대신",
+      "choice": "protect",
+      "actions": [
+        "ask",
+        "check",
+        "investigate",
+        "protect"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "explain",
+          "actor": "rabbit",
+          "situation": "용왕이 토끼의 간을 약으로 쓰려 해요. 토끼는 이제야 그 말을 들었어요.",
+          "action": "ask",
+          "label": "약이 된다는 말은 누가 했는지 묻는다.",
+          "response": "자라가 용왕을 바라봐요. 자라가 토끼에게 약 이야기를 설명해야 해요.",
+          "responseSha256": "d8c3762dc85aac98d3dcfa92c32bb2a7735568a934543e41e99696c5081064be"
+        },
+        {
+          "scene": "relay",
+          "actor": "turtle",
+          "situation": "용왕이 자라에게 고개를 돌려요. 자라는 토끼의 말을 듣고 답하려 해요.",
+          "action": "check",
+          "label": "토끼의 말을 전하며 용왕에게 묻는다.",
+          "response": "자라가 약 이야기를 누가 전했는지 물어요. 용왕은 그 말을 다시 확인해야 해요.",
+          "responseSha256": "7a2e74c4d1f199bb7dd2bad083ef3cd8ebef62c3b3e97c1969c718b02a0d5d6c"
+        },
+        {
+          "scene": "decide",
+          "actor": "king",
+          "situation": "용왕은 병을 고치고 싶어요. 토끼와 자라의 말을 듣고 다음 일을 정하려 해요.",
+          "action": "investigate",
+          "label": "자라에게 약 이야기를 확인해 오라고 한다.",
+          "response": "자라가 약 이야기를 알아보러 떠나요. 토끼는 용궁에 남아 기다려요.",
+          "responseSha256": "6b413fd13ca03fae3760784adc646c36272dcec5416cf7413cd79fb2e2ea1fd7"
+        },
+        {
+          "scene": "follow-through",
+          "actor": "minister",
+          "situation": "용왕이 다음 일을 정했어요. 곁에서 이야기를 들은 대신이 그 일을 도우려 해요.",
+          "action": "protect",
+          "label": "확인하는 동안 토끼를 해치지 말자고 한다.",
+          "response": "대신은 자라가 돌아올 때까지 토끼를 해치지 말자고 해요. 용왕이 허락하고 토끼는 안전하게 소식을 기다려요.",
+          "responseSha256": "3ad7e7feadbc43b9c4a4738bfe31a57893ba98dab672f1e8647bdfa9d3e9abf6"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "minister",
+      "roleName": "대신",
+      "choice": "verify",
+      "actions": [
+        "ask",
+        "check",
+        "investigate",
+        "verify"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "explain",
+          "actor": "rabbit",
+          "situation": "용왕이 토끼의 간을 약으로 쓰려 해요. 토끼는 이제야 그 말을 들었어요.",
+          "action": "ask",
+          "label": "약이 된다는 말은 누가 했는지 묻는다.",
+          "response": "자라가 용왕을 바라봐요. 자라가 토끼에게 약 이야기를 설명해야 해요.",
+          "responseSha256": "d8c3762dc85aac98d3dcfa92c32bb2a7735568a934543e41e99696c5081064be"
+        },
+        {
+          "scene": "relay",
+          "actor": "turtle",
+          "situation": "용왕이 자라에게 고개를 돌려요. 자라는 토끼의 말을 듣고 답하려 해요.",
+          "action": "check",
+          "label": "토끼의 말을 전하며 용왕에게 묻는다.",
+          "response": "자라가 약 이야기를 누가 전했는지 물어요. 용왕은 그 말을 다시 확인해야 해요.",
+          "responseSha256": "7a2e74c4d1f199bb7dd2bad083ef3cd8ebef62c3b3e97c1969c718b02a0d5d6c"
+        },
+        {
+          "scene": "decide",
+          "actor": "king",
+          "situation": "용왕은 병을 고치고 싶어요. 토끼와 자라의 말을 듣고 다음 일을 정하려 해요.",
+          "action": "investigate",
+          "label": "자라에게 약 이야기를 확인해 오라고 한다.",
+          "response": "자라가 약 이야기를 알아보러 떠나요. 토끼는 용궁에 남아 기다려요.",
+          "responseSha256": "6b413fd13ca03fae3760784adc646c36272dcec5416cf7413cd79fb2e2ea1fd7"
+        },
+        {
+          "scene": "follow-through",
+          "actor": "minister",
+          "situation": "용왕이 다음 일을 정했어요. 곁에서 이야기를 들은 대신이 그 일을 도우려 해요.",
+          "action": "verify",
+          "label": "약 이야기를 한 이에게 이유를 묻자고 한다.",
+          "response": "대신은 떠난 자라에게 약이 된다는 이유도 알아봐 달라고 전해요. 자라는 그 부탁을 듣고 확인할 내용을 더해요.",
+          "responseSha256": "67747c76ed48cb0756bf286194b60f66a36c5acd5916f23264a6769542bd2ac6"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "roleName": "제비",
+      "choice": "one-night",
+      "actions": [
+        "bring-ruby",
+        "food-first",
+        "one-night",
+        "visit-home"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "prince-request",
+          "actor": "prince-statue",
+          "situation": "왕자는 열이 나는 아이와 바느질하는 어머니를 보았어요. 발이 받침대에 붙어 있어, 아래에 쉬는 제비에게 부탁하려 해요.",
+          "action": "bring-ruby",
+          "label": "붉은 보석을 아이의 집에 가져다 달라고 한다.",
+          "response": "왕자는 보석으로 아이에게 먹을 것을 사 줄 수 있다고 말해요. 제비는 먼저 그 집으로 가요.",
+          "responseSha256": "4f4565ef8619ed2d22e82f7e4ace87ab98291e33f59250fa144c776d96ef2d16"
+        },
+        {
+          "scene": "prince-listen",
+          "actor": "prince-mother",
+          "situation": "제비가 창가로 와서 왕자의 뜻을 전했어요. 어머니는 일하던 손을 멈추고, 열이 나는 아이를 바라봐요.",
+          "action": "food-first",
+          "label": "아이에게 먹일 것을 구해 달라고 한다.",
+          "response": "재봉사는 보석으로 아이에게 먹일 것을 구하고 싶다고 말해요. 제비는 그 뜻을 왕자에게 전해요.",
+          "responseSha256": "79eaaeeaf5d7bb20689387dac08567cdd12e6bfa977627340e80ef64d639f9a7"
+        },
+        {
+          "scene": "prince-depart",
+          "actor": "prince-swallow",
+          "situation": "왕자에게 돌아온 제비는 몸을 움츠렸어요. 도시에는 도움이 필요한 사람이 더 있지만, 제비도 따뜻한 곳으로 가야 해요.",
+          "action": "one-night",
+          "label": "오늘 밤 더 돕고 아침에 떠나겠다고 한다.",
+          "response": "제비는 도울 수 있는 시간을 말해요. 왕자는 오늘 밤에 할 부탁을 하나로 줄여요.",
+          "responseSha256": "1a7e2fe35202cab2d37ff3a55854d44a881b9fe27421639928305208a373d9bc"
+        },
+        {
+          "scene": "prince-city",
+          "actor": "prince-mayor",
+          "situation": "다음 날, 시장은 왕자와 제비가 아픈 아이의 집을 도우려 했다는 소식을 들었어요. 왕자가 내놓을 보석은 한정되어 있어요.",
+          "action": "visit-home",
+          "label": "아이의 집에 찾아가 필요한 도움을 묻는다.",
+          "response": "시장은 재봉사에게 이야기를 들어요. 한 집의 사정을 자세히 알게 되었지만, 다른 집들도 살펴야 해요.",
+          "responseSha256": "8f307e6784390cd35fa48445eb95e159b6b6b4837e36fe5b133db9eecceab80f"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "roleName": "제비",
+      "choice": "find-help",
+      "actions": [
+        "bring-ruby",
+        "food-first",
+        "find-help",
+        "visit-home"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "prince-request",
+          "actor": "prince-statue",
+          "situation": "왕자는 열이 나는 아이와 바느질하는 어머니를 보았어요. 발이 받침대에 붙어 있어, 아래에 쉬는 제비에게 부탁하려 해요.",
+          "action": "bring-ruby",
+          "label": "붉은 보석을 아이의 집에 가져다 달라고 한다.",
+          "response": "왕자는 보석으로 아이에게 먹을 것을 사 줄 수 있다고 말해요. 제비는 먼저 그 집으로 가요.",
+          "responseSha256": "4f4565ef8619ed2d22e82f7e4ace87ab98291e33f59250fa144c776d96ef2d16"
+        },
+        {
+          "scene": "prince-listen",
+          "actor": "prince-mother",
+          "situation": "제비가 창가로 와서 왕자의 뜻을 전했어요. 어머니는 일하던 손을 멈추고, 열이 나는 아이를 바라봐요.",
+          "action": "food-first",
+          "label": "아이에게 먹일 것을 구해 달라고 한다.",
+          "response": "재봉사는 보석으로 아이에게 먹일 것을 구하고 싶다고 말해요. 제비는 그 뜻을 왕자에게 전해요.",
+          "responseSha256": "79eaaeeaf5d7bb20689387dac08567cdd12e6bfa977627340e80ef64d639f9a7"
+        },
+        {
+          "scene": "prince-depart",
+          "actor": "prince-swallow",
+          "situation": "왕자에게 돌아온 제비는 몸을 움츠렸어요. 도시에는 도움이 필요한 사람이 더 있지만, 제비도 따뜻한 곳으로 가야 해요.",
+          "action": "find-help",
+          "label": "떠나기 전에 도시 사람에게 도움을 부탁하자고 한다.",
+          "response": "제비는 혼자 계속 도울 수 없다고 말해요. 왕자는 도시 사람들에게 사정을 전할 방법을 함께 생각해요.",
+          "responseSha256": "4543976f02600c2f9523ad61c0144ca1fa14d1073fced9a70ddfc0bc1671652f"
+        },
+        {
+          "scene": "prince-city",
+          "actor": "prince-mayor",
+          "situation": "다음 날, 시장은 왕자와 제비가 아픈 아이의 집을 도우려 했다는 소식을 들었어요. 왕자가 내놓을 보석은 한정되어 있어요.",
+          "action": "visit-home",
+          "label": "아이의 집에 찾아가 필요한 도움을 묻는다.",
+          "response": "시장은 재봉사에게 이야기를 들어요. 한 집의 사정을 자세히 알게 되었지만, 다른 집들도 살펴야 해요.",
+          "responseSha256": "8f307e6784390cd35fa48445eb95e159b6b6b4837e36fe5b133db9eecceab80f"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "roleName": "아이",
+      "choice": "tell-parent",
+      "actions": [
+        "report-seen",
+        "ask-public",
+        "tell-parent",
+        "share-doubt"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "emperor-report",
+          "actor": "emperor-minister",
+          "situation": "옷을 만드는 사람들은 어리석은 사람에게만 옷이 안 보인다고 해요. 신하의 눈에는 빈 베틀만 보여요. 임금에게 돌아갈 시간이에요.",
+          "action": "report-seen",
+          "label": "내 눈에는 옷이 보이지 않았다고 말한다.",
+          "response": "신하는 자기 눈으로 본 사실을 말해요. 임금은 다른 보고와 달라서 직접 확인하려 해요.",
+          "responseSha256": "3fed142b1411d9a42612001f699a1cf4c72dab6da89a9f88bb8bde4f4297edd9"
+        },
+        {
+          "scene": "emperor-check",
+          "actor": "emperor-king",
+          "situation": "임금이 직접 찾아왔지만 옷이 보이지 않아요. 곁에서는 아름답다는 말이 들려요. 밖에는 새 옷을 구경하려고 사람들이 모였어요.",
+          "action": "ask-public",
+          "label": "모두 앞에서 옷이 보이지 않는다고 말한다.",
+          "response": "임금은 자기 눈에 보이는 것을 밝혀요. 다른 사람들도 무엇을 보았는지 이야기할 자리가 생겨요.",
+          "responseSha256": "6e607e34137e8260e75a034548e69767b08dd21bd692ea29b8c7951ee7a7dcb1"
+        },
+        {
+          "scene": "emperor-child",
+          "actor": "emperor-child",
+          "situation": "옷을 만든 사람들이 궁전 앞에 나와 새 옷을 들어 보이는 시늉을 해요. 사람들은 술렁거려요. 아이의 눈에는 그 손이 비어 보여요.",
+          "action": "tell-parent",
+          "label": "아버지에게 옷이 보이지 않는다고 말한다.",
+          "response": "아이는 가까이 있는 아버지에게 먼저 물어요. 아버지는 아이가 무엇을 보았는지 듣게 돼요.",
+          "responseSha256": "599b1470a04204d6ac6c5e7faa9510e517ba49115f87d0ef3256b149e5e683d8"
+        },
+        {
+          "scene": "emperor-listen",
+          "actor": "emperor-parent",
+          "situation": "아버지도 옷을 보지 못했어요. 아이의 말을 들은 뒤, 주위에서 들었던 칭찬을 떠올려요.",
+          "action": "share-doubt",
+          "label": "나도 보이지 않는다며 다른 사람에게 함께 묻는다.",
+          "response": "아버지는 아이 혼자 말하게 두지 않아요. 주변 사람들에게 무엇을 보았는지 함께 물어요.",
+          "responseSha256": "70c69eee742b8785b30de456106b39ab3d8ebb67993cdf11b948a461b92e80a9"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "roleName": "아이",
+      "choice": "ask-crowd",
+      "actions": [
+        "report-seen",
+        "ask-public",
+        "ask-crowd",
+        "share-doubt"
+      ],
+      "routeScope": "Current solo start fallback and same-character replay model; browser entry not proven by this tool.",
+      "steps": [
+        {
+          "scene": "emperor-report",
+          "actor": "emperor-minister",
+          "situation": "옷을 만드는 사람들은 어리석은 사람에게만 옷이 안 보인다고 해요. 신하의 눈에는 빈 베틀만 보여요. 임금에게 돌아갈 시간이에요.",
+          "action": "report-seen",
+          "label": "내 눈에는 옷이 보이지 않았다고 말한다.",
+          "response": "신하는 자기 눈으로 본 사실을 말해요. 임금은 다른 보고와 달라서 직접 확인하려 해요.",
+          "responseSha256": "3fed142b1411d9a42612001f699a1cf4c72dab6da89a9f88bb8bde4f4297edd9"
+        },
+        {
+          "scene": "emperor-check",
+          "actor": "emperor-king",
+          "situation": "임금이 직접 찾아왔지만 옷이 보이지 않아요. 곁에서는 아름답다는 말이 들려요. 밖에는 새 옷을 구경하려고 사람들이 모였어요.",
+          "action": "ask-public",
+          "label": "모두 앞에서 옷이 보이지 않는다고 말한다.",
+          "response": "임금은 자기 눈에 보이는 것을 밝혀요. 다른 사람들도 무엇을 보았는지 이야기할 자리가 생겨요.",
+          "responseSha256": "6e607e34137e8260e75a034548e69767b08dd21bd692ea29b8c7951ee7a7dcb1"
+        },
+        {
+          "scene": "emperor-child",
+          "actor": "emperor-child",
+          "situation": "옷을 만든 사람들이 궁전 앞에 나와 새 옷을 들어 보이는 시늉을 해요. 사람들은 술렁거려요. 아이의 눈에는 그 손이 비어 보여요.",
+          "action": "ask-crowd",
+          "label": "주위 사람들에게 어떤 옷이 보이는지 묻는다.",
+          "response": "아이의 질문을 들은 사람들이 자기 눈을 다시 살펴요. 아버지도 아이의 물음을 들어요.",
+          "responseSha256": "3a0ef39ec1addfd0b796199f9602b70e860e00e18d7170c484a0aef58da98a94"
+        },
+        {
+          "scene": "emperor-listen",
+          "actor": "emperor-parent",
+          "situation": "아버지도 옷을 보지 못했어요. 아이의 말을 들은 뒤, 주위에서 들었던 칭찬을 떠올려요.",
+          "action": "share-doubt",
+          "label": "나도 보이지 않는다며 다른 사람에게 함께 묻는다.",
+          "response": "아버지는 아이 혼자 말하게 두지 않아요. 주변 사람들에게 무엇을 보았는지 함께 물어요.",
+          "responseSha256": "70c69eee742b8785b30de456106b39ab3d8ebb67993cdf11b948a461b92e80a9"
+        }
+      ],
+      "warrant": "not-reviewed-in-this-audit"
+    }
+  ]
+}

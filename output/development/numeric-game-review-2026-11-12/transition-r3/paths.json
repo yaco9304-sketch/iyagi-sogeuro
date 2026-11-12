@@ -1,0 +1,385 @@
+{
+  "model": "model.json",
+  "counting_scope": "확정 사건만. F는 선택 전 또는 취소하여 target=null인 상태. D/K는 target을 기록.",
+  "paths": [
+    {
+      "id": "p1",
+      "history": [
+        {
+          "action": "F",
+          "night": 1,
+          "target": null
+        }
+      ],
+      "ruby": 1,
+      "eyes": 2,
+      "agreedNights": 0,
+      "deliveries": [],
+      "closureReason": "student_ends_request",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p2",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "F",
+          "night": 2,
+          "target": null
+        }
+      ],
+      "ruby": 0,
+      "eyes": 2,
+      "agreedNights": 1,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        }
+      ],
+      "closureReason": "student_ends_request",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p3",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "D",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "F",
+          "night": 3,
+          "target": null
+        }
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 2,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 2
+        }
+      ],
+      "closureReason": "student_ends_request",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p4",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "D",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "D",
+          "night": 3,
+          "target": "matchgirl"
+        }
+      ],
+      "ruby": 0,
+      "eyes": 0,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 2
+        },
+        {
+          "gem": "eye",
+          "recipient": "matchgirl",
+          "night": 3
+        }
+      ],
+      "closureReason": "after_third_night",
+      "phase": "closure_blind",
+      "closure_actions": [
+        "ask_city_report",
+        "ask_leave_for_egypt"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p5",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "D",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "K",
+          "night": 3,
+          "target": "matchgirl"
+        }
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 2
+        }
+      ],
+      "closureReason": "after_third_night",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p6",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "K",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "F",
+          "night": 3,
+          "target": null
+        }
+      ],
+      "ruby": 0,
+      "eyes": 2,
+      "agreedNights": 2,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        }
+      ],
+      "closureReason": "student_ends_request",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p7",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "K",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "D",
+          "night": 3,
+          "target": "writer"
+        }
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        },
+        {
+          "gem": "eye",
+          "recipient": "writer",
+          "night": 3
+        }
+      ],
+      "closureReason": "after_third_night",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p8",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "K",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "K",
+          "night": 3,
+          "target": "writer"
+        }
+      ],
+      "ruby": 0,
+      "eyes": 2,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        }
+      ],
+      "closureReason": "after_third_night",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p9",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "K",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "D",
+          "night": 3,
+          "target": "matchgirl"
+        }
+      ],
+      "ruby": 0,
+      "eyes": 1,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        },
+        {
+          "gem": "eye",
+          "recipient": "matchgirl",
+          "night": 3
+        }
+      ],
+      "closureReason": "after_third_night",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    },
+    {
+      "id": "p10",
+      "history": [
+        {
+          "action": "D",
+          "night": 1,
+          "target": "seamstress"
+        },
+        {
+          "action": "K",
+          "night": 2,
+          "target": "writer"
+        },
+        {
+          "action": "K",
+          "night": 3,
+          "target": "matchgirl"
+        }
+      ],
+      "ruby": 0,
+      "eyes": 2,
+      "agreedNights": 3,
+      "deliveries": [
+        {
+          "gem": "ruby",
+          "recipient": "seamstress",
+          "night": 1
+        }
+      ],
+      "closureReason": "after_third_night",
+      "phase": "closure_sighted",
+      "closure_actions": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "reading_access": "all_passages"
+    }
+  ]
+}

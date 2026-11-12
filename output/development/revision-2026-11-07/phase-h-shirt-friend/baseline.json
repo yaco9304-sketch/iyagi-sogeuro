@@ -1,0 +1,148 @@
+{
+  "episodes": [
+    {
+      "id": "palace-draft-v4",
+      "sha256": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00"
+    },
+    {
+      "id": "honggildong-v3",
+      "sha256": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67"
+    },
+    {
+      "id": "happy-prince-v1",
+      "sha256": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b"
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "sha256": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b"
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "sha256": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d"
+    }
+  ],
+  "dialogues": [
+    {
+      "activityVersion": "gildong-dialogue-v1",
+      "digest": "gildong-conversation-v3#7e3980f8"
+    },
+    {
+      "activityVersion": "prince-dialogue-v1",
+      "digest": "prince-conversation-v2#aec51b80"
+    },
+    {
+      "activityVersion": "changnam-dialogue-v1",
+      "digest": "changnam-conversation-v2#90e87115"
+    },
+    {
+      "activityVersion": "minister-dialogue-v1",
+      "digest": "minister-conversation-v2#baaac98c"
+    },
+    {
+      "activityVersion": "tokki-court-dialogue-v1",
+      "digest": "tokki-court-class-v1#48d5f94f"
+    },
+    {
+      "activityVersion": "king-perspective-dialogue-v1",
+      "digest": "king-perspective-v1#bc6a5fd5"
+    },
+    {
+      "activityVersion": "father-perspective-dialogue-v1",
+      "digest": "father-perspective-v1#14c6f95d"
+    },
+    {
+      "activityVersion": "mother-perspective-dialogue-v1",
+      "digest": "mother-perspective-v1#65f4d454"
+    },
+    {
+      "activityVersion": "shirt-teacher-perspective-dialogue-v1",
+      "digest": "teacher-perspective-v1#c1f18623"
+    },
+    {
+      "activityVersion": "shirt-mother-perspective-dialogue-v1",
+      "digest": "shirt-mother-perspective-v1#8ff15280"
+    },
+    {
+      "activityVersion": "emperor-king-perspective-dialogue-v1",
+      "digest": "emperor-perspective-v1#7e9280d2"
+    },
+    {
+      "activityVersion": "emperor-parent-perspective-dialogue-v1",
+      "digest": "parent-perspective-v1#0c904c7e"
+    },
+    {
+      "activityVersion": "seamstress-dialogue-v1",
+      "digest": "seamstress-conversation-v1#6be2d56d"
+    },
+    {
+      "activityVersion": "father-perspective-dialogue-v2",
+      "digest": "father-perspective-v2#6d6aff4d"
+    },
+    {
+      "activityVersion": "emperor-king-perspective-dialogue-v2",
+      "digest": "emperor-perspective-v2#aba1166e"
+    }
+  ],
+  "solo": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "script": "king-perspective-v1#bc6a5fd5"
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8"
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "father",
+      "script": "father-perspective-v2#6d6aff4d"
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "mother",
+      "script": "mother-perspective-v1#65f4d454"
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v2#aec51b80"
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-mother",
+      "script": "seamstress-conversation-v1#6be2d56d"
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v2#90e87115"
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "script": "teacher-perspective-v1#c1f18623"
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "script": "shirt-mother-perspective-v1#8ff15280"
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v2#baaac98c"
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "script": "emperor-perspective-v2#aba1166e"
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "script": "parent-perspective-v1#0c904c7e"
+    }
+  ]
+}

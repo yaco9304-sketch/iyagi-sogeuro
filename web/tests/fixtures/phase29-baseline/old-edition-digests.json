@@ -1,0 +1,22 @@
+[
+  {
+    "id": "palace-draft-v1",
+    "sha256": "6002703ac933f20b85196726a433c7746525d7f0ab5773add086e37535c7e000"
+  },
+  {
+    "id": "palace-draft-v2",
+    "sha256": "c2cf63835f04dff05aea812e14da67b4652963951e44e19bcc76351102a570f8"
+  },
+  {
+    "id": "palace-draft-v3",
+    "sha256": "f4035a29d4f8ab065dd5a1c679d8ff0a3b18a1b589efd82137b694f4da7b477d"
+  },
+  {
+    "id": "honggildong-v1",
+    "sha256": "1d56288c5eba2aa437a63bcc1d033e767f6379abbbdea696d39de8aa4d2d6051"
+  },
+  {
+    "id": "honggildong-v2",
+    "sha256": "b177fd9466bbcd4330b34cee33426d6580ad33d749d6176b3434c1b8e2ec95da"
+  }
+]

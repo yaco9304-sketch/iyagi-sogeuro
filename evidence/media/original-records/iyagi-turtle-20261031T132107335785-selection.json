@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-10-31T04:21:07.335373+00:00",
+  "authorization": "앞선 파일명 정리·불필요 후보 삭제 요청에 이어 사용자가 자라 후보 추가를 알림",
+  "selected": {
+    "from": "images/Softshell_turtle_portrait_illust…_0df21b58_2K.jpg",
+    "to": "images/토끼전_자라.jpg",
+    "sha256": "c7a80e528942fd9a05049a72a8b8827694327345d03f54a72a5d9f56352751dd"
+  },
+  "trashed": {
+    "from": "images/Softshell_turtle_illustration_po…_783528d1_2K.jpg",
+    "to": "/Users/yaco/.Trash/iyagi-turtle-20261031T132107335785/Softshell_turtle_illustration_po…_783528d1_2K.jpg",
+    "sha256": "76dceefc6eaf8f1a996dca65afb8898877f453e8ee058dde44b83ab2cabf794f"
+  },
+  "reason": "두 후보 모두 판갑 무늬 개선. 0df21b58은 덜 치켜든 고개와 기존 토끼와 같은 방향으로 선정. 바깥 종이·그림자는 앱 표시 구도 조정 대상.",
+  "status": "complete",
+  "content_unchanged": true
+}

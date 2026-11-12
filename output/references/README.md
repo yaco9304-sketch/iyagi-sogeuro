@@ -1,0 +1,249 @@
+# 논문·레퍼런스 기록
+
+2026-11-07 [현재 UI/UX 휴리스틱 평가](../development/uiux-expert-review-2026-11-07/report.md): NN/g·W3C 공식 HTML 관련 항목을 재열람하고 실제 화면 조작과 구분해 기록했다. 학생 사용성 검사·효과 검증이 아니다.
+
+2026-11-07 N4b–N6: [실제 Cursor 공식자료3건](../development/finish-2026-11-07/references/report.md), [15역할 적용 결정](../development/finish-2026-11-07/n5/curation.md), [원전 대조 범위](../development/finish-2026-11-07/source-collation.md). 상태 변화의 접근성·관점·장면 짜임을 참고했다. 게임 실행·새 효과 실험이 아니며 동일 URL은 기존 기록에 추가 열람으로 병합했다.
+
+2026-11-07 N3: [네 대표 인물 읽기·공식 자료3건](../development/n3-four-readings-2026-11-07/references/report.md), [원전 대조·실제 열람 범위](../development/n3-four-readings-2026-11-07/source-collation.md), [구현과 검증](../development/n3-four-readings-2026-11-07/completion.md). 새 항목을 기존283건에 이어 등록했고 원전WE17–19에는 재열람 이력을 연결했다. 학생 효과 미검증.
+
+2026-11-07 N4a: [Cursor 공식자료4건](../development/n4a-gildong-classroom-2026-11-07/references/report.md). 혼자 판단 후 구두 토의, 갈래 뒤 공통 원작, 기다리는 중 되읽기, 전송 불확실성 표시의 설계 참고. 게임·수업 실행과 학생 효과 검증은 없음.
+
+2026-11-07 N2 홍길동전: 실제 Cursor의 [공식 교육자료4건](../development/n2-gildong-2026-11-07/references/report.md)과 [메인 적용 판단](../development/n2-gildong-2026-11-07/references/main-decision.md)을 등록했다. 서술된 마음과 독자의 추론, 짧은 원작 읽기, 초안 보존의 설계 참고다. 게임 실행·학생 효과 연구가 아니다.
+
+2026-11-06 N1 기록·이어 하기: 실제 Cursor의 [공식자료4건 열람](../development/n1-records-2026-11-06/references/report.md)과 [메인 적용 판단](../development/n1-records-2026-11-06/references/main-decision.md). MDN·WHATWG·WebKit·NN/g, 코드/브라우저 검증과 학생 효과는 별개다. 중앙 등록은 동일 URL을 병합하고 추가 열람을 기록했다.
+
+2026-11-06 다음 개발의 [통합 계획 N1~N6](../../docs/planning/문학체험-통합반영계획.md#11-2026-11-06-후속-개발-계획)을 작성했다. What Makes You Say That?와 Step In, Step Out, Step Back의 공식 HTML 재열람은 기존 등록부 access_history에 추가했다. PDF 재독·새 효과 연구·프로그램 구현은 없다.
+
+2026-11-06 기능 점검 리포트의 [문학 수용 관점 분석](../../docs/analysis/통합분석.md#2026-11-06-사용자-시나리오-결과의-문학-수용-관점-분석): Step Inside 공식 HTML을 재열람하고 What Makes You Say That? 공식 HTML을 LIT-PZ-EVIDENCE-20261106으로 등록했다. 학생 효과 검증이나 제품 반영은 하지 않았다.
+
+2026-11-06 네 작품 대표 인물 체험: [Cursor 공식 문서 3건 열람](../development/four-work-experiences-2026-11-06/cursor/report.md) · [Claude 설계 비판](../development/four-work-experiences-2026-11-06/claude-design/report.md) · [적용과 검증](../development/four-work-experiences-2026-11-06/completion.md). 문서 열람이며 게임 실행·초등 효과 실험이 아니다.
+
+2026-11-06 조사 후속: [메인·실제 Claude Opus 5.5 적용 판단](../development/learning-design-review-2026-11-06/decision.md). 기존 기능과 제안을 대조해 필수 분류·사적 목격·추가 탭을 제외하고 토끼전 한 쌍 비교를 조건부 시안 후보로 좁혔다. Hartung의 narrative understanding을 자기보고 척도로 한정하고, 같은 결말과 무의미한 선택을 동일시하지 않도록 이론 해석을 보완했다. 구현·학생 효과 검증은 하지 않았다.
+
+2026-11-06 후속: 실제 Cursor의 [논문·교육 프로그램·게임 조사와 메인 적용 판단](../development/learning-design-cursor-2026-11-06/coordinator-summary.md). 논문 5편은 관련 원문 절, 교육 프로그램은 공개 소개·연구 요약, 게임은 소개와 제한된 직접 실행을 구별한다. [열람 범위 정정](../development/learning-design-cursor-2026-11-06/round2/errata.md)을 원보고서와 함께 읽는다. Trust는 기존 PLAY-TRUST-20261105에 한 라운드 관찰을 병합했고, Sort the Court!의 이번 로딩 실패는 기존 실행 기록을 지우지 않고 추가했다. [중앙 등록 대응](../development/learning-design-cursor-2026-11-06/central-registration.json). 문학 학습효과 검증·새 학습 규칙 구현은 하지 않았다.
+
+분석 결론과 최신 적용 상태는 [통합분석](../../docs/analysis/통합분석.md)으로 모았다. 이 파일은 서지·열람 범위·원기록 연결을 담당한다.
+
+연구보고서 작성에 쓸 출처와 설계 근거의 통합 목록이다. 2026-11-02에 기존 조사 기록을 연결했다. 이 등록 작업에서 새로운 문헌 검색이나 프로그램 변경은 하지 않았다.
+
+- [참고문헌 초안](참고문헌.md): 논문 8편·교육과정 및 교육청 자료 4건·사용자 제공 지도서 4묶음의 서지정보, 열람 범위, 설계 검토 내용과 한계. 지도서 발행정보 미확인 값은 그대로 둔다.
+- [인용 가져오기용 BibTeX](references.bib): 논문·교육자료 12건과 사용자 제공 지도서 4묶음. UTF-8이며 제출 기관 양식에 맞춰 최종 편집한다.
+- [전체 구조화 목록](library.json): R1–R6·K1–K2 논문, E1–E4 교육자료, V1–V20 시각·상호작용 참고, T1–T17 기술 문서. 출처 URL, 원기록 경로, 확인 범위, 제안·채택 상태를 포함한다.
+
+## 후속 구현 기록
+
+2026-11-02 [Phase29](../development/phase-29/completion.md)에서 통합 분석의 추천 중 자기 생각·근거 연결·친구 의견에 묻기·어려움별 도움과 교사용 나눔·선택 활동 안내를 반영했다. 실제 Opus 구현 검수 PASS다. 각 논문의 기존 열람 범위를 바꾸거나 교육 효과를 검증한 것은 아니다. UI는 실제 Cursor 조사에 따른 [Phase30](../development/phase-30/completion.md) 표시 개선과 실제 Opus PASS까지 완료했다. V14는 실패로 보존하며, 외부 자산을 제품에 수입하지 않았다.
+
+## 연구보고서에 쓸 때
+
+논문은 설계 목적에 맞춰 선정한 국내 2편·해외 6편이다. 체계적 문헌고찰을 수행했다는 뜻이 아니다. **R2·R4 두 편은 원문 관련 절, 나머지 여섯 편은 초록·서지 범위**에서 읽었다. 원문 전편을 읽었거나 우리 프로그램의 학습 효과가 검증됐다고 쓰지 않는다. 발행연도·DOI·열람일이 확인되지 않은 값은 추정하지 않고 `null`로 남겼다. 등록일과 자료 다운로드 시각, 실제 열람 범위는 구별한다.
+
+교육과정·교육청 계획 예시·콘텐츠 매핑자료는 각각 다른 자료다. 최초 조사에서는 교과서·지도서 본문을 확보하지 못했다. 이후 사용자 제공 지도서 40개 PDF의 전편 추출문과 주요 삽입 교과서 지면을 확인했다. 확인 범위는 아래 지도서 기록을 따르며, 정식 발행정보·최종 배포판 여부는 미확인이다. UI 자료의 스크린샷 관찰은 게임을 직접 플레이한 것과 구별한다. 공개 열람 가능 여부와 이미지·코드의 재사용 허락도 구별한다.
+
+학습설계 추천은 구현·효과 입증과 별개다. 시각 레퍼런스의 채택 여부는 해당 Phase 결과로 확인한다. 특히 Pentiment를 참고한 Phase 28 통합 후보는 검증 실패 후 Phase 27로 복구했으므로 완료 사례로 기록하지 않는다.
+
+## 학습설계 분석과 증빙
+
+- [교과서 발문·교육과정 분석](../development/learning-design-research/analysis.md) · [직접 열람 기록](../development/learning-design-research/root-source-notes.md) · [공식 자료 원본 목록](../development/learning-design-research/source-file-manifest.json)
+- [논문 기반 심화 분석](../development/learning-design-research/papers/research-synthesis.md) · [해외 열람 기록](../development/learning-design-research/papers/evidence-notes.md) · [국내 열람 기록](../development/learning-design-research/papers/domestic-sources.md)
+- [논문 원본·추출물 해시 목록](../development/learning-design-research/papers/source-file-manifest.json) · [기존 출처 등록부](../development/learning-design-research/papers/source-register.json)
+- [실제 Opus 최종 검수](../development/learning-design-research/papers/opus-final.md) · [Astra 최종 검수](../development/learning-design-research/papers/astra-final.md) · [검수 상태](../development/learning-design-research/papers/status.json)
+
+검수 문서는 분석 판단의 검토 기록이다. 논문의 원출처나 프로그램 효과 검증 자료를 대신하지 않는다. 원본 PDF·추출문·메타데이터와 기존 검수 파일은 기존 위치에 보존한다.
+
+## 시각·상호작용 레퍼런스
+
+| ID | 자료 | 확인한 부분 | 조사 원기록 |
+|---|---|---|---|
+| V1 | [3D Book Showcase](https://tympanus.net/Development/3DBookShowcase/index.html) | 선택한 책의 추출·펼침, DOM·스타일·일부 키보드·좁은 화면 확인 | [조사 기록](../development/phase-23/research/references.md) |
+| V2 | [Animated Books with CSS 3D Transforms](https://tympanus.net/Development/AnimatedBooks/index.html) | 실제 hover 동작·스타일 확인 | [조사 기록](../development/phase-23/research/references.md) |
+| V3 | [StPageFlip demo](https://nodlik.github.io/StPageFlip/demo.html) | 클릭·Enter·좁은 화면의 페이지 넘김 확인 | [조사 기록](../development/phase-23/research/references.md) |
+| V4 | [Bookshelf](https://css3dlab.edgarasneverdauskas.com/models/bookshelf/) | 프레임·스타일에서 책 추출 뒤 회전 순서 확인 | [조사 기록](../development/phase-25/research/references.md) |
+| V5 | [Book shelf](https://sanyam.sh/lab/book-shelf) | 클릭 추출·Escape·프레임 확인 | [조사 기록](../development/phase-25/research/references.md) |
+| V6 | [Bookshelf](https://www.joostvanderlaan.nl/labs/bookshelf/) | 표지 격자·hover 확대·클릭 옆 카드 확인 | [조사 기록](../development/phase-25/research/references.md) |
+| V7 | [The Fantastic Flying Books of Mr. Morris Lessmore](https://www.williamjoyce.com/portfolio-collections/my-portfolio/the-fantastic-flying-books-of-mr-morris-lessmore) | 공식 포트폴리오 상단 표지와 서지만 확인 | [조사 기록](../development/phase-26/research/references.md) |
+| V8 | [924 Books Drawn as Spines](https://christingeorge.com/collection/library/) | 정면 책등 그림의 바닥 정렬·높이 차·선과 색면 직접 관찰. Phase 27은 이 관찰 재사용 | [조사 기록](../development/phase-26/research/references.md) |
+| V9 | [Storyteller](https://store.steampowered.com/app/1624540/Storyteller/?l=english) | 공식 스토어와 한 장의 스크린샷 | [조사 기록](../development/phase-27/research/references.md) |
+| V10 | [Pentiment](https://store.steampowered.com/app/1205520/Pentiment/?l=english) | 공식 스토어와 첫 스크린샷 한 장(1920×1080) | [조사 기록](../development/phase-28/research/references.md) |
+
+기술 문서 T1–T6(MDN·WCAG 해설)는 [전체 목록](library.json)에 별도 분류했다. 접근성 기준의 참고 이력이며 프로그램이 해당 기준을 충족한다는 인증이 아니다.
+
+## 앞선 조사·원전·미디어 이력
+
+아래는 기존 원기록으로 연결한다. 이번 통합에서 각 자료를 다시 방문하거나 권리를 재검증하지 않았다. 이전 관찰·추정·미확인 표시는 각 원기록을 따른다.
+
+- [Cursor 레퍼런스 조사 1차](cursor-round-1/report.md)
+- [Cursor 레퍼런스 조사 2차](cursor-round-2/report.md)
+- [Cursor 레퍼런스 조사 3차](cursor-round-3/report.md)
+- [배경·게임 참고 목록](../background-references/references.json)
+- [Florence 관찰](../background-references/florence.json)
+- [Storyteller 관찰](../background-references/storyteller.json)
+- [Assemble with Care 관찰](../background-references/assemble-with-care.json)
+- [게임 출처 목록](../game-references/sources.json)
+- [모드 메뉴 참고](../mode-menu-references/README.md)
+- [모드 메뉴 출처](../mode-menu-references/sources.json)
+- [메뉴 아이콘 참고](../menu-icon-references/README.md)
+- [종이 재질 관찰](../paper-material-references/observations.md)
+- [종이 재질 사용자 방향](../paper-material-references/user-direction.md)
+- [종이 재질 출처](../paper-material-references/sources.json)
+- [문학 원전·현대어 풀이 이력](../../evidence/literature/README.md)
+- [미디어·폰트 출처와 생성 이력](../../evidence/media/README.md)
+
+이미지·영상·오디오·폰트의 출처·저작권·AI 생성 도구·프롬프트·참조 입력·교체/삭제 이력은 기존 `evidence/media/`에서 계속 관리한다. 참고문헌 목록으로 그 이력을 대체하지 않는다.
+
+## 이후 기록 규칙
+
+새 자료를 실제로 참고한 작업에서 이 목록을 함께 갱신한다. 논문은 저자·연도·제목·학술지·권호·쪽/논문번호·DOI 또는 UCI, 공식 출처, 열람 범위와 일자(확인 가능할 때), 설계 활용과 한계를 남긴다. UI·게임 자료는 확인한 화면·실행 여부·적용 상태·권리 확인 범위를 남긴다. 미확인 값은 추정하지 않는다. 기존 파일·원기록과 안정 ID는 유지하고, 변경 이유를 해당 작업 기록에 남긴다.
+
+## 사용자 제공 지도서
+
+[지도서 파일별 읽기 목록](../development/learning-design-research/teacher-guides/읽기목록.md)과 [원본·해시 목록](../development/learning-design-research/teacher-guides/source-manifest.json)에 5·6학년 양 학기 40개 PDF를 등록했다. G51·G52·G61·G62는 각 학기의 분할 파일 묶음이며 총론·독서·매체·모든 단원·부록을 포함한다. 40개 파일·1,560쪽의 전편 추출문 읽기를 완료했고, [종합 분석](../development/learning-design-research/teacher-guides/analysis.md)과 [범위 검증](../development/learning-design-research/teacher-guides/full-reading/coverage-verification.json)을 연결한다. 모든 삽화 판독이나 최종 발행본 확인을 뜻하지 않는다. 최종 검수 상태는 분석 폴더의 status.json을 따른다.
+
+[판본별 서지 확인 상태](../development/learning-design-research/teacher-guides/collection-register.json)의 저자·출판사·발행연도는 미확인이다. PDF 생성일이나 조판 날짜를 발행연도로 쓰지 않는다. 지도서에 소개된 책·논문은 그 원전을 직접 읽은 자료로 등록하지 않는다. 앞선 논문·교육과정 분석의 "지도서 미확보" 표시는 당시 조사 범위의 기록이며, 새 자료의 실제 확인 범위는 이번 지도서 기록을 따른다.
+
+## Phase30 후속 UI 조사
+
+실제 Cursor Grok 4.7의 [조사 원기록](../development/phase-30/research/references.md)과 [통일 범위](../development/phase-30/research/refinement-plan.md)를 보존한다. V11·V12는 80 Days·Heaven’s Vault의 공식 정지 화면, V13은 Choice of the Dragon 시작부 제한 조작, V14는 StoryWeaver 접속 실패 기록이다. V14는 설계 근거가 아니다. 구현·검수 완료와 구별하며 이후 Phase30 완료 기록을 따른다.
+
+### 어린이 책 읽기 후속 확인
+
+V15는 StoryWeaver 「The Red Raincoat」의 실제 리더 열기·다음 장 1회, V16은 Book Dash 「Let’s Go Looking」의 정적 펼침 관찰이다. [후속 조사 기록](../development/phase-30/research/followup/cursor-followup.md)에 조작·출처·미확인 라이선스 범위를 구분했다. 기존 실패 주소 V14는 실패 기록으로 유지한다. 새 그림·폰트·문장은 앱에 옮기지 않는다.
+
+## Phase31 모달·자동 재생 조사
+
+실제 Cursor의 [모달과 생성 도구 조사](../development/phase-31/research/references.md), Astra의 [브라우저 기술 진단](../development/phase-31/design/astra/report.md), Opus의 [독립 진단 정정본](../development/phase-31/design/opus/보고서.md)을 T7–T17·V17로 연결했다. 모달 예시는 제한된 Chrome 키보드 조작, Safari 저전력 원인은 추론이며 실제 사용자 브라우저의 play 예외를 관측한 것은 아니다. Phase31 완료 여부는 해당 status.json을 따른다. 생성 도구를 조사한 것과 GPT 랜딩 후보를 실제 생성한 이력은 구분한다.
+
+## Phase32 책장 그림 조사
+
+실제 Cursor Grok 4.7의 [조사 원기록](../development/phase-32/research/references.md)을 V18–V20으로 등록했다. V18은 Dordogne Steam 600×337 미리보기 7장, V19는 Lost Words Steam 600×337 미리보기 4장, V20은 Unpacking 공식 사이트의 574×324 갤러리 4장이다. 게임 실행은 없고 그림을 제품에 넣지 않았다. 적용 여부는 이후 Phase32 구현 기록을 따른다.
+
+Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책등 원칙을 생성 책장에 반영했다. 외부 그림은 사용하지 않았다. [완료·적용 기록](../development/phase-32/completion.md).
+
+## 2026-11-02 UI/UX 문서 재검토 — 단독 제안
+
+사용자 후속 지시에 따라 메인 세션이 직접 조사했다. NN/G 시각적 위계·유사성·동작 목적, Google Material1 동작 문서를 UXD1–UXD5로 등록했다. UXD6 어린이 UX 보고서는 공개 소개만 확인했고 유료 원문은 읽지 않았다. [개선 제안](../development/uiux-direction-study-2026-11-02/proposal.md), [출처·열람 범위](../development/uiux-direction-study-2026-11-02/sources.json). 제품 미적용, 새 Claude 검수 없음.
+
+## 2026-11-03 Phase45 후속
+
+사용자 요청으로 실제 Cursor가 조사한 개인 속도·근거 복귀·교사 멈춤 공식 문서5묶음을 P45-UX-01~05로 등록했다. 제품을 직접 조작한 조사와 구분한다. [조사·적용 판단](../development/phase-45/research/application.md).
+
+후속 좁은 지면 조사: W3C3건은 P45-R2-01·02·04, GOV.UK Radios는 기존 UX41-1에 추가 열람으로 병합했다. [중앙 등록 대응](../development/phase-45/research/central-registration.json).
+
+## 2026-11-04 책 펼침·랜딩 하단
+
+실제 Cursor의 [공식 문서 조사](../development/book-opening-2026-11-04/research/report.md)와 [메인 적용·검증](../development/book-opening-2026-11-04/completion.md). T1·T3는 재열람으로 연결하고 MDN 변환·Material 모션·GOV.UK Footer는 새 항목으로 등록했다. 문서 열람과 실제 제품 동작 검증을 구별한다.
+
+- 2026-11-04 랜딩 자동재생 진단: [공식 자료·실제 브라우저 확인](../development/autoplay-2026-11-04/completion.md). Safari 거부 원인은 미확정이며 Chrome 최초 자동재생 확인과 구분.
+
+- 2026-11-04 책장 여백·투명 탐색: [화면 적용과 검증](../development/shelf-density-2026-11-04/completion.md), [실제 Cursor 조사](../development/shelf-density-2026-11-04/research/report.md). 기존 UXD11 후속 열람과 새 문서 등록은 central-registration.json 참조.
+
+- 2026-11-04 역할 몰입 비교: [다섯 사례·세 방향·추천](../development/role-immersion-2026-11-04/comparison.md), [기존 진단 보존](../development/role-immersion-2026-11-04/baseline-analysis.md). 공식 문서 기반 조사이며 직접 게임 플레이·효과 검증·제품 적용은 아님.
+
+- 2026-11-04 게이미피케이션: [분석 통합·게임 요소·우선순위](../../docs/planning/문학체험-게임요소-설계안.md), [실제 Cursor 3사례](../development/gamification-2026-11-04/cursor/report.md), [메인 정정](../development/gamification-2026-11-04/coordinator-review.md), [논문 3편 열람 범위](../development/gamification-2026-11-04/research-sources.json). 문서 조사이며 게임 실행·효과 검증·제품 반영은 아님.
+
+- 2026-11-04 토끼전 G0/G1: [Cursor 조사와 적용 범위](../development/intrinsic-g0-g1-2026-11-04/cursor/report.md), [중앙 등록 대응](../development/intrinsic-g0-g1-2026-11-04/cursor/central-registration.json). Elsinore·80 Days 기존 항목에 후속 열람을 병합하고 Journey’s End 개별 글만 새로 등록. 게임 미실행, G1 기술 시안 적용, 학생 관찰 전.
+
+- 2026-11-05 문학 수용 개선: Harvard Project Zero의 Step Inside 공식 HTML 열람을 LIT-PZ-STEP-INSIDE로 등록했다. [실제 Cursor의 추가 UI 조사](../development/literary-reception-2026-11-05/cursor/report.md)는 NN/g Tabs, Used Right와 WCAG 1.3.1의 문서 열람이며 제품 실행/효과 연구가 아니다. [개선·검수 기준](../development/literary-reception-2026-11-05/brief.md). 기존 UI 기록과 URL 중복을 확인해 등록했다.
+
+## 2026-11-05 장면 삽화·출처 배치
+
+실제 Cursor의 [공식 자료 2건 열람 기록](../development/scene-art-2026-11-05/cursor/report.md)을 SA-WAI-COMPLEX-20261105·SA-WHATWG-FIGURE-20261105로 등록했다. WAI의 설명 분리와 WHATWG figure 의미를 참고하여 토끼전 장면 삽화와 짧은 표제, 작품 끝 상세 출처를 구성했다. 출처를 끝에 두는 결정은 사용자 요구에 따른 설계이며 명세의 의무 사항이 아니다. [구현·검증 범위](../development/scene-art-2026-11-05/completion.md). 문학 학습효과 근거로 사용하지 않는다.
+
+2026-11-05 [텍스트 정렬 후속](../development/text-alignment-2026-11-05/completion.md): 메인이 W3C Visual Presentation의 기준·의도·효익 절을 확인하고 TA-WCAG148-20261105로 등록했다. 도입 문단 분리와 한쪽 정렬을 적용했으며 Cursor 조사나 전체 접근성 준수로 표시하지 않는다.
+
+2026-11-05 [직접 쓴 말·상황 그림 조사](../development/authored-speech-2026-11-05/cursor/report.md): 실제 Cursor가 GOV.UK 라디오 조건부 질문·Textarea·Character count와 WAI Informative Images 네 공식 문서를 열람했다. AS-GOVUK-RADIOS-COND-20261105·AS-GOVUK-TEXTAREA-20261105·AS-GOVUK-CHARCOUNT-20261105·AS-WAI-INFORMATIVE-20261105로 등록. 서비스 실행·학생 효과 검증은 하지 않았다. [구현 범위](../development/authored-speech-2026-11-05/completion.md).
+
+- 2026-11-05 읽기 정렬·관찰 모달: RL-KLREQ-20261105, RL-CSSTEXT4-20261105, RL-MDN-TEXTWRAP-20261105, RL-WAI-DIALOG-20261105. [Cursor 본문 조사](../development/reading-layout-2026-11-05/cursor/report.md), [적용·검증](../development/reading-layout-2026-11-05/completion.md). CSS/한국어 레이아웃 초안과 브라우저 실제 지원을 구별한다.
+
+## 2026-11-05 직접 체험 링크
+
+[무료 웹·데모·기존 유료 게임 안내](../development/student-agency-2026-11-05/play-guide.md). 메인이 주요4게임의 스토어·언어·데모 표시를 다시 확인하고, 실제 Cursor가 Tick Tock·To Be or Not To Be의 플랫폼·한국어·인원 조건을 확인했다. Sort the Court!와 신뢰의 진화는 비용 질문 뒤 추가한 무료 웹 후보이며 앱에 새 규칙을 적용한 근거가 아니다. 이번 확인은 페이지 글이며 게임 실행·구매·자산 반입 없음. [열람 범위](../development/student-agency-2026-11-05/source-checks.json), [Cursor 원기록](../development/student-agency-2026-11-05/cursor/sources.json).
+
+## 2026-11-05 1인칭 대화 화면
+
+[실제 Cursor 실행 관찰](../development/first-person-2026-11-05/cursor/report.md): Sort the Court! 2.2.0의 첫 조언자 대사와 N 한 번 뒤 반응까지 확인했다. 앞선 미실행 기록은 PLAY-STC-20261105의 prior_observations로 보존했다. W3C 감소 움직임 정의는 POV-W3C-MOTION-20261105로 등록. 대사·화자·짧은 반응만 토끼전에 적용하고 타자 대기·점수·외부 그림은 사용하지 않았다. [구현과 검수 범위](../development/first-person-2026-11-05/completion.md). 학생 학습효과는 아직 확인하지 않았다.
+
+- 2026-11-05 [토끼전 출판 삽화와 우리 이미지 비교](tokki-art-2026-11-05/review.md): 보리·휴머니스트 공개 미리보기 일부 직접 열람. 개선 제안, 앱 미변경.
+
+- 2026-11-06 [토끼전 진입·자막](../development/tokki-entry-2026-11-06/completion.md): 메인이 MDN ::cue·TextTrack cuechange·mode 관련 절을 확인하고 TOKKI-CUE-20261106·TOKKI-CUECHANGE-20261106·TOKKI-TRACKMODE-20261106으로 등록했다. Chrome 실행 확인과 Safari/iOS 미검증을 구분한다. 새 외부 자산은 반입하지 않았다.
+
+2026-11-06 토끼전 한 쌍 비교: [실제 Cursor 공식 문서 조사](../development/tokki-retry-comparison-2026-11-06/cursor/report.md), [중앙 등록](../development/tokki-retry-comparison-2026-11-06/central-registration.json), [구현·실제 Claude 최종 검수](../development/tokki-retry-comparison-2026-11-06/completion.md). WAI disclosure와 ink Choices 문서 관련 절 열람이며 게임 실행·학습효과 근거로 표시하지 않는다.
+
+- 2026-11-07 실제 Cursor의 [개인 메모·명시 제출·실패 재전송 UI 조사](../development/revision-2026-11-07/phase-b-reading/cursor/report.md)를 library.json에 연결했습니다. 공식 공개 HTML 4건의 부분 열람이며, 앱 실행·아동 효과·WCAG 적합성 인증으로 표시하지 않습니다. 명시적 가져오기와 입력 유지 등 일부 원칙을 적용했고 답변 확인 페이지·매번 체크상자는 미적용입니다.
+
+2026-11-07 역할 반응 후속: [실제 Cursor의 아버지·임금 대조](../development/revision-2026-11-07/phase-e-role-depth/cursor/report.md)는 기존 Emily Short·Elsinore 제작 기록만 재사용했다. 새 URL·논문·게임은 열지 않았다. [중앙 ID 대응](../development/revision-2026-11-07/phase-e-role-depth/central-registration.json), [메인 적용 판단과 보류](../development/revision-2026-11-07/phase-e-role-depth/decisions.md). 두 기존 항목의 subsequent_uses에 연결했으며 실제 재열람·제품 반영·학생 효과 근거로 표시하지 않는다.
+
+2026-11-08: [패드·노트북 비교 화면의 공식 UI 자료 4건](../development/revision-2026-11-07/phase-i-compare-flow/cursor/report.md). 실제 Cursor Grok 4.7 문서 열람. 실행·학생 효과와 구분하며 재열람 범위는 `COMPARE-UI-20261108-READ`에 기록했다.
+
+2026-11-08: [짧은6역할 확보원전 대조](../development/revision-2026-11-07/phase-j-short-role-audit/cursor/report.md), [분기 인과 근거 기준·진단](../development/revision-2026-11-07/phase-k-branch-grounding/report.md). 원작 사실·제작진 해석·가정을 구별하며 ‘가상’ 표시만으로 개연성 통과라고 하지 않는다. 현재는 근거 검토 착수이며 원고 적용 완료가 아니다.
+
+
+2026-11-08 BGM·폰트 후보: [메인 공식 자료 1차 조사](../development/bgm-font-research-2026-11-08/main-report.md), [곡·글꼴별 URL/권리/미확인 범위](../development/bgm-font-research-2026-11-08/main-candidates.json). 음악 미청취·새 폰트 렌더 미실시·앱 미반영이며 실제 Cursor의 추가 조사를 별도로 요청한다. 연구 실증은 내년 별도 과제로 두고 프로그램 완성을 우선한다.
+
+
+2026-11-08 실제 Cursor 글꼴·BGM 후속: [공식자료와제외이유](../development/bgm-font-research-2026-11-08/cursor/report.md),[메인비교화면·직접렌더·무음재생검증](../development/bgm-font-research-2026-11-08/preview-report.md). 문서열람/렌더/무음재생/청취를구분했다. 새폰트·곡의앱채택은아직없다.
+
+
+2026-11-08 세 세계 랜딩·도입 음악: [실제 Cursor의 공식 정지 화면/곡 페이지 조사](../development/landing-three-worlds-2026-11-08/cursor/report.md), [메인 판단·열람/권리/미정 범위](../development/landing-three-worlds-2026-11-08/research-assessment.md). 새 그림/음원 반입·생성·청취·본편 적용 없음. 게임 그림은 구도 참고이며 재사용 허락을 확인한 것이 아니다.
+
+2026-11-08 세 세계 랜딩과 Solstice 랜딩 전용 적용: [범위](../development/landing-three-worlds-2026-11-08/implementation-plan.md), [생성·참조](../development/landing-three-worlds-2026-11-08/generation.json), [다운로드·배포](../development/landing-three-worlds-2026-11-08/deployment.json), [Chrome 검증](../development/landing-three-worlds-2026-11-08/proof/evidence.json). 실제 Claude 검수 대기.
+
+2026-11-08 랜딩 방향 재정정: [세 갈래·직접 작품 장면 폐기와 연속 풍경 시안](../development/landing-atmosphere-2026-11-08/brief.md). 기존 Paper Trail/Plucky Squire 조사만 참고했으며 새 레퍼런스 수집/실행 완료로 표시하지 않는다.
+
+2026-11-08 남은 공유 역할의 [실제8경로·원전 대조·구현 순서](../development/revision-2026-11-07/phase-l-shared-grounding/report.md). 기존 보존 판본의 지정 대목 재열람이며 새 외부 조사나 전체 분기 합격이 아니다.
+
+- 2026-11-09 사용자 역사전쟁 정지 화면을 참고한 [전체 화면 영상·책 진입 구현](../development/immersive-book-entry-2026-11-09/brief.md). 게임 실행·코드 복제·학습 효과 검증은 하지 않음.
+
+
+2026-11-09 [ 수록 대목 선정 근거 재점검](../development/passage-selection-rationale-2026-11-09/selection-audit.md): 독자 반응·재해석·인과 연결·문학적 표현에 관한 4편을 추가했다. 3편은 초록·서지, Miall/Kuiken은 PDF 초록·도입 pp.389–391까지다. 현재 20역할을 모두 적합하다고 판정하거나 학생 효과를 입증하지 않았으며, 재선정 후보 기준으로 기록했다.
+
+
+2026-11-09 실제 Cursor의 대목 선정 추가 조사: [논문·교육과정 조사](../development/passage-selection-rationale-2026-11-09/cursor/report.md) · [메인 원작/코드 대조와 정정](../development/passage-selection-rationale-2026-11-09/main-decision.md). 논문2편 신규, 기존 Miall/Kuiken과 교육과정 E1에 추가 열람을 병합했다. 원작의 교사 발언을 제작 교훈으로 오인하거나 이미 있는 연결을 누락 결함으로 판정한 부분은 채택하지 않았다. 전체20역할 검토·학생 효과 검증·제품 변경은 아니다.
+
+
+2026-11-09 대목 선정 최종 반영 협의: [실제 Claude의 판독·설계 검토](../development/passage-selection-rationale-2026-11-09/final-application/claude/design-review.md)와 [메인 결정](../development/passage-selection-rationale-2026-11-09/final-application/main-decisions.md). [기준표](../development/passage-selection-rationale-2026-11-09/selection-criteria.md)와 [재수집 가능한 대목 목록](../development/passage-selection-rationale-2026-11-09/selection-records.md)을 연결했다. 전체20역할 원전 대조·실행 완료는 아니며 미확인 상태를 남겼다.
+
+
+2026-11-09 대목 선정·읽기 보완 최종 반영: [반영·구판 보존·검수와 한계](../development/passage-selection-rationale-2026-11-09/final-application/completion.md). 실제Claude 문학/기능 PASS와 메인 관련36단위·새/구판/중간판본·수업동선 검증을 구별했다. 전체unit468/469(기존1실패)이며 실제학생효과·20역할전체원전검증 완료는 아니다. [선정 기준](../development/passage-selection-rationale-2026-11-09/selection-criteria.md) · [대목 목록](../development/passage-selection-rationale-2026-11-09/selection-records.md).
+
+
+2026-11-09 장면·반응 UI: [메인 확인 공식자료/기존 Cursor 실행기록 재사용 범위](../development/dialogue-layout-2026-11-09/brief.md), [서지·열람/적용](../development/dialogue-layout-2026-11-09/references.json). 새 자료는 library.json에 등록했고 초등 학습효과의 근거로 쓰지 않는다.
+
+
+장면·응답 UI 및1인칭 그림의 현재 반영/검수/독립검증 입구: [최종 기록](../development/dialogue-layout-2026-11-09/completion.md). 기존 설계·중간 질문·미채택 후보 기록과 현재 상태를 구별한다.
+
+
+2026-11-10 최초 Vercel 배포: [구성과 보존 범위](../development/vercel-first-deployment-2026-11-10/plan.md). Vercel CLI/Node/Storage/Marketplace/연결 API/Cron 및 node-postgres 트랜잭션 공식 문서의 관련 절과 실제 CLI를 확인하고 library.json에 기록했다. 프로그램 배포 검증이며 교육 효과 연구 자료가 아니다.
+
+
+2026-11-10 책 진입 전환 논의: [A/B/C 제안·현재 흐름 해석·공식 자료 열람 한계](../development/entry-transition-options-2026-11-10/proposal.md). Apple/Google 문서 설명과 기존 Cursor 관찰을 참고했으며 새 전환 구현/배포는 하지 않았다.
+
+## 2026-11-11 대화 UI 실제 반영
+
+[Cursor Pinterest·공식 게임 화면 조사](../development/speaker-zones-integration-2026-11-10/cursor/report.md)와 [적용 범위](../development/speaker-zones-integration-2026-11-10/implementation.md). 검색 썸네일·핀 클로즈업·공식 정지 화면을 구별한다. 게임 실행/학생 효과 검증이 아니며 외부 미디어는 앱에 반입하지 않았다.
+
+
+2026-11-11: [Fable 심화 계획](../development/fable-learning-depth-plan-2026-11-11/plan.md)의 기존 게임·논문 조사 재인용과 [신하 L1a 첫 구현](../development/learning-depth-l1-2026-11-11/implementation.md)을 library.json의 LEARNING-DEPTH-L1A-20261111에 연결했다. 새 외부 문헌 열람·서지 추가는 없고 기존 출처의 읽은 범위를 확장하지 않는다. 실제 구현 검수와 학생 효과는 아직 미확인이다.
+
+- 2026-11-11 [싱글플레이 대화 직관성 점검](../development/solo-ux-clarity-2026-11-11/diagnosis.md): 3역할 실제 조작과 NN/G·XAG112 관련 절. 제안 단계.
+
+- 2026-11-11 [싱글플레이 국내 UI 조사 종합](../../output/development/solo-ux-clarity-2026-11-11/domestic-synthesis.md): 국내 사업자 선택 동화·교육청 읽기 자료 실행 범위와 적용 후보. 제품 미적용.
+
+- 2026-11-11: [국내 조사 반영 대화 UI·검사·검수 대기](../development/solo-ux-clarity-2026-11-11/implementation/implementation.md). 실제 대사/명시 확인/시간 순서 적용, 효과 입증 아님.
+
+- 2026-11-11 [L1–L4 적용 근거·한계](../development/learning-depth-completion-2026-11-11/source-rationale.md), [현재 구현·검수 상태](../development/learning-depth-completion-2026-11-11/implementation.md). 기존 계획/조사 재사용과 만년 샤쓰 2–4절 대조이며 새 논문 열람·서지 추가 없음. 학생 효과 미검증.
+
+- 2026-11-11 원작 비교·감상 분리/아버지 복식 텍스트 조사: [열람 범위와 적용](../development/father-and-reading-ux-2026-11-11/sources.json), [Cursor 국내 서비스 직접 조사](../development/father-and-reading-ux-2026-11-11/cursor/report.md). 실제 학생 효과 미검증.
+
+2026-11-11 [분기 제작 근거와 한계](../development/literary-depth-reset-2026-11-11/branch-basis.md)·[학년 적합성 재점검](../development/literary-depth-reset-2026-11-11/grade-fit.md). 논문/학회 지침과 원작의 개별 사건 근거를 분리한다. 제품 미반영·효과 미검증.
+
+
+2026-11-12: 실제 Cursor의 [문학 내부 규칙 조사](../development/literary-depth-reset-2026-11-11/cursor/report.md)와 [몰입 장치 후속](../development/literary-depth-reset-2026-11-11/cursor/immersion-followup.md)을 등록했다. 원문/초록/소개 열람은 각 기록을 따른다. 게임 실행·영상 재생·학생 효과 검증은 미확인. [메인 판단](../development/literary-depth-reset-2026-11-11/cursor/main-decision.md)에 따라 제안 상태를 유지한다.
+
+2026-11-12 [능력치·다양한 게임 규칙 비교 조사 요청](../development/literary-depth-reset-2026-11-11/cursor/game-systems/request-context.md). 메인은 Reigns 공식 소개만 열람했고 실제 Cursor에 비교 조사를 요청했다. 게임 미실행·제품 미적용.
+
+2026-11-12 [9게임 규칙 비교](../development/literary-depth-reset-2026-11-11/cursor/game-systems/report.md) 공식자료17건의 Cursor 열람 보고를 등록했다. 실제 플레이 미확인. [메인 판단](../development/literary-depth-reset-2026-11-11/cursor/game-systems/main-decision.md): 기존 상태 표시만으로 능력치 요청을 충족하기 부족하여 수치형 안의 보완 조사를 요청했다. 제품 미적용.
+
+2026-11-12 [수치형 규칙3안](../development/literary-depth-reset-2026-11-11/cursor/game-systems/numeric-systems.md), [조사 정정](../development/literary-depth-reset-2026-11-11/cursor/game-systems/errata.md), [메인 원문 대조와 추천](../development/literary-depth-reset-2026-11-11/cursor/game-systems/numeric-main-decision.md). 보관 원작의 관련 부분만 확인했다. 숫자·임계값은 설계 가설이며 제품 미적용.
+
+2026-11-12 [와일드 연구 대조·토끼전 오독 확인](../development/numeric-game-review-2026-11-12/cursor-wilde-research/report.md): Cursor가 학술지3편과 대학 독립 에세이1편의 관련 부분 열람. 메인은 보고서만 확인. 원작 읽기와 게임 규칙 가설을 구분하며 학생 효과 근거가 아니다. [수정 설계 재검수](../development/numeric-game-review-2026-11-12/revised-review.md)는 아직 구현 승인 불가.

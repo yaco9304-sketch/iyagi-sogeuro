@@ -1,0 +1,18 @@
+[
+  {
+    "file": "evidence/literature/phase37/happy-prince.html",
+    "url": "https://www.gutenberg.org/cache/epub/902/pg902-images.html",
+    "sha256": "8926a499152ff25a236056bb41b9ac406cde4d1fa41b6a861da7be55180aa3f2",
+    "bytes": 124020
+  },
+  {
+    "file": "emperor.html",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>"
+  },
+  {
+    "file": "evidence/literature/phase37/bang-reference.html",
+    "url": "https://sofa-library.tistory.com/18",
+    "sha256": "48d071e56032dfe05fdabc27fe95a7fb6937f306b80562f3e53dcb8664b0ccc1",
+    "bytes": 75100
+  }
+]

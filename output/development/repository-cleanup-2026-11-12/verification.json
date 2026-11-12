@@ -1,0 +1,31 @@
+{
+  "scope": "Only Git-staged files exported into a fresh temporary directory; npm ci then npm test and localhost HTTP smoke. Not browser/real student validation.",
+  "npmCi": "passed",
+  "unitTests": {
+    "total": 526,
+    "passed": 526,
+    "failed": 0
+  },
+  "http": [
+    {
+      "path": "index.html",
+      "status": 200
+    },
+    {
+      "path": "story-app.js",
+      "status": 200
+    },
+    {
+      "path": "assets/landing-bg.mp4",
+      "status": 200
+    },
+    {
+      "path": "assets/music/solstice.mp3",
+      "status": 200
+    },
+    {
+      "path": "assets/video/tokki-recap-v2.mp4",
+      "status": 200
+    }
+  ]
+}

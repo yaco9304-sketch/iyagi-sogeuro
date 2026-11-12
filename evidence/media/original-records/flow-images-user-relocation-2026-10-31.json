@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-10-31T04:30:40.373058+00:00",
+  "reason": "사용자 폴더 이동 확인",
+  "content_unchanged": true,
+  "moves": [
+    {
+      "from": "images/토끼전_대신.jpg",
+      "to": "output/assets/images/토끼전_대신.jpg",
+      "sha256": "fc4dbd1785efd3de444f17fd9ec0f374069472e753a6442ef87ed56ee00b9972"
+    },
+    {
+      "from": "images/토끼전_용궁.jpg",
+      "to": "output/assets/images/토끼전_용궁.jpg",
+      "sha256": "b3379755e0ca5d5dd6765c05aeeceb6808921895a5cafe48413cabed4e1a8921"
+    },
+    {
+      "from": "images/토끼전_용왕.jpg",
+      "to": "output/assets/images/토끼전_용왕.jpg",
+      "sha256": "f4d23fd7290200a8d0d66fe81fec792e0780e99463fa2a0ebef2141a07424e4d"
+    },
+    {
+      "from": "images/토끼전_자라.jpg",
+      "to": "output/assets/images/토끼전_자라.jpg",
+      "sha256": "c7a80e528942fd9a05049a72a8b8827694327345d03f54a72a5d9f56352751dd"
+    },
+    {
+      "from": "images/토끼전_토끼.jpg",
+      "to": "output/assets/images/토끼전_토끼.jpg",
+      "sha256": "0d6d232051c5eedbb3aec884b79c0cf9c6006b9f44e7283de4bdf0f2852ed5df"
+    },
+    {
+      "from": "images/홍길동전_길동.jpg",
+      "to": "output/assets/images/홍길동전_길동.jpg",
+      "sha256": "e7b7a189b40e0839bb46d4b1551313a76c683df82bbd32ef507fc57d0dcb633c"
+    },
+    {
+      "from": "images/홍길동전_아버지.jpg",
+      "to": "output/assets/images/홍길동전_아버지.jpg",
+      "sha256": "2f1c41633ed7f849aca87289ec91eefd843f262e10d12a1b5fbaefade31f853f"
+    },
+    {
+      "from": "images/홍길동전_어머니.jpg",
+      "to": "output/assets/images/홍길동전_어머니.jpg",
+      "sha256": "12ab1bb10fbc5c07176314440f17436fe54ff9afb16197dcdfc0be0186508f95"
+    },
+    {
+      "from": "images/홍길동전_집.jpg",
+      "to": "output/assets/images/홍길동전_집.jpg",
+      "sha256": "e749fa70184a894ba44000ed3d19ff16dea075cf0de2383c228d4e957a9f154d"
+    },
+    {
+      "from": "images/홍길동전_형.jpg",
+      "to": "output/assets/images/홍길동전_형.jpg",
+      "sha256": "5835ca207eac11da046a885d59224a7dd205960f9501a50d8228af22c012df65"
+    }
+  ]
+}

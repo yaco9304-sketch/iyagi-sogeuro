@@ -1,0 +1,897 @@
+{
+  "purpose": "N2 메인 구현/Claude 독립 초검·직접 수정/메인 최종 검증의 실제UI 캡처",
+  "new_ai_media": false,
+  "student_data": "실제 학생 자료 없음. 합성 QA 문자열만 사용.",
+  "images": [
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/finish-320.png",
+      "sha256": "5cfeace81ff500d368543df90fc6fe09f35b27fd4cba2bf755933e224fd5abb0",
+      "bytes": 191510,
+      "file_modified_at_utc": "2026-11-06T15:22:43.517338+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/composer-mother-320.png",
+      "sha256": "739fd3bd5e48487425e8ebf0c43402bc0cb1ea25681aa8221aad55d6ef3d49a9",
+      "bytes": 131869,
+      "file_modified_at_utc": "2026-11-06T15:22:33.118546+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/composer-pause-320.png",
+      "sha256": "bfb830f6953dc0225646e82473a05ed22d8ad4c56d18d76575c06f9284e4150b",
+      "bytes": 126627,
+      "file_modified_at_utc": "2026-11-06T15:22:29.193074+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/example-carried.png",
+      "sha256": "e04c0502ee1df89ef9ab8842bfead1a141b4d47452fa63df74747d72685ae281",
+      "bytes": 801030,
+      "file_modified_at_utc": "2026-11-06T15:22:36.206012+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/composer-courtyard-320.png",
+      "sha256": "b1326769a0665a7ccfb7ac2a281761d95e4316a98e8b240e596eba44f84357bf",
+      "bytes": 128958,
+      "file_modified_at_utc": "2026-11-06T15:22:24.008111+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/original-1-320.png",
+      "sha256": "ffaf9e4046e8e6dbe263aa1d84c49ec2ede5ac48a09ac90dd67fd3e603b7625d",
+      "bytes": 192751,
+      "file_modified_at_utc": "2026-11-06T15:22:42.253088+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/sources-320.png",
+      "sha256": "06abfe8f0849faa66631b97e4d3c2078d22ab2d1552ec20b7a6c485e0fec16db",
+      "bytes": 213015,
+      "file_modified_at_utc": "2026-11-06T15:22:43.757405+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/original-2-320.png",
+      "sha256": "e64b929a1d32b7be8d99b304beea7b3ff124a7c93abead16317942452518196d",
+      "bytes": 189895,
+      "file_modified_at_utc": "2026-11-06T15:22:42.626805+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/composer-answer-320.png",
+      "sha256": "3715f89567e40c5bb0478b44f86bb52bb7ed105bd0c1f929b9ad9fe645e0d829",
+      "bytes": 128084,
+      "file_modified_at_utc": "2026-11-06T15:22:26.203107+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/browser/original-3-320.png",
+      "sha256": "48a496a8e710ff0ca564f88605abecf36d0633bd2c6d238e60bf4654702fd0b0",
+      "bytes": 172490,
+      "file_modified_at_utc": "2026-11-06T15:22:43.157552+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/extra/art-mother-320.png",
+      "sha256": "413b6615e118707051335bd53cc00dcea91e13766f69222f3b4c2ef108a1a931",
+      "bytes": 192745,
+      "file_modified_at_utc": "2026-11-06T15:23:47.867182+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/extra/art-opening-320.png",
+      "sha256": "5ae3b47382aa85b533d9b73cc4f12612421e0b4762fbb1ffe55b4a454bd1415b",
+      "bytes": 197198,
+      "file_modified_at_utc": "2026-11-06T15:23:47.317475+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/extra/art-mother-1366.png",
+      "sha256": "c8d0ada5b13a7785ae4cc86ac25fcc6fd4db0938c4bc9829b08430af76218910",
+      "bytes": 803325,
+      "file_modified_at_utc": "2026-11-06T15:23:53.486165+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/extra/art-opening-1366.png",
+      "sha256": "598a84deddfdff00c6aafdb91c2bc83dd29082304a3c2c7eabca05f25ce5a0da",
+      "bytes": 782532,
+      "file_modified_at_utc": "2026-11-06T15:23:52.448784+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/everlasting-shirt-v1-play-820.png",
+      "sha256": "bf33fcbb6172b36e14e83164f207b924839776ce9adfa20540921373fad43550",
+      "bytes": 638644,
+      "file_modified_at_utc": "2026-11-06T15:24:16.394886+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/emperor-clothes-v1-large-contrast.png",
+      "sha256": "43aa0b3e4c2c212cc9e11f17861dfaae4e1c036ffd585b29d15325b0ce221571",
+      "bytes": 130198,
+      "file_modified_at_utc": "2026-11-06T15:24:19.399391+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/honggildong-v3-play-390.png",
+      "sha256": "2bbe39d35e2624692e622409988baec7cde45d83d1d609151ed6a30280435a41",
+      "bytes": 245642,
+      "file_modified_at_utc": "2026-11-06T15:24:10.565902+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/emperor-clothes-v1-play-820.png",
+      "sha256": "062536bf5fa0dde209aaa892b380d50ad01df3bb95a5787801598d20c80d2b04",
+      "bytes": 660429,
+      "file_modified_at_utc": "2026-11-06T15:24:19.139301+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/happy-prince-v1-large-contrast.png",
+      "sha256": "0bdb067b259f4ec169d4733c773afc8d1b44736638a238ee981c482a2fdf30bd",
+      "bytes": 116510,
+      "file_modified_at_utc": "2026-11-06T15:24:13.685141+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/happy-prince-v1-comparison.png",
+      "sha256": "e005a5d8e9fb7284514a797c3c7bac099f760788be10ca6dc8d812d47cfb69bc",
+      "bytes": 852841,
+      "file_modified_at_utc": "2026-11-06T15:24:14.903384+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/happy-prince-v1-play-820.png",
+      "sha256": "8a27dfba52b290dac9b038f2c17d00d2d911e7ed7097cc6c2b63cd73e652efb8",
+      "bytes": 640645,
+      "file_modified_at_utc": "2026-11-06T15:24:13.407007+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/everlasting-shirt-v1-comparison.png",
+      "sha256": "443b66a82f8748eaa3f0fdad310e08b3b0114a3f16c7cabc54b96cc82e6e5a93",
+      "bytes": 860661,
+      "file_modified_at_utc": "2026-11-06T15:24:17.711367+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/honggildong-v3-play-320.png",
+      "sha256": "3b8c0754ffe678e01ce7f888ddb1c037ad91decde2132e32617f3586e01893e1",
+      "bytes": 188010,
+      "file_modified_at_utc": "2026-11-06T15:24:10.663934+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/honggildong-v3-large-contrast.png",
+      "sha256": "9c5e8efcf8604717881567f60f6d5f1997adb6fb302f5d113f22437fa99d3d78",
+      "bytes": 75417,
+      "file_modified_at_utc": "2026-11-06T15:24:10.719655+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/happy-prince-v1-play-1366.png",
+      "sha256": "cec5eaa7af72d433345e498db1eab0ab2d69dfb73fb221f254730cda2d0cb145",
+      "bytes": 1002433,
+      "file_modified_at_utc": "2026-11-06T15:24:13.143366+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/everlasting-shirt-v1-play-320.png",
+      "sha256": "487257f36633f2efc5f5dd72ca2d0b30f53403e48f76a5b51ff8fa4b8b10d649",
+      "bytes": 230136,
+      "file_modified_at_utc": "2026-11-06T15:24:16.608744+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/emperor-clothes-v1-comparison.png",
+      "sha256": "c17cf5e5a7cdf5be38591c2ea801177b981e16d87fbdc099d6403d965e6a2ea1",
+      "bytes": 840565,
+      "file_modified_at_utc": "2026-11-06T15:24:20.564492+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/happy-prince-v1-play-390.png",
+      "sha256": "e1738a71f1ec4f474a70ac2b3c7af12999ba292f373294687f491cd80695200c",
+      "bytes": 312170,
+      "file_modified_at_utc": "2026-11-06T15:24:13.528527+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/emperor-clothes-v1-play-320.png",
+      "sha256": "a04213964dcfb46b1ed4654760c2b47caa1ac1266449cfcbd03439c0c7f15da8",
+      "bytes": 237031,
+      "file_modified_at_utc": "2026-11-06T15:24:19.355400+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/everlasting-shirt-v1-large-contrast.png",
+      "sha256": "0cf603e2d593f57710ca11f58a14c3158c25948d1b43a9128ddf10a7afe8ada1",
+      "bytes": 122348,
+      "file_modified_at_utc": "2026-11-06T15:24:16.669317+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/honggildong-v3-play-1366.png",
+      "sha256": "3fa174df125991501c346a53fba46683d92597b5a5c9562ac58b6ae16a741ad0",
+      "bytes": 789088,
+      "file_modified_at_utc": "2026-11-06T15:24:10.180371+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/everlasting-shirt-v1-play-1366.png",
+      "sha256": "e74d84c96a6e32a4c39f7c5252ce15916a949b487d9e1059f0341ab7c4644e9e",
+      "bytes": 1000081,
+      "file_modified_at_utc": "2026-11-06T15:24:16.123898+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/happy-prince-v1-play-320.png",
+      "sha256": "5d490e2c5a98b1010a5fcd6ab42d50aca974c0574788e306002a31c71a7a5d62",
+      "bytes": 226488,
+      "file_modified_at_utc": "2026-11-06T15:24:13.625540+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/emperor-clothes-v1-play-390.png",
+      "sha256": "0ca040d1a3bbcce3c55622843f968032c50d484072ea293cc60621dddf32b78e",
+      "bytes": 331199,
+      "file_modified_at_utc": "2026-11-06T15:24:19.260598+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/honggildong-v3-comparison.png",
+      "sha256": "b5fd6db275c1ae059f7e780c49357c7ec2c019c18e744f406138cf282dd2677c",
+      "bytes": 871898,
+      "file_modified_at_utc": "2026-11-06T15:24:11.971914+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/honggildong-v3-play-820.png",
+      "sha256": "7fb9093bc58d0fe3ca4792346d0af9d1858ab3793ae028c7b464417028b5c8b6",
+      "bytes": 574122,
+      "file_modified_at_utc": "2026-11-06T15:24:10.443095+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/emperor-clothes-v1-play-1366.png",
+      "sha256": "aa0cf4668563d2b323f3f9b2cc16f864fd05d4e3535244f593b396a42c62c506",
+      "bytes": 1051098,
+      "file_modified_at_utc": "2026-11-06T15:24:18.878504+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/character-browser/everlasting-shirt-v1-play-390.png",
+      "sha256": "69b89b0e36dd574ced39638cfab573010ae2504904f8aa97b9ebab69b85531be",
+      "bytes": 316707,
+      "file_modified_at_utc": "2026-11-06T15:24:16.513483+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/n2-browser/composer.png",
+      "sha256": "74265a4679767577bd386353a3b77fff3d80d7f6bcaa968941b7e622be2ef7d4",
+      "bytes": 806367,
+      "file_modified_at_utc": "2026-11-06T15:24:03.384228+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/n2-browser/original-1-320.png",
+      "sha256": "5da45fd51e76a2c8b83b2dbafccda9a1c609ff9b60ed9d18ee48378f88170df3",
+      "bytes": 194185,
+      "file_modified_at_utc": "2026-11-06T15:24:04.263702+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/n2-browser/original-2-320.png",
+      "sha256": "7fadcefb107e3c90a8512555ebc0d7b8a0c84ae958d97b7d916135f5b461d7b6",
+      "bytes": 191495,
+      "file_modified_at_utc": "2026-11-06T15:24:04.717152+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-review/evidence/n2-browser/original-3-320.png",
+      "sha256": "c64cda3da1865c6d469ffd574078776356249647656e449894c7c703085dbbd4",
+      "bytes": 174037,
+      "file_modified_at_utc": "2026-11-06T15:24:05.188178+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/main-fifth/composer.png",
+      "sha256": "958e654e478a129686c9276d9db163179d8a1575307d7d9a7fd0beed2d6a3eb9",
+      "bytes": 802908,
+      "file_modified_at_utc": "2026-11-06T15:18:59.361764+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/main-fifth/original-1-320.png",
+      "sha256": "ffaf9e4046e8e6dbe263aa1d84c49ec2ede5ac48a09ac90dd67fd3e603b7625d",
+      "bytes": 192751,
+      "file_modified_at_utc": "2026-11-06T15:18:59.675036+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/main-fifth/original-2-320.png",
+      "sha256": "e3386cf5155fcc06f2dac084e027d0e2150f8b08e7656e543f5afbdf086676ab",
+      "bytes": 189877,
+      "file_modified_at_utc": "2026-11-06T15:18:59.827539+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/main-fifth/original-3-320.png",
+      "sha256": "661e09380c2c122a30ff3d173b27f9ccfd1019c2bcffdbf1fef9882b1a0dc2f5",
+      "bytes": 172511,
+      "file_modified_at_utc": "2026-11-06T15:18:59.991538+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/final-ui/composer.png",
+      "sha256": "3aed469009efaf1c3ff56e2bc440f0c4fff3ff36a01cb91565ec5122ae9c47b1",
+      "bytes": 800511,
+      "file_modified_at_utc": "2026-11-06T15:44:41.067578+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/final-ui/original-1-320.png",
+      "sha256": "8981774454a74266f5c01c644851c0c9c51ae54dabbe7d6bf5424746284a1fdc",
+      "bytes": 199669,
+      "file_modified_at_utc": "2026-11-06T15:44:41.517544+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/final-ui/original-2-320.png",
+      "sha256": "becd44856dd3efd0f7f34844d9c81572a8e8fc5148f626e1f22532a76b44048e",
+      "bytes": 181987,
+      "file_modified_at_utc": "2026-11-06T15:44:41.723940+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/main-verification/final-ui/original-3-320.png",
+      "sha256": "4288f20532ebd05dfdf7eca37581b54d6a9624348c71f74567330269cb00ae87",
+      "bytes": 168281,
+      "file_modified_at_utc": "2026-11-06T15:44:42.011740+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "main"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/finish-320.png",
+      "sha256": "a31437d65cfda51063d166e145818dc2a39503c0e6f088aaaf160c6971c34a3d",
+      "bytes": 192714,
+      "file_modified_at_utc": "2026-11-06T15:39:19.400059+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/composer-mother-320.png",
+      "sha256": "59187057fe1fc77b9e2f48df61bc28f762f5ce9f1f7371c492056bfa284e0efc",
+      "bytes": 129982,
+      "file_modified_at_utc": "2026-11-06T15:39:16.580855+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/cancel-buttons.png",
+      "sha256": "82ec56031f56f0b7216590914dcd202abe8aa01a0eb10da9c1a948fdae21ac94",
+      "bytes": 822190,
+      "file_modified_at_utc": "2026-11-06T15:39:09.101659+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/composer-pause-320.png",
+      "sha256": "0f63b5532e49e4e56e9e93fcb2766e926d9059e81fa2dd8f93268177708f054f",
+      "bytes": 124370,
+      "file_modified_at_utc": "2026-11-06T15:39:14.380876+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/composer-courtyard-320.png",
+      "sha256": "9984a00a6d59402875b39c45a5c78cd86801d06fb4104de10215d01b8168986e",
+      "bytes": 126639,
+      "file_modified_at_utc": "2026-11-06T15:39:10.721494+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/original-1-320.png",
+      "sha256": "8981774454a74266f5c01c644851c0c9c51ae54dabbe7d6bf5424746284a1fdc",
+      "bytes": 199669,
+      "file_modified_at_utc": "2026-11-06T15:39:18.703971+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/original-2-320.png",
+      "sha256": "95c62f9468e3bfb0d579cb96e281f9ed54586760da2c3511b59f62bb93fd9a57",
+      "bytes": 181992,
+      "file_modified_at_utc": "2026-11-06T15:39:18.981787+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/composer-answer-320.png",
+      "sha256": "8366fb84242668498a5391ca0ffb88ae01ac2b75ad6d458d70387bfcfc80b944",
+      "bytes": 126585,
+      "file_modified_at_utc": "2026-11-06T15:39:12.818107+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/browser/original-3-320.png",
+      "sha256": "eacd0bea82e29f615a3736739bd744178aa2ea3aa619aa67e1e9ff60153b1b9e",
+      "bytes": 166551,
+      "file_modified_at_utc": "2026-11-06T15:39:19.242103+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/everlasting-shirt-v1-play-820.png",
+      "sha256": "9e4af6983df1d7fb5d831334703cf47f4ca768450dc74bee31b0e478c9cfd46a",
+      "bytes": 638250,
+      "file_modified_at_utc": "2026-11-06T15:39:55.389203+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/emperor-clothes-v1-large-contrast.png",
+      "sha256": "43aa0b3e4c2c212cc9e11f17861dfaae4e1c036ffd585b29d15325b0ce221571",
+      "bytes": 130198,
+      "file_modified_at_utc": "2026-11-06T15:39:58.352766+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/honggildong-v3-play-390.png",
+      "sha256": "2bbe39d35e2624692e622409988baec7cde45d83d1d609151ed6a30280435a41",
+      "bytes": 245642,
+      "file_modified_at_utc": "2026-11-06T15:39:47.369111+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/emperor-clothes-v1-play-820.png",
+      "sha256": "819669479eb8665b7a2981f57532612aa1f3aa7ade7dbb6e30bc744320a4ab9d",
+      "bytes": 660559,
+      "file_modified_at_utc": "2026-11-06T15:39:58.080658+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/happy-prince-v1-large-contrast.png",
+      "sha256": "0bdb067b259f4ec169d4733c773afc8d1b44736638a238ee981c482a2fdf30bd",
+      "bytes": 116510,
+      "file_modified_at_utc": "2026-11-06T15:39:52.856339+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/happy-prince-v1-comparison.png",
+      "sha256": "e005a5d8e9fb7284514a797c3c7bac099f760788be10ca6dc8d812d47cfb69bc",
+      "bytes": 852841,
+      "file_modified_at_utc": "2026-11-06T15:39:53.975464+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/happy-prince-v1-play-820.png",
+      "sha256": "8a27dfba52b290dac9b038f2c17d00d2d911e7ed7097cc6c2b63cd73e652efb8",
+      "bytes": 640645,
+      "file_modified_at_utc": "2026-11-06T15:39:52.583512+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/everlasting-shirt-v1-comparison.png",
+      "sha256": "443b66a82f8748eaa3f0fdad310e08b3b0114a3f16c7cabc54b96cc82e6e5a93",
+      "bytes": 860661,
+      "file_modified_at_utc": "2026-11-06T15:39:56.677046+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/honggildong-v3-play-320.png",
+      "sha256": "3b8c0754ffe678e01ce7f888ddb1c037ad91decde2132e32617f3586e01893e1",
+      "bytes": 188010,
+      "file_modified_at_utc": "2026-11-06T15:39:47.613981+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/honggildong-v3-large-contrast.png",
+      "sha256": "9c5e8efcf8604717881567f60f6d5f1997adb6fb302f5d113f22437fa99d3d78",
+      "bytes": 75417,
+      "file_modified_at_utc": "2026-11-06T15:39:47.771768+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/happy-prince-v1-play-1366.png",
+      "sha256": "1983de927059a75a74a3040801b766156855836d7f72297506b857f834633006",
+      "bytes": 1002439,
+      "file_modified_at_utc": "2026-11-06T15:39:52.320669+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/everlasting-shirt-v1-play-320.png",
+      "sha256": "df88803a716f0db020bb6d450c3f694798477a94fb99c3c188072943f3328ec8",
+      "bytes": 228261,
+      "file_modified_at_utc": "2026-11-06T15:39:55.595759+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/emperor-clothes-v1-comparison.png",
+      "sha256": "c17cf5e5a7cdf5be38591c2ea801177b981e16d87fbdc099d6403d965e6a2ea1",
+      "bytes": 840565,
+      "file_modified_at_utc": "2026-11-06T15:39:59.552534+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/happy-prince-v1-play-390.png",
+      "sha256": "e1738a71f1ec4f474a70ac2b3c7af12999ba292f373294687f491cd80695200c",
+      "bytes": 312170,
+      "file_modified_at_utc": "2026-11-06T15:39:52.698798+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/emperor-clothes-v1-play-320.png",
+      "sha256": "a04213964dcfb46b1ed4654760c2b47caa1ac1266449cfcbd03439c0c7f15da8",
+      "bytes": 237031,
+      "file_modified_at_utc": "2026-11-06T15:39:58.293323+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/everlasting-shirt-v1-large-contrast.png",
+      "sha256": "0cf603e2d593f57710ca11f58a14c3158c25948d1b43a9128ddf10a7afe8ada1",
+      "bytes": 122348,
+      "file_modified_at_utc": "2026-11-06T15:39:55.636230+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/honggildong-v3-play-1366.png",
+      "sha256": "00974046ba8175b3ea79e26857438ff341ba6fd57e0bf49e476341c3c3a85ed8",
+      "bytes": 789033,
+      "file_modified_at_utc": "2026-11-06T15:39:46.673394+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/everlasting-shirt-v1-play-1366.png",
+      "sha256": "e74d84c96a6e32a4c39f7c5252ce15916a949b487d9e1059f0341ab7c4644e9e",
+      "bytes": 1000081,
+      "file_modified_at_utc": "2026-11-06T15:39:55.134821+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/happy-prince-v1-play-320.png",
+      "sha256": "5d490e2c5a98b1010a5fcd6ab42d50aca974c0574788e306002a31c71a7a5d62",
+      "bytes": 226488,
+      "file_modified_at_utc": "2026-11-06T15:39:52.793128+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/emperor-clothes-v1-play-390.png",
+      "sha256": "0ca040d1a3bbcce3c55622843f968032c50d484072ea293cc60621dddf32b78e",
+      "bytes": 331199,
+      "file_modified_at_utc": "2026-11-06T15:39:58.198502+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/honggildong-v3-comparison.png",
+      "sha256": "50c6da552855e0723f50b9b7a01151ba060eedcc8f68e2139500e818a48b654f",
+      "bytes": 880998,
+      "file_modified_at_utc": "2026-11-06T15:39:50.555448+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/honggildong-v3-play-820.png",
+      "sha256": "049f6d32397b16a58810b483f46251eb9fadb7a3f68f95d6f38aee467ba51c38",
+      "bytes": 574270,
+      "file_modified_at_utc": "2026-11-06T15:39:47.088436+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/emperor-clothes-v1-play-1366.png",
+      "sha256": "aa0cf4668563d2b323f3f9b2cc16f864fd05d4e3535244f593b396a42c62c506",
+      "bytes": 1051098,
+      "file_modified_at_utc": "2026-11-06T15:39:57.797046+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/character-browser/everlasting-shirt-v1-play-390.png",
+      "sha256": "67f33f368e71d27d98fc6c48bfe32babf5586d071d51a512101355eeb1d35843",
+      "bytes": 314324,
+      "file_modified_at_utc": "2026-11-06T15:39:55.498556+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/page1/page1-scrolled.png",
+      "sha256": "a0978a6df1d8038a8628d81533490373a6b2d0157bc500c1c22e2cbba5be79cc",
+      "bytes": 200388,
+      "file_modified_at_utc": "2026-11-06T15:40:02.012980+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/page1/page1-fresh.png",
+      "sha256": "8981774454a74266f5c01c644851c0c9c51ae54dabbe7d6bf5424746284a1fdc",
+      "bytes": 199669,
+      "file_modified_at_utc": "2026-11-06T15:40:01.915252+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/n2-browser/composer.png",
+      "sha256": "3aed469009efaf1c3ff56e2bc440f0c4fff3ff36a01cb91565ec5122ae9c47b1",
+      "bytes": 800511,
+      "file_modified_at_utc": "2026-11-06T15:39:33.565876+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/n2-browser/original-1-320.png",
+      "sha256": "8981774454a74266f5c01c644851c0c9c51ae54dabbe7d6bf5424746284a1fdc",
+      "bytes": 199669,
+      "file_modified_at_utc": "2026-11-06T15:39:34.164603+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/n2-browser/original-2-320.png",
+      "sha256": "becd44856dd3efd0f7f34844d9c81572a8e8fc5148f626e1f22532a76b44048e",
+      "bytes": 181987,
+      "file_modified_at_utc": "2026-11-06T15:39:34.345585+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    },
+    {
+      "path": "output/development/n2-gildong-2026-11-07/claude-fixes/evidence/n2-browser/original-3-320.png",
+      "sha256": "35f604c0c9b270ddb758ea8e5e7ea2a7506f4c5490d9d710252869018c21282a",
+      "bytes": 168262,
+      "file_modified_at_utc": "2026-11-06T15:39:34.638888+00:00",
+      "time_note": "파일 수정시각. 생성시각으로 단정하지 않음. 복사본은 원본 수정시각 보존.",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false,
+      "operator": "actual Claude"
+    }
+  ]
+}

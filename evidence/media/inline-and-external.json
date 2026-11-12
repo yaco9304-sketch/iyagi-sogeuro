@@ -1,0 +1,42 @@
+{
+  "inline": [
+    {
+      "file": "web/dist/book-presentation.js",
+      "tool": "Codex 코드 작성; SVG/CSS",
+      "model": "미확인",
+      "note": "이미지 생성 모델이 아닌 AI 보조 코드. 파일 단위 이력과 별도로 inline 그래픽 포함"
+    },
+    {
+      "file": "web/dist/index.html",
+      "tool": "Codex 코드 작성; SVG/CSS",
+      "model": "미확인",
+      "note": "이미지 생성 모델이 아닌 AI 보조 코드. 파일 단위 이력과 별도로 inline 그래픽 포함"
+    },
+    {
+      "file": "web/dist/styles.css",
+      "tool": "Codex 코드 작성; SVG/CSS",
+      "model": "미확인",
+      "note": "이미지 생성 모델이 아닌 AI 보조 코드. 파일 단위 이력과 별도로 inline 그래픽 포함"
+    }
+  ],
+  "unused_ai": [
+    {
+      "tool": "OpenAI image_gen / image_gen.imagegen",
+      "model": "미확인",
+      "status": "대화 중 생성한 미채택 용궁 초안; 앱에 미사용",
+      "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-008d0512-335c-42aa-9a65-e34aacc237fd.png",
+      "prompt": "원문 미복구 — 대화 요약만 존재",
+      "file_exists": true,
+      "preserved_copy": "evidence/media/unused-ai/exec-008d0512-335c-42aa-9a65-e34aacc237fd.png"
+    },
+    {
+      "tool": "OpenAI image_gen / image_gen.imagegen",
+      "model": "미확인",
+      "status": "대화 중 생성한 미채택 용궁 초안; 앱에 미사용",
+      "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-9dc35e3b-ec6b-4810-aa7c-1bfcbd8d602f.png",
+      "prompt": "원문 미복구 — 대화 요약만 존재",
+      "file_exists": true,
+      "preserved_copy": "evidence/media/unused-ai/exec-9dc35e3b-ec6b-4810-aa7c-1bfcbd8d602f.png"
+    }
+  ]
+}

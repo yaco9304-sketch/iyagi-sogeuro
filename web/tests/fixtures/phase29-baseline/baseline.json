@@ -1,0 +1,91 @@
+{
+  "captured_at": "2026-11-02T03:53:15.476979+00:00",
+  "files": [
+    {
+      "path": "web/dist/story-app.js",
+      "sha256": "f64978bad85735653f52a7005832caf5dff48048dda709b83a06ce116948ab13",
+      "baseline": "output/development/phase-29/baseline/web/dist/story-app.js"
+    },
+    {
+      "path": "web/dist/story.css",
+      "sha256": "316dd86d08b69725a6973db6f818906c3d13f107e75b2b5f1ada952570f416a2",
+      "baseline": "output/development/phase-29/baseline/web/dist/story.css"
+    },
+    {
+      "path": "web/dist/book-presentation.css",
+      "sha256": "1da24780e09eb31983a76534f86536b357deee3279251167661d537a4bd2fda3",
+      "baseline": "output/development/phase-29/baseline/web/dist/book-presentation.css"
+    },
+    {
+      "path": "web/dist/styles.css",
+      "sha256": "1e7733002460ea7bc6d0b5d224ecf005b69fc837d5a4224543f42a12f59d1d0f",
+      "baseline": "output/development/phase-29/baseline/web/dist/styles.css"
+    },
+    {
+      "path": "web/dist/discussion-ui.js",
+      "sha256": "7bc2b5ecbd7fbb7cf6d1394c8cdc23efc8a6b275ab1dde7097f455763e654506",
+      "baseline": "output/development/phase-29/baseline/web/dist/discussion-ui.js"
+    },
+    {
+      "path": "web/dist/literature.js",
+      "sha256": "7ad8d885fc8e75cba4d06f2ae803e134628522ed457993ef1af40faa4589f51f",
+      "baseline": "output/development/phase-29/baseline/web/dist/literature.js"
+    },
+    {
+      "path": "web/dist/discussion-records.js",
+      "sha256": "eb46e44256bce6c83b3ab8a924e4fd0c37327a7dc7fd29132c6c9c7f866a6f33",
+      "baseline": "output/development/phase-29/baseline/web/dist/discussion-records.js"
+    },
+    {
+      "path": "web/dist/honggildong-data.js",
+      "sha256": "50ed4b8d6d487f1a3a150dd9c02588e88bd979f7bcf52b7875507c747c39047a",
+      "baseline": "output/development/phase-29/baseline/web/dist/honggildong-data.js"
+    },
+    {
+      "path": "web/dist/tokki-source.js",
+      "sha256": "1ae580202a1bc416445264de272219603632eedb988dd6c07fc79dab9c231aa0",
+      "baseline": "output/development/phase-29/baseline/web/dist/tokki-source.js"
+    },
+    {
+      "path": "web/server/room-store.js",
+      "sha256": "5f6a5b563f30b041eb4fa762d5aa44f196e20e3543d0cbf387a3f84b3b2b0fb3",
+      "baseline": "output/development/phase-29/baseline/web/server/room-store.js"
+    },
+    {
+      "path": "web/server/discussion-store.js",
+      "sha256": "0ddeddca44119aed23493ecbc09ccdbc8fd5bb6917d0442a4f451de7aa1a7f73",
+      "baseline": "output/development/phase-29/baseline/web/server/discussion-store.js"
+    },
+    {
+      "path": "web/dist/story-data-v1.js",
+      "sha256": "3e19f669788813e669cfbbef227c9e6b6d6a7ddc5d1c3ee7fb29ab0170c69bc1",
+      "baseline": "output/development/phase-29/baseline/web/dist/story-data-v1.js"
+    },
+    {
+      "path": "web/dist/story-data.js",
+      "sha256": "f592d00877459631f1216735634aa91ae2e6874ab4edda58badce5d9d1d955cb",
+      "baseline": "output/development/phase-29/baseline/web/dist/story-data.js"
+    },
+    {
+      "path": "web/dist/story-data-v3.js",
+      "sha256": "ee01b55c8faccc84a9ca5d6fef5e12f7eba5a4770d2bb2489fae80d444069959",
+      "baseline": "output/development/phase-29/baseline/web/dist/story-data-v3.js"
+    },
+    {
+      "path": "web/dist/honggildong-data-v2.js",
+      "sha256": "63fd57b7e20fba2963cdc79d61ee3ce147be52748200cfdddd5384d66e16915b",
+      "baseline": "output/development/phase-29/baseline/web/dist/honggildong-data-v2.js"
+    },
+    {
+      "path": "web/dist/episode-registry.js",
+      "sha256": "5d9a696e331756ff8f313e691c23607f4a9701fff1d02c94d08022f815859a51",
+      "baseline": "output/development/phase-29/baseline/web/dist/episode-registry.js"
+    },
+    {
+      "path": "web/dist/scene-art.js",
+      "sha256": "603435bb3f4388e8b43cc18d008eb56a9158477d36a83b5e9c9a47e121756aba",
+      "baseline": "output/development/phase-29/baseline/web/dist/scene-art.js"
+    }
+  ],
+  "scope": "명시한 제품 파일만 보존. 사용자 서버·방 데이터 미접근."
+}

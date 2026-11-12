@@ -1,0 +1,142 @@
+{
+  "purpose": "N1 저장·복원과 N1-s 작은 화면 실제 UI 검사",
+  "student_data": "모든 입력은 합성 QA 문자열. 실제 학생 자료 없음",
+  "new_ai_media": false,
+  "images": [
+    {
+      "path": "output/development/n1-records-2026-11-06/main-verification/usb-main/rabbit-choose.png",
+      "sha256": "075190cabd482243f2689510babf653805ecfb5c28541ef66b1116578b424f53",
+      "bytes": 198860,
+      "file_modified_at_utc": "2026-11-06T14:42:32.765513+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/main-verification/usb-main/rabbit-done.png",
+      "sha256": "bcbd3e38dbea496d6c3b237617998f6d58e135c10be73f8ae427b9666eb02a68",
+      "bytes": 196442,
+      "file_modified_at_utc": "2026-11-06T14:42:34.321470+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/main-verification/usb-main/gildong-record.png",
+      "sha256": "ba417bebec0dcc8d04480131b132ae5bb15ea404e0b87e32c7dec340096f2c17",
+      "bytes": 518790,
+      "file_modified_at_utc": "2026-11-06T14:42:40.423981+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/gildong-done.png",
+      "sha256": "979e5842c328376707993bb1b4d7de8d544a12afb2e6afc9d34fb5da02dac707",
+      "bytes": 747789,
+      "file_modified_at_utc": "2026-11-06T14:22:57.881438+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/gildong-choose-after-reload.png",
+      "sha256": "545bff76ceb9fdc1e516f2e9d6a142493de6312243eb9cda5a4a807ce463513f",
+      "bytes": 754119,
+      "file_modified_at_utc": "2026-11-06T14:22:57.117560+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/changed-script-record.png",
+      "sha256": "7fe6f800d9f64355c9423253dbb6bfd1914a546e57d09c58b880ba9bcbf889b5",
+      "bytes": 661177,
+      "file_modified_at_utc": "2026-11-06T14:23:01.702883+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/gildong-record-view.png",
+      "sha256": "24880cb68ecfdd77b4a7982def60891645b9bede9b7cd3f87405b1eb3d083a5a",
+      "bytes": 681315,
+      "file_modified_at_utc": "2026-11-06T14:22:58.096980+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/records-list.png",
+      "sha256": "4d3aab9c781095063c5ce19ccd778a865d3aaeb55ec1d04fb52101a896e906b8",
+      "bytes": 661423,
+      "file_modified_at_utc": "2026-11-06T14:22:58.296618+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/save-failed.png",
+      "sha256": "04aaf2792067f5886cd9e14a92ad67dbc779c904f99053896f230f3df8781576",
+      "bytes": 1009020,
+      "file_modified_at_utc": "2026-11-06T14:23:01.104052+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/legacy-thought.png",
+      "sha256": "a292978888d972267f4b266c2b337ea37fbb0ce9b39e0e1b215bb536123c0358",
+      "bytes": 654237,
+      "file_modified_at_utc": "2026-11-06T14:23:02.415826+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-records-2026-11-06/claude/ui-evidence/gildong-finish-page.png",
+      "sha256": "8a5db6dd6d25611f1c4ac92cc9b3eac0e2767a9952ca188cce1b8fa4fea792a9",
+      "bytes": 839680,
+      "file_modified_at_utc": "2026-11-06T14:22:57.671766+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-reader-2026-11-06/captures/360-decision.png",
+      "sha256": "d373214552c2b0e7a51380c5bbc9fc4581023c8032858a22c2a2c6c94e0a8749",
+      "bytes": 201423,
+      "file_modified_at_utc": "2026-11-06T13:59:14.536549+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-reader-2026-11-06/captures/320-decision.png",
+      "sha256": "0742de284aa98a17aea16a68da8b251056f38b633b9a708b6437eedbfd68a3a9",
+      "bytes": 183403,
+      "file_modified_at_utc": "2026-11-06T13:59:13.625997+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-reader-2026-11-06/captures/320-before.png",
+      "sha256": "1536c1c95590e792725a900e09e92c04103c71822ef43810a012c09966a17359",
+      "bytes": 183023,
+      "file_modified_at_utc": "2026-11-06T13:55:47.964186+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    },
+    {
+      "path": "output/development/n1-reader-2026-11-06/captures/390-decision.png",
+      "sha256": "2709d1c976a3c104b9f8b161229aa29f0a2b4b79317f908a8ef99f7ce56a9459",
+      "bytes": 215996,
+      "file_modified_at_utc": "2026-11-06T13:59:15.488033+00:00",
+      "capture_time_note": "파일 수정시각. 생성 시각으로 단정하지 않음",
+      "tool": "Playwright + macOS Google Chrome headless",
+      "ai_generated": false
+    }
+  ]
+}

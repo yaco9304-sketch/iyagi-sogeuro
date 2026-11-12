@@ -1,0 +1,33 @@
+{
+  "createdAt": "2026-10-30T03:49:56.692679+00:00",
+  "tool": "OpenAI Codex API agent",
+  "model": "현재 실행의 정확한 모델 식별자 미확인. 모델명 추정하지 않음",
+  "referenceInputs": [
+    "evidence/literature/honggildong.html",
+    "evidence/literature/tosaeng-scan.pdf",
+    "web/dist/story-data.js",
+    "AGENTS.md"
+  ],
+  "instruction": "홍길동전 저작권 만료 원문 확보. 3역할 gildong/father/mother, 3장면 각 2선택. 초등학생용 짧은 학습용 각색/가상 전개와 원문 발췌를 구분. 원문은 현대 저작권 번역을 복제하지 않고 원문 직접 전사와 자체 풀이. 토끼전도 출처가 확인되는 원전 발췌 확보.",
+  "outputs": [
+    "web/dist/honggildong-data.js",
+    "web/dist/tokki-source.js"
+  ],
+  "method": [
+    "홍길동전 위키문헌 oldid=460078의 PD-old-100 표시 확인 및 HTML 저장",
+    "홍길동전의 인용 3개가 다운로드 텍스트와 정확히 일치하는지 Python으로 확인",
+    "토생전 Commons의 국립중앙도서관 필사본 PDF에 PD-South Korea/PD-scan 표시 확인 및 PDF 저장",
+    "토생전 PDF 23/27/32쪽을 Poppler로 렌더하고 실제 이미지에서 짧은 구절을 직접 전사. 제품에는 띄어쓰기 추가 표시",
+    "체험 대사/선택/반응/풀이/질문/해석 후보를 Codex로 새로 작성. 원작 문장으로 표시하지 않음"
+  ],
+  "termsEvidence": "생성 서비스 약관 별도 캡처 미확보. 원전 권리 증거와 AI 도구 이력만 기록.",
+  "reviewStatus": "상위 Phase Claude Opus 5.5 검수 대기. 이 파일은 교육학/고문헌 전문가 검수를 주장하지 않음",
+  "revisions": [
+    {
+      "date": "2026-10-30T03:58:00.890316+00:00",
+      "tool": "Codex; independent Claude Opus 5.5 Read review",
+      "evidence": "output/development/phase-10/text-review.md",
+      "changes": "토생전 task 인용 오독 수정, 현대 표기 전사로 라벨 정확화, 불확실한 소생/소싱 앞부분 제외, 의심 대목 위치 수정. 기존 method는 초기 작업 당시 기록이며 현재 라벨은 현대 표기 전사임."
+    }
+  ]
+}

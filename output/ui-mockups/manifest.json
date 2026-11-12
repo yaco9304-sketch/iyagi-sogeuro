@@ -1,0 +1,25 @@
+{
+  "images": [
+    {
+      "id": "01-paper-theatre",
+      "name": "입체 이야기책 · 종이 극장",
+      "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/efd192ea-90f2-4ae0-978e-166808353f31/home/generated_images/01a17c4b-6f06-7dd0-82ea-cd4994c4aea8/exec-01b836ac-ab62-4f58-ae7e-e40b048bcab2.png",
+      "file": "01-paper-theatre.png",
+      "generator": "built-in image_gen"
+    },
+    {
+      "id": "02-literary-journal",
+      "name": "현대적인 문학잡지",
+      "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/efd192ea-90f2-4ae0-978e-166808353f31/home/generated_images/01a17c4b-6f06-7dd0-82ea-cd4994c4aea8/exec-0475ad44-593d-4962-9a1d-a63c0484c2e1.png",
+      "file": "02-literary-journal.png",
+      "generator": "built-in image_gen"
+    },
+    {
+      "id": "03-night-library",
+      "name": "밤의 도서관",
+      "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/efd192ea-90f2-4ae0-978e-166808353f31/home/generated_images/01a17c4b-6f06-7dd0-82ea-cd4994c4aea8/exec-185987aa-33e5-4f63-a98b-5e40dd6e08fc.png",
+      "file": "03-night-library.png",
+      "generator": "built-in image_gen"
+    }
+  ]
+}

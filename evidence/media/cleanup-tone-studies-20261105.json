@@ -1,0 +1,253 @@
+{
+  "date": "2026-11-05",
+  "scope": [
+    "output/assets/tokki-tone-study-2026-11-05",
+    "output/assets/tokki-c-tone-2026-11-05",
+    "output/assets/tokki-balanced-tone-2026-11-05"
+  ],
+  "files": [
+    {
+      "path": "output/assets/tokki-tone-study-2026-11-05/A-minhwa-print.png",
+      "sha256": "cfd86d6bcb75f97c9a067c20498f55e8ed116d2ddebe1824e860d74707217772",
+      "bytes": 3166077,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-tone-study-2026-11-05/B-gouache-storybook.png",
+      "sha256": "d6cb58b7878b1a71d488e5ef4bc0caf18ac700175a197443be197013684e61d0",
+      "bytes": 2271519,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+      "sha256": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+      "bytes": 2118035,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-tone-study-2026-11-05/generation.json",
+      "sha256": "5ff685d9d2e0f78b6e884d6133293298e0a79ecd04502db0739edc7bc490db1a",
+      "bytes": 10381,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-tone-study-2026-11-05/prompts.json",
+      "sha256": "9ff04d362f749948c35b3be2e5b5dd12d9c1aceecd3ef3fac87da505bebe64e9",
+      "bytes": 8002,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-tone-study-2026-11-05/review.md",
+      "sha256": "34fcc60cb58c93a433f90410b32bd9de025b47ab291f0f7bd9724cca70b6f812",
+      "bytes": 2174,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-tone-study-2026-11-05/selection.json",
+      "sha256": "cf41eeafe79359e69993eba50da8af46914dca9d60d083306d580201fd8ca9e5",
+      "bytes": 509,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/P01-foyer.png",
+      "sha256": "ee5bdacd83785f099e54863ce7bff4373b726ce353ed0db944968f4d04ff13d6",
+      "bytes": 1919585,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/P02-court.png",
+      "sha256": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+      "bytes": 2118035,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S01-ill-king.png",
+      "sha256": "61b9d4680ba73568bc419747b8b7391150b145abf6b6ef4e246ec79565a87f8f",
+      "bytes": 2025630,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S02-turtle-departs.png",
+      "sha256": "ee5c35480d70a1ed471974971a2792a96496790f5c857d50781c66ae49101a6f",
+      "bytes": 1906840,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png",
+      "sha256": "d2a4ea7056e647ccc0ac7f2f401903517f97bba45346eef760b3c70cfbe34e0b",
+      "bytes": 2522232,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride-v2.png",
+      "sha256": "34eea57cdf4184a616bb388e6cc60c4e245dde514d11bb7a3249f6dd9729a5b3",
+      "bytes": 2097630,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride.png",
+      "sha256": "1bb0b97dcab8962eaf9e837f441527b2de6ac1054f09730d313a03e344c8e5eb",
+      "bytes": 2178294,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S05-court-dialogue.png",
+      "sha256": "6ffb9961c0c4f4615e8449b38d2bdb4f88491458ca5b05c633ad050cf51e6025",
+      "bytes": 2157086,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S07-return-departure.png",
+      "sha256": "6dcff1217e9caf0d13e3e106c4344d704445fa0efd521ebef50d8bf116dd02ee",
+      "bytes": 2080763,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/S08-shore-separation.png",
+      "sha256": "4aab9cbbc4a22c166246d4db70d2dc0ca2370dbc5b3b0d36617680806093e19f",
+      "bytes": 2455617,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/gallery.html",
+      "sha256": "489ce11bdf87eb26b63bbd19017a1d17db1362a4cb62db6e58cc174125945dfd",
+      "bytes": 2948,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/generation.json",
+      "sha256": "62f74c79ab1e0b1c2c51bf06a47d00213de02a55dbd6ff487a8f2ec77b366279",
+      "bytes": 34921,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/plan.md",
+      "sha256": "d3335ce016570375c2e2425bf2506c988b66d605a78e58dc49d7926a5df44d1d",
+      "bytes": 3097,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/prompts.json",
+      "sha256": "f61d90e264329ad3ce0cd441d532dc549bd4dbef5fc0069a0c273e655abde8ec",
+      "bytes": 24365,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/review.md",
+      "sha256": "04d990493fd25cedd5372fa9e0e9760da038e575a6c0ba922202723bced55b1c",
+      "bytes": 4725,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/ride-correction-prompt.json",
+      "sha256": "a0de48f3f6143279577bdb9673aae1c184f1d72ef4d7250c7c9776987ea91453",
+      "bytes": 1239,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/P01-foyer.json",
+      "sha256": "4fa50adc9f15946f9e1cca72543e6f75e2e1cf49447c4937319423e56cbd32fd",
+      "bytes": 3869,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S01-ill-king.json",
+      "sha256": "44f1808553fab3f86864c8fa26f778b74176d9e7c339030fa8688ab5327aace6",
+      "bytes": 3633,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S02-turtle-departs.json",
+      "sha256": "ac23d2a7891cf6b11140686dcc19f6a1ef9f2b58943f149e82fe4055569e2732",
+      "bytes": 3609,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S03-shore-meeting.json",
+      "sha256": "7cd51d253ed879191d73c4089346821cb56b1642df5c3835181ac820170837fb",
+      "bytes": 3919,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S04-underwater-ride-v2.json",
+      "sha256": "9707aab0c59200e5a4b9a4ab625ac29a1674c4e85f0f69ed93ef0ad5d1f18dd9",
+      "bytes": 2209,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S04-underwater-ride.json",
+      "sha256": "765244dafa1ebfb73958879419ea92a03eb10ee8918432da37e396bc8273ab39",
+      "bytes": 4234,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S05-court-dialogue.json",
+      "sha256": "b0d5410f8574f7623f4553b49e2e3a185e47fcf7bf7c59eaecbcb10cfab241f8",
+      "bytes": 4403,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S07-return-departure.json",
+      "sha256": "6d08275b30faaa6488336e9f025958ee93e0b4cec9308bb363058798a582dfca",
+      "bytes": 3815,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/runs/S08-shore-separation.json",
+      "sha256": "7a58fdb871e4cb5fac56cc985395780398092eb17ecfabc2e4c03a5674c45d0e",
+      "bytes": 4017,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-c-tone-2026-11-05/selection.json",
+      "sha256": "7c967fa97d08537c196b4b2bd7d8ceb9b29562bdd88ec04c9cb560eea73e4ceb",
+      "bytes": 2132,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-balanced-tone-2026-11-05/compare.html",
+      "sha256": "5d80ee9408f152258416dec391e15f1bd586e26bcf308a0c017555c88d47e538",
+      "bytes": 882,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-balanced-tone-2026-11-05/court-v1.png",
+      "sha256": "d32b66139921e1d932e8ae8abd70160d50a9e512af35dc115933398e3b01184b",
+      "bytes": 2998922,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-balanced-tone-2026-11-05/court-v2.png",
+      "sha256": "eae2c07068870cffa2a3aaca788eeb9951438384ec35a2f104d830c4b82ddb8f",
+      "bytes": 2665978,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-balanced-tone-2026-11-05/generation.json",
+      "sha256": "4a8fab85c8a2b023962b161ffd0b7a5f86a5985f27c7080fe8b9ea15c31cd3d5",
+      "bytes": 5953,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-balanced-tone-2026-11-05/prompt.txt",
+      "sha256": "f86626a5cc951b0a01bda8d0cbfcf9c53bf682193d55b5632cb55e1769653973",
+      "bytes": 2918,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-balanced-tone-2026-11-05/refine-prompt.txt",
+      "sha256": "97c25dbbd2e106a235b3a7e1227a98ae3d32ac4ce285050e44f658c780fe1572",
+      "bytes": 1083,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    },
+    {
+      "path": "output/assets/tokki-balanced-tone-2026-11-05/review.md",
+      "sha256": "54614afce91a9ae0de16e207cb78b65859f70232accec3f707350eb735ebf2cd",
+      "bytes": 1340,
+      "reason": "사용자가 기존 수채화 유지 및 불필요 자료 삭제 지시. 미채택 화풍 실험 자료."
+    }
+  ],
+  "file_count": 40,
+  "bytes": 34822620,
+  "preserved_generation_evidence": "evidence/media/original-records/discarded-tone-studies-20261105.json"
+}

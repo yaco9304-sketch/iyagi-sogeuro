@@ -1,0 +1,90 @@
+import { build } from 'esbuild';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const destination = join(web, 'build');
+const usb = join(destination, 'usb');
+const source = join(destination, 'source');
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+async function files(root) {
+  const entries = await readdir(root, { withFileTypes: true });
+  const nested = await Promise.all(entries.map(entry => entry.isDirectory() ? files(join(root, entry.name)) : [join(root, entry.name)]));
+  return nested.flat().sort();
+}
+async function inventory(root) {
+  return Promise.all((await files(root)).map(async file => {
+    const bytes = await readFile(file);
+    return { path: relative(destination, file).split('\\').join('/'), bytes: bytes.length, sha256: hash(bytes) };
+  }));
+}
+
+await rm(usb, { recursive: true, force: true });
+await rm(source, { recursive: true, force: true });
+await mkdir(usb, { recursive: true });
+await mkdir(source, { recursive: true });
+// Build from the captured sources so the manifest describes exactly this build.
+for (const name of ['dist', 'server', 'server.js', 'package.json', 'package-lock.json', 'tools', 'assets-provenance.json', 'README.md']) {
+  await cp(join(web, name), join(source, name), { recursive: true });
+}
+await cp(join(source, 'dist'), usb, { recursive: true });
+const readerData = JSON.parse(await readFile(join(source, 'dist/literary-reader-data.json'), 'utf8'));
+const originalIndex = await readFile(join(usb, 'index.html'), 'utf8');
+const entries = [...originalIndex.matchAll(/<script src="([^"]+)" type="module"><\/script>/g)].map(match => `import './${match[1]}';`).join('\n');
+if (!entries) throw Error('시작 스크립트를 찾지 못했어요.');
+const result = await build({
+  absWorkingDir: web,
+  stdin: { contents: entries, resolveDir: join(source, 'dist'), sourcefile: 'usb-entry.js' },
+  bundle: true, format: 'iife', platform: 'browser', target: ['chrome110', 'edge110', 'safari16'],
+  outfile: join(usb, 'usb-app.js'), write: false, charset: 'utf8',
+  define: { 'import.meta.url': 'globalThis.location.href' },
+  plugins: [{
+    name: 'embedded-reader-data',
+    setup(builder) {
+      builder.onLoad({ filter: /literary-reader\.js$/ }, async ({ path }) => {
+        const contents = await readFile(path, 'utf8');
+        const pattern = /fetch\(new URL\(['"]\.\/literary-reader-data\.json['"], import\.meta\.url\)\)/g;
+        if ([...contents.matchAll(pattern)].length !== 1) throw Error('읽기 데이터 로딩 방식이 바뀌었어요. USB 빌드를 갱신해 주세요.');
+        return { contents: contents.replace(pattern, () => `Promise.resolve({ ok: true, json: async () => (${JSON.stringify(readerData)}) })`), loader: 'js' };
+      });
+      // A USB browser has no room server, even if an old browser session remains.
+      builder.onLoad({ filter: /room-client\.js$/ }, async ({ path }) => {
+        let contents = await readFile(path, 'utf8');
+        if (!contents.includes('if (roomClient.session) roomClient.start();')) throw Error('방 연결 초기화를 확인해 주세요.');
+        contents = contents.replace('if (roomClient.session) roomClient.start();', '');
+        return { contents, loader: 'js' };
+      });
+    },
+  }],
+});
+await writeFile(join(usb, 'usb-app.js'), result.outputFiles[0].contents);
+let index = await readFile(join(usb, 'index.html'), 'utf8');
+index = index.replace(/\s*<script\b[^>]*type="module"[^>]*><\/script>/g, '');
+index = index.replace(/\s*<link\b[^>]*as="font"[^>]*>/g, '');
+index = index.replace('</head>', '  <script src="usb-app.js" defer></script>\n</head>');
+await writeFile(join(usb, 'index.html'), index);
+
+// Font requests from a null origin are blocked in Chrome. Keep the same font bytes.
+for (const file of (await files(usb)).filter(file => file.endsWith('.css'))) {
+  const css = await readFile(file, 'utf8');
+  let embedded = css;
+  for (const match of css.matchAll(/url\(["']?([^"')]+\.(?:woff2?|ttf|otf))["']?\)/g)) {
+    const font = await readFile(resolve(dirname(file), match[1]));
+    const type = match[1].endsWith('.woff2') ? 'woff2' : match[1].endsWith('.woff') ? 'woff' : 'ttf';
+    embedded = embedded.replace(match[0], `url("data:font/${type};base64,${font.toString('base64')}")`);
+  }
+  if (embedded !== css) await writeFile(file, embedded);
+}
+const serverNotice = '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>모둠 수업 안내</title><body><main><h1>모둠 수업은 서버 실행이 필요해요</h1><a href="index.html">첫 화면으로</a></main></body></html>\n';
+await writeFile(join(usb, 'classroom.html'), serverNotice);
+await writeFile(join(usb, 'README.txt'), '이야기 속으로 · 초등 5~6학년 · USB 혼자 하기\n\nindex.html을 웹 브라우저로 열어 주세요.\nNode.js 설치와 서버 실행 없이 혼자 하기를 사용할 수 있습니다.\n개인 글은 이 기기의 브라우저에 보관됩니다. USB를 옮겨도 글은 자동 이동하지 않습니다. 필요한 기록은 내려받아 주세요.\n\n교사·모둠 수업을 하려면 함께 제공된 source 폴더에서 서버를 실행합니다.\nNode.js 설치 후 source 폴더에서 node server.js를 실행하고 http://127.0.0.1:4173을 엽니다.\n다른 학생 기기의 접속, 교사·학생 복구, 제출 글 보관과 삭제는 source/README.md를 읽어 주세요.\nteacher-guide.html에는 교사용 읽기·대화 안내가 있습니다.\n');
+const manifest = {
+  schemaVersion: 1, algorithm: 'SHA-256',
+  rebuild: 'npm ci && npm run build:usb', rebuildFrom: 'source/',
+  builder: { node: process.version, esbuild: JSON.parse(await readFile(join(web, 'node_modules/esbuild/package.json'), 'utf8')).version },
+  executable: await inventory(usb), source: await inventory(source),
+};
+await writeFile(join(destination, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+console.log(`USB: ${usb}\nSource: ${source}\nManifest: ${join(destination, 'manifest.json')}`);

@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": "phase43-manuscript-v1",
+  "episodeId": "happy-prince-swallow-reading-draft-v1",
+  "activityVersion": "literary-reading-draft-v1",
+  "status": "editorial-draft-not-published",
+  "title": "행복한 왕자",
+  "author": "Oscar Wilde",
+  "perspective": "제비",
+  "sourceRecord": "WE17",
+  "sourceUrl": "https://www.gutenberg.org/cache/epub/902/pg902-images.html",
+  "labels": {
+    "editorial-summary": "원작 줄거리 · 제작진 요약",
+    "new-translation": "원작 대목 · 새 번역",
+    "fictional-branch": "가상 이야기"
+  },
+  "pages": [
+    {
+      "id": "r01",
+      "title": "높은 기둥 위의 왕자",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "도시 한가운데 높은 기둥이 서 있었습니다. 그 위의 왕자 동상은 얇은 금으로 덮여 있었고, 두 눈에는 푸른 사파이어가, 칼자루에는 커다란 붉은 루비가 빛났습니다. 사람들은 그를 행복한 왕자라고 불렀습니다.",
+          "sourceParagraphs": [
+            "HP-001"
+          ]
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "시의원은 동상이 아름답다고 칭찬했습니다. 한 어머니는 우는 아이에게 왕자처럼 굴라고 했습니다. 실망에 잠긴 어떤 사람은 동상을 올려다보며, 세상에 행복한 사람이 하나쯤은 있어 다행이라고 생각했습니다. 사람들에게 왕자는 걱정 없이 행복한 모습으로 보였습니다.",
+          "sourceParagraphs": [
+            "HP-002",
+            "HP-003",
+            "HP-004"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "title": "늦어진 여행",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "어느 밤, 작은 제비가 도시에 도착했습니다. 친구들은 벌써 여섯 주 전에 이집트로 떠났습니다. 제비는 강가의 갈대가 좋아서 여름 내내 곁을 맴돌다가 뒤늦게 길을 나선 참이었습니다.",
+          "sourceParagraphs": [
+            "HP-008",
+            "HP-009",
+            "HP-010"
+          ]
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "갈대는 제비와 함께 떠나지 않았습니다. 여행을 좋아하는 제비는 혼자 피라미드를 향해 날아갔습니다. 하루 종일 날고 나니 잠잘 곳이 필요했습니다. 높은 기둥 위의 동상을 발견한 제비는 왕자의 두 발 사이에 내려앉았습니다. 금빛 침실을 얻었다고 생각하며 잠을 청했습니다.",
+          "sourceParagraphs": [
+            "HP-011",
+            "HP-012",
+            "HP-013",
+            "HP-014",
+            "HP-015",
+            "HP-016",
+            "HP-017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "title": "동상의 눈물",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "날개 밑으로 머리를 넣으려는데 물방울이 떨어졌습니다. 하늘에는 구름 한 점 없었습니다. 다시 떨어지는 물방울에 제비가 고개를 들었습니다. 왕자의 두 눈에 눈물이 가득했습니다. 제비는 행복한 왕자라는 이름을 듣고도 왜 우는지 알 수 없었습니다.",
+          "sourceParagraphs": [
+            "HP-017",
+            "HP-018",
+            "HP-019",
+            "HP-020",
+            "HP-021",
+            "HP-022",
+            "HP-023",
+            "HP-024"
+          ]
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"살아 있을 때 내게 사람의 심장이 있었을 때에는 눈물이 무엇인지 몰랐어. 슬픔이 들어올 수 없는 상수시 궁전에서 살았거든. 낮에는 정원에서 친구들과 놀고, 저녁에는 큰 홀에서 춤을 이끌었지. 정원 둘레에는 아주 높은 담이 있었지만, 나는 담 너머에 무엇이 있는지 물어볼 생각조차 하지 않았어. 내 주변은 모두 아름다웠으니까.\"",
+          "sourceParagraphs": [
+            "HP-025"
+          ],
+          "sourceExcerpt": "“When I was alive and had a human heart,” answered the statue, “I did not know what tears were, for I lived in the Palace of Sans-Souci, where sorrow is not allowed to enter. In the daytime I played with my companions in the garden, and in the evening I led the dance in the Great Hall. Round the garden ran a very lofty wall, but I never cared to ask what lay beyond it, everything about me was so beautiful."
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "죽은 뒤 높은 곳에 세워지고서야 왕자는 도시의 비참한 모습을 볼 수 있었습니다. 납으로 만든 심장을 가졌는데도 울지 않을 수 없다고 말했습니다.",
+          "sourceParagraphs": [
+            "HP-025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "title": "한밤의 부탁",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "왕자는 멀리 골목의 작은 집을 바라보았습니다. 한 여인이 궁중 무도회에 입을 옷에 꽃을 수놓고 있었습니다. 바늘에 찔린 손은 거칠고 붉었습니다. 침대에서는 어린 아들이 열이 나서 울었습니다. 아이는 오렌지를 달라고 했지만, 어머니에게는 강물밖에 줄 것이 없었습니다.",
+          "sourceParagraphs": [
+            "HP-027"
+          ]
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"제비야, 제비야, 작은 제비야. 내 칼자루에 있는 루비를 저 여인에게 가져다주겠니? 내 발은 이 받침대에 붙어 있어서 움직일 수가 없어.\"",
+          "sourceParagraphs": [
+            "HP-027"
+          ],
+          "sourceExcerpt": "Swallow, Swallow, little Swallow, will you not bring her the ruby out of my sword-hilt? My feet are fastened to this pedestal and I cannot move.”"
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "제비에게 이 도시는 몹시 추웠습니다. 제비는 이집트에서 기다릴 친구들을 떠올렸습니다. 왕자는 하룻밤만 머물러 자신의 심부름꾼이 되어 달라고 부탁했습니다. 제비에게는 지난여름 돌을 던지던 아이들의 기억도 남아 있었습니다.",
+          "sourceParagraphs": [
+            "HP-028",
+            "HP-029",
+            "HP-030",
+            "HP-031"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "title": "루비를 물고",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 왕자가 알려 준 집을 향해 곧장 날았습니다. 궁전에서는 춤곡이 흘러나왔습니다. 발코니의 여인은 무도회 옷이 늦어진다며 바느질하는 사람들이 게으르다고 투덜거렸습니다. 제비는 부리에 물린 루비를 고쳐 물었습니다.",
+          "sourceParagraphs": [
+            "HP-027",
+            "HP-033",
+            "HP-034",
+            "HP-035"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "작은 집의 창문은 열려 있었습니다. 어머니는 탁자에 엎드려 잠들었고, 아이는 침대에서 뒤척였습니다. 제비는 골무 옆에 루비를 놓고 아이 곁을 몇 바퀴 날았습니다. 아이가 눈을 감자 밖으로 나왔습니다. 어머니가 선물을 발견하는 것까지 기다리지는 않았습니다.",
+          "sourceParagraphs": [
+            "HP-036"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "왕자에게 돌아온 제비는 탁자 위에 루비를 두었다고 말했습니다. 왕자는 아이의 모습을 더 물었습니다. 제비는 보았던 것만 이야기했습니다. 그날 밤 제비는 동상의 발치에서 잠들었습니다.",
+          "sourceParagraphs": [
+            "HP-037",
+            "HP-038"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "title": "먼저 창문으로",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 루비를 남겨 두고 집부터 찾아갔습니다. 궁전 발코니에서는 옷이 늦어진다는 불평이 들렸습니다. 그런데 작은 집에서 본 여인의 손은 바느질을 멈추지 못하고 있었습니다. 아이가 뒤척이자 여인은 바늘을 내려놓고 물그릇을 들었습니다.",
+          "sourceParagraphs": [
+            "HP-027",
+            "HP-034",
+            "HP-035",
+            "HP-036"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 왕자에게 돌아왔습니다. \"옷을 만드는 사람이 게으르다는 말을 들었어요. 하지만 그 집에서는 쉬고 있지 않았어요.\" 왕자가 조용히 고개를 끄덕였습니다. 제비는 이번에는 루비를 물고 같은 길을 날았습니다.",
+          "sourceParagraphs": [
+            "HP-027",
+            "HP-035"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "탁자에 보석을 놓았을 때에는 여인도 잠들어 있었습니다. 처음부터 곧장 왔다면 더 일찍 놓을 수 있었을 것입니다. 왕자의 발치로 돌아온 제비의 날개는 무거웠습니다. 대신 제비는 자신이 본 여인의 모습을 왕자에게 이야기할 수 있었습니다.",
+          "sourceParagraphs": [
+            "HP-036"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "title": "날이 밝으면",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "\"오늘은 하루 종일 날았어요. 쉬었다가 밝으면 다녀올게요.\" 제비가 말했습니다. 왕자는 작은 집 쪽을 바라보았습니다. 루비는 아직 칼자루에 있었습니다. 제비는 바람을 피할 수 있는 지붕 밑을 찾아 잠들었습니다.",
+          "sourceParagraphs": [
+            "HP-014",
+            "HP-027"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "날이 밝자 제비는 약속대로 돌아왔습니다. 루비를 물고 작은 집에 도착했을 때, 여인은 탁자에 앉아 눈을 비비고 있었습니다. 제비는 열린 창으로 들어가 골무 옆에 보석을 놓았습니다. 여인은 손을 멈추고 보석과 작은 새를 번갈아 보았습니다.",
+          "sourceParagraphs": [
+            "HP-027",
+            "HP-036"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 몸을 쉬고 다시 날 수 있었습니다. 다만 여인과 아이는 밤 동안 이 선물을 받지 못했습니다. 왕자에게 돌아오는 길에도 제비는 아이의 몸이 이제 괜찮은지 알 수 없었습니다.",
+          "sourceParagraphs": [
+            "HP-027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "title": "또 하룻밤",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 전날 밤 루비를 곧장 가져다주었습니다. 어머니가 선물을 발견했는지는 보지 못했습니다. 낮에 강가에서 몸을 씻고 쉰 뒤, 달이 뜨자 왕자에게 작별 인사를 하러 왔습니다.",
+          "sourceParagraphs": [
+            "HP-039",
+            "HP-040",
+            "HP-041"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "\"하룻밤만 더 머물러 주겠니?\" 왕자가 다락방 하나를 가리켰습니다. 종이가 널린 책상 앞에 젊은이가 앉아 있었습니다. 극장에서 공연할 이야기를 쓰는 사람이었습니다. 그는 배가 고프고 몸이 추워 더 쓰지 못했습니다. 방에는 불도 없었습니다.",
+          "sourceParagraphs": [
+            "HP-042",
+            "HP-044"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 칼자루를 보았습니다. 루비는 이미 없었습니다. 왕자가 말했습니다. \"내 눈 하나를 가져다줘. 사파이어를 팔면 먹을 것과 장작을 살 수 있을 거야.\" 제비는 왕자의 푸른 두 눈을 바라보았습니다. 저 보석을 가져가면 왕자는 한쪽 눈을 잃습니다.",
+          "sourceParagraphs": [
+            "HP-045",
+            "HP-046"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 따뜻한 이집트로 떠나려던 참이었습니다. 추운 도시에서 머무는 밤이 또 늘어납니다. 다른 사람을 찾아볼 수도 있겠지만, 누가 이야기를 들어 줄지, 그 사이 젊은이가 얼마나 기다려야 할지 알 수 없었습니다.",
+          "sourceParagraphs": [
+            "HP-041",
+            "HP-043",
+            "HP-044"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "또 하룻밤",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 전날 밤 집을 살피고 돌아온 뒤 다시 루비를 가져다주었습니다. 바느질하던 여인의 손이 자꾸 떠올랐습니다. 낮 동안 쉬고, 달이 뜨자 왕자에게 작별 인사를 하러 왔습니다.",
+          "sourceParagraphs": [
+            "HP-039",
+            "HP-040",
+            "HP-041"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "\"하룻밤만 더 머물러 주겠니?\" 왕자가 다락방 하나를 가리켰습니다. 종이가 널린 책상 앞에 젊은이가 앉아 있었습니다. 극장에서 공연할 이야기를 쓰는 사람이었습니다. 그는 배가 고프고 몸이 추워 더 쓰지 못했습니다. 방에는 불도 없었습니다.",
+          "sourceParagraphs": [
+            "HP-042",
+            "HP-044"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 칼자루를 보았습니다. 루비는 이미 없었습니다. 왕자가 말했습니다. \"내 눈 하나를 가져다줘. 사파이어를 팔면 먹을 것과 장작을 살 수 있을 거야.\" 제비는 왕자의 푸른 두 눈을 바라보았습니다. 저 보석을 가져가면 왕자는 한쪽 눈을 잃습니다.",
+          "sourceParagraphs": [
+            "HP-045",
+            "HP-046"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 따뜻한 이집트로 떠나려던 참이었습니다. 추운 도시에서 머무는 밤이 또 늘어납니다. 다른 사람을 찾아볼 수도 있겠지만, 누가 이야기를 들어 줄지, 그 사이 젊은이가 얼마나 기다려야 할지 알 수 없었습니다.",
+          "sourceParagraphs": [
+            "HP-041",
+            "HP-043",
+            "HP-044"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "또 하룻밤",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 아침에 루비를 가져다주고 돌아왔습니다. 보석을 보며 손을 멈추던 여인의 모습이 떠올랐습니다. 저녁까지 도시에서 지낸 제비는 달이 뜨자 왕자에게 작별 인사를 하러 왔습니다.",
+          "sourceParagraphs": [
+            "HP-039",
+            "HP-040",
+            "HP-041"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "\"하룻밤만 더 머물러 주겠니?\" 왕자가 다락방 하나를 가리켰습니다. 종이가 널린 책상 앞에 젊은이가 앉아 있었습니다. 극장에서 공연할 이야기를 쓰는 사람이었습니다. 그는 배가 고프고 몸이 추워 더 쓰지 못했습니다. 방에는 불도 없었습니다.",
+          "sourceParagraphs": [
+            "HP-042",
+            "HP-044"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 칼자루를 보았습니다. 루비는 이미 없었습니다. 왕자가 말했습니다. \"내 눈 하나를 가져다줘. 사파이어를 팔면 먹을 것과 장작을 살 수 있을 거야.\" 제비는 왕자의 푸른 두 눈을 바라보았습니다. 저 보석을 가져가면 왕자는 한쪽 눈을 잃습니다.",
+          "sourceParagraphs": [
+            "HP-045",
+            "HP-046"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 따뜻한 이집트로 떠나려던 참이었습니다. 추운 도시에서 머무는 밤이 또 늘어납니다. 다른 사람을 찾아볼 수도 있겠지만, 누가 이야기를 들어 줄지, 그 사이 젊은이가 얼마나 기다려야 할지 알 수 없었습니다.",
+          "sourceParagraphs": [
+            "HP-041",
+            "HP-043",
+            "HP-044"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "take-result",
+      "title": "눈 하나를 건네다",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 왕자의 눈 하나를 빼내어 다락방으로 날아갔습니다. 지붕의 구멍으로 들어가 시든 제비꽃 위에 사파이어를 놓았습니다. 젊은이는 한동안 고개를 들지 않았습니다.",
+          "sourceParagraphs": [
+            "HP-046",
+            "HP-049"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "마침내 보석을 발견한 젊은이는 자신이 쓴 글을 좋아하는 사람이 보냈다고 생각했습니다. 왕자와 제비의 이름은 알지 못했습니다. 제비는 방을 나왔습니다. 젊은이가 보석으로 무엇을 샀는지까지 보지는 못했습니다.",
+          "sourceParagraphs": [
+            "HP-050"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "왕자 곁으로 돌아오니 비어 있는 눈자리가 보였습니다. 제비는 이전과 같은 두 눈을 마주 볼 수 없었습니다. 출발은 다시 하루 늦어졌습니다. 제비는 남은 눈 아래에 앉아 다락방에서 본 일을 이야기했습니다.",
+          "sourceParagraphs": [
+            "HP-046",
+            "HP-049"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seek-result",
+      "title": "불이 켜진 가게",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "\"눈은 그대로 두세요. 다른 사람을 찾아볼게요.\" 제비는 다락방의 위치를 확인하고 불이 켜진 빵집으로 날아갔습니다. 창문을 부리로 두드렸습니다. 안에 있던 사람은 처음에는 손을 내저었습니다. 제비가 골목 쪽으로 날아갔다 돌아오기를 거듭하자, 문을 열고 밖을 내다보았습니다.",
+          "sourceParagraphs": [
+            "HP-044",
+            "HP-046"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 다락방 아래에서 다시 날개를 퍼덕였습니다. 빵집 사람은 올려다보더니 건물 안으로 들어갔습니다. 계단을 오르는 발소리가 들렸습니다. 하지만 제비는 두 사람이 어떤 말을 나누었는지 듣지 못했습니다. 음식이나 땔감을 건네는 모습도 아직 보지 못했습니다.",
+          "sourceParagraphs": [
+            "HP-044"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "왕자의 두 눈은 그대로였습니다. 젊은이를 찾아간 사람은 생겼지만, 문제가 해결됐다고 왕자에게 말할 수는 없었습니다. 길을 오가느라 밤이 깊어져 제비도 그날은 떠나지 못했습니다.",
+          "sourceParagraphs": [
+            "HP-043",
+            "HP-046"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leave-result",
+      "title": "남쪽으로",
+      "blocks": [
+        {
+          "kind": "fictional-branch",
+          "text": "\"이번에는 떠나야겠어요. 루비를 가져다준 일은 잊지 않을게요.\" 제비는 왕자에게 작별을 고했습니다. 왕자는 한동안 다락방을 바라보다가 제비 쪽으로 얼굴을 돌렸습니다. \"그 집의 불이 꺼져 있어서 마음이 놓이지 않는구나.\"",
+          "sourceParagraphs": [
+            "HP-041",
+            "HP-043",
+            "HP-044"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 남쪽으로 날았습니다. 기둥과 지붕들이 점점 작아졌습니다. 도시를 벗어나자 다락방의 창문은 더는 보이지 않았습니다. 왕자의 두 눈은 제비가 떠날 때까지 그대로였습니다.",
+          "sourceParagraphs": [
+            "HP-046"
+          ]
+        },
+        {
+          "kind": "fictional-branch",
+          "text": "제비는 미루던 여행을 이어 갈 수 있었습니다. 그 뒤 누가 젊은이를 도왔는지는 알지 못했습니다. 날갯짓을 하면서도 전날 만났던 왕자의 목소리가 떠올랐습니다. 이 가상 이야기는 여기에서 멈춥니다.",
+          "sourceParagraphs": [
+            "HP-028",
+            "HP-041"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o01",
+      "title": "원작에서는, 첫 번째 밤",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "이제 제비가 왕자를 처음 만난 밤으로 돌아갑니다. 원작의 제비는 하룻밤 머무르기로 하고 루비를 가져다줍니다. 궁전에서는 옷을 재촉하는 말이 들립니다. 그 옷을 만드는 여인은 집에서 지쳐 잠들어 있습니다.",
+          "sourceParagraphs": [
+            "HP-031",
+            "HP-032",
+            "HP-033",
+            "HP-034",
+            "HP-035",
+            "HP-036"
+          ]
+        },
+        {
+          "kind": "new-translation",
+          "text": "제비는 안으로 폴짝 들어가 여인의 골무 옆 탁자에 커다란 루비를 놓았습니다. 그리고 침대 주위를 부드럽게 날며 날개로 아이의 이마에 바람을 보내 주었습니다. \"정말 시원해. 이제 좀 나아지나 봐.\" 아이는 이렇게 말하고 기분 좋게 잠들었습니다.",
+          "sourceParagraphs": [
+            "HP-036"
+          ],
+          "sourceExcerpt": "In he hopped, and laid the great ruby on the table beside the woman’s thimble. Then he flew gently round the bed, fanning the boy’s forehead with his wings. “How cool I feel,” said the boy, “I must be getting better”; and he sank into a delicious slumber."
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "왕자에게 돌아온 제비는 추운 날인데도 몸이 따뜻하다고 말합니다. 왕자는 좋은 일을 했기 때문이라고 답합니다. 제비는 생각에 잠겼다가 잠듭니다.",
+          "sourceParagraphs": [
+            "HP-037",
+            "HP-038"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o02",
+      "title": "사파이어 눈",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "다음 날, 제비는 이집트로 떠날 생각에 기분이 좋습니다. 그러나 달이 떠서 작별하러 돌아오자 왕자는 다시 하룻밤을 부탁합니다. 배고프고 추워 글을 마치지 못하는 젊은이에게 자기 눈 하나를 가져다주라는 것입니다.",
+          "sourceParagraphs": [
+            "HP-039",
+            "HP-040",
+            "HP-041",
+            "HP-042",
+            "HP-043",
+            "HP-044",
+            "HP-045",
+            "HP-046"
+          ]
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"사랑하는 왕자님, 저는 그럴 수 없어요.\" 제비는 이렇게 대답하고 울기 시작했습니다.",
+          "sourceParagraphs": [
+            "HP-047"
+          ],
+          "sourceExcerpt": "“Dear Prince,” said the Swallow, “I cannot do that”; and he began to weep."
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"제비야, 제비야, 작은 제비야. 내가 시키는 대로 해 주렴.\" 왕자가 말했습니다.",
+          "sourceParagraphs": [
+            "HP-048"
+          ],
+          "sourceExcerpt": "“Swallow, Swallow, little Swallow,” said the Prince, “do as I command you.”"
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "제비는 결국 눈 하나를 빼내어 젊은이의 방에 놓습니다. 보석을 발견한 젊은이는 자기 글을 좋아하는 사람이 준 선물이라고 생각합니다. 이제 글을 마칠 수 있겠다고 기뻐합니다.",
+          "sourceParagraphs": [
+            "HP-049",
+            "HP-050"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o03",
+      "title": "남은 눈",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "그다음 날에도 제비는 항구에 갔다가 왕자에게 돌아옵니다. 제비는 곧 눈이 올 것이라며 이번에는 떠나야 한다고 말합니다. 봄에 돌아오면 왕자가 내어 준 것보다 더 아름다운 보석 두 개를 가져오겠다고 약속합니다.",
+          "sourceParagraphs": [
+            "HP-051",
+            "HP-052",
+            "HP-053",
+            "HP-054"
+          ]
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "왕자는 광장에 있는 성냥 파는 소녀를 봅니다. 소녀는 성냥을 도랑에 빠뜨렸습니다. 돈을 가져가지 못하면 아버지에게 맞을 처지입니다. 신발도 신지 못한 소녀가 울고 있습니다. 왕자는 남은 눈을 소녀에게 주라고 부탁합니다.",
+          "sourceParagraphs": [
+            "HP-055"
+          ]
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"하룻밤 더 곁에 있을게요. 하지만 왕자님의 눈을 빼낼 수는 없어요. 그러면 아무것도 보지 못하게 되잖아요.\" 제비가 말했습니다.",
+          "sourceParagraphs": [
+            "HP-056"
+          ],
+          "sourceExcerpt": "“I will stay with you one night longer,” said the Swallow, “but I cannot pluck out your eye. You would be quite blind then.”"
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "왕자는 다시 부탁하고, 제비는 남은 눈을 소녀의 손에 쥐여 줍니다. 소녀는 예쁜 유리 조각이라고 말하며 웃고 집으로 달려갑니다.",
+          "sourceParagraphs": [
+            "HP-057",
+            "HP-058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o04",
+      "title": "왕자의 눈이 되어",
+      "blocks": [
+        {
+          "kind": "new-translation",
+          "text": "제비는 왕자에게 돌아왔습니다. \"이제 아무것도 보이지 않으시네요. 그러니 저는 언제까지나 왕자님 곁에 있을게요.\"",
+          "sourceParagraphs": [
+            "HP-059"
+          ],
+          "sourceExcerpt": "Then the Swallow came back to the Prince. “You are blind now,” he said, “so I will stay with you always.”"
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"안 돼, 작은 제비야. 너는 이집트로 떠나야 해.\" 불쌍한 왕자가 말했습니다.",
+          "sourceParagraphs": [
+            "HP-060"
+          ],
+          "sourceExcerpt": "“No, little Swallow,” said the poor Prince, “you must go away to Egypt.”"
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"언제까지나 곁에 있을게요.\" 제비는 이렇게 말하고 왕자의 발치에서 잠들었습니다.",
+          "sourceParagraphs": [
+            "HP-061"
+          ],
+          "sourceExcerpt": "“I will stay with you always,” said the Swallow, and he slept at the Prince’s feet."
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "제비는 먼 나라의 이야기를 들려주고, 왕자의 부탁으로 도시를 둘러봅니다. 부유한 집 앞에는 구걸하는 사람들이 있고, 골목과 다리 아래에는 배고픈 아이들이 있습니다. 제비가 돌아와 그 모습을 전하자 왕자는 몸을 덮은 금을 나누어 주라고 말합니다.",
+          "sourceParagraphs": [
+            "HP-062",
+            "HP-063",
+            "HP-064",
+            "HP-065",
+            "HP-066"
+          ]
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "제비가 금을 한 장씩 떼어 나르자 왕자는 칙칙한 잿빛이 됩니다. 금을 받은 아이들은 빵이 생겼다며 거리에서 웃고 놉니다.",
+          "sourceParagraphs": [
+            "HP-067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o05",
+      "title": "마지막 인사",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "눈이 내리고 서리가 내립니다. 제비는 점점 추워집니다. 빵집 문밖에서 부스러기를 주워 먹고 날개를 퍼덕여 몸을 덥히지만, 사랑하는 왕자의 곁을 떠나지 않습니다.",
+          "sourceParagraphs": [
+            "HP-068",
+            "HP-069"
+          ]
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "마침내 제비는 자기가 죽게 되리라는 것을 압니다. 남은 힘으로 왕자의 어깨에 올라가 마지막 인사를 합니다. 왕자는 이제야 제비가 이집트로 떠난다고 생각하며 입술에 입맞춤을 해 달라고 말합니다.",
+          "sourceParagraphs": [
+            "HP-070",
+            "HP-071"
+          ]
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"제가 가는 곳은 이집트가 아니에요. 죽음의 집으로 가는 거예요. 죽음은 잠의 형제잖아요, 그렇지요?\" 제비가 말했습니다.",
+          "sourceParagraphs": [
+            "HP-072"
+          ],
+          "sourceExcerpt": "“It is not to Egypt that I am going,” said the Swallow. “I am going to the House of Death. Death is the brother of Sleep, is he not?”"
+        },
+        {
+          "kind": "new-translation",
+          "text": "제비는 행복한 왕자의 입술에 입을 맞추고, 그의 발치로 떨어져 죽었습니다.",
+          "sourceParagraphs": [
+            "HP-073"
+          ],
+          "sourceExcerpt": "And he kissed the Happy Prince on the lips, and fell down dead at his feet."
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "그 순간 동상 안에서 무언가 갈라지는 소리가 납니다. 납으로 된 왕자의 심장이 두 조각으로 깨진 것입니다. 몹시 매서운 추위였습니다.",
+          "sourceParagraphs": [
+            "HP-074"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o06",
+      "title": "도시의 판단",
+      "blocks": [
+        {
+          "kind": "editorial-summary",
+          "text": "다음 날 아침, 시장과 시의원들이 광장을 지납니다. 그들은 보석도 금도 사라진 동상을 보고 초라하다고 말합니다. 발치의 죽은 새까지 발견한 시장은 새가 여기서 죽지 못하게 해야겠다고 합니다. 서기는 그 말을 받아 적습니다.",
+          "sourceParagraphs": [
+            "HP-075",
+            "HP-076",
+            "HP-077",
+            "HP-078",
+            "HP-079"
+          ]
+        },
+        {
+          "kind": "new-translation",
+          "text": "그래서 사람들은 행복한 왕자의 동상을 끌어내렸습니다. \"이제 아름답지 않으니 쓸모도 없어졌군.\" 대학의 미술 교수가 말했습니다.",
+          "sourceParagraphs": [
+            "HP-080"
+          ],
+          "sourceExcerpt": "So they pulled down the statue of the Happy Prince. “As he is no longer beautiful he is no longer useful,” said the Art Professor at the University."
+        },
+        {
+          "kind": "editorial-summary",
+          "text": "동상을 녹인 금속으로 무엇을 만들지 회의가 열립니다. 시장은 자기 동상을 만들자고 하고, 시의원들도 저마다 자기 동상을 원합니다. 그러나 깨진 납 심장만은 용광로에서도 녹지 않습니다. 사람들은 죽은 제비가 놓인 쓰레기 더미에 심장도 버립니다.",
+          "sourceParagraphs": [
+            "HP-081",
+            "HP-082",
+            "HP-083"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o07",
+      "title": "도시에서 가장 귀한 것",
+      "blocks": [
+        {
+          "kind": "new-translation",
+          "text": "\"도시에서 가장 귀한 두 가지를 가져오너라.\" 하나님이 천사 하나에게 말했습니다. 천사는 납 심장과 죽은 새를 가져왔습니다.",
+          "sourceParagraphs": [
+            "HP-084"
+          ],
+          "sourceExcerpt": "“Bring me the two most precious things in the city,” said God to one of His Angels; and the Angel brought Him the leaden heart and the dead bird."
+        },
+        {
+          "kind": "new-translation",
+          "text": "\"네가 옳게 골랐구나. 내 낙원의 정원에서 이 작은 새는 영원히 노래할 것이고, 내 황금 도시에서 행복한 왕자는 나를 찬양할 것이다.\" 하나님이 말했습니다.",
+          "sourceParagraphs": [
+            "HP-085"
+          ],
+          "sourceExcerpt": "“You have rightly chosen,” said God, “for in my garden of Paradise this little bird shall sing for evermore, and in my city of gold the Happy Prince shall praise me.”"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "첫 부탁에 어떻게 답할까?",
+      "mode": "individual",
+      "entry": "r04",
+      "instruction": "여기서부터는 네가 제비가 되어 다른 이야기를 만들어 봐.",
+      "options": [
+        {
+          "id": "a",
+          "label": "지금 루비를 가져다준다",
+          "next": "a1",
+          "consideration": "왕자의 말을 믿고 서두른다. 집의 사정은 도착해서 보게 된다."
+        },
+        {
+          "id": "b",
+          "label": "집을 먼저 살펴보고 돌아온다",
+          "next": "b1",
+          "consideration": "직접 본 뒤 루비를 가져간다. 왕복이 한 번 더 필요하다."
+        },
+        {
+          "id": "c",
+          "label": "쉬고, 날이 밝으면 가져다준다",
+          "next": "c1",
+          "consideration": "몸을 쉬고 밝을 때 찾아간다. 선물은 아침까지 늦어진다."
+        }
+      ],
+      "support": "왕자의 부탁과 제비가 이 도시에 오기까지의 일을 다시 읽을 수 있어.",
+      "reread": [
+        "r02",
+        "r04"
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "왕자의 눈을 가져가도 될까?",
+      "mode": "private-discuss-reselect",
+      "entryByFirstChoice": {
+        "a": "a2",
+        "b": "b2",
+        "c": "c2"
+      },
+      "instruction": "제비라면 이번 부탁에 어떻게 답할까?",
+      "options": [
+        {
+          "id": "take",
+          "label": "눈 하나를 가져다주고 머문다",
+          "next": "take-result",
+          "consideration": "젊은이에게 보석을 건넨다. 왕자는 한쪽 눈을 잃고 출발도 늦어진다."
+        },
+        {
+          "id": "seek",
+          "label": "눈을 두고, 도울 사람을 찾는다",
+          "next": "seek-result",
+          "consideration": "다른 사람에게 사정을 알리려 한다. 도움을 얻을지, 얼마나 걸릴지 모른다."
+        },
+        {
+          "id": "leave",
+          "label": "부탁을 거절하고 이집트로 떠난다",
+          "next": "leave-result",
+          "consideration": "미룬 여행을 이어 간다. 젊은이에게는 이번 도움을 전하지 못한다."
+        }
+      ],
+      "support": "왕자에게 남은 것, 젊은이의 사정, 제비가 떠나려던 까닭을 살펴봐.",
+      "reread": [
+        "r02",
+        "r04",
+        "a1",
+        "b1",
+        "c1"
+      ],
+      "discussion": [
+        "먼저, 앞에서 네 제비가 겪은 일을 짧게 알려 줘.",
+        "이번 선택의 까닭을 이야기 속 말이나 장면과 함께 말해 봐.",
+        "친구의 이유에서 더 듣고 싶은 것을 물어봐."
+      ],
+      "reselectInstruction": "다시 생각한 네 선택을 골라. 처음 선택을 그대로 골라도 괜찮아.",
+      "otherIdea": "다른 방법은 말하거나 적어 둘 수 있어. 이어지는 이야기는 여기 있는 세 행동 중에서 골라.",
+      "publicReveal": "after-all-four-initial-submissions",
+      "consensusRequired": false
+    }
+  ],
+  "paths": [
+    {
+      "id": "a-take",
+      "choices": {
+        "d1": "a",
+        "d2": "take"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "a1",
+        "a2",
+        "take-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "a-seek",
+      "choices": {
+        "d1": "a",
+        "d2": "seek"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "a1",
+        "a2",
+        "seek-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "a-leave",
+      "choices": {
+        "d1": "a",
+        "d2": "leave"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "a1",
+        "a2",
+        "leave-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "b-take",
+      "choices": {
+        "d1": "b",
+        "d2": "take"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "b1",
+        "b2",
+        "take-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "b-seek",
+      "choices": {
+        "d1": "b",
+        "d2": "seek"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "b1",
+        "b2",
+        "seek-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "b-leave",
+      "choices": {
+        "d1": "b",
+        "d2": "leave"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "b1",
+        "b2",
+        "leave-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "c-take",
+      "choices": {
+        "d1": "c",
+        "d2": "take"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "c1",
+        "c2",
+        "take-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "c-seek",
+      "choices": {
+        "d1": "c",
+        "d2": "seek"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "c1",
+        "c2",
+        "seek-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    },
+    {
+      "id": "c-leave",
+      "choices": {
+        "d1": "c",
+        "d2": "leave"
+      },
+      "readingPages": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "c1",
+        "c2",
+        "leave-result",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "originalReturn": "o01"
+    }
+  ],
+  "originalBoundary": {
+    "before": "o01",
+    "text": "네가 고른 이야기는 여기까지야. 이제 처음 부탁한 밤으로 돌아가, 원작의 제비가 한 일을 읽어 보자.",
+    "resetsFiction": true
+  },
+  "reflection": {
+    "instruction": "더 이야기하고 싶은 질문을 하나 골라 봐.",
+    "prompts": [
+      {
+        "id": "change",
+        "text": "처음과 끝의 제비는 무엇이 달라졌을까? 그렇게 읽은 장면을 찾아 이야기해 봐.",
+        "reread": [
+          "r02",
+          "r04",
+          "o03",
+          "o04",
+          "o05"
+        ]
+      },
+      {
+        "id": "value",
+        "text": "도시 사람들이 버린 것을 천사는 왜 골랐을까? 앞의 장면과 이어서 이야기해 봐.",
+        "reread": [
+          "r01",
+          "o04",
+          "o06",
+          "o07"
+        ]
+      }
+    ],
+    "optionalWriting": true,
+    "grading": null,
+    "completeWorkRead": false
+  },
+  "displayPolicy": {
+    "choiceConsiderations": "teacher-notes-not-default-student-copy",
+    "glossary": "on-demand",
+    "translationLabelPerBlock": true,
+    "readingCanGoBackWithoutMutatingChoices": true
+  },
+  "glossary": {
+    "골무": "바느질할 때 손가락 끝에 끼워 바늘에 찔리지 않게 하는 물건.",
+    "납": "동상의 심장을 만드는 데 쓰였다고 나오는 금속.",
+    "루비": "붉은빛이 나는 보석.",
+    "사파이어": "여기서는 왕자의 푸른 눈을 이루는 보석.",
+    "서기": "회의나 지시 내용을 글로 적는 사람.",
+    "용광로": "금속을 녹이는 큰 가마."
+  }
+}

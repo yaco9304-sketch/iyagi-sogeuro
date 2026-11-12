@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { ministerConversationV4 as work } from '../dist/character-experience-data.js';
+import { createCharacterAttempt, speakAsCharacter, retryCharacter } from '../dist/character-experience-engine.js';
+import { replayCharacterAttempt } from '../dist/character-script.js';
+import { retryComparisonFor } from '../dist/tokki-retry-comparison.js';
+import { CharacterExperience } from '../dist/character-experience.js';
+import { ExperienceRecords, recordText } from '../dist/experience-records.js';
+import { dialogueForRole } from '../dist/dialogue-activity.js';
+import { RoomStore } from '../server/room-store.js';
+import { createClassroom, joinClassroom, classroomCommand } from '../server/classroom-store.js';
+import { putStudentWriting, getStudentWriting, getTeacherWriting, teacherWritingText } from '../server/class-writing-store.js';
+const walk = ids => ids.reduce((a, id) => speakAsCharacter(work, a, id), createCharacterAttempt(work));
+const memory = () => { const map = new Map(); return { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) }; };
+
+test('retry starts immediately before the selected speech, preserves facts and authored prefix, and compares the changed exchange', () => {
+  let original = speakAsCharacter(work, createCharacterAttempt(work), 'e-detail', '빛깔과 무늬를 들려주시오.');
+  for (const id of ['e-check', 'e-report-seen', 'e-stand']) original = speakAsCharacter(work, original, id);
+  const frozen = JSON.stringify(original), retry = retryCharacter(work, original, 2);
+  assert.equal(retry.state.node, 'report'); assert.equal(retry.state.facts.descriptionKnown, true);
+  assert.deepEqual(retry.state.history, original.state.history.slice(0, 2)); assert.equal(retry.parentId, original.id);
+  assert.equal(replayCharacterAttempt(work, retry).retryFrom, 2);
+  const changed = speakAsCharacter(work, retry, 'e-report-praise');
+  assert.equal(changed.state.end, 'praised'); assert.match(changed.state.last.text, /은빛/);
+  const pair = retryComparisonFor(changed, original); assert.equal(pair.before.action, 'e-report-seen'); assert.equal(pair.after.action, 'e-report-praise');
+  assert.equal(JSON.stringify(original), frozen);
+  for (const bad of [-1, 4, 1.5, NaN]) assert.equal(retryCharacter(work, original, bad), original);
+});
+test('optional marked line and thought-change survive reload and text export without requiring a reflection', () => {
+  const storage = memory(), store = new ExperienceRecords(storage), ui = new CharacterExperience(store); ui.configure(work);
+  ui.attempt = walk(['e-detail', 'e-check', 'e-report-praise']); ui.page = 'finish';
+  const id = ui.passage().id; ui.annotations[id] = { mark: { page: 0, block: 1 }, change: 'clearer' }; ui.persist();
+  const record = store.get(ui.attempt.id), restored = new CharacterExperience(new ExperienceRecords(storage)); restored.configure(work);
+  restored.restore(record); assert.equal(restored.attempt.id, record.id); assert.deepEqual(restored.annotations, ui.annotations);
+  assert.match(recordText(record), /표시한 말/); assert.match(recordText(record), /까닭이 더 분명/);
+  assert.equal(record.responses[id], undefined); assert.equal(record.snapshot.readings[0].response, '');
+});
+test('one chosen exchange returns to reading without inventing the remainder, including unchanged replies', () => {
+  const original = walk(['e-detail', 'e-check', 'e-report-praise']);
+  const ui = new CharacterExperience(); ui.configure(work); ui.attempt = retryCharacter(work, original, 0); ui.page = 'play';
+  ui.selected = 'e-detail'; assert(ui.commitAction(ui.attempt.state.revision));
+  assert.equal(ui.page, 'ending'); assert.notEqual(ui.attempt.state.place, 'ended');
+  assert.equal(ui.attempt.state.history.length, 1); assert.equal(ui.attempt.retryFrom, 0);
+  assert.equal(replayCharacterAttempt(work, ui.attempt).retryFrom, 0);
+  assert.equal(retryComparisonFor(ui.attempt, original).kind, 'unchanged');
+  assert(!ui.view().includes('name="character-action"'));
+  assert.match(ui.snapshot().ending, /그 뒤 사건까지 겪은 것은 아니에요/);
+});
+test('new teacher classes accept only canonical marked lines; other students never receive them; edits preserve earlier submission', () => {
+  const d = dialogueForRole('everlasting-shirt-v1', 'shirt-teacher'), store = new RoomStore();
+  assert.equal(d.activityVersion, 'teacher-perspective-dialogue-v2');
+  const t = createClassroom(store, { episode: d.episode, role: d.role, activityVersion: d.activityVersion, groups: 1, writingVersion: 'class-writing-v1', requestId: randomUUID() });
+  const students = Array.from({ length: 4 }, (_, i) => joinClassroom(store, t.snapshot.code, { group: 1, nickname: `학생${i}`, protocol: 6, requestId: randomUUID() }));
+  const state = i => store.get(students[i].snapshot.code, students[i].token, 6);
+  const send = (i, type, extra = {}) => { const s = state(i); return store.command(s.code, students[i].token, { protocol: 6, type, requestId: randomUUID(), version: s.version, activityVersion: s.activityVersion, instanceId: s.instanceId, contentDigest: s.contentDigest, round: s.round, beat: s.beat, configEpoch: s.configEpoch, ...extra }); };
+  for (let i = 0; i < 4; i++) send(i, 'ready', { ready: true });
+  classroomCommand(store, t.snapshot.code, t.token, { type: 'start', requestId: randomUUID() });
+  for (let i = 0; i < 4; i++) send(i, 'first', { action: 'st-time-first' });
+  for (let i = 0; i < 4; i++) send(i, 'discussion-done');
+  for (let i = 0; i < 4; i++) send(i, 'final', { action: 'st-time-first' });
+  const id = d.work.readings[0].id, s = state(0), body = { requestId: randomUUID(), round: s.round, contentDigest: d.digest, expectedRevision: 0, speeches: [], reflections: { [id]: { text: '', mark: { page: 0, block: 0 }, change: 'changed' } } };
+  const result = putStudentWriting(store, s.code, students[0].token, body);
+  assert.equal(result.record.reflections[0].mark.text, '선생님: 벗어랏!');
+  assert.equal(getStudentWriting(store, s.code, students[1].token).record, null);
+  assert(!JSON.stringify(state(1)).includes('"change":"changed"'));
+  assert.match(teacherWritingText(store, t.snapshot.code, t.token).text, /표시한 말: 선생님: 벗어랏!/);
+  const bad = { ...body, requestId: randomUUID(), expectedRevision: 1, reflections: { [id]: { text: '', mark: { page: 99, block: 0 } } } };
+  assert.throws(() => putStudentWriting(store, s.code, students[0].token, bad));
+  const clear = { ...body, requestId: randomUUID(), expectedRevision: 1, reflections: { [id]: { text: '', mark: null, change: null } } };
+  putStudentWriting(store, s.code, students[0].token, clear);
+  const record = getTeacherWriting(store, t.snapshot.code, t.token).records[0];
+  assert.equal(record.reflections[0].mark, null); assert.equal(record.history[0].reflections[0].mark.text, '선생님: 벗어랏!');
+  const heard = { ...body, requestId: randomUUID(), expectedRevision: 2, reflections: { [id]: { text: '', mark: { turn: 0, part: 'heard' }, discussionChange: 'same' } } };
+  const submitted = putStudentWriting(store, s.code, students[0].token, heard).record;
+  assert.match(submitted.reflections[0].mark.text, /^창남:/);
+  assert.equal(submitted.reflections[0].discussionChange, 'same'); assert.equal(submitted.reflections[0].change, null);
+  assert.match(teacherWritingText(store, t.snapshot.code, t.token).text, /토의 뒤 내 생각: 처음 생각 그대로예요/);
+  assert.throws(() => putStudentWriting(store, s.code, students[0].token, { ...heard, requestId: randomUUID(), expectedRevision: 3, reflections: { [id]: { text: '', mark: { turn: 1, part: 'heard' } } } }));
+});
+
+test('new reading editions bring the turtle’s own shore words into the main reading without changing old classes', async () => {
+  const { turtlePerspectiveV1, turtlePerspectiveV2, kingPerspectiveV1, kingPerspectiveV2 } = await import('../dist/character-experience-data.js');
+  const { characterScript } = await import('../dist/character-script.js');
+  const oldTurtle = JSON.stringify(turtlePerspectiveV1), oldKing = characterScript(kingPerspectiveV1);
+  assert.equal(turtlePerspectiveV2.readings[0].pages.length, turtlePerspectiveV1.readings[0].pages.length + 1);
+  assert(turtlePerspectiveV2.readings[0].pages.at(-1).some(b => b.speaker === '자라' && b.text.includes('나를 위해')));
+  assert.equal(turtlePerspectiveV2.readings.reduce((n, p) => n + p.pages.length, 0), turtlePerspectiveV1.readings.reduce((n, p) => n + p.pages.length, 0));
+  assert.equal(kingPerspectiveV2.readings[0].pages.length, kingPerspectiveV1.readings[0].pages.length + 1);
+  assert(kingPerspectiveV2.readings[0].pages.at(-1).some(b => b.text.includes('요술')));
+  assert.equal(characterScript(dialogueForRole('palace-draft-v4', 'king').work), oldKing);
+  assert.equal(JSON.stringify(turtlePerspectiveV1), oldTurtle);
+});
+
+test('source-dialogue marking keeps the spoken text in local reloads and the export without requiring written reflection', () => {
+  const storage = memory(), store = new ExperienceRecords(storage), ui = new CharacterExperience(store); ui.configure(work);
+  ui.attempt = walk(['e-detail','e-check','e-report-praise']); ui.page = 'finish';
+  const id=ui.passage().id; ui.annotations[id]={mark:{turn:1,part:'heard'}}; ui.persist();
+  const saved=store.get(ui.attempt.id), restored=new CharacterExperience(store);restored.configure(work);restored.restore(saved);
+  assert.deepEqual(restored.annotations[id].mark,{turn:1,part:'heard'});
+  assert(recordText(saved).includes(ui.attempt.state.history[1].response));
+  assert(Object.values(saved.responses).every(t=>!t));
+});

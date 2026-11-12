@@ -1,0 +1,115 @@
+{
+  "review": "numeric-game-review-2026-11-12",
+  "recorded_on": "2026-11-12",
+  "kind": "설계 검수. 구현 검수 아님.",
+  "task_id": "task_0a2460df066c",
+  "dispatch_id": "ctx_a5a1ba20de71",
+  "model": {
+    "requested": "Claude Fable 5.2 (claude-fable-5-2), effort high",
+    "actual_name": "Fable 5.2",
+    "actual_id": "claude-fable-5-2",
+    "matches_request": true,
+    "how_confirmed": [
+      "이 Claude Code 세션의 시스템 안내문이 모델명 Fable 5.2, 모델 ID claude-fable-5-2라고 밝힘.",
+      "같은 폴더 after-onboarding-repair-dispatch.json의 model 값이 claude-fable-5-2."
+    ],
+    "not_confirmed": [
+      "검수자가 API 응답 헤더나 별도 호출로 모델 ID를 독립 확인하지는 않았다.",
+      "effort 값은 dispatch 기록의 high만 보았다. 세션 안에서 실제 설정값을 읽을 수단이 없었다."
+    ],
+    "substitution": "다른 모델이나 하위 작업자를 쓰지 않았다."
+  },
+  "verdict": {
+    "overall": "수정 필요",
+    "honggildong_main": "수정 필요. 수치 설계 기준은 검증 보류",
+    "happy_prince_cursor": "수정 필요",
+    "tokki": "수정 필요. 재설계안은 판본 대조 전까지 검증 보류",
+    "recommended_first_build": "행복한 왕자 왕자 역할, 세 밤, 혼자 하기 새 판본. report.md 6.1절과 7절."
+  },
+  "files_read": [
+    { "path": "AGENTS.md", "scope": "전체 131행" },
+    { "path": "docs/planning/논의정리.md", "scope": "전체 454행" },
+    { "path": "docs/planning/UIUX.md", "scope": "검색으로 고른 줄만. 수치·상태·패널·판본·1인칭 관련 제목과 문장. 전체 읽기 아님" },
+    { "path": "output/development/numeric-game-review-2026-11-12/request.md", "scope": "전체. 2026-11-12 검수 역할 후속 지시 포함" },
+    { "path": "output/development/numeric-game-review-2026-11-12/status.md, next-steps.md, dispatch.json, retry-dispatch.json, after-onboarding-repair-dispatch.json", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/numeric-systems.md", "scope": "전체 99행" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/numeric-main-decision.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/errata.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/report.md", "scope": "전체 171행" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/decision-matrix.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/sources.json", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/sources-numeric.json", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/report.md", "scope": "전체 136행" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/immersion-followup.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/sources.json", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/cursor/immersion-sources.json", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/activity-depth.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/branch-basis.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/grade-fit.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/implementation/README.md", "scope": "전체" },
+    { "path": "output/development/literary-depth-reset-2026-11-11/sources.json", "scope": "전체" },
+    { "path": "web/dist/character-experience-engine.js", "scope": "전체 73행" },
+    { "path": "web/dist/character-experience-data.js", "scope": "전체 321행" },
+    { "path": "web/dist/role-experience-data.js", "scope": "전체 140행" },
+    { "path": "web/dist/representative-readings.js", "scope": "1–70행. 왕자 읽기 세 대목과 바탕 표시" },
+    { "path": "evidence/literature/phase37/happy-prince.txt", "scope": "440–999행. 작품 본문 전체(447–992행)" },
+    { "path": "evidence/literature/honggildong.txt", "scope": "1240–1388행, 1684–1712행. 작품 전편 아님" },
+    { "path": "evidence/literature/tokki.txt", "scope": "머리 40행, 그리고 [한국어] 표시 문장 중 1250–2120행, 2809–3058행, 3997–4193행. 작품 전편 아님" },
+    { "path": "evidence/literature/tosaeng.txt", "scope": "900–1220행 근처의 본문 일부와 꼬리. 작품 전편 아님" },
+    { "path": "evidence/literature/tokki-metadata.json", "scope": "전체" }
+  ],
+  "execution": {
+    "app_run": false,
+    "browser_or_capture": false,
+    "tests_run": false,
+    "tests_note": "설계 검수라 코드 테스트는 해당하지 않는다. 코드를 읽은 것은 현재 구현과 제안을 구별하고 엔진이 수치를 다루는지 보기 위해서다. 코드 검사로 문학적 충분성을 판정하지 않았다.",
+    "read_only_commands": [
+      "ls, wc, grep, sed, awk, cat으로 파일 목록과 본문 확인",
+      "python3로 tokki.txt의 [한국어] 문장과 줄 번호를 추려 세션 임시 폴더(프로젝트 밖)에 저장하고 출력",
+      "shasum -a 256으로 원전 전사본 네 개의 해시 계산",
+      "git status, date",
+      "orca orchestration check 1회"
+    ],
+    "web_access": "없음. 논문과 게임 공식 페이지를 다시 열지 않았다.",
+    "subagents": "없음"
+  },
+  "writes": {
+    "created": [
+      "output/development/numeric-game-review-2026-11-12/report.md",
+      "output/development/numeric-game-review-2026-11-12/metadata.json",
+      "output/development/numeric-game-review-2026-11-12/sources.json"
+    ],
+    "not_touched": [
+      "제품 코드(web/)",
+      "기존 보고서와 조사 문서",
+      "중앙 참고문헌(output/references/)",
+      "AGENTS.md, docs/",
+      "web/.iyagi-data와 학생 기록",
+      "배포, 구매, 로그인, 미디어 생성"
+    ]
+  },
+  "checked": [
+    "세 안의 수치 규칙을 문서가 적은 대로 2~3장면 추적",
+    "수치안이 인용한 원전 문장의 화자, 듣는 이, 앞뒤 인과",
+    "현재 엔진이 사실 값을 대입과 일치 비교로만 다루는지",
+    "현재 왕자 판본에서 따뜻하다는 말이 나오는 길",
+    "제품의 토끼전 기준 판본과 수치안이 쓴 이본의 일치 여부"
+  ],
+  "not_checked": [
+    "앱의 실제 화면과 동작",
+    "홍길동전, 토끼전(1903 규장각본), 토생전의 전편",
+    "토생전에 문어와 별주부의 다툼과 자라의 숨기 대목이 있는지",
+    "홍길동전 1240–1388행 밖의 구제 장면 유무",
+    "와일드 동화 연구, 홍길동전 경판본 연구",
+    "조사 문서가 인용한 논문과 게임 페이지의 원문. 서지 값의 발행처 대조",
+    "report.md 6.1절 시안의 학생 이해도와 흥미. 실제 학생 관찰 없음",
+    "수업(공동 주인공) 적용 설계",
+    "UIUX.md 전체"
+  ],
+  "labels_used_in_report": {
+    "원작": "보관 전사본에서 이번에 직접 읽은 문장. 줄 번호는 전사본 기준",
+    "저자": "기존 조사 기록이 적은 논문·공식 자료의 내용. 이번에 재열람하지 않음",
+    "추론": "검수자의 해석. 문학 연구로 확인하지 않음",
+    "가설": "게임 규칙 설계값. 원작 사실도 연구 결과도 아님"
+  }
+}

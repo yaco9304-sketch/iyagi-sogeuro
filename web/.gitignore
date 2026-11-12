@@ -1,0 +1,9 @@
+build/
+.vercel
+node_modules/
+.env
+.env.*
+!.env.example
+.iyagi-data/
+.openai/
+.DS_Store

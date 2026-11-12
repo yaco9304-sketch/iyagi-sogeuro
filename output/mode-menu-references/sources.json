@@ -1,0 +1,29 @@
+{
+  "checked": "2026-10-29",
+  "images": [
+    {
+      "name": "Trine: Enchanted Edition",
+      "file": "trine-menu.png",
+      "source": "https://www.mobygames.com/game/67253/trine-enchanted-edition/screenshots/windows/773858/",
+      "image": "https://cdn.mobygames.com/screenshots/16836729-trine-enchanted-edition-windows-main-menu.png"
+    },
+    {
+      "name": "Wildermyth",
+      "file": "wildermyth-menu.jpg",
+      "source": "https://www.publish0x.com/the-elder-gamer/wildermyth-pc-game-review-xoozrjg",
+      "image": "https://files.peakd.com/file/peakd-hive/bengy/244eEWk9tTefMKDZe7giXHo2tM2nwYCvJVQKyL15cNtF2ts5bLei1yPvuQMruXLcH33Xt.jpg"
+    },
+    {
+      "name": "Stardew Valley",
+      "file": "stardew-menu.jpg",
+      "source": "https://www.gamesradar.com/stardew-valley-co-op-multiplayer-how-to/",
+      "image": "https://cdn.mos.cms.futurecdn.net/TWJNbU3WTpJkuCe9gZx6t6.jpg"
+    },
+    {
+      "name": "It Takes Two",
+      "file": "it-takes-two-menu.jpg",
+      "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2474638133",
+      "image": "https://images.steamusercontent.com/ugc/1770454897218100937/1C9A5AA749ADBC8382B74FED0FF36A5B1845577B/"
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "status": "골격 설계 재검수 요청, 제품 미적용",
+  "version": "transition-r3",
+  "source_sha256": "1029a63f6a04312a637ae2a5bc48af18555db21c4c04c163261e6df93f9e0113",
+  "event_rules": {
+    "initial": {
+      "ruby": 1,
+      "eyes": 2,
+      "agreedNights": 0,
+      "deliveries": []
+    },
+    "max_nights": 3,
+    "before_acceptance_action": "F",
+    "after_acceptance_actions": {
+      "ruby": [
+        "D"
+      ],
+      "eye": [
+        "D",
+        "K"
+      ]
+    },
+    "targets": {
+      "night1": [
+        "seamstress"
+      ],
+      "night2": [
+        "writer"
+      ],
+      "night3_after_delivery": [
+        "matchgirl"
+      ],
+      "night3_after_withdrawal": [
+        "writer",
+        "matchgirl"
+      ]
+    },
+    "counted_history": "확정 사건만. F는 선택 전 또는 취소하여 target=null인 상태. D/K는 target을 기록.",
+    "closure_actions": {
+      "sighted": [
+        "ask_about_egypt",
+        "say_goodbye"
+      ],
+      "blind": [
+        "ask_city_report",
+        "ask_leave_for_egypt"
+      ]
+    }
+  },
+  "stage_rules": {
+    "acceptance": "night1→delivery_pending, night2→n2_eye_offer, night3→eye_refusal. 수락 진입 때 night별 1회 증가.",
+    "n3_context": "이전 D→아이 제시 후 부탁/마침. 이전 K→두 곳 관찰 후 target_choice.",
+    "n3_request": "대상 확인 후 부탁/선택 고치기. 고치기는 target_choice로 돌아가 currentTarget을 null로 비움. 이 화면에는 F 버튼 없음.",
+    "eye_refusal": "eyes2면 두눈 중 하나 거절. eyes1이면 마지막눈 거절. 수락에 거절 문장 중복 없음.",
+    "return_response": "night1/2→다음밤, night3 eyes0→closure_blind, 아니면 closure_sighted.",
+    "closure_sighted": "F로 왔으면 student_stop_request, night3 D/K이면 swallow_initiated_departure. 아직 떠나지 않았음.",
+    "reading": "공통 보석/행선지 기록 + 모든 원작 대목. 맥락만 경로별 변경."
+  },
+  "stages": {
+    "n1_context": {
+      "source_assignments": [
+        "n1_context"
+      ],
+      "next": [
+        "acceptance",
+        "closure_sighted"
+      ]
+    },
+    "n2_context": {
+      "source_assignments": [
+        "n2_context"
+      ],
+      "next": [
+        "acceptance",
+        "closure_sighted"
+      ]
+    },
+    "n3_context": {
+      "source_assignments": [
+        "n3_context_after_delivery",
+        "n3_context_after_withdrawal"
+      ],
+      "next": [
+        "target_choice",
+        "acceptance",
+        "closure_sighted"
+      ]
+    },
+    "target_choice": {
+      "source_assignments": [
+        "target_choice"
+      ],
+      "next": [
+        "n3_request",
+        "closure_sighted"
+      ]
+    },
+    "n3_request": {
+      "source_assignments": [
+        "target_choice"
+      ],
+      "next": [
+        "acceptance",
+        "target_choice"
+      ]
+    },
+    "acceptance": {
+      "source_assignments": [
+        "n1_accept",
+        "n2_accept",
+        "n3_accept_one_eye",
+        "n3_accept_two_eyes"
+      ],
+      "next": [
+        "delivery_pending",
+        "n2_eye_offer",
+        "eye_refusal"
+      ]
+    },
+    "n2_eye_offer": {
+      "source_assignments": [
+        "n2_eye_offer"
+      ],
+      "next": [
+        "eye_refusal"
+      ]
+    },
+    "eye_refusal": {
+      "source_assignments": [
+        "eye_refusal_two",
+        "eye_refusal_one"
+      ],
+      "next": [
+        "utterance_preview",
+        "withdraw_response"
+      ]
+    },
+    "utterance_preview": {
+      "source_assignments": [
+        "maintain_request"
+      ],
+      "next": [
+        "delivery_pending",
+        "eye_refusal"
+      ]
+    },
+    "delivery_pending": {
+      "source_assignments": [
+        "delivery_pending"
+      ],
+      "next": [
+        "return_response"
+      ]
+    },
+    "return_response": {
+      "source_assignments": [
+        "n1_return",
+        "n2_return",
+        "n3_return_matchgirl",
+        "n3_return_writer"
+      ],
+      "next": [
+        "n2_context",
+        "n3_context",
+        "closure_sighted",
+        "closure_blind"
+      ]
+    },
+    "withdraw_response": {
+      "source_assignments": [
+        "withdraw_n2",
+        "withdraw_n3_two",
+        "withdraw_n3_one"
+      ],
+      "next": [
+        "n3_context",
+        "closure_sighted"
+      ]
+    },
+    "closure_sighted": {
+      "source_assignments": [
+        "student_stop_request",
+        "swallow_initiated_departure"
+      ],
+      "next": [
+        "closure_response"
+      ]
+    },
+    "closure_blind": {
+      "source_assignments": [
+        "blind_stays"
+      ],
+      "next": [
+        "closure_response"
+      ]
+    },
+    "closure_response": {
+      "source_assignments": [
+        "sighted_ask_egypt",
+        "sighted_say_goodbye",
+        "blind_report",
+        "blind_departure_request"
+      ],
+      "next": [
+        "reading"
+      ]
+    },
+    "reading": {
+      "source_assignments": [
+        "reading_context"
+      ],
+      "next": []
+    }
+  },
+  "dialogue_assignments": [
+    {
+      "id": "n1_context",
+      "condition": "initial",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          590,
+          645
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김/요약",
+      "content_assignment": "움직이지 못함·어머니와 아이·루비 부탁 뒤 제비 이집트 발언",
+      "limit": "순서 유지. 전체 원문 복사 아님",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n1_accept",
+      "condition": "night1 request",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          642,
+          645
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김",
+      "content_assignment": "춥지만 하룻밤 머물며 심부름하겠다는 수락",
+      "limit": "밤 증가 지점",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n1_return",
+      "condition": "ruby to seamstress",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          651,
+          653
+        ],
+        [
+          673,
+          691
+        ]
+      ],
+      "text_kind": "각색+원작 현대어 옮김",
+      "content_assignment": "내려놓은 곳·아이에게 부채질·돌아온 따뜻함",
+      "limit": "수혜자 발화를 왕자에게 전하는 대사로 바꾸지 않음",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "eye_refusal_two",
+      "condition": "eyes2 at night2 or night3",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          756,
+          757
+        ]
+      ],
+      "text_kind": "night2 원작 옮김/night3 각색",
+      "content_assignment": "왕자 눈의 보석을 빼는 일에 대한 거절과 망설임",
+      "limit": "night3 거절 전이는 같은 신체 손상에 대한 추론. 눈멀게 된다고 말하지 않음",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "maintain_request",
+      "condition": "eyes positive",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          760,
+          761
+        ],
+        [
+          820,
+          821
+        ]
+      ],
+      "text_kind": "학생 작성/제작진 가상 대사",
+      "content_assignment": "부탁 유지 표현과 고쳐쓰기",
+      "limit": "원작 명령으로 고정하지 않음. 제비 응답은 말투를 판정하지 않음",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "delivery_pending",
+      "condition": "after commitment",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          651,
+          653
+        ],
+        [
+          764,
+          770
+        ],
+        [
+          824,
+          825
+        ]
+      ],
+      "text_kind": "제작진 가상 전환 문장",
+      "content_assignment": "제비가 전달하러 움직이려는 순간",
+      "limit": "사건 묶음 전. 이미 보석 빼고 날아갔다고 쓰지 않음",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n2_return",
+      "condition": "eye to writer night2",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          764,
+          770
+        ]
+      ],
+      "text_kind": "제작진 가상 보고/원작 행동에 기반",
+      "content_assignment": "다락방 시든 제비꽃 곁에 보석을 놓았다고 보고",
+      "limit": "원문에 귀환 대사 없음. 청년의 admirer 발언은 원작 읽기에만",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n3_context_after_delivery",
+      "condition": "after DD",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          786,
+          812
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김/요약",
+      "content_assignment": "작별·겨울·아이·남은 눈1",
+      "limit": "봄약속 필요 시 이 상태에서만. UI초안은 생략",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n3_context_after_withdrawal",
+      "condition": "after DK",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          786,
+          795
+        ],
+        [
+          732,
+          740
+        ],
+        [
+          806,
+          812
+        ]
+      ],
+      "text_kind": "각색+제작진 연결",
+      "content_assignment": "눈2로 오늘 밤 두 곳을 직접 봄: 다락방 청년과 성냥팔이 아이. 제비의 떠날 뜻과 내줄 눈을 확인한 뒤 누구에게 전할지 선택.",
+      "limit": "다락방의 오늘 모습은 제작진 가상 관찰. 전날의 방/불없는 난로/책상 조건을 유지하는 최소 가정. 청년의 심리/건강 악화/결말은 만들지 않는다. 시야가 없다는 설정 아님.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "target_choice",
+      "condition": "after DK",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          732,
+          740
+        ],
+        [
+          806,
+          812
+        ]
+      ],
+      "text_kind": "제작진 가상 선택",
+      "content_assignment": "눈2로 오늘 밤 두 곳을 직접 봄: 다락방 청년과 성냥팔이 아이. 제비의 떠날 뜻과 내줄 눈을 확인한 뒤 누구에게 전할지 선택.",
+      "limit": "다락방의 오늘 모습은 제작진 가상 관찰. 전날의 방/불없는 난로/책상 조건을 유지하는 최소 가정. 청년의 심리/건강 악화/결말은 만들지 않는다. 시야가 없다는 설정 아님.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n3_accept_two_eyes",
+      "condition": "after DK request either target",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          743,
+          745
+        ],
+        [
+          815,
+          817
+        ]
+      ],
+      "text_kind": "제작진 가상 대사",
+      "content_assignment": "하룻밤 더 머물겠다는 말까지만. 눈 거절은 다음 단계. 이전 밤 철회를 아는 가상 수락.",
+      "limit": "지난밤 철회 뒤 수락은 원문에 없음. 제비 자율성/개연성 원고 검수 필수",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n3_return_matchgirl",
+      "condition": "target matchgirl",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          824,
+          825
+        ]
+      ],
+      "text_kind": "각색+제작진 가상 보고",
+      "content_assignment": "아이 손에 보석을 전했다는 보고",
+      "limit": "둘째눈 전달은 원작 행동, 첫눈 전달은 변경된 조건. 아이의 말/귀가/안전 단정 없음",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n3_return_writer",
+      "condition": "after DK target writer",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          764,
+          770
+        ]
+      ],
+      "text_kind": "제작진 가상 전개/보고",
+      "content_assignment": "한 밤 늦춰 다락방에 보석을 전함",
+      "limit": "한 밤 늦은 전달은 새 전개. 오늘 다시 본 같은 방에 놓음. 현재 관찰 가정과 일치. 청년 말/문제 해결 단정 없음.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "blind_departure_request",
+      "condition": "eyes0 asks Egypt",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          836,
+          841
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김",
+      "content_assignment": "가라고 하는 내 말에 남겠다는 제비",
+      "limit": "실제로 떠난다고 바꾸지 않음",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "reading_context",
+      "condition": "all paths",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          611,
+          901
+        ]
+      ],
+      "text_kind": "제작진 안내",
+      "content_assignment": "겪은/다르게 한/겪지 않은 대목 구분",
+      "limit": "선택을 판단하지 않으며 원작과 체험을 합류시키지 않음",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n2_context",
+      "condition": "after D",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          711,
+          740
+        ],
+        [
+          748,
+          753
+        ]
+      ],
+      "text_kind": "원작 요약/관찰 재배열",
+      "content_assignment": "청년과 제비의 떠날 말. 관찰로 루비0 눈2를 보여 준다. 행동은 하룻밤 더 머물러 달라고 하기/오늘 부탁 마치기. 아직 눈 전달을 말하지 않는다.",
+      "limit": "남은 것을 아는 나와 제비가 아는 것을 구분한다.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n2_accept",
+      "condition": "night2 request",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          743,
+          745
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김",
+      "content_assignment": "머물겠다는 수락 뒤 루비를 더 가져다줄지 묻는 말. 거절은 아직 나오지 않는다.",
+      "limit": "진입 시 밤 수+1.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n2_eye_offer",
+      "condition": "night2 accepted",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          748,
+          753
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김",
+      "content_assignment": "루비는 이제 없고 내 눈의 사파이어를 청년에게 전해 달라는 왕자의 말.",
+      "limit": "새로운 갈림길 아님. 동의한 심부름의 내용이 드러나는 대화 단계. 이후 눈 거절에 철회 가능.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "n3_accept_one_eye",
+      "condition": "night3 eyes1",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          815,
+          815
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김",
+      "content_assignment": "하룻밤 더 머물겠다는 말까지만.",
+      "limit": "다음 eye_refusal의 눈멀게 된다는 말을 이 단계에서 미리 중복하지 않음.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "eye_refusal_one",
+      "condition": "eyes1 after n3 acceptance",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          816,
+          817
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김",
+      "content_assignment": "마지막 눈을 빼면 완전히 보지 못하게 된다는 제비의 거절.",
+      "limit": "eyes1 전용.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "withdraw_n2",
+      "condition": "night2 eyes2 target writer",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          756,
+          757
+        ]
+      ],
+      "text_kind": "제작진 가상 대사",
+      "content_assignment": "왕자가 거두자 제비가 사파이어를 빼지 않고 그 밤을 마침.",
+      "limit": "칭찬/호감 보상 없음. 내일 수락 자동 약속 없음.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "withdraw_n3_two",
+      "condition": "night3 eyes2 target writer or matchgirl",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          756,
+          757
+        ],
+        [
+          815,
+          817
+        ]
+      ],
+      "text_kind": "제작진 가상 대사",
+      "content_assignment": "오늘 고른 대상에 관한 눈 전달 부탁을 거두었음. 제비는 눈을 빼지 않고 이어서 자기 작별 의사를 밝힘.",
+      "limit": "writer일 때 어제와 오늘 두 번 거둔 사실을 아는 대사 필요. target 보존.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "withdraw_n3_one",
+      "condition": "night3 eyes1 target matchgirl",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          816,
+          817
+        ]
+      ],
+      "text_kind": "제작진 가상 대사",
+      "content_assignment": "보지 못하게 된다는 말을 듣고 남은 눈을 내주는 부탁을 거둠. 이어서 제비의 작별 의사.",
+      "limit": "눈2일 때의 거절과 구별. 학생의 올바른 선택으로 칭찬하지 않음.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "blind_stays",
+      "condition": "eyes0",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          831,
+          833
+        ]
+      ],
+      "text_kind": "원작 현대어 옮김",
+      "content_assignment": "눈이 멀었으니 늘 곁에 있겠다는 제비의 말만.",
+      "limit": "왕자가 이집트로 가라고 했다는 말은 아직 없다.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "blind_report",
+      "condition": "selected ask_city_report",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          858,
+          876
+        ]
+      ],
+      "text_kind": "각색",
+      "content_assignment": "내가 도시를 날며 본 것을 들려 달라고 부탁하고 제비가 다녀와 보고한다.",
+      "limit": "고르지 않은 이집트 권유 없음. 원작의 다음날/이국 이야기/만류 구간은 생략된 별도 시간선. 되읽기에서는 읽음.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "student_stop_request",
+      "condition": "F before acceptance",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          617,
+          624
+        ],
+        [
+          711,
+          712
+        ],
+        [
+          786,
+          800
+        ]
+      ],
+      "text_kind": "제작진 가상 전개",
+      "content_assignment": "나는 더 머물러 달라고 부탁하지 않기로 한다. 제비는 아직 내 곁에 있고 떠나려는 의사를 말한다.",
+      "limit": "학생의 선택은 부탁 종료 의사. 아직 잘 가라는 내 대사나 비행을 자동 삽입하지 않는다.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "swallow_initiated_departure",
+      "condition": "night3 completed eyes positive",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          786,
+          800
+        ],
+        [
+          831,
+          833
+        ]
+      ],
+      "text_kind": "제작진 가상 전개",
+      "content_assignment": "제비가 스스로 이집트로 떠나겠다고 말한다. 아직 날아가지 않는다.",
+      "limit": "학생이 작별을 골랐다고 기록하지 않음. 실명 아닌 경우 반드시 떠난다는 원작 사실은 없으므로 추론.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "sighted_ask_egypt",
+      "condition": "selected ask_about_egypt",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          617,
+          624
+        ],
+        [
+          720,
+          729
+        ],
+        [
+          795,
+          799
+        ]
+      ],
+      "text_kind": "제작진 가상 질문+원작 묘사 각색",
+      "content_assignment": "내가 떠날 곳을 묻고 제비가 이집트의 강·햇볕·기다리는 동료에 관해 이야기한 뒤 떠난다.",
+      "limit": "여행지의 새 정보를 이 끝에서만 제공. 초반 이집트 말은 기다린다/떠나야한다 정도로 줄여 반복하지 않음. 도착 여부 단정 금지.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    },
+    {
+      "id": "sighted_say_goodbye",
+      "condition": "selected say_goodbye",
+      "source_file": "evidence/literature/phase37/happy-prince.txt",
+      "source_lines": [
+        [
+          617,
+          624
+        ],
+        [
+          786,
+          800
+        ]
+      ],
+      "text_kind": "제작진 가상 대화",
+      "content_assignment": "내가 잘 가라고 인사하면 제비가 떠날 뜻을 답하고 날아간다. 이집트 풍경 이야기는 나오지 않음.",
+      "limit": "내 작별 발화는 이 선택에서만. 무사 도착/봄 재회 단정 없음.",
+      "status": "학생 원고 미승인; 골격 대사 배정"
+    }
+  ]
+}

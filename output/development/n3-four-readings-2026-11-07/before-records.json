@@ -1,0 +1,943 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "f74a28a2-f73d-4a37-a1ab-8cbe13f45d74",
+      "kind": "character-experience",
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "parentId": null,
+      "status": "active",
+      "createdAt": 1794003601046,
+      "updatedAt": 1794003601046,
+      "attempt": {
+        "id": "f74a28a2-f73d-4a37-a1ab-8cbe13f45d74",
+        "version": "gildong-conversation-v3",
+        "episode": "honggildong-v3",
+        "role": "gildong",
+        "parentId": null,
+        "checkpoint": {
+          "node": "courtyard",
+          "place": "encounter",
+          "history": [],
+          "facts": {},
+          "last": null,
+          "end": null,
+          "revision": 0
+        },
+        "state": {
+          "node": "pause",
+          "place": "ended",
+          "history": [
+            {
+              "node": "courtyard",
+              "action": "g-name",
+              "speech": "N3이전기록_내말_gildong",
+              "gist": "아버지라 부르기",
+              "authored": true,
+              "meaningDriven": true,
+              "speaker": "father",
+              "response": "그 호칭은 삼가라. 재상 집안에서 이런 처지에 있는 이가 너 하나뿐이더냐?",
+              "origin": {
+                "kind": "adapted",
+                "scene": "원작의 달밤, 아버지가 신분을 내세워 꾸짖는 말",
+                "location": "보관 전사본1100행, 아버지가 신분을 내세워 꾸짖는 말",
+                "note": "원작 대사를 짧게 바꾸어 이 선택의 대답으로 놓았어요."
+              },
+              "transition": "",
+              "listeners": [
+                "father"
+              ],
+              "facts": {
+                "calledFather": true
+              },
+              "place": "encounter"
+            },
+            {
+              "node": "answer",
+              "action": "g-why",
+              "speech": "같은 집의 가족인데, 부르는 말까지 달라야 합니까?",
+              "gist": "호칭이 다른 까닭 묻기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "father",
+              "response": "내가 마음대로 정한 일만은 아니다. 집안과 세상이 그 차이를 따지고 있다.",
+              "origin": {
+                "kind": "new",
+                "note": "이 선택에 답하도록 새로 만든 대화예요."
+              },
+              "transition": "",
+              "listeners": [
+                "father"
+              ],
+              "facts": {
+                "calledFather": true
+              },
+              "place": "encounter"
+            },
+            {
+              "node": "pause",
+              "action": "g-sorrow",
+              "speech": "형이 아버지를 부를 때마다, 저는 그 말을 삼켜야 했습니다.",
+              "gist": "호칭을 삼켰던 순간 전하기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "father",
+              "response": "분수를 넘는 말을 계속하는구나. 오늘은 더 말하지 말고 물러가거라.",
+              "origin": {
+                "kind": "adapted",
+                "scene": "원작의 달밤, 아버지의 꾸짖음과 물러가라는 말",
+                "location": "보관 전사본1100~1102행, 아버지의 꾸짖음과 물러가라는 명령",
+                "note": "원작의 두 반응을 짧게 바꾸어 이 선택 뒤에 놓았어요."
+              },
+              "transition": "",
+              "listeners": [
+                "father"
+              ],
+              "facts": {
+                "calledFather": true,
+                "rebuked": true
+              },
+              "place": "encounter"
+            }
+          ],
+          "facts": {
+            "calledFather": true,
+            "rebuked": true
+          },
+          "last": {
+            "speaker": "father",
+            "text": "분수를 넘는 말을 계속하는구나. 오늘은 더 말하지 말고 물러가거라.",
+            "origin": {
+              "kind": "adapted",
+              "scene": "원작의 달밤, 아버지의 꾸짖음과 물러가라는 말",
+              "location": "보관 전사본1100~1102행, 아버지의 꾸짖음과 물러가라는 명령",
+              "note": "원작의 두 반응을 짧게 바꾸어 이 선택 뒤에 놓았어요."
+            },
+            "transition": ""
+          },
+          "end": "heard",
+          "revision": 3
+        }
+      },
+      "responses": {
+        "honggildong-name": "N3이전기록_내생각_gildong"
+      },
+      "snapshot": {
+        "workTitle": "홍길동전",
+        "title": "아버지 앞에서 삼킨 말",
+        "roleName": "길동",
+        "lines": [
+          {
+            "kind": "mine",
+            "label": "내가 쓴 말",
+            "text": "N3이전기록_내말_gildong"
+          },
+          {
+            "kind": "meaning",
+            "label": "이야기에 전한 뜻",
+            "text": "아버지라 부르기"
+          },
+          {
+            "kind": "reply",
+            "label": "아버지 · 원작 사건을 바탕으로 한 각색",
+            "text": "그 호칭은 삼가라. 재상 집안에서 이런 처지에 있는 이가 너 하나뿐이더냐?"
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "같은 집의 가족인데, 부르는 말까지 달라야 합니까?"
+          },
+          {
+            "kind": "reply",
+            "label": "아버지 · 원작에 없는 새 전개",
+            "text": "내가 마음대로 정한 일만은 아니다. 집안과 세상이 그 차이를 따지고 있다."
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "형이 아버지를 부를 때마다, 저는 그 말을 삼켜야 했습니다."
+          },
+          {
+            "kind": "reply",
+            "label": "아버지 · 원작 사건을 바탕으로 한 각색",
+            "text": "분수를 넘는 말을 계속하는구나. 오늘은 더 말하지 말고 물러가거라."
+          }
+        ],
+        "ending": "내 말이 이 마당에 남았다. 이 밤에 아버지께 내 말을 전했다. 마당을 떠나는 지금, 가족을 부르는 말과 집안의 법도 사이의 간격은 남아 있다.",
+        "readings": [
+          {
+            "title": "달밤에 나눈 말",
+            "label": "제작진 현대어 옮김",
+            "text": "길동이 두 번 절하고 말했다.\n\n길동: “소인이 평생 서러운 것은, 대감의 기운을 받아 당당한 사내로 태어났고 부모님이 낳고 길러 주신 은혜도 깊은데, 아버지를 아버지라 부르지 못하고 형을 형이라 부르지 못하는 것입니다. 어찌 사람이라 하겠습니까?”\n\n길동이 눈물을 흘려 옷을 적셨다.\n\n아버지는 그 말을 듣고 길동이 가엾었다. 하지만 그 뜻을 위로해 주면 마음이 제멋대로 될까 걱정하여 크게 꾸짖었다.\n\n아버지: “재상 집안에 종에게서 태어난 사람이 너뿐만이 아니거늘, 어찌 이처럼 제멋대로 구느냐. 앞으로 다시 이런 말을 하면 내 앞에 나오지 못할 것이다.”\n\n길동은 감히 한마디도 하지 못하고 땅에 엎드려 눈물만 흘렸다.\n\n아버지가 물러가라고 하자, 길동은 자기 방으로 돌아와 슬픔을 그치지 못했다.",
+            "response": "N3이전기록_내생각_gildong"
+          },
+          {
+            "title": "아버지 대목 요약",
+            "label": "제작진 요약",
+            "text": "아버지는 길동이 가엾었지만, 달래 주면 마음이 제멋대로 될까 걱정하며 크게 꾸짖었어요.",
+            "response": ""
+          },
+          {
+            "title": "떠나겠다는 말",
+            "label": "제작진 풀이",
+            "text": "그 말을 들은 어머니는 크게 놀랐어요.",
+            "response": ""
+          }
+        ],
+        "drafts": [
+          "N3이전기록_쓰던말_gildong"
+        ]
+      },
+      "ui": {
+        "page": "finish",
+        "selected": "",
+        "editing": false,
+        "draft": "N3이전기록_쓰던말_gildong",
+        "draftEdited": true,
+        "sourcePage": 0,
+        "topic": 0,
+        "originalIndex": 0,
+        "readReturn": null
+      }
+    },
+    {
+      "id": "4b357571-aa69-4bf3-b721-a51f87195fc5",
+      "kind": "character-experience",
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v1#5ed78d97",
+      "parentId": null,
+      "status": "active",
+      "createdAt": 1794003601047,
+      "updatedAt": 1794003601047,
+      "attempt": {
+        "id": "4b357571-aa69-4bf3-b721-a51f87195fc5",
+        "version": "prince-conversation-v1",
+        "episode": "happy-prince-v1",
+        "role": "prince-statue",
+        "parentId": null,
+        "checkpoint": {
+          "node": "ledge",
+          "place": "encounter",
+          "history": [],
+          "facts": {},
+          "last": null,
+          "end": null,
+          "revision": 0
+        },
+        "state": {
+          "node": "returned",
+          "place": "ended",
+          "history": [
+            {
+              "node": "ledge",
+              "action": "p-ruby",
+              "speech": "N3이전기록_내말_prince-statue",
+              "gist": "내 루비를 아이의 집에 전해 달라고 부탁하기",
+              "authored": true,
+              "meaningDriven": true,
+              "speaker": "swallow",
+              "response": "네 발이 붙어 있구나. 하지만 나는 이집트로 가야 해. 여기는 춥고 친구들이 기다리고 있어.",
+              "transition": "",
+              "listeners": [
+                "swallow"
+              ],
+              "facts": {},
+              "place": "encounter"
+            },
+            {
+              "node": "offer",
+              "action": "p-night",
+              "speech": "하룻밤만 내 심부름을 해 주겠니? 내 루비를 저 아이에게 전하고 싶어.",
+              "gist": "오늘 하룻밤만 루비를 전해 달라고 부탁하기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "swallow",
+              "response": "네 부탁대로 루비를 전하고 왔어. 아이에게 날개로 바람을 보내 주었고, 오늘 밤만 여기 머물 생각이야.",
+              "transition": "제비가 날아간 뒤 얼마간의 시간이 흐른다. 다시 날갯소리가 들린다.",
+              "listeners": [
+                "swallow"
+              ],
+              "facts": {
+                "oneNight": true,
+                "rubySent": true
+              },
+              "place": "encounter"
+            },
+            {
+              "node": "returned",
+              "action": "p-stay",
+              "speech": "네가 곁에 있어 주면 좋겠어. 조금 더 머물 수 있겠니?",
+              "gist": "조금 더 곁에 있어 달라고 말하기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "swallow",
+              "response": "하룻밤이라고 약속했지. 그 밤은 네 곁에 있을게. 아침에는 친구들에게 가고 싶어.",
+              "transition": "",
+              "listeners": [
+                "swallow"
+              ],
+              "facts": {
+                "oneNight": true,
+                "rubySent": true
+              },
+              "place": "encounter"
+            }
+          ],
+          "facts": {
+            "oneNight": true,
+            "rubySent": true
+          },
+          "last": {
+            "speaker": "swallow",
+            "text": "하룻밤이라고 약속했지. 그 밤은 네 곁에 있을게. 아침에는 친구들에게 가고 싶어.",
+            "transition": ""
+          },
+          "end": "one-night",
+          "revision": 3
+        }
+      },
+      "responses": {
+        "prince-feet": "N3이전기록_내생각_prince-statue"
+      },
+      "snapshot": {
+        "workTitle": "행복한 왕자",
+        "title": "움직일 수 없는 밤",
+        "roleName": "왕자",
+        "lines": [
+          {
+            "kind": "mine",
+            "label": "내가 쓴 말",
+            "text": "N3이전기록_내말_prince-statue"
+          },
+          {
+            "kind": "meaning",
+            "label": "이야기에 전한 뜻",
+            "text": "내 루비를 아이의 집에 전해 달라고 부탁하기"
+          },
+          {
+            "kind": "reply",
+            "label": "제비",
+            "text": "네 발이 붙어 있구나. 하지만 나는 이집트로 가야 해. 여기는 춥고 친구들이 기다리고 있어."
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "하룻밤만 내 심부름을 해 주겠니? 내 루비를 저 아이에게 전하고 싶어."
+          },
+          {
+            "kind": "transition",
+            "label": "",
+            "text": "제비가 날아간 뒤 얼마간의 시간이 흐른다. 다시 날갯소리가 들린다."
+          },
+          {
+            "kind": "reply",
+            "label": "제비",
+            "text": "네 부탁대로 루비를 전하고 왔어. 아이에게 날개로 바람을 보내 주었고, 오늘 밤만 여기 머물 생각이야."
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "네가 곁에 있어 주면 좋겠어. 조금 더 머물 수 있겠니?"
+          },
+          {
+            "kind": "reply",
+            "label": "제비",
+            "text": "하룻밤이라고 약속했지. 그 밤은 네 곁에 있을게. 아침에는 친구들에게 가고 싶어."
+          }
+        ],
+        "ending": "하룻밤의 시간이 내 곁에 있다. 내 루비는 이제 그 집에 가 있다. 도시의 어려움이 모두 사라진 것은 아니고, 제비에게는 떠날 길이 남아 있다.",
+        "readings": [
+          {
+            "title": "움직일 수 없는 왕자",
+            "label": "제작진 번역",
+            "text": "내 발은 이 받침대에 붙어 있어서 움직일 수 없어.",
+            "response": "N3이전기록_내생각_prince-statue"
+          },
+          {
+            "title": "하룻밤의 약속",
+            "label": "제작진 번역",
+            "text": "하지만 하룻밤은 네 곁에 머물며 네 심부름을 해 줄게.",
+            "response": ""
+          },
+          {
+            "title": "아름답지 않으면 쓸모없을까",
+            "label": "제작진 번역",
+            "text": "이제 아름답지 않으니 더는 쓸모가 없군.",
+            "response": ""
+          }
+        ],
+        "drafts": [
+          "N3이전기록_쓰던말_prince-statue"
+        ]
+      },
+      "ui": {
+        "page": "finish",
+        "selected": "",
+        "editing": false,
+        "draft": "N3이전기록_쓰던말_prince-statue",
+        "draftEdited": true,
+        "sourcePage": 0,
+        "topic": 0,
+        "originalIndex": 0,
+        "readReturn": null
+      }
+    },
+    {
+      "id": "9d72a81c-eff3-4656-8081-8067e1c1d266",
+      "kind": "character-experience",
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v1#dffda18b",
+      "parentId": null,
+      "status": "active",
+      "createdAt": 1794003601047,
+      "updatedAt": 1794003601047,
+      "attempt": {
+        "id": "9d72a81c-eff3-4656-8081-8067e1c1d266",
+        "version": "changnam-conversation-v1",
+        "episode": "everlasting-shirt-v1",
+        "role": "shirt-changnam",
+        "parentId": null,
+        "checkpoint": {
+          "node": "exercise",
+          "place": "encounter",
+          "history": [],
+          "facts": {},
+          "last": null,
+          "end": null,
+          "revision": 0
+        },
+        "state": {
+          "node": "after-story",
+          "place": "ended",
+          "history": [
+            {
+              "node": "exercise",
+              "action": "s-public",
+              "speech": "N3이전기록_내말_shirt-changnam",
+              "gist": "셔츠가 없다고 지금 말하기",
+              "authored": true,
+              "meaningDriven": true,
+              "speaker": "teacher",
+              "response": "안에 입은 것이 없다고? 어찌 된 일이냐? 웃옷은 여미고 있어라.",
+              "transition": "",
+              "listeners": [
+                "teacher",
+                "classmates"
+              ],
+              "facts": {
+                "scope": "class"
+              },
+              "place": "encounter"
+            },
+            {
+              "node": "public",
+              "action": "s-fire",
+              "speech": "마을에 불이 났습니다. 어머니가 추워하셔서 제 셔츠를 드렸습니다.",
+              "gist": "불이 난 마을과 어머니 이야기를 하기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "teacher",
+              "response": "그런 일이 있었구나…… 잠깐, 모두 하던 말을 멈추어라.",
+              "transition": "",
+              "listeners": [
+                "teacher",
+                "classmates"
+              ],
+              "facts": {
+                "scope": "class",
+                "fireTold": true
+              },
+              "place": "encounter"
+            },
+            {
+              "node": "after-story",
+              "action": "s-carry",
+              "speech": "저는 웃옷을 입고 하겠습니다. 함께 서 있어도 되겠지요?",
+              "gist": "웃옷을 입고 함께하겠다고 말하기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "teacher",
+              "response": "그러면 웃옷을 입고 제자리에 서라.",
+              "transition": "",
+              "listeners": [
+                "teacher",
+                "classmates"
+              ],
+              "facts": {
+                "scope": "class",
+                "fireTold": true
+              },
+              "place": "encounter"
+            }
+          ],
+          "facts": {
+            "scope": "class",
+            "fireTold": true
+          },
+          "last": {
+            "speaker": "teacher",
+            "text": "그러면 웃옷을 입고 제자리에 서라.",
+            "transition": ""
+          },
+          "end": "shared",
+          "revision": 3
+        }
+      },
+      "responses": {
+        "shirt-hesitation": "N3이전기록_내생각_shirt-changnam"
+      },
+      "snapshot": {
+        "workTitle": "만년 샤쓰",
+        "title": "웃옷을 벗으라는 말",
+        "roleName": "창남",
+        "lines": [
+          {
+            "kind": "mine",
+            "label": "내가 쓴 말",
+            "text": "N3이전기록_내말_shirt-changnam"
+          },
+          {
+            "kind": "meaning",
+            "label": "이야기에 전한 뜻",
+            "text": "셔츠가 없다고 지금 말하기"
+          },
+          {
+            "kind": "reply",
+            "label": "선생님",
+            "text": "안에 입은 것이 없다고? 어찌 된 일이냐? 웃옷은 여미고 있어라."
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "마을에 불이 났습니다. 어머니가 추워하셔서 제 셔츠를 드렸습니다."
+          },
+          {
+            "kind": "reply",
+            "label": "선생님",
+            "text": "그런 일이 있었구나…… 잠깐, 모두 하던 말을 멈추어라."
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "저는 웃옷을 입고 하겠습니다. 함께 서 있어도 되겠지요?"
+          },
+          {
+            "kind": "reply",
+            "label": "선생님",
+            "text": "그러면 웃옷을 입고 제자리에 서라."
+          }
+        ],
+        "ending": "입고 있는 웃옷을 다시 여민다. 내가 전한 말이 운동장에 남았다. 집안의 어려움이 사라진 것은 아니다. 내 말이 친구들에게 어떻게 들렸을지 생각해 본다.",
+        "readings": [
+          {
+            "title": "늘 씩씩하던 창남",
+            "label": "제작진 현대 표기·풀이",
+            "text": "창남이는 고개를 푹 숙였고, 얼굴이 빨개졌어요. 창남이가 이런 모습을 보인 것은 처음이었어요.",
+            "response": "N3이전기록_내생각_shirt-changnam"
+          },
+          {
+            "title": "웃음이 멎은 까닭",
+            "label": "제작진 현대 표기·풀이",
+            "text": "학생들은 아무 말 없이 조용해졌고 고개를 숙였어요. 선생님도 고개를 숙였어요.",
+            "response": ""
+          },
+          {
+            "title": "어머니의 걱정",
+            "label": "제작진 현대 표기·풀이",
+            "text": "먼 학교까지 가려면 추울 텐데, 두 벌을 겹쳐 입을 걸 그랬구나.",
+            "response": ""
+          }
+        ],
+        "drafts": [
+          "N3이전기록_쓰던말_shirt-changnam"
+        ]
+      },
+      "ui": {
+        "page": "finish",
+        "selected": "",
+        "editing": false,
+        "draft": "N3이전기록_쓰던말_shirt-changnam",
+        "draftEdited": true,
+        "sourcePage": 0,
+        "topic": 0,
+        "originalIndex": 0,
+        "readReturn": null
+      }
+    },
+    {
+      "id": "ee634d66-7465-482b-9fe7-4afc31fc8311",
+      "kind": "character-experience",
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v1#626db67b",
+      "parentId": null,
+      "status": "active",
+      "createdAt": 1794003601047,
+      "updatedAt": 1794003601047,
+      "attempt": {
+        "id": "ee634d66-7465-482b-9fe7-4afc31fc8311",
+        "version": "minister-conversation-v1",
+        "episode": "emperor-clothes-v1",
+        "role": "emperor-minister",
+        "parentId": null,
+        "checkpoint": {
+          "node": "loom",
+          "place": "encounter",
+          "history": [],
+          "facts": {},
+          "last": null,
+          "end": null,
+          "revision": 0
+        },
+        "state": {
+          "node": "report",
+          "place": "ended",
+          "history": [
+            {
+              "node": "loom",
+              "action": "e-unseen",
+              "speech": "N3이전기록_내말_emperor-minister",
+              "gist": "내 눈에는 옷감이 보이지 않는다고 말하기",
+              "authored": true,
+              "meaningDriven": true,
+              "speaker": "weaver",
+              "response": "아주 가는 천이라 그렇습니다. 찬찬히 보십시오. 이 일을 맡을 자격이 없는 분은 아니시겠지요?",
+              "transition": "",
+              "listeners": [
+                "weaver"
+              ],
+              "facts": {
+                "saidUnseen": true
+              },
+              "place": "encounter"
+            },
+            {
+              "node": "pressure",
+              "action": "e-who",
+              "speech": "다른 사람들도 이 옷감을 보았소?",
+              "gist": "다른 사람들도 보았는지 물어보기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "weaver",
+              "response": "다들 훌륭하다고 했습니다. 대신께서도 임금께 그렇게 말씀하시겠지요?",
+              "transition": "",
+              "listeners": [
+                "weaver"
+              ],
+              "facts": {
+                "saidUnseen": true
+              },
+              "place": "encounter"
+            },
+            {
+              "node": "report",
+              "action": "e-report-seen",
+              "speech": "제 눈에는 옷감이 보이지 않았습니다.",
+              "gist": "직접 옷감을 보지는 못했다고 보고하기",
+              "authored": false,
+              "meaningDriven": true,
+              "speaker": "emperor",
+              "response": "직공들의 설명과 다르구나. 내가 직접 확인해 보아야겠다.",
+              "transition": "",
+              "listeners": [
+                "emperor",
+                "weaver"
+              ],
+              "facts": {
+                "saidUnseen": true,
+                "reported": "unseen"
+              },
+              "place": "encounter"
+            }
+          ],
+          "facts": {
+            "saidUnseen": true,
+            "reported": "unseen"
+          },
+          "last": {
+            "speaker": "emperor",
+            "text": "직공들의 설명과 다르구나. 내가 직접 확인해 보아야겠다.",
+            "transition": ""
+          },
+          "end": "seen",
+          "revision": 3
+        }
+      },
+      "responses": {
+        "emperor-fear": "N3이전기록_내생각_emperor-minister"
+      },
+      "snapshot": {
+        "workTitle": "벌거벗은 임금님",
+        "title": "빈 베틀 앞에서 꺼낼 말",
+        "roleName": "신하",
+        "lines": [
+          {
+            "kind": "mine",
+            "label": "내가 쓴 말",
+            "text": "N3이전기록_내말_emperor-minister"
+          },
+          {
+            "kind": "meaning",
+            "label": "이야기에 전한 뜻",
+            "text": "내 눈에는 옷감이 보이지 않는다고 말하기"
+          },
+          {
+            "kind": "reply",
+            "label": "직공",
+            "text": "아주 가는 천이라 그렇습니다. 찬찬히 보십시오. 이 일을 맡을 자격이 없는 분은 아니시겠지요?"
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "다른 사람들도 이 옷감을 보았소?"
+          },
+          {
+            "kind": "reply",
+            "label": "직공",
+            "text": "다들 훌륭하다고 했습니다. 대신께서도 임금께 그렇게 말씀하시겠지요?"
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "제 눈에는 옷감이 보이지 않았습니다."
+          },
+          {
+            "kind": "reply",
+            "label": "문가의 임금",
+            "text": "직공들의 설명과 다르구나. 내가 직접 확인해 보아야겠다."
+          }
+        ],
+        "ending": "내 눈에 관해 말한 뒤 문을 나선다. 보이지 않았다는 말을 전했다. 임금은 이제 직접 확인하려 한다. 사람들이 어떻게 말할지는 아직 알지 못한다.",
+        "readings": [
+          {
+            "title": "보이지 않았지만 말하지 못한 신하",
+            "label": "제작진 번역",
+            "text": "내가 이 일을 맡을 자격이 없다는 걸까? 아니야, 옷이 보이지 않는다고 말해서는 안 돼!",
+            "response": "N3이전기록_내생각_emperor-minister"
+          },
+          {
+            "title": "아이의 한마디",
+            "label": "제작진 번역",
+            "text": "“그런데 아무것도 안 입었잖아요.” 어린아이가 말했어요.",
+            "response": ""
+          },
+          {
+            "title": "그대로 계속한 행진",
+            "label": "제작진 번역",
+            "text": "이제 이 행진을 끝까지 계속해야 해.",
+            "response": ""
+          }
+        ],
+        "drafts": [
+          "N3이전기록_쓰던말_emperor-minister"
+        ]
+      },
+      "ui": {
+        "page": "finish",
+        "selected": "",
+        "editing": false,
+        "draft": "N3이전기록_쓰던말_emperor-minister",
+        "draftEdited": true,
+        "sourcePage": 0,
+        "topic": 0,
+        "originalIndex": 0,
+        "readReturn": null
+      }
+    },
+    {
+      "id": "abb8cdaf-82b2-46ba-a1cf-4706e65c1f99",
+      "kind": "tokki-experience",
+      "work": "tokki-palace",
+      "role": "rabbit",
+      "script": "tokki-palace-experience-v3#e8c469bd",
+      "parentId": null,
+      "status": "active",
+      "createdAt": 1794003601050,
+      "updatedAt": 1794003601050,
+      "attempt": {
+        "id": "abb8cdaf-82b2-46ba-a1cf-4706e65c1f99",
+        "version": "tokki-palace-experience-v3",
+        "parentId": null,
+        "checkpoint": {
+          "place": "court",
+          "revision": 1,
+          "knowsEscort": false,
+          "knowsConcern": false,
+          "heard": {
+            "turtle": [],
+            "king": []
+          },
+          "suspicion": 0,
+          "intent": null,
+          "agreement": null,
+          "history": [],
+          "last": {
+            "speaker": "king",
+            "text": "“내 병을 고칠 간이 필요하다.” 용왕이 나를 바라본다. 자라도 옆에서 듣고 있다."
+          }
+        },
+        "state": {
+          "place": "ended",
+          "revision": 4,
+          "knowsEscort": true,
+          "knowsConcern": false,
+          "heard": {
+            "turtle": [
+              "mountain",
+              "insisted",
+              "escort-offer"
+            ],
+            "king": [
+              "mountain",
+              "insisted",
+              "escort-offer"
+            ]
+          },
+          "suspicion": 1,
+          "intent": "liver",
+          "agreement": "escort",
+          "history": [
+            {
+              "action": "claim",
+              "speech": "N3이전기록_내말_rabbit",
+              "authored": true,
+              "gist": "간을 산에 두고 왔으며, 육지에 가야 가져올 수 있다고 주장한다.",
+              "place": "court",
+              "meaningDriven": true,
+              "listeners": [
+                "king",
+                "turtle"
+              ],
+              "response": "용왕은 간이 산에 있다는 뜻을 확인하려 한다. “어떻게 확인할 수 있느냐?”",
+              "speaker": "king"
+            },
+            {
+              "action": "persist",
+              "speech": "몸속의 간과 제가 따로 둔 간은 다릅니다. 산에 가서 직접 확인해 보십시오.",
+              "authored": false,
+              "gist": "간을 따로 두었다는 주장을 이어 가며 산에 가서 확인해 보라고 한다.",
+              "place": "court",
+              "meaningDriven": true,
+              "listeners": [
+                "king",
+                "turtle"
+              ],
+              "response": "용왕은 간이 따로 있다는 주장이 이어지자 자라를 돌아본다. “함께 가서 확인할 수 있겠느냐?”",
+              "speaker": "king"
+            },
+            {
+              "action": "escort",
+              "speech": "자라와 함께 육지로 가서 간을 확인하고 가져오겠습니다.",
+              "authored": false,
+              "gist": "자라와 함께 육지로 가서 간이 있는지 확인하고 가져오겠다고 약속한다.",
+              "place": "court",
+              "meaningDriven": true,
+              "listeners": [
+                "king",
+                "turtle"
+              ],
+              "response": "“자라야, 함께 육지로 가서 간을 확인하라.” 자라가 내 곁으로 온다.",
+              "speaker": "king"
+            }
+          ],
+          "last": {
+            "speaker": "king",
+            "text": "“자라야, 함께 육지로 가서 간을 확인하라.” 자라가 내 곁으로 온다."
+          }
+        }
+      },
+      "responses": {
+        "claim": "N3이전기록_내생각_rabbit"
+      },
+      "snapshot": {
+        "workTitle": "토끼전",
+        "title": "토끼가 되어 말을 건네 보자.",
+        "roleName": "토끼",
+        "lines": [
+          {
+            "kind": "mine",
+            "label": "내가 쓴 말",
+            "text": "N3이전기록_내말_rabbit"
+          },
+          {
+            "kind": "meaning",
+            "label": "이야기에 전한 뜻",
+            "text": "간을 산에 두고 왔으며, 육지에 가야 가져올 수 있다고 주장한다."
+          },
+          {
+            "kind": "reply",
+            "label": "용왕",
+            "text": "용왕은 간이 산에 있다는 뜻을 확인하려 한다. “어떻게 확인할 수 있느냐?”"
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "몸속의 간과 제가 따로 둔 간은 다릅니다. 산에 가서 직접 확인해 보십시오."
+          },
+          {
+            "kind": "reply",
+            "label": "용왕",
+            "text": "용왕은 간이 따로 있다는 주장이 이어지자 자라를 돌아본다. “함께 가서 확인할 수 있겠느냐?”"
+          },
+          {
+            "kind": "mine",
+            "label": "나",
+            "text": "자라와 함께 육지로 가서 간을 확인하고 가져오겠습니다."
+          },
+          {
+            "kind": "reply",
+            "label": "용왕",
+            "text": "“자라야, 함께 육지로 가서 간을 확인하라.” 자라가 내 곁으로 온다."
+          }
+        ],
+        "ending": "자라가 내 곁으로 다가왔다. “자라야, 함께 육지로 가서 간을 확인하라.” 자라가 나를 돌아본다. 나는 간을 가져오겠다고 약속했다.",
+        "readings": [
+          {
+            "title": "용왕의 말",
+            "label": "원작 대목 · 현대어",
+            "text": "네 말은 아주 교활하구나.",
+            "response": ""
+          },
+          {
+            "title": "토끼의 장담",
+            "label": "원작 대목 · 현대어",
+            "text": "간을 꺼내 두고 다닌다는 증거가 분명합니다.",
+            "response": "N3이전기록_내생각_rabbit"
+          },
+          {
+            "title": "육지에서 한 행동",
+            "label": "원작 줄거리",
+            "text": "토끼는 몸속의 간을 내주면 죽는다는 뜻으로 말한다. 자라는 다시 부탁하지만 간을 얻지 못하고 수궁으로 돌아간다.",
+            "response": ""
+          }
+        ],
+        "drafts": [
+          "N3이전기록_쓰던말_rabbit"
+        ]
+      },
+      "ui": {
+        "page": "finish",
+        "selected": "",
+        "editing": false,
+        "drafts": {
+          "court:claim": "N3이전기록_쓰던말_rabbit"
+        },
+        "topic": "claim",
+        "marked": null,
+        "originalIndex": 0,
+        "readReturn": null
+      }
+    }
+  ],
+  "active": {
+    "honggildong-v3": "f74a28a2-f73d-4a37-a1ab-8cbe13f45d74",
+    "happy-prince-v1": "4b357571-aa69-4bf3-b721-a51f87195fc5",
+    "everlasting-shirt-v1": "9d72a81c-eff3-4656-8081-8067e1c1d266",
+    "emperor-clothes-v1": "ee634d66-7465-482b-9fe7-4afc31fc8311",
+    "tokki-palace": "abb8cdaf-82b2-46ba-a1cf-4706e65c1f99"
+  }
+}

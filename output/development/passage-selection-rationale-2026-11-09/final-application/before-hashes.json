@@ -1,0 +1,15 @@
+{
+  "web/dist/tokki-experience.js": "3483a669fce20f8772e4f5cf024d40c892ef81c68c76c663e5615ba7b6cddf16",
+  "web/dist/tokki-experience-data.js": "6dee212c7abdcf23a821cff0693e7fe70627c86e90df824471d02ef4c8572737",
+  "web/dist/tokki-experience-data-v5.js": "65ebbbebeb7e0d9ad98ab17c8366cca92d58138366e5e538695388aa3efb81a7",
+  "web/dist/tokki-source.js": "1ae580202a1bc416445264de272219603632eedb988dd6c07fc79dab9c231aa0",
+  "web/dist/character-experience.js": "03b9ae6c7ebf9c0a122478c09c0901fd15cea40d0459e136af170507299382f4",
+  "web/dist/character-experience-data.js": "49023173a20c66c551def5787d41b69768c9a4a65e8fd33241f97017f9bc9781",
+  "web/dist/character-script.js": "916a78ee0ab0e068521d6851d06655b50567aa227db62edf35e42a00e4f678e1",
+  "web/dist/representative-readings.js": "3e60360d8c7b5fc655879a27de5571efe6931b22d6ed0709cb7a8c502d5d7ff9",
+  "web/dist/happy-prince-data.js": "f14df45efefe54d756c9a0296fcd1a98c90505b3b4a5190f72369ad545e03d7a",
+  "web/dist/shirt-friend-experience-data.js": "48c83e11cc7731df58d0c7227813e13822006285f01848fcab0ae087e1b81d9a",
+  "web/dist/shared-role-grounded-data.js": "c2dbcc458261f6e8648c62b25b40bee6086abd74843f3526b6e86d8327c3a2bf",
+  "web/dist/branch-grounding-short-data.js": "2d17bbc8147d04a42ed0e9084fda5a7b64e2683ab0c5470ec1096b2ea4491533",
+  "web/dist/book-selection.js": "6f610043f0b612be5ccf435a0ecd4dfcedbb10475034978ea458e72e2f2fb979"
+}

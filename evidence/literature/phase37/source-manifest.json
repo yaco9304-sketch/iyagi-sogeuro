@@ -1,0 +1,74 @@
+[
+  {
+    "episode": "happy-prince-v1",
+    "author": "Oscar Wilde",
+    "title": "The Happy Prince",
+    "edition": "1910, seventh impression; first publication 1888",
+    "url": "https://www.gutenberg.org/cache/epub/902/pg902-images.html",
+    "checked_at": "2026-11-03",
+    "read_scope": "해당 단편 본문 및 사용한 세 대목의 맥락 확인. 모음집 전체 열람을 뜻하지 않음.",
+    "rights": "영문 원작 저작재산권 만료. Project Gutenberg 이용 조건은 https://www.gutenberg.org/policy/license.html 에 보존된 조건 참조.",
+    "files": [
+      {
+        "path": "evidence/literature/phase37/happy-prince.html",
+        "sha256": "8926a499152ff25a236056bb41b9ac406cde4d1fa41b6a861da7be55180aa3f2",
+        "bytes": 124020
+      },
+      {
+        "path": "evidence/literature/phase37/happy-prince.txt",
+        "sha256": "1029a63f6a04312a637ae2a5bc48af18555db21c4c04c163261e6df93f9e0113",
+        "bytes": 111406
+      }
+    ],
+    "usage": "원문은 증빙. 학생 화면에는 새로 옮긴 짧은 대목 세 개를 사용.",
+    "artwork": "원본 사이트 삽화·그림은 다운로드하거나 프로그램에 사용하지 않음."
+  },
+  {
+    "episode": "everlasting-shirt-v1",
+    "author": "방정환",
+    "title": "만년 셔츠",
+    "edition": "위키문헌 전사본 oldid=263594; 초출 영인본 대조 미완료",
+    "url": "https://ko.wikisource.org/w/index.php?title=만년_셔츠&oldid=263594",
+    "checked_at": "2026-11-03",
+    "read_scope": "해당 단편 본문 및 사용한 세 대목의 맥락 확인. 모음집 전체 열람을 뜻하지 않음.",
+    "rights": "원작 저작재산권 만료. 위키문헌 부가 편집 및 이를 바탕으로 한 새 표시 대목 CC BY-SA 4.0.",
+    "files": [
+      {
+        "path": "evidence/literature/phase37/shirt.html",
+        "sha256": "877efb23720dc3c552ed5e2abebc83c1cc97583eb30fab653736fd7612c77c09",
+        "bytes": 75041
+      },
+      {
+        "path": "evidence/literature/phase37/shirt.txt",
+        "sha256": "6f9305d398e645ae5b202ebf883ba619ba5b1a07f2ad8d7cb61fbbb61d5d46dd",
+        "bytes": 29759
+      }
+    ],
+    "usage": "원문은 증빙. 학생 화면에는 새로 옮긴 짧은 대목 세 개를 사용.",
+    "artwork": "원본 사이트 삽화·그림은 다운로드하거나 프로그램에 사용하지 않음."
+  },
+  {
+    "episode": "emperor-clothes-v1",
+    "author": "Hans Christian Andersen",
+    "title": "Keiserens nye Klæder",
+    "edition": "덴마크어 위키문헌 전사본 oldid=68277; 1837년 작품",
+    "url": "https://da.wikisource.org/w/index.php?title=Keiserens_nye_Klæder&oldid=68277",
+    "checked_at": "2026-11-03",
+    "read_scope": "해당 단편 본문 및 사용한 세 대목의 맥락 확인. 모음집 전체 열람을 뜻하지 않음.",
+    "rights": "원작 저작재산권 만료. 위키문헌 부가 편집 및 이를 바탕으로 한 새 표시 대목 CC BY-SA 4.0.",
+    "files": [
+      {
+        "path": "evidence/literature/phase37/emperor-wikisource.html",
+        "sha256": "a4233fb23747a7b9b18b732225fcf29b0dd7d60b5fdaf92af5d31b8b79bffd5b",
+        "bytes": 68300
+      },
+      {
+        "path": "evidence/literature/phase37/emperor-wikisource.txt",
+        "sha256": "0220a1068d99c6bfa9c97ddb3dcbd5bb231c4bf72534b758dbeb47d3d67ee476",
+        "bytes": 20931
+      }
+    ],
+    "usage": "원문은 증빙. 학생 화면에는 새로 옮긴 짧은 대목 세 개를 사용.",
+    "artwork": "원본 사이트 삽화·그림은 다운로드하거나 프로그램에 사용하지 않음."
+  }
+]

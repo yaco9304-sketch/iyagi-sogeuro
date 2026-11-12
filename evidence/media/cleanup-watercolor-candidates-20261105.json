@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-05",
+  "files": [
+    {
+      "path": "output/assets/tokki-watercolor-keyframes-2026-11-05/turtle-departs-v1.png",
+      "sha256": "c579fb1d460ca6048c25119862e1cf04b0639a9cd8c5ee1df82968f1fd887d1e",
+      "bytes": 2721989,
+      "reason": "사용자 불필요자료 삭제 지시. GPT/AGY 비교 후 미채택 또는 수정 전 후보. 전체 생성 프롬프트·참조·해시 이력은 각 generation.json/metadata.json에 보존."
+    },
+    {
+      "path": "output/assets/tokki-watercolor-keyframes-2026-11-05/rabbit-ride-v1.png",
+      "sha256": "ede149f256208c85a0e13c273a8dccca550c30e0f58a5649db8799a95624aed1",
+      "bytes": 3007314,
+      "reason": "사용자 불필요자료 삭제 지시. GPT/AGY 비교 후 미채택 또는 수정 전 후보. 전체 생성 프롬프트·참조·해시 이력은 각 generation.json/metadata.json에 보존."
+    },
+    {
+      "path": "output/assets/tokki-watercolor-argon-2026-11-05/king-ill-v1.png",
+      "sha256": "3717e4b2eff75ec61027c8d2d463c69306eda09c76f382ac6406d8c0a4c19ec5",
+      "bytes": 1935279,
+      "reason": "사용자 불필요자료 삭제 지시. GPT/AGY 비교 후 미채택 또는 수정 전 후보. 전체 생성 프롬프트·참조·해시 이력은 각 generation.json/metadata.json에 보존."
+    },
+    {
+      "path": "output/assets/tokki-watercolor-argon-2026-11-05/rabbit-ride-v1.png",
+      "sha256": "63005424afd0997517e4510b53907a9c59e48bb180711363128d7debafef96db",
+      "bytes": 1811116,
+      "reason": "사용자 불필요자료 삭제 지시. GPT/AGY 비교 후 미채택 또는 수정 전 후보. 전체 생성 프롬프트·참조·해시 이력은 각 generation.json/metadata.json에 보존."
+    },
+    {
+      "path": "output/assets/tokki-watercolor-argon-2026-11-05/shore-separation-v1.png",
+      "sha256": "505cc32b0792a14445abcb83876b113864772370ad662316459d299cecfd46a3",
+      "bytes": 1850773,
+      "reason": "사용자 불필요자료 삭제 지시. GPT/AGY 비교 후 미채택 또는 수정 전 후보. 전체 생성 프롬프트·참조·해시 이력은 각 generation.json/metadata.json에 보존."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "files": 662,
+  "bytes": 138211179,
+  "patterns": [
+    "github_token",
+    "private_key",
+    "provider_key",
+    "google_key",
+    "database_credentials",
+    "bearer_literal"
+  ],
+  "findings": [],
+  "forbiddenPaths": [],
+  "gitlinks": [],
+  "limit": "Curated inclusion and pattern checks, not an exhaustive secret guarantee."
+}

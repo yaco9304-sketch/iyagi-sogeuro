@@ -1,0 +1,124 @@
+import { waitForAsyncCondition } from './wait-async-condition.mjs';
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createServer } from '../server.js';
+import { RoomStore } from '../server/room-store.js';
+import { episodes } from '../dist/episode-registry.js';
+import { dialogueForRole } from '../dist/dialogue-activity.js';
+import { choiceScene } from '../dist/discussion-engine.js';
+import { readingWritingVersion } from '../dist/class-writing-policy.js';
+import { getTeacherWriting } from '../server/class-writing-store.js';
+import { legacyShortCases } from './legacy-short-cases.mjs';
+
+const out = process.env.IYAGI_QA_OUTPUT; assert(out); await mkdir(out, { recursive: true });
+const store = new RoomStore(), server = createServer({ store }); await new Promise(r => server.listen(0, '127.0.0.1', r));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const errors = [], checks = [], pages = [], stops = [], posts = [];
+const participants = Number(process.env.IYAGI_QA_PARTICIPANTS || 4), limit = Number(process.env.IYAGI_QA_CASE_LIMIT || 8);
+assert([3,4].includes(participants)); assert(Number.isInteger(limit) && limit >= 1 && limit <= 8);
+async function page(width = 1366, height = 900) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', acceptDownloads: true });
+  const p = await context.newPage(); pages.push(p); p.setDefaultTimeout(12000); p.on('pageerror', e => errors.push(e.message)); p.on('dialog', d => d.accept());
+  p.on('request', r => { if (r.method() === 'POST' && /\/writing$/.test(r.url())) posts.push(r.postDataJSON()); }); return p;
+}
+async function api(path, { body, token } = {}) {
+  const r = await fetch(origin + path, { method: body ? 'POST' : 'GET', headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  const value = await r.json(); assert(r.ok, JSON.stringify(value)); return value;
+}
+const snap = async seat => (await api(`/api/rooms/${seat.snapshot.code}?protocol=8`, { token: seat.token })).snapshot;
+async function act(seat, type, fields = {}) { const s = await snap(seat); return api(`/api/rooms/${s.code}/commands`, { token: seat.token, body: { type, protocol: 8, requestId: crypto.randomUUID(), version: s.version, round: s.round, activityVersion: s.activityVersion, instanceId: s.instanceId, contentDigest: s.contentDigest, beat: s.beat, configEpoch: s.configEpoch, ...fields } }); }
+const idle = p => waitForAsyncCondition(p, async () => { const r = (await import('/room-client.js')).roomClient; return !r.busy && !r.pending; });
+const stage = (p, value) => waitForAsyncCondition(p, async v => { const r = (await import('/room-client.js')).roomClient; await r.poll(); return r.snapshot?.stage === v; }, value);
+async function command(p, type) { await p.locator(`[data-command="${type}"]:not(:disabled)`).last().click(); await idle(p); }
+const shot = (p, name) => p.screenshot({ path: `${out}/${name}.png`, fullPage: true });
+async function create(episode, role, deep = false) {
+  const teacher = await page(); await teacher.goto(origin + '/classroom.html');
+  await teacher.locator(`[name=episode][value="${episode}"]`).check(); await teacher.locator(`[name=role][value="${role}"]`).check();
+  if (deep) await teacher.locator('[name=activityVersion][value="literary-class-v3"]').check();
+  await teacher.fill('#teacher-groups', '1'); await teacher.locator('#teacher-create button[type=submit]').click();
+  const code = (await teacher.locator('.join-code').innerText()).trim(); assert.equal(store.classrooms[code].writingVersion, readingWritingVersion);
+  const student = await page(390, 844); await student.goto(origin); await student.locator('[data-class-entry]').click();
+  await student.fill('#class-code-input', code); await student.locator('#class-code button').click(); await student.fill('#class-name', '검증학생'); await student.selectOption('#class-group', '1'); await student.locator('#class-join button').click();
+  await student.locator(deep ? '[data-reading-room=ready]' : '[data-command=ready]').click(); await idle(student);
+  const peers = [];
+  for (let i = 0; i < participants - 1; i++) { const s = await api(`/api/classes/${code}/join`, { body: { protocol: 8, nickname: '합성친구' + i, group: 1, requestId: crypto.randomUUID() } }); peers.push(s); await act(s, 'ready', { ready: true }); }
+  const timer = setInterval(() => { for (const s of peers) snap(s).catch(() => {}); }, 2000); stops.push(() => clearInterval(timer));
+  await teacher.locator(participants === 3 ? '[data-class-command=start-three]:not(:disabled)' : '[data-class-command=start]:not(:disabled)').click();
+  return { teacher, student, peers, code, close: async () => { clearInterval(timer); await teacher.context().close(); await student.context().close(); } };
+}
+
+try {
+  const cases = legacyShortCases.filter(([e, r]) => !dialogueForRole(e.id, r.id));
+  for (const [index, [e, role]] of cases.slice(0, limit).entries()) {
+    const f = await create(e.id, role.id), { teacher: t, student: p, peers, code } = f;
+    await stage(p, 'first');
+    for (let n = 0; n < 30 && !await p.locator('[name=discussion-choice]').count(); n++) await p.locator('[data-action=discussion-next]').click();
+    const choice = choiceScene(e.id, role.id).choices[0].id;
+    await p.locator(`[name=discussion-choice][value="${choice}"]`).check(); await command(p, 'first'); for (const s of peers) await act(s, 'first', { action: choice });
+    await stage(p, 'discuss'); if (await p.locator('[data-action=discussion-next]').count()) await p.locator('[data-action=discussion-next]').click(); await command(p, 'discussion-done'); for (const s of peers) await act(s, 'discussion-done');
+    await command(p, 'open-final'); await stage(p, 'final');
+    await p.locator(`[name=discussion-choice][value="${choice}"]`).check(); await command(p, 'final'); for (const s of peers) await act(s, 'final', { action: choice });
+    await stage(p, 'branch');
+    for (let n = 0; n < 30 && !await p.locator('[data-command=read]').count(); n++) await p.locator('[data-action=discussion-next]').click();
+    await command(p, 'read'); for (const s of peers) await act(s, 'read'); await stage(p, 'compare');
+    for (let n = 0; n < 10 && !await p.locator('[data-command=compare-done]').count(); n++) await command(p, 'compare-page');
+    await command(p, 'compare-done'); for (const s of peers) await act(s, 'compare-done'); await command(p, 'open-wrap'); await stage(p, 'wrap');
+    await p.locator('[data-action=open-original]').click();
+    // S4: every non-reading-only source offered by this actual role screen belongs to the server edition.
+    const shown = [];
+    for (let n = 0; n < e.passages.length; n++) {
+      const text = await p.locator('.original-passage .source-text').innerText();
+      const source = e.passages.find(v => v.reading === text); assert(source, 'visible source matches canonical edition'); shown.push(source.id);
+      if (n < e.passages.length - 1) await p.locator('[data-action=next-source]').click();
+    }
+    assert.deepEqual(shown, e.passages.map(v => v.id));
+    while (await p.locator('[data-action=interpret]').count() === 0) await p.locator('[data-action=previous-source]').click();
+    await p.locator('[data-action=interpret]').click();
+    const thought = `${role.id}_원작을_읽은_감상`, count = posts.length;
+    await p.fill('#room-reflection', thought);
+    await p.waitForTimeout(1800); assert.equal(posts.length, count, 'typing sends no writing');
+    await p.locator('[data-action=reading-reason]').click();
+    if (index === 0) {
+      for (const [width, height] of [[320, 740], [390, 844], [820, 1180], [1366, 768]]) {
+        await p.setViewportSize({ width, height });
+        const g = await p.evaluate(() => ({ horizontal: document.documentElement.scrollWidth - innerWidth, text: document.querySelector('#room-reflection').value })); assert(g.horizontal <= 1); assert.equal(g.text, thought); await shot(p, `short-${width}`);
+      }
+      let drop = true;
+      await p.route('**/api/rooms/*/writing', async route => { if (drop && route.request().method() === 'POST') { drop = false; await route.fetch(); await route.abort('failed'); } else await route.continue(); });
+      await p.locator('[data-action=group-finish]').click(); await p.locator('[data-class-writing-status]', { hasText: '보내지 못' }).waitFor();
+      assert.equal(await p.locator('[data-class-writing-skip]').count(), 1); assert.equal(getTeacherWriting(store, code, store.classrooms[code].token).records[0].revision, 1);
+      await p.unroute('**/api/rooms/*/writing'); await p.reload();
+      await p.locator('[data-class-writing-status]', { hasText: '1회 제출' }).waitFor();
+      assert.equal(getTeacherWriting(store, code, store.classrooms[code].token).records[0].revision, 1, 'lost reply/reload is idempotent');
+      if (await p.locator('[data-action=reading-reason]').count()) await p.locator('[data-action=reading-reason]').click();
+    }
+    if (index === 1) {
+      await p.route('**/api/rooms/*/writing', route => route.request().method() === 'POST' ? route.abort('failed') : route.continue());
+      await p.locator('[data-action=group-finish]').click();
+      await p.locator('[data-class-writing-status]', { hasText: '보내지 못' }).waitFor();
+      assert.equal(getTeacherWriting(store, code, store.classrooms[code].token).records.length, 0);
+      await p.locator('[data-class-writing-skip]').click(); await p.locator('.finish-role').waitFor();
+      assert.equal(getTeacherWriting(store, code, store.classrooms[code].token).records.length, 0, 'finish without submission never claims a collected essay');
+      await p.unroute('**/api/rooms/*/writing');
+      await p.locator('.class-writing-record > summary').click(); await p.locator('[data-class-writing-send]').click();
+      await p.locator('[data-class-writing-status]', { hasText: '1회 제출' }).waitFor();
+    } else {
+      await p.locator('[data-action=group-finish]').click();
+      await p.locator('.finish-role').waitFor();
+    }
+    const result = getTeacherWriting(store, code, store.classrooms[code].token); assert.equal(result.records[0].reflections[0].text, thought);
+    assert(shown.includes(result.records[0].reflections[0].passage));
+    for (const s of peers) { assert(!JSON.stringify(await snap(s)).includes(thought)); await act(s, 'done'); }
+    await t.locator('#writing-load').click(); await t.locator('#writing-content > details > summary').first().click(); await t.locator('#writing-content').getByText(thought, { exact: true }).waitFor();
+    await shot(t, `teacher-${role.id}`);
+    checks.push({ episode: e.id, role: role.id, result: 'pass', shownSources: shown, submittedSource: result.records[0].reflections[0].passage, coverage: `teacher and one student actual UI, ${participants - 1} synthetic HTTP peers` });
+    await f.close();
+  }
+  assert.deepEqual(errors, []);
+  await writeFile(`${out}/evidence.json`, JSON.stringify({ result: 'pass', checks, errors, writingPosts: posts.length, scope: `${checks.length} default short roles, ${participants} participants; deep reading covered separately; no real students` }, null, 2));
+} catch (error) {
+  for (const [i, p] of pages.entries()) if (!p.isClosed()) await shot(p, `failure-${i}`);
+  await writeFile(`${out}/failure.json`, JSON.stringify({ error: error.stack, checks, errors, posts }, null, 2)); throw error;
+} finally { for (const stop of stops) stop(); await browser.close(); server.closeAllConnections(); await new Promise(r => server.close(r)); }

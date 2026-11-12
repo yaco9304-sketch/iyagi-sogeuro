@@ -1,0 +1,15 @@
+/* N1: keep, finish and delete controls for the dialogue experiences. Reuses the book tone. */
+.experience-finish { display: flex; align-items: flex-end; gap: 0 10px; }
+.experience-finish textarea { flex: 1 1 auto; min-width: 0; }
+.experience-finish .story-button { flex: none; }
+@media (max-width: 700px) { .experience-finish { flex-wrap: wrap; } .experience-finish textarea { flex-basis: 100%; } }
+.experience-record-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 12px; }
+.experience-record-actions a.story-button { text-decoration: none; }
+.experience-confirm { border-left: 3px solid var(--book-line, currentColor); padding: 4px 0 4px 12px; margin-top: 12px; }
+.experience-confirm p { margin: 0 0 6px; }
+.experience-save-status { border-left: 3px solid var(--book-accent, currentColor); padding: 2px 0 2px 12px; margin: 0 0 10px; }
+.experience-save-status p { margin: 4px 0; }
+.experience-transcript { padding-left: 1.4em; }
+.experience-transcript li { margin: 4px 0; overflow-wrap: anywhere; }
+.experience-transcript .palace-speaker { margin-right: .5em; font-weight: 700; }
+.experience-record .user-text { overflow-wrap: anywhere; }

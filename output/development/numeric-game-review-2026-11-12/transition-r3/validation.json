@@ -1,0 +1,12 @@
+{
+  "kind": "문서 모델 검산",
+  "product_test": false,
+  "terminal_histories": 10,
+  "closure_combinations": 20,
+  "all_stage_source_ids_resolve": true,
+  "all_next_stage_ids_resolve": true,
+  "inventory_conservation": true,
+  "dialogue_assignments": 30,
+  "limitations": "문장 적합성/원작 인과/중간 UI 실동작 검증은 아님. 자유문 내용의 무한 경우 수를 세지 않음.",
+  "note": "B1–B5 배정 보완 후 식별자 검사. 제품 테스트 아님."
+}

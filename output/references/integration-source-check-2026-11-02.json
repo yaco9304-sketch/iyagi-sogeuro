@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-11-02T03:45:38.314369+00:00",
+  "purpose": "기존 지도서·논문·웹 조사 통합 보고를 위한 원출처 재접속. 새 문헌 선정·전편 재독·제품 변경 아님.",
+  "sources": [
+    {
+      "id": "R2",
+      "url": "https://files.eric.ed.gov/fulltext/ED590407.pdf",
+      "scope": "기존 원문 관련 절 분석과 저자 원고 재접속. 새 전편 정독 아님."
+    },
+    {
+      "id": "R3",
+      "url": "https://link.springer.com/article/10.1007/s10648-018-9434-x",
+      "scope": "출판사 초록의 자기설명 정의·메타분석 범위 재확인. 초록 수준 유지."
+    },
+    {
+      "id": "R5",
+      "url": "https://digitalcommons.montclair.edu/educ-fdns-facpubs/58/",
+      "scope": "저자 소속 대학 초록의 토의 양상과 개인 사후 과제 결과 재확인. 초록 수준 유지."
+    },
+    {
+      "id": "E1",
+      "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0",
+      "scope": "공식 고시 게시물 재접속. 성취기준 내용은 기존 로컬 별책5 추출문 분석에 근거."
+    }
+  ],
+  "synthesis_inputs": [
+    "output/development/learning-design-research/analysis.md",
+    "output/development/learning-design-research/papers/research-synthesis.md",
+    "output/development/learning-design-research/teacher-guides/analysis.md",
+    "output/development/phase-27/research/references.md",
+    "output/development/phase-28/research/references.md"
+  ],
+  "limits": "교과서·지도서 미확보는 초기 보고 시점의 한계로, 후속 지도서 전편 분석이 확인 범위를 보완한다. 논문 2편 관련 절·6편 초록 범위는 그대로 유지. UI 정지 화면 관찰을 플레이·학습효과 검증으로 확대하지 않는다."
+}

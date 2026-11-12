@@ -1,0 +1,17 @@
+[
+  {
+    "file": "evidence/literature/phase37/shirt.html",
+    "url": "https://ko.wikisource.org/w/index.php?title=%EB%A7%8C%EB%85%84_%EC%85%94%EC%B8%A0&oldid=263594",
+    "sha256": "877efb23720dc3c552ed5e2abebc83c1cc97583eb30fab653736fd7612c77c09"
+  },
+  {
+    "file": "evidence/literature/phase37/emperor.html",
+    "url": "https://tekstnet.dk/books/andersen-hc_keiserens-nye-klaeder/",
+    "error": "     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0\ncurl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to tekstnet.dk:443 \n"
+  },
+  {
+    "file": "evidence/literature/phase37/emperor-license.html",
+    "url": "https://tekstnet.dk/about/license/",
+    "error": "     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0\ncurl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to tekstnet.dk:443 \n"
+  }
+]

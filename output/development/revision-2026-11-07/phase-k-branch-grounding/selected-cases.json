@@ -1,0 +1,119 @@
+{
+  "status": "not-approved; exact source ranges checked; causal interpretations proposed only",
+  "cases": [
+    {
+      "id": "father-remembers-rebuke",
+      "unitId": "father-perspective-v2/nodes/answer/choices/hf-hear/after/hf-rule",
+      "unitSha256": "7de4a3284ca4f8a7342edee8f71e7792fe8302034f3f11874ece751d7d299ab0",
+      "response": "아까 법도를 넘는 말은 삼가라 하셨지요. 그 말씀을 넘지 않고 드릴 말씀이… 떠오르지 않습니다.",
+      "sourceAnchors": [
+        {
+          "path": "evidence/literature/honggildong.txt",
+          "sha256": "daae70ccee76a32fa38cf5eed8a9933fb20fcf13a293a3ac9231aea74a15d4ff",
+          "lines": [
+            1089,
+            1102
+          ],
+          "exactText": "\n공이 그 말을 짐작ᄒᆞ나 짐즛 ᄎᆡᆨ왈,\n\n“네 무ᄉᆞᆷ 말인고.”\n\n길동이 ᄌᆡᄇᆡ 고왈,\n\n“쇼인이 평ᄉᆡᆼ 셜운 바ᄂᆞᆫ, 대감 졍긔로 당당ᄒᆞ온 남ᄌᆡ 되여ᄉᆞ오니 부ᄉᆡᆼ모휵지은이 깁ᄉᆞᆸ거ᄂᆞᆯ, 그 부친을 부친이라 못ᄒᆞ옵고, 그 형을 형이라 못ᄒᆞ오니 엇지 사ᄅᆞᆷ이라 ᄒᆞ오리잇가.”\n\nᄒᆞ고, 눈물을 흘여 단삼을 젹시거ᄂᆞᆯ, 공니 쳥파의 비록 측은ᄒᆞ나 만일 그 ᄯᅳᆺ을 위로ᄒᆞ면 ᄆᆞᄅᆞᆷ이 방ᄌᆞᄒᆞᆯ가 져어 크게 ᄭᅮ지져 왈,\n\n“ᄌᆡ샹가 쳔비 쇼ᄉᆡᆼ이 비단 너ᄲᅮᆫ이 아니거든, 네 엇지 방ᄌᆞᄒᆞ미 이 ᄀᆞᆺ흐뇨. ᄎᆞ후 다시 이런 말이 이시면 안젼의 용납지 못ᄒᆞ리라.”\n\nᄒᆞ니, 길동이 감이 일언을 고치 못ᄒᆞ고 다만 복지유쳬 ᄲᅮᆫ이라. 공이 명ᄒᆞ여 물너가라 하거ᄂᆞᆯ, 길동이 침쇼로 도라와 슬허ᄒᆞ믈 마지 아이ᄒᆞ더라.",
+          "scope": "실제 이 범위를 읽음. 원문 전편 재독 아님."
+        }
+      ],
+      "proposedCategory": "근거 있는 해석 확장 후보",
+      "reasoning": "원작은 아버지의 꾸짖음 뒤 길동이 말을 더 하지 못하고 물러남을 보여 준다. 앞서 아버지가 법도를 강조했다는 조건 뒤, 말을 꺼내기 주저하는 반응에는 연결 근거가 있다.",
+      "remainingQuestion": "나중에 말을 들어 주겠다고 해도 정확히 이 말을 한다는 사실이 원작에 있는 것은 아니다. 위축을 단일 필연 반응으로 단정하지 않는지 검수한다.",
+      "status": "proposal-for-actualClaude-review",
+      "accepted": false
+    },
+    {
+      "id": "tokki-other-medicine-permission",
+      "unitId": "tokki-palace-experience-v4/reachable-response/5",
+      "unitSha256": "efb17467b577eb80895554d972250f2e6aa5a38d17816452cdff19495a7c712d",
+      "response": "“약이 듣는지 먼저 확인한다면 알아보거라. 자라도 함께 가라.” 자라가 몸을 돌린다.",
+      "sourceAnchors": [],
+      "proposedCategory": "가정을 추가한 재구성·근거 보완 필요",
+      "reasoning": "현재 프로그램 채택 대목 tokki-task는 간을 가져와 병을 고쳐 주길 바라는 용왕이다. 토끼가 다른 약을 제안하는 것과 용왕이 실제로 그 조건으로 풀어 주는 것은 별도 판단이다.",
+      "remainingQuestion": "원작이 약을 고집하는 이유, 병의 위급함, 토끼를 확보한 권력관계에 비추어 다른 약 제안 수락의 근거가 충분한가. 채택 대목 위치는 web/dist/tokki-source.js tokki-task, 스캔PDF32쪽이며 원본 해당 면 재열람은 아직 하지 않았다.",
+      "status": "proposal-for-actualClaude-review",
+      "accepted": false
+    },
+    {
+      "id": "shirt-nickname-after-cold",
+      "unitId": "shirt-friend-conversation-v1/nodes/answer/choices/cf-name/after/cf-cold",
+      "unitSha256": "baaa3cdeb0c430da27dbd8bc0de2519ac939d0fb25d257a6058dcfcce54ceb88",
+      "response": "아까는 춥지 않냐고 물었잖아. 나한테는 옷이 없는 날인데, 그 이름이 재미있어?",
+      "sourceAnchors": [
+        {
+          "path": "evidence/literature/phase37/shirt.txt",
+          "sha256": "6f9305d398e645ae5b202ebf883ba619ba5b1a07f2ad8d7cb61fbbb61d5d46dd",
+          "lines": [
+            970,
+            983
+          ],
+          "exactText": "×× 고등 보통 학교 일 년급 을 반 창남이는 반 중에 제일 인기 좋은 쾌활한\n소년이었다.\n\n이름이 창남이요, 성이 한 가이므로, 안창남(安昌南 ; 비행사) 씨와 같다고\n학생들은 모두 그를 , 보고 비행가 비행가 하고 부르는데, 사실은 그는 비행가같이\n시원스럽고 유쾌한 성질을 가진 소년이었다.\n\n모자가 다 해졌어도, 새 것을 사 쓰지 않고, 양복바지가 해져서 궁둥이에 조각\n조각을 붙이고 다니는 것을 보면 집안이 구차한 것도 같지만, 그렇다고\n단 한 번이라도 근심하는 빛이 있거나, 남의 것을 부러워하는 눈치도 없었다.\n\n남이 걱정이 있어 얼굴을 찡그릴 때에는, 우스운 말을 잘 지어 내고, 동무들이\n곤란한 일이 있을 때에는 좋은 의견도 잘 꺼내 놓으므로, 비행가의 이름이\n더욱 높아졌다.",
+          "scope": "실제 이 범위를 읽음. 원문 전편 재독 아님."
+        },
+        {
+          "path": "evidence/literature/phase37/shirt.txt",
+          "sha256": "6f9305d398e645ae5b202ebf883ba619ba5b1a07f2ad8d7cb61fbbb61d5d46dd",
+          "lines": [
+            1094,
+            1130
+          ],
+          "exactText": "죽기보다 싫어도 체조 선생님의 명령이라, 온반 학생이 일제히 검은 양복 저고리를\n벗어, 셔츠만 입은 채로 섰고, 선생님까지 벗었는데, 다만 한 사람\n창남이만 벗지를 않고 그대로 있었다.\n\n“한창남! 왜 웃옷을 안 벗나?”\n\n창남이의 얼굴은 푹 숙이면서 빨개졌다. 그가 이러기는 처음이었다. 한참 동안\n멈칫멈칫하다가 고개를 들고,\n\n“선생님, 만년 셔츠도 좋습니까?”\n\n“무엇? 만년 셔츠? 만년 셔츠란 무어야?”\n\n“매, 매, 맨몸 말씀입니다.”\n\n성난 체조 선생님은 당장에 후려갈길 듯이 그의 앞으로 뚜벅뚜벅 걸아가면서,\n\n“벗어랏!”\n\n호령하였다. 창남이는 양복 저고리를 벗었다. 그는 셔츠도 적삼도 안 입은 벌거숭이\n맨몸이었다. 선생은 깜짝 놀라고 아이들은 깔깔 웃었다.\n\n“한창남! 왜 셔츠를 안 입었니?”\n\n“없어서 못 입었습니다.”\n\n그때, 선생님의 무섭던 눈에 눈물이 돌았다. 그리고, 학생들의 웃음도 갑자기\n없어졌다. 가난! 고생! 아아 창남이 집은 그렇게 몹시 구차하였던가……,\n모두 생각하였다.\n\n“창남아! 정말 셔츠가 없니?”\n\n눈물을 씻고 다정히 묻는 소리에,\n\n“오늘하고 내일만 없습니다. 모레는 인천서 형님이 올라와서 사 줍니다.”\n\n체조 선생님은 다시 물러서서 큰 소리로,",
+          "scope": "실제 이 범위를 읽음. 원문 전편 재독 아님."
+        }
+      ],
+      "proposedCategory": "정확한 심리 반응의 근거 보완 필요",
+      "reasoning": "원작은 창남이의 재치와 추운 날의 수치·교실 웃음/침묵을 보여 준다. 추위를 먼저 물은 친구가 별명을 묻자 어떻게 듣는지는 가상 해석이다.",
+      "remainingQuestion": "다른 전 선택과 대비해 반드시 불쾌해해야 하는 이유가 충분한가. 단지 분기 차이를 만들려고 성격을 뒤집지 않았는지 검수한다.",
+      "status": "proposal-for-actualClaude-review",
+      "accepted": false
+    },
+    {
+      "id": "brother-helps-counterfactual",
+      "unitId": "honggildong-v3/scenes/brother/choices/stand-with/response",
+      "unitSha256": "eb9a5cddc97d1da6fbc588661d8505aacd493e6be2561653dca6752f61b6199b",
+      "response": "형은 길동이 혼자 말하지 않도록 아버지에게 함께 가자고 해요.",
+      "sourceAnchors": [
+        {
+          "path": "evidence/literature/honggildong.txt",
+          "sha256": "daae70ccee76a32fa38cf5eed8a9933fb20fcf13a293a3ac9231aea74a15d4ff",
+          "lines": [
+            1166,
+            1181
+          ],
+          "exactText": "ᄒᆞ고 물리치나, 심ᄉᆡ ᄌᆞ연 산난ᄒᆞ여 밤이면 ᄌᆞᆷ을 닐우지 못ᄒᆞ고 인ᄒᆞ여 병이 된지라. 부인과 좌랑 인형이 크게 근심ᄒᆞ여 아모리 헐 쥴 모로더니, 쵸난이 겻ᄒᆡ 뫼셔다가 고왈,\n\n“샹공 환휘 위즁ᄒᆞ시문 길동을 두시미라. 쳔ᄒᆞ온 소견은 길동을 쥭여 업시ᄒᆞ면 상공의 병환도 쾌ᄎᆞᄒᆞ실 ᄲᅮᆫ 아녀 문호을 보죤ᄒᆞ오리니 엇지 이를 ᄉᆡᆼ각지 아니시ᄂᆞᆫ잇고.”\n\n부인 왈,\n\n“아모리 그려나 텬뉸이 지즁ᄒᆞ니 ᄎᆞᆷ아 엇지 ᄒᆡᆼᄒᆞ리오.”\n\n쵸난 왈,\n\n“듯ᄌᆞ오니 특ᄌᆡ라 ᄒᆞᄂᆞᆫ ᄌᆞᄀᆡᆨ이 잇셔 ᄉᆞᄅᆞᆷ 쥭이믈 낭즁ᄎᆔ물갓치 ᄒᆞᆫ다 ᄒᆞ오니, 쳔금을 쥬어 밤의 드려가 ᄒᆡᄒᆞ오면, 샹공이 아르시나 혈 길 업ᄉᆞ올리니 부인은 ᄌᆡ삼 ᄉᆡᆼ각ᄒᆞ쇼셔.”\n\n부인과 좌랑이 눈물을 흘녀 왈,\n\n“이ᄂᆞᆫ ᄎᆞᆷ아 못헐 ᄇᆡ로ᄃᆡ, 쳣ᄌᆡᄂᆞᆫ 나라을 위ᄒᆞ미오, 둘ᄌᆡᄂᆞᆫ 샹공을 위ᄒᆞ미오, 솃ᄎᆡᄂᆞᆫ 문호를 보죤ᄒᆞ미라. 너의 계교ᄃᆡ로 ᄒᆡᆼ혀라.”\n",
+          "scope": "실제 이 범위를 읽음. 원문 전편 재독 아님."
+        }
+      ],
+      "proposedCategory": "의도적 반사실 행동과 후속 인과 분리 필요",
+      "reasoning": "확인한 인형의 행동과 현재 돕는 형 역할은 다르다. 학생이 그 행동을 바꾸는 선택은 가능하나 원작 형의 행동으로 설명하면 안 된다.",
+      "remainingQuestion": "학생의 선택으로 바뀐 가정은 무엇인가. 함께 아버지를 찾아가는 것만으로 가족 갈등이 쉽게 해소되는지는 별도 근거로 따져야 한다.",
+      "status": "proposal-for-actualClaude-review",
+      "accepted": false
+    },
+    {
+      "id": "mayor-helps-counterfactual",
+      "unitId": "happy-prince-v1/scenes/prince-city/choices/gather-city/response",
+      "unitSha256": "df463c7d2f611ffa6606d229e22953dff6e52c70d09f952fb49f6e4a8fee1919",
+      "response": "시장은 주민들과 역할을 나눠요. 도움을 오래 이어 갈 준비를 하면서, 당장 필요한 일도 확인하기로 해요.",
+      "sourceAnchors": [
+        {
+          "path": "evidence/literature/phase37/happy-prince.txt",
+          "sha256": "1029a63f6a04312a637ae2a5bc48af18555db21c4c04c163261e6df93f9e0113",
+          "lines": [
+            932,
+            970
+          ],
+          "exactText": "\nEarly the next morning the Mayor was walking in the square\nbelow in company with the Town Councillors. As they passed\nthe column he looked up at the statue: “Dear me! how shabby\nthe Happy Prince looks!” he said.\n\n\n“How shabby indeed!” cried the Town Councillors,\nwho always agreed with the Mayor; and they went up to look at\nit.\n\n\n“The ruby has fallen out of his sword, his eyes are\ngone, and he is golden no longer,” said the Mayor in fact,\n“he is little better than a beggar!”\n\n\n“Little better than a beggar,” said the Town\nCouncillors.\n\n\n“And here is actually a dead bird at his feet!”\ncontinued the Mayor. “We must really issue a\nproclamation that birds are not to be allowed to die\nhere.” And the Town Clerk made a note of the\nsuggestion.\n\n\nSo they pulled down the statue of the Happy Prince.\n“As he is no longer beautiful he is no longer\nuseful,” said the Art Professor at the University.\n\n\nThen they melted the statue in a furnace, and the Mayor held a\nmeeting of the Corporation to decide what was to be done with the\nmetal. “We must have another statue, of\ncourse,” he said, “and it shall be a statue of\nmyself.”\n",
+          "scope": "실제 이 범위를 읽음. 원문 전편 재독 아님."
+        }
+      ],
+      "proposedCategory": "의도적 반사실 행동과 후속 인과 분리 필요",
+      "reasoning": "원작 시장의 동상 평가·철거·자기 동상 제안은 도움 조직자와 다르다. 학생이 시장의 다른 행동을 고른 가정과 원작 인물 이해를 분리해야 한다.",
+      "remainingQuestion": "시민이 역할을 나눠 돕고 당장 필요한 일에 합의한다는 후속 반응이 무엇에 근거하는가. 역할의 권한만으로 협력을 자동 보장하지 않는다.",
+      "status": "proposal-for-actualClaude-review",
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "iyagi-literature-prototype",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node tests/flow.mjs",
+    "test:multi": "node tests/multiplayer.mjs",
+    "test:books": "node tests/two-books.mjs",
+    "test:reading": "node tests/original-reading.mjs",
+    "test:panels": "node tests/turn-notice.mjs",
+    "test:four": "node tests/four-person.mjs",
+    "test:rotation": "node tests/role-rotation.mjs",
+    "test:music": "node tests/music.mjs",
+    "test:bgm": "node tests/discussion-bgm.mjs",
+    "test:finish-feedback": "node tests/finish-feedback.mjs",
+    "test:reading-ui": "node tests/reading-ui.mjs",
+    "build:usb": "node tools/build-usb.mjs",
+    "build:credits": "node tools/build-credits.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.56.1"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

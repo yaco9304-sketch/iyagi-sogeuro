@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-06",
+  "captures": [
+    {
+      "path": "output/development/user-scenario-sweep-2026-11-06/captures/reader-320-final.png",
+      "sha256": "1536c1c95590e792725a900e09e92c04103c71822ef43810a012c09966a17359",
+      "original_temp_path": "/tmp/iyagi-user-sweep/reader-final/failure.png",
+      "source_mtime_utc": "2026-11-06T13:03:31.200669+00:00",
+      "time_basis": "filesystem capture mtime; not image generator metadata",
+      "tool": "Playwright / system Google Chrome headless screenshot",
+      "source": "Project running on disposable localhost server; synthetic test participants; no actual students.",
+      "ai_generation": false,
+      "external_media_download": false,
+      "use": "Test evidence only. Existing illustration/media provenance remains in evidence/media; not a newly generated app asset."
+    },
+    {
+      "path": "output/development/user-scenario-sweep-2026-11-06/captures/comparison-note-hidden.png",
+      "sha256": "af808e247b1f16c03a0493932fcd107238870be1fef8340664b8da20eb407c9c",
+      "original_temp_path": "/tmp/iyagi-user-sweep/last-controls/actual-comparison-note.png",
+      "source_mtime_utc": "2026-11-06T06:56:04.164550+00:00",
+      "time_basis": "filesystem capture mtime; not image generator metadata",
+      "tool": "Playwright / system Google Chrome headless screenshot",
+      "source": "Project running on disposable localhost server; synthetic test participants; no actual students.",
+      "ai_generation": false,
+      "external_media_download": false,
+      "use": "Test evidence only. Existing illustration/media provenance remains in evidence/media; not a newly generated app asset."
+    }
+  ],
+  "report": "output/development/user-scenario-sweep-2026-11-06/report.md"
+}

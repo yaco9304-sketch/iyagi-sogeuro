@@ -1,0 +1,18 @@
+[
+  {
+    "path": "web/experiments/prince-three-nights.js",
+    "sha256": "cbfd1aca5c79d91418283dd4c5318f056793ee4946d4d5f81806a744b8bd1450"
+  },
+  {
+    "path": "web/tests/prince-three-nights.test.js",
+    "sha256": "39afa097ee67ea2f907c4b7970fd3bbc5f715c0443a7c057607a911cf40db9ef"
+  },
+  {
+    "path": "output/development/numeric-game-review-2026-11-12/transition-r3/model.json",
+    "sha256": "a6f3ac02fd0bc99288aa4fbaacc5b98417a764fe758a4fe6a38857735ff5e9ee"
+  },
+  {
+    "path": "output/development/numeric-game-review-2026-11-12/transition-r3/review.md",
+    "sha256": "a23a77e91259c20c618a48104cf217b67f2f18e4363dd815d38b38231c446640"
+  }
+]

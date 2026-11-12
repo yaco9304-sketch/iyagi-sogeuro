@@ -1,0 +1,43 @@
+{
+  "id": "f2d58cbe-16ea-4de2-8ecb-fc04d01a669d",
+  "ok": true,
+  "result": {
+    "automation": {
+      "id": "65bf00cb-7897-4f84-a074-0f123f0287f1",
+      "name": "Claude 검수 재요청 (1회)",
+      "prompt": "사용자가 2026-11-12에 1시간40분 뒤 Claude 검수 재요청을 지시한 일회성 예약이다. 프로젝트 /Users/yaco/orca/projects/이야기속으로(가칭). orca-cli/orchestration 스킬 가이드를 읽는다. 이 자동화 65bf00cb-7897-4f84-a074-0f123f0287f1를 automations edit --disabled로 비활성화해 중복 실행을 막는다. 재요청 영수증이 output/development/numeric-game-review-2026-11-12/retry-scheduled-receipt.json에 ok:true면 중복 전송하지 않는다.\n먼저 같은 디렉터리 status.md, transition-r3/review.md, transition-r3/assignment-fixes.md, implementation/README.md 및 이후 추가된 원고/검증 기록을 읽는다. 실제 Claude dispatch ctx_b5b43bb72ecf(원 run run_c1b1623eaabb, task task_5dd010f6e76d)에 orchestration send로 한 번 재요청한다. terminal send/새 Claude 세션 생성 금지.\n요청: 사용량 재개 후 실제 Claude Fable5.2가 R3 review-metadata.json·완료 보고를 보완하고 B1–B5와 web/experiments/prince-three-nights.js·web/tests/prince-three-nights.test.js를 엄격히 검수한다. 전체526단위테스트 통과는 실제 화면 검증이 아니다. 원고와 골격 검수는 분리한다. 준비된 최신 원고/근거가 있으면 범위를 확인해 별도 검수한다. 코드 수정/앱실행/캡처 금지, 실제 실행·캡처는 Cursor, 수정은 메인. 원작/논문 정정은 cursor-wilde-research/errata.md 및 verification.json. 학생 화면 미연결·미배포. 이정도면 괜찮다로 통과 금지. 결과는 implementation/claude-review.md와 실제모델 metadata에 남기고 원 coordinator에 보고.\n전송 영수증과 실행시각을 retry-scheduled-receipt.json에 보존하고 종료한다. 여전히 사용량 제한이면 상태만 보고하며 자동 반복/추가 예약을 하지 않는다. 배포/제품 코드 변경 금지.",
+      "precheck": null,
+      "agentId": "codex",
+      "runContext": {
+        "kind": "workspace-run",
+        "projectId": "repo:c9fc317a-188c-4446-9368-da1b16147f20",
+        "hostId": "local",
+        "projectHostSetupId": "c9fc317a-188c-4446-9368-da1b16147f20",
+        "repoId": "c9fc317a-188c-4446-9368-da1b16147f20",
+        "path": "/Users/yaco/orca/projects/이야기속으로(가칭)"
+      },
+      "sourceContext": null,
+      "projectId": "c9fc317a-188c-4446-9368-da1b16147f20",
+      "executionTargetType": "local",
+      "executionTargetId": "local",
+      "schedulerOwner": "local_host_service",
+      "workspaceMode": "existing",
+      "workspaceId": "c9fc317a-188c-4446-9368-da1b16147f20::/Users/yaco/orca/projects/이야기속으로(가칭)",
+      "baseBranch": null,
+      "reuseSession": false,
+      "timezone": "Asia/Seoul",
+      "rrule": "FREQ=DAILY;COUNT=1;BYHOUR=12;BYMINUTE=39",
+      "dtstart": 1794448762801,
+      "enabled": true,
+      "nextRunAt": 1794454740000,
+      "missedRunPolicy": "run_once_within_grace",
+      "missedRunGraceMinutes": 720,
+      "createdAt": 1794448762822,
+      "updatedAt": 1794448810242,
+      "launchSetup": {}
+    }
+  },
+  "_meta": {
+    "runtimeId": "4eb3508a-301c-4c92-b422-a7b4abb90532"
+  }
+}

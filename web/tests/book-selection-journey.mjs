@@ -1,0 +1,18 @@
+export async function showShelfWork(page, selector) {
+  await page.locator(selector).waitFor({state:'visible'});
+}
+// Real buttons only; retries already on the character sheet keep their default role.
+export async function openSoloBook(page, id = 'palace-draft-v4') {
+  await page.locator('.solo-book-stage').waitFor({ state: 'visible' });
+  if (await page.locator('.solo-book-details').isVisible()) await page.locator('[data-action="pick-book"]:not([data-book-back-nav])').click();
+  await showShelfWork(page, `[data-action="open-book"][data-book="${id}"]`);
+  await page.locator(`[data-action="open-book"][data-book="${id}"]`).click();
+  await page.locator('.solo-book-details').waitFor({ state: 'visible' });
+  if (await page.locator('.palace-recap-entry').isVisible()) {
+    await page.locator('[data-palace="recap-continue"]').click();
+  }
+}
+export async function ensureSoloBook(page) {
+  await page.locator('.solo-book-stage').waitFor({ state: 'visible' });
+  if (!await page.locator('.solo-book-details').isVisible()) await openSoloBook(page);
+}

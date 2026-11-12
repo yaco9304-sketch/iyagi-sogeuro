@@ -1,0 +1,10 @@
+{
+  "kind": "문서 설계 검산",
+  "product_tests": false,
+  "paths": 9,
+  "terminal_combinations": 18,
+  "inventory_conserved": true,
+  "unique_history_and_destinations": true,
+  "blind_action_gate": true,
+  "dialogue_assignments": 24
+}

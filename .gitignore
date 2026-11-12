@@ -1,0 +1,39 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+/web/node_modules/
+/web/.iyagi-data/
+/web/.vercel/
+/web/.env*
+
+# Local caches, credentials and classroom records are never repository content.
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*
+!.env.example
+.iyagi-data/
+.vercel/
+/.claude/
+/.playwright-mcp/
+/web/.openai/
+/web/build/
+
+# Large local research/capture archives. Selected reference records and test
+# fixtures are explicitly tracked; adding a new archive file requires review.
+/output/
+/reports/
+/research_notes/
+/지도서/
+/*.png
+/*.pdf
+
+# Full local media census is rebuilt from local archives, not from a Git clone.
+/evidence/media/inventory.json
+/evidence/media/history.jsonl
+/evidence/media/unresolved.json
+/evidence/media/unresolved.md
+/evidence/media/downloads.md
+/evidence/media/ai-history.json
+/evidence/media/ai-history.md

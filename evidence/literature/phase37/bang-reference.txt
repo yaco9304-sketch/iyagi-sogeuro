@@ -1,0 +1,2284 @@
+
+
+
+
+                                                                                
+
+                
+if (!window.T) { window.T = {} }
+window.T.config = {"TOP_SSL_URL":"https://www.tistory.com","PREVIEW":false,"ROLE":"guest","PREV_PAGE":"","NEXT_PAGE":"","BLOG":{"id":5691549,"name":"sofa-library","title":"소파의 서재","isDormancy":false,"nickName":"소파 in 서재","status":"open","profileStatus":"normal"},"NEED_COMMENT_LOGIN":false,"COMMENT_LOGIN_CONFIRM_MESSAGE":"","LOGIN_URL":"https://www.tistory.com/auth/login/?redirectUrl=https://sofa-library.tistory.com/18","DEFAULT_URL":"https://sofa-library.tistory.com","USER":{"name":null,"homepage":null,"id":0,"profileImage":null},"SUBSCRIPTION":{"status":"none","isConnected":false,"isPending":false,"isWait":false,"isProcessing":false,"isNone":true},"IS_LOGIN":false,"HAS_BLOG":false,"IS_SUPPORT":false,"IS_SCRAPABLE":false,"TOP_URL":"http://www.tistory.com","JOIN_URL":"https://www.tistory.com/member/join","PHASE":"prod","ROLE_GROUP":"visitor"};
+window.T.entryInfo = {"entryId":18,"isAuthor":false,"categoryId":1284196,"categoryLabel":"방정환 컬렉션"};
+window.appInfo = {"domain":"tistory.com","topUrl":"https://www.tistory.com","loginUrl":"https://www.tistory.com/auth/login","logoutUrl":"https://www.tistory.com/auth/logout"};
+window.initData = {};
+
+window.TistoryBlog = {
+    basePath: "",
+    url: "https://sofa-library.tistory.com",
+    tistoryUrl: "https://sofa-library.tistory.com",
+    manageUrl: "https://sofa-library.tistory.com/manage",
+    token: "lPV18R1KiuaSBzU2n1ODN4nW/bgF4wx54tFNLDVAmJ6MulcoGp3UVnNuAf/gKO/e"
+};
+var servicePath = "";
+var blogURL = "";
+
+
+                
+                
+                
+                        
+
+        
+            
+
+
+            
+function switchFold(entryId) {
+    var businessLayer = document.getElementById("businessInfoLayer_" + entryId);
+
+    if (businessLayer) {
+        if (businessLayer.className.indexOf("unfold_license") > 0) {
+            businessLayer.className = "business_license_layer";
+        } else {
+            businessLayer.className = "business_license_layer unfold_license";
+        }
+    }
+}
+
+
+
+        
+        
+
+        
+
+        
+#daumSearchBox {
+    height: 21px;
+    background-image: url(//i1.daumcdn.net/imgsrc.search/search_all/show/tistory/plugin/bg_search2_2.gif);
+    margin: 5px auto;
+    padding: 0;
+}
+
+#daumSearchBox input {
+    background: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#daumSearchBox #daumLogo {
+    width: 34px;
+    height: 21px;
+    float: left;
+    margin-right: 5px;
+    background-image: url(//i1.daumcdn.net/img-media/tistory/img/bg_search1_2_2010ci.gif);
+}
+
+#daumSearchBox #show_q {
+    background-color: transparent;
+    border: none;
+    font: 12px Gulim, Sans-serif;
+    color: #555;
+    margin-top: 4px;
+    margin-right: 15px;
+    float: left;
+}
+
+#daumSearchBox #show_btn {
+    background-image: url(//i1.daumcdn.net/imgsrc.search/search_all/show/tistory/plugin/bt_search_2.gif);
+    width: 37px;
+    height: 21px;
+    float: left;
+    margin: 0;
+    cursor: pointer;
+    text-indent: -1000em;
+}
+
+
+
+        
+
+
+
+
+
+
+
+
+        
+
+        
+
+
+
+
+        
+
+
+                
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(function() {
+    var tjQuery = jQuery.noConflict(true);
+    window.tjQuery = tjQuery;
+    window.orgjQuery = window.jQuery; window.jQuery = tjQuery;
+    window.jQuery = window.orgjQuery; delete window.orgjQuery;
+})()
+
+
+
+
+
+
+                
+  
+[동화] 만년샤쓰
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+ (function () { var test = vhCheck();}()); 
+
+
+                
+                
+                
+.another_category {
+    border: 1px solid #E5E5E5;
+    padding: 10px 10px 5px;
+    margin: 10px 0;
+    clear: both;
+}
+
+.another_category h4 {
+    font-size: 12px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #E5E5E5 !important;
+    padding: 2px 0 6px !important;
+}
+
+.another_category h4 a {
+    font-weight: bold !important;
+}
+
+.another_category table {
+    table-layout: fixed;
+    border-collapse: collapse;
+    width: 100% !important;
+    margin-top: 10px !important;
+}
+
+* html .another_category table {
+    width: auto !important;
+}
+
+*:first-child + html .another_category table {
+    width: auto !important;
+}
+
+.another_category th, .another_category td {
+    padding: 0 0 4px !important;
+}
+
+.another_category th {
+    text-align: left;
+    font-size: 12px !important;
+    font-weight: normal;
+    word-break: break-all;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+.another_category td {
+    text-align: right;
+    width: 80px;
+    font-size: 11px;
+}
+
+.another_category th a {
+    font-weight: normal;
+    text-decoration: none;
+    border: none !important;
+}
+
+.another_category th a.current {
+    font-weight: bold;
+    text-decoration: none !important;
+    border-bottom: 1px solid !important;
+}
+
+.another_category th span {
+    font-weight: normal;
+    text-decoration: none;
+    font: 10px Tahoma, Sans-serif;
+    border: none !important;
+}
+
+.another_category_color_gray, .another_category_color_gray h4 {
+    border-color: #E5E5E5 !important;
+}
+
+.another_category_color_gray * {
+    color: #909090 !important;
+}
+
+.another_category_color_gray th a.current {
+    border-color: #909090 !important;
+}
+
+.another_category_color_gray h4, .another_category_color_gray h4 a {
+    color: #737373 !important;
+}
+
+.another_category_color_red, .another_category_color_red h4 {
+    border-color: #F6D4D3 !important;
+}
+
+.another_category_color_red * {
+    color: #E86869 !important;
+}
+
+.another_category_color_red th a.current {
+    border-color: #E86869 !important;
+}
+
+.another_category_color_red h4, .another_category_color_red h4 a {
+    color: #ED0908 !important;
+}
+
+.another_category_color_green, .another_category_color_green h4 {
+    border-color: #CCE7C8 !important;
+}
+
+.another_category_color_green * {
+    color: #64C05B !important;
+}
+
+.another_category_color_green th a.current {
+    border-color: #64C05B !important;
+}
+
+.another_category_color_green h4, .another_category_color_green h4 a {
+    color: #3EA731 !important;
+}
+
+.another_category_color_blue, .another_category_color_blue h4 {
+    border-color: #C8DAF2 !important;
+}
+
+.another_category_color_blue * {
+    color: #477FD6 !important;
+}
+
+.another_category_color_blue th a.current {
+    border-color: #477FD6 !important;
+}
+
+.another_category_color_blue h4, .another_category_color_blue h4 a {
+    color: #1960CA !important;
+}
+
+.another_category_color_violet, .another_category_color_violet h4 {
+    border-color: #E1CEEC !important;
+}
+
+.another_category_color_violet * {
+    color: #9D64C5 !important;
+}
+
+.another_category_color_violet th a.current {
+    border-color: #9D64C5 !important;
+}
+
+.another_category_color_violet h4, .another_category_color_violet h4 a {
+    color: #7E2CB5 !important;
+}
+
+
+
+                
+                
+
+
+
+
+
+
+
+
+    {"@context":"http://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@id":"https://sofa-library.tistory.com/18","name":null},"url":"https://sofa-library.tistory.com/18","headline":"[동화] 만년샤쓰","description":"지은이 방정환 그림 김세현 출판사 길벗어린이 2019-09-23 양장본 56쪽 240*280mm 490g ㅣ ISBN : 9788955825213 출판사의 책소개 작품 해설과 함께 읽는 작가앨범 시리즈. 방정환의 대표작이면서 한국 아동문학의 명작으로 손꼽히는 작품이다. 가난한 소년 창남이가 자신의 고통은 아랑곳하지 않으면서 어려움에 처한 이웃을 돕고, 언제나 웃으면서 당당하고 씩씩하게 살아간다는 이야기는 오랜 세월 우리에게 웃음과 눈물, 그리고 진한 감동을 전해 주고 있다. 길벗어린이는 1999년 방정환의 동화 '만년샤쓰'에 그림 작가 김세현의 섬세하면서도 따듯한 그림을 더해 그림책 를 출간하였고, 지금까지 변함없이 큰 사랑을 받아왔다. 이제 그림책 출간 20주년을 기념하여 개정판을 출간하게 되었다. 다..","author":{"@type":"Person","name":"소파 in 서재","logo":null},"image":{"@type":"ImageObject","url":"https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FdoMgeB%2FbtqDADtn6kP%2FAAAAAAAAAAAAAAAAAAAAAFvJZkLkknhc2AVQuVoe0qMbPG8pc6E2C6nYB2eq1yHM%2Fimg.jpg%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1796050799%26allow_ip%3D%26allow_referer%3D%26signature%3D5px%252FBv6GkeDOtrRIr%252FnN7aD4Us0%253D","width":"800px","height":"800px"},"datePublished":"2020-04-21T19:11:44+09:00","dateModified":"2020-04-22T11:25:47+09:00","publisher":{"@type":"Organization","name":"TISTORY","logo":{"@type":"ImageObject","url":"https://t1.daumcdn.net/tistory_admin/static/images/openGraph/opengraph.png","width":"800px","height":"800px"}}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+                
+
+
+
+                                                
+
+                
+                
+                
+
+  
+    
+
+    
+
+
+      
+
+      
+
+				
+
+        
+
+        
+
+
+          
+
+            
+
+              
+
+                
+                
+                  소파의 서재
+                
+              
+
+            
+
+
+            
+
+						
+
+							
+
+							
+
+							
+
+						
+
+
+
+          
+
+
+          
+
+          
+
+
+            
+
+            
+
+            
+
+              
+
+                
+
+  
+홈
+
+  
+태그
+
+  
+방명록
+
+
+
+              
+
+            
+
+
+            
+
+              
+
+                
+
+              
+
+            
+
+
+            
+
+          
+
+          
+
+
+        
+
+        
+
+
+      
+
+      
+
+
+      
+
+      
+
+      
+
+
+        
+
+
+          
+
+          
+
+
+            
+
+            
+
+							
+            
+
+            
+
+
+            
+
+            
+
+              
+
+                
+      
+
+  
+
+  
+    
+
+    
+
+      
+
+        
+
+          
+방정환 컬렉션
+
+          
+[동화] 만년샤쓰
+
+          
+
+            
+소파 in 서재
+
+            
+2020. 4. 21. 19:11
+
+            
+          
+
+        
+
+      
+
+    
+
+
+    
+
+    
+
+                  
+
+
+
+
+
+            
+
+
+
+
+지은이
+  방정환
+
+
+그림
+  김세현
+
+
+출판사
+  길벗어린이 2019-09-23
+
+
+양장본 
+56쪽 
+240*280mm 
+490g ㅣ 
+ISBN : 9788955825213
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+출판사의 책소개
+
+
+작품 해설과 함께 읽는 작가앨범 시리즈. 방정환의 대표작이면서 한국 아동문학의 명작으로 손꼽히는 작품이다. 가난한 소년 창남이가 자신의 고통은 아랑곳하지 않으면서 어려움에 처한 이웃을 돕고, 언제나 웃으면서 당당하고 씩씩하게 살아간다는 이야기는 오랜 세월 우리에게 웃음과 눈물, 그리고 진한 감동을 전해 주고 있다.
+길벗어린이는 1999년 방정환의 동화 '만년샤쓰'에 그림 작가 김세현의 섬세하면서도 따듯한 그림을 더해 그림책 <만년샤쓰>를 출간하였고, 지금까지 변함없이 큰 사랑을 받아왔다. 이제 그림책 <만년샤쓰> 출간 20주년을 기념하여 개정판을 출간하게 되었다.
+다소 낡고 거칠었던 옷을 갈아입고, 시대상이 잘 드러나면서도 모던한 디자인과 편집으로 소장 가치를 높였고, 전문가의 해설(방정환연구소장 장정희 박사)을 더해 그동안 가난한 소년의 가슴 찡한 이야기로만 알고 있었던 동화 '만년샤쓰' 곳곳에 숨겨진 시대적 상황, 의미, 방정환 문학의 특징까지 깊이 있게 들여다 볼 수 있게
+ 구성하였다.
+
+
+ 
+
+
+ 
+
+
+한국 동화의 걸작 <만년샤쓰>,
+아름다운 그림과 깊이 있는 작품 해설로 다시 태어나다!
+
+
+그림책 《만년샤쓰》 20주년을 기념하며!
+<만년샤쓰>는 방정환의 대표작이면서 한국 아동문학의 명작으로 손꼽히는 작품입니다. 가난한 소년 창남이가 자신의 고통은 아랑곳하지 않으면서 어려움에 처한 이웃을 돕고, 언제나 웃으면서 당당하고 씩씩하게 살아간다는 이야기는 오랜 세월 우리에게 웃음과 눈물, 그리고 진한 감동을 전해 주고 있지요.
+길벗어린이는 1999년 방정환의 동화 <만년샤쓰>에 그림 작가 김세현의 섬세하면서도 따듯한 그림을 더해 그림책 《만년샤쓰》를 출간하였고, 지금까지 변함없이 큰 사랑을 받아왔습니다.
+이제 그림책 《만년샤쓰》 출간 20주년을 기념하여 개정판을 출간하게 되었습니다. 다소 낡고 거칠었던 옷을 갈아입고, 시대상이 잘 드러나면서도 모던한 디자인과 편집으로 소장 가치를 높였고, 전문가의 해설(방정환연구소장 장정희 박사)을 더해 그동안 가난한 소년의 가슴 찡한 이야기로만 알고 있었던 동화 <만년샤쓰> 곳곳에 숨겨진 시대적 상황, 의미, 방정환 문학의 특징까지 깊이 있게 들여다 볼 수 있게 구성하였습니다.
+‘창남이’라는 개성적 인물을 통해 ’사람답게 사는 세상’을 꿈꾸고 실천하게 하는 한국 아동 문학사의 보석 같은 동화 <만년샤쓰>를 아름다운 그림책으로 다시 만나 보세요.
+
+
+ 
+
+
+ 
+
+            
+
+
+
+
+
+                    
+
+  
+window.ReactionButtonType = 'reaction';
+window.ReactionApiUrl = '//sofa-library.tistory.com/reaction';
+window.ReactionReqBody = {
+    entryId: 18
+}
+
+
+공유하기
+
+  
+
+
+게시글 관리
+
+  
+
+
+
+
+소파의 서재
+
+    
+
+        
+
+            
+저작자표시
+ 
+비영리
+ 
+변경금지
+ 
+        
+
+        
+(새창열림)
+
+    
+
+
+
+
+  
+
+
+
+
+                    
+
+
+
+  
+'
+방정환 컬렉션
+' 카테고리의 다른 글
+
+  
+
+    
+
+      
+[인물] 방정환의 잡지
+  
+(0)
+
+      
+2020.04.21
+
+    
+
+    
+
+      
+[동화ㅣ그림책] 사월 그믐날 밤과 방정환 동화나라
+  
+(0)
+
+      
+2020.04.21
+
+    
+
+    
+
+      
+[동화] 사월 그믐날 밤
+  
+(0)
+
+      
+2020.04.21
+
+    
+
+    
+
+      
+[동화] 사랑의 선물
+  
+(0)
+
+      
+2020.04.21
+
+    
+
+    
+
+      
+[동화] 칠칠단의 비밀
+  
+(0)
+
+      
+2020.04.21
+
+    
+
+  
+
+
+
+
+
+
+
+    
+
+
+    
+
+    
+
+
+      
+        
+
+        
+
+          
+Tag
+
+          
+길벗어린이
+, 
+동화
+, 
+만년샤쓰
+, 
+방정환
+, 
+방정환재단
+, 
+어린이
+
+        
+
+        
+
+      
+
+      
+
+        
+'방정환 컬렉션'의 다른글
+
+        
+
+          
+
+            
+              
+이전글
+[동화] 칠칠단의 비밀
+
+            
+          
+
+          
+현재글
+[동화] 만년샤쓰
+
+          
+
+            
+              
+다음글
+[동화] 사랑의 선물
+
+            
+          
+
+        
+
+      
+
+
+      
+        
+
+        
+
+          
+관련글
+
+          
+
+            
+              
+
+                
+
+                  
+
+                  
+
+                    
+[동화ㅣ그림책] 사월 그믐날 밤과 방정환 동화나라
+
+                    
+2020.04.21
+
+                  
+
+                
+
+              
+
+            
+              
+
+                
+
+                  
+
+                  
+
+                    
+[동화] 사월 그믐날 밤
+
+                    
+2020.04.21
+
+                  
+
+                
+
+              
+
+            
+              
+
+                
+
+                  
+
+                  
+
+                    
+[동화] 사랑의 선물
+
+                    
+2020.04.21
+
+                  
+
+                
+
+              
+
+            
+              
+
+                
+
+                  
+
+                  
+
+                    
+[동화] 칠칠단의 비밀
+
+                    
+2020.04.21
+
+                  
+
+                
+
+              
+
+            
+          
+
+        
+
+        
+
+      
+
+      
+
+      
+
+        
+
+          
+
+            
+
+
+          
+
+
+loadedComments[18]=true;
+findFragmentAndHighlight(18);
+
+
+        
+
+      
+
+      
+
+
+    
+
+    
+
+
+  
+
+      
+  
+              
+
+
+              
+
+              
+              
+
+
+              
+
+              
+              
+
+
+              
+
+							
+
+              
+
+
+              
+
+              
+              
+
+
+              
+
+              
+              
+
+
+              
+
+                
+
+                  
+
+                  
+                
+
+              
+
+
+              
+
+              
+              
+
+
+            
+
+            
+
+
+            
+
+            
+            
+
+
+          
+
+          
+
+
+          
+
+          
+
+            
+
+            
+                
+
+								
+
+									
+
+										
+
+										
+소파의 서재
+
+                    
+
+                    
+
+										
+소파의 서재
+구독하기
+
+                    
+
+                    
+
+                        
+글쓰기
+ 
+                        
+블로그 관리
+ 
+                    
+
+										
+
+											
+											
+											
+											
+										
+
+									
+
+								
+
+              
+
+            
+
+            
+                  
+
+                  
+
+                    
+
+                      
+ 분류 전체보기 
+(116)
+ 
+
+  
+ 소파in서재 이야기 
+(1)
+ 
+
+
+ 방정환 연구 
+(17)
+ 
+
+
+ 다새쓰 방정환 
+(11)
+ 
+
+
+ 생각하는 교과서 
+(6)
+ 
+
+
+ 방정환 컬렉션 
+(76)
+ 
+
+
+ 100개의 키워드로 읽는 한국 아동청소년 문학 
+(0)
+ 
+
+
+
+
+
+
+
+
+                    
+
+                  
+
+              
+                
+
+                
+
+                  
+Tag
+
+                  
+
+                    
+                      
+다새쓰,
+
+                    
+                      
+동화,
+
+                    
+                      
+인권,
+
+                    
+                      
+방정환재단,
+
+                    
+                      
+작은물결포럼,
+
+                    
+                      
+평등,
+
+                    
+                      
+어린이인권,
+
+                    
+                      
+어린이,
+
+                    
+                      
+방정환,
+
+                    
+                      
+한국방정환재단,
+
+                    
+                  
+
+                
+
+              
+                
+
+                
+
+                  
+최근글과 인기글
+
+                  
+
+                    
+최근글
+
+                    
+인기글
+
+                  
+
+                  
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[2025 작은물결포럼] 색동회와 해방기 소년소설의 재⋯
+
+                            
+2026.09.09 20:45
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[2024 작은물결포럼] 색동회, 어린이를 상상하다
+
+                            
+2026.09.09 20:38
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[방정환연구총서4] 어린이 인권 선언과 실천의 역사
+
+                            
+2026.09.09 20:21
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제8회 다새쓰 방정환 문학 공모전 우수상] 이상한 쫀⋯
+
+                            
+2026.05.06 13:04
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제8회 다새쓰 방정환 문학 공모전 대상] 단비초 탐정⋯
+
+                            
+2026.05.06 11:22
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제7회 다새쓰 방정환 문학 공모전 대상] 쥐들G들
+
+                            
+2025.05.07 15:03
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제6회 다새쓰 방정환 문학 공모전 대상] 나 혼자 우⋯
+
+                            
+2024.05.28 16:46
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제6회 다새쓰 방정환 문학 공모전 우수상 ] 나비와 ⋯
+
+                            
+2024.05.09 19:25
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[방정환 연구총서3] 새롭게 다시 읽는 <사랑의 선물>
+
+                            
+2024.03.19 17:31
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+방정환 연구[방정환연구총서2] 방정환 번역동화 연구 _⋯
+
+                            
+2024.02.29 15:34
+
+                          
+
+                        
+
+                      
+
+                    
+                  
+
+
+                  
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[동시] 꽃밭
+
+                            
+2020.04.21 20:31
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[2025 작은물결포럼] 색동회와 해방기 소년소설의 재⋯
+
+                            
+2026.09.09 20:45
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[2024 작은물결포럼] 색동회, 어린이를 상상하다
+
+                            
+2026.09.09 20:38
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[방정환연구총서4] 어린이 인권 선언과 실천의 역사
+
+                            
+2026.09.09 20:21
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제8회 다새쓰 방정환 문학 공모전 우수상] 이상한 쫀⋯
+
+                            
+2026.05.06 13:04
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제8회 다새쓰 방정환 문학 공모전 대상] 단비초 탐정⋯
+
+                            
+2026.05.06 11:22
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제7회 다새쓰 방정환 문학 공모전 대상] 쥐들G들
+
+                            
+2025.05.07 15:03
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제6회 다새쓰 방정환 문학 공모전 대상] 나 혼자 우⋯
+
+                            
+2024.05.28 16:46
+
+                          
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+                            
+
+                          
+                          
+
+                            
+[제6회 다새쓰 방정환 문학 공모전 우수상 ] 나비와 ⋯
+
+                            
+2024.05.09 19:25
+
+                          
+
+                        
+
+                      
+
+                    
+                  
+
+                
+
+              
+                
+
+                
+
+                  
+최근댓글
+
+                  
+
+                    
+                      
+
+                        
+
+                          
+잘 봤어요
+
+                          
+욜로와요
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+잘 봤어요
+
+                          
+정보왕창
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+잘 봤어요.
+
+                          
+욜로와요
+
+                        
+
+                      
+
+                    
+                      
+
+                        
+
+                          
+잘보고 갑니다.
+
+                          
+푸른바다거북이
+
+                        
+
+                      
+
+                    
+                  
+
+                
+
+              
+                
+
+                
+                  
+
+                    
+공지사항
+
+                    
+
+                      
+                    
+
+                  
+
+                
+              
+                
+
+                
+
+                  
+페이스북 트위터 플러그인
+
+                  
+
+                    
+Facebook
+
+                    
+Twitter
+
+                  
+
+
+                  
+
+                    
+
+                      
+(function(d, s, id) {
+                        var js, fjs = d.getElementsByTagName(s)[0];
+                        if (d.getElementById(id)) return;
+                        js = d.createElement(s); js.id = id;
+                        js.src = '//connect.facebook.net/ko_KR/sdk.js#xfbml=1&version=v3.2&appId=360877073936113&autoLogAppEvents=1';
+                        fjs.parentNode.insertBefore(js, fjs);
+                      }(document, 'script', 'facebook-jssdk'));
+
+                    
+
+                    
+
+                  
+
+
+                  
+
+                    
+ 
+
+                  
+
+                
+
+              
+                
+
+                
+
+                  
+Archives
+
+                  
+
+                    
+                      
+2026/09
+
+                    
+                      
+2026/05
+
+                    
+                  
+
+                
+
+              
+                
+
+                
+
+                  
+Calendar
+
+                  
+
+  
+«
+   
+2026/11
+   
+»
+
+  
+
+    
+
+      
+일
+
+      
+월
+
+      
+화
+
+      
+수
+
+      
+목
+
+      
+금
+
+      
+토
+
+    
+
+  
+
+  
+
+    
+
+      
+1
+
+      
+2
+
+      
+3
+
+      
+4
+
+      
+5
+
+      
+6
+
+      
+7
+
+    
+
+    
+
+      
+8
+
+      
+9
+
+      
+10
+
+      
+11
+
+      
+12
+
+      
+13
+
+      
+14
+
+    
+
+    
+
+      
+15
+
+      
+16
+
+      
+17
+
+      
+18
+
+      
+19
+
+      
+20
+
+      
+21
+
+    
+
+    
+
+      
+22
+
+      
+23
+
+      
+24
+
+      
+25
+
+      
+26
+
+      
+27
+
+      
+28
+
+    
+
+    
+
+      
+29
+
+      
+30
+
+      
+ 
+
+      
+ 
+
+      
+ 
+
+      
+ 
+
+      
+ 
+
+    
+
+  
+
+
+
+                
+
+              
+                
+
+                
+
+                  
+방문자수
+Total
+
+                  
+4,563
+
+                  
+
+                    
+Today : 0
+
+                    
+Yesterday : 1
+
+                  
+
+                
+
+              
+
+						
+
+						
+
+							
+
+                
+블로그 내 검색
+
+								
+
+							
+
+						
+
+
+          
+
+          
+
+
+        
+
+        
+
+      
+
+      
+
+
+    
+
+    
+
+      
+
+
+        
+
+          
+
+            
+            
+            
+          
+
+          
+
+            
+Copyright © Daum Corp. All rights reserved.
+
+            
+
+          
+
+
+          
+
+            
+관련사이트
+
+            
+
+              
+            
+
+          
+
+        
+
+
+      
+
+      
+
+
+    
+
+    
+
+  
+
+
+  
+티스토리툴바
+
+
+
+
+
+
+
+  
+
+    
+
+  
+
+
+
+
+
+
+
+                
+
+
+
+
+
+
+
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+hljs.initHighlightingOnLoad();
+
+
+
+        
+
+
+                
+                
+
+
+
+
+                
+                
+window.tiara = {"svcDomain":"user.tistory.com","section":"글뷰","trackPage":"글뷰_보기","page":"글뷰","key":"5691549-18","customProps":{"userId":"0","blogId":"5691549","entryId":"18","role":"guest","trackPage":"글뷰_보기","filterTarget":false},"entry":{"entryId":"18","entryTitle":"[동화] 만년샤쓰","entryType":"POST","categoryName":"방정환 컬렉션","categoryId":"1284196","serviceCategoryName":null,"serviceCategoryId":null,"author":"5653566","authorNickname":"소파 in 서재","blogNmae":"소파의 서재","image":"kage@doMgeB/btqDADtn6kP/pESP7mUnCpl6wJ1ky1o4f0","plink":"/18","tags":["길벗어린이","동화","만년샤쓰","방정환","방정환재단","어린이"]},"kakaoAppKey":"3e6ddd834b023f24221217e370daed18","appUserId":"null","thirdProvideAgree":null}
+
+
+
+
+
+
+
+
+                
+
+
+

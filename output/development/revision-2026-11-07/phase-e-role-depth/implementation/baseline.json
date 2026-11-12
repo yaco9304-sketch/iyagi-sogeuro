@@ -1,0 +1,151 @@
+{
+  "roles": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "version": "king-perspective-v1",
+      "script": "king-perspective-v1#bc6a5fd5",
+      "jsonSha256": "4888723fe61d2e0119cc10cb0171162cf49d508e9062a71332f6522a0cc3b299"
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "father",
+      "version": "father-perspective-v1",
+      "script": "father-perspective-v1#14c6f95d",
+      "jsonSha256": "04d645734151438ae7ee1e2a22a906480aaa1c89eb70817ba15a9e70b4e90140"
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "mother",
+      "version": "mother-perspective-v1",
+      "script": "mother-perspective-v1#65f4d454",
+      "jsonSha256": "a8ddb9eecd3750969a134614d6bb5cf2180a0e76d71e39593eab4080ce4b819f"
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "version": "teacher-perspective-v1",
+      "script": "teacher-perspective-v1#c1f18623",
+      "jsonSha256": "13163fec00b2eb9d1e46faca65b25bb3b3513c2aa76ded005fce6f3942e1c99e"
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "version": "shirt-mother-perspective-v1",
+      "script": "shirt-mother-perspective-v1#8ff15280",
+      "jsonSha256": "ec9122bf4c2e1955e971bcc7dff6b40ad80510df0afb892b626ecbb55fddcf69"
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "version": "emperor-perspective-v1",
+      "script": "emperor-perspective-v1#7e9280d2",
+      "jsonSha256": "9fa8b84d22666c25b78aa37e995b994f4987dcf9fef5dea58c70ee095e5f599b"
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "version": "parent-perspective-v1",
+      "script": "parent-perspective-v1#0c904c7e",
+      "jsonSha256": "36d340c991c312cdc29e631fd74f898fc2bcbfda9ade45f765c346af7d097f3c"
+    }
+  ],
+  "dialogues": [
+    {
+      "activityVersion": "gildong-dialogue-v1",
+      "digest": "gildong-conversation-v3#7e3980f8"
+    },
+    {
+      "activityVersion": "prince-dialogue-v1",
+      "digest": "prince-conversation-v2#aec51b80"
+    },
+    {
+      "activityVersion": "changnam-dialogue-v1",
+      "digest": "changnam-conversation-v2#90e87115"
+    },
+    {
+      "activityVersion": "minister-dialogue-v1",
+      "digest": "minister-conversation-v2#baaac98c"
+    },
+    {
+      "activityVersion": "tokki-court-dialogue-v1",
+      "digest": "tokki-court-class-v1#48d5f94f"
+    },
+    {
+      "activityVersion": "king-perspective-dialogue-v1",
+      "digest": "king-perspective-v1#bc6a5fd5"
+    },
+    {
+      "activityVersion": "father-perspective-dialogue-v1",
+      "digest": "father-perspective-v1#14c6f95d"
+    },
+    {
+      "activityVersion": "mother-perspective-dialogue-v1",
+      "digest": "mother-perspective-v1#65f4d454"
+    },
+    {
+      "activityVersion": "shirt-teacher-perspective-dialogue-v1",
+      "digest": "teacher-perspective-v1#c1f18623"
+    },
+    {
+      "activityVersion": "shirt-mother-perspective-dialogue-v1",
+      "digest": "shirt-mother-perspective-v1#8ff15280"
+    },
+    {
+      "activityVersion": "emperor-king-perspective-dialogue-v1",
+      "digest": "emperor-perspective-v1#7e9280d2"
+    },
+    {
+      "activityVersion": "emperor-parent-perspective-dialogue-v1",
+      "digest": "parent-perspective-v1#0c904c7e"
+    },
+    {
+      "activityVersion": "seamstress-dialogue-v1",
+      "digest": "seamstress-conversation-v1#49685a35"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "palace-draft-v4",
+      "jsonSha256": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00"
+    },
+    {
+      "id": "honggildong-v3",
+      "jsonSha256": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67"
+    },
+    {
+      "id": "happy-prince-v1",
+      "jsonSha256": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b"
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "jsonSha256": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b"
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "jsonSha256": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d"
+    }
+  ],
+  "files": [
+    {
+      "file": "character-experience-data.js",
+      "sha256": "9981dc5e9c854bec8bc50845a60549da9e51bf02968254881c314c147cba71f1"
+    },
+    {
+      "file": "character-script.js",
+      "sha256": "916a78ee0ab0e068521d6851d06655b50567aa227db62edf35e42a00e4f678e1"
+    },
+    {
+      "file": "character-experience.js",
+      "sha256": "a5ceeaef1324695f79ef26f6ea9ca3b10e3a518fbaed6ece602a5ea2885ce1df"
+    },
+    {
+      "file": "dialogue-activity.js",
+      "sha256": "24a5c4590b18170c1da45abc0fef01f80db9efcc4424fbeff08e8cbc5f90d755"
+    },
+    {
+      "file": "role-experience-data.js",
+      "sha256": "c51c4b0dcfd10105bdbab47e6f37f86d78802a45403aa499834fc39e773530aa"
+    }
+  ]
+}

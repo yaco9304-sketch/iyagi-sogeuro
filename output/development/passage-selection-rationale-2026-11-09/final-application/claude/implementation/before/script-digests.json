@@ -1,0 +1,14 @@
+{
+ "tokkiScript": "tokki-palace-experience-v5#05cb3927",
+ "tokkiV4Script": "tokki-palace-experience-v4#17536bab",
+ "tokkiV5ScriptRecomputed": "tokki-palace-experience-v5#05cb3927",
+ "tokkiCourtV1": "tokki-court-class-v1#48d5f94f",
+ "tokkiCourtV2": "tokki-court-class-v2#4dc2031f",
+ "princeStatue": "prince-conversation-v2#aec51b80",
+ "allCharacterWorks": {
+  "honggildong-v3/gildong": "gildong-conversation-v3#7e3980f8",
+  "happy-prince-v1/prince-statue": "prince-conversation-v2#aec51b80",
+  "everlasting-shirt-v1/shirt-changnam": "changnam-conversation-v2#90e87115",
+  "emperor-clothes-v1/emperor-minister": "minister-conversation-v2#baaac98c"
+ }
+}

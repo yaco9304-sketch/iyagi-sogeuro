@@ -1,0 +1,659 @@
+{
+  "date": "2026-11-05",
+  "user_decision": "기존 수채화 유지. 불필요한 미채택 화풍 실험 삭제.",
+  "purpose": "이미지는 삭제하고 기존 증빙 요청에 필요한 생성 도구·프롬프트·참조·해시 기록만 보존",
+  "generation_records": [
+    {
+      "original_record_path": "output/assets/tokki-tone-study-2026-11-05/generation.json",
+      "records": [
+        {
+          "id": "A-minhwa-print",
+          "label": "A · 민화 판화풍",
+          "prompt": "Use case: illustration-story. Alternative visual direction for a Korean literature roleplaying game for children aged10–12. Single full-bleed landscape16:9 image, artwork only.\nUse the input ONLY for scene composition, character roles, and eye-level. Completely repaint from scratch in the requested new medium; do not retain its fine watercolor texture, dense hatching, repetitive skin detail, or paper-grain overlay.\nSAME MOMENT FOR COMPARISON: viewer IS the rabbit, not visible in any form. Blue-green East Asian dragon king with white whiskers, antler horns, small dark traditional crown and muted red royal robe is seated center-right on wooden throne on low stone dais. Leaning forward slightly, visibly tired but attentive, one hand open toward viewer in mid-conversation, the other resting on armrest. Exactly one olive-grey SOFTSHELL TURTLE at lower left with low leathery shell, cream long neck and slender tubular snout, in profile looking up at king. No hard-domed tortoise, frog face, human turtle arms, extra limbs or extra characters. Keep anatomical hands simple and coherent.\nKorean timber underwater palace, opaque light folding screen behind throne, one side opening with cool underwater plants. King and turtle are large enough to read expressions; preserve a gentle upward first-person viewing angle, with all horn tips comfortably inside frame and faces above lower quarter. No rabbit body, paw, ears, shadow or over-shoulder. No text, labels, UI, speech bubbles, graphic border, logos, watermarks, white margins or collage panels. Full scene extends to edges.\nDIRECTION A — ORIGINAL FOLK-PRINT STORYBOOK. Hand-cut relief print inspired by broad Korean folk-art principles, no imitation of a named illustrator. Bold uneven dark ink contours, large clean interlocking color shapes, simplified decorative curling whiskers, quiet plant silhouettes. Expressive angular body gesture, slightly playful but dignified. Limited mineral palette: deep bottle green, pale celadon, brick cinnabar, ivory and indigo accents. Use paper tone only as unprinted color, no overall beige/yellow filter or faux aged stains. Sparse controlled cut marks, no realistic scales or dense shading. A sophisticated flat picture-book image with confident shape design, asymmetry and readable silhouettes. King remains dragon rather than human, turtle remains recognizably long-snouted softshell turtle. Strong character design, not stock-vector icons.",
+          "refs": [
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png"
+          ],
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "original_generation_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-138c3599-3bd4-4bca-98fe-980379f29635.png",
+          "path": "output/assets/tokki-tone-study-2026-11-05/A-minhwa-print.png",
+          "sha256": "cfd86d6bcb75f97c9a067c20498f55e8ed116d2ddebe1824e860d74707217772",
+          "bytes": 3166077,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "created_at": "2026-11-05",
+          "status": "톤 비교 시안; 미선정·앱 미반영",
+          "reference_hashes": {
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png": "f4df9af0e2b621b0b2f5cccd337fc8426ac80fddb1909c447d2e3e48db6fed45"
+          }
+        },
+        {
+          "id": "B-gouache-storybook",
+          "label": "B · 과슈 그림책풍",
+          "prompt": "Use case: illustration-story. Alternative visual direction for a Korean literature roleplaying game for children aged10–12. Single full-bleed landscape16:9 image, artwork only.\nUse the input ONLY for scene composition, character roles, and eye-level. Completely repaint from scratch in the requested new medium; do not retain its fine watercolor texture, dense hatching, repetitive skin detail, or paper-grain overlay.\nSAME MOMENT FOR COMPARISON: viewer IS the rabbit, not visible in any form. Blue-green East Asian dragon king with white whiskers, antler horns, small dark traditional crown and muted red royal robe is seated center-right on wooden throne on low stone dais. Leaning forward slightly, visibly tired but attentive, one hand open toward viewer in mid-conversation, the other resting on armrest. Exactly one olive-grey SOFTSHELL TURTLE at lower left with low leathery shell, cream long neck and slender tubular snout, in profile looking up at king. No hard-domed tortoise, frog face, human turtle arms, extra limbs or extra characters. Keep anatomical hands simple and coherent.\nKorean timber underwater palace, opaque light folding screen behind throne, one side opening with cool underwater plants. King and turtle are large enough to read expressions; preserve a gentle upward first-person viewing angle, with all horn tips comfortably inside frame and faces above lower quarter. No rabbit body, paw, ears, shadow or over-shoulder. No text, labels, UI, speech bubbles, graphic border, logos, watermarks, white margins or collage panels. Full scene extends to edges.\nDIRECTION B — CONTEMPORARY OPAQUE GOUACHE STORYBOOK. Clearly different from thin ink watercolor: soft matte opaque paint blocks, rounded sculptural shapes, subtle broad brushwork, almost no outlines, no fine scratch marks or paper texture overlay. Stylize both dragon and turtle with appealing coherent shapes but retain long snout, tired expressive eyebrows, recognizable regal dragon horns and white whiskers. Broad soft shadows and cool reflected underwater light, clean deep teal architecture, clear cream screen, warm coral-red robe, muted jade skin, small dark blue accents. Saturated enough to feel alive, not dusty or grey. Gentle, inviting, emotionally legible; aimed at upper elementary, not babyish or chibi. Selective edge softness, faces and open hand read first. Use a limited number of broad value groups, no glossy3D, no photorealism, no infinite texture.",
+          "refs": [
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png"
+          ],
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "original_generation_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-8a581a65-2649-485d-b066-2c70bf992157.png",
+          "path": "output/assets/tokki-tone-study-2026-11-05/B-gouache-storybook.png",
+          "sha256": "d6cb58b7878b1a71d488e5ef4bc0caf18ac700175a197443be197013684e61d0",
+          "bytes": 2271519,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "created_at": "2026-11-05",
+          "status": "톤 비교 시안; 미선정·앱 미반영",
+          "reference_hashes": {
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png": "f4df9af0e2b621b0b2f5cccd337fc8426ac80fddb1909c447d2e3e48db6fed45"
+          }
+        },
+        {
+          "id": "C-cel-adventure",
+          "label": "C · 애니메이션 모험풍",
+          "prompt": "Use case: illustration-story. Alternative visual direction for a Korean literature roleplaying game for children aged10–12. Single full-bleed landscape16:9 image, artwork only.\nUse the input ONLY for scene composition, character roles, and eye-level. Completely repaint from scratch in the requested new medium; do not retain its fine watercolor texture, dense hatching, repetitive skin detail, or paper-grain overlay.\nSAME MOMENT FOR COMPARISON: viewer IS the rabbit, not visible in any form. Blue-green East Asian dragon king with white whiskers, antler horns, small dark traditional crown and muted red royal robe is seated center-right on wooden throne on low stone dais. Leaning forward slightly, visibly tired but attentive, one hand open toward viewer in mid-conversation, the other resting on armrest. Exactly one olive-grey SOFTSHELL TURTLE at lower left with low leathery shell, cream long neck and slender tubular snout, in profile looking up at king. No hard-domed tortoise, frog face, human turtle arms, extra limbs or extra characters. Keep anatomical hands simple and coherent.\nKorean timber underwater palace, opaque light folding screen behind throne, one side opening with cool underwater plants. King and turtle are large enough to read expressions; preserve a gentle upward first-person viewing angle, with all horn tips comfortably inside frame and faces above lower quarter. No rabbit body, paw, ears, shadow or over-shoulder. No text, labels, UI, speech bubbles, graphic border, logos, watermarks, white margins or collage panels. Full scene extends to edges.\nDIRECTION C — HAND-DRAWN 2D ADVENTURE ANIMATION KEYFRAME. Crisp expressive silhouette design, economical tapered linework and broad cel-shaded shadow shapes, smoothly painted atmospheric background. Clearly animation concept art, no watercolor wash/grain, no manga screentones, no 3D plastic, no photorealism. More engaging cinematic depth: luminous aquamarine side opening, deep desaturated navy/teal timber interior, warm coral robe as strong focal accent, pale sage-blue dragon face and creamy turtle throat. Soft cool rim light with warm face fill so both expressions remain readable, no ominous horror lighting. Energetic diagonals and foreshortened open hand address the viewer, subtle weariness in king's eyes, turtle's attentive upward glance. Appealing upper-elementary adventure game art, not preschool mascots. Simplify facial scale patterns to a few distinctive marks. The tired king is neither a villain nor an exaggerated comic character.",
+          "refs": [
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png"
+          ],
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "original_generation_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-29b64d35-fd37-4e8c-aead-d2ce13ed9d3c.png",
+          "path": "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+          "sha256": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+          "bytes": 2118035,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "created_at": "2026-11-05",
+          "status": "톤 비교 시안; 미선정·앱 미반영",
+          "reference_hashes": {
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png": "f4df9af0e2b621b0b2f5cccd337fc8426ac80fddb1909c447d2e3e48db6fed45"
+          }
+        }
+      ]
+    },
+    {
+      "original_record_path": "output/assets/tokki-c-tone-2026-11-05/generation.json",
+      "records": [
+        {
+          "id": "P01-foyer",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+          ],
+          "scene": "FIRST-PERSON INTERACTIVE SCENE. Viewer IS rabbit, rabbit never visible, no body/ears/paws/shadow. Exactly ONE turtle close enough for conversation outside a CLOSED OPAQUE cream folding screen in the same Korean teal palace. No king/throne/listeners. Turtle angled from right foreground toward viewer with neck leaning gently forward, head at three-quarter angle so its elongated nose is obvious, one eye meets viewer. Small speaking mouth, attentive slightly hesitant expression, no broad smile. Natural quadruped taking one grounded step toward us, no human waving hand. Low smooth soft shell and near shoulder visible. Rabbit-eye-level medium close; head no bigger than25percent width, face above lower quarter. Subdued background with soft underwater side light.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nFIRST-PERSON INTERACTIVE SCENE. Viewer IS rabbit, rabbit never visible, no body/ears/paws/shadow. Exactly ONE turtle close enough for conversation outside a CLOSED OPAQUE cream folding screen in the same Korean teal palace. No king/throne/listeners. Turtle angled from right foreground toward viewer with neck leaning gently forward, head at three-quarter angle so its elongated nose is obvious, one eye meets viewer. Small speaking mouth, attentive slightly hesitant expression, no broad smile. Natural quadruped taking one grounded step toward us, no human waving hand. Low smooth soft shell and near shoulder visible. Rabbit-eye-level medium close; head no bigger than25percent width, face above lower quarter. Subdued background with soft underwater side light.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-61a63a73-4158-4171-8f1e-7c81a0388605.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/P01-foyer.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "ee5bdacd83785f099e54863ce7bff4373b726ce353ed0db944968f4d04ff13d6",
+          "bytes": 1919585,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "S01-ill-king",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+          ],
+          "scene": "THIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE Dragon King, no turtle/rabbit/courtiers/doctor. Same throne ON its low stone dais, plain cream folding screen behind, identical teal timber and underwater side opening. Three-quarter medium view, king slumped back unevenly, one clawed hand resting against chest and other weakly on armrest, heavy eyelids and tired brow, mouth closed as he pauses to breathe. Clear illness and vulnerability without gruesome symptoms. His crown/face/robe match reference1, all horns visible. Do not repeat the extended asking-hand pose from reference. Soft face illumination, no medical equipment or added symbols.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE Dragon King, no turtle/rabbit/courtiers/doctor. Same throne ON its low stone dais, plain cream folding screen behind, identical teal timber and underwater side opening. Three-quarter medium view, king slumped back unevenly, one clawed hand resting against chest and other weakly on armrest, heavy eyelids and tired brow, mouth closed as he pauses to breathe. Clear illness and vulnerability without gruesome symptoms. His crown/face/robe match reference1, all horns visible. Do not repeat the extended asking-hand pose from reference. Soft face illumination, no medical equipment or added symbols.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-82573229-eef4-4655-b7e5-746dc9084cff.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S01-ill-king.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "61b9d4680ba73568bc419747b8b7391150b145abf6b6ef4e246ec79565a87f8f",
+          "bytes": 2025630,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "S02-turtle-departs",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+          ],
+          "scene": "THIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE turtle swimming away from the Korean underwater palace doorway into the sea, no rabbit/king. Natural side three-quarter view, turtle body fully visible, low leathery shell, long neck and slender snout lead toward open aquamarine water. Four coherent short webbed limbs in a swimming stroke, soft light trails and few bubbles. Palace doorframe behind left uses same teal timber as reference, underwater plants and light at right. Body weight and direction read clearly. No clothes, satchel, scroll or extra objects. Stable shot useful as first frame for gentle swimming animation.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE turtle swimming away from the Korean underwater palace doorway into the sea, no rabbit/king. Natural side three-quarter view, turtle body fully visible, low leathery shell, long neck and slender snout lead toward open aquamarine water. Four coherent short webbed limbs in a swimming stroke, soft light trails and few bubbles. Palace doorframe behind left uses same teal timber as reference, underwater plants and light at right. Body weight and direction read clearly. No clothes, satchel, scroll or extra objects. Stable shot useful as first frame for gentle swimming animation.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-e00070dc-591d-425f-92ba-dfc8f2c4d4b4.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S02-turtle-departs.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "ee5c35480d70a1ed471974971a2792a96496790f5c857d50781c66ae49101a6f",
+          "bytes": 1906840,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "S03-shore-meeting",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+            "web/dist/assets/reading/tokki-shore-v1.webp"
+          ],
+          "scene": "THIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle at the SAME Korean rocky seashore in reference2, use reference2 only for rabbit identity and location, repaint it entirely in C style. Natural pale rocks, pine on left, aquamarine sea right, clear daylight, no yellow cast. Rabbit stands left on dry sand, one forepaw slightly raised and ears angled attentively toward turtle. Turtle right at waterline, neck extended and mouth slightly parted speaking, natural four-foot stance. A subtle diagonal toward the sea suggests an invitation, rabbit is curious but hesitating. Medium-wide readable characters, neither posing at camera. Not a still-life portrait. Both full silhouettes visible.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle at the SAME Korean rocky seashore in reference2, use reference2 only for rabbit identity and location, repaint it entirely in C style. Natural pale rocks, pine on left, aquamarine sea right, clear daylight, no yellow cast. Rabbit stands left on dry sand, one forepaw slightly raised and ears angled attentively toward turtle. Turtle right at waterline, neck extended and mouth slightly parted speaking, natural four-foot stance. A subtle diagonal toward the sea suggests an invitation, rabbit is curious but hesitating. Medium-wide readable characters, neither posing at camera. Not a still-life portrait. Both full silhouettes visible.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-8ba6b844-57e7-4df6-afca-79fd8abcbda2.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "d2a4ea7056e647ccc0ac7f2f401903517f97bba45346eef760b3c70cfbe34e0b",
+          "bytes": 2522232,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+            "web/dist/assets/reading/tokki-shore-v1.webp": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "S04-underwater-ride-v2",
+          "refs": [
+            "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride.png",
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+          ],
+          "prompt": "Use case: precise-object-edit. Correct ONLY the environmental space of image1. Preserve exactly the same C-style rabbit riding on turtle, their faces, anatomy, poses, scale, clean cel shading, colors and entire16:9 framing. The scene MUST be wholly below the ocean surface. Remove the sharp horizontal waterline/horizon running across the upper middle and the dry island with pine trees. Replace the far upper-right island pavilion with the submerged teal wooden GATEWAY and timber palace on low seabed stone base, architecture matching image2, entirely surrounded by blue-green water. No pine trees, sky, dry land, above-water roofline or reflective lake surface. Show underwater distance haze between characters and gateway, sparse aquatic plants on seabed, overhead sunlight shafts from rippled ocean surface far above at top edge. Keep foreground rabbit and turtle untouched; they swim toward that submerged palace, not toward an island at sea level. No text or new animals. Do not invent air bubbles/helmets around their heads.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-3c61d732-53b8-4cbb-88bf-7463a237c7d8.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride-v2.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "34eea57cdf4184a616bb388e6cc60c4e245dde514d11bb7a3249f6dd9729a5b3",
+          "bytes": 2097630,
+          "dimensions": [
+            1670,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride.png": "1bb0b97dcab8962eaf9e837f441527b2de6ac1054f09730d313a03e344c8e5eb",
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "S04-underwater-ride",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+          ],
+          "scene": "THIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE rabbit riding ONE turtle through clear blue-green water toward distant Korean timber palace on right. Rabbit and turtle identities must match reference2 C shore scene. Turtle swims diagonally left-to-right, full side silhouette; low broad leathery shell supports rabbit. Rabbit sits low/crouches balanced on shell with two forepaws lightly holding front shell edge; hind paws rest ON shell, no human riding straddle or saddle, ears trailing a little, eyes open in wonder and caution. Turtle long neck points forward, four coherent webbed legs. Both proportioned so turtle can carry rabbit. Palace small in background, luminous water and sparse plants. No helmets, bubbles around heads, magical spells, clothing, reins or extra animals. A fairy-tale underwater ride, not a biology diagram.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE rabbit riding ONE turtle through clear blue-green water toward distant Korean timber palace on right. Rabbit and turtle identities must match reference2 C shore scene. Turtle swims diagonally left-to-right, full side silhouette; low broad leathery shell supports rabbit. Rabbit sits low/crouches balanced on shell with two forepaws lightly holding front shell edge; hind paws rest ON shell, no human riding straddle or saddle, ears trailing a little, eyes open in wonder and caution. Turtle long neck points forward, four coherent webbed legs. Both proportioned so turtle can carry rabbit. Palace small in background, luminous water and sparse plants. No helmets, bubbles around heads, magical spells, clothing, reins or extra animals. A fairy-tale underwater ride, not a biology diagram.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-f1febf6e-b2aa-4373-b1aa-d64baf1ee4e5.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "1bb0b97dcab8962eaf9e837f441527b2de6ac1054f09730d313a03e344c8e5eb",
+          "bytes": 2178294,
+          "dimensions": [
+            1671,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png": "d2a4ea7056e647ccc0ac7f2f401903517f97bba45346eef760b3c70cfbe34e0b"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "retained_rejected"
+        },
+        {
+          "id": "S05-court-dialogue",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+          ],
+          "scene": "THIRD-PERSON ORIGINAL-STORY RECAP. Exactly THREE characters: rabbit at left foreground, turtle right foreground, Dragon King seated farther center-right ON low dais. Same C palace room, throne and cream folding screen layout as reference1. Rabbit grey-brown with cream chest same as reference2, upright natural rabbit posture on hind legs, one forepaw held close to chest while speaking, ears alert, visible in side three-quarter so face/expression readable, not back-only. Turtle beside rabbit looks from rabbit toward king. King listens with tired but questioning raised brow, one hand on armrest, other slightly open at waist. Not a threatening villain. All three faces and full horns inside frame. No restraints, weapons, organs or injury. Medium-wide with clear relational spacing and action, no huge empty floor/ceiling. This single still must support both king asking and rabbit answering via later camera emphasis.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly THREE characters: rabbit at left foreground, turtle right foreground, Dragon King seated farther center-right ON low dais. Same C palace room, throne and cream folding screen layout as reference1. Rabbit grey-brown with cream chest same as reference2, upright natural rabbit posture on hind legs, one forepaw held close to chest while speaking, ears alert, visible in side three-quarter so face/expression readable, not back-only. Turtle beside rabbit looks from rabbit toward king. King listens with tired but questioning raised brow, one hand on armrest, other slightly open at waist. Not a threatening villain. All three faces and full horns inside frame. No restraints, weapons, organs or injury. Medium-wide with clear relational spacing and action, no huge empty floor/ceiling. This single still must support both king asking and rabbit answering via later camera emphasis.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-18eca028-6010-41e3-85c8-15836a02e201.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S05-court-dialogue.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "6ffb9961c0c4f4615e8449b38d2bdb4f88491458ca5b05c633ad050cf51e6025",
+          "bytes": 2157086,
+          "dimensions": [
+            1671,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png": "d2a4ea7056e647ccc0ac7f2f401903517f97bba45346eef760b3c70cfbe34e0b"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "S07-return-departure",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+          ],
+          "scene": "THIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle, same identities as reference2, leaving the Korean underwater palace toward sea. Rear three-quarter view with their side faces still slightly visible. Turtle leads at right, long neck toward open doorway; rabbit follows at left with forepaw just forward and ears upright. Natural quadruped turtle and rabbit locomotion, no human walk. Teal wooden doorway and low threshold, underwater daylight beyond. No throne, king, courtiers, clothes, scrolls or escort guards. Clear gentle forward movement, medium-wide, stable coherent architecture and bodies for later video.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle, same identities as reference2, leaving the Korean underwater palace toward sea. Rear three-quarter view with their side faces still slightly visible. Turtle leads at right, long neck toward open doorway; rabbit follows at left with forepaw just forward and ears upright. Natural quadruped turtle and rabbit locomotion, no human walk. Teal wooden doorway and low threshold, underwater daylight beyond. No throne, king, courtiers, clothes, scrolls or escort guards. Clear gentle forward movement, medium-wide, stable coherent architecture and bodies for later video.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-259ec9bb-d9a3-411e-b22c-786a9d317e5d.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S07-return-departure.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "6dcff1217e9caf0d13e3e106c4344d704445fa0efd521ebef50d8bf116dd02ee",
+          "bytes": 2080763,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png": "d2a4ea7056e647ccc0ac7f2f401903517f97bba45346eef760b3c70cfbe34e0b"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "S08-shore-separation",
+          "refs": [
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+          ],
+          "scene": "THIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle returning to the EXACT same rocky Korean seashore as reference2, same pine/rock positions, daylight and animal identities. DIFFERENT action: rabbit on dry land at left takes its first bounding step toward grass behind the rocks, looking back over shoulder briefly toward turtle, all four legs coherent and ears inside frame. Turtle remains right at waterline with neck extended toward rabbit, speaking with small open mouth, no tears or sinister smile. The space opening between them tells separation and different intentions, not a victory pose. No celebration symbols, no moral verdict, no wounds/death or extra animals. C clean cel-shaded painting, clear gesture.",
+          "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle returning to the EXACT same rocky Korean seashore as reference2, same pine/rock positions, daylight and animal identities. DIFFERENT action: rabbit on dry land at left takes its first bounding step toward grass behind the rocks, looking back over shoulder briefly toward turtle, all four legs coherent and ears inside frame. Turtle remains right at waterline with neck extended toward rabbit, speaking with small open mouth, no tears or sinister smile. The space opening between them tells separation and different intentions, not a victory pose. No celebration symbols, no moral verdict, no wounds/death or extra animals. C clean cel-shaded painting, clear gesture.",
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-8c36fc94-b402-42d4-88a9-4f3cd2495acf.png",
+          "path": "output/assets/tokki-c-tone-2026-11-05/S08-shore-separation.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "4aab9cbbc4a22c166246d4db70d2dc0ca2370dbc5b3b0d36617680806093e19f",
+          "bytes": 2455617,
+          "dimensions": [
+            1671,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+            "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png": "d2a4ea7056e647ccc0ac7f2f401903517f97bba45346eef760b3c70cfbe34e0b"
+          },
+          "transformation": "생성/편집 후 원본 바이트 그대로 복사; 별도 크롭/리터칭 없음",
+          "status": "selected_draft"
+        },
+        {
+          "id": "P02-court",
+          "path": "output/assets/tokki-c-tone-2026-11-05/P02-court.png",
+          "source": "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+          "identical_to": "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "prompt_record": "output/assets/tokki-tone-study-2026-11-05/generation.json",
+          "sha256": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60",
+          "bytes": 2118035,
+          "dimensions": [
+            1672,
+            941
+          ],
+          "status": "selected_existing_reference",
+          "transformation": "기존 사용자 선택 C 이미지 동일 바이트 복사; 새 생성 아님"
+        }
+      ]
+    },
+    {
+      "original_record_path": "output/assets/tokki-balanced-tone-2026-11-05/generation.json",
+      "records": [
+        {
+          "id": "court-v1",
+          "prompt": "Use case: illustration-story. Create ONE carefully balanced visual-direction sample for a Korean literary roleplaying game for ages10–12, full bleed landscape16:9.\nInput1 is the PRIMARY and dominant reference for the traditional picture-book watercolor medium, quiet color palette, character identities and composition. Input2 is ONLY a secondary guide to clear silhouettes and selective separation of broad light/shadow shapes. Do not adopt input2's animation rendering, glossy outlines, saturated cyan water, orange-red robe, glowing rim lights, anime faces or scale patterns.\nPreserve the exact first-person narrative moment of input1: viewer is the rabbit with NO visible player body, rabbit ears, paws, silhouette or shadow. Exactly two characters, Dragon King seated on carved throne center-right on its low stone dais, and long-neck olive-grey softshell turtle lower left glancing UP AT KING. King pale blue-green face, small dark/gold traditional crown, white beard and long whiskers, fully visible branching antler horns. Tired eyes and slightly drooped shoulders; leaning forward mid-sentence, one anatomically coherent clawed hand extended palm-up toward the viewer, other grounded on armrest. Turtle low soft leathery shell and slim tubular snout, cream throat, no human hand or clothes. Keep both familiar faces. Natural acting, not a posed group portrait.\nRestore the calm original book atmosphere: subtle transparent watercolor washes, muted weathered teal timber, soft grey-green water, restrained dusty terracotta robe, soft off-white screen with no warm yellow tint. Cool natural light with delicate contact shadows, no dramatic spotlight or bright cyan glow.\nIMPORTANT CONTROLLED SIMPLIFICATION: background beams and floor should be broad loose washes with a FEW fine structural contours, no hundreds of scratches, repeated grain or outlined floorboards. Skin and cloth have a few broad watercolor shadows, NOT individually outlined scales, wrinkles, fur or patterned textile. The faces, eyes, mouths and asking hand are the sharpest readable parts; use economical soft graphite/ink contours there, with lost-and-found edges elsewhere. Preserve just enough paper feel to look handmade, no uniform texture overlay. Sophisticated restrained traditional storybook illustration, no flat stock-vector style, no glossy digital 3D, no animation cel-shading, no aged parchment filter.\nSpatial layout remains coherent: throne ON low stone dais, single step IN FRONT, cream folding screen BEHIND, teal timber side framing, small underwater plants through left opening. Faces/hand comfortably inside frame, all antler tips with breathing margin; main action in top75percent. Lower quarter continues painted robe and floor. Integrated single painting with no white border, vignette, text, logos, interface or speech balloons. This is a quiet storybook with clear acting, not a more saturated game screenshot.",
+          "refs": [
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png",
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+          ],
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-10305268-fbf4-40f9-86ea-c21aad69f52c.png",
+          "path": "output/assets/tokki-balanced-tone-2026-11-05/court-v1.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "d32b66139921e1d932e8ae8abd70160d50a9e512af35dc115933398e3b01184b",
+          "dimensions": [
+            1672,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-immersive-2026-11-05/court-v4.png": "f4df9af0e2b621b0b2f5cccd337fc8426ac80fddb1909c447d2e3e48db6fed45",
+            "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": "9a20c263652b24c6dd4440e5db2ba72ae12b40fbea38ed21a9756a764f29ce60"
+          },
+          "status": "비교 시안, 앱 미반영"
+        },
+        {
+          "id": "court-v2",
+          "prompt": "Use case: lighting-weather. Refine ONLY selective value contrast and edge clarity of this exact watercolor illustration. Preserve composition, medium, subdued original palette, both character identities, poses, hand anatomy and architecture. The current image has a pale hazy veil over everything. Restore clarity WITHOUT boosting overall saturation: darken the king's eye pupils, upper eyelids, mouth interior and the few contour edges between fingers; strengthen the gentle form shadows under king's brow, jaw and extended wrist, and under turtle jaw. Deepen the shadowed teal timber just behind the characters a little so the faces separate. Keep cream screen pale, gentle transparent paint transitions, soft distant floor. Do NOT add dense fine linework, repeat grain or a texture filter. Do not apply uniform dark outlines. Do NOT turn into cel animation, bright cyan lighting or orange-red robe, no glossy look. Maintain calm teal/grey-green/dusty terracotta and soft graphite watercolor book feeling, simply with readable faces/hands. Same full bleed16:9, no text/UI/margins.",
+          "refs": [
+            "output/assets/tokki-balanced-tone-2026-11-05/court-v1.png"
+          ],
+          "source": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-75fd4fab-dec0-463f-b639-50df84be9281.png",
+          "path": "output/assets/tokki-balanced-tone-2026-11-05/court-v2.png",
+          "tool": "OpenAI built-in image_gen.imagegen",
+          "model": null,
+          "created_at": "2026-11-05",
+          "sha256": "eae2c07068870cffa2a3aaca788eeb9951438384ec35a2f104d830c4b82ddb8f",
+          "dimensions": [
+            1672,
+            941
+          ],
+          "reference_hashes": {
+            "output/assets/tokki-balanced-tone-2026-11-05/court-v1.png": "d32b66139921e1d932e8ae8abd70160d50a9e512af35dc115933398e3b01184b"
+          },
+          "status": "비교 시안, 앱 미반영"
+        }
+      ]
+    }
+  ],
+  "media_metadata": {
+    "output/assets/tokki-tone-study-2026-11-05/A-minhwa-print.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. Alternative visual direction for a Korean literature roleplaying game for children aged10–12. Single full-bleed landscape16:9 image, artwork only.\nUse the input ONLY for scene composition, character roles, and eye-level. Completely repaint from scratch in the requested new medium; do not retain its fine watercolor texture, dense hatching, repetitive skin detail, or paper-grain overlay.\nSAME MOMENT FOR COMPARISON: viewer IS the rabbit, not visible in any form. Blue-green East Asian dragon king with white whiskers, antler horns, small dark traditional crown and muted red royal robe is seated center-right on wooden throne on low stone dais. Leaning forward slightly, visibly tired but attentive, one hand open toward viewer in mid-conversation, the other resting on armrest. Exactly one olive-grey SOFTSHELL TURTLE at lower left with low leathery shell, cream long neck and slender tubular snout, in profile looking up at king. No hard-domed tortoise, frog face, human turtle arms, extra limbs or extra characters. Keep anatomical hands simple and coherent.\nKorean timber underwater palace, opaque light folding screen behind throne, one side opening with cool underwater plants. King and turtle are large enough to read expressions; preserve a gentle upward first-person viewing angle, with all horn tips comfortably inside frame and faces above lower quarter. No rabbit body, paw, ears, shadow or over-shoulder. No text, labels, UI, speech bubbles, graphic border, logos, watermarks, white margins or collage panels. Full scene extends to edges.\nDIRECTION A — ORIGINAL FOLK-PRINT STORYBOOK. Hand-cut relief print inspired by broad Korean folk-art principles, no imitation of a named illustrator. Bold uneven dark ink contours, large clean interlocking color shapes, simplified decorative curling whiskers, quiet plant silhouettes. Expressive angular body gesture, slightly playful but dignified. Limited mineral palette: deep bottle green, pale celadon, brick cinnabar, ivory and indigo accents. Use paper tone only as unprinted color, no overall beige/yellow filter or faux aged stains. Sparse controlled cut marks, no realistic scales or dense shading. A sophisticated flat picture-book image with confident shape design, asymmetry and readable silhouettes. King remains dragon rather than human, turtle remains recognizably long-snouted softshell turtle. Strong character design, not stock-vector icons.",
+      "references": [
+        "output/assets/tokki-immersive-2026-11-05/court-v4.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-138c3599-3bd4-4bca-98fe-980379f29635.png",
+      "copyright": "GPT 내장 도구 생성. 참조 입력 및 이용약관 권리 증빙 별도 확인 필요",
+      "license": "미확인; 생성 기록이 배포 허락 증명은 아님",
+      "usage": "토끼전 용왕 장면 화풍 비교 시안. 앱 미반영.",
+      "evidence": [
+        "output/assets/tokki-tone-study-2026-11-05/generation.json",
+        "output/assets/tokki-tone-study-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-tone-study-2026-11-05/B-gouache-storybook.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. Alternative visual direction for a Korean literature roleplaying game for children aged10–12. Single full-bleed landscape16:9 image, artwork only.\nUse the input ONLY for scene composition, character roles, and eye-level. Completely repaint from scratch in the requested new medium; do not retain its fine watercolor texture, dense hatching, repetitive skin detail, or paper-grain overlay.\nSAME MOMENT FOR COMPARISON: viewer IS the rabbit, not visible in any form. Blue-green East Asian dragon king with white whiskers, antler horns, small dark traditional crown and muted red royal robe is seated center-right on wooden throne on low stone dais. Leaning forward slightly, visibly tired but attentive, one hand open toward viewer in mid-conversation, the other resting on armrest. Exactly one olive-grey SOFTSHELL TURTLE at lower left with low leathery shell, cream long neck and slender tubular snout, in profile looking up at king. No hard-domed tortoise, frog face, human turtle arms, extra limbs or extra characters. Keep anatomical hands simple and coherent.\nKorean timber underwater palace, opaque light folding screen behind throne, one side opening with cool underwater plants. King and turtle are large enough to read expressions; preserve a gentle upward first-person viewing angle, with all horn tips comfortably inside frame and faces above lower quarter. No rabbit body, paw, ears, shadow or over-shoulder. No text, labels, UI, speech bubbles, graphic border, logos, watermarks, white margins or collage panels. Full scene extends to edges.\nDIRECTION B — CONTEMPORARY OPAQUE GOUACHE STORYBOOK. Clearly different from thin ink watercolor: soft matte opaque paint blocks, rounded sculptural shapes, subtle broad brushwork, almost no outlines, no fine scratch marks or paper texture overlay. Stylize both dragon and turtle with appealing coherent shapes but retain long snout, tired expressive eyebrows, recognizable regal dragon horns and white whiskers. Broad soft shadows and cool reflected underwater light, clean deep teal architecture, clear cream screen, warm coral-red robe, muted jade skin, small dark blue accents. Saturated enough to feel alive, not dusty or grey. Gentle, inviting, emotionally legible; aimed at upper elementary, not babyish or chibi. Selective edge softness, faces and open hand read first. Use a limited number of broad value groups, no glossy3D, no photorealism, no infinite texture.",
+      "references": [
+        "output/assets/tokki-immersive-2026-11-05/court-v4.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-8a581a65-2649-485d-b066-2c70bf992157.png",
+      "copyright": "GPT 내장 도구 생성. 참조 입력 및 이용약관 권리 증빙 별도 확인 필요",
+      "license": "미확인; 생성 기록이 배포 허락 증명은 아님",
+      "usage": "토끼전 용왕 장면 화풍 비교 시안. 앱 미반영.",
+      "evidence": [
+        "output/assets/tokki-tone-study-2026-11-05/generation.json",
+        "output/assets/tokki-tone-study-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. Alternative visual direction for a Korean literature roleplaying game for children aged10–12. Single full-bleed landscape16:9 image, artwork only.\nUse the input ONLY for scene composition, character roles, and eye-level. Completely repaint from scratch in the requested new medium; do not retain its fine watercolor texture, dense hatching, repetitive skin detail, or paper-grain overlay.\nSAME MOMENT FOR COMPARISON: viewer IS the rabbit, not visible in any form. Blue-green East Asian dragon king with white whiskers, antler horns, small dark traditional crown and muted red royal robe is seated center-right on wooden throne on low stone dais. Leaning forward slightly, visibly tired but attentive, one hand open toward viewer in mid-conversation, the other resting on armrest. Exactly one olive-grey SOFTSHELL TURTLE at lower left with low leathery shell, cream long neck and slender tubular snout, in profile looking up at king. No hard-domed tortoise, frog face, human turtle arms, extra limbs or extra characters. Keep anatomical hands simple and coherent.\nKorean timber underwater palace, opaque light folding screen behind throne, one side opening with cool underwater plants. King and turtle are large enough to read expressions; preserve a gentle upward first-person viewing angle, with all horn tips comfortably inside frame and faces above lower quarter. No rabbit body, paw, ears, shadow or over-shoulder. No text, labels, UI, speech bubbles, graphic border, logos, watermarks, white margins or collage panels. Full scene extends to edges.\nDIRECTION C — HAND-DRAWN 2D ADVENTURE ANIMATION KEYFRAME. Crisp expressive silhouette design, economical tapered linework and broad cel-shaded shadow shapes, smoothly painted atmospheric background. Clearly animation concept art, no watercolor wash/grain, no manga screentones, no 3D plastic, no photorealism. More engaging cinematic depth: luminous aquamarine side opening, deep desaturated navy/teal timber interior, warm coral robe as strong focal accent, pale sage-blue dragon face and creamy turtle throat. Soft cool rim light with warm face fill so both expressions remain readable, no ominous horror lighting. Energetic diagonals and foreshortened open hand address the viewer, subtle weariness in king's eyes, turtle's attentive upward glance. Appealing upper-elementary adventure game art, not preschool mascots. Simplify facial scale patterns to a few distinctive marks. The tired king is neither a villain nor an exaggerated comic character.",
+      "references": [
+        "output/assets/tokki-immersive-2026-11-05/court-v4.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-29b64d35-fd37-4e8c-aead-d2ce13ed9d3c.png",
+      "copyright": "GPT 내장 도구 생성. 참조 입력 및 이용약관 권리 증빙 별도 확인 필요",
+      "license": "미확인; 생성 기록이 배포 허락 증명은 아님",
+      "usage": "토끼전 용왕 장면 화풍 비교 시안. 앱 미반영.",
+      "evidence": [
+        "output/assets/tokki-tone-study-2026-11-05/generation.json",
+        "output/assets/tokki-tone-study-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/P01-foyer.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nFIRST-PERSON INTERACTIVE SCENE. Viewer IS rabbit, rabbit never visible, no body/ears/paws/shadow. Exactly ONE turtle close enough for conversation outside a CLOSED OPAQUE cream folding screen in the same Korean teal palace. No king/throne/listeners. Turtle angled from right foreground toward viewer with neck leaning gently forward, head at three-quarter angle so its elongated nose is obvious, one eye meets viewer. Small speaking mouth, attentive slightly hesitant expression, no broad smile. Natural quadruped taking one grounded step toward us, no human waving hand. Low smooth soft shell and near shoulder visible. Rabbit-eye-level medium close; head no bigger than25percent width, face above lower quarter. Subdued background with soft underwater side light.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-61a63a73-4158-4171-8f1e-7c81a0388605.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S01-ill-king.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE Dragon King, no turtle/rabbit/courtiers/doctor. Same throne ON its low stone dais, plain cream folding screen behind, identical teal timber and underwater side opening. Three-quarter medium view, king slumped back unevenly, one clawed hand resting against chest and other weakly on armrest, heavy eyelids and tired brow, mouth closed as he pauses to breathe. Clear illness and vulnerability without gruesome symptoms. His crown/face/robe match reference1, all horns visible. Do not repeat the extended asking-hand pose from reference. Soft face illumination, no medical equipment or added symbols.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-82573229-eef4-4655-b7e5-746dc9084cff.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S02-turtle-departs.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE turtle swimming away from the Korean underwater palace doorway into the sea, no rabbit/king. Natural side three-quarter view, turtle body fully visible, low leathery shell, long neck and slender snout lead toward open aquamarine water. Four coherent short webbed limbs in a swimming stroke, soft light trails and few bubbles. Palace doorframe behind left uses same teal timber as reference, underwater plants and light at right. Body weight and direction read clearly. No clothes, satchel, scroll or extra objects. Stable shot useful as first frame for gentle swimming animation.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-e00070dc-591d-425f-92ba-dfc8f2c4d4b4.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle at the SAME Korean rocky seashore in reference2, use reference2 only for rabbit identity and location, repaint it entirely in C style. Natural pale rocks, pine on left, aquamarine sea right, clear daylight, no yellow cast. Rabbit stands left on dry sand, one forepaw slightly raised and ears angled attentively toward turtle. Turtle right at waterline, neck extended and mouth slightly parted speaking, natural four-foot stance. A subtle diagonal toward the sea suggests an invitation, rabbit is curious but hesitating. Medium-wide readable characters, neither posing at camera. Not a still-life portrait. Both full silhouettes visible.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+        "web/dist/assets/reading/tokki-shore-v1.webp"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-8ba6b844-57e7-4df6-afca-79fd8abcbda2.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride-v2.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: precise-object-edit. Correct ONLY the environmental space of image1. Preserve exactly the same C-style rabbit riding on turtle, their faces, anatomy, poses, scale, clean cel shading, colors and entire16:9 framing. The scene MUST be wholly below the ocean surface. Remove the sharp horizontal waterline/horizon running across the upper middle and the dry island with pine trees. Replace the far upper-right island pavilion with the submerged teal wooden GATEWAY and timber palace on low seabed stone base, architecture matching image2, entirely surrounded by blue-green water. No pine trees, sky, dry land, above-water roofline or reflective lake surface. Show underwater distance haze between characters and gateway, sparse aquatic plants on seabed, overhead sunlight shafts from rippled ocean surface far above at top edge. Keep foreground rabbit and turtle untouched; they swim toward that submerged palace, not toward an island at sea level. No text or new animals. Do not invent air bubbles/helmets around their heads.",
+      "references": [
+        "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride.png",
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-3c61d732-53b8-4cbb-88bf-7463a237c7d8.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S04-underwater-ride.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly ONE rabbit riding ONE turtle through clear blue-green water toward distant Korean timber palace on right. Rabbit and turtle identities must match reference2 C shore scene. Turtle swims diagonally left-to-right, full side silhouette; low broad leathery shell supports rabbit. Rabbit sits low/crouches balanced on shell with two forepaws lightly holding front shell edge; hind paws rest ON shell, no human riding straddle or saddle, ears trailing a little, eyes open in wonder and caution. Turtle long neck points forward, four coherent webbed legs. Both proportioned so turtle can carry rabbit. Palace small in background, luminous water and sparse plants. No helmets, bubbles around heads, magical spells, clothing, reins or extra animals. A fairy-tale underwater ride, not a biology diagram.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+        "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-f1febf6e-b2aa-4373-b1aa-d64baf1ee4e5.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "retained_rejected; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S05-court-dialogue.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly THREE characters: rabbit at left foreground, turtle right foreground, Dragon King seated farther center-right ON low dais. Same C palace room, throne and cream folding screen layout as reference1. Rabbit grey-brown with cream chest same as reference2, upright natural rabbit posture on hind legs, one forepaw held close to chest while speaking, ears alert, visible in side three-quarter so face/expression readable, not back-only. Turtle beside rabbit looks from rabbit toward king. King listens with tired but questioning raised brow, one hand on armrest, other slightly open at waist. Not a threatening villain. All three faces and full horns inside frame. No restraints, weapons, organs or injury. Medium-wide with clear relational spacing and action, no huge empty floor/ceiling. This single still must support both king asking and rabbit answering via later camera emphasis.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+        "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-18eca028-6010-41e3-85c8-15836a02e201.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S07-return-departure.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle, same identities as reference2, leaving the Korean underwater palace toward sea. Rear three-quarter view with their side faces still slightly visible. Turtle leads at right, long neck toward open doorway; rabbit follows at left with forepaw just forward and ears upright. Natural quadruped turtle and rabbit locomotion, no human walk. Teal wooden doorway and low threshold, underwater daylight beyond. No throne, king, courtiers, clothes, scrolls or escort guards. Clear gentle forward movement, medium-wide, stable coherent architecture and bodies for later video.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+        "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-259ec9bb-d9a3-411e-b22c-786a9d317e5d.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/S08-shore-separation.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. One original full-bleed 16:9 landscape animation keyframe for a Korean literature game, ages10–12. The FIRST reference defines the approved C art direction and dragon/turtle identity: crisp expressive economical tapered lines, broad clean cel-shaded forms, luminous aquamarine light, deep teal/navy palace timber, warm coral-red robe, pale sage-blue dragon skin, matte painted atmospheric background. No watercolor wash, dense hatching, noisy paper texture, photorealism, glossy3D or chibi. Match the C drawing language, not just its colors. Readable silhouettes and expressive restrained gestures, no moral good/evil caricatures. Exactly the requested characters; no extra limbs, floating hands, added clothing on animals or duplicate heads. Turtle is a softshell turtle with low leathery shell, long cream neck and slender tubular nose, never a domed tortoise or frog. Dragon King has white whiskers/beard, fully visible antler horns, dark gold-trim traditional crown, coral red robe. Rabbit when requested is the same slim grey-brown rabbit with cream chest, long pink-lined ears, dark eyes, no clothes, natural hind legs and forepaws. Faces and story action comfortably inside frame, no chopped ears/horns. No image text, UI, speech bubbles, panels, border, logo or watermark. Keep lower15 percent visually quiet for later separate captions.\nTHIRD-PERSON ORIGINAL-STORY RECAP. Exactly rabbit and turtle returning to the EXACT same rocky Korean seashore as reference2, same pine/rock positions, daylight and animal identities. DIFFERENT action: rabbit on dry land at left takes its first bounding step toward grass behind the rocks, looking back over shoulder briefly toward turtle, all four legs coherent and ears inside frame. Turtle remains right at waterline with neck extended toward rabbit, speaking with small open mouth, no tears or sinister smile. The space opening between them tells separation and different intentions, not a victory pose. No celebration symbols, no moral verdict, no wounds/death or extra animals. C clean cel-shaded painting, clear gesture.",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+        "output/assets/tokki-c-tone-2026-11-05/S03-shore-meeting.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-8c36fc94-b402-42d4-88a9-4f3cd2495acf.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_draft; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-c-tone-2026-11-05/P02-court.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "기존 C 시안 재사용, prompt_record 참조",
+      "references": [
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+      ],
+      "original_path": "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png",
+      "copyright": "AI 생성 삽화 및 참조 입력의 권리 확인은 생성 이력과 별도",
+      "license": "미확인: 도구 약관/참조 입력 증빙 별도 확인 필요",
+      "usage": "selected_existing_reference; C 톤 주요 장면 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-c-tone-2026-11-05/generation.json",
+        "output/assets/tokki-c-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-balanced-tone-2026-11-05/court-v1.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: illustration-story. Create ONE carefully balanced visual-direction sample for a Korean literary roleplaying game for ages10–12, full bleed landscape16:9.\nInput1 is the PRIMARY and dominant reference for the traditional picture-book watercolor medium, quiet color palette, character identities and composition. Input2 is ONLY a secondary guide to clear silhouettes and selective separation of broad light/shadow shapes. Do not adopt input2's animation rendering, glossy outlines, saturated cyan water, orange-red robe, glowing rim lights, anime faces or scale patterns.\nPreserve the exact first-person narrative moment of input1: viewer is the rabbit with NO visible player body, rabbit ears, paws, silhouette or shadow. Exactly two characters, Dragon King seated on carved throne center-right on its low stone dais, and long-neck olive-grey softshell turtle lower left glancing UP AT KING. King pale blue-green face, small dark/gold traditional crown, white beard and long whiskers, fully visible branching antler horns. Tired eyes and slightly drooped shoulders; leaning forward mid-sentence, one anatomically coherent clawed hand extended palm-up toward the viewer, other grounded on armrest. Turtle low soft leathery shell and slim tubular snout, cream throat, no human hand or clothes. Keep both familiar faces. Natural acting, not a posed group portrait.\nRestore the calm original book atmosphere: subtle transparent watercolor washes, muted weathered teal timber, soft grey-green water, restrained dusty terracotta robe, soft off-white screen with no warm yellow tint. Cool natural light with delicate contact shadows, no dramatic spotlight or bright cyan glow.\nIMPORTANT CONTROLLED SIMPLIFICATION: background beams and floor should be broad loose washes with a FEW fine structural contours, no hundreds of scratches, repeated grain or outlined floorboards. Skin and cloth have a few broad watercolor shadows, NOT individually outlined scales, wrinkles, fur or patterned textile. The faces, eyes, mouths and asking hand are the sharpest readable parts; use economical soft graphite/ink contours there, with lost-and-found edges elsewhere. Preserve just enough paper feel to look handmade, no uniform texture overlay. Sophisticated restrained traditional storybook illustration, no flat stock-vector style, no glossy digital 3D, no animation cel-shading, no aged parchment filter.\nSpatial layout remains coherent: throne ON low stone dais, single step IN FRONT, cream folding screen BEHIND, teal timber side framing, small underwater plants through left opening. Faces/hand comfortably inside frame, all antler tips with breathing margin; main action in top75percent. Lower quarter continues painted robe and floor. Integrated single painting with no white border, vignette, text, logos, interface or speech balloons. This is a quiet storybook with clear acting, not a more saturated game screenshot.",
+      "references": [
+        "output/assets/tokki-immersive-2026-11-05/court-v4.png",
+        "output/assets/tokki-tone-study-2026-11-05/C-cel-adventure.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-10305268-fbf4-40f9-86ea-c21aad69f52c.png",
+      "copyright": "AI 생성 삽화 및 참조 입력 권리 별도 확인 필요",
+      "license": "도구 약관/권리 증빙 미확인",
+      "usage": "비교 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-balanced-tone-2026-11-05/generation.json",
+        "output/assets/tokki-balanced-tone-2026-11-05/review.md"
+      ]
+    },
+    "output/assets/tokki-balanced-tone-2026-11-05/court-v2.png": {
+      "category": "ai_image",
+      "tool": "OpenAI built-in image_gen.imagegen",
+      "model": null,
+      "created_at": "2026-11-05",
+      "prompt": "Use case: lighting-weather. Refine ONLY selective value contrast and edge clarity of this exact watercolor illustration. Preserve composition, medium, subdued original palette, both character identities, poses, hand anatomy and architecture. The current image has a pale hazy veil over everything. Restore clarity WITHOUT boosting overall saturation: darken the king's eye pupils, upper eyelids, mouth interior and the few contour edges between fingers; strengthen the gentle form shadows under king's brow, jaw and extended wrist, and under turtle jaw. Deepen the shadowed teal timber just behind the characters a little so the faces separate. Keep cream screen pale, gentle transparent paint transitions, soft distant floor. Do NOT add dense fine linework, repeat grain or a texture filter. Do not apply uniform dark outlines. Do NOT turn into cel animation, bright cyan lighting or orange-red robe, no glossy look. Maintain calm teal/grey-green/dusty terracotta and soft graphite watercolor book feeling, simply with readable faces/hands. Same full bleed16:9, no text/UI/margins.",
+      "references": [
+        "output/assets/tokki-balanced-tone-2026-11-05/court-v1.png"
+      ],
+      "original_path": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a18808-43bf-7363-9995-2334dff6f892/exec-75fd4fab-dec0-463f-b639-50df84be9281.png",
+      "copyright": "AI 생성 삽화 및 참조 입력 권리 별도 확인 필요",
+      "license": "도구 약관/권리 증빙 미확인",
+      "usage": "비교 시안, 앱 미반영",
+      "evidence": [
+        "output/assets/tokki-balanced-tone-2026-11-05/generation.json",
+        "output/assets/tokki-balanced-tone-2026-11-05/review.md"
+      ]
+    }
+  }
+}
