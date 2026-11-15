@@ -5,6 +5,7 @@ export function retryComparisonFor(attempt, previous) {
       || JSON.stringify(attempt.checkpoint) !== JSON.stringify(previous.checkpoint)) return null;
 
   const before = previous.state.history, after = attempt.state.history;
+  if (Number.isInteger(attempt.retryFrom) && JSON.stringify(before.slice(0, attempt.retryFrom)) !== JSON.stringify(after.slice(0, attempt.retryFrom))) return null;
   for (let index = 0; index < Math.min(before.length, after.length); index++) {
     const left = before[index], right = after[index];
     const kind = left.action !== right.action ? 'meaning'

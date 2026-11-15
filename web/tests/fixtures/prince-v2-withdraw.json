@@ -1,0 +1,86 @@
+{
+  "edition": "prince-three-nights-prototype-v2",
+  "id": "original-v2",
+  "parentId": null,
+  "events": [
+    {
+      "type": "request",
+      "revision": 0
+    },
+    {
+      "type": "continue",
+      "revision": 1
+    },
+    {
+      "type": "continue",
+      "revision": 2
+    },
+    {
+      "type": "continue",
+      "revision": 3
+    },
+    {
+      "type": "request",
+      "revision": 4
+    },
+    {
+      "type": "continue",
+      "revision": 5
+    },
+    {
+      "type": "continue",
+      "revision": 6
+    },
+    {
+      "type": "maintain",
+      "revision": 7
+    },
+    {
+      "type": "write",
+      "revision": 8,
+      "value": "부탁을 거둘게."
+    },
+    {
+      "type": "change_choice",
+      "revision": 9
+    },
+    {
+      "type": "withdraw",
+      "revision": 10
+    }
+  ],
+  "state": {
+    "phase": "withdraw_response",
+    "night": 2,
+    "ruby": 0,
+    "eyes": 2,
+    "agreedNights": 2,
+    "currentTarget": "writer",
+    "history": [
+      {
+        "turnId": "night-1",
+        "night": 1,
+        "action": "D",
+        "target": "seamstress"
+      },
+      {
+        "turnId": "night-2",
+        "night": 2,
+        "action": "K",
+        "target": "writer"
+      }
+    ],
+    "deliveries": [
+      {
+        "turnId": "night-1",
+        "night": 1,
+        "gem": "ruby",
+        "recipient": "seamstress"
+      }
+    ],
+    "draft": "",
+    "closureAction": null,
+    "closureReason": null,
+    "revision": 11
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "storageKey": "iyagi-prince-three-nights-v1",
+  "sourceHashes": {
+    "web/experiments/prince-preview.js": "a872356597411320578a332d6929a414522f0f6287ec7ea0e653f402a56a9ea3",
+    "web/experiments/prince-first-request.js": "9e9410a3b89f70ccf9024bf4f99b02e8d9b332dd24ad1682e8ed385060ce2daa",
+    "web/experiments/prince-reading-settings.js": "28c4d27595eae29758957b37f2496bae850ad15787f333879f2a63542f26c083",
+    "web/experiments/prince-preview-state.js": "e57fa3f9e7ac93ebfdcd229b2a0c31065b1dc7bd30ab3519b28497b9cade2479",
+    "web/experiments/prince-entry-reading.js": "5686d82109d38ca7658b873fe91942ac10401ab232f95a072ebbfefcb2e3dbc0",
+    "web/experiments/prince-replay-comparison.js": "2dd796d57ceadcc97c3bb829443cf2c01befa121bfceda32154b784b1e3232e5",
+    "web/experiments/prince-preview-content.js": "c27dff6d78b63f585e841fc92673690c72a4a9fbca9ba03e922fb73b7b0dbe5b",
+    "web/experiments/prince-three-nights.js": "88e48573c8e0eadc5f733f4b2b280ac4c8c587df28b711ba9767870292f40e58",
+    "web/experiments/prince-records.js": "53bd4f70be50c28d27898f5b99dee26a4551ee413836121687c24142971ef360",
+    "web/experiments/prince-preview.css": "0929e05766c4d8e920a79754cccd0722975e9279c11d2d5adfc84e96ac25365d",
+    "web/experiments/prince-preview.html": "e3ccdd2fece65468321ad322b5db67e3f1160456a0756b508e7bf7a916a06ffc",
+    "web/dist/reading-support.js": "99ca302a83d705bf867f25de152d6a6c43a62ccde7c1ea5aa0f8d0dcb48ac8fb",
+    "web/dist/work-reading-route.js": "c16f72fee81baf4afbe6d8072ab6ebbdddf744886d9755d26f358c791a4b8c92",
+    "web/dist/work-synopsis.js": "27341265740b2fbbdeabf2b474a52305ef9c5ef29918bf6eed0fc43b02e2b747",
+    "web/dist/work-introduction-data.js": "f5f0bb462f609a7bc81e11475c33b71c32de787a9b82fcadb35b14303682a609",
+    "web/dist/work-introduction.css": "2360530ba23c34bec41e1e2c1b7828432016f21dd8f861a28052dd0ae670690e",
+    "web/dist/music-controller.js": "d77619988178a344119b7e341757d2048c86a4c6792e0e86539ba7d189c91e4f",
+    "web/dist/music-registry.js": "0f72c31c5c5294631adb4eddd32018799e292489b0db3ce45b06218a30d7b4b8",
+    "web/tools/build-three-nights.mjs": "c7622f9964c8b157d1f6b2b82ff93c55d05b6c78090ed9b0de676db08c950d64",
+    "output/development/numeric-game-review-2026-11-12/manuscript/dialogue-draft.json": "6d9fbea0c191ce71709766b4178d6aceb0a27958f1486f03fe6c056c694225b4",
+    "output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json": "a413ba3eda337f9d0d16c73a65bda6b7674ba84a78e78c14d162ba5e3bee5821"
+  },
+  "files": {
+    "index.html": "3aedf12861b1437cdab6fcdc46272471406c5167beb1038b043458e285bb4cca",
+    "prince-preview.js": "de728cd9e4fd63e0ced9e088b79bc2e09d71ed992a5d3fdfd340f63cf0a41a9e",
+    "prince-records.js": "c8506f798a60e5b5a081ae7992f796fd0548743a221f33bdf8a470c0bbe09269",
+    "prince-preview.css": "0929e05766c4d8e920a79754cccd0722975e9279c11d2d5adfc84e96ac25365d",
+    "dialogue-draft.json": "6d9fbea0c191ce71709766b4178d6aceb0a27958f1486f03fe6c056c694225b4",
+    "reading-pages.json": "a413ba3eda337f9d0d16c73a65bda6b7674ba84a78e78c14d162ba5e3bee5821"
+  },
+  "externalAssets": [
+    "../work-introduction.css",
+    "../assets/scenes/prince-ruby-away-v5.png",
+    "../assets/scenes/prince-ruby-returned-v5.png",
+    "../assets/scenes/prince-ruby-before-v5.png",
+    "../assets/scenes/prince-matchgirl-observation-v5.png",
+    "../assets/scenes/prince-window-observation-v3.png",
+    "../assets/scenes/prince-writer-observation-v1.png",
+    "../assets/scenes/prince-swallow-pov-v1.webp",
+    "../assets/music/prince-gymnopedie.mp3"
+  ],
+  "reviewStatus": "Build evidence only; literary approval and production entry are separate."
+}

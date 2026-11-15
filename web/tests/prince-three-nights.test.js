@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  createPrincePrototype, princePrototypeActions, advancePrincePrototype, restorePrincePrototype,
+  createPrincePrototype as createCurrentPrincePrototype, princePrototypeActions, advancePrincePrototype, restorePrincePrototype,
   retryPrinceSecondNight, princePrototypeView, createPrincePrototypeSession, princePrototypeStoragePrefix,
 } from '../experiments/prince-three-nights.js';
 
+const createPrincePrototype = (id, parent = null) => createCurrentPrincePrototype(id, parent, 'prince-three-nights-prototype-v3');
 const modelURL = new URL('../../output/development/numeric-game-review-2026-11-12/transition-r3/', import.meta.url);
 const expected = JSON.parse(fs.readFileSync(new URL('paths.json', modelURL))).paths;
 const model = JSON.parse(fs.readFileSync(new URL('model.json', modelURL)));
@@ -84,7 +85,7 @@ test('last-eye delivery changes vision and available closure actions in the same
   assert.equal(a.events.some(e => e.type === 'ask_leave_for_egypt'), false);
 });
 
-test('changing an uncommitted target or speech does not consume another night or retain discarded speech', () => {
+test('changing a target or withdrawing written speech preserves words without consuming another night', () => {
   let a = moves(firstDelivery(), 'request', 'continue', 'continue', 'withdraw', 'continue', 'continue');
   a = moves(a, 'target_writer', 'change_target');
   assert.equal(a.state.currentTarget, null);
@@ -92,11 +93,12 @@ test('changing an uncommitted target or speech does not consume another night or
   a = moves(a, 'target_matchgirl', 'request', 'continue', 'maintain');
   a = step(a, 'write', '내 눈의 보석을 아이에게 전해 주겠니?');
   assert.equal(restorePrincePrototype(JSON.parse(JSON.stringify(a))).state.draft, a.state.draft);
-  a = moves(a, 'change_choice', 'withdraw');
+  a = step(a, 'change_choice');
+  assert.equal(a.state.phase, 'withdraw_response');
   assert.equal(a.state.draft, '');
   assert.equal(a.state.agreedNights, 3);
   assert.equal(a.state.history.at(-1).target, 'matchgirl');
-  assert.equal(a.state.history.at(-1).authored, undefined);
+  assert.equal(a.state.history.at(-1).authored, '내 눈의 보석을 아이에게 전해 주겠니?');
 });
 
 test('retrying from the second night preserves the first delivery and leaves the completed original unchanged', () => {
@@ -168,4 +170,27 @@ test('wrong editions and corrupted states do not resume; invalid or stale action
   assert.equal(step(a, 'ask_city_report'), a);
   assert.equal(advancePrincePrototype(a, { type: 'request', revision: 0 }), a);
   assert.equal(restorePrincePrototype(null), null);
+});
+
+
+test('blank writing is not authored speech for delivery or withdrawal',()=>{
+ for(const action of ['confirm','change_choice']) {
+  let a=moves(firstDelivery(),'request','continue','continue','maintain');
+  a=step(a,'write','  \n  ');a=step(a,action);
+  if(action==='confirm')a=step(a,'continue');
+  assert.equal(a.state.history.at(-1).authored,undefined);
+  assert.deepEqual(restorePrincePrototype(a),a);
+ }
+});
+
+test('v2 records replay their original discarded-draft contract without migration',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const old=JSON.parse(await readFile(new URL('./fixtures/prince-v2-withdraw.json',import.meta.url)));
+ const before=JSON.stringify(old);
+ assert.deepEqual(restorePrincePrototype(old),old);
+ assert.equal(JSON.stringify(old),before);
+ assert.equal(old.state.history.at(-1).authored,undefined);
+ const next=step(old,'continue');
+ assert.equal(next.edition,'prince-three-nights-prototype-v2');
+ assert.deepEqual(restorePrincePrototype(next),next);
 });

@@ -66,7 +66,7 @@ for (const work of characterWorks) {
     const typed = speakAsCharacter(work, initial, choice.id, '<b>내 말</b>');
     assert.deepEqual(initial, snapshot);
     assert.equal(typed.state.last.text, speakAsCharacter(work, initial, choice.id).state.last.text);
-    const ui = new CharacterExperience(); ui.configure(work.episode); ui.attempt = typed; ui.page = 'play';
+    const ui = new CharacterExperience(); ui.configure(work); ui.attempt = typed; ui.page = 'play';
     assert.match(ui.view(), /&lt;b&gt;내 말&lt;\/b&gt;/);
     assert(!ui.view().includes('<b>내 말</b>'));
     assert.match(ui.view(), /이야기에 전한 뜻/);
@@ -123,7 +123,7 @@ test('the minister’s earlier praise or promise changes the report response wit
 
 test('later canonical events remain opt-in and never become fabricated results of this encounter', () => {
   for (const id of ['everlasting-shirt-v1', 'emperor-clothes-v1', 'happy-prince-v1']) {
-    const work = characterWorkFor(id), ui = new CharacterExperience(); ui.configure(id);
+    const work = characterWorkFor(id), ui = new CharacterExperience(); ui.configure(work);
     ui.attempt = paths(work)[0]; ui.page = 'finish'; ui.topic = 2;
     assert.match(ui.view(), /원작의 다른 대목도 읽기/);
     assert.match(ui.view(), /다음 날|체험보다 뒤/);
@@ -141,14 +141,14 @@ test('only the immediate retry at the same checkpoint yields its first changed e
   assert.equal(retryComparisonFor(complete(work, ['g-hard', 'g-hear', 'g-quiet']), first), null);
   const identical = complete(work, ['g-name', 'g-why', 'g-quiet'], retryCharacter(work, first));
   assert.equal(retryComparisonFor(identical, first), null);
-  const ui = new CharacterExperience(); ui.configure(work.episode); ui.attempt = second; ui.completed = [{ attempt: first, responses: {} }]; ui.page = 'finish';
+  const ui = new CharacterExperience(); ui.configure(work); ui.attempt = second; ui.completed = [{ attempt: first, responses: {} }]; ui.page = 'finish';
   assert.match(ui.view(), /앞서 한 말과 비교하기/);
   ui.configure('unknown'); assert(!ui.view().includes('gildong-conversation-v1'));
 });
 
 
 test('rereading controls and first-person staging stay clear across branches', () => {
-  const work = characterWorkFor('honggildong-v3'), ui = new CharacterExperience(); ui.configure(work.episode);
+  const work = characterWorkFor('honggildong-v3'), ui = new CharacterExperience(); ui.configure(work);
   ui.attempt = complete(work, ['g-name', 'g-mother', 'g-share']); ui.page = 'ending';
   assert.match(ui.view(), /같은 밤 · 어머니 방/);
   assert(!ui.view().includes('아버지 앞에서 삼켰던'));

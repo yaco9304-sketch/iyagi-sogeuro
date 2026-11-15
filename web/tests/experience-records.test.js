@@ -30,7 +30,7 @@ function say(work, attempt, ids) {
 }
 function gildongExperience(storage) {
   const store = new ExperienceRecords(storage), experience = new CharacterExperience(store);
-  experience.configure('honggildong-v3'); experience.enter();
+  experience.configure(gildong); experience.enter();
   return { store, experience };
 }
 
@@ -113,7 +113,7 @@ test('retry parent, reflections and finish with an empty thought are kept; finis
 test('deleting a retry parent keeps the child and clears its parent link; other records stay', () => {
   const storage = new MemoryStorage();
   const store = new ExperienceRecords(storage), experience = new CharacterExperience(store);
-  experience.configure('honggildong-v3');
+  experience.configure(gildong);
   const parent = say(gildong, experience.attempt, ['g-name', 'g-why', 'g-quiet']);
   experience.attempt = parent; experience.page = 'finish'; store.put(experience.record('retried'));
   const child = say(gildong, retryCharacter(gildong, parent), ['g-hard', 'g-mother', 'g-outside']);
@@ -171,7 +171,7 @@ test('corrupt storage keeps a recovery copy and valid records; unsupported versi
   const future = JSON.stringify({ version: 2, records: [{ anything: true }] });
   const newer = new MemoryStorage({ [experienceStorageKey]: future });
   const blocked = new ExperienceRecords(newer), experience = new CharacterExperience(blocked);
-  experience.configure('honggildong-v3'); experience.enter();
+  experience.configure(gildong); experience.enter();
   experience.attempt = say(gildong, experience.attempt, ['g-name']); experience.page = 'play'; experience.persist();
   assert.equal(blocked.mode, 'unsupported');
   assert.equal(newer.getItem(experienceStorageKey), future);
@@ -230,7 +230,7 @@ test('a denied write during constructor recovery reports failed, keeps both copi
   assert.deepEqual(recoveryCopies(storage), [raw]);
   assert.deepEqual(store.records.map(item => item.id), [id], 'readable records stay usable in memory');
   const experience = new CharacterExperience(store);
-  experience.configure('honggildong-v3'); experience.enter();
+  experience.configure(gildong); experience.enter();
   assert.match(experience.view(), /data-experience-entry="choose"/);
   assert.match(experience.view(), /data-experience-save="failed"/);
   assert.match(experience.view(), /data-record-action="download-text"/);
@@ -260,7 +260,7 @@ test('constructor recovery reports failed when the write cannot be read back, an
   assert.equal(store.mode, 'failed'); assert.equal(store.saved, false);
   assert.deepEqual(recoveryCopies(unreadable), [raw], 'the primary may be replaced, so the copy holds the original');
   const experience = new CharacterExperience(store);
-  experience.configure('honggildong-v3'); experience.enter();
+  experience.configure(gildong); experience.enter();
   experience.recordAction('start-new', noop, fakeContainer);
   experience.page = 'play'; experience.selected = 'g-name'; experience.editing = true; experience.draft = '읽어 보지 못한 문장';
   experience.persist();
@@ -299,7 +299,7 @@ test('only a kept copy stops a repeat: a changed original is copied and a failed
 });
 
 function validRecord(id = 'r1', extra = {}) {
-  const experience = new CharacterExperience(); experience.configure('honggildong-v3');
+  const experience = new CharacterExperience(); experience.configure(gildong);
   return { ...experience.record('active'), id, attempt: { ...experience.attempt, id }, ...extra };
 }
 
@@ -366,7 +366,7 @@ test('tokki records replay foyer, court and retry chains and restore reflections
 
 test('unsaved in-progress drafts are part of the text copy, and leave it once spoken', () => {
   const store = new ExperienceRecords(null), experience = new CharacterExperience(store);
-  experience.configure('honggildong-v3'); experience.enter();
+  experience.configure(gildong); experience.enter();
   experience.page = 'play'; experience.selected = 'g-name'; experience.editing = true; experience.draft = '아직 말하지 않은 초안';
   experience.persist();
   assert.equal(store.mode, 'failed');

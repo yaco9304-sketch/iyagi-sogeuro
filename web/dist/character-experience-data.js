@@ -1,3 +1,4 @@
+import { createGildongLinkedScenes, createGildongLinkedScenesV2 } from './gildong-linked-scenes.js';
 import { turtleReadingEdition, kingReadingEdition } from './palace-reading-depth.js';
 import { roleWorks } from './role-experience-data.js';
 import { roleDepthWorks } from './role-depth-data.js';
@@ -301,6 +302,10 @@ export const characterWorks = [
   },
 ];
 
+export const gildongConversationV3 = characterWorks.find(work => work.role === 'gildong');
+export const gildongLinkedScenesV1 = createGildongLinkedScenes(gildongConversationV3, roleWorks.find(work => work.role === 'mother').readings[0]);
+export const gildongLinkedScenesV2 = createGildongLinkedScenesV2(gildongLinkedScenesV1);
+
 // New prince activities and classes read v3. The v2 object stays in characterWorks for the classes it pinned.
 const princeConversationV2 = characterWorks.find(work => work.role === 'prince-statue');
 export const princeConversationV3 = { ...princeConversationV2, version: 'prince-conversation-v3', readings: [princeReading, princeReturnReading, princeFinalReading] };
@@ -316,6 +321,6 @@ export const turtlePerspectiveV2 = turtleReadingEdition(turtlePerspectiveV1);
 export const kingPerspectiveV1 = roleWorks.find(work => work.role === 'king');
 export const kingPerspectiveV2 = kingReadingEdition(kingPerspectiveV1, palaceRoleWorks.find(work => work.role === 'minister'));
 // Older solo editions that still resume where they were left. Any other older edition stays read-only.
-export const resumableCharacterEditions = [princeConversationV2, ministerConversationV2, ministerConversationV3, changnamConversationV2, teacherPerspectiveV1, turtlePerspectiveV1, kingPerspectiveV1];
+export const resumableCharacterEditions = [gildongConversationV3,gildongLinkedScenesV1,princeConversationV2, ministerConversationV2, ministerConversationV3, changnamConversationV2, teacherPerspectiveV1, turtlePerspectiveV1, kingPerspectiveV1];
 
-export const characterWorkFor = (episodeId, role) => (role ? [princeConversationV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2, turtlePerspectiveV2, kingPerspectiveV2, ...characterWorks, ...groundedWorks, ...sharedRoleGroundedWorks, ...roleDepthWorks, ...roleWorks, ...palaceRoleWorks, seamstressWork, shirtFriendWork] : characterWorks).find(work => work.episode === episodeId && (!role || work.role === role));
+export const characterWorkFor = (episodeId, role) => (role ? [gildongLinkedScenesV2, princeConversationV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2, turtlePerspectiveV2, kingPerspectiveV2, ...characterWorks, ...groundedWorks, ...sharedRoleGroundedWorks, ...roleDepthWorks, ...roleWorks, ...palaceRoleWorks, seamstressWork, shirtFriendWork] : characterWorks).find(work => work.episode === episodeId && (!role || work.role === role));

@@ -1,13 +1,16 @@
+import { experienceComparisonRoute, experienceComparisonIds, experienceComparisonHref, experienceComparisonMarkup, perspectiveComparisonEntry } from './experience-comparison.js';
 import { rolePaths } from './role-paths.js';
 import { openPerspectiveReading } from './perspective-reading.js';
 import { ClassReadingWriting } from './class-reading-writing.js';
 import { mountConversationStage } from './conversation-stage.js';
 import { mountReflectionStage } from './reflection-stage.js';
 import { roleActivityInfo } from './role-activity-info.js';
+import { soloRoleBriefing } from './solo-role-briefing.js';
 import { friendHostRecoveryVersion, normalizeHostKey } from './friend-host-key.js';
 import { ClassroomDialogue } from './classroom-dialogue.js';
 import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.js';
 import { recapMarkup, mountRecap } from './tokki-recap.js';
+import { introductionMarkup, mountIntroduction, openSynopsis } from './work-introduction.js';
 import { TokkiExperience } from './tokki-experience.js';
 import { sharedExperienceRecords, recordViewMarkup, downloadRecordText, statusLabel, saveStatusMarkup, safeLocalStorage } from './experience-records.js';
 const experienceRecords = sharedExperienceRecords();
@@ -25,6 +28,9 @@ let experienceDeleteFailed = false;
 const experienceRestorable = record => record.kind === 'classroom-dialogue' ? dialogueRecordCurrent(record) : record.kind === 'tokki-experience' ? tokkiExperience.restorable(record) : characterRecordRestorable(record);
 const characterRoute = '#character-experience:';
 const characterTarget = hash => hash.slice(characterRoute.length).split('/');
+const princeThreeNights = './prince-three-nights/index.html';
+const isPrince = (id, role) => id === 'happy-prince-v1' && role === 'prince-statue';
+import { princeRecordSummary } from './prince-three-nights/prince-records.js';
 const characterLink = (id, role) => characterRoute + id + (characterWorkFor(id)?.role === role ? '' : '/' + role);
 import { ReadingRoom } from './reading-room.js';
 import { isReadingActivity } from './reading-activity.js';
@@ -51,7 +57,8 @@ import { applyPresentation, bookSpread } from './book-presentation.js';
 import { sceneArtAt, sceneArtFor } from './scene-art.js';
 import { BookSelection, shelfArtAttribute, bindingAttribute, bindingTitle, shelfNeighbours } from './book-selection.js';
 const books = new BookSelection();
-let tokkiEntry = 'recap';
+let bookEntry = 'intro';
+let introductionCleanup = null;
 let bookBackAt = -Infinity;
 let shelfRecap = null;
 
@@ -85,6 +92,7 @@ let lastRoomPageKey = '';
 let lastRoomRound = null;
 let pendingRoomFocus = null;
 let lastDialogueDetailsPage = '';
+let lastComparisonDetailsHash = '';
 let lastRoomEditorContext = '';
 const roomEditorContext = () => JSON.stringify([room.connected, room.error, room.storageWarning, room.busy, Boolean(room.pending), room.snapshot?.phase, room.snapshot?.stage, room.snapshot?.paused, room.snapshot?.players.map(player => [player.id, player.connected])]);
 const roomPageKey = () => room.snapshot ? `${room.snapshot.code}-${room.snapshot.round}-${room.snapshot.phase}-${room.snapshot.stage}-${room.snapshot.beat}-${room.snapshot.current?.page}-${room.snapshot.current?.acknowledged?.done}-${room.snapshot.attempt?.stage}-${room.snapshot.attempt?.actions.length}` : '';
@@ -226,7 +234,7 @@ function refreshDiscussionSaveStatus() {
   if (!memo.disabled && attempt?.activityVersion) {
     document.querySelector('#memo-status').textContent = discussionLog.dirty || discussionLog.blocked || discussionLog.preserve
       ? discussionLog.warning || '보관하지 못했어요. 새로고침 전에 메모를 따로 옮겨 주세요.'
-      : `${roleById(attempt.role, attempt).name} · 나만 보는 메모예요. 이 기기에 남아요.`;
+      : `${roleById(attempt.role, attempt).name} · 이 기기의 브라우저에만 남는 메모예요. 서버로 자동 전송하지 않아요.`;
   }
   if (editing && editor.isConnected) { container.scrollTop += editor.getBoundingClientRect().top - editorTop; revealInPane(appeared, editor); }
 }
@@ -234,7 +242,7 @@ function refreshDiscussionSaveStatus() {
 function refreshOwnSaveStatus() {
   if (!active() || !episodeFor(active()).readingSupport || location.hash !== '#story') return;
   const status = container.querySelector('#reflection-save-status');
-  if (status) status.textContent = storageBlocked ? '보관하지 못했어요. 새로고침 전에 글을 따로 옮겨 주세요.' : active().reflection ? '이 기기에 남겼어요. 나만 볼 수 있어요.' : '';
+  if (status) status.textContent = storageBlocked ? '보관하지 못했어요. 새로고침 전에 글을 따로 옮겨 주세요.' : active().reflection ? '이 기기의 브라우저에 남겼어요. 다른 기기로 자동 전송되지 않아요.' : '';
   if (storageBlocked && status && !container.querySelector('[data-action="retry-own-save"]')) status.insertAdjacentHTML('afterend', button('retry-own-save', '다시 보관하기', 'quiet'));
 }
 
@@ -269,9 +277,10 @@ function roleCards() {
   const available = plan ? episode.roles.filter(r => r.id === plan.main || plan.contrast.includes(r.id)) : episode.roles;
   if (!available.some(r => r.id === chosenRole)) chosenRole = available[0].id;
   const role = roleById(chosenRole);
+  const briefing = !pendingParent && soloRoleBriefing(episode.id, role.id);
   const option = item => `<label class="role-option"><input type="radio" name="role" value="${item.id}" ${item.id === chosenRole ? 'checked' : ''}><span class="portrait-stamp" data-portrait="${item.id}" aria-hidden="true">${item.name[0]}</span><span class="choice-title">${item.name}</span></label>`;
-  const choices = plan ? `<div class="role-main-block"><p class="role-main-label">먼저 ${escape(available.find(r=>r.id===plan.main).name)}의 자리에서</p><div class="role-options role-main">${option(available.find(r=>r.id===plan.main))}</div></div><details class="role-alternatives" ${chosenRole !== plan.main ? 'open' : ''}><summary>같은 일을 다른 인물로 체험하기</summary><div class="role-options role-contrasts">${available.filter(r=>r.id!==plan.main).map(option).join('')}</div></details>` : `<div class="role-options">${available.map(option).join('')}</div>`;
-  return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend>${choices}</fieldset><section class="role-detail" aria-label="인물의 처지"><p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p><p class="small-note" data-role-format>${escape(roleActivityInfo(episode.id, role.id).label)}</p></section>${plan ? `<details class="role-source-perspectives"><summary>다른 인물은 원작에서 읽기</summary>${plan.reading.map(id=>button('perspective-reading',escape(roleById(id).name),'quiet',`data-role="${id}" data-episode="${episode.id}" aria-haspopup="dialog"`)).join('')}</details>` : ''}`;
+  const choices = plan ? `<div class="role-main-block"><p class="role-main-label">먼저 ${escape(available.find(r=>r.id===plan.main).name)}의 자리에서</p><div class="role-options role-main">${option(available.find(r=>r.id===plan.main))}</div></div><details class="role-alternatives" ${chosenRole !== plan.main ? 'open' : ''}><summary>다른 인물의 자리에서 체험하기</summary><div class="role-options role-contrasts">${available.filter(r=>r.id!==plan.main).map(option).join('')}</div></details>` : `<div class="role-options">${available.map(option).join('')}</div>`;
+  return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend>${choices}</fieldset><section class="role-detail" aria-label="인물의 처지">${briefing ? `<h2 class="role-briefing-title">지금, 나 · ${escape(briefing.name)}</h2>${briefing.lines.map(line => `<p>${escape(line)}</p>`).join('')}` : `<p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p>`}<p class="small-note" data-role-format>${briefing ? '체험을 시작할 때의 상황 · 제작진 안내' : escape(roleActivityInfo(episode.id, role.id).label)}</p></section>${plan ? `<details class="role-source-perspectives"><summary>다른 인물은 원작에서 읽기</summary>${plan.reading.map(id=>button('perspective-reading',escape(roleById(id).name),'quiet',`data-role="${id}" data-episode="${episode.id}" aria-haspopup="dialog"`)).join('')}</details>` : ''}`;
 }
 
 function perspectiveAfter(episodeId, currentRole) {
@@ -289,17 +298,18 @@ function preparation() {
   const cards = roleCards();
   const roleName = roleById(chosenRole).name;
   const particle = (roleName.charCodeAt(roleName.length - 1) - 0xAC00) % 28 ? '이' : '가';
-  const recapEntry = episode.id === defaultEpisode.id && tokkiEntry === 'recap' && !parent;
-  const content = recapEntry ? recapMarkup(true) : `<p class="chapter-eyebrow">${episode.title}</p><header class="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabindex="-1">${parent ? `지난번에는 ${parentName}${(parentName.charCodeAt(parentName.length - 1) - 0xAC00) % 28 ? '이었어요' : '였어요'}` : '누가 되어 볼까요?'}</h1></header>
-    ${cards}<div class="chapter-actions" data-ui-layer="start">${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}${button('start-solo', `${roleName}${particle} 되어 시작`)}${parent ? button('cancel-retry', '취소', 'quiet') : ''}</div>${episode.id === 'happy-prince-v1' ? '<a class="reader-preview-link" href="#reading-preview">제비로 길게 읽기 · 시안</a>' : ''}`;
+  const introEntry = bookEntry === 'intro' && !parent;
+  const recapEntry = episode.id === defaultEpisode.id && bookEntry === 'recap' && !parent;
+  const content = introEntry ? introductionMarkup(episode.id) : recapEntry ? recapMarkup(true) : `<p class="chapter-eyebrow">${episode.title}</p><header class="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabindex="-1">${parent ? `지난번에는 ${parentName}${(parentName.charCodeAt(parentName.length - 1) - 0xAC00) % 28 ? '이었어요' : '였어요'}` : '누가 되어 볼까요?'}</h1></header>
+    ${cards}<div class="chapter-actions" data-ui-layer="start">${button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"')}${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}${button('start-solo', `${roleName}${particle} 되어 시작`)}${parent ? button('cancel-retry', '취소', 'quiet') : ''}</div>${episode.id === 'happy-prince-v1' ? '<a class="reader-preview-link" href="#reading-preview">제비로 길게 읽기</a>' : ''}`;
   const resume = current ? `<aside class="resume-card">${current.stage === 'finish' ? button('read-record', `${episodeFor(current).title} · 지난 기록 보기`, 'quiet', `data-id="${escape(current.id)}"`) : button('resume', `${episodeFor(current).title} · 지난 이야기 이어하기`, 'quiet')}</aside>` : '';
-  return books.markup(episodes, content, resume, { roleDialog: !recapEntry });
+  return books.markup(episodes, content, resume, { roleDialog: !recapEntry && !introEntry });
 }
 
 function groupEntry() {
   if (room.session) {
     const leaveBlocked = (room.snapshot?.classroom && room.snapshot.phase === 'playing') || room.busy || (!hostAway() && (room.pending || (!room.snapshot && !room.unavailable)));
-    return `${title('멀티플레이', '참가한 방이 있어요')}<p class="room-code">${escape(room.session.code)}</p>${roomFeedback()}<div class="chapter-actions">${button('return-room', '방으로 돌아가기')}${button('leave-room', '방 나가기', 'quiet', leaveBlocked ? 'disabled' : '')}</div>${leaveBlocked ? `<p class="small-note">${room.snapshot?.classroom && room.snapshot.phase === 'playing' ? '수업이 끝나면 방에서 나갈 수 있어요.' : room.pending ? '선택을 다시 전한 뒤 나갈 수 있어요.' : '방에 연결한 뒤 나갈 수 있어요.'}</p>` : ''}`;
+    return `${title('함께 하기', '참가한 방이 있어요')}<p class="room-code">${escape(room.session.code)}</p>${roomFeedback()}<div class="chapter-actions">${button('return-room', '방으로 돌아가기')}${button('leave-room', '방 나가기', 'quiet', leaveBlocked ? 'disabled' : '')}</div>${leaveBlocked ? `<p class="small-note">${room.snapshot?.classroom && room.snapshot.phase === 'playing' ? '수업이 끝나면 방에서 나갈 수 있어요.' : room.pending ? '선택을 다시 전한 뒤 나갈 수 있어요.' : '방에 연결한 뒤 나갈 수 있어요.'}</p>` : ''}`;
   }
   const pending = room.pending?.kind === 'entry' ? room.pending : null;
   const dialogOpen = location.hash === '#group' && entryMode === 'create' && roomDialogWork;
@@ -405,7 +415,7 @@ function saveRoomRecords() {
 function roomView() {
   const state = room.snapshot;
   if (!room.session) return groupEntry();
-  if (!state) return `${title('멀티플레이', '방을 불러오고 있어요')}${roomFeedback()}${button('retry-room', '다시 연결', 'secondary')}`;
+  if (!state) return `${title('함께 하기', '방을 불러오고 있어요')}${roomFeedback()}${button('retry-room', '다시 연결', 'secondary')}`;
   if (state.contentChanged) return `${title('모둠 활동', '작품 자료가 바뀌었어요')}<p>진행자에게 알려 주세요.</p>${button('forget-room', '다른 방으로')}`;
   if (isDialogueActivity(state)) return classroomDialogue.view(roomFeedback());
   if (isReadingActivity(state)) return readingRoom.view(roomFeedback());
@@ -418,7 +428,7 @@ function roomView() {
   const me = state.players.find(player => player.id === state.me);
   const disabled = room.busy || !room.connected || room.pending;
   const feedback = roomFeedback();
-  if (state.phase === 'closed') return `${title('멀티플레이', '방이 끝났어요')}<p>내 기록은 이 기기에 남아요.</p>${button('forget-room', '방 선택')}`;
+  if (state.phase === 'closed') return `${title('함께 하기', '방이 끝났어요')}<p>내 기록은 이 기기에 남아요.</p>${button('forget-room', '방 선택')}`;
   if (state.phase === 'lobby') {
     return `${title(`방 코드 <strong class="room-code-inline">${state.code}</strong>`, state.rounds?.length ? '다시 준비해요' : '인물을 골라요')}${feedback}${state.rounds?.at(-1)?.roles[state.me] && me?.role ? `<p class="role-transition">${state.rounds.at(-1).roles[state.me] === me.role ? `이번에도 ${roleById(me.role).name}` : `지난번 ${roleById(state.rounds.at(-1).roles[state.me]).name} → 이번 ${roleById(me.role).name}`}</p>` : ''}
       <div class="lobby-list">${episode.roles.map(role => {
@@ -640,6 +650,8 @@ function experienceCard(record, list) {
 }
 
 function records() {
+  const prince = princeRecordSummary(safeLocalStorage());
+  const princeRecords = prince ? `<p><a class="reader-preview-link" href="${princeThreeNights}#records">왕자의 세 밤 · ${prince.unreadable ? '저장 상태 확인' : `${prince.count}개 체험 기록`}</a></p>` : '';
   // Dialogue experience records (newest first) join the same list ahead of the earlier records.
   const experiences = [...experienceRecords.list(), ...classroomDialogue.store.list()].sort((a,b) => b.updatedAt - a.updatedAt);
   const attempts = [...experiences, ...allAttempts().reverse()];
@@ -647,8 +659,8 @@ function records() {
   const attempt = attempts[recordIndex];
   const deleted = experienceDeleted ? '<p role="status" data-record-deleted>이 기기에서 지웠어요.</p>' : '';
   experienceDeleted = false;
-  if (attempt && experiences.includes(attempt)) return `${title('이 기기의 기록', '내 기록')}${deleted}${saveStatusMarkup(experienceRecords, { download: false })}<a class="reader-preview-link" href="#reading-records">행복한 왕자 심화 읽기 기록</a>${experienceCard(attempt, experiences)}<nav class="page-turns" aria-label="기록 넘기기">${button('newer-record', '← 앞 기록', 'quiet', recordIndex ? '' : 'disabled')}${button('older-record', '다음 기록 →', 'quiet', recordIndex < attempts.length - 1 ? '' : 'disabled')}</nav>${button('solo', '이야기 시작', 'secondary')}`;
-  return `${title('이 기기의 기록', '내 기록')}${deleted}${saveStatusMarkup(experienceRecords, { download: false })}<a class="reader-preview-link" href="#reading-records">행복한 왕자 심화 읽기 기록</a>${attempt ? `<section class="reading-card record-item"><p class="chapter-eyebrow">${attempt.activityVersion ? '모둠 토의' : '이야기 체험'} · 시도 ${sameKind(attempt).findIndex(item => item.id === attempt.id) + 1} / ${sameKind(attempt).length}</p><p>${episodeFor(attempt).title}</p><h2>${attempt.mode === 'preview' ? '한 기기 미리보기' : roleById(attempt.role, attempt).name}</h2><p>${attempt.stage === 'finish' ? '마침' : attempt.discussion?.aborted ? '미완료' : '진행 중'}${attempt.discussion?.aborted ? ' · 라운드 중단' : ''} · 행동 ${attempt.actions.length}개</p>${button('read-record', '펼쳐 보기', 'primary', `data-id="${escape(attempt.id)}"`)}</section><nav class="page-turns" aria-label="기록 넘기기">${button('newer-record', '← 앞 기록', 'quiet', recordIndex ? '' : 'disabled')}${button('older-record', '다음 기록 →', 'quiet', recordIndex < attempts.length - 1 ? '' : 'disabled')}</nav>` : '<p>아직 기록이 없어요.</p>'}${button('solo', '이야기 시작', 'secondary')}`;
+  if (attempt && experiences.includes(attempt)) return `${title('이 기기의 기록', '내 기록')}${deleted}${saveStatusMarkup(experienceRecords, { download: false })}${princeRecords}<p><a class="reader-preview-link" href="#reading-records">행복한 왕자 심화 읽기 기록</a></p>${experienceCard(attempt, experiences)}<nav class="page-turns" aria-label="기록 넘기기">${button('newer-record', '← 앞 기록', 'quiet', recordIndex ? '' : 'disabled')}${button('older-record', '다음 기록 →', 'quiet', recordIndex < attempts.length - 1 ? '' : 'disabled')}</nav>${button('solo', '이야기 시작', 'secondary')}`;
+  return `${title('이 기기의 기록', '내 기록')}${deleted}${saveStatusMarkup(experienceRecords, { download: false })}${princeRecords}<p><a class="reader-preview-link" href="#reading-records">행복한 왕자 심화 읽기 기록</a></p>${attempt ? `<section class="reading-card record-item"><p class="chapter-eyebrow">${attempt.activityVersion ? '모둠 토의' : '이야기 체험'} · 시도 ${sameKind(attempt).findIndex(item => item.id === attempt.id) + 1} / ${sameKind(attempt).length}</p><p>${episodeFor(attempt).title}</p><h2>${attempt.mode === 'preview' ? '한 기기 미리보기' : roleById(attempt.role, attempt).name}</h2><p>${attempt.stage === 'finish' ? '마침' : attempt.discussion?.aborted ? '미완료' : '진행 중'}${attempt.discussion?.aborted ? ' · 라운드 중단' : ''} · 행동 ${attempt.actions.length}개</p>${button('read-record', '펼쳐 보기', 'primary', `data-id="${escape(attempt.id)}"`)}</section><nav class="page-turns" aria-label="기록 넘기기">${button('newer-record', '← 앞 기록', 'quiet', recordIndex ? '' : 'disabled')}${button('older-record', '다음 기록 →', 'quiet', recordIndex < attempts.length - 1 ? '' : 'disabled')}</nav>` : prince ? '' : '<p>아직 기록이 없어요.</p>'}${button('solo', '이야기 시작', 'secondary')}`;
 }
 
 function refreshTools() {
@@ -668,7 +680,7 @@ function refreshTools() {
   if (document.activeElement !== memo) memo.value = attempt?.memo || '';
   const beforeFirst = location.hash === '#room' && room.snapshot?.activityVersion && room.snapshot.phase === 'playing' && !attempt;
   memo.placeholder = beforeFirst ? '첫 선택을 전하면 메모할 수 있어요.' : '체험을 시작하면 메모할 수 있어요.';
-  document.querySelector('#memo-status').textContent = viewingRecord ? '지난 메모예요. 여기서는 바꿀 수 없어요.' : attempt && ['#story', '#room'].includes(location.hash) ? `${roleById(attempt.role, attempt).name} · 나만 보는 메모예요. 이 기기에 남아요.` : beforeFirst ? '첫 선택을 전하면 메모할 수 있어요.' : '이야기를 시작하면 메모할 수 있어요.';
+  document.querySelector('#memo-status').textContent = viewingRecord ? '지난 메모예요. 여기서는 바꿀 수 없어요.' : attempt && ['#story', '#room'].includes(location.hash) ? `${roleById(attempt.role, attempt).name} · 이 기기의 브라우저에만 남는 메모예요. 서버로 자동 전송하지 않아요.` : beforeFirst ? '첫 선택을 전하면 메모할 수 있어요.' : '이야기를 시작하면 메모할 수 있어요.';
   refreshDiscussionSaveStatus();
 }
 
@@ -689,6 +701,10 @@ function viewEpisode() {
     return characterWorkFor(id, role) ? getEpisode(id) : defaultEpisode;
   }
   if (hash === '#reading-preview' || hash === '#reading-records') return getEpisode('happy-prince-v1');
+  if (hash.startsWith(experienceComparisonRoute)) {
+    const record = experienceRecords.get(experienceComparisonIds(hash)[0]);
+    return record ? getEpisode(record.work) || defaultEpisode : defaultEpisode;
+  }
   if (hash.startsWith(experienceRecordRoute)) {
     const record = experienceById(hash.slice(experienceRecordRoute.length));
     return ['character-experience', 'classroom-dialogue'].includes(record?.kind) ? getEpisode(record.work) || defaultEpisode : defaultEpisode;
@@ -734,12 +750,13 @@ function render({ focus = true } = {}) {
   const finishVisible = finishBox && finishBox.bottom > Math.max(0, paneBox.top) && finishBox.top < Math.min(innerHeight, paneBox.bottom);
   books.beforeRender();
   shelfRecap?.cleanup(); shelfRecap = null;
+  introductionCleanup?.(); introductionCleanup = null;
   discussionLog.retry();
   const previousFocus = captureFocus() || pendingRoomFocus;
   const previousDialog = container.querySelector('#room-create-dialog');
   const dialogScroll = previousDialog?.scrollTop || 0;
   const previousScroll = { x: window.scrollX, y: window.scrollY, top: container.scrollTop, left: container.scrollLeft };
-  const openedDetails = new Set([...container.querySelectorAll('details[open]')].map(item => item.className || item.querySelector('summary')?.textContent));
+  const openedDetails = new Set([...container.querySelectorAll('details[open]')].map(item => item.dataset.perspectiveDetail || item.className || item.querySelector('summary')?.textContent));
   selected = '';
   const wasStory = !container.hidden;
   const hash = location.hash;
@@ -752,7 +769,12 @@ function render({ focus = true } = {}) {
   const isPalaceExperience = hash === '#tokki-experience';
   const isCharacterExperience = hash.startsWith(characterRoute);
   if (isCharacterExperience) characterExperience.configure(...characterTarget(hash));
-  if (isCharacterExperience && !characterExperience.entered) characterExperience.enter();
+  if (isCharacterExperience && !characterExperience.entered) {
+    const requestedResume = Boolean(characterExperience.resumeId);
+    if (isPrince(characterExperience.work?.episode, characterExperience.work?.role) && !characterExperience.resumeId && princeRecordSummary(safeLocalStorage())) { location.assign(princeThreeNights); return; }
+    characterExperience.enter();
+    if (!requestedResume && isPrince(characterExperience.work?.episode, characterExperience.work?.role) && !characterExperience.entry) { location.assign(princeThreeNights); return; }
+  }
   if (isPalaceExperience && !tokkiExperience.entered) tokkiExperience.enter();
   const isDialogueExperience = isPalaceExperience || isCharacterExperience || isDialogueClass;
   container.classList.toggle('tokki-experience', isDialogueExperience);
@@ -767,6 +789,8 @@ function render({ focus = true } = {}) {
   applyPresentation(document.body, episode.presentation);
   const musicContext = isLanding ? 'landing' : ['#group', '#room', '#lobby'].includes(hash) ? 'group' : 'solo';
   document.body.dataset.bgmDiscussion = hash === '#room' && room.session && !room.snapshot ? 'unknown' : String(hash === '#room' && ['discuss', 'compare'].includes(room.snapshot?.stage));
+  const musicWork = isLanding || ['#group', '#lobby', '#records', '#reading-records'].includes(hash) || (hash === '#solo' && books.phase === 'pick') || (hash === '#room' && !room.snapshot) ? '' : episode.id;
+  if (document.body.dataset.bgmWork !== musicWork) document.body.dataset.bgmWork = musicWork;
   if (document.body.dataset.bgmContext !== musicContext) document.body.dataset.bgmContext = musicContext;
   document.querySelector('.skip-link').href = isLanding ? '#play-modes' : '#chapter-title';
   document.querySelector('.skip-link').textContent = isLanding ? '이야기 시작 메뉴로 이동' : '현재 이야기 본문으로 이동';
@@ -791,9 +815,10 @@ function render({ focus = true } = {}) {
   else if (hash === '#group') content = groupEntry();
   else if (hash === '#lobby') content = lobby();
   else if (hash === '#records') content = records();
+  else if (hash.startsWith(experienceComparisonRoute)) content = experienceComparisonMarkup(experienceRecords.list(), experienceComparisonIds(hash), experienceRestorable);
   else if (hash.startsWith(experienceRecordRoute)) {
     const record = experienceById(hash.slice(experienceRecordRoute.length));
-    content = record ? `${record.kind === 'classroom-dialogue' ? `<p class="palace-kicker">${classroomStatus(record)} · 읽기 전용</p>` : ''}` + recordViewMarkup(record, { restorable: experienceRestorable(record), resumable: record.kind !== 'classroom-dialogue' && experienceRestorable(record), confirm: experienceConfirm, deleteFailed: experienceDeleteFailed, childCount: experienceOwner(record.id).children(record.id).length }) : records();
+    content = record ? `${record.kind === 'classroom-dialogue' ? `<p class="palace-kicker">${classroomStatus(record)} · 읽기 전용</p>` : ''}` + recordViewMarkup(record, { restorable: experienceRestorable(record), resumable: record.kind !== 'classroom-dialogue' && experienceRestorable(record), confirm: experienceConfirm, deleteFailed: experienceDeleteFailed, childCount: experienceOwner(record.id).children(record.id).length, perspectiveEntry: perspectiveComparisonEntry(record) }) : records();
   }
   else if (hash.startsWith('#compare:')) content = compareRecords();
   else if (hash === '#room') { saveRoomRecords(); content = roomView(); lastRoomPageKey = roomPageKey(); lastRoomEditorContext = roomEditorContext(); }
@@ -831,16 +856,22 @@ function render({ focus = true } = {}) {
   }
   // In the class, open details carry over only within the same stage and page, so a new page opens folded.
   const detailsPage = isDialogueClass ? `${room.snapshot.stage}:${classroomDialogue.page}` : '';
-  if (!isDialogueClass || detailsPage === lastDialogueDetailsPage) container.querySelectorAll('details').forEach(item => { if (openedDetails.has(item.className || item.querySelector('summary')?.textContent)) item.open = true; });
+  const comparisonDetailsHash = hash.startsWith(experienceComparisonRoute) ? hash : '';
+  if ((!isDialogueClass || detailsPage === lastDialogueDetailsPage) && (!comparisonDetailsHash || comparisonDetailsHash === lastComparisonDetailsHash)) container.querySelectorAll('details').forEach(item => { if (openedDetails.has(item.dataset.perspectiveDetail || item.className || item.querySelector('summary')?.textContent)) item.open = true; });
+  lastComparisonDetailsHash = comparisonDetailsHash;
   lastDialogueDetailsPage = detailsPage;
+  if (isDialogueExperience) container.querySelector('.chapter-nav').insertAdjacentHTML('beforeend', button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"'));
   container.querySelector('.chapter-nav').append(utilityNav);
   container.querySelector('.chapter-nav').after(notice);
   if (saveWarning) notice.after(saveWarning);
   refreshTools();
   refreshOwnSaveStatus();
   if (preparationPage) {
-    shelfRecap = mountRecap(container, () => { tokkiEntry = 'roles'; render(); });
-    books.mount(container, () => shelfRecap?.open());
+    shelfRecap = mountRecap(container, () => { bookEntry = 'roles'; render(); });
+    books.mount(container, () => {
+      shelfRecap?.open();
+      introductionCleanup = mountIntroduction(container, episode.id, () => { bookEntry = 'roles'; render(); });
+    });
   }
   const dialog = container.querySelector('#room-create-dialog');
   if (dialog) {
@@ -935,7 +966,7 @@ container.addEventListener('change', event => {
     const confirm = container.querySelector('[data-command="action"]');
     if (confirm) confirm.disabled = room.busy || !room.connected || Boolean(room.pending) || room.snapshot?.paused;
   }
-  if (event.target.name === 'role') { chosenRole = event.target.value; render(); container.querySelector(`[name="role"][value="${chosenRole}"]`).focus(); document.querySelector('#role-announcement').textContent = roleActivityInfo(episode.id, chosenRole).situation || roleById(chosenRole).situation; }
+  if (event.target.name === 'role') { chosenRole = event.target.value; render(); container.querySelector(`[name="role"][value="${chosenRole}"]`).focus(); document.querySelector('#role-announcement').textContent = (!pendingParent && soloRoleBriefing(episode.id, chosenRole)?.lines.join(' ')) || roleActivityInfo(episode.id, chosenRole).situation || roleById(chosenRole).situation; }
   if (event.target.name === 'choice') {
     selected = event.target.value;
     container.querySelector('[data-action="confirm"]').disabled = false;
@@ -955,15 +986,22 @@ container.addEventListener('click', event => {
   const target = event.target.closest('[data-action]');
   if (!target || target.disabled) return;
   const action = target.dataset.action;
+  if (action === 'perspective-jump' && location.hash.startsWith(experienceComparisonRoute)) {
+    const heading = container.querySelector(`#perspective-role-${target.dataset.column === '2' ? '2' : '1'}`);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    return;
+  }
   const attempt = active();
   if (action === 'open-book') {
     const id = target.dataset.book;
     if (!getEpisode(id) || !books.choose(id)) return;
     if (id !== selectedEpisodeId) { selectedEpisodeId = id; chosenRole = getEpisode(id).roles[0].id; pendingParent = null; }
-    if (id === defaultEpisode.id) tokkiEntry = 'recap';
+    bookEntry = 'intro';
     render({ focus: false });
   }
-  else if (action === 'watch-tokki-recap') { tokkiEntry = 'recap'; render(); }
+  else if (action === 'read-synopsis') { openSynopsis(episode.id, target); }
+  else if (action === 'watch-tokki-recap') { bookEntry = 'recap'; render(); }
   else if (action === 'pick-book' || action === 'cancel-book') {
     if (action === 'pick-book') bookBackAt = performance.now();
     const work = books.selected;
@@ -1091,6 +1129,11 @@ container.addEventListener('click', event => {
       tokkiExperience.reset(); tokkiExperience.page = 'opening'; go('#tokki-experience');
     } else if (!pendingParent && characterWorkFor(selectedEpisodeId, role)) {
       characterExperience.configure(selectedEpisodeId, role); characterExperience.reset();
+      if (isPrince(selectedEpisodeId, role)) {
+        if (princeRecordSummary(safeLocalStorage())) { location.assign(princeThreeNights); return; }
+        characterExperience.enter();
+        if (!characterExperience.entry) { location.assign(princeThreeNights); return; }
+      }
       go(characterLink(selectedEpisodeId, role));
     } else start('solo', role);
   }
@@ -1109,6 +1152,15 @@ container.addEventListener('click', event => {
   else if (action === 'records') { recordIndex = 0; go('#records'); }
   else if (action === 'solo') { pendingParent = null; go('#solo'); }
 });
+
+container.addEventListener('click', event => {
+  if (!location.hash.startsWith(characterRoute) || !characterExperience.entry || !isPrince(characterExperience.work?.episode, characterExperience.work?.role)) return;
+  const target = event.target.closest('[data-record-action="start-new"]');
+  if (!target || target.disabled) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+  if (!experienceRecords.setActive('happy-prince-v1', null)) { render({ focus: false }); return; }
+  location.assign(princeThreeNights+'?new=1');
+}, true);
 
 // N1 record controls on the read-only experience record page.
 container.addEventListener('click', event => {
@@ -1168,6 +1220,16 @@ container.addEventListener('input', event => {
   if (event.target.id === 'room-reflection' && roomAttempt()) { const attempt = { ...roomAttempt(), reflection: event.target.value }; updateAttempt(attempt); readingWriting.short(attempt, true); }
 });
 container.addEventListener('submit', async event => {
+  if (event.target.id === 'experience-comparison-picker') {
+    event.preventDefault();
+    const partner = new FormData(event.target).get('partner');
+    if (partner) {
+      const picker = event.target.closest('.record-perspective-picker');
+      if (picker) picker.open = false;
+      go(experienceComparisonHref(event.target.dataset.current, String(partner)));
+    }
+    return;
+  }
   if (event.target.id.startsWith('class-')) { event.preventDefault(); await handleClassSubmit(event.target, room, () => render({ focus: false }), () => go('#room')); return; }
   if (event.target.id !== 'room-entry') return;
   event.preventDefault();
@@ -1182,7 +1244,7 @@ document.querySelector('#private-memo').addEventListener('input', event => {
   const attempt = location.hash === '#room' ? roomAttempt() : active();
   if (attempt && ['#story', '#room'].includes(location.hash)) {
     const saved = updateAttempt({ ...attempt, memo: event.target.value });
-    document.querySelector('#memo-status').textContent = attempt.activityVersion && discussionLog.preserve ? discussionLog.warning : saved ? '이 기기에 남겼어요. 나만 볼 수 있어요.' : '보관하지 못했어요. 새로고침 전에 메모를 따로 옮겨 주세요.';
+    document.querySelector('#memo-status').textContent = attempt.activityVersion && discussionLog.preserve ? discussionLog.warning : saved ? '이 기기의 브라우저에 남겼어요. 공용 기기에서는 마친 뒤 확인하세요.' : '보관하지 못했어요. 새로고침 전에 메모를 따로 옮겨 주세요.';
   }
 });
 document.querySelector('.skip-link').addEventListener('click', event => {

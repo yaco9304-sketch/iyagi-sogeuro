@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {episodes} from '../dist/episode-registry.js';
 import {characterWorkFor} from '../dist/character-experience-data.js';
 import {createCharacterAttempt,speakAsCharacter} from '../dist/character-experience-engine.js';
-import {literaryReadingQuestion,readingSupport} from '../dist/reading-support.js';
+import {literaryReadingQuestion,readingSupport,rabbitReadingQuestion} from '../dist/reading-support.js';
+import {originalPages} from '../dist/tokki-experience-data-v5r2.js';
+import {originalPages as legacyPages} from '../dist/tokki-experience-data.js';
 import {characterScript} from '../dist/character-script.js';
 import {readFileSync} from 'node:fs';
 const passage=(e,r)=>({...e.passages.find(p=>p.id===r.passage),...r});
@@ -18,9 +20,10 @@ test('all current character reading passages have a question without mutating th
 test('Gildong actions do not carry the moonlight question into the mother passage',()=>{
  const e=episodes.find(e=>e.id==='honggildong-v3'),w=characterWorkFor(e.id,'gildong');
  const a=speakAsCharacter(w,createCharacterAttempt(w),'g-name');
- assert.match(literaryReadingQuestion(w,a,passage(e,w.readings[0])),/내가 부른/);
- assert.doesNotMatch(literaryReadingQuestion(w,a,passage(e,w.readings[2])),/내가 부른|꾸짖/);
- assert.match(literaryReadingQuestion(w,a,passage(e,w.readings[2])),/어머니/);
+ const mother=w.readings.find(r=>r.passage==='gildong-leaving-day');
+ assert.match(literaryReadingQuestion(w,a,passage(e,w.readings[0])),/아버지를 아버지라/);
+ assert.doesNotMatch(literaryReadingQuestion(w,a,passage(e,mother)),/내가 부른|꾸짖/);
+ assert.match(literaryReadingQuestion(w,a,passage(e,mother)),/어머니/);
  assert.notEqual(literaryReadingQuestion(w,a,passage(e,w.readings[0])),literaryReadingQuestion(w,a,passage(e,w.readings[1])));
 });
 test('role support never overrides an unrelated passage',()=>{
@@ -44,7 +47,7 @@ test('new expression quotations occur in the displayed source, not merely in hel
  }
 });
 
-test('representative character questions retain the actual path and its expression focus',()=>{
+test('different choices keep the source question focused without altering either experience',()=>{
  for(const [episode,role,a,b] of [
   ['honggildong-v3','gildong','g-name','g-hard'],
   ['happy-prince-v1','prince-statue','p-let-go','p-ruby'],
@@ -53,6 +56,29 @@ test('representative character questions retain the actual path and its expressi
  ]){
   const e=episodes.find(e=>e.id===episode),w=characterWorkFor(episode,role),p=passage(e,w.readings[0]);
   const question=action=>literaryReadingQuestion(w,{state:{history:[{action}]}},p);
-  assert.notEqual(question(a),question(b),role);
+  assert.equal(question(a),question(b),role);
+  assert.notEqual(question(a),p.question,role);
+  assert.doesNotMatch(question(a),/나는 .*했어요|내가 .*했어요/,role);
+ }
+});
+
+test('rabbit focus quotes come from its own reading edition, including legacy resumes',()=>{
+ for(const pages of [originalPages,legacyPages])for(const p of pages.filter(p=>p.question)){
+  const q=rabbitReadingQuestion(p),text=p.text;
+  for(const [,quote] of q.matchAll(/“([^”]+)”/g))assert(text.includes(quote),`${p.id}: ${quote}`);
+ }
+ assert.equal(rabbitReadingQuestion(legacyPages[2]),'약속을 지키지 않고 살아 돌아온 토끼가 어떻게 보이나요?');
+});
+
+test('current support never replaces concrete expression questions with a generic impression',()=>{
+ for(const [episode,role,focus] of [
+  ['palace-draft-v4','turtle','나를 위해'],['palace-draft-v4','king','분명합니다'],
+  ['honggildong-v3','father','내 앞에 나오지 못할 것이다'],
+  ['happy-prince-v1','prince-swallow','한밤 더'],
+  ['everlasting-shirt-v1','shirt-teacher','벗어랏'],
+  ['emperor-clothes-v1','emperor-king','아주 아름답구나'],
+ ]){
+  const e=episodes.find(e=>e.id===episode),w=characterWorkFor(episode,role),p=passage(e,w.readings[0]);
+  assert(literaryReadingQuestion(w,{state:{history:[{action:'legacy-action'}]}},p).includes(focus),role);
  }
 });

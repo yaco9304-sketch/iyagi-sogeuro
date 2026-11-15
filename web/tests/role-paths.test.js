@@ -11,3 +11,9 @@ test('all twenty roles retain a route while new entry separates eleven encounter
  }
  assert.equal(experiences,11);assert.equal(readings,9);
 });
+
+test('source-only minister readings do not presume a prior role experience',()=>{
+ const readings=perspectiveReadings('palace-draft-v4','minister');
+ assert(readings.every(r=>!r.time?.includes('체험보다')));
+ assert(readings.some(r=>r.time?.includes('그 뒤')));
+});

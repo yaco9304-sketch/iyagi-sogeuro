@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { characterWorkFor } from '../web/dist/character-experience-data.js';
+import { gildongConversationV3 } from '../web/dist/character-experience-data.js';
 import { createCharacterAttempt, characterChoices, speakAsCharacter } from '../web/dist/character-experience-engine.js';
 import { gildongBranchBasis } from '../web/dist/gildong-branch-basis-data.js';
 import { branchBasisFor } from '../web/dist/branch-basis.js';
@@ -11,7 +11,7 @@ import { branchBasisFor } from '../web/dist/branch-basis.js';
 const root = new URL('../', import.meta.url);
 const hash = value => createHash('sha256').update(value).digest('hex');
 
-export async function checkBranchBasis(work = characterWorkFor('honggildong-v3', 'gildong'), basis = gildongBranchBasis) {
+export async function checkBranchBasis(work = gildongConversationV3, basis = gildongBranchBasis) {
   const source = await readFile(new URL(basis.source.path, root));
   assert.equal(hash(source), basis.source.sha256, '원작 파일 변경: 대목을 다시 대조해야 합니다.');
   for (const [id, anchor] of Object.entries(basis.anchors)) {

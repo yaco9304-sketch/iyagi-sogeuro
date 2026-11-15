@@ -87,7 +87,10 @@ try{
  await p.locator('#utterance-draft').fill('');await p.reload();
  assert.equal(await p.locator('#utterance-draft').inputValue(),'','an intentionally cleared draft must remain empty');
  checks.push({latestDraftAfterFailedSave:true,emptyDraftReload:true});
- for(const action of ['change_choice','withdraw','continue','continue','finish_request','say_goodbye','read_original']){await nextBeats();await p.locator(`[data-action=${action}]`).click();}
+ await p.locator('[data-action=change_choice]').click();
+ assert.equal(await p.locator('#stage').getAttribute('data-phase'),'withdraw_response','v3 withdraws directly from the writing screen');
+ assert.equal(await p.locator('[data-action=withdraw]').count(),0,'no second withdrawal confirmation is needed');
+ for(const action of ['continue','continue','finish_request','say_goodbye','read_original']){await nextBeats();await p.locator(`[data-action=${action}]`).click();}
  await p.locator('[data-action=reflection]').click();
  await p.evaluate(()=>{window.originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError');};});
  await p.locator('#reflection-draft').fill('저장하지 못한 첫 생각');

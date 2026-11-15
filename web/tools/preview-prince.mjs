@@ -4,9 +4,12 @@ import {fileURLToPath} from 'node:url';
 const root = new URL('../../', import.meta.url);
 const files = new Map([
  ['/', ['web/experiments/prince-preview.html','text/html; charset=utf-8']],
- ...['prince-preview.js','prince-preview-state.js','prince-preview-content.js','prince-three-nights.js'].map(name=>['/'+name,['web/experiments/'+name,'text/javascript; charset=utf-8']]),
+ ...['prince-preview.js','prince-first-request.js','prince-reading-settings.js','prince-preview-state.js','prince-preview-content.js','prince-three-nights.js'].map(name=>['/'+name,['web/experiments/'+name,'text/javascript; charset=utf-8']]),
+ ...['work-synopsis.js','work-introduction-data.js','music-controller.js','music-registry.js'].map(name=>['/dist/'+name,['web/dist/'+name,'text/javascript; charset=utf-8']]),
+ ['/dist/work-introduction.css',['web/dist/work-introduction.css','text/css; charset=utf-8']],
  ['/prince-preview.css',['web/experiments/prince-preview.css','text/css; charset=utf-8']],
  ...['dialogue-draft','reading-pages'].map(name=>['/'+name+'.json',['output/development/numeric-game-review-2026-11-12/manuscript/'+name+'.json','application/json; charset=utf-8']]),
+ ...['prince-ruby-away-v5.png','prince-ruby-returned-v5.png','prince-window-observation-v3.png','prince-writer-observation-v1.png','prince-ruby-before-v5.png','prince-matchgirl-observation-v5.png'].map(name=>['/assets/scenes/'+name,['web/dist/assets/scenes/'+name,'image/png']]),
  ['/scene.webp',['web/dist/assets/scenes/prince-swallow-pov-v1.webp','image/webp']],
 ]);
 export function createPreviewServer() {

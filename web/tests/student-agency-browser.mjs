@@ -37,7 +37,7 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/#tokki-experience`);
   assert((await page.locator('.palace-introduction').innerText()).includes('토끼가 되어'));
   await click('begin'); await click('opening-next');
-  assert((await page.locator('.palace-dialogue').innerText()).includes('상상해 보자'));
+  assert((await page.locator('.palace-dialogue').innerText()).includes('상상해 보아요'));
   assert.equal(await page.locator('.palace-situation figcaption').count(), 0);
   await capture('foyer');
   await action('protest'); assert((await page.locator('#chapter-title').innerText()).includes('걱정'));

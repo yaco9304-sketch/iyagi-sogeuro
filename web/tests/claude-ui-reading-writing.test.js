@@ -19,7 +19,7 @@ test('finish without submitting holds the failed request: a new page load does n
   assert.equal(await a.submit(), false);
   const failed = calls.filter(c => c.method === 'POST').at(-1).body;
   // The skip click handler marks the entry held before finishing.
-  const root = new EventTarget(); root.querySelector = () => null;
+  const root = new EventTarget(); root.querySelector = () => null; root.querySelectorAll = () => [];
   a.mount(root, { redraw() {}, skip() {} });
   const target = { disabled: false, hasAttribute: n => n === 'data-class-writing-skip', dataset: {}, closest() { return this; } };
   const click = new Event('click'); Object.defineProperty(click, 'target', { value: target }); root.dispatchEvent(click);

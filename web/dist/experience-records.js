@@ -1,3 +1,4 @@
+import {validFirstReading} from './first-reading.js';
 // One storage boundary for the five dialogue experiences (토끼·길동·왕자·창남·신하).
 // It follows the existing record stores: a version check, a recovery copy of
 // unreadable data, and a save result that is never shown as success on failure.
@@ -18,14 +19,14 @@ function validSnapshot(s) {
   return plainObject(s) && ['workTitle', 'title', 'roleName'].every(key => text(s[key], 200)) &&
     (s.ending === null || text(s.ending)) &&
     Array.isArray(s.lines) && s.lines.length <= 400 && s.lines.every(line => plainObject(line) && lineKinds.includes(line.kind) && text(line.label, 200) && text(line.text)) &&
-    Array.isArray(s.readings) && s.readings.length <= 20 && s.readings.every(r => plainObject(r) && ['title', 'label', 'text'].every(key => text(r[key])) && text(r.response, 1000) && (r.marked === undefined || text(r.marked)) && (r.thoughtChange === undefined || text(r.thoughtChange, 100)) && (r.discussionChange === undefined || text(r.discussionChange, 100))) &&
+    Array.isArray(s.readings) && s.readings.length <= 20 && s.readings.every(r => plainObject(r) && ['title', 'label', 'text'].every(key => text(r[key])) && text(r.response, 1000) && (r.marked === undefined || text(r.marked)) && (r.thoughtChange === undefined || text(r.thoughtChange, 100)) && (r.thoughtBasis === undefined || text(r.thoughtBasis)) && (r.discussionChange === undefined || text(r.discussionChange, 100))) &&
     (s.drafts === undefined || (Array.isArray(s.drafts) && s.drafts.length <= 20 && s.drafts.every(value => text(value, 2000))));
 }
 
 export function validExperienceRecord(r) {
   return plainObject(r) && text(r.id, 100) && r.id.length > 0 && kinds.includes(r.kind) && text(r.work, 100) && text(r.role, 100) && text(r.script, 200) &&
     (r.parentId === null || (text(r.parentId, 100) && r.parentId !== r.id)) && statuses.includes(r.status) &&
-    Number.isFinite(r.createdAt) && Number.isFinite(r.updatedAt) && plainObject(r.attempt) && plainObject(r.ui) &&
+    Number.isFinite(r.createdAt) && Number.isFinite(r.updatedAt) && plainObject(r.attempt) && plainObject(r.ui) && (r.ui.firstReading === undefined || (validFirstReading(r.ui.firstReading) && r.ui.firstReading.key === `${r.work === 'tokki-palace' ? 'palace-draft-v4' : r.work}/${r.role}`)) &&
     (r.annotations === undefined || (plainObject(r.annotations) && Object.keys(r.annotations).length <= 20 && Object.values(r.annotations).every(a => plainObject(a) && Object.keys(a).every(k => ['mark', 'change', 'discussionChange'].includes(k)) && (a.discussionChange === undefined || ['same', 'clearer', 'changed'].includes(a.discussionChange)) && (a.change === undefined || ['same', 'clearer', 'changed'].includes(a.change)) && (a.mark === undefined || (plainObject(a.mark) && ((Number.isInteger(a.mark.page) && a.mark.page >= 0 && Number.isInteger(a.mark.block) && a.mark.block >= 0) || (Number.isInteger(a.mark.turn) && a.mark.turn >= 0 && ['said', 'heard'].includes(a.mark.part)))))))) &&
     plainObject(r.responses) && Object.values(r.responses).every(value => text(value, 1000)) && validSnapshot(r.snapshot);
 }
@@ -250,11 +251,11 @@ function transcript(snapshot) {
   return snapshot.lines.length ? `<ol class="experience-transcript">${snapshot.lines.map(line => `<li data-line="${line.kind}">${line.label ? `<span class="palace-speaker">${escape(line.label)}</span>` : ''}${escape(line.text)}</li>`).join('')}</ol>` : '<p>아직 한 말이 없어요.</p>';
 }
 
-export function recordViewMarkup(record, { restorable, resumable = restorable, confirm, deleteFailed, childCount }) {
+export function recordViewMarkup(record, { restorable, resumable = restorable, confirm, deleteFailed, childCount, perspectiveEntry = '' }) {
   const s = record.snapshot;
   const scope = childCount ? '이 시도 하나만' : '이 기록을';
   const readings = s.readings.filter(r => r.response.trim() || r.marked || r.thoughtChange || r.discussionChange);
-  return `<article class="experience-record" data-record-id="${escape(record.id)}" data-record-script="${restorable ? 'same' : 'changed'}"><header class="chapter-header"><p class="chapter-eyebrow">읽기 전용 · ${escape(s.workTitle)}</p><h1 id="chapter-title" tabindex="-1">${escape(s.roleName)}의 체험 기록</h1><p class="chapter-intro">${escape(s.title)} · ${escape(statusLabel(record, restorable))}</p></header>${restorable ? '' : '<p class="small-note" data-record-script-note>이야기 원고가 바뀌어 당시 문장으로만 읽어요.</p>'}<section><h2>내가 한 말과 들은 대답 · 가상 체험</h2>${transcript(s)}${s.drafts?.length ? `<p class="small-note">아직 전하지 않고 쓰던 말</p>${s.drafts.map(value => `<p class="user-text">${escape(value)}</p>`).join('')}` : ''}${s.ending ? `<p>${escape(s.ending)}</p>` : ''}</section><section><h2>원작 대목과 내 생각</h2>${readings.length ? readings.map(r => `<details class="reading-record" open><summary>${escape(r.title)}</summary><p class="small-note">${escape(r.label)}</p><blockquote>${escape(r.text)}</blockquote>${r.marked ? `<p class="user-text">표시한 말 · ${escape(r.marked)}</p>` : ''}${r.thoughtChange ? `<p>원작을 읽고 · ${escape(r.thoughtChange)}</p>` : ''}${r.discussionChange ? `<p>토의 뒤 · ${escape(r.discussionChange)}</p>` : ''}${r.response ? `<p class="user-text">내가 쓴 생각 · ${escape(r.response)}</p>` : ''}</details>`).join('') : '<p>글로 남긴 생각이 없어요.</p>'}</section><p class="small-note" data-shared-device-note>${sharedDeviceNote} ${closeKeepsNote}</p><div class="chapter-actions">${resumable && record.status === 'active' ? actionButton('resume', '이어 하기') : ''}${actionButton('download-text', '글 내려받기')}${actionButton('delete-ask', '이 기기에서 지우기', `aria-expanded="${Boolean(confirm || deleteFailed)}"`)}<button type="button" class="story-button secondary" data-action="records">기록 목록</button></div>${deleteFailed ? deleteFailedMarkup({ download: false }) : confirm ? confirmMarkup(childCount ? `${scope}(다시 해 본 뒤 시도 ${childCount}개는 남아요)` : scope) : ''}</article>`;
+  return `<article class="experience-record" data-record-id="${escape(record.id)}" data-record-script="${restorable ? 'same' : 'changed'}"><header class="chapter-header"><p class="chapter-eyebrow">읽기 전용 · ${escape(s.workTitle)}</p><h1 id="chapter-title" tabindex="-1">${escape(s.roleName)}의 체험 기록</h1><p class="chapter-intro">${escape(s.title)} · ${escape(statusLabel(record, restorable))}</p></header>${perspectiveEntry}${restorable ? '' : '<p class="small-note" data-record-script-note>이야기 원고가 바뀌어 당시 문장으로만 읽어요.</p>'}<section><h2>내가 한 말과 들은 대답 · 가상 체험</h2>${transcript(s)}${s.drafts?.length ? `<p class="small-note">아직 전하지 않고 쓰던 말</p>${s.drafts.map(value => `<p class="user-text">${escape(value)}</p>`).join('')}` : ''}${s.ending ? `<p>${escape(s.ending)}</p>` : ''}</section><section><h2>원작 대목과 내 생각</h2>${readings.length ? readings.map(r => `<details class="reading-record" open><summary>${escape(r.title)}</summary><p class="small-note">${escape(r.label)}</p><blockquote>${escape(r.text)}</blockquote>${r.marked ? `<p class="user-text">표시한 말 · ${escape(r.marked)}</p>` : ''}${r.thoughtChange ? `${r.thoughtBasis ? `<p>체험에서 ‘${escape(r.thoughtBasis)}’를 고를 때 한 생각은, 원작을 읽고 나니</p>` : ''}<p>원작을 읽고 · ${escape(r.thoughtChange)}</p>` : ''}${r.discussionChange ? `<p>토의 뒤 · ${escape(r.discussionChange)}</p>` : ''}${r.response ? `<p class="user-text">내가 쓴 생각 · ${escape(r.response)}</p>` : ''}</details>`).join('') : '<p>글로 남긴 생각이 없어요.</p>'}</section><p class="small-note" data-shared-device-note>${sharedDeviceNote} ${closeKeepsNote}</p><div class="chapter-actions">${resumable && record.status === 'active' ? actionButton('resume', '이어 하기') : ''}${actionButton('download-text', '글 내려받기')}${actionButton('delete-ask', '이 기기에서 지우기', `aria-expanded="${Boolean(confirm || deleteFailed)}"`)}<button type="button" class="story-button secondary" data-action="records">기록 목록</button></div>${deleteFailed ? deleteFailedMarkup({ download: false }) : confirm ? confirmMarkup(childCount ? `${scope}(다시 해 본 뒤 시도 ${childCount}개는 남아요)` : scope) : ''}</article>`;
 }
 
 export function recordText(record) {
@@ -266,7 +267,7 @@ export function recordText(record) {
   if (s.drafts?.length) lines.push('', '아직 전하지 않고 쓰던 말', ...s.drafts);
   if (s.ending) lines.push('', `장면의 끝: ${s.ending}`);
   lines.push('', '원작 대목과 내 생각');
-  for (const r of s.readings) lines.push('', `${r.title} · ${r.label}`, r.text, ...(r.marked ? [`표시한 말: ${r.marked}`] : []), ...(r.thoughtChange ? [`읽고 난 내 생각: ${r.thoughtChange}`] : []), ...(r.discussionChange ? [`토의 뒤 내 생각: ${r.discussionChange}`] : []), `내 생각: ${r.response.trim() || '글로 남기지 않았어요'}`);
+  for (const r of s.readings) lines.push('', `${r.title} · ${r.label}`, r.text, ...(r.marked ? [`표시한 말: ${r.marked}`] : []), ...(r.thoughtChange ? [...(r.thoughtBasis ? [`생각을 비교한 기준: 체험에서 ‘${r.thoughtBasis}’를 고를 때 한 생각`] : []), `읽고 난 내 생각: ${r.thoughtChange}`] : []), ...(r.discussionChange ? [`토의 뒤 내 생각: ${r.discussionChange}`] : []), `내 생각: ${r.response.trim() || '글로 남기지 않았어요'}`);
   lines.push('', sharedDeviceNote);
   return lines.join('\n');
 }

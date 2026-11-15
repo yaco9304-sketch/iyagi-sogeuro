@@ -1,8 +1,9 @@
+import { gildongLinkedBasis, gildongLinkedBasisV2 } from './gildong-linked-basis-data.js';
 import { contentDigest } from './content-digest.js';
 import { gildongBranchBasis } from './gildong-branch-basis-data.js';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export function branchBasisFor(work, attempt, basis = gildongBranchBasis) {
+export function branchBasisFor(work, attempt, basis = [gildongLinkedBasisV2,gildongLinkedBasis,gildongBranchBasis].find(b=>b.version===work.version) || gildongBranchBasis) {
   if (work.episode !== basis.episode || work.role !== basis.role || work.version !== basis.version) return null;
   if (contentDigest(work) !== basis.workDigest || attempt.version !== work.version) return { status: 'stale', entries: [] };
   const entries = [];
@@ -28,5 +29,5 @@ export function branchBasisMarkup(work, attempt) {
     const anchor = basis.anchors[id];
     return `<li>${escape(anchor.fact)}</li>`;
   }).join('');
-  return `<details data-branch-basis><summary>갈래를 만든 근거 · 교사용</summary><p>원작의 사실과 제작진이 가정한 반응을 나누어 기록했어요. 아래 내용은 제작 근거 초안이며 문학 검수 전이에요.</p><ol>${entries.map(entry => `<li data-branch-basis-id="${escape(entry.id)}">${paragraph('바꾼 행동', entry.change)}<ul>${anchors(entry.anchors)}</ul>${paragraph('반응을 구성한 이유', entry.reason)}${paragraph('유지한 조건', entry.preserve)}${paragraph('해석의 한계', entry.limit)}${paragraph('원작으로 돌아갈 질문', entry.question)}</li>`).join('')}</ol>${ending ? `<h3>이 만남의 마무리</h3>${paragraph('구성 이유', ending.reason)}${paragraph('한계', ending.limit)}` : ''}<h3>참고한 설계 원칙</h3><ul>${basis.principles.map(p => `<li><a href="${escape(p.url)}" target="_blank" rel="noopener noreferrer">${escape(p.label)}</a></li>`).join('')}</ul><p>교육 활동과 서사 구성에 참고한 자료예요. 개별 가상 반응이나 이 프로그램의 학습 효과가 입증되었다는 뜻은 아니에요.</p></details>`;
+  return `<details data-branch-basis><summary>갈래를 만든 근거 · 교사용 참고(문학 검수 전 초안)</summary><p>선생님과 어른이 확인하는 제작 기록이에요. 원작의 사실과 제작진이 가정한 반응을 나누어 적었으며 아직 문학 검수 전인 초안이에요.</p><ol>${entries.map(entry => `<li data-branch-basis-id="${escape(entry.id)}">${paragraph('바꾼 행동', entry.change)}<ul>${anchors(entry.anchors)}</ul>${paragraph('반응을 구성한 이유', entry.reason)}${paragraph('유지한 조건', entry.preserve)}${paragraph('해석의 한계', entry.limit)}${paragraph('원작으로 돌아갈 질문', entry.question)}</li>`).join('')}</ol>${ending ? `<h3>이 만남의 마무리</h3>${paragraph('구성 이유', ending.reason)}${paragraph('한계', ending.limit)}` : ''}<h3>참고한 설계 원칙</h3><ul>${basis.principles.map(p => `<li><a href="${escape(p.url)}" target="_blank" rel="noopener noreferrer">${escape(p.label)}</a></li>`).join('')}</ul><p>교육 활동과 서사 구성에 참고한 자료예요. 개별 가상 반응이나 이 프로그램의 학습 효과가 입증되었다는 뜻은 아니에요.</p></details>`;
 }

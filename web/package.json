@@ -2,7 +2,9 @@
   "name": "iyagi-literature-prototype",
   "private": true,
   "type": "module",
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
@@ -18,7 +20,8 @@
     "test:finish-feedback": "node tests/finish-feedback.mjs",
     "test:reading-ui": "node tests/reading-ui.mjs",
     "build:usb": "node tools/build-usb.mjs",
-    "build:credits": "node tools/build-credits.mjs"
+    "build:credits": "node tools/build-credits.mjs",
+    "build:reading-guide": "node tools/build-reading-guide.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

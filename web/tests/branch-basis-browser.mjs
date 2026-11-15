@@ -18,11 +18,11 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin);
   await page.evaluate(async()=>{
-   const {characterWorkFor}=await import('/character-experience-data.js');
+   const {gildongConversationV3}=await import('/character-experience-data.js');
    const {CharacterExperience}=await import('/character-experience.js');
    const {ExperienceRecords}=await import('/experience-records.js');
    const {createCharacterAttempt,speakAsCharacter}=await import('/character-experience-engine.js');
-   const work=characterWorkFor('honggildong-v3','gildong');
+   const work=gildongConversationV3;
    const ui=new CharacterExperience(new ExperienceRecords(localStorage));ui.configure(work);
    ui.attempt=['g-hard','g-hear','g-quiet'].reduce((a,id)=>speakAsCharacter(work,a,id),createCharacterAttempt(work));
    ui.page='finish';ui.responses['honggildong-name']='처음에는 듣는 것이 허락인 줄 알았다.';ui.persist();

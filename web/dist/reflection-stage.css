@@ -2,7 +2,24 @@
 .reflection-stage > .reflection-heading { font-size: calc(28px * var(--read-scale)); line-height: 1.4; margin: 0 0 8px; }
 .reflection-stage > .palace-compare-workspace { min-height: min(40svh, 20rem); }
 .reflection-stage .palace-compare-switch .story-button { font-size: calc(18px * var(--read-scale)); padding: 8px 12px; }
-.reflection-stage .palace-compare-grid > [data-comparison-panel] { padding: 20px 20px 12px; }
+.reflection-stage .palace-compare-grid > [data-comparison-panel] {
+  padding: 20px 20px 12px;
+  background-image:
+    linear-gradient(var(--book-paper) 50%, transparent),
+    linear-gradient(transparent, var(--book-paper) 50%),
+    radial-gradient(farthest-side at 50% 0, #24352f38, transparent),
+    radial-gradient(farthest-side at 50% 100%, #24352f38, transparent);
+  background-position: center top, center bottom, center top, center bottom;
+  background-size: 100% 28px, 100% 28px, 100% 10px, 100% 10px;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+.reflection-stage [data-comparison-panel]::-webkit-scrollbar { width: 12px; }
+.reflection-stage [data-comparison-panel]::-webkit-scrollbar-track { background: transparent; border-inline-start: 1px solid var(--book-line); }
+.reflection-stage [data-comparison-panel]::-webkit-scrollbar-thumb { background: var(--book-ink); border: 3px solid transparent; background-clip: padding-box; border-radius: 8px; }
+@supports not selector(::-webkit-scrollbar) {
+  .reflection-stage [data-comparison-panel] { scrollbar-color: var(--book-ink) var(--book-paper); scrollbar-width: auto; }
+}
 .reflection-stage .palace-compare-grid h2 { font-size: calc(16px * var(--read-scale)); }
 .reflection-stage .palace-compare-grid .palace-source-text p { font-size: calc(20px * var(--read-scale)); line-height: 1.8; }
 .reflection-stage .palace-compare-grid .palace-source-text > .palace-kicker { font-size: calc(14px * var(--read-scale)); }
@@ -27,6 +44,20 @@
 .reflection-reference-turns { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .reflection-writing-question { font-size: calc(21px * var(--read-scale)); line-height: 1.6; margin-block: 0 16px; }
 .reflection-editor > label { display: block; margin-block: 16px 8px; font-size: calc(17px * var(--read-scale)); }
+.reflection-evidence-prompt { font-size: calc(18px * var(--read-scale)); margin-block: 8px; font-weight: 700; }
+.reflection-mark-help { font-size: calc(17px * var(--read-scale)); line-height: 1.5; margin-block: 8px; }
+.reflection-editor [data-reflection="find-source"] { background: transparent; color: var(--book-ink); border: 1px solid var(--book-line); }
+.reflection-selected-line { border-inline-start: 3px solid var(--book-accent); padding-inline-start: 12px; font-size: calc(17px * var(--read-scale)); line-height: 1.6; }
+.reflection-selected-line p { margin-block: 8px; }
+.reflection-reference-text [data-source-mark], .reflection-editor [data-reflection="clear-source-mark"] { background: transparent; color: var(--book-ink); border: 1px solid var(--book-line); padding: 8px 12px; }
+.reflection-reference-text [data-source-mark][aria-pressed="true"] { border-color: var(--book-accent); border-width: 2px; font-weight: 700; }
+.reflection-thought-change { flex: 1 0 100%; min-width: 0; }
+.reflection-meaning { font-size: calc(17px * var(--read-scale)); line-height: 1.6; margin-block: 0 12px; }
+.reflection-thought-change fieldset { border: 0; padding: 0; margin: 0; }
+.reflection-thought-change legend { font-size: calc(18px * var(--read-scale)); font-weight: 700; margin-bottom: 8px; }
+.reflection-thought-change label { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: calc(17px * var(--read-scale)); line-height: 1.5; }
+.reflection-thought-change input { flex: none; accent-color: var(--book-accent); }
+.reflection-thought-change .story-button { background: transparent; color: var(--book-ink); text-decoration: underline; }
 .reflection-dialog h2 { font-size: calc(26px * var(--read-scale)); line-height: 1.55; margin: 0; text-wrap: pretty; }
 .reflection-dialog-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-block-end: 20px; }
 .reflection-dialog-close { margin: 0; text-align: right; }

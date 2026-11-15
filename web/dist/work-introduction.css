@@ -1,0 +1,49 @@
+/* The introduction occupies the scene only after the book has settled. */
+.solo-book-details:not([hidden]) .work-introduction {
+  position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column;
+  height: 100dvh; overflow: auto; color: #fffdf5;
+  background: linear-gradient(90deg,#101f24ed,#101f24a8),var(--introduction-art) center / cover;
+  padding: max(92px,env(safe-area-inset-top)) max(7vw,24px) max(24px,env(safe-area-inset-bottom));
+  font-family: var(--book-reading-font); overscroll-behavior: contain;
+}
+.solo-book-stage:has(.work-introduction) { isolation: auto; }
+body:has(.solo-book-details:not([hidden]) .work-introduction) .chapter-nav,
+body:has(.solo-book-details:not([hidden]) .work-introduction) .resume-card { visibility: hidden; }
+.solo-book-stage .solo-book-details:not([hidden]):has(.work-introduction) > .book-back {
+  display: block; position: fixed; inset: 20px auto auto 24px; z-index: 94;
+  margin: 0; padding: 10px 16px; min-height: 48px; color: #fffdf5; background: #152526;
+}
+.work-introduction .introduction-copy { margin-block: auto; max-width: 44em; padding-block: 24px; }
+.work-introduction .introduction-eyebrow { font-size: calc(17px * var(--read-scale,1)); letter-spacing: .1em; }
+.experience .work-introduction h1 { color: inherit; font-size: calc(clamp(30px,4vw,52px) * var(--read-scale,1)); line-height: 1.4; margin: 16px 0 32px; }
+.work-introduction .introduction-line { font-size: calc(clamp(21px,2.2vw,28px) * var(--read-scale,1)); line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; margin: 12px 0; }
+.work-introduction .introduction-chapter { max-width: 36em; }
+.experience .work-introduction h2 { color: inherit; font-size: calc(clamp(23px,2.4vw,32px) * var(--read-scale,1)); line-height: 1.5; margin: 8px 0 16px; word-break: keep-all; }
+.work-introduction .introduction-progress, .work-introduction .introduction-source { font-size: calc(16px * var(--read-scale,1)); line-height: 1.6; margin: 8px 0; }
+.work-introduction .introduction-pager { display: flex; justify-content: space-between; gap: 16px; margin-block: 12px; max-width: 36em; }
+.work-introduction button:disabled { opacity: .5; cursor: default; text-decoration: none; }
+.solo-role-dialog .role-detail .role-briefing-title { font-size: calc(21px * var(--read-scale,1)); line-height: 1.5; margin: 0 0 10px; }
+.work-introduction .introduction-controls { display: flex; gap: 24px; align-items: end; justify-content: space-between; padding-top: 24px; }
+.work-introduction .introduction-reading { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.work-introduction button { font: inherit; font-size: calc(17px * var(--read-scale,1)); min-height: 48px; padding: 10px 12px; border: 0; color: inherit; background: transparent; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.work-introduction .introduction-continue { flex-shrink: 0; background: #f3eee1; color: #21332f; padding: 16px 24px; text-decoration: none; }
+.work-introduction button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.work-introduction [hidden] { display: none !important; }
+.work-synopsis { margin: auto; width: min(850px,calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid #8d958b; color: #24352f; background: var(--book-paper,#fffdf7); font-family: var(--book-reading-font,serif); overflow: auto; overscroll-behavior: contain; }
+.work-synopsis::backdrop { background: #152526b3; }
+.work-synopsis header { position: sticky; top: 0; display: flex; align-items: start; gap: 20px; justify-content: space-between; padding: 20px 28px; background: var(--book-paper,#fffdf7); border-bottom: 1px solid #b0b4a9; z-index: 1; }
+.work-synopsis h2 { font-size: calc(24px * var(--read-scale,1)); line-height: 1.5; margin: 0; }
+.work-synopsis header button { flex-shrink: 0; min-width: 64px; min-height: 48px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; cursor: pointer; }
+.work-synopsis article { padding: 8px clamp(24px,5vw,64px) 32px; }
+.work-synopsis h3 { font-size: calc(22px * var(--read-scale,1)); line-height: 1.6; margin: 32px 0 10px; }
+.work-synopsis p { font-size: calc(20px * var(--read-scale,1)); line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; margin: 12px 0; }
+.work-synopsis :is(.synopsis-scope, footer p) { font-size: calc(16px * var(--read-scale,1)); }
+.work-synopsis footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #b0b4a9; }
+html[data-contrast="contrast"] .work-introduction { color: #000; background: #fff; }
+html[data-contrast="contrast"] .work-introduction .introduction-continue { color: #fff; background: #000; }
+html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .work-synopsis header { color: #000; background: #fff; }
+@media (max-width:600px) {
+ .work-introduction .introduction-controls { flex-direction: column; align-items: stretch; }
+ .work-introduction .introduction-copy { padding-block: 12px; }
+ .work-synopsis header { padding: 16px; }
+}

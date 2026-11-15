@@ -4,13 +4,13 @@ import { readFileSync } from 'node:fs';
 import { checkBranchBasis } from '../../tools/check_branch_basis.mjs';
 import { gildongBranchBasis } from '../dist/gildong-branch-basis-data.js';
 import { branchBasisFor, branchBasisMarkup } from '../dist/branch-basis.js';
-import { characterWorkFor } from '../dist/character-experience-data.js';
+import { gildongConversationV3, gildongLinkedScenesV1, gildongLinkedScenesV2, characterWorkFor } from '../dist/character-experience-data.js';
 import { characterScript, replayCharacterAttempt } from '../dist/character-script.js';
 import { createCharacterAttempt, speakAsCharacter } from '../dist/character-experience-engine.js';
 import { dialogueDefinitions } from '../dist/dialogue-activity.js';
 import { CharacterExperience } from '../dist/character-experience.js';
 
-const work = characterWorkFor('honggildong-v3', 'gildong');
+const work = gildongConversationV3;
 const run = (actions, authored) => actions.reduce((attempt, action) => speakAsCharacter(work, attempt, action, authored), createCharacterAttempt(work));
 
 test('all reachable Gildong reactions and endings have source-bound production records', async () => {
@@ -61,4 +61,18 @@ test('the sidecar does not rewrite solo or classroom editions, nor attach Gildon
   const other = characterWorkFor('honggildong-v3', 'father');
   assert.equal(branchBasisMarkup(other, createCharacterAttempt(other)), '');
   assert.equal(branchBasisMarkup({ ...work, version: 'earlier-edition' }, createCharacterAttempt(work)), '');
+});
+
+
+test('both linked editions audit all105 paths and explain ending construction instead of repeating student text', async()=>{
+ const {gildongLinkedBasis,gildongLinkedBasisV2}=await import('../dist/gildong-linked-basis-data.js');
+ for(const [work,basis] of [[gildongLinkedScenesV1,gildongLinkedBasis],[gildongLinkedScenesV2,gildongLinkedBasisV2]]){
+  const result=await checkBranchBasis(work,basis);assert.equal(result.paths.length,105);
+  for(const [id,entry] of Object.entries(basis.endings))assert.notEqual(entry.reason,work.endings[id].text);
+  let attempt=createCharacterAttempt(work);
+  for(const action of ['g-hard','gd-end-early','gd-pause'])attempt=speakAsCharacter(work,attempt,action);
+  assert.match(branchBasisMarkup(work,attempt),/떠날 뜻을 듣지 못한 어머니/);
+  const broken=structuredClone(basis);delete broken.endings['left-unsaid'].snapshot;
+  await assert.rejects(checkBranchBasis(work,broken),/마무리 변경/);
+ }
 });

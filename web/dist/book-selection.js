@@ -17,6 +17,7 @@ const bindings = {
   'happy-prince-v1': 'prince', 'everlasting-shirt-v1': 'shirt', 'emperor-clothes-v1': 'emperor'
 };
 const entryArt = {
+  'palace-draft-v4': 'assets/reading/tokki-king-ill-v1.webp',
   'honggildong-v3': 'assets/scenes/S05.webp',
   'happy-prince-v1': 'assets/scenes/prince-request-v1.webp',
   'everlasting-shirt-v1': 'assets/scenes/shirt-class-v1.webp',

@@ -1,8 +1,10 @@
-export const princePrototypeEdition = 'prince-three-nights-prototype-v2';
+export const princePrototypeEdition = 'prince-three-nights-prototype-v4';
+const previousEdition = 'prince-three-nights-prototype-v2';
+const supportedEdition = edition => [princePrototypeEdition, previousEdition, 'prince-three-nights-prototype-v3'].includes(edition);
 export const princePrototypeStoragePrefix = 'iyagi-internal-prince-three-nights-v2:';
 
-export function createPrincePrototype(id = crypto.randomUUID(), parentId = null) {
-  return { edition: princePrototypeEdition, id, parentId, events: [], state: {
+export function createPrincePrototype(id = crypto.randomUUID(), parentId = null, edition = princePrototypeEdition) {
+  return { edition, id, parentId, events: [], state: {
     phase: 'n1_context', night: 1, ruby: 1, eyes: 2, agreedNights: 0,
     currentTarget: 'seamstress', history: [], deliveries: [], draft: '',
     closureAction: null, closureReason: null, revision: 0,
@@ -10,9 +12,10 @@ export function createPrincePrototype(id = crypto.randomUUID(), parentId = null)
 }
 
 export function princePrototypeActions(attempt) {
-  if (attempt?.edition !== princePrototypeEdition) return [];
+  if (!supportedEdition(attempt?.edition)) return [];
   const s = attempt.state;
   switch (s.phase) {
+    case 'n1_reply': return ['ask_stay', 'finish_request'];
     case 'n1_context': case 'n2_context': return ['request', 'finish_request'];
     case 'n3_context': return s.currentTarget ? ['request', 'finish_request'] : ['continue'];
     case 'target_choice': return ['target_writer', 'target_matchgirl', 'finish_request'];
@@ -28,11 +31,11 @@ export function princePrototypeActions(attempt) {
   }
 }
 
-function commitNight(s, action) {
+function commitNight(s, action, edition) {
   const turnId = `night-${s.night}`;
   if (s.history.some(turn => turn.turnId === turnId)) throw Error('Night already committed');
   s.history.push({ turnId, night: s.night, action, target: action === 'F' ? null : s.currentTarget,
-    ...(action === 'D' && s.draft ? { authored: s.draft } : {}) });
+    ...((edition === previousEdition ? action === 'D' && s.draft : s.draft.trim()) ? { authored: s.draft } : {}) });
   if (action === 'D') {
     const gem = s.ruby ? 'ruby' : 'eye';
     if (gem === 'ruby') s.ruby--; else s.eyes--;
@@ -58,23 +61,30 @@ export function advancePrincePrototype(attempt, command) {
   if (command.type === 'write' && (typeof command.value !== 'string' || command.value.length > 2000)) return attempt;
   const next = structuredClone(attempt), s = next.state;
   switch (command.type) {
-    case 'request': s.agreedNights++; s.phase = 'acceptance'; break;
+    case 'request':
+      if (next.edition === princePrototypeEdition && s.phase === 'n1_context') s.phase = 'n1_reply';
+      else { s.agreedNights++; s.phase = 'acceptance'; }
+      break;
+    case 'ask_stay': s.agreedNights++; s.phase = 'acceptance'; break;
     case 'finish_request':
-      commitNight(s, 'F'); s.currentTarget = null;
+      commitNight(s, 'F', next.edition); s.currentTarget = null;
       s.closureReason = 'student_stop_request'; s.phase = 'closure_sighted'; break;
     case 'target_writer': case 'target_matchgirl':
       s.currentTarget = command.type.slice(7); s.phase = 'n3_request'; break;
     case 'change_target': s.currentTarget = null; s.phase = 'target_choice'; break;
     case 'maintain': s.phase = 'utterance_preview'; break;
     case 'write': s.draft = command.value; break;
-    case 'change_choice': s.draft = ''; s.phase = 'eye_refusal'; break;
-    case 'withdraw': commitNight(s, 'K'); s.phase = 'withdraw_response'; break;
+    case 'change_choice':
+      if (next.edition === previousEdition) { s.draft = ''; s.phase = 'eye_refusal'; }
+      else { commitNight(s, 'K', next.edition); s.phase = 'withdraw_response'; }
+      break;
+    case 'withdraw': commitNight(s, 'K', next.edition); s.phase = 'withdraw_response'; break;
     case 'confirm': s.phase = 'delivery_pending'; break;
     case 'continue':
       if (s.phase === 'acceptance') s.phase = s.night === 1 ? 'delivery_pending' : s.night === 2 ? 'n2_eye_offer' : 'eye_refusal';
       else if (s.phase === 'n2_eye_offer') s.phase = 'eye_refusal';
       else if (s.phase === 'n3_context') s.phase = 'target_choice';
-      else if (s.phase === 'delivery_pending') { commitNight(s, 'D'); s.phase = 'return_response'; }
+      else if (s.phase === 'delivery_pending') { commitNight(s, 'D', next.edition); s.phase = 'return_response'; }
       else closeNight(s);
       break;
     case 'ask_about_egypt': case 'say_goodbye': case 'ask_city_report': case 'ask_leave_for_egypt':
@@ -89,10 +99,11 @@ export function advancePrincePrototype(attempt, command) {
 
 export function restorePrincePrototype(record) {
   try {
-    if (record?.edition !== princePrototypeEdition || typeof record.id !== 'string' || !record.id || record.id.length > 100 ||
+    if (!supportedEdition(record?.edition) || typeof record.id !== 'string' || !record.id || record.id.length > 100 ||
         !(record.parentId === null || (typeof record.parentId === 'string' && record.parentId && record.parentId.length <= 100 && record.parentId !== record.id)) ||
         !Array.isArray(record.events)) return null;
     let replay = createPrincePrototype(record.id, record.parentId);
+    replay.edition = record.edition;
     for (const event of record.events) {
       const next = advancePrincePrototype(replay, event);
       if (next === replay) return null;
@@ -104,7 +115,7 @@ export function restorePrincePrototype(record) {
 
 export function retryPrinceSecondNight(record, id = crypto.randomUUID()) {
   if (!restorePrincePrototype(record) || id === record.id || typeof id !== 'string' || !id || id.length > 100) return null;
-  let replay = createPrincePrototype(id, record.id);
+  let replay = createPrincePrototype(id, record.id, record.edition);
   for (const event of record.events) {
     replay = advancePrincePrototype(replay, event);
     if (replay.state.phase === 'n2_context') return replay;

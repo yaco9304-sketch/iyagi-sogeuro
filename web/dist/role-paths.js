@@ -19,6 +19,7 @@ export function perspectiveReadings(episodeId, roleId) {
   const episode = getEpisode(episodeId), work = characterWorkFor(episodeId, roleId);
   return (work?.readings || []).map(r => ({ ...episode.passages.find(p => p.id === r.passage), ...r })).filter(r => r.pages?.length).map(r => ({...r,
     context: readingContext[roleId] || r.context,
+    time: roleId === 'minister' ? r.time?.replace('체험보다 뒤', '원작에서 · 그 뒤') : r.time,
     question: literaryReadingQuestion(work, {state:{history:[]}}, r),
   }));
 }

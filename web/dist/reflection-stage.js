@@ -1,3 +1,6 @@
+import { syncSaveStatus } from './experience-records.js';
+import { reflectionWritingHint } from './reading-support.js';
+import { readingRoute } from './work-reading-route.js';
 // Presentation state belongs to this attempt/topic; the literary record remains unchanged.
 const positions = new WeakMap();
 function element(tag, className, text) {
@@ -23,18 +26,20 @@ function dialog(title, id) {
   node.append(header);
   return node;
 }
-function reference(panel, title) {
+function reference(panel, title, decorate) {
   const section = element('details', 'reflection-reference');
   section.open = window.matchMedia('(min-width: 851px)').matches;
   section.append(element('summary', '', title));
   const copy = panel.cloneNode(true);
   copy.querySelectorAll('button, input, textarea, select, dialog, nav, form').forEach(node => node.remove());
+  const blocks = [...copy.querySelectorAll('[data-source-block]')].map(node => ({ node, block: Number(node.dataset.sourceBlock) }));
   for (const node of [copy, ...copy.querySelectorAll('*')]) {
     for (const attribute of [...node.attributes]) {
       if (attribute.name !== 'class') node.removeAttribute(attribute.name);
     }
   }
   copy.className = 'reflection-reference-text';
+  decorate?.(blocks);
   section.append(copy);
   return section;
 }
@@ -71,22 +76,85 @@ export function mountReflectionStage(container, owner) {
   const references = element('aside', 'reflection-references');
   references.setAttribute('aria-label', '글을 쓸 때 참고할 대목');
   const editor = element('section', 'reflection-editor');
-  editor.append(element('p', 'reflection-writing-question', question.textContent));
-  if (support) editor.append(support);
+  const writingQuestion = element('p', 'reflection-writing-question', question.textContent);
+  writingQuestion.id = 'reflection-writing-focus';
+  const writingHint = element('p', 'reflection-mark-help', reflectionWritingHint(Boolean(sheet.querySelector('.first-reading-memory'))));
+  writingHint.id = 'reflection-writing-hint';
+  field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), writingQuestion.id, writingHint.id].filter(Boolean).join(' '));
+  editor.append(writingQuestion, writingHint);
+  const sourceMarkEnabled = support && typeof owner.markSourceLine === 'function';
+  let updateMarkedLine;
+  let thoughtSection;
+  if (sourceMarkEnabled) {
+    const prompt = element('p', 'reflection-evidence-prompt', '어느 말 때문에 그렇게 생각했나요?');
+    const selected = element('div', 'reflection-selected-line');
+    selected.setAttribute('role', 'status');
+    const clear = button('clear-source-mark', '표시 지우기');
+    const update = () => {
+      const marked = owner.selectedReadingMark();
+      selected.replaceChildren(marked
+        ? element('p', '', `${owner.markNotice ? owner.markNotice + ' ' : ''}${marked.label} · ${marked.text}`)
+        : element('p', '', '작품 대목에서 ‘이 말 짚기’를 눌러 보세요.'));
+      owner.syncReadingMarkControls(support);
+      clear.hidden = !marked;
+      references.querySelectorAll('[data-source-mark]').forEach(control => {
+        const pressed = marked?.page === Number(control.dataset.markPage) && marked?.block === Number(control.dataset.markBlock);
+        control.setAttribute('aria-pressed', String(pressed));
+        control.textContent = pressed ? '짚은 말' : '이 말 짚기';
+      });
+    };
+    updateMarkedLine = update;
+    clear.addEventListener('click', () => {
+      owner.markSourceLine(null); update(); syncSaveStatus(sheet, owner.store); field.focus();
+    });
+    const findSource = button('find-source', '작품 대목 펼쳐 짚기');
+    findSource.addEventListener('click', () => {
+      const source = references.querySelector('.reflection-reference');
+      source.open = true;
+      source.querySelector('[data-source-mark]')?.focus();
+    });
+    editor.append(prompt, findSource, element('p', 'reflection-mark-help', '표시는 한 곳만 남겨요. 다른 말을 짚으면 바뀌어요.'), selected, clear);
+    support.querySelector(':scope > [data-marked-line]')?.remove();
+    const choices = support.querySelector(':scope > details > fieldset');
+    if (choices) {
+      thoughtSection = element('section', 'reflection-thought-change');
+      choices.querySelector('legend').textContent = owner.reflectionLegend();
+      thoughtSection.append(choices);
+      support.querySelector(':scope > details')?.remove();
+    }
+    support.querySelector('[data-character="reading-support"]').textContent = '체험의 말·읽기 도움';
+    update();
+  } else if (support) editor.append(support);
   // Rabbit's reading support predates the shared wrapper. Keep its live controls and listeners.
   if (!support) [...sheet.children].filter(node => node.matches('[data-palace="reading-support"], [data-rabbit-reading-support], [data-marked-line]')).forEach(node => editor.append(node));
   editor.append(writeLabel, writing);
+  if (thoughtSection) writing.insertBefore(thoughtSection, writing.querySelector('[data-record-action="finish-activity"]'));
   columns.append(references, editor);
   writeDialog.append(columns);
   const resources = dialog('다른 대목과 내 기록', 'reflection-resources-title');
   resources.dataset.reflectionResources = '';
   if (topics) resources.append(topics);
+  if (sourceMarkEnabled) resources.append(support);
   if (tools) resources.append(tools);
+  resources.insertAdjacentHTML('beforeend', readingRoute(owner.work?.episode || 'palace-draft-v4'));
   const footer = element('nav', 'reflection-footer'); footer.setAttribute('aria-label', '읽은 뒤 할 일');
   const more = button('resources', '다른 대목·다시 해 보기'); more.setAttribute('aria-haspopup', 'dialog');
-  const next = button('next', '내 말과 견주기');
+  const next = button('next', '내 말과 비교하기');
   const write = button('write', field.value.trim() ? '쓰던 생각 이어 쓰기' : '내 생각 남기기'); write.setAttribute('aria-haspopup', 'dialog');
   footer.append(more, next, write); sheet.append(footer, writeDialog, resources);
+  const stacked = window.matchMedia('(max-width: 850px)');
+  const syncColumns = () => {
+    const before = stacked.matches ? null : editor;
+    if (references.nextElementSibling === before) return;
+    const focused = references.contains(document.activeElement) ? document.activeElement : null;
+    if (typeof columns.moveBefore === 'function') columns.moveBefore(references, before);
+    else {
+      columns.insertBefore(references, before);
+      focused?.focus({ preventScroll: true });
+    }
+  };
+  syncColumns();
+  stacked.addEventListener('change', syncColumns);
   const wide = window.matchMedia('(min-width: 1080px)');
   const sync = () => {
     const sourceOnly = !wide.matches && workspace.querySelector('[data-comparison-current]').dataset.comparisonCurrent === 'source';
@@ -96,11 +164,25 @@ export function mountReflectionStage(container, owner) {
   observer.observe(workspace.querySelector('[data-comparison-current]'), { attributes: true, attributeFilter: ['data-comparison-current'] });
   wide.addEventListener('change', sync);
   owner.cleanupReflection?.();
-  owner.cleanupReflection = () => { observer.disconnect(); wide.removeEventListener('change', sync); };
+  owner.cleanupReflection = () => { observer.disconnect(); wide.removeEventListener('change', sync); stacked.removeEventListener('change', syncColumns); };
   next.addEventListener('click', () => { workspace.querySelector('[data-comparison-pane="experience"]').click(); workspace.querySelector('[data-comparison-panel="experience"]').focus({ preventScroll: true }); });
   const openWriting = () => {
     const sourcePanel = workspace.querySelector('[data-comparison-panel="source"]');
-    const source = reference(sourcePanel, '지금 읽은 작품 대목');
+    const source = reference(sourcePanel, '지금 읽은 작품 대목', sourceMarkEnabled ? blocks => {
+      blocks.forEach(({ node, block }) => {
+        node.id = `reflection-source-block-${block}`;
+        const pick = button('mark-source-line', '이 말 짚기');
+        pick.dataset.sourceMark = '';
+        pick.dataset.markPage = String(owner.sourcePage);
+        pick.dataset.markBlock = String(block);
+        pick.setAttribute('aria-describedby', node.id);
+        pick.addEventListener('click', () => {
+          if (!owner.markSourceLine({ page: Number(pick.dataset.markPage), block })) return;
+          updateMarkedLine(); syncSaveStatus(sheet, owner.store);
+        });
+        node.after(pick);
+      });
+    } : undefined);
     if (memory.sourceOpen !== undefined) source.open = memory.sourceOpen;
     source.addEventListener('toggle', () => { if (source.isConnected) memory.sourceOpen = source.open; });
     const turns = element('nav', 'reflection-reference-turns');
@@ -118,6 +200,9 @@ export function mountReflectionStage(container, owner) {
     });
     if (turns.childElementCount) source.append(turns);
     references.replaceChildren(source, reference(workspace.querySelector('[data-comparison-panel="experience"]'), '내 체험에서 한 말'));
+    const firstThought = sheet.querySelector('.first-reading-memory');
+    if (firstThought) references.prepend(firstThought.cloneNode(true));
+    updateMarkedLine?.();
     memory.writing = true;
     writeDialog.showModal();
     if (memory.referenceTurn) {

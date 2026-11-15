@@ -21,6 +21,7 @@ async function inventory(root) {
   }));
 }
 
+await import('./build-reading-guide.mjs');
 await rm(usb, { recursive: true, force: true });
 await rm(source, { recursive: true, force: true });
 await mkdir(usb, { recursive: true });

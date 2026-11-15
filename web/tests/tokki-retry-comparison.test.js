@@ -109,3 +109,13 @@ test('comparison escapes authored HTML and remains a closed optional disclosure'
   assert.match(html, /토끼의 장담 다시 읽기/);
   assert(!html.includes('재시도'));
 });
+
+test('an explicit one-turn retry only compares outcomes after an unchanged earlier conversation', () => {
+  const parent = first(['claim', 'ask-turtle', 'escort']);
+  const current = again(parent, ['claim', 'help', 'search']);
+  current.retryFrom = 1;
+  assert.equal(retryComparisonFor(current, parent)?.before.action, 'ask-turtle');
+  const changedEarlier = structuredClone(current);
+  changedEarlier.state.history[0].speech = '앞서 한 말도 달라진 경우';
+  assert.equal(retryComparisonFor(changedEarlier, parent), null);
+});

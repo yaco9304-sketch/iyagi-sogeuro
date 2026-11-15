@@ -157,7 +157,7 @@ try {
     teacher = await page(1366, 900); await teacher.goto(origin);
     const direct = await teacher.locator('a[href="classroom.html"]:visible').count();
     await teacher.locator('[data-class-entry]').click();await teacher.locator('.class-entry-footer a[href="#group"]').click(); await teacher.locator('.class-entry-links a[href="classroom.html"]').click();
-    await teacher.locator('#teacher-create').waitFor(); r.observations.push({ landingVisibleDirectTeacherLinks: direct, path: '멀티플레이 → 선생님 · 수업 열기', actionClicks: 2 }); await shot(teacher, 'teacher-entry');
+    await teacher.locator('#teacher-create').waitFor(); r.observations.push({ landingVisibleDirectTeacherLinks: direct, path: '함께 하기 → 선생님 · 수업 열기', actionClicks: 2 }); await shot(teacher, 'teacher-entry');
   });
   await run('T-03', async r => {
     if (!teacher || !await teacher.locator('#teacher-create').count()) { teacher = await page(); await teacher.goto(`${origin}/classroom.html`); }

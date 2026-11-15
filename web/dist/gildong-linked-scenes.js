@@ -47,8 +47,10 @@ export function createGildongLinkedScenes(previous, motherReading) {
  const leaving={...structuredClone(motherReading),id:'gildong-leaving-day',passage:'gildong-leaving-day',actions,momentPriority:['gd-hope','gd-uncertain','gd-stay-today','gd-leave','gd-ask','gd-pause'],
   question:'달밤 아버지와 다른 날 어머니가 모두 너뿐이 아니라고 해요. 두 말은 길동에게 어떻게 다르게 들렸을까요?'};
  leaving.pages=structuredClone(leaving.pages);
- leaving.pages.at(-1).push(n('길동은 길산을 본받아 세상을 벗어나려 한다고 말했다. 또 초란이 모자를 원수처럼 여겨 큰 화를 입을까 두렵다고 전했다.'));
- leaving.location+='; 1114행 길산과 초란 대목 제작진 요약 추가';
+ leaving.pages=leaving.pages.map(page=>page.map(beat=>beat.text==='길동은 떠나려는 뜻을 더 말했고, 어머니도 슬퍼했다.'
+  ? n('길동은 옛날 길산이라는 사람을 본받아 세상을 벗어나려 한다고 했다. 또 아버지의 첩 초란이 자기와 어머니를 원수처럼 여겨 큰 화를 당할까 두렵다고 했다. 어머니도 슬퍼했다.') : beat));
+ leaving.help='원작의 “마음을 태우느냐”라는 표현에서 느낀 것과, 내가 어머니께 들은 대답을 나누어 읽어 보세요.';
+ leaving.location+='; 1114–1118행 길산·초란 설명과 어머니 반응 제작진 요약';
  leaving.reading=leaving.pages.flat().map(b=>b.speaker?`${b.speaker}: ${b.text}`:b.text).join('\n\n');
  const farewell=reading({id:'gildong-permission-parting',passage:'gildong-permission-parting',title:'아버지와 어머니에게 하직하는 길동',readingLabel:'제작진 현대어 옮김·중간 사건 요약',
   time:'체험보다 뒤 · 원작의 이별',location:'30장 경판본 · 보관 전사본1118–1240행 중 위협 사건 요약,1212–1238행 대사 발췌',
@@ -59,5 +61,15 @@ export function createGildongLinkedScenes(previous, motherReading) {
   ],comparePage:0,actions:[],question:'달밤에는 소인이라던 길동이 이제 소자라고 말해요. 부르는 말의 변화는 어떻게 들리나요?',
   help:'소인은 자신을 낮춰 부르는 말, 소자는 부모에게 아들이 자신을 이르는 말이에요. 길동의 말과 아버지의 대답을 함께 읽어요.'});
  work.readings=[work.readings[0],leaving,farewell];
+ return work;
+}
+
+export function createGildongLinkedScenesV2(previous) {
+ const work=structuredClone(previous);
+ work.version='gildong-linked-scenes-v2';
+ const farewell=work.readings.find(r=>r.id==='gildong-permission-parting');
+ const [father,mother]=farewell.pages;
+ farewell.pages=[father.slice(0,3),father.slice(3),mother];
+ farewell.comparePage=1;
  return work;
 }

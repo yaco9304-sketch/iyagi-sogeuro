@@ -169,7 +169,7 @@ test('a saved prince v2 solo resumes as v2 through render, reload and retry; lea
 });
 
 test('retained prince and minister v2 editions resume; unsupported older editions stay read-only', () => {
-  assert.deepEqual(resumableCharacterEditions.map(work => work.version), ['prince-conversation-v2', 'minister-conversation-v2', 'minister-conversation-v3', 'changnam-conversation-v2', 'teacher-perspective-v1', 'turtle-perspective-v1', 'king-perspective-v1']);
+  assert.deepEqual(resumableCharacterEditions.map(work => work.version), ['gildong-conversation-v3', 'gildong-linked-scenes-v1', 'prince-conversation-v2', 'minister-conversation-v2', 'minister-conversation-v3', 'changnam-conversation-v2', 'teacher-perspective-v1', 'turtle-perspective-v1', 'king-perspective-v1']);
   const stale = { kind: 'character-experience', work: 'happy-prince-v1', role: 'prince-mayor', script: 'mayor-grounded-conversation-v1#0c5ad524', attempt: { version: 'mayor-grounded-conversation-v1', state: { history: [] } } };
   assert.equal(characterRecordRestorable(stale), false);
 });
@@ -185,4 +185,20 @@ test('rooms opened with the earlier definitions keep their manuscript; a new roo
   }
   assert.equal(dialogueForRole('palace-draft-v4', 'rabbit').activityVersion, 'tokki-court-dialogue-v3');
   assert.equal(dialogueForRole('happy-prince-v1', 'prince-statue').activityVersion, 'prince-dialogue-v2');
+});
+
+// A longer solo story must not silently change the classroom manuscript or protocol.
+test('new Gildong solo entry and classroom create/rejoin select their own editions', () => {
+  const solo = new CharacterExperience(); solo.configure('honggildong-v3');
+  assert.equal(solo.work.version, 'gildong-linked-scenes-v2');
+  const definition = dialogueForRole('honggildong-v3', 'gildong');
+  assert.equal(definition.activityVersion, 'gildong-dialogue-v1');
+  assert.equal(definition.digest, 'gildong-conversation-v3#7e3980f8');
+  {
+    const store = new RoomStore();
+    const teacher = createClassroom(store, { episode: 'honggildong-v3', role: 'gildong', groups: 1, requestId: randomUUID(), rosterVersion, activityVersion: definition.activityVersion, writingVersion: 'class-writing-v1' });
+    const student = joinClassroom(store, teacher.snapshot.code, { group: 1, nickname: '학생', protocol: 8, requestId: randomUUID() });
+    assert.equal(store.get(student.snapshot.code, student.token, 8).contentDigest, definition.digest);
+    assert.equal(teacher.snapshot.activityVersion, definition.activityVersion);
+  }
 });

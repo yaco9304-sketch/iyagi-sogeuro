@@ -16,6 +16,7 @@ async function enter(page) {
   await page.waitForFunction(() => document.querySelector('.solo-book-stage')?.dataset.shelfArt === 'true');
   await page.locator('[data-book="palace-draft-v4"]').click();
   await page.waitForFunction(() => document.querySelector('.solo-book-stage').dataset.stage === 'details');
+  await page.locator('[data-action="watch-tokki-recap"]').click();
   await page.waitForFunction(() => document.querySelector('#palace-recap video').readyState >= 2);
 }
 try {

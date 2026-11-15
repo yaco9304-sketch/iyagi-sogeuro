@@ -14,12 +14,24 @@ const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
 const errors = [], writes = [], layouts = [];
 const fixture = process.env.IYAGI_RECAP_FIXTURE;
 if (fixture) {
-  await page.route('**/assets/video/tokki-recap-v2.mp4', route => route.fulfill({ path: fixture, contentType: 'video/mp4' }));
+  await page.route('**/assets/video/tokki-recap-seek-v4.mp4', route => route.fulfill({ path: fixture, contentType: 'video/mp4' }));
   await page.route('**/assets/video/tokki-recap-v2.ko.vtt', route => route.fulfill({ path: '../output/assets/tokki-recap-kling-2026-11-05/tokki-recap-v1.ko-r2.vtt', contentType: 'text/vtt' }));
 }
 page.on('pageerror', e => errors.push(e.message));
 page.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) writes.push(r.url()); });
-const click = id => page.locator(`[data-palace="${id}"]`).click();
+async function readTo(locator) {
+  for (let step = 0; step < 12; step++) {
+    if (await locator.isVisible()) return;
+    const next = page.locator('[data-conversation="next"]:visible');
+    assert.equal(await next.count(), 1, 'expected a visible reading step before the requested control');
+    await next.click();
+  }
+  assert(await locator.isVisible(), 'reading must reach the requested control');
+}
+const click = async id => {
+  const target = page.locator(`[data-palace="${id}"]`);
+  await readTo(target); await target.click();
+};
 const video = () => page.locator('#palace-recap video');
 async function frame(name) {
   await page.locator('#palace-recap').evaluate(d => Promise.all(d.getAnimations().map(a => a.finished)));
@@ -62,12 +74,24 @@ try {
   await page.locator('.palace-sheet[data-palace-page="opening"]').waitFor();
   assert((await page.locator('.palace-scene-art img').getAttribute('src')).includes('rabbit-ride-v2'));
   await click('opening-next'); await click('enter');
+  await readTo(page.locator('[value="help"]'));
   await page.locator('[value="help"]').check(); await click('commit');
+  await readTo(page.locator('[value="search"]'));
   await page.locator('[value="search"]').check(); await click('commit');
   await click('original');
-  await click('original-next'); await click('original-next');
-  assert((await page.locator('.palace-scene-art img').getAttribute('src')).includes('shore-separation'));
-  await click('original-next'); await click('original-next'); await page.locator('#palace-reflection').fill('토끼와 자라는 같은 약속을 다르게 받아들였을 것 같다.');
+  const readingImages = [];
+  for (let pageNumber = 0; pageNumber < 12 && !await page.locator('.palace-reflection').count(); pageNumber++) {
+    readingImages.push(await page.locator('.palace-scene-art img').getAttribute('src'));
+    await click('original-next');
+  }
+  assert(readingImages.some(src => src.includes('shore-separation')), 'original reading includes the shore scene');
+  await page.locator('.palace-reflection').waitFor({ state: 'visible' });
+  assert(await page.locator('[data-comparison-panel="source"]').isVisible(), 'original excerpt remains visible before writing');
+  const compare = page.locator('[data-reflection="next"]');
+  if (await compare.isVisible()) await compare.click();
+  await page.locator('[data-reflection="write"]').click();
+  assert(await page.locator('[data-reflection-writing]').evaluate(dialog => dialog.open));
+  await page.locator('#palace-reflection').fill('토끼와 자라는 같은 약속을 다르게 받아들였을 것 같다.');
   await page.reload();
   // N1: the saved activity is offered first; a new start opens the cover.
   await page.locator('[data-record-action="start-new"]').click();
@@ -76,10 +100,11 @@ try {
   await video().evaluate(v => { window.testRecapVideo = v; return v.play(); });
   await page.evaluate(() => { location.hash = '#solo'; });
   await page.waitForFunction(() => window.testRecapVideo.paused);
-  await page.route('**/assets/video/tokki-recap-v2.mp4', route => route.abort());
+  await page.route('**/assets/video/tokki-recap-seek-v4.mp4', route => route.abort());
   await page.goto(`${origin}/#tokki-experience`); await click('watch-recap');
   await page.locator('[data-recap-error]').waitFor({ state: 'visible' });
   await click('recap-continue'); await click('opening-next');
+  await readTo(page.locator('.palace-choices'));
   assert(await page.locator('.palace-choices').isVisible());
   assert.deepEqual(errors, []); assert.deepEqual(writes, []);
   if (!fixture) {

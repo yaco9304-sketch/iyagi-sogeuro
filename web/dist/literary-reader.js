@@ -77,7 +77,7 @@ export class LiteraryReader {
   }
   reflectionHelp() {
     const pages = this.data.reflection.prompts.find(p => p.id === this.state.question).reread;
-    return `<details class="reader-dialogue-help"><summary>도움</summary>${pages.filter(id => !this.reflectionMain().includes(id)).map(id => this.passageLink(id)).join('')}<p>${this.state.question === 'value' ? '두 장면에서 무엇을 다르게 보고 있니?' : this.improved ? '왕자의 부탁과 제비의 사정을 함께 살펴봐. 인물을 이해해도 행동에 찬성하지 않을 수 있어.' : '어떤 말이나 행동 때문에 그렇게 느꼈니?'}</p></details>`;
+    return `<details class="reader-dialogue-help"><summary>도움</summary>${pages.filter(id => !this.reflectionMain().includes(id)).map(id => this.passageLink(id)).join('')}<p>${this.state.question === 'value' ? '두 장면에서 무엇을 다르게 보고 있나요?' : this.improved ? '왕자의 부탁과 제비의 사정을 함께 살펴보아요. 인물을 이해해도 행동에 찬성하지 않을 수 있어요.' : '어떤 말이나 행동 때문에 그렇게 느꼈나요?'}</p></details>`;
   }
   layoutKey() { return `${innerWidth < 390 ? 'small' : innerWidth < 700 ? 'phone' : innerWidth < 1000 ? 'tablet' : 'wide'}-${innerHeight < 800}`; }
   capacity() { return innerWidth < 390 ? 180 : innerWidth < 700 ? 210 : innerWidth < 1000 || innerHeight < 800 ? 270 : 320; }

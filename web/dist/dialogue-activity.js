@@ -6,12 +6,12 @@ import { shirtFriendWork } from './shirt-friend-experience-data.js';
 import { fatherGroundedWork, shirtFriendGroundedWork } from './branch-grounding-data.js';
 import { brotherGroundedWork, mayorGroundedWork, mayorGroundedWorkV2 } from './branch-grounding-short-data.js';
 import { childGroundedWork, swallowGroundedWork } from './shared-role-grounded-data.js';
-import { characterWorkFor, princeConversationV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2, kingPerspectiveV1 } from './character-experience-data.js';
+import { gildongConversationV3, characterWorkFor, princeConversationV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2, kingPerspectiveV1 } from './character-experience-data.js';
 import { characterScript } from './character-script.js';
 import { createCharacterAttempt, speakAsCharacter, characterChoices } from './character-experience-engine.js';
 import { tokkiCourtWork, tokkiCourtWorkV2, tokkiCourtWorkV3, tokkiCourtWorkV3Interim } from './tokki-court-class.js';
 export const dialogueActivity = 'gildong-dialogue-v1';
-export const dialogueWork = characterWorkFor('honggildong-v3');
+export const dialogueWork = gildongConversationV3;
 export const dialogueDigest = characterScript(dialogueWork);
 // First prompts point only at what every student has seen at the start and leave the reason open (no either-or);
 // compare prompts open the original reading.
@@ -74,7 +74,7 @@ export function dialogueDefinitionFor(value) {
   return correctedEditions[d.activityVersion]?.find(edition => edition.digest === value.contentDigest) ?? d;
 }
 // The court class has no solo CharacterExperience; its current class manuscript is named here.
-const currentClassWorks = [kingPerspectiveV1, tokkiCourtWorkV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2];
+const currentClassWorks = [gildongConversationV3,kingPerspectiveV1, tokkiCourtWorkV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2];
 export const dialogueForRole = (episode, role) => {
   const current = currentClassWorks.find(work => work.episode === episode && work.role === role) || characterWorkFor(episode, role);
   return Object.values(dialogueDefinitions).find(d => d.episode === episode && d.role === role && (!current || d.work === current));

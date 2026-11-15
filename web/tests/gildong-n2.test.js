@@ -18,14 +18,14 @@ test('every Gildong route starts comparison with an actual father exchange, incl
   for (const attempt of ends) {
     const moment = characterMoment(work, attempt, work.readings[0].passage);
     assert(moment); assert.equal(moment.speaker, 'father'); assert(attempt.state.history.includes(moment));
-    const ui = new CharacterExperience(); ui.configure(work.episode); ui.attempt = attempt; ui.page = 'finish';
+    const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt; ui.page = 'finish';
     assert(!ui.comparison().includes('이 대목의 사건을 겪지 않았어요'));
     assert(ui.comparison().includes(moment.response));
   }
 });
 
 test('the continuous original keeps speech, tears, narrated father feelings, rebuke and departure on three short pages', () => {
-  const ui = new CharacterExperience(); ui.configure(work.episode);
+  const ui = new CharacterExperience(); ui.configure(work);
   const p = ui.passage(0); assert.equal(p.pages.length, 3);
   assert.match(p.reading, /아버지를 아버지라/); assert.match(p.reading, /눈물을 흘려 옷을 적셨다/);
   assert.match(p.reading, /가엾었다/); assert.match(p.reading, /제멋대로 될까/);
@@ -41,7 +41,7 @@ test('every heard reply variant retains its source relation and never presents i
     assert(sourceRelationLabels[item.origin.kind]);
     if(item.origin.kind!=='new') assert(item.origin.location);
     heard.add(item.response);
-    const ui=new CharacterExperience();ui.configure(work.episode);ui.attempt=a;
+    const ui=new CharacterExperience();ui.configure(work);ui.attempt=a;
     assert(ui.reaction(item).includes(sourceRelationLabels[item.origin.kind]));
     assert(!ui.reaction(item).includes('전사본'));
   }
@@ -51,9 +51,9 @@ test('every heard reply variant retains its source relation and never presents i
 });
 
 test('writing state and page survive the same-version record boundary, while the former Gildong version stays read-only', () => {
-  const store=memory(), ui=new CharacterExperience(store);ui.configure(work.episode);
+  const store=memory(), ui=new CharacterExperience(store);ui.configure(work);
   ui.selected='g-hard';ui.editing=true;ui.writeDraft('');ui.page='play';ui.persist();
-  const again=new CharacterExperience(store);again.configure(work.episode);again.restore(store.get(ui.attempt.id));
+  const again=new CharacterExperience(store);again.configure(work);again.restore(store.get(ui.attempt.id));
   assert.equal(again.draft,'');assert(again.draftEdited);assert(again.editing);assert.equal(again.selected,'g-hard');
   ui.attempt=paths()[0];ui.page='original';ui.sourcePage=2;ui.persist();
   again.restore(store.get(ui.attempt.id));assert.equal(again.sourcePage,2);
@@ -67,7 +67,7 @@ test('the published Gildong linear editions remain unchanged through later repre
   for(const name of ['honggildong-data.js','honggildong-v2-data.js','honggildong-v3-data.js'].filter(n=>before['web/dist/'+n]))assert.equal(createHash('sha256').update(readFileSync(new URL('../dist/'+name,import.meta.url))).digest('hex'),before['web/dist/'+name]);
 });
 
-const composer=(id='g-name',store)=>{const ui=new CharacterExperience(store);ui.configure(work.episode);ui.selected=id;ui.page='play';ui.openComposer();return ui;};
+const composer=(id='g-name',store)=>{const ui=new CharacterExperience(store);ui.configure(work);ui.selected=id;ui.page='play';ui.openComposer();return ui;};
 const example=id=>work.nodes.courtyard.choices.find(c=>c.id===id).speech;
 const commit=ui=>speakAsCharacter(work,ui.attempt,ui.selected,ui.authoredSpeech());
 
@@ -112,7 +112,7 @@ test('text that was really typed stays student writing even when it equals an ex
   const store=memory(),ui=composer('g-name',store);ui.writeDraft(example('g-name'));
   ui.chooseMeaning('g-hard');assert.equal(ui.draft,example('g-name'));assert.equal(ui.authoredSpeech(),example('g-name'));
   ui.editing=false;assert.equal(ui.authoredSpeech(),undefined);ui.chooseMeaning('g-chance');ui.openComposer();assert.equal(ui.draft,example('g-name'));
-  ui.persist();const again=new CharacterExperience(store);again.configure(work.episode);again.restore(store.get(ui.attempt.id));
+  ui.persist();const again=new CharacterExperience(store);again.configure(work);again.restore(store.get(ui.attempt.id));
   assert(again.draftEdited);assert.equal(again.selected,'g-chance');assert.equal(again.authoredSpeech(),example('g-name'));
   const item=commit(again).state.history[0];assert.equal(item.authored,true);assert.equal(item.speech,example('g-name'));assert.equal(item.action,'g-chance');
   assert.deepEqual(again.snapshot().drafts,[example('g-name')]);
@@ -120,7 +120,7 @@ test('text that was really typed stays student writing even when it equals an ex
 
 test('an untouched example restored mid-composer stays an example; a saved flag is not invented',()=>{
   const store=memory(),ui=composer('g-name',store);ui.chooseMeaning('g-hard');ui.persist();
-  const again=new CharacterExperience(store);again.configure(work.episode);again.restore(store.get(ui.attempt.id));
+  const again=new CharacterExperience(store);again.configure(work);again.restore(store.get(ui.attempt.id));
   assert.equal(again.draftEdited,false);assert.equal(again.draft,example('g-hard'));assert.equal(again.authoredSpeech(),undefined);
 });
 
@@ -142,17 +142,17 @@ test('after cancelling a written draft the two buttons name what each one does',
 });
 
 test('reading screens state context once, the composer states the meaning once, and comparison opens on the father page',()=>{
-  const ui=new CharacterExperience();ui.configure(work.episode);const p=ui.passage(0);
+  const ui=new CharacterExperience();ui.configure(work);const p=ui.passage(0);
   ui.sourcePage=0;assert(ui.sourceText(p).includes(p.context));
   for(const page of [1,2]){ui.sourcePage=page;assert(!ui.sourceText(p).includes(p.context));}
   assert.equal(ui.comparePage(),1);
-  const c=composer();assert.equal((c.view().match(/이야기에 전할 뜻/g) || []).length, 1);
+  const c=composer();assert.equal((c.view().match(/내가 고른 뜻/g) || []).length, 1);
   const summary=ui.passage(1);assert.equal(summary.readingLabel,'제작진 요약');assert.match(summary.title,/요약/);assert(!summary.title.includes('망설임'));
   assert.equal(work.extraReadingsLabel,'요약과 다른 대목 읽기');
 });
 
 test('the closing sources name only what this route heard and keep transcript lines out of the student screen',()=>{
-  const ui=new CharacterExperience();ui.configure(work.episode);ui.page='finish';
+  const ui=new CharacterExperience();ui.configure(work);ui.page='finish';
   for(const a of paths()){
     ui.attempt=a;const html=ui.sources(),adapted=a.state.history.some(h=>h.origin.kind==='adapted'),mother=a.state.history.some(h=>h.speaker==='mother');
     assert(!html.includes('전사본'));assert(!html.includes('체험 대사는 제작진이 새로'));
@@ -167,7 +167,7 @@ test('the closing sources name only what this route heard and keep transcript li
 
 test('the draft v2 record stays a read-only copy under the v3 manuscript',()=>{
   assert.equal(work.version,'gildong-conversation-v3');
-  const store=memory(),ui=new CharacterExperience(store);ui.configure(work.episode);ui.attempt=paths()[0];ui.page='finish';ui.responses={'honggildong-name':'v2_당시생각'};
+  const store=memory(),ui=new CharacterExperience(store);ui.configure(work);ui.attempt=paths()[0];ui.page='finish';ui.responses={'honggildong-name':'v2_당시생각'};
   const record=structuredClone(ui.record('finished'));assert(characterRecordRestorable(record));
   const old={...record,script:'gildong-conversation-v2#00000000',attempt:{...record.attempt,version:'gildong-conversation-v2'}};
   assert(!characterRecordRestorable(old));assert.equal(old.responses['honggildong-name'],'v2_당시생각');assert(old.snapshot.lines.length>0);

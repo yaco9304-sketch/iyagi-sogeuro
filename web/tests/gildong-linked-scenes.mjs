@@ -1,25 +1,24 @@
 import assert from 'node:assert/strict';
+import {openSoloBook,selectSoloRole} from './book-selection-journey.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
-const out=new URL('../../output/development/literary-refinement-2026-11-12/gildong-candidate/',import.meta.url);await mkdir(out,{recursive:true});
+const out=new URL(process.env.IYAGI_LINKED_OUTPUT || '../../output/development/completion-2026-11-13/gildong-production/',import.meta.url);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}),errors=[],checks=[];
 async function next(p){for(let n=0;n<12&&await p.locator('[data-conversation=next]:visible').count();n++)await p.locator('[data-conversation=next]').click();}
 try{
  for(const [width,height] of [[1024,768],[1366,768],[390,844]]){
   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(`http://127.0.0.1:${server.address().port}/#character-experience:honggildong-v3/gildong`);
+  await p.goto(`http://127.0.0.1:${server.address().port}/#solo`);
+  await openSoloBook(p,'honggildong-v3');
+  await selectSoloRole(p,'gildong');
+  await p.locator('[data-action=start-solo]').click();
   await p.locator('.conversation-stage').waitFor();
-  await p.evaluate(async()=>{
-   const [{CharacterExperience},{characterWorkFor},{createGildongLinkedScenes},{mountConversationStage}]=await Promise.all([import('/character-experience.js'),import('/character-experience-data.js'),import('/gildong-linked-scenes.js'),import('/conversation-stage.js')]);
-   const work=createGildongLinkedScenes(characterWorkFor('honggildong-v3','gildong'),characterWorkFor('honggildong-v3','mother').readings[0]);
-   const root=document.querySelector('#experience');
-   const ui=new CharacterExperience();ui.configure(work);ui.page='play';window.candidate=ui;
-   function draw(){root.innerHTML=ui.view();ui.mount(root,draw);mountConversationStage(root,ui);}draw();
-  });
+  assert.equal(await p.locator('[data-character-version]').getAttribute('data-character-version'),'gildong-linked-scenes-v2');
+  await next(p);await p.locator('[data-character=begin]').click();
   await next(p);await p.locator('[name=character-action][value=g-hard]').check();await p.locator('[data-character=commit]').click();await next(p);
   await p.locator('[name=character-action][value=gd-end-early]').check();await p.locator('[data-character=commit]').click();
   assert.match(await p.locator('.conversation-art img').getAttribute('src'),/father-pov/,'previous reply remains with father');
@@ -33,10 +32,29 @@ try{
   await p.locator('.conversation-art img').evaluate(img=>img.decode());
   assert(await p.locator('.conversation-art img').isVisible());
   await p.screenshot({path:fileURLToPath(new URL(`mother-next-day-${width}.png`,out))});
-  await p.locator('[name=character-action][value=gd-pause]').check();await p.locator('[data-character=commit]').click();await next(p);
+  assert.equal(await p.locator('[name=character-action]:visible').count(),0,'reading the scene does not expose all choices');
+  await p.locator('[data-conversation=choose]').click();
+  assert(await p.locator('.conversation-choice-dialog').evaluate(el=>el.matches(':modal')));
+  await p.locator('[name=character-action][value=gd-pause]').check();
+  await p.keyboard.press('Escape');
+  assert(await p.locator('[data-conversation=choose]').evaluate(el=>el===document.activeElement));
+  await p.locator('[data-conversation=choose]').click();
+  assert(await p.locator('[name=character-action][value=gd-pause]').isChecked());
+  await p.locator('[data-character=edit]').click();
+  await p.locator('#character-authored').fill('잠시 생각을 정리하고 싶어요.');
+  await p.locator('[data-character=cancel]').click();
+  assert(await p.locator('.conversation-choice-dialog').evaluate(el=>el.matches(':modal')));
+  await p.locator('[data-character=edit]').click();
+  assert.equal(await p.locator('#character-authored').inputValue(),'잠시 생각을 정리하고 싶어요.');
+  await p.locator('[data-character=cancel]').click();await p.locator('[data-character=commit]').click();await next(p);
   assert.match(await p.locator('.conversation-narration').innerText(),/떠날 뜻을 말하지 않은/);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  checks.push({width,height,previousReplyImage:true,nextDayImage:true,withheldIntent:true});await context.close();
+  await p.reload();
+  await p.locator('[data-record-action=resume]').click();
+  await next(p);
+  assert.equal(await p.locator('[data-character-version]').getAttribute('data-character-version'),'gildong-linked-scenes-v2');
+  assert.match(await p.locator('.conversation-narration').innerText(),/떠날 뜻을 말하지 않은/);
+  checks.push({width,height,bookEntry:true,previousReplyImage:true,nextDayImage:true,withheldIntent:true,reload:true});await context.close();
  }
- assert.deepEqual(errors,[]);console.log('Linked-scene candidate: three viewports preserve prior speaker image and switch at next-day narration.');
-}finally{await writeFile(new URL('results.json',out),JSON.stringify({scope:'Candidate component harness, not production route',checks,errors},null,2));await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
+ assert.deepEqual(errors,[]);console.log('Linked-scene production: three viewports preserve prior speaker image and switch at next-day narration.');
+}finally{await writeFile(new URL('results.json',out),JSON.stringify({scope:'Actual book and role selection, headless Chrome emulation; not physical devices',checks,errors},null,2));await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
