@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {rolePaths} from '../dist/role-paths.js';
 import {openSoloBook,selectSoloRole} from './book-selection-journey.mjs';
-const out='../output/development/sound-effects-2026-11-15/browser';await mkdir(out,{recursive:true});
+const out=process.env.IYAGI_QA_OUTPUT||'../output/development/sound-effects-2026-11-15/browser';await mkdir(out,{recursive:true});
 const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin=`http://127.0.0.1:${server.address().port}`;
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
@@ -22,7 +22,7 @@ try{
   if(work==='honggildong-v3')await page.locator('.solo-book-stage[data-shelf-art=true]').waitFor();
   await openSoloBook(page,work);await selectSoloRole(page,roles.main);
   const opening=await signals();assert(opening.includes('lift'));
-  if(work==='honggildong-v3'){assert(opening.includes('open'));assert(opening.some(x=>x.startsWith('playing:')));}
+  if(work==='honggildong-v3'){assert(opening.includes('open'));assert(opening.includes('playing:book-riffle.mp3'));}
   await page.locator('[data-action=start-solo]').click();
   const prince=roles.main==='prince-statue';
   await page.locator('.palace-sheet, #stage[data-phase]').first().waitFor();

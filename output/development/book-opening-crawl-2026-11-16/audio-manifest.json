@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-16",
+  "creator": "StarNinjas (source recordings); main session ffmpeg arrangement",
+  "source_page": "https://opengameart.org/content/10-book-page-flips",
+  "license": "CC0",
+  "previousEvidence": "output/development/landing-sound-design-2026-11-15/manifest.json",
+  "inputs": [
+    {
+      "path": "output/development/landing-sound-design-2026-11-15/samples/book_flip.3.ogg",
+      "sha256": "ba66b947b6f53f557fa8db37413e66a2168c79ced10ca55a8abdfea134550817"
+    },
+    {
+      "path": "output/development/landing-sound-design-2026-11-15/samples/book_flip.8.ogg",
+      "sha256": "0a39301fbbd9cf422148bebab3c1c8b5bd9eaf08dd780d98832d0ebacbefb35e"
+    },
+    {
+      "path": "output/development/landing-sound-design-2026-11-15/samples/book_flip.4.ogg",
+      "sha256": "4b66e2f2222ad5365f417cdb66a14c81254f4ccac59598e2b9cf334cbca136c4"
+    }
+  ],
+  "output": {
+    "path": "web/dist/assets/sounds/book-riffle.mp3",
+    "sha256": "50a3f39e64fb8876abdc3f07b327e430a5cd85f6ffb8401ab522b5c7489300c4"
+  },
+  "command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-y",
+    "-i",
+    "output/development/landing-sound-design-2026-11-15/samples/book_flip.3.ogg",
+    "-i",
+    "output/development/landing-sound-design-2026-11-15/samples/book_flip.8.ogg",
+    "-i",
+    "output/development/landing-sound-design-2026-11-15/samples/book_flip.4.ogg",
+    "-filter_complex",
+    "[0:a]atrim=0:1.1,asetpts=PTS-STARTPTS,volume=0.4[a];[1:a]atrim=0:0.55,asetpts=PTS-STARTPTS,volume=0.55,adelay=80:all=1[b];[2:a]atrim=0:0.55,asetpts=PTS-STARTPTS,volume=0.45,adelay=210:all=1[c];[a][b][c]amix=inputs=3:normalize=0,alimiter=limit=0.5:level=false,afade=t=in:d=0.015,afade=t=out:st=0.85:d=0.25",
+    "-ar",
+    "44100",
+    "-ac",
+    "2",
+    "-codec:a",
+    "libmp3lame",
+    "-q:a",
+    "4",
+    "web/dist/assets/sounds/book-riffle.mp3"
+  ],
+  "sync": "Single mixed cue starts at cover opening 580ms, paper sounds offset 80ms/210ms aligned to page sweep 660–790ms. Not three competing audio.play calls.",
+  "aiGenerated": false,
+  "physicalListening": false
+}

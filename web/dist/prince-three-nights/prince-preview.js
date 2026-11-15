@@ -1,5 +1,5 @@
 (() => {
-  // output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json
+  // ../output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json
   var reading_pages_default = {
     status: "\uC6D0\uC791 \uC77D\uAE30 \uCD08\uC548 \uBBF8\uAC80\uC218; \uC804\uCCB4 \uC791\uD488 \uB300\uCCB4 \uC544\uB2D8",
     source: "evidence/literature/phase37/happy-prince.txt",
@@ -178,7 +178,7 @@
     context_rule: "\uACAA\uC74C/\uB2E4\uB974\uAC8C \uD568/\uACAA\uC9C0 \uC54A\uC74C\uC744 \uC774\uB825\uC73C\uB85C \uAD6C\uBD84. \uC774\uC9D1\uD2B8 \uC9C8\uBB38 \uACBD\uB85C\uB294 looking-and-listening\uC5D0 \uC5F0\uACB0. \uBAA8\uB4E0 \uACBD\uB85C\uC5D0 \uBAA8\uB4E0 \uB300\uBAA9 \uC811\uADFC."
   };
 
-  // web/experiments/prince-reading-evidence.js
+  // experiments/prince-reading-evidence.js
   function princeSourceQuotes(page) {
     const source = reading_pages_default.pages[page];
     if (!source?.kind.includes("\uC62E\uAE40")) return [];
@@ -190,7 +190,7 @@
     return line ? { ...line, label: "\uC6D0\uC791 \uB300\uC0AC \xB7 \uC81C\uC791\uC9C4 \uD55C\uAD6D\uC5B4 \uC62E\uAE40", title: reading_pages_default.pages[mark.page].title } : null;
   }
 
-  // web/dist/role-briefing-view.js
+  // dist/role-briefing-view.js
   var frames = {
     rabbit: {
       known: "\uC6A9\uC655\uC774 \uBCD1\uC744 \uACE0\uCE58\uB824\uACE0 \uB0B4 \uAC04\uC744 \uAD6C\uD55C\uB2E4. \uC790\uB77C\uC640 \uD568\uAED8 \uC218\uAD81\uC5D0 \uC640 \uC788\uB2E4.",
@@ -270,10 +270,10 @@
     return `<dl class="role-briefing-facts" data-role-briefing>${[["\uB0B4\uAC00 \uC544\uB294 \uC77C", frame.known], ["\uD574 \uBCF4\uACE0 \uC2F6\uC740 \uC77C", frame.purpose], ["\uAC78\uB9AC\uB294 \uAC83", frame.constraint]].map(([label, text]) => `<div><dt>${label}</dt><dd>${escape(text)}</dd></div>`).join("")}</dl><details class="role-briefing-context"><summary>\uC544\uC9C1 \uBAA8\uB974\uB294 \uAC83\uACFC \uC55E\uB4A4 \uC0C1\uD669</summary><p data-role-unknown>${escape(frame.unknown)}</p>${briefing.lines.map((line) => `<p>${escape(line)}</p>`).join("")}<p class="small-note">\uCCB4\uD5D8\uC744 \uC2DC\uC791\uD558\uB294 \uCC98\uC9C0\uB97C \uC815\uB9AC\uD55C \uC548\uB0B4\uC608\uC694. \uB2E4\uB978 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC120\uD0DD\uD574\uB3C4 \uAD1C\uCC2E\uC544\uC694.</p></details>`;
   }
 
-  // web/dist/sound-effects.js
+  // dist/sound-effects.js
   var preferenceKey = "iyagi-sound-effects";
   var defaults = { enabled: true, volume: 25 };
-  var files = { lift: "book-lift.mp3", open: "book-open.mp3", page: "page-turn.mp3", confirm: "confirm.mp3" };
+  var files = { lift: "book-lift.mp3", open: "book-riffle.mp3", page: "page-turn.mp3", confirm: "confirm.mp3" };
   function playEffect(name) {
     globalThis.document?.dispatchEvent(new CustomEvent("iyagi-sound", { detail: name }));
   }
@@ -383,7 +383,7 @@
     } };
   }
 
-  // web/dist/work-introduction-data.js
+  // dist/work-introduction-data.js
   var workIntroductions = {
     "honggildong-v3": {
       "title": "\uD64D\uAE38\uB3D9\uC804",
@@ -642,7 +642,7 @@
     }
   };
 
-  // web/dist/work-reading-route.js
+  // dist/work-reading-route.js
   var workReadingRoutes = {
     "palace-draft-v4": {
       title: "\uD1A0\uB07C\uC804",
@@ -712,7 +712,7 @@
     return `<details class="work-reading-route"><summary>\uCC45\uC73C\uB85C \uB354 \uC77D\uACE0 \uC2F6\uB2E4\uBA74</summary><p>\uC774 \uC571\uC5D0\uC11C\uB294 \uC804\uCCB4 \uC904\uAC70\uB9AC\uC640 \uACE0\uB978 \uB300\uBAA9\uC744 \uC77D\uC5B4\uC694. \uC791\uD488 \uC804\uBB38\uC744 \uBAA8\uB450 \uC2E3\uC9C0\uB294 \uC54A\uC558\uC5B4\uC694.</p><p>${escape2(work.next)}</p><p>\uD559\uAD50\uB098 \uB3C4\uC11C\uAD00\uC5D0\uC11C <strong>${escape2(work.book)}</strong>\uC744 \uCC3E\uC544\uBCF4\uC138\uC694. ${escape2(work.bookNote)}</p><details><summary>\uC571\uC774 \uCC38\uACE0\uD55C \uC6D0\uBB38 \uC790\uB8CC</summary><p>${escape2(work.sourceNote)}</p><a href="${escape2(work.url)}" target="_blank" rel="noopener noreferrer">${escape2(work.sourceLabel)} \uBCF4\uAE30 \xB7 \uC0C8 \uD0ED</a><p>\uC778\uD130\uB137 \uC5F0\uACB0\uC774 \uD544\uC694\uD574\uC694. \uC790\uB8CC\uB97C \uC5F4\uC5C8\uB2E4\uACE0 \uB3C5\uC11C\uB97C \uB9C8\uCE5C \uAC83\uC73C\uB85C \uAE30\uB85D\uD558\uC9C0 \uC54A\uC544\uC694.</p></details></details>`;
   }
 
-  // web/dist/work-synopsis.js
+  // dist/work-synopsis.js
   var escape3 = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   function openSynopsis(id, opener) {
     const work = workIntroductions[id];
@@ -726,7 +726,7 @@
     dialog.id = "work-synopsis";
     dialog.className = "work-synopsis";
     dialog.setAttribute("aria-labelledby", "work-synopsis-title");
-    dialog.innerHTML = `<header><h2 id="work-synopsis-title" tabindex="-1">${escape3(work.title)} \xB7 \uC904\uAC70\uB9AC</h2><button type="button" data-synopsis-close aria-label="\uC904\uAC70\uB9AC \uB2EB\uAE30">\uB2EB\uAE30 \xD7</button></header><article><p>\uC904\uAC70\uB9AC\uB294 \uCCB4\uD5D8\uC744 \uB9C8\uCE5C \uB4A4 \uC77D\uC5B4\uB3C4 \uC88B\uC544\uC694.</p><p class="synopsis-scope">${escape3(work.scope)}</p>${work.parts.map((part) => `<section><h3>${escape3(part.title)}</h3><p>${escape3(part.text)}</p></section>`).join("")}<footer><p>\uC81C\uC791\uC9C4\uC774 \uC6D0\uC791\uC744 \uAC04\uCD94\uB9B0 \uAE00</p><p>${escape3(work.source)}</p></footer></article>`;
+    dialog.innerHTML = `<header><h2 id="work-synopsis-title" tabindex="-1">${escape3(work.title)} \xB7 \uC904\uAC70\uB9AC</h2><button type="button" data-synopsis-close aria-label="\uC904\uAC70\uB9AC \uB2EB\uAE30">\uB2EB\uAE30 \xD7</button></header><article><p>\uC904\uAC70\uB9AC\uB294 \uCCB4\uD5D8\uC744 \uB9C8\uCE5C \uB4A4 \uC77D\uC5B4\uB3C4 \uC88B\uC544\uC694.</p><p class="synopsis-scope">${escape3(work.scope)}</p>${work.parts.map((part) => `<section><h3>${escape3(part.title)}</h3><p>${escape3(part.text)}</p></section>`).join("")}<footer><p>\uC6D0\uC791 \uC694\uC57D</p><p>${escape3(work.source)}</p></footer></article>`;
     document.body.append(dialog);
     dialog.querySelector("footer").insertAdjacentHTML("beforeend", readingRoute(id));
     dialog.querySelector("[data-synopsis-close]").addEventListener("click", () => dialog.close());
@@ -742,13 +742,13 @@
     return () => dialog.close();
   }
 
-  // web/dist/reading-support.js
+  // dist/reading-support.js
   var thoughtChanges = { same: "\uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC608\uC694", clearer: "\uC0DD\uAC01\uC740 \uAC19\uACE0, \uAE4C\uB2ED\uC774 \uB354 \uBD84\uBA85\uD574\uC84C\uC5B4\uC694", changed: "\uC0DD\uAC01\uC774 \uB2EC\uB77C\uC84C\uC5B4\uC694" };
   function reflectionWritingHint(hasFirstThought) {
     return hasFirstThought ? "\uCC98\uC74C \uC0DD\uAC01\uACFC \uACAC\uC8FC\uC5B4, \uC9C0\uAE08 \uC0DD\uAC01\uC758 \uAE4C\uB2ED\uC774 \uB418\uB294 \uB9D0\uC744 \uC368 \uBCF4\uC138\uC694. \uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC5EC\uB3C4 \uAD1C\uCC2E\uC544\uC694." : "\uC791\uD488\uC5D0\uC11C \uC5B4\uB5A4 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC77D\uACE0 \uADF8\uB807\uAC8C \uC0DD\uAC01\uD588\uB294\uC9C0 \uD568\uAED8 \uC368 \uBCF4\uC138\uC694.";
   }
 
-  // web/dist/music-registry.js
+  // dist/music-registry.js
   var commonMusic = Object.freeze({
     title: "Growing Up",
     artist: "Scott Buckley",
@@ -823,7 +823,7 @@
   });
   var musicForContext = (context, work) => context === "landing" ? landingMusic : workMusic[work] || commonMusic;
 
-  // web/dist/music-controller.js
+  // dist/music-controller.js
   var defaultMusicVolume = 30;
   var volumeKey = "iyagi-music-volume";
   function parseMusicVolume(value) {
@@ -1039,7 +1039,7 @@
     };
   }
 
-  // web/experiments/prince-reading-settings.js
+  // experiments/prince-reading-settings.js
   function mountPrinceReadingSettings() {
     if (document.body.dataset.production !== "true") return;
     const key = "iyagi-reading-settings", root = document.documentElement;
@@ -1097,7 +1097,7 @@
     apply();
   }
 
-  // web/experiments/prince-three-nights.js
+  // experiments/prince-three-nights.js
   var princePrototypeEdition = "prince-three-nights-prototype-v4";
   var previousEdition = "prince-three-nights-prototype-v2";
   var supportedEdition = (edition) => [princePrototypeEdition, previousEdition, "prince-three-nights-prototype-v3"].includes(edition);
@@ -1286,7 +1286,7 @@
     return null;
   }
 
-  // web/experiments/prince-first-request.js
+  // experiments/prince-first-request.js
   function firstRequestView(state, beatIndex, beat, presentation, look) {
     if (presentation === 3 && state.phase === "n1_context") return firstRequestObservations[look] || firstRequestObservations.swallow;
     if (presentation === 2 || presentation === 3) return beat;
@@ -1378,7 +1378,7 @@
     ruby: { scene: "swallow", speaker: "\uB0B4\uAC00 \uD560 \uC218 \uC788\uB294 \uC77C", text: "\uB0B4 \uCE7C\uC790\uB8E8\uC5D0\uB294 \uB8E8\uBE44\uAC00 \uC788\uB2E4. \uD558\uC9C0\uB9CC \uBC1C\uC774 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4, \uB0B4\uAC00 \uC9C1\uC811 \uC800 \uC9D1\uC73C\uB85C \uAC08 \uC218\uB294 \uC5C6\uB2E4.", sourceLines: [611, 614] }
   };
 
-  // web/experiments/prince-preview-content.js
+  // experiments/prince-preview-content.js
   function entryId(s) {
     switch (s.phase) {
       case "acceptance":
@@ -1539,7 +1539,7 @@
     return `\uB0B4\uAC00 \uACE0\uB978 \uD589\uB3D9: ${turn.action === "F" ? "\uC624\uB298 \uBD80\uD0C1 \uB9C8\uCE58\uAE30" : turn.action === "K" ? "\uB208\uC758 \uBCF4\uC11D\uC744 \uB0B4\uB2EC\uB77C\uB294 \uBD80\uD0C1 \uAC70\uB450\uAE30" : "\uD558\uB8FB\uBC24 \uBA38\uBB3C\uB7EC \uB2EC\uB77C\uACE0 \uD558\uAE30"}`;
   }
 
-  // web/experiments/prince-entry-reading.js
+  // experiments/prince-entry-reading.js
   var princeEntryReading = {
     version: "prince-entry-reading-v1",
     source: "Oscar Wilde, The Happy Prince \xB7 Project Gutenberg #902",
@@ -1570,7 +1570,7 @@
     return value && value.version === princeEntryReading.version && Number.isInteger(value.page) && value.page >= 0 && value.page <= princeEntryReading.pages.length && typeof value.note === "string" && value.note.length <= 2e3 && typeof value.entered === "boolean";
   }
 
-  // web/experiments/prince-preview-state.js
+  // experiments/prince-preview-state.js
   var previewKey = "iyagi-internal-prince-preview-v1";
   function previewEntry(record, { entryReading = false } = {}) {
     return { record, ui: {
@@ -1663,7 +1663,7 @@
     return { snapshot: () => structuredClone(value), save: save2, clear };
   }
 
-  // web/experiments/prince-replay-comparison.js
+  // experiments/prince-replay-comparison.js
   function secondNight(record) {
     let replay = createPrincePrototype(record.id, record.parentId, record.edition), start = null;
     for (const event of record.events) {
@@ -1680,7 +1680,7 @@
     return { start: before.start, before, after, sameAction: before.turn.action === after.turn.action && before.turn.target === after.turn.target };
   }
 
-  // web/experiments/prince-preview.js
+  // experiments/prince-preview.js
   var entryOptions = { entryReading: document.body.dataset.production === "true" };
   var storageKey = document.body.dataset.storageKey || previewKey;
   var stage = document.querySelector("#stage");

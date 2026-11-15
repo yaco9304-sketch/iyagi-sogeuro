@@ -529725,5 +529725,16 @@
       "4",
       "web/dist/assets/sounds/confirm.mp3"
     ]
+  },
+  "web/dist/assets/sounds/book-riffle.mp3": {
+    "category": "download",
+    "source_page": "https://opengameart.org/content/10-book-page-flips",
+    "copyright": "StarNinjas; CC0 dedication",
+    "license": "CC0",
+    "modification": "Three existing recordings trimmed, delayed, mixed and peak-limited; no AI generation",
+    "evidence": [
+      "output/development/book-opening-crawl-2026-11-16/audio-manifest.json",
+      "output/development/landing-sound-design-2026-11-15/manifest.json"
+    ]
   }
 }

@@ -28,15 +28,16 @@ try {
       assert(await intro.locator('[data-introduction="continue"]').isVisible());
       const pause = intro.locator('[data-introduction="pause"]');
       if (await pause.isVisible()) { await pause.click(); assert.equal(await pause.textContent(),'계속 보기'); }
-      assert.equal(await intro.locator('#synopsis-part-title').textContent(),work.parts[0].title);
-      for (const part of work.parts.slice(1)) {
-        await intro.locator('[data-introduction="next"]').click();
-        assert.equal(await intro.locator('.introduction-line').textContent(),part.text);
-        assert.equal(await page.evaluate(()=>document.activeElement.id),'synopsis-part-title');
-      }
-      assert(await intro.locator('[data-introduction="next"]').isDisabled());
-      await intro.locator('[data-introduction="previous"]').click();
-      assert.equal(await intro.locator('.introduction-line').textContent(),work.parts.at(-2).text);
+      assert.equal(await intro.locator('.introduction-source').textContent(),'원작 요약');
+      assert.deepEqual(await intro.locator('.introduction-line').allTextContents(),work.parts.map(part=>part.text));
+      assert.equal(await intro.locator('.introduction-pager').count(),0);
+      const time = await intro.locator('.introduction-crawl').evaluate(el=>el.getAnimations()[0].currentTime);
+      await page.waitForTimeout(100);
+      assert.equal(await intro.locator('.introduction-crawl').evaluate(el=>el.getAnimations()[0].currentTime),time);
+      await pause.click();
+      await page.waitForTimeout(100);
+      assert(await intro.locator('.introduction-crawl').evaluate((el,t)=>el.getAnimations()[0].currentTime>t,time));
+      await pause.click();
       await intro.locator('[data-introduction="synopsis"]').click();
       assert(await page.locator('#work-synopsis').evaluate(d=>d.open));
       assert.equal(await page.locator('#work-synopsis article section').count(),work.parts.length);
@@ -52,16 +53,24 @@ try {
       await page.keyboard.press('Escape');
       await page.locator('#work-synopsis').waitFor({state:'detached'});
       assert.equal(await page.evaluate(()=>document.activeElement?.dataset.introduction),'synopsis');
-      if (await intro.locator('[data-introduction="static"]').isVisible()) await intro.locator('[data-introduction="static"]').click();
+
       await page.screenshot({path:`${out}/${id}-${viewport.width}.png`});
       await intro.locator('[data-introduction="continue"]').click();
       assert(await page.locator('#solo-role-dialog').evaluate(d=>d.open));
       for (const role of [rolePaths[id].main,...rolePaths[id].contrast]) {
-        if (role !== rolePaths[id].main && !await page.locator('.role-alternatives').evaluate(el=>el.open)) await page.locator('.role-alternatives summary').click();
+        assert.equal(await page.locator('.role-detail').count(),0);
+        assert.equal(await page.locator('[data-action=start-solo]').count(),0);
         await page.locator(`[name="role"][value="${role}"]`).check();
+        await page.locator('[data-action=show-role-situation]').click();
+        assert.equal(await page.locator('.role-picker').count(),0);
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-title');
         await page.locator('.role-briefing-context summary').click();
         const briefing = await page.locator('.role-detail').innerText();
         for (const line of soloRoleBriefing(id,role).lines) assert(briefing.includes(line));
+        await page.screenshot({path:`${out}/briefing-${id}-${role}-${viewport.width}.png`});
+        await page.locator('[data-action=choose-role]').click();
+        assert(await page.locator(`[name="role"][value="${role}"]`).isChecked());
+        assert.equal(await page.evaluate(()=>document.activeElement.value),role);
       }
       await page.screenshot({path:`${out}/briefing-${id}-${viewport.width}.png`});
       await page.locator('[data-action="read-synopsis"]').click();
@@ -96,14 +105,14 @@ try {
   await finishing.locator('[data-book="happy-prince-v1"]').click();
   await finishing.locator('[data-introduction=pause]').waitFor();
   await finishing.locator('[data-introduction=pause]').focus();
-  await finishing.locator('[data-introduction=pause]').waitFor({state:'hidden',timeout:12000});
-  assert.equal(await finishing.evaluate(()=>document.activeElement.id),'chapter-title');
-  assert.equal(await finishing.locator('[data-introduction=static]').isVisible(),false);
-  await finishing.keyboard.press('Tab');
-  assert.equal(await finishing.evaluate(()=>document.activeElement.dataset.introduction),'next');
-  assert.equal(await finishing.locator('.work-introduction').evaluate(el=>el.getAnimations({subtree:true}).length),0);
-  await finishing.screenshot({path:`${out}/natural-finish-focus.png`});
-  result.naturalFinishFocus=true;await natural.close();
+  await finishing.locator('.introduction-crawl').evaluate(el=>el.getAnimations()[0].finish());
+  await finishing.waitForFunction(()=>document.querySelector('[data-introduction=pause]').textContent==='처음부터 보기');
+  assert.equal(await finishing.evaluate(()=>document.activeElement.dataset.introduction),'pause');
+  await finishing.locator('[data-introduction=pause]').click();
+  await finishing.waitForTimeout(100);
+  assert(await finishing.locator('.introduction-crawl').evaluate(el=>el.getAnimations()[0].currentTime<1000));
+  await finishing.screenshot({path:`${out}/replay.png`});
+  result.fastForwardFinishAndReplay=true;await natural.close();
   assert.deepEqual(result.errors,[]);
   result.reducedMotionAndRotation=true;
 } finally {

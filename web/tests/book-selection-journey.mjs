@@ -20,7 +20,10 @@ export async function ensureSoloBook(page) {
 export async function selectSoloRole(page, role) {
   const introduction = page.locator('[data-introduction="continue"]');
   if (await introduction.isVisible()) await introduction.click();
+  const back = page.locator('[data-action=choose-role]');
+  if (await back.isVisible()) await back.click();
   const input = page.locator(`[name="role"][value="${role}"]`);
   if (await input.count() && !await input.isVisible()) await page.locator('.role-alternatives > summary').click();
   await input.check();
+  await page.locator('[data-action=show-role-situation]').click();
 }

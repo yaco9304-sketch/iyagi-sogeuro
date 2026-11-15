@@ -1,6 +1,6 @@
 const preferenceKey = 'iyagi-sound-effects';
 const defaults = { enabled: true, volume: 25 };
-const files = { lift: 'book-lift.mp3', open: 'book-open.mp3', page: 'page-turn.mp3', confirm: 'confirm.mp3' };
+const files = { lift: 'book-lift.mp3', open: 'book-riffle.mp3', page: 'page-turn.mp3', confirm: 'confirm.mp3' };
 
 export function playEffect(name) {
   globalThis.document?.dispatchEvent(new CustomEvent('iyagi-sound', { detail: name }));

@@ -353,3 +353,6 @@ StarNinjas 책장 녹음3개와 Kenney Interface 클릭1개(CC0)를 게인 조�
 ## 2026-11-15 제비 전달 행동의 기존 삽화 재사용
 
 `prince-writer-observation-v1.png`를 새 제비 혼자 하기 판본의 다락방 삽화로 연결했다. 이미지 바이트·기존 생성 원본·권리 이력은 변경하지 않았다. [사용 위치·해시·시각 한계](../../output/development/role-learning-priorities-2026-11-15/p2-media-reuse.json)를 기록한다. 새 이미지 제작·검수 완료로 표시하지 않는다.
+
+### 2026-11-16 책 펼침 효과음 보강
+StarNinjas CC0 책장 녹음 3개를 겹쳐 `book-riffle.mp3`로 편집했다. 표지 펼침 580ms 뒤 첫 종이, 내부 지면 660~790ms에 후속 종이 소리를 맞췄다. 기존 원본과 소리 설정을 보존했다. [가공 명령·입출력 해시·권리](../../output/development/book-opening-crawl-2026-11-16/audio-manifest.json). 실물 기기 청음은 하지 않았다.

@@ -1,4 +1,4 @@
-// output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json
+// ../output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json
 var reading_pages_default = {
   status: "\uC6D0\uC791 \uC77D\uAE30 \uCD08\uC548 \uBBF8\uAC80\uC218; \uC804\uCCB4 \uC791\uD488 \uB300\uCCB4 \uC544\uB2D8",
   source: "evidence/literature/phase37/happy-prince.txt",
@@ -177,7 +177,7 @@ var reading_pages_default = {
   context_rule: "\uACAA\uC74C/\uB2E4\uB974\uAC8C \uD568/\uACAA\uC9C0 \uC54A\uC74C\uC744 \uC774\uB825\uC73C\uB85C \uAD6C\uBD84. \uC774\uC9D1\uD2B8 \uC9C8\uBB38 \uACBD\uB85C\uB294 looking-and-listening\uC5D0 \uC5F0\uACB0. \uBAA8\uB4E0 \uACBD\uB85C\uC5D0 \uBAA8\uB4E0 \uB300\uBAA9 \uC811\uADFC."
 };
 
-// web/experiments/prince-reading-evidence.js
+// experiments/prince-reading-evidence.js
 function princeSourceQuotes(page) {
   const source = reading_pages_default.pages[page];
   if (!source?.kind.includes("\uC62E\uAE40")) return [];
@@ -189,10 +189,10 @@ function princeEvidenceLine(mark) {
   return line ? { ...line, label: "\uC6D0\uC791 \uB300\uC0AC \xB7 \uC81C\uC791\uC9C4 \uD55C\uAD6D\uC5B4 \uC62E\uAE40", title: reading_pages_default.pages[mark.page].title } : null;
 }
 
-// web/dist/reading-support.js
+// dist/reading-support.js
 var thoughtChanges = { same: "\uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC608\uC694", clearer: "\uC0DD\uAC01\uC740 \uAC19\uACE0, \uAE4C\uB2ED\uC774 \uB354 \uBD84\uBA85\uD574\uC84C\uC5B4\uC694", changed: "\uC0DD\uAC01\uC774 \uB2EC\uB77C\uC84C\uC5B4\uC694" };
 
-// web/experiments/prince-three-nights.js
+// experiments/prince-three-nights.js
 var princePrototypeEdition = "prince-three-nights-prototype-v4";
 var previousEdition = "prince-three-nights-prototype-v2";
 var supportedEdition = (edition) => [princePrototypeEdition, previousEdition, "prince-three-nights-prototype-v3"].includes(edition);
@@ -372,7 +372,7 @@ function restorePrincePrototype(record) {
   }
 }
 
-// web/experiments/prince-first-request.js
+// experiments/prince-first-request.js
 var firstRequestPresentation = {
   context: [
     {
@@ -412,7 +412,7 @@ var firstRequestObservations = {
   ruby: { scene: "swallow", speaker: "\uB0B4\uAC00 \uD560 \uC218 \uC788\uB294 \uC77C", text: "\uB0B4 \uCE7C\uC790\uB8E8\uC5D0\uB294 \uB8E8\uBE44\uAC00 \uC788\uB2E4. \uD558\uC9C0\uB9CC \uBC1C\uC774 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4, \uB0B4\uAC00 \uC9C1\uC811 \uC800 \uC9D1\uC73C\uB85C \uAC08 \uC218\uB294 \uC5C6\uB2E4.", sourceLines: [611, 614] }
 };
 
-// web/experiments/prince-entry-reading.js
+// experiments/prince-entry-reading.js
 var princeEntryReading = {
   version: "prince-entry-reading-v1",
   source: "Oscar Wilde, The Happy Prince \xB7 Project Gutenberg #902",
@@ -440,7 +440,7 @@ function validEntryReading(value) {
   return value && value.version === princeEntryReading.version && Number.isInteger(value.page) && value.page >= 0 && value.page <= princeEntryReading.pages.length && typeof value.note === "string" && value.note.length <= 2e3 && typeof value.entered === "boolean";
 }
 
-// web/experiments/prince-preview-state.js
+// experiments/prince-preview-state.js
 function restorePreview(value) {
   try {
     if (!value || value.version !== 1 || !Number.isSafeInteger(value.revision) || value.revision < 0 || !Array.isArray(value.attempts) || !value.attempts.length) return null;
@@ -456,7 +456,7 @@ function restorePreview(value) {
   }
 }
 
-// web/experiments/prince-records.js
+// experiments/prince-records.js
 var princeStorageKey = "iyagi-prince-three-nights-v1";
 function princeRecordSummary(storage) {
   try {

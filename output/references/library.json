@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-15",
+  "recorded_at": "2026-11-16",
   "purpose": "연구보고서 참고문헌·설계 근거 추적. 기존 조사 기록 통합; 새 문헌 검색 아님.",
   "selection": "목적 표집. 체계적 문헌고찰·효과 검증 주장 아님.",
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
@@ -15771,6 +15771,42 @@
           "limitations": "기존 초록/활동 안내 열람 범위 유지. 논문 전문·학생 교육효과를 확인한 것은 아님. 디지털 적용은 제작진 설계.",
           "evidence": "output/development/role-learning-priorities-2026-11-15/report.md"
         }
+      ]
+    },
+    {
+      "id": "ui-opening-crawl-20261116",
+      "category": "technical_reference",
+      "title": "Star Wars: Episode IV A New Hope - Opening Crawl",
+      "authors": [],
+      "year": null,
+      "urls": [
+        "https://www.starwars.com/video/star-wars-episode-iv-a-new-hope-opening-crawl"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "공식 페이지 소개 문구 열람. 영상 재생·직접 시청 없음.",
+      "design_use": "사용자가 제시한 연속 줄거리 연출의 참고 위치. 방향은 사용자 요청대로 위에서 아래. 영상·음악·로고 복제 없음.",
+      "limitations": "교육 효과나 학생 관찰의 근거가 아닌 인터페이스 설계 참고.",
+      "application_status": "applied",
+      "evidence_paths": [
+        "output/development/book-opening-crawl-2026-11-16/README.md"
+      ]
+    },
+    {
+      "id": "ui-pause-crawl-20261116",
+      "category": "technical_reference",
+      "title": "W3C G4: Allowing the content to be paused and restarted from where it was paused",
+      "authors": [],
+      "year": null,
+      "urls": [
+        "https://www.w3.org/WAI/WCAG22/Techniques/general/G4"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "공식 기법 문서 본문 열람.",
+      "design_use": "자동 이동 줄거리에 일시정지·동일 위치 재개·전체 글 보기·움직임 줄이기 제공.",
+      "limitations": "교육 효과나 학생 관찰의 근거가 아닌 인터페이스 설계 참고.",
+      "application_status": "applied",
+      "evidence_paths": [
+        "output/development/book-opening-crawl-2026-11-16/README.md"
       ]
     }
   ],

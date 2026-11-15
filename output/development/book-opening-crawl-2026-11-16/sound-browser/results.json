@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "opening": true,
+      "readingSound": true,
+      "confirmedSpeechSound": true,
+      "preferencesReload": true,
+      "discussionStops": true,
+      "resetOff": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "opening": true,
+      "readingSound": true,
+      "confirmedSpeechSound": true,
+      "preferencesReload": true,
+      "discussionStops": true,
+      "resetOff": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "opening": true,
+      "readingSound": true,
+      "confirmedSpeechSound": true,
+      "preferencesReload": true,
+      "discussionStops": true,
+      "resetOff": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "opening": true,
+      "readingSound": true,
+      "confirmedSpeechSound": true,
+      "preferencesReload": true,
+      "discussionStops": true,
+      "resetOff": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "opening": true,
+      "readingSound": true,
+      "confirmedSpeechSound": true,
+      "preferencesReload": true,
+      "discussionStops": true,
+      "resetOff": true
+    },
+    {
+      "smallAndLaptop125": true,
+      "missingFileStillAllowsNavigation": true
+    }
+  ],
+  "errors": [],
+  "scope": "Chrome desktop/tablet/touch emulation; real UI actions and media playback events. Context interruption/error cases dispatch diagnostic signals. No physical listening.",
+  "pass": true
+}
