@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-15",
+  "status": "main implementation and self-verification; no external review or student study",
+  "edition": "swallow-delivery-v2",
+  "source": {
+    "path": "evidence/literature/phase37/happy-prince.txt",
+    "sha256": "1029a63f6a04312a637ae2a5bc48af18555db21c4c04c163261e6df93f9e0113",
+    "read_scope": "725–787行を再読。全編再読ではない。",
+    "passages": [
+      "731–755: 왕자의 루비는 없으며 사파이어 눈 하나를 작가에게 보내 달라는 부탁",
+      "758–775: 제비의 거절·왕자의 명령·눈 전달·지붕 구멍·작가의 오해를 포함한 말"
+    ]
+  },
+  "design_basis": {
+    "references": [
+      "ROLE-DRAMA-PAIREDGROUP-IMPROV-20261115",
+      "ROLE-DRAMA-OBJECTS-CHARACTER-20261115"
+    ],
+    "use": "역할의 목적·제약과 물건을 다루는 행동을 연결하는 제작진 적용. 해당 기법의 수업을 그대로 구현한 것은 아님.",
+    "limit": "공식 활동 안내; 특정 가상 분기의 타당성이나 교육효과를 입증한 논문 아님."
+  },
+  "branches": [
+    {
+      "actions": [
+        "sw-carry-eye",
+        "sw-place-eye"
+      ],
+      "source": "원작의 눈 하나 전달·작가의 말",
+      "adaptation": "1인칭 행동 입력으로 분리. 사파이어를 떼는 일과 놓는 일을 별도 확정. 신체 훼손 영상·점수 없음.",
+      "states": "eyes=1, carryingEye=false, deliveredEye=true",
+      "limit": "작가가 왕자/제비에게 감사한다고 새 대사를 만들지 않음. 뒤의 희곡 완성·음식 구매는 실행 결과로 단정하지 않음."
+    },
+    {
+      "actions": [
+        "sw-wait-eye"
+      ],
+      "source": "왕자의 눈을 뽑기 어렵다는 제비의 망설임(758–765)",
+      "adaptation": "망설인 뒤 그 자리에 머무르는 가상 선택. 원작 진행과 구별.",
+      "states": "eyes=2, carryingEye=false, deliveredEye=false",
+      "limit": "보석 전달·도움·상대의 마음 변화는 발생한 것으로 표시하지 않음."
+    },
+    {
+      "actions": [
+        "sw-hold-eye"
+      ],
+      "source": "제비가 눈을 옮기는 동안 보석을 소지한다는 물리적 조건(764–770)",
+      "adaptation": "내려놓기 전 멈추는 가상 선택. 인물의 새 성격·상대의 반응은 발명하지 않음.",
+      "states": "eyes=1, carryingEye=true, deliveredEye=false",
+      "limit": "보석을 전하지 않아도 이미 떼어 온 눈이 자동 복구되지 않음. 이후 일은 미경험으로 남김."
+    }
+  ],
+  "compatibility": {
+    "solo": "swallow-grounded-conversation-v1은 별도 재개 가능 판본으로 보존",
+    "class": "기존 swallow-grounded-dialogue-v1 유지. P5의 새 수업 판본 연계는 남음."
+  }
+}

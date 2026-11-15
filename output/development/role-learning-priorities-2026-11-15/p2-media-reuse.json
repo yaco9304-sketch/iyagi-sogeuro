@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-15",
+  "kind": "existing_asset_reuse",
+  "asset": "web/dist/assets/scenes/prince-writer-observation-v1.png",
+  "sha256": "4bf9201ab563bb9f5334711e8a9a7b430e4ae10b0ee63b11be78bb21ef9036d4",
+  "new_use": "swallow-delivery-v2, 작가의 다락방을 나타내는 기존 삽화",
+  "prior_evidence": "output/assets/prince-first-request-2026-11-14/generation.json",
+  "changed_image_bytes": false,
+  "new_generation": false,
+  "limitations": "외부에서 보이는 다락방의 기존 삽화. 보석을 놓는 손동작·작가가 고개를 드는 반응을 새로 그리거나 애니메이션으로 구현하지 않음. 기존 생성 모델/출처/권리 이력 유지."
+}

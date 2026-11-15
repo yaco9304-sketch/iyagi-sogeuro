@@ -1,0 +1,292 @@
+{
+  "date": "2026-11-15",
+  "scope": "기존 검토 원고·연결된 원작 대목 위치 대조. 이번에 원전 전문을 새로 읽은 것은 아님.",
+  "roles": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "rabbit",
+      "name": "토끼",
+      "lines": [
+        "자라의 등에 타고 바다를 건너 수궁에 왔다. 그런데 용왕이 병을 고치려고 내 간을 구한다는 것을 알게 되었다.",
+        "내 앞에는 용왕이 있고, 나를 데려온 자라도 여기 있다. 육지로 돌아갈 길을 찾아야 한다."
+      ],
+      "basis": "web/dist/tokki-experience-data-v5.js:opening; 토생전 PDF 16–20쪽",
+      "frame": {
+        "known": "용왕이 병을 고치려고 내 간을 구한다. 자라와 함께 수궁에 와 있다.",
+        "purpose": "살아서 육지로 돌아갈 길을 찾고 싶다.",
+        "constraint": "바다를 건너왔고, 지금은 용왕 앞에 있다.",
+        "unknown": "내 말을 듣고 용왕과 자라가 어떻게 답할지는 아직 모른다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        "web/dist/tokki-experience-data-v5.js:opening; 토생전 PDF 16–20쪽"
+      ]
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "name": "자라",
+      "lines": [
+        "용왕의 병을 고치려고 육지에서 토끼를 데려왔다. 그런데 토끼는 간을 몸 밖에 두고 왔다고 한다.",
+        "나는 그 간을 본 적이 없다. 용왕이 내게 묻는다."
+      ],
+      "basis": "current character manuscript: palace-draft-v4/turtle",
+      "frame": {
+        "known": "내가 데려온 토끼가 간을 몸 밖에 두고 왔다고 말한다.",
+        "purpose": "용왕의 병을 고칠 수 있도록 맡은 일을 해내고 싶다.",
+        "constraint": "나는 토끼가 말하는 간을 직접 본 적이 없다.",
+        "unknown": "토끼의 말이 참인지, 거짓인지 아직 확인하지 못했다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "role-turtle-court",
+          "location": "『토생전』 PDF23·27쪽 · 제작진 현대어 풀이 / 마지막 쪽: 원작의 뒤 사건, PDF 35–37쪽 요약·37–38쪽 현대어 옮김"
+        },
+        {
+          "passage": "role-turtle-shore",
+          "location": "『토생전』 PDF 38–39쪽 제작진 현대어 옮김 · 가운데 일부 생략"
+        }
+      ]
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "name": "용왕",
+      "lines": [
+        "병이 깊어져 왕좌에 기대어 있다. 자라가 데려온 토끼는 간을 산에 두고 왔다고 한다.",
+        "병은 고치고 싶지만 토끼의 말을 어떻게 확인할지 아직 모르겠다."
+      ],
+      "basis": "current character manuscript: palace-draft-v4/king",
+      "frame": {
+        "known": "자라가 데려온 토끼는 간을 산에 두고 왔다고 한다.",
+        "purpose": "병을 고칠 방법을 찾고 싶다.",
+        "constraint": "몸이 아프고, 토끼의 말을 바로 확인할 수 없다.",
+        "unknown": "토끼가 내게 하는 말만으로는 간이 있는 곳을 확인할 수 없다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "role-king-proof",
+          "location": "『토생전』 PDF23·27쪽 · 제작진 현대어 풀이 / 마지막 쪽: 『토생전』 PDF 38–39쪽 현대어 옮김 · 가운데 일부 생략"
+        }
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "name": "길동",
+      "lines": [
+        "어머니의 신분 때문에 나는 아버지를 아버지라, 형을 형이라 부르지 못한다.",
+        "밤이 되어 마당에서 아버지와 마주쳤다. 삼켰던 말을 꺼낼 수 있을까?"
+      ],
+      "basis": "current character manuscript: honggildong-v3/gildong",
+      "frame": {
+        "known": "나는 아버지와 형을 다른 집 자식들처럼 부르지 못한다.",
+        "purpose": "삼켰던 말과 서러운 마음을 아버지께 전하고 싶다.",
+        "constraint": "어머니의 신분 때문에 집안에서 호칭을 허락하지 않는다.",
+        "unknown": "아버지가 속으로 나를 어떻게 생각하는지는 직접 알 수 없다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "honggildong-name",
+          "location": "30장 경판본 앞부분, “길동이 재배 고왈”부터 “슬허하믈 마지 아이하더라”까지"
+        },
+        {
+          "passage": "gildong-leaving-day",
+          "location": "홍길동전30장 경판본 · 보관 전사본1104–1116행, 중간의 옛 인물 이야기와 집안 위협 설명은 생략; 1114–1118행 길산·초란 설명과 어머니 반응 제작진 요약"
+        },
+        {
+          "passage": "gildong-permission-parting",
+          "location": "30장 경판본 · 보관 전사본1118–1240행 중 위협 사건 요약,1212–1238행 대사 발췌"
+        }
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "father",
+      "name": "아버지",
+      "lines": [
+        "길동이 밤늦도록 잠들지 못하고 마당에 나와 있다. 무슨 말을 하려는지 짐작은 간다.",
+        "아이가 가엾지만, 뜻을 위로해 주면 집안의 법도를 넘으려 할까 걱정된다."
+      ],
+      "basis": "current character manuscript: honggildong-v3/father",
+      "frame": {
+        "known": "밤늦은 마당에서 길동이 내 앞에 서 있다.",
+        "purpose": "아이에게 답하면서 집안의 법도도 지키고 싶다.",
+        "constraint": "아이가 가엾지만, 위로하면 법도를 넘으려 할까 걱정된다.",
+        "unknown": "내 대답을 들은 뒤 길동이 어떤 말을 더 할지는 아직 모른다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "role-father-moon",
+          "location": "30장 경판본 앞부분, “길동이 재배 고왈”부터 “슬허하믈 마지 아이하더라”까지"
+        }
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "name": "왕자",
+      "lines": [
+        "나는 도시 높은 곳에 선 동상이다. 저 창가에는 바느질하는 어머니와 아픈 아이가 보인다.",
+        "내 칼자루에는 루비가 있지만, 발이 받침대에 붙어 있어 직접 갈 수 없다. 제비 한 마리가 내 곁에 와 있다."
+      ],
+      "basis": "evidence/literature/phase37/happy-prince.txt:565–614",
+      "frame": {
+        "known": "저 창가에 바느질하는 어머니와 아픈 아이가 보인다. 곁에 제비가 있다.",
+        "purpose": "칼자루의 루비를 보내 저 집을 돕고 싶다.",
+        "constraint": "발이 받침대에 붙어 있어 직접 갈 수 없다.",
+        "unknown": "제비가 내 부탁에 어떻게 답할지는 아직 듣지 못했다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "prince-feet",
+          "location": "The Happy Prince, 첫날 밤 “Far away”부터 “Thank you, little Swallow”까지의 부탁과 대답 발췌"
+        },
+        {
+          "passage": "prince-night",
+          "location": "The Happy Prince, 첫 심부름 뒤 “Then the Swallow flew back”부터 “Thinking always made him sleepy”"
+        },
+        {
+          "passage": "prince-useful",
+          "location": "The Happy Prince, 금박을 나누는 대목(“I am covered with fine gold”)부터 작품 끝까지 발췌. 시장의 포고문, 동상을 녹인 뒤의 회의는 생략"
+        }
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "name": "제비",
+      "lines": [
+        "어젯밤 왕자의 루비를 아픈 아이의 집에 전해 주었다. 오늘은 이집트로 떠나려 한다.",
+        "달이 뜨자 인사를 하러 왕자 곁에 왔다. 차가운 바람이 날개 사이로 들어온다. 왕자의 두 눈은 아직 푸르게 빛난다."
+      ],
+      "basis": "current character manuscript: happy-prince-v1/prince-swallow",
+      "frame": {
+        "known": "어젯밤 루비를 전했다. 오늘 밤 왕자의 두 눈은 아직 푸르게 빛난다.",
+        "purpose": "왕자에게 인사하고 이집트로 떠나고 싶다.",
+        "constraint": "밤바람이 차갑고, 왕자가 내 앞에 있다.",
+        "unknown": "오늘 밤 왕자가 무슨 말을 할지는 아직 듣지 못했다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "swallow-another-night",
+          "location": "The Happy Prince · 보관 1910년 영문판 702~779행"
+        }
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "name": "창남",
+      "lines": [
+        "마을에 불이 난 뒤, 나는 어머니께 셔츠를 드렸다. 어머니께는 한 벌이 더 있다고 했지만, 웃옷 안에는 셔츠가 없다.",
+        "체조 시간이 되었다. 친구들이 서 있는 운동장에서 선생님이 내게 말을 건넨다."
+      ],
+      "basis": "current character manuscript: everlasting-shirt-v1/shirt-changnam",
+      "frame": {
+        "known": "불이 난 뒤 어머니께 셔츠를 드렸다. 지금 웃옷 안에는 셔츠가 없다.",
+        "purpose": "체조 시간에 내 사정을 어떻게 말할지 정하고 싶다.",
+        "constraint": "선생님과 친구들이 있는 운동장에서 말을 해야 한다.",
+        "unknown": "친구들이 내 사정을 알고 어떤 반응을 보일지는 아직 모른다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "shirt-hesitation",
+          "location": "만년 셔츠 전사본3절, “온반 학생이 일제히”부터 “모두 생각하였다”까지"
+        },
+        {
+          "passage": "shirt-silence",
+          "location": "기존 읽기 데이터에서 해당 대목 위치 확인"
+        },
+        {
+          "passage": "shirt-concern",
+          "location": "만년 셔츠 전사본4절, “아니오, 양말과 셔츠만은”의 셔츠 대목 발췌"
+        }
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "name": "선생님",
+      "lines": [
+        "체조 시간이다. 모두 웃옷을 벗었는데 창남이만 그대로 서 있다.",
+        "나는 체조를 지시했다. 창남이가 왜 웃옷을 벗지 않는지는 아직 듣지 못했다."
+      ],
+      "basis": "current character manuscript: everlasting-shirt-v1/shirt-teacher",
+      "frame": {
+        "known": "체조 시간에 다른 학생들은 웃옷을 벗었는데 창남이는 그대로 있다.",
+        "purpose": "창남이에게 말을 건네고 수업을 이어가려 한다.",
+        "constraint": "다른 학생들이 기다리고, 창남이가 벗지 않는 까닭은 듣지 못했다.",
+        "unknown": "창남이의 옷 속이나 집안 사정은 아직 알지 못한다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "role-teacher-shirt",
+          "location": "만년 셔츠 전사본3절 · 보관 TXT1108–1140행"
+        }
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "name": "신하",
+      "lines": [
+        "임금은 나를 보내 새 옷을 살펴오라고 했다. 직책을 감당하지 못하거나 어리석은 사람에게는 옷이 안 보인다고 한다.",
+        "내 눈앞에는 베틀이 있지만, 옷감은 보이지 않는다. 직공들이 내 대답을 기다린다."
+      ],
+      "basis": "current character manuscript: emperor-clothes-v1/emperor-minister",
+      "frame": {
+        "known": "새 옷을 살피러 왔지만 내 눈에는 옷감이 보이지 않는다.",
+        "purpose": "임금께 새 옷에 대해 무엇을 아뢸지 정하려 한다.",
+        "constraint": "옷을 못 보면 어리석거나 직책에 맞지 않는다는 말을 들었다.",
+        "unknown": "다른 사람 눈에는 무엇이 보이는지 직접 알 수 없다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "emperor-fear",
+          "location": "Keiserens nye Klæder, “Jeg vil sende min gamle ærlige Minister”부터 “og det gjorde han”까지; 보관 TXT1034–1038행의 임금 방문 발췌"
+        },
+        {
+          "passage": "emperor-voice",
+          "location": "기존 읽기 데이터에서 해당 대목 위치 확인"
+        },
+        {
+          "passage": "emperor-parade",
+          "location": "기존 읽기 데이터에서 해당 대목 위치 확인"
+        }
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "name": "임금",
+      "lines": [
+        "내가 직접 새 옷을 살피러 왔다. 신하들은 아름답다지만 내 눈에는 옷감이 보이지 않는다.",
+        "임금 노릇을 할 자격이 없어서 그런 것일까 두렵다. 곧 큰 행진에서 무엇을 입을지도 정해야 한다."
+      ],
+      "basis": "current character manuscript: emperor-clothes-v1/emperor-king",
+      "frame": {
+        "known": "신하들은 옷이 아름답다고 한다. 내 눈에는 보이지 않는다.",
+        "purpose": "큰 행진에서 무엇을 입을지 정하려 한다.",
+        "constraint": "내가 임금 노릇을 할 자격이 없어서 안 보이는 것일까 두렵다.",
+        "unknown": "신하들도 나처럼 옷을 보지 못하는지는 아직 모른다."
+      },
+      "interpretation": "기존 시작 원고를 근거로 정리한 제작진의 역할 안내. 원작 직접 인용이나 정답 행동 지시가 아님.",
+      "sourceLocations": [
+        {
+          "passage": "role-emperor-loom",
+          "location": "Keiserens nye Klæder · 보관 덴마크어 TXT1034–1038행"
+        }
+      ]
+    }
+  ]
+}

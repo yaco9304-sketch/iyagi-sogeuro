@@ -1,0 +1,86 @@
+[
+  {
+    "source": "output/development/landing-sound-design-2026-11-15/samples/book_flip.4.ogg",
+    "output": "web/dist/assets/sounds/book-lift.mp3",
+    "peak_before_db": -3.8,
+    "gain_db": -5.2,
+    "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "output/development/landing-sound-design-2026-11-15/samples/book_flip.4.ogg",
+      "-af",
+      "volume=-5.20dB",
+      "-codec:a",
+      "libmp3lame",
+      "-q:a",
+      "4",
+      "web/dist/assets/sounds/book-lift.mp3"
+    ]
+  },
+  {
+    "source": "output/development/landing-sound-design-2026-11-15/samples/book_flip.3.ogg",
+    "output": "web/dist/assets/sounds/book-open.mp3",
+    "peak_before_db": -0.0,
+    "gain_db": -9.0,
+    "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "output/development/landing-sound-design-2026-11-15/samples/book_flip.3.ogg",
+      "-af",
+      "volume=-9.00dB",
+      "-codec:a",
+      "libmp3lame",
+      "-q:a",
+      "4",
+      "web/dist/assets/sounds/book-open.mp3"
+    ]
+  },
+  {
+    "source": "output/development/landing-sound-design-2026-11-15/samples/book_flip.8.ogg",
+    "output": "web/dist/assets/sounds/page-turn.mp3",
+    "peak_before_db": 0.0,
+    "gain_db": -9.0,
+    "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "output/development/landing-sound-design-2026-11-15/samples/book_flip.8.ogg",
+      "-af",
+      "volume=-9.00dB",
+      "-codec:a",
+      "libmp3lame",
+      "-q:a",
+      "4",
+      "web/dist/assets/sounds/page-turn.mp3"
+    ]
+  },
+  {
+    "source": "output/development/sound-effects-2026-11-15/sources/click_003.wav",
+    "output": "web/dist/assets/sounds/confirm.mp3",
+    "peak_before_db": -1.4,
+    "gain_db": -7.6,
+    "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "output/development/sound-effects-2026-11-15/sources/click_003.wav",
+      "-af",
+      "volume=-7.60dB",
+      "-codec:a",
+      "libmp3lame",
+      "-q:a",
+      "4",
+      "web/dist/assets/sounds/confirm.mp3"
+    ]
+  }
+]

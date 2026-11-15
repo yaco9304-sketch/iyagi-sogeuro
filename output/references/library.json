@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-07",
+  "recorded_at": "2026-11-15",
   "purpose": "연구보고서 참고문헌·설계 근거 추적. 기존 조사 기록 통합; 새 문헌 검색 아님.",
   "selection": "목적 표집. 체계적 문헌고찰·효과 검증 주장 아님.",
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
@@ -792,6 +792,23 @@
           "read_scope": "소개·언어 표(한국어)·구매 표시 확인. 본편 유료.",
           "limitations": "설치·구매·플레이 없음. 현재 금액이나 모든 기기 호환 보장 아님.",
           "evidence_path": "output/development/student-agency-2026-11-05/play-guide.md"
+        }
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "공식 배급사 소개 본문.",
+          "design_use": "장면 배치로 인과를 검토하는 마무리 활동",
+          "limitations": "작가 시점·성인 소재; 직접 학생 사용 권고 아님; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://annapurnainteractive.com/games/storyteller"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
         }
       ]
     },
@@ -5588,6 +5605,23 @@
           "limitations": "마케팅 문장. 화면 조작의 세부나 학습 효과 근거 아님.",
           "evidence_path": "output/development/role-immersion-2026-11-04/cursor/sources.json"
         }
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "개발사 공식 소개 본문.",
+          "design_use": "경로·이동이 서사 선택이 되는 구조",
+          "limitations": "원작을 변형한 세계; 원작 충실성 근거 아님; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://www.inklestudios.com/80days/"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
       ]
     },
     {
@@ -6837,6 +6871,21 @@
             "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/sources.json"
           ],
           "application_status": "규칙 비교 후보. 제품 미적용. 메인 적용 판단은 main-decision.md 참조."
+        },
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "제작자 배포 페이지의 브라우저판·선택 후원 안내.",
+          "design_use": "짧은 응답 리듬; 내부 연출 평가는 이전 사용자 체험을 참고",
+          "limitations": "이번 조사에서 내부 실행 안 함; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://graebor.itch.io/sort-the-court"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
         }
       ]
     },
@@ -7399,6 +7448,23 @@
             "output/development/learning-design-cursor-2026-11-06/round2/observations.json"
           ]
         }
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "공식 FAQ 관련 본문: 대상·무료 안내·목표·게임 구성.",
+          "design_use": "사실·의견·해결책 구분과 관점 탐색",
+          "limitations": "게임 실행·한국어 지원 미확인; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://quandarygame.org/faq"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
       ]
     },
     {
@@ -7453,6 +7519,23 @@
         "output/development/learning-design-cursor-2026-11-06/report.md",
         "output/development/learning-design-cursor-2026-11-06/sources.json",
         "output/development/learning-design-cursor-2026-11-06/round2/errata.md"
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "개발사 프로젝트 소개 본문.",
+          "design_use": "주장·증거·반박의 연결",
+          "limitations": "iCivics 실행 링크 404; 실행·학생 효과 미확인; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://www.filamentgames.com/project/argument-wars"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
       ]
     },
     {
@@ -7507,6 +7590,23 @@
         "output/development/learning-design-cursor-2026-11-06/report.md",
         "output/development/learning-design-cursor-2026-11-06/sources.json",
         "output/development/learning-design-cursor-2026-11-06/round2/errata.md"
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "개발사 공식 소개 본문.",
+          "design_use": "상대가 보고 들은 사실·행동 이력에 따른 반응",
+          "limitations": "살인 소재; 개발 참조 전용; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://www.inklestudios.com/overboard/"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
       ]
     },
     {
@@ -7534,6 +7634,23 @@
         "output/development/learning-design-cursor-2026-11-06/report.md",
         "output/development/learning-design-cursor-2026-11-06/sources.json",
         "output/development/learning-design-cursor-2026-11-06/round2/errata.md"
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "제작자 About This Game·성인 콘텐츠·언어 안내.",
+          "design_use": "1인칭 탐색과 근거 재검토",
+          "limitations": "폭력·죽음 소재; 문학 해석을 정답 추리로 축소하지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://store.steampowered.com/app/653530/Return_of_the_Obra_Dinn/"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
       ]
     },
     {
@@ -7647,6 +7764,13 @@
           "scope": "공식 HTML의 질문·목적·적용·진행·권리 표기 재열람. PDF·인용 논문 재독 없음.",
           "use": "근거와 기록 재열람, 관점 추정의 한계·재검토를 설계 점검에 활용. 루틴 워크시트 제품 복제 없음.",
           "evidence": "docs/planning/문학체험-통합반영계획.md#11-2026-11-06-후속-개발-계획"
+        },
+        {
+          "date": "2026-11-15",
+          "scope": "공식 HTML 질문·목적·진행 안내 재열람. 이번 PDF 재독 없음.",
+          "use": "주어진 정보의 한계와 추가 단서 뒤 재판단을 설계 후보에 적용",
+          "status": "proposal; no product change",
+          "evidence": "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
         }
       ]
     },
@@ -10889,6 +11013,21 @@
             "output/development/digital-affordance-research-2026-11-15/agy/report.md",
             "output/development/digital-affordance-research-2026-11-15/main-decision.md"
           ]
+        },
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "KCI 서지·초록. 논문 전문 미독.",
+          "design_use": "역할 안의 경험과 역할 밖의 비판적 성찰 연결.",
+          "limitations": "대상 학년·표본·효과 크기 미확인; DOI 미확인.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002411415"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
         }
       ]
     },
@@ -11098,6 +11237,23 @@
             "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md"
           ]
         }
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "공식 배급사 소개 본문.",
+          "design_use": "장면 의미에 맞는 비언어적 상호작용",
+          "limitations": "퍼즐 세부 조작·실행 미확인; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://annapurnainteractive.com/games/florence"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
       ]
     },
     {
@@ -11244,6 +11400,21 @@
             "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/sources.json"
           ],
           "application_status": "규칙 비교 후보. 제품 미적용. 메인 적용 판단은 main-decision.md 참조."
+        },
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "제작자 About This Game·언어·판매 안내.",
+          "design_use": "서로 다른 조건의 균형과 지연된 결과",
+          "limitations": "생존·수치 최적화를 문학 평가로 사용하지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://store.steampowered.com/app/474750/Reigns/"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
         }
       ]
     },
@@ -11448,7 +11619,24 @@
         "https://www.nightschoolstudio.com/oxenfree/"
       ],
       "category": "game-design-reference",
-      "design_use": "능력치·자원·상태·선택 누적 규칙의 비교. 상세 적용 판단은 원보고서와 메인 판단 참조."
+      "design_use": "능력치·자원·상태·선택 누적 규칙의 비교. 상세 적용 판단은 원보고서와 메인 판단 참조.",
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "개발사 공식 소개 본문.",
+          "design_use": "대화·관계와 라디오 물건 행동",
+          "limitations": "스릴러; 생성형 AI 사용이라고 추정하지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://nightschoolstudio.com/oxenfree/"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
+      ]
     },
     {
       "id": "GS-OXENFREE-STEAM-20261112",
@@ -12961,9 +13149,10 @@
       ],
       "year": 2009,
       "venue": "Proceedings of DiGRA 2009",
-      "doi": null,
+      "doi": "10.26503/dl.v2009i1.369",
       "urls": [
-        "https://www.cs.uky.edu/~sgware/reading/papers/wardripfruin2009agency.pdf"
+        "https://www.cs.uky.edu/~sgware/reading/papers/wardripfruin2009agency.pdf",
+        "https://dl.digra.org/index.php/dl/article/view/369"
       ],
       "read_scope": "메인: PDF1–2쪽 초록/도입과 PDF5–6쪽 Agency and Interfaces 관련 구간. 전문 완독 아님.",
       "limitations": "개념적 논의. 본문이 인용하는 Dow의 원실험은 독립 미확인. 초등6학년 문학앱 효과 아님.",
@@ -12981,6 +13170,15 @@
           "record": "output/references/독립형-문학학습-설계근거.md",
           "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
           "status": "proposal"
+        }
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "scope": "PDF1쪽 초록,4~5쪽 Eliza effect와 의도·시스템 모델·반응 관련 구간. 학회 공식 서지의 DOI 확인.",
+          "use": "자유 입력 기대와 실제 지원 행동의 일치, 의미 있는 상태 반응 설계",
+          "status": "proposal; no product change",
+          "evidence": "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
         }
       ]
     },
@@ -13040,6 +13238,23 @@
       "application_status": "조사 및 설계 후보. 게임 규칙 제품 미적용.",
       "evidence_paths": [
         "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md"
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "공식 사이트에서 연결된 제작자 판매 페이지 소개·언어 안내.",
+          "design_use": "1인칭 경험과 전환의 연결",
+          "limitations": "상실 소재; 카메라 입력 차용하지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+          "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+          "investigator": "메인 직접 웹 열람",
+          "evidence_paths": [
+            "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+          ],
+          "urls": [
+            "https://store.steampowered.com/app/1082430/Coda/"
+          ],
+          "research_batch": "role-experience-reference-research-2026-11-15"
+        }
       ]
     },
     {
@@ -14693,6 +14908,870 @@
         "output/development/solo-class-integration-2026-11-15/forms-guide.md",
         "output/development/digital-affordance-research-2026-11-15/main-decision.md"
       ]
+    },
+    {
+      "id": "TEACHER-FEEDBACK-REVISION-20261115",
+      "category": "technical_guidance",
+      "title": "교사 의견 초안과 학생 제출본 연결 · Modern Web Guidance forms",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "search form stale data conflict 및 retrieve forms 417행 전편. 기존 4차시 설계 D/E 재참조; 새 논문 열람 없음.",
+      "design_use": "의견 초안의 대상 회차 고정, 최신 제출본 확인과 명시 전송 분리, 오류 초점과 초안 보존.",
+      "limitations": "기술 지침과 자체 검증; 학생 효과·실기기·배포 검증 아님.",
+      "application_status": "5작품 공통 로컬 구현·메인 자체 검증",
+      "evidence_paths": [
+        "output/development/feedback-revision-2026-11-15/report.md",
+        "output/development/feedback-revision-2026-11-15/forms-guide.md"
+      ]
+    },
+    {
+      "id": "CLASS-READING-RESUME-20261115",
+      "category": "implementation_reference",
+      "title": "4차시 수업의 원작 읽기 재접속·다음 날 재개",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "기존4차시 설계 및 저장 코드 대조. Modern Web Guidance 검색2회(restore saved page state, persist localStorage form drafts), 직접 부합하는 지침 없음. 새 논문 열람 없음.",
+      "design_use": "기존 원작 화면·대목·쪽·복귀 필드 복원. 원작 공개 시점과 기존 기록 보존.",
+      "limitations": "테스트 시계25시간 경과 및 서버 재시작, Chrome 모의 화면; 학생·실기기·닫힌 탭 복구·학습효과 검증 아님.",
+      "application_status": "5작품 로컬 구현·자체 검증",
+      "evidence_paths": [
+        "output/development/class-reading-resume-2026-11-15/plan.md",
+        "output/development/class-reading-resume-2026-11-15/report.md"
+      ]
+    },
+    {
+      "id": "CLASS-TAB-RECOVERY-20261115",
+      "category": "technical_guidance",
+      "title": "수업 참가 화면의 닫힌 탭 복구 · Modern Web Guidance forms",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "form error recovery 검색 후 forms 417행 전문 열람. 기존4차시/다음날 이어읽기 설계 재참조. 새 논문 없음.",
+      "design_use": "복구 입력의 visible label, 코드별 단일 text 입력/numeric 키패드/required/pattern/명시 제출. 교사 안내와 학생 복구 진입 일치.",
+      "limitations": "5작품 새 탭 복구 Chrome 모의 검증; 같은 context 로컬 저장소 유지. 실기기·다른기기 초안·실제 수업 효과 검증 아님.",
+      "application_status": "5작품 공통 로컬 구현 및 자체 검증",
+      "evidence_paths": [
+        "output/development/class-tab-recovery-2026-11-15/plan.md",
+        "output/development/class-tab-recovery-2026-11-15/report.md",
+        "output/development/class-tab-recovery-2026-11-15/forms-guide.md"
+      ]
+    },
+    {
+      "id": "LANDING-AUDIO-20261115",
+      "category": "technical_guidance",
+      "title": "마우스 배경 효과 제거와 시작 BGM 자동재생",
+      "urls": [
+        "https://developer.chrome.com/blog/autoplay",
+        "https://webkit.org/blog/7734/auto-play-policy-changes-for-macos/"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "Chrome/WebKit 공식 자동재생 정책 검색 결과 본문 설명 확인. Modern Web Guidance audio autoplay/media playback permission 검색, accessibility 587행 전문 열람. 새 논문 없음.",
+      "design_use": "앱 초기화 때 play 시도, NotAllowedError 구분 후 실제 사용자 클릭/터치/키 입력 재시도. 수동 끄기와 초기화·토의·소리 있는 영상·숨겨진 화면에서는 자동 재시도 취소. 오류는 기존 role=status에 표시.",
+      "limitations": "브라우저 정책을 우회하지 않음. Chrome policy flags로 허용/차단 시험, 실제 Safari/iPad·스피커 청취 아님.",
+      "application_status": "메인 화면 로컬 적용; 세 밤 별도 화면은 기본 수동 재생 유지",
+      "evidence_paths": [
+        "output/development/landing-music-autoplay-2026-11-15/report.md",
+        "output/development/landing-music-autoplay-2026-11-15/accessibility-guide.md",
+        "output/development/landing-music-autoplay-2026-11-15/evidence.json"
+      ]
+    },
+    {
+      "id": "LANDING-HELIOS-20261115",
+      "category": "media_reference",
+      "title": "Helios — Scott Buckley",
+      "urls": [
+        "https://www.scottbuckley.com.au/library/helios/"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "공식 설명·CC BY4.0·전체 MP3 다운로드, 초기15초 음량 계측, Chrome 재생 상태 확인. 직접 청음 없음.",
+      "design_use": "추진력 있는 오케스트라라는 작곡가 설명을 근거로 랜딩 후보 교체. 첫15초 평균은 Solstice보다3.1dB 낮아 초반 체감 임팩트는 미확정.",
+      "limitations": "음향 적합성은 스피커/이어폰 실청취 필요. 교육 효과를 검증한 자료 아님.",
+      "application_status": "랜딩 로컬 적용·청음 피드백 대기",
+      "evidence_paths": [
+        "output/development/landing-sound-design-2026-11-15/report.md",
+        "output/development/landing-sound-design-2026-11-15/manifest.json"
+      ]
+    },
+    {
+      "id": "UI-SFX-20261115",
+      "category": "media_reference",
+      "title": "책 중심 UI 효과음 후보와 적용 지점",
+      "urls": [
+        "https://opengameart.org/content/10-book-page-flips",
+        "https://kenney.nl/assets/interface-sounds",
+        "https://kenney.nl/assets/rpg-audio",
+        "https://kenney.nl/assets/casino-audio"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "공식 HTML 라이선스 확인. StarNinjas CC0 녹음10개 다운로드·디코드·길이 확인. Kenney 다운로드403, 미청음.",
+      "design_use": "책/종이 동작·확정 버튼에만 작은 효과음. 대사·정답 판단 소리 제외.",
+      "limitations": "음향 적합성은 스피커/이어폰 실청취 필요. 교육 효과를 검증한 자료 아님.",
+      "application_status": "조사·적용 계획; 효과음 제품 미적용",
+      "evidence_paths": [
+        "output/development/landing-sound-design-2026-11-15/report.md",
+        "output/development/landing-sound-design-2026-11-15/manifest.json"
+      ]
+    },
+    {
+      "id": "SFX-APPLICATION-20261115",
+      "category": "media_reference",
+      "title": "책·읽기·발화 확정 효과음 적용",
+      "urls": [
+        "https://opengameart.org/content/10-book-page-flips",
+        "https://kenney.nl/assets/interface-sounds",
+        "https://github.com/Calinou/kenney-interface-sounds"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "이전 공식 페이지·CC0 확인 재사용. 이번 공개 재배포 저장소의 커밋 고정 WAV·동봉 LICENSE 열람/다운로드, Chrome 실제 재생 확인. 직접 청음 없음.",
+      "design_use": "5작품의 책 펼침·원작 쪽 넘김·인물 선택·대사 확정. BGM과 별도 설정, 토의/영상 시 정지.",
+      "limitations": "음색·체감 몰입/학습 효과 검증 아님. Kenney 공식 서버에서 직접 파일을 받지 않음.",
+      "application_status": "로컬 구현·자체 기능 검증; 공개 배포 없음",
+      "evidence_paths": [
+        "output/development/sound-effects-2026-11-15/report.md",
+        "output/development/sound-effects-2026-11-15/manifest.json",
+        "output/development/sound-effects-2026-11-15/browser/results.json"
+      ]
+    },
+    {
+      "id": "DEPTH-ICAP-2014",
+      "category": "paper",
+      "title": "The ICAP Framework: Linking Cognitive Engagement to Active Learning Outcomes",
+      "authors": [
+        "Michelene T. H. Chi",
+        "Ruth Wylie"
+      ],
+      "year": 2014,
+      "doi": "10.1080/00461520.2014.965823",
+      "urls": [
+        "https://csi.asu.edu/wp-content/uploads/2018/01/ChiWylie2014ICAP.pdf",
+        "https://doi.org/10.1080/00461520.2014.965823"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "PDF1쪽 서지,2쪽 초록,3~6쪽 활동 구분 중 관련 문단·상호작용 정의. 전편 완독 아님.",
+      "design_use": "대화 수보다 자기 설명·상대 반응을 반영한 재판단을 설계 기준으로 사용.",
+      "limitations": "초등 문학 앱 효과 연구가 아니며 클릭·대화 횟수를 학습 효과와 동일시하지 않음.",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+      ],
+      "venue": "Educational Psychologist",
+      "volume": "49",
+      "issue": "4",
+      "pages": "219–243"
+    },
+    {
+      "id": "DEPTH-AUTOTUTOR-2005",
+      "category": "paper",
+      "title": "AutoTutor’s Coverage of Expectations during Tutorial Dialogue",
+      "authors": [
+        "Art Graesser",
+        "Andrew Olney",
+        "Matthew Ventura",
+        "G. Tanner Jackson"
+      ],
+      "year": 2005,
+      "doi": null,
+      "urls": [
+        "https://cdn.aaai.org/FLAIRS/2005/Flairs05-085.pdf"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "PDF1~2쪽 초록·목표·커리큘럼 스크립트·예상 내용 대응. 나머지 통계 분석 절 전편 미독.",
+      "design_use": "자연어 내용과 구조화한 대화 반응을 연결하는 후보.",
+      "limitations": "물리/컴퓨터 소양의 정답 중심 튜터. 문학 해석에 이상 정답·오개념 체계를 그대로 적용하지 않음. LSA 수치와 효과 크기 이전하지 않음.",
+      "application_status": "2026-11-15 사용자 후속: 프로그램 내 AI 미사용 확정. 자연어 자동 분석·AI 대화 적용안 철회; 조사 이력만 보존.",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+      ],
+      "venue": "FLAIRS 2005, AAAI",
+      "pages": null,
+      "decision_history": [
+        {
+          "date": "2026-11-15",
+          "decision": "사용자가 프로그램 내 AI 미사용을 확정하여 모델 적용안 제외",
+          "evidence": "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+        }
+      ]
+    },
+    {
+      "id": "DEPTH-HAI-2019",
+      "category": "technical_reference",
+      "title": "Guidelines for human-AI interaction design",
+      "authors": [
+        "Saleema Amershi",
+        "Mihaela Vorvoreanu",
+        "Eric Horvitz"
+      ],
+      "year": 2019,
+      "doi": null,
+      "urls": [
+        "https://www.microsoft.com/en-us/research/blog/guidelines-for-human-ai-interaction-design/",
+        "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "공식 연구 해설·지침1/2/9/10/12 및 HAX 개요. CHI 논문 본문 미독.",
+      "design_use": "의도 불명확 시 확인, 쉽게 수정, 지원 범위 안내.",
+      "limitations": "공식 설계 지침. 한국어 아동 발화 분류 성능이나 문학 효과를 보증하지 않음.",
+      "application_status": "2026-11-15 사용자 후속: 프로그램 내 AI 미사용 확정. 자연어 자동 분석·AI 대화 적용안 철회; 조사 이력만 보존.",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+      ],
+      "decision_history": [
+        {
+          "date": "2026-11-15",
+          "decision": "사용자가 프로그램 내 AI 미사용을 확정하여 모델 적용안 제외",
+          "evidence": "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+        }
+      ]
+    },
+    {
+      "id": "RECOVERY-AWS-IDEMPOTENCY-20261115",
+      "category": "technical_reference",
+      "title": "Making retries safe with idempotent APIs",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "공식 본문 Reducing client complexity, ACID 저장, Retries and semantic equivalence 관련 문단.",
+      "design_use": "학생 복구 요청 ID 유지·성공 영수증·상태 변경의 원자적 저장.",
+      "limitations": "인증 복구는 소비된 코드·토큰 세대·재응답 만료를 별도로 검증해야 함. 클라우드 동작 실행은 안 함.",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "RECOVERY-STRIPE-IDEMPOTENCY-20261115",
+      "category": "technical_reference",
+      "title": "Idempotent requests",
+      "authors": [
+        "Stripe"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://docs.stripe.com/api/idempotent_requests"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "공식 API 문서 본문: 요청 키·동일 응답·변경된 입력 거부·보존/충돌 처리.",
+      "design_use": "동일 요청 재시도 계약과 입력 지문 검사 참고.",
+      "limitations": "결제 API의24시간 보존·500응답 캐시를 학생 인증 복구에 그대로 적용하지 않음. Stripe API 실행 안 함.",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-MISSION-20261115",
+      "category": "program_reference",
+      "title": "Mission US",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://www.mission-us.org/about/creating-mission-us/about-the-missions/"
+      ],
+      "read_scope": "공식 검색 결과에 노출된 소개 문구. 직접 본문 접근은 403.",
+      "design_use": "청소년 역할의 제한된 관점·선택과 역사 상황 연결",
+      "limitations": "사이트 전체·게임 실행 미확인; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-MAZM-20261115",
+      "category": "program_reference",
+      "title": "MazM: Jekyll and Hyde",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://store.steampowered.com/app/1178150/"
+      ],
+      "read_scope": "제작자 제공 게임 소개·언어·판매 안내.",
+      "design_use": "문학 각색의 장소 탐색·인물 관점·단서",
+      "limitations": "스릴러; 학생 직접 사용 권고 아님; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-UNDERWORLD-20261115",
+      "category": "program_reference",
+      "title": "언더월드 오피스",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://play.google.com/store/apps/details?id=com.buffstudio.uwoffice"
+      ],
+      "read_scope": "제작자 앱 설명·판매·등급 안내.",
+      "design_use": "짧은 발화와 삽화·애니메이션 반응",
+      "limitations": "유료판 설명 열람; 실제 화면 실행 없음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-7DAYS-20261115",
+      "category": "program_reference",
+      "title": "7Days",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://www.buffstudio.com/"
+      ],
+      "read_scope": "회사 공식 작품 소개 중 7Days 설명.",
+      "design_use": "선택에 따라 관계·결말 변화",
+      "limitations": "세부 화면·판매 조건 미확인; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-LEGAL-20261115",
+      "category": "program_reference",
+      "title": "리갈 던전",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://store.steampowered.com/app/1013750/"
+      ],
+      "read_scope": "제작자 제공 게임 설명·언어·판매 안내.",
+      "design_use": "자료 읽기가 판단의 근거가 되는 구조",
+      "limitations": "범죄 소재; 개발 참조 전용; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-GRACE-20261115",
+      "category": "program_reference",
+      "title": "Yes, Your Grace",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://store.steampowered.com/app/1115690/Yes_Your_Grace/"
+      ],
+      "read_scope": "제작자 About This Game·판매 안내.",
+      "design_use": "청원·가족·한정 자원의 역할 제약",
+      "limitations": "한국어 미확인; 실행 안 함; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-HEAVENS-20261115",
+      "category": "program_reference",
+      "title": "Heaven’s Vault",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://www.inklestudios.com/heavensvault/"
+      ],
+      "read_scope": "개발사 공식 소개 본문.",
+      "design_use": "잠정 해석·새 단서·수정과 행동 기억",
+      "limitations": "문학 해석을 단일 번역 정답처럼 다루지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-PENDRAGON-20261115",
+      "category": "program_reference",
+      "title": "Pendragon",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://www.inklestudios.com/pendragon/"
+      ],
+      "read_scope": "개발사 공식 소개 본문.",
+      "design_use": "이동 행동과 서사의 연결",
+      "limitations": "전투·무작위 서사는 차용하지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-WILDERMYTH-20261115",
+      "category": "program_reference",
+      "title": "Wildermyth",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://wildermyth.com/"
+      ],
+      "read_scope": "개발사 공식 소개 본문.",
+      "design_use": "선택 이력이 인물 변화에 누적되는 구조",
+      "limitations": "절차적 생성·전투는 차용하지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-HERSTORY-20261115",
+      "category": "program_reference",
+      "title": "Her Story",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://www.herstorygame.com/"
+      ],
+      "read_scope": "공식 소개 본문.",
+      "design_use": "비선형 면담 조각을 연결하는 해석",
+      "limitations": "범죄 소재; 검색 조작·실행 미확인; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-REF-PAPERS-20261115",
+      "category": "program_reference",
+      "title": "Papers, Please",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://store.steampowered.com/app/239030/Papers_Please/"
+      ],
+      "read_scope": "제작자 About This Game·성인 콘텐츠·언어 안내.",
+      "design_use": "직무의 도구·행동으로 역할 체험",
+      "limitations": "성인 소재; 시간 압박·처벌 차용하지 않음; 이번 열람은 설명 문서이며 게임 실행·교육 효과 검증이 아님.",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-ROLE-WALL-20261115",
+      "category": "educational_reference",
+      "title": "Role on the Wall",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/role-wall"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "외부 사실과 내면 추론을 연결하고 변화 후 수정",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramarolewall20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사 후 일부 설계 구조 적용; implementation_history 참조. 효과 검증은 없음.",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "implementation_history": [
+        {
+          "id": "role-learning-priorities-2026-11-15-P1",
+          "date": "2026-11-15",
+          "scope": "다섯 작품 11개 혼자 하기 체험 역할의 상황·목적·제약·정보 경계 안내. 이 연구/안내 전체의 구현이 아님.",
+          "evidence": "docs/planning/역할체험-교육깊이-우선순위-구현계획-2026-11-15.md",
+          "limitation": "학습 효과·교실 역할극 시행을 검증한 결과 아님."
+        },
+        {
+          "id": "role-learning-priorities-2026-11-15-P5",
+          "date": "2026-11-16",
+          "scope": "5작품의 새 모둠 대화 10역할에 상황·제약 안내 및 토의 전후 개인 선택/유지·변경 이유/원작 근거를 연결.",
+          "evidence": "output/development/role-learning-priorities-2026-11-15/report.md",
+          "limitation": "4명 공동 인물 수업에 맞춘 제작진의 변형. 원 활동 그대로의 구현·교실 실행·교육효과 검증 아님."
+        }
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-PAIREDGROUP-IMPROV-20261115",
+      "category": "educational_reference",
+      "title": "Paired/Group Improv",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/pairedgroup-improv"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "역할·장소·목적·장애를 정한 즉흥 행동과 성찰",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramapairedgroupimprov20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "일부 설계 적용·로컬 자체 검증; 상세 적용 범위는 implementation_history 참조",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "implementation_history": [
+        {
+          "id": "role-learning-priorities-2026-11-15-P1",
+          "date": "2026-11-15",
+          "scope": "다섯 작품 11개 혼자 하기 체험 역할의 상황·목적·제약·정보 경계 안내. 이 연구/안내 전체의 구현이 아님.",
+          "evidence": "docs/planning/역할체험-교육깊이-우선순위-구현계획-2026-11-15.md",
+          "limitation": "학습 효과·교실 역할극 시행을 검증한 결과 아님."
+        },
+        {
+          "id": "role-learning-priorities-2026-11-15-P2",
+          "date": "2026-11-15",
+          "scope": "다섯 작품의 행동→조건→후속 반응 경로 검사. 제비 혼자 하기에 물건 소지·전달 행동 추가.",
+          "evidence": "output/development/role-learning-priorities-2026-11-15/p2-grounding.json",
+          "limitation": "교육연극 안내의 제작진 적용. 원작의 조건과 가상 보류 선택을 구별. 학생 교육효과·실제 역할극 수업 검증 아님."
+        }
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-HOT-SEATING-20261115",
+      "category": "educational_reference",
+      "title": "Hot Seating",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/hot-seating"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "원작 근거로 역할을 준비하고 질문에 답하기",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramahotseating20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-VOICES-HEAD-20261115",
+      "category": "educational_reference",
+      "title": "Voices in the Head",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/voices-head"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "멈춘 장면의 가능한 내적 발화 탐색",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramavoiceshead20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-CONSCIENCE-ALLEY-20261115",
+      "category": "educational_reference",
+      "title": "Conscience Alley",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/conscience-alley"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "여러 근거·걱정을 들은 뒤 개별 재판단",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramaconsciencealley20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사 후 일부 설계 구조 적용; implementation_history 참조. 효과 검증은 없음.",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "implementation_history": [
+        {
+          "id": "role-learning-priorities-2026-11-15-P5",
+          "date": "2026-11-16",
+          "scope": "5작품의 새 모둠 대화 10역할에 상황·제약 안내 및 토의 전후 개인 선택/유지·변경 이유/원작 근거를 연결.",
+          "evidence": "output/development/role-learning-priorities-2026-11-15/report.md",
+          "limitation": "4명 공동 인물 수업에 맞춘 제작진의 변형. 원 활동 그대로의 구현·교실 실행·교육효과 검증 아님."
+        }
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-OBJECTS-CHARACTER-20261115",
+      "category": "educational_reference",
+      "title": "Objects of Character",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/objects-character"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "인물에게 의미 있는 물건과 행동",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramaobjectscharacter20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "일부 설계 적용·로컬 자체 검증; 상세 적용 범위는 implementation_history 참조",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "implementation_history": [
+        {
+          "id": "role-learning-priorities-2026-11-15-P2",
+          "date": "2026-11-15",
+          "scope": "다섯 작품의 행동→조건→후속 반응 경로 검사. 제비 혼자 하기에 물건 소지·전달 행동 추가.",
+          "evidence": "output/development/role-learning-priorities-2026-11-15/p2-grounding.json",
+          "limitation": "교육연극 안내의 제작진 적용. 원작의 조건과 가상 보류 선택을 구별. 학생 교육효과·실제 역할극 수업 검증 아님."
+        }
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-WRITING-ROLE-20261115",
+      "category": "educational_reference",
+      "title": "Writing in Role",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/writing-role"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "체험 뒤 역할 안의 글과 역할 밖 성찰",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramawritingrole20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-15",
+          "phase": "P4",
+          "scope": "혼자 하기 11역할의 체험→원작 표현 표시→개인 해석 기록. 토끼·왕자 보완 및 전 역할 저장/재개/내려받기 검사.",
+          "limitations": "기존 초록/활동 안내 열람 범위 유지. 논문 전문·학생 교육효과를 확인한 것은 아님. 디지털 적용은 제작진 설계.",
+          "evidence": "output/development/role-learning-priorities-2026-11-15/report.md"
+        }
+      ]
+    },
+    {
+      "id": "ROLE-DRAMA-MANTLE-EXPERT-20261115",
+      "category": "educational_reference",
+      "title": "Mantle of the Expert",
+      "authors": [
+        "The University of Texas at Austin, Drama-Based Pedagogy"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://dbp.theatredance.utexas.edu/teaching-strategies/mantle-expert"
+      ],
+      "read_scope": "공식 HTML의 활동 진행·성찰 질문·대상 안내 관련 본문.",
+      "design_use": "가상의 전문가 집단과 의뢰를 통한 조사 동기; 주 흐름 채택 보류",
+      "limitations": "활동 안내이며 효과 실험 아님. 수업 실행·학생 관찰 없음.",
+      "bib_key": "RoleDramamantleexpert20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-MISSION-IES-20261115",
+      "category": "educational_reference",
+      "title": "Mission US: An Interactive Solution for Middle School History Learning",
+      "authors": [
+        "Institute of Education Sciences"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://ies.ed.gov/use-work/awards/mission-us-interactive-solution-middle-school-history-learning?ID=1367"
+      ],
+      "read_scope": "IES 공식 연구개발 과제 HTML: 대상·제품 구성·파일럿 계획 관련 본문.",
+      "design_use": "인물 역할의 디지털 역사 체험과 수업 연결.",
+      "limitations": "해당 개발 과제 소개. 우리 프로그램이나 한국 초등 문학 효과 입증 아님.",
+      "bib_key": "RoleMissionIES20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-QUANDARY-RESOURCES-20261115",
+      "category": "educational_reference",
+      "title": "Quandary Resources",
+      "authors": [
+        "Quandary"
+      ],
+      "year": null,
+      "doi": null,
+      "urls": [
+        "https://quandarygame.org/resources"
+      ],
+      "read_scope": "공식 교사용 자료 소개 HTML. 연결된 자료 묶음 전문 미독.",
+      "design_use": "게임 경험과 관점·윤리적 판단 수업 연결.",
+      "limitations": "교육 목표·자료 소개와 실증 효과를 구별.",
+      "bib_key": "RoleQuandaryResources20261115",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-ASHWELL-2006-20261115",
+      "category": "educational_reference",
+      "title": "Demystifying Drama Techniques",
+      "authors": [
+        "Marigold Ashwell",
+        "Nick Ashwell"
+      ],
+      "year": 2006,
+      "doi": null,
+      "urls": [
+        "https://www.theatroedu.gr/portals/38/main/images/stories/files/Yliko_Drast/Ashwell2_en.htm"
+      ],
+      "read_scope": "2006년 3월 17~19일 아테네 워크숍 안내 HTML 중 기법 정의·설명.",
+      "design_use": "정지 장면·공동 역할·교사 역할 참여·장면 중단 후 대안 시도.",
+      "limitations": "워크숍 안내로 효과 검증 아님. 수업 실행 없음.",
+      "bib_key": "Ashwell2006DramaTechniques",
+      "accessed_on": "2026-11-15",
+      "application_status": "부분 적용: P3 혼자 하기 재경험 비교; 실제 교실 역할극 미시행",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "implementation_history": [
+        {
+          "id": "role-learning-priorities-2026-11-15-P3",
+          "date": "2026-11-15",
+          "scope": "장면을 다시 시도하는 역할극 기법을 참고해 디지털 동일 조건 재경험을 보완. 선택 직전 공통 상태와 한 행동 직후의 상황·가능한 후속 행동을 엔진으로 재구성.",
+          "evidence": "output/development/role-learning-priorities-2026-11-15/report.md",
+          "limitation": "활동 안내에서 제작진이 도출한 구현이다. 해당 워크숍의 수업을 시행하거나 학생 교육효과를 검증한 것이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "ROLE-OH-LEE-2017-20261115",
+      "category": "academic_paper",
+      "title": "연극 교육을 위한 인물이야기의 활용 방안－과정드라마의 교육적 적용을 중심으로",
+      "authors": [
+        "오영민",
+        "이향근"
+      ],
+      "year": 2017,
+      "journal": "아동청소년문학연구",
+      "volume": null,
+      "issue": "21",
+      "pages": "431–463",
+      "doi": "10.24993/JKLCY.2017.12.21.431",
+      "urls": [
+        "https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART002308960"
+      ],
+      "read_scope": "KCI 서지·국문/영문 초록. 논문 전문 미독.",
+      "design_use": "대본 암기·발표보다 인물 이야기의 자발적 탐구를 검토.",
+      "limitations": "세부 수업 절차·효과를 전문 확인한 것으로 확대하지 않음.",
+      "bib_key": "OhLee2017ProcessDrama",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "ROLE-CHO-2014-20261115",
+      "category": "academic_paper",
+      "title": "초등 문학 수업에서 교과 내용 지식의 의의 연구－민담 수업을 중심으로－",
+      "authors": [
+        "조용훈"
+      ],
+      "year": 2014,
+      "journal": "새국어교육",
+      "volume": null,
+      "issue": "99",
+      "pages": "375–397",
+      "doi": "10.15734/koed..99.201406.375",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001884560"
+      ],
+      "read_scope": "KCI 서지·국문/영문 초록. 논문 전문 미독.",
+      "design_use": "활기 있는 역할극이 심리 소개에 머물지 않도록 맥락·인물·배경 근거 읽기 연결.",
+      "limitations": "사례 비평이며 교육연극 전체의 효과 부정을 뜻하지 않음.",
+      "bib_key": "Cho2014LiteratureContentKnowledge",
+      "accessed_on": "2026-11-15",
+      "application_status": "조사·설계 제안; 이번 제품 구현 없음",
+      "investigator": "메인 직접 웹 열람",
+      "evidence_paths": [
+        "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-15",
+          "phase": "P4",
+          "scope": "혼자 하기 11역할의 체험→원작 표현 표시→개인 해석 기록. 토끼·왕자 보완 및 전 역할 저장/재개/내려받기 검사.",
+          "limitations": "기존 초록/활동 안내 열람 범위 유지. 논문 전문·학생 교육효과를 확인한 것은 아님. 디지털 적용은 제작진 설계.",
+          "evidence": "output/development/role-learning-priorities-2026-11-15/report.md"
+        }
+      ]
     }
   ],
   "archived_catalogs": [
@@ -15239,7 +16318,7 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-11-15",
+  "updated_at": "2026-11-16",
   "implementation_records": [
     {
       "phase": 29,

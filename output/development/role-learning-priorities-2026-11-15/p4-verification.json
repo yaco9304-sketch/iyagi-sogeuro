@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-15",
+  "unit": {
+    "pass": 659,
+    "total": 659
+  },
+  "browser": {
+    "pass": 33,
+    "total": 33,
+    "scope": "5 works / 11 active experience roles / 3 emulated viewports; seeded complete experience, real annotation/reload/download UI"
+  },
+  "student_effect_observed": false,
+  "external_review": false,
+  "remaining": [
+    "P5: classroom editions and four-person evidence/rejudgment integration"
+  ],
+  "sha256": {
+    "web/dist/tokki-experience.js": "24f191a55af654fbb55cf412923715635ebc3a4823f23be91b5cf37e6692c145",
+    "web/dist/reflection-stage.js": "814f2c4522ff7b6ba448cac6cb51ed7abc9b4d0032baa787d2f3c25a4184c70d",
+    "web/dist/solo-class-memory.js": "2304a60f138b89192877ba5d838a000bb49d9234cfcbabd32e5a2b4955a87f1f",
+    "web/experiments/prince-preview.js": "3b8c3740a63fcbda11bb50bac8ac32e494c3957882ce05224739e48bb9441060",
+    "web/experiments/prince-reading-evidence.js": "d2d4b3ee488848f6fed51682fb9d0e78a4ec083f30163afd29b96d8d07283ed9",
+    "web/experiments/prince-preview-state.js": "612261c3608b6d74f440719c3b4d18bc006913cd7619703c04a53ffd95a44dc5",
+    "web/experiments/prince-records.js": "dab8aaf15f49819a0206c2be3af3078885283fe5da7c0cb5b4cea925694cbcc6",
+    "web/experiments/prince-preview.css": "f749203746052fbe15b7deaef52c7bb46b04c53d20c5429904801b5e353257d5",
+    "web/dist/prince-three-nights/build-manifest.json": "0c7256a8a01d1081e4364012ca1cb9a1a1b6f8875c6e94571dbe846fe6f685b1",
+    "web/tests/source-evidence.test.js": "2fda6f5aae78e259929d6491a841b9faa879788e8622eabf3c6ef037f63d78a5",
+    "web/tests/source-evidence-browser.mjs": "688ca491c1e1a00a5c412746b0815f9a907af320a18b821c8768e3e5daca3b23",
+    "web/tests/solo-class-memory.test.js": "73c89d7999d67462913cea63f1af7a8beb267a5e74bb8d99cfa6bcf9138e8fff"
+  }
+}

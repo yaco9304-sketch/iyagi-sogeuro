@@ -343,3 +343,13 @@ Flow Veo3.1 Quality로2원본 회수. 메인은 H07a 앞128프레임을 로고 �
 ## 2026-11-15 작품별 배경 음악
 
 사용자 승인에 따라 기존 확보 녹음 5곡을 음량/페이드 조정해 적용했다. [원본·라이선스·가공 명령·배포본 해시](../../output/development/bgm-application-2026-11-15/manifest.json), [사용 범위·검증 한계](../../output/development/bgm-application-2026-11-15/README.md). 원본과 이전 다운로드/권리 기록 보존, 실제 청취/공개 배포 미실행.
+
+### 2026-11-15 랜딩 Helios와 효과음 후보
+Scott Buckley Helios(CC BY4.0) 원본을 랜딩에 무편집 적용. StarNinjas 책장 녹음10개(CC0)는 조사 후보로 확보했고 제품 미적용. Kenney는 페이지 권리만 확인, 다운로드403. [출처·해시·열람 한계](../../output/development/landing-sound-design-2026-11-15/manifest.json). 직접 청음 없음.
+
+### 2026-11-15 효과음4개 로컬 적용
+StarNinjas 책장 녹음3개와 Kenney Interface 클릭1개(CC0)를 게인 조절·MP3 변환. Kenney는 커밋 고정 공개 GitHub 재배포본·동봉 LICENSE 확보, 공식 서버 직접 다운로드 아님. [출처·원본·가공·해시](../../output/development/sound-effects-2026-11-15/manifest.json). browser/ PNG는 Chrome 에뮬레이션 검증 캡처이며 실기기·AI 생성·청음 자료 아님.
+
+## 2026-11-15 제비 전달 행동의 기존 삽화 재사용
+
+`prince-writer-observation-v1.png`를 새 제비 혼자 하기 판본의 다락방 삽화로 연결했다. 이미지 바이트·기존 생성 원본·권리 이력은 변경하지 않았다. [사용 위치·해시·시각 한계](../../output/development/role-learning-priorities-2026-11-15/p2-media-reuse.json)를 기록한다. 새 이미지 제작·검수 완료로 표시하지 않는다.

@@ -1,0 +1,2022 @@
+{
+  "scope": "engine executions; not student observations",
+  "witnesses": [
+    {
+      "work": "토끼전",
+      "reason": "밖에서 자라만 들은 말이 확인 질문과 가능한 대응을 바꿈",
+      "paths": [
+        {
+          "id": "f65a6a68-024f-4f4a-9387-5a04cd3b8374",
+          "version": "tokki-palace-experience-v5",
+          "parentId": null,
+          "checkpoint": {
+            "place": "court",
+            "revision": 1,
+            "knowsEscort": false,
+            "knowsConcern": false,
+            "heard": {
+              "turtle": [],
+              "king": []
+            },
+            "suspicion": 0,
+            "intent": null,
+            "agreement": null,
+            "history": [],
+            "last": {
+              "speaker": "king",
+              "origin": {
+                "kind": "adapted",
+                "scene": "병을 고치려고 토끼의 간을 구하는 용왕",
+                "location": "『토생전』 PDF 16–20쪽",
+                "note": "원작의 상황을 나에게 직접 건네는 짧은 말로 바꾸었어요."
+              },
+              "text": "“내 병을 고칠 간이 필요하다.” 용왕이 나를 바라본다. 자라도 옆에서 듣고 있다."
+            }
+          },
+          "state": {
+            "place": "court",
+            "revision": 2,
+            "knowsEscort": false,
+            "knowsConcern": false,
+            "heard": {
+              "turtle": [
+                "mountain"
+              ],
+              "king": [
+                "mountain"
+              ]
+            },
+            "suspicion": 1,
+            "intent": "liver",
+            "agreement": null,
+            "history": [
+              {
+                "action": "claim",
+                "speech": "제 간은 산에 두고 왔습니다. 육지에 가야 가져올 수 있습니다.",
+                "authored": false,
+                "gist": "간을 산에 두고 왔으며, 육지에 가야 가져올 수 있다고 주장한다.",
+                "place": "court",
+                "meaningDriven": false,
+                "listeners": [
+                  "king",
+                  "turtle"
+                ],
+                "response": "“간이 산에 있다고? 어떻게 확인할 수 있느냐?” 용왕이 되묻는다.",
+                "speaker": "king",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "증거를 묻는 용왕",
+                  "location": "『토생전』 PDF 27쪽",
+                  "note": "원작의 증거를 묻는 말을 내 말에 대한 대답으로 바꾸었어요."
+                }
+              }
+            ],
+            "last": {
+              "speaker": "king",
+              "text": "“간이 산에 있다고? 어떻게 확인할 수 있느냐?” 용왕이 되묻는다.",
+              "origin": {
+                "kind": "adapted",
+                "scene": "증거를 묻는 용왕",
+                "location": "『토생전』 PDF 27쪽",
+                "note": "원작의 증거를 묻는 말을 내 말에 대한 대답으로 바꾸었어요."
+              }
+            }
+          }
+        },
+        {
+          "id": "48c692cc-0845-4a11-9e09-11afc959b737",
+          "version": "tokki-palace-experience-v5",
+          "parentId": null,
+          "checkpoint": {
+            "place": "court",
+            "revision": 2,
+            "knowsEscort": false,
+            "knowsConcern": true,
+            "heard": {
+              "turtle": [
+                "inside"
+              ],
+              "king": []
+            },
+            "suspicion": 0,
+            "intent": null,
+            "agreement": null,
+            "history": [
+              {
+                "action": "protest",
+                "speech": "간은 내 몸 안에 있어. 왜 나를 데려온 거야?",
+                "authored": false,
+                "gist": "간은 내 몸 안에 있다고 밝히고, 왜 나를 데려왔는지 따진다.",
+                "place": "foyer",
+                "meaningDriven": false,
+                "listeners": [
+                  "turtle"
+                ],
+                "response": "“듣지 않는 약만 기다리다 병이 깊어질까 걱정하셔.” 자라는 내 말을 듣고 용왕의 병 이야기를 꺼낸다.",
+                "speaker": "turtle",
+                "origin": {
+                  "kind": "new",
+                  "scene": "내 선택 뒤에 이어진 가상 대화",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                }
+              }
+            ],
+            "last": {
+              "speaker": "king",
+              "origin": {
+                "kind": "adapted",
+                "scene": "병을 고치려고 토끼의 간을 구하는 용왕",
+                "location": "『토생전』 PDF 16–20쪽",
+                "note": "원작의 상황을 나에게 직접 건네는 짧은 말로 바꾸었어요."
+              },
+              "text": "“내 병을 고칠 간이 필요하다.” 용왕이 나를 바라본다. 자라도 옆에서 듣고 있다."
+            }
+          },
+          "state": {
+            "place": "court",
+            "revision": 3,
+            "knowsEscort": false,
+            "knowsConcern": true,
+            "heard": {
+              "turtle": [
+                "inside",
+                "mountain"
+              ],
+              "king": [
+                "mountain"
+              ]
+            },
+            "suspicion": 2,
+            "intent": "liver",
+            "agreement": null,
+            "history": [
+              {
+                "action": "protest",
+                "speech": "간은 내 몸 안에 있어. 왜 나를 데려온 거야?",
+                "authored": false,
+                "gist": "간은 내 몸 안에 있다고 밝히고, 왜 나를 데려왔는지 따진다.",
+                "place": "foyer",
+                "meaningDriven": false,
+                "listeners": [
+                  "turtle"
+                ],
+                "response": "“듣지 않는 약만 기다리다 병이 깊어질까 걱정하셔.” 자라는 내 말을 듣고 용왕의 병 이야기를 꺼낸다.",
+                "speaker": "turtle",
+                "origin": {
+                  "kind": "new",
+                  "scene": "내 선택 뒤에 이어진 가상 대화",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                }
+              },
+              {
+                "action": "claim",
+                "speech": "제 간은 산에 두고 왔습니다. 육지에 가야 가져올 수 있습니다.",
+                "authored": false,
+                "gist": "간을 산에 두고 왔으며, 육지에 가야 가져올 수 있다고 주장한다.",
+                "place": "court",
+                "meaningDriven": false,
+                "listeners": [
+                  "king",
+                  "turtle"
+                ],
+                "response": "“아까 내게는 몸 안에 있다고 했잖아!” 자라가 끼어든다. 용왕이 나를 바라본다.",
+                "speaker": "turtle",
+                "origin": {
+                  "kind": "new",
+                  "scene": "내 선택 뒤에 이어진 가상 대화",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                }
+              }
+            ],
+            "last": {
+              "speaker": "turtle",
+              "text": "“아까 내게는 몸 안에 있다고 했잖아!” 자라가 끼어든다. 용왕이 나를 바라본다.",
+              "origin": {
+                "kind": "new",
+                "scene": "내 선택 뒤에 이어진 가상 대화",
+                "note": "이 선택에 답하도록 새로 만든 말이에요."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "work": "홍길동전",
+      "reason": "어머니에게 떠날 뜻을 전한 경우에만 그 뜻에 대한 반응과 후속 판단이 생김",
+      "paths": [
+        {
+          "id": "fe0ea147-4584-4413-8d06-bdd82e9a98ad",
+          "version": "gildong-linked-scenes-v2",
+          "episode": "honggildong-v3",
+          "role": "gildong",
+          "parentId": null,
+          "checkpoint": {
+            "node": "courtyard",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "leaving-answer",
+            "place": "encounter",
+            "history": [
+              {
+                "node": "courtyard",
+                "action": "g-name",
+                "speech": "아버지, 저도 이렇게 부르고 싶었습니다.",
+                "gist": "아버지라 부르기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "father",
+                "response": "그 호칭은 삼가라. 재상 집안에서 이런 처지에 있는 이가 너 하나뿐이더냐?",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "원작의 달밤, 아버지가 신분을 내세워 꾸짖는 말",
+                  "location": "보관 전사본1100행, 아버지가 신분을 내세워 꾸짖는 말",
+                  "note": "원작 대사를 짧게 바꾸어 이 선택의 대답으로 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "father"
+                ],
+                "facts": {
+                  "calledFather": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "g-why",
+                "speech": "같은 집의 가족인데, 부르는 말까지 달라야 합니까?",
+                "gist": "호칭이 다른 까닭 묻기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "father",
+                "response": "내가 마음대로 정한 일만은 아니다. 집안과 세상이 그 차이를 따지고 있다.",
+                "origin": {
+                  "kind": "new",
+                  "note": "이 선택에 답하도록 새로 만든 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "father"
+                ],
+                "facts": {
+                  "calledFather": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "pause",
+                "action": "g-sorrow",
+                "speech": "형이 아버지를 부를 때마다, 저는 그 말을 삼켜야 했습니다.",
+                "gist": "호칭을 삼켰던 순간 전하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "father",
+                "response": "분수를 넘는 말을 계속하는구나. 오늘은 더 말하지 말고 물러가거라.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "원작의 달밤, 아버지의 꾸짖음과 물러가라는 말",
+                  "location": "보관 전사본1100~1102행, 아버지의 꾸짖음과 물러가라는 명령",
+                  "note": "원작의 두 반응을 짧게 바꾸어 이 선택 뒤에 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "father"
+                ],
+                "facts": {
+                  "calledFather": true,
+                  "rebuked": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "leaving-day",
+                "action": "gd-leave",
+                "speech": "천대받으며 지내는 일을 견디기 어렵습니다. 어머니 곁을 떠나려 합니다.",
+                "gist": "집을 떠날 뜻을 전하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "mother",
+                "response": "그런 처지에 놓인 이가 너뿐이더냐. 어찌 그런 마음을 먹어 어미의 마음을 태우느냐.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "다른 날 어머니에게 떠날 뜻을 전하는 길동",
+                  "location": "30장 경판본 · 보관 전사본1104–1116행",
+                  "note": "다른 날의 원작 대면을 짧게 옮겨 이 선택의 반응으로 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "mother"
+                ],
+                "facts": {
+                  "calledFather": true,
+                  "rebuked": true,
+                  "departureTold": true
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "calledFather": true,
+              "rebuked": true,
+              "departureTold": true
+            },
+            "last": {
+              "speaker": "mother",
+              "text": "그런 처지에 놓인 이가 너뿐이더냐. 어찌 그런 마음을 먹어 어미의 마음을 태우느냐.",
+              "origin": {
+                "kind": "adapted",
+                "scene": "다른 날 어머니에게 떠날 뜻을 전하는 길동",
+                "location": "30장 경판본 · 보관 전사본1104–1116행",
+                "note": "다른 날의 원작 대면을 짧게 옮겨 이 선택의 반응으로 놓았어요."
+              },
+              "transition": ""
+            },
+            "end": null,
+            "revision": 4
+          }
+        },
+        {
+          "id": "a6468267-390c-4ad0-baf5-6b1adf503abe",
+          "version": "gildong-linked-scenes-v2",
+          "episode": "honggildong-v3",
+          "role": "gildong",
+          "parentId": null,
+          "checkpoint": {
+            "node": "courtyard",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "leaving-day",
+            "place": "ended",
+            "history": [
+              {
+                "node": "courtyard",
+                "action": "g-name",
+                "speech": "아버지, 저도 이렇게 부르고 싶었습니다.",
+                "gist": "아버지라 부르기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "father",
+                "response": "그 호칭은 삼가라. 재상 집안에서 이런 처지에 있는 이가 너 하나뿐이더냐?",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "원작의 달밤, 아버지가 신분을 내세워 꾸짖는 말",
+                  "location": "보관 전사본1100행, 아버지가 신분을 내세워 꾸짖는 말",
+                  "note": "원작 대사를 짧게 바꾸어 이 선택의 대답으로 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "father"
+                ],
+                "facts": {
+                  "calledFather": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "g-why",
+                "speech": "같은 집의 가족인데, 부르는 말까지 달라야 합니까?",
+                "gist": "호칭이 다른 까닭 묻기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "father",
+                "response": "내가 마음대로 정한 일만은 아니다. 집안과 세상이 그 차이를 따지고 있다.",
+                "origin": {
+                  "kind": "new",
+                  "note": "이 선택에 답하도록 새로 만든 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "father"
+                ],
+                "facts": {
+                  "calledFather": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "pause",
+                "action": "g-sorrow",
+                "speech": "형이 아버지를 부를 때마다, 저는 그 말을 삼켜야 했습니다.",
+                "gist": "호칭을 삼켰던 순간 전하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "father",
+                "response": "분수를 넘는 말을 계속하는구나. 오늘은 더 말하지 말고 물러가거라.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "원작의 달밤, 아버지의 꾸짖음과 물러가라는 말",
+                  "location": "보관 전사본1100~1102행, 아버지의 꾸짖음과 물러가라는 명령",
+                  "note": "원작의 두 반응을 짧게 바꾸어 이 선택 뒤에 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "father"
+                ],
+                "facts": {
+                  "calledFather": true,
+                  "rebuked": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "leaving-day",
+                "action": "gd-pause",
+                "speech": "앞으로 어떻게 지낼지 아직 생각하고 있습니다. 오늘은 더 생각해 보겠습니다.",
+                "gist": "떠날 뜻을 아직 말하지 않기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "mother",
+                "response": "생각할 일이 있느냐. 이리 앉아 보아라.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "다른 날 어머니에게 떠날 뜻을 전하는 길동",
+                  "location": "30장 경판본 · 보관 전사본1104–1116행",
+                  "note": "원작 어머니의 말과 처지를 바탕으로, 실제로 전한 말의 범위에서 만든 가상 대답이에요. 원작 대사는 아니에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "mother"
+                ],
+                "facts": {
+                  "calledFather": true,
+                  "rebuked": true
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "calledFather": true,
+              "rebuked": true
+            },
+            "last": {
+              "speaker": "mother",
+              "text": "생각할 일이 있느냐. 이리 앉아 보아라.",
+              "origin": {
+                "kind": "new",
+                "scene": "다른 날 어머니에게 떠날 뜻을 전하는 길동",
+                "location": "30장 경판본 · 보관 전사본1104–1116행",
+                "note": "원작 어머니의 말과 처지를 바탕으로, 실제로 전한 말의 범위에서 만든 가상 대답이에요. 원작 대사는 아니에요."
+              },
+              "transition": ""
+            },
+            "end": "left-unsaid",
+            "revision": 4
+          }
+        }
+      ]
+    },
+    {
+      "work": "만년 샤쓰",
+      "reason": "알려 준 사정의 범위가 상대가 아는 것과 다음 선택을 바꿈",
+      "paths": [
+        {
+          "id": "fd68b288-c7df-4ec3-a1ea-aa9571ce578e",
+          "version": "changnam-conversation-v3",
+          "episode": "everlasting-shirt-v1",
+          "role": "shirt-changnam",
+          "parentId": null,
+          "checkpoint": {
+            "node": "exercise",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "public",
+            "place": "encounter",
+            "history": [
+              {
+                "node": "exercise",
+                "action": "s-private",
+                "speech": "선생님께 따로 말씀드려도 될까요? 웃옷을 벗기 어렵습니다.",
+                "gist": "선생님께만 조용히 말씀드리기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "teacher",
+                "response": "따로? 지금은 체조 시간이다. 할 말이 있거든 여기서 해라.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "teacher",
+                  "classmates"
+                ],
+                "facts": {
+                  "scope": "class"
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "not-yet",
+                "action": "s-short-truth",
+                "speech": "셔츠가 없어서 그렇습니다. 집안 이야기는 지금 하기 어렵습니다.",
+                "gist": "셔츠가 없다는 것만 말하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "teacher",
+                "response": "정말 셔츠가 없니? 웃옷은 그대로 입고 있어라.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "teacher",
+                  "classmates"
+                ],
+                "facts": {
+                  "scope": "class",
+                  "noShirtKnown": true
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "scope": "class",
+              "noShirtKnown": true
+            },
+            "last": {
+              "speaker": "teacher",
+              "text": "정말 셔츠가 없니? 웃옷은 그대로 입고 있어라.",
+              "origin": {
+                "kind": "new",
+                "scene": "이 선택으로 달라진 가상 대화",
+                "location": "N3 제작진 원고",
+                "note": "이 선택에 답하도록 새로 만든 말이에요."
+              },
+              "transition": ""
+            },
+            "end": null,
+            "revision": 2
+          }
+        },
+        {
+          "id": "4100cec3-a589-4a17-a10d-ef4d7b876331",
+          "version": "changnam-conversation-v3",
+          "episode": "everlasting-shirt-v1",
+          "role": "shirt-changnam",
+          "parentId": null,
+          "checkpoint": {
+            "node": "exercise",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "not-yet",
+            "place": "ended",
+            "history": [
+              {
+                "node": "exercise",
+                "action": "s-private",
+                "speech": "선생님께 따로 말씀드려도 될까요? 웃옷을 벗기 어렵습니다.",
+                "gist": "선생님께만 조용히 말씀드리기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "teacher",
+                "response": "따로? 지금은 체조 시간이다. 할 말이 있거든 여기서 해라.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "teacher",
+                  "classmates"
+                ],
+                "facts": {
+                  "scope": "class"
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "not-yet",
+                "action": "s-wait-alone",
+                "speech": "지금은 말씀드리기 어렵습니다. 수업 뒤에 기다리겠습니다.",
+                "gist": "수업 뒤에 말하겠다는 뜻을 지키기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "teacher",
+                "response": "그러면 옆에서 기다려라. 수업 뒤에 다시 묻겠다.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "teacher",
+                  "classmates"
+                ],
+                "facts": {
+                  "scope": "unspoken"
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "scope": "unspoken"
+            },
+            "last": {
+              "speaker": "teacher",
+              "text": "그러면 옆에서 기다려라. 수업 뒤에 다시 묻겠다.",
+              "origin": {
+                "kind": "new",
+                "scene": "이 선택으로 달라진 가상 대화",
+                "location": "N3 제작진 원고",
+                "note": "이 선택에 답하도록 새로 만든 말이에요."
+              },
+              "transition": ""
+            },
+            "end": "unresolved",
+            "revision": 2
+          }
+        },
+        {
+          "id": "fd68b288-c7df-4ec3-a1ea-aa9571ce578e",
+          "version": "changnam-conversation-v3",
+          "episode": "everlasting-shirt-v1",
+          "role": "shirt-changnam",
+          "parentId": null,
+          "checkpoint": {
+            "node": "exercise",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "after-story",
+            "place": "encounter",
+            "history": [
+              {
+                "node": "exercise",
+                "action": "s-private",
+                "speech": "선생님께 따로 말씀드려도 될까요? 웃옷을 벗기 어렵습니다.",
+                "gist": "선생님께만 조용히 말씀드리기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "teacher",
+                "response": "따로? 지금은 체조 시간이다. 할 말이 있거든 여기서 해라.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "teacher",
+                  "classmates"
+                ],
+                "facts": {
+                  "scope": "class"
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "not-yet",
+                "action": "s-short-truth",
+                "speech": "셔츠가 없어서 그렇습니다. 집안 이야기는 지금 하기 어렵습니다.",
+                "gist": "셔츠가 없다는 것만 말하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "teacher",
+                "response": "정말 셔츠가 없니? 웃옷은 그대로 입고 있어라.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "teacher",
+                  "classmates"
+                ],
+                "facts": {
+                  "scope": "class",
+                  "noShirtKnown": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "public",
+                "action": "s-fire",
+                "speech": "마을에 불이 났습니다. 어머니가 추워하셔서 제 셔츠를 드렸습니다.",
+                "gist": "불이 난 마을과 어머니 이야기를 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "teacher",
+                "response": "그런 일이 있었구나…… 잠깐, 모두 하던 말을 멈추어라.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "teacher",
+                  "classmates"
+                ],
+                "facts": {
+                  "scope": "class",
+                  "noShirtKnown": true,
+                  "fireTold": true
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "scope": "class",
+              "noShirtKnown": true,
+              "fireTold": true
+            },
+            "last": {
+              "speaker": "teacher",
+              "text": "그런 일이 있었구나…… 잠깐, 모두 하던 말을 멈추어라.",
+              "origin": {
+                "kind": "new",
+                "scene": "이 선택으로 달라진 가상 대화",
+                "location": "N3 제작진 원고",
+                "note": "이 선택에 답하도록 새로 만든 말이에요."
+              },
+              "transition": ""
+            },
+            "end": null,
+            "revision": 3
+          }
+        }
+      ]
+    },
+    {
+      "work": "벌거벗은 임금님",
+      "reason": "같은 칭찬을 보고해도 설명을 들었는지에 따라 후속 물음이 달라짐",
+      "paths": [
+        {
+          "id": "3256f04e-c40d-48a8-bbc7-dd8019d762d9",
+          "version": "minister-conversation-v4",
+          "episode": "emperor-clothes-v1",
+          "role": "emperor-minister",
+          "parentId": null,
+          "checkpoint": {
+            "node": "loom",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "report",
+            "place": "ended",
+            "history": [
+              {
+                "node": "loom",
+                "action": "e-detail",
+                "speech": "빛깔과 무늬를 더 자세히 설명해 주시오.",
+                "gist": "어떤 빛깔과 무늬인지 설명해 달라고 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "weaver",
+                "response": "금빛 바탕에 은빛 덩굴무늬입니다. 임금께 이 아름다움을 전해 주십시오.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "직공이 색과 무늬 이름을 설명함",
+                  "location": "Keiserens nye Klæder, “nu nævnede de Farverne ved Navn”",
+                  "note": "색과 무늬를 설명하는 사건은 원작에 있어요. 금빛 바탕과 은빛 덩굴무늬라는 이름은 체험을 위해 새로 썼어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "weaver"
+                ],
+                "facts": {
+                  "descriptionKnown": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "pressure",
+                "action": "e-leave",
+                "speech": "그 빛깔과 무늬를 임금께 전하겠소. 이제 가 보겠소.",
+                "gist": "더 묻지 않고 보고하러 나서기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "weaver",
+                "response": "그 고운 무늬를 잘 전해 주십시오. 임금께서 기뻐하실 겁니다.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "weaver"
+                ],
+                "facts": {
+                  "descriptionKnown": true,
+                  "promised": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "report",
+                "action": "e-report-praise",
+                "speech": "금빛 바탕에 은빛 덩굴무늬가 참으로 훌륭합니다.",
+                "gist": "훌륭한 옷이라고 보고하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "emperor",
+                "response": "금빛 바탕에 은빛 덩굴무늬라! 그 옷을 내가 입겠구나.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "신하가 전한 말에 따라 이어지는 보고",
+                  "location": "Keiserens nye Klæder · 보관 TXT1004–1038행",
+                  "note": "옷이 보이지 않으면 자격이 없다는 주장과 인물들의 걱정은 원작에 있어요. 이 선택 뒤의 물음과 대답은 새로 만든 전개예요. 다른 반응도 가능해요."
+                },
+                "transition": "",
+                "listeners": [
+                  "emperor",
+                  "weaver"
+                ],
+                "facts": {
+                  "descriptionKnown": true,
+                  "promised": true,
+                  "reported": "praised"
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "descriptionKnown": true,
+              "promised": true,
+              "reported": "praised"
+            },
+            "last": {
+              "speaker": "emperor",
+              "text": "금빛 바탕에 은빛 덩굴무늬라! 그 옷을 내가 입겠구나.",
+              "origin": {
+                "kind": "new",
+                "scene": "신하가 전한 말에 따라 이어지는 보고",
+                "location": "Keiserens nye Klæder · 보관 TXT1004–1038행",
+                "note": "옷이 보이지 않으면 자격이 없다는 주장과 인물들의 걱정은 원작에 있어요. 이 선택 뒤의 물음과 대답은 새로 만든 전개예요. 다른 반응도 가능해요."
+              },
+              "transition": ""
+            },
+            "end": "praised",
+            "revision": 3
+          }
+        },
+        {
+          "id": "5a9c10ef-5734-48d1-bce4-a06c22d12d76",
+          "version": "minister-conversation-v4",
+          "episode": "emperor-clothes-v1",
+          "role": "emperor-minister",
+          "parentId": null,
+          "checkpoint": {
+            "node": "loom",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "describe",
+            "place": "encounter",
+            "history": [
+              {
+                "node": "loom",
+                "action": "e-praise",
+                "speech": "참으로 훌륭한 빛깔과 무늬로군.",
+                "gist": "마음에 든다고 답하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "weaver",
+                "response": "역시 알아보시는군요. 임금께도 그 말씀을 전해 주십시오.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "칭찬을 듣고 기뻐하는 직공들",
+                  "location": "Keiserens nye Klæder, “Naa det fornøier os!”",
+                  "note": "원작에서 직공들이 신하의 칭찬을 듣고 기뻐해요. 임금께 전해 달라는 뒷말은 체험에 맞춰 썼어요. 원작에서는 신하가 먼저 임금께 전하겠다고 말해요."
+                },
+                "transition": "",
+                "listeners": [
+                  "weaver"
+                ],
+                "facts": {
+                  "praised": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "pressure",
+                "action": "e-leave",
+                "speech": "그 빛깔과 무늬를 임금께 전하겠소. 이제 가 보겠소.",
+                "gist": "더 묻지 않고 보고하러 나서기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "weaver",
+                "response": "그 고운 무늬를 잘 전해 주십시오. 임금께서 기뻐하실 겁니다.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "이 선택으로 달라진 가상 대화",
+                  "location": "N3 제작진 원고",
+                  "note": "이 선택에 답하도록 새로 만든 말이에요."
+                },
+                "transition": "",
+                "listeners": [
+                  "weaver"
+                ],
+                "facts": {
+                  "praised": true,
+                  "promised": true
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "report",
+                "action": "e-report-praise",
+                "speech": "훌륭한 옷입니다. 임금께서도 마음에 드실 것입니다.",
+                "gist": "훌륭한 옷이라고 보고하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "emperor",
+                "response": "훌륭하다니, 어떤 빛깔과 무늬더냐?",
+                "origin": {
+                  "kind": "new",
+                  "scene": "신하가 전한 말에 따라 이어지는 보고",
+                  "location": "Keiserens nye Klæder · 보관 TXT1004–1038행",
+                  "note": "옷이 보이지 않으면 자격이 없다는 주장과 인물들의 걱정은 원작에 있어요. 이 선택 뒤의 물음과 대답은 새로 만든 전개예요. 다른 반응도 가능해요."
+                },
+                "transition": "",
+                "listeners": [
+                  "emperor",
+                  "weaver"
+                ],
+                "facts": {
+                  "praised": true,
+                  "promised": true,
+                  "reported": "praised"
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "praised": true,
+              "promised": true,
+              "reported": "praised"
+            },
+            "last": {
+              "speaker": "emperor",
+              "text": "훌륭하다니, 어떤 빛깔과 무늬더냐?",
+              "origin": {
+                "kind": "new",
+                "scene": "신하가 전한 말에 따라 이어지는 보고",
+                "location": "Keiserens nye Klæder · 보관 TXT1004–1038행",
+                "note": "옷이 보이지 않으면 자격이 없다는 주장과 인물들의 걱정은 원작에 있어요. 이 선택 뒤의 물음과 대답은 새로 만든 전개예요. 다른 반응도 가능해요."
+              },
+              "transition": ""
+            },
+            "end": null,
+            "revision": 3
+          }
+        }
+      ]
+    },
+    {
+      "work": "행복한 왕자 · 왕자",
+      "reason": "보석을 보낸 행동이 남은 시야·전달 대상·마지막 행동에 이어짐",
+      "paths": [
+        {
+          "edition": "prince-three-nights-prototype-v4",
+          "id": "bcbed287-1ce7-42c3-89b1-dd35ea61dfde",
+          "parentId": null,
+          "events": [
+            {
+              "type": "request",
+              "revision": 0
+            },
+            {
+              "type": "ask_stay",
+              "revision": 1
+            },
+            {
+              "type": "continue",
+              "revision": 2
+            },
+            {
+              "type": "continue",
+              "revision": 3
+            },
+            {
+              "type": "continue",
+              "revision": 4
+            },
+            {
+              "type": "request",
+              "revision": 5
+            },
+            {
+              "type": "continue",
+              "revision": 6
+            },
+            {
+              "type": "continue",
+              "revision": 7
+            },
+            {
+              "type": "maintain",
+              "revision": 8
+            },
+            {
+              "type": "confirm",
+              "revision": 9
+            },
+            {
+              "type": "continue",
+              "revision": 10
+            },
+            {
+              "type": "continue",
+              "revision": 11
+            },
+            {
+              "type": "request",
+              "revision": 12
+            },
+            {
+              "type": "continue",
+              "revision": 13
+            },
+            {
+              "type": "maintain",
+              "revision": 14
+            },
+            {
+              "type": "confirm",
+              "revision": 15
+            },
+            {
+              "type": "continue",
+              "revision": 16
+            },
+            {
+              "type": "continue",
+              "revision": 17
+            }
+          ],
+          "state": {
+            "phase": "closure_blind",
+            "night": 3,
+            "ruby": 0,
+            "eyes": 0,
+            "agreedNights": 3,
+            "currentTarget": "matchgirl",
+            "history": [
+              {
+                "turnId": "night-1",
+                "night": 1,
+                "action": "D",
+                "target": "seamstress"
+              },
+              {
+                "turnId": "night-2",
+                "night": 2,
+                "action": "D",
+                "target": "writer"
+              },
+              {
+                "turnId": "night-3",
+                "night": 3,
+                "action": "D",
+                "target": "matchgirl"
+              }
+            ],
+            "deliveries": [
+              {
+                "turnId": "night-1",
+                "night": 1,
+                "gem": "ruby",
+                "recipient": "seamstress"
+              },
+              {
+                "turnId": "night-2",
+                "night": 2,
+                "gem": "eye",
+                "recipient": "writer"
+              },
+              {
+                "turnId": "night-3",
+                "night": 3,
+                "gem": "eye",
+                "recipient": "matchgirl"
+              }
+            ],
+            "draft": "",
+            "closureAction": null,
+            "closureReason": "blind_stays",
+            "revision": 18
+          }
+        },
+        {
+          "edition": "prince-three-nights-prototype-v4",
+          "id": "367303ff-a8b8-42b7-9b91-3a226a27214d",
+          "parentId": null,
+          "events": [
+            {
+              "type": "request",
+              "revision": 0
+            },
+            {
+              "type": "ask_stay",
+              "revision": 1
+            },
+            {
+              "type": "continue",
+              "revision": 2
+            },
+            {
+              "type": "continue",
+              "revision": 3
+            },
+            {
+              "type": "continue",
+              "revision": 4
+            },
+            {
+              "type": "request",
+              "revision": 5
+            },
+            {
+              "type": "continue",
+              "revision": 6
+            },
+            {
+              "type": "continue",
+              "revision": 7
+            },
+            {
+              "type": "maintain",
+              "revision": 8
+            },
+            {
+              "type": "confirm",
+              "revision": 9
+            },
+            {
+              "type": "continue",
+              "revision": 10
+            },
+            {
+              "type": "continue",
+              "revision": 11
+            },
+            {
+              "type": "request",
+              "revision": 12
+            },
+            {
+              "type": "continue",
+              "revision": 13
+            },
+            {
+              "type": "withdraw",
+              "revision": 14
+            },
+            {
+              "type": "continue",
+              "revision": 15
+            }
+          ],
+          "state": {
+            "phase": "closure_sighted",
+            "night": 3,
+            "ruby": 0,
+            "eyes": 1,
+            "agreedNights": 3,
+            "currentTarget": "matchgirl",
+            "history": [
+              {
+                "turnId": "night-1",
+                "night": 1,
+                "action": "D",
+                "target": "seamstress"
+              },
+              {
+                "turnId": "night-2",
+                "night": 2,
+                "action": "D",
+                "target": "writer"
+              },
+              {
+                "turnId": "night-3",
+                "night": 3,
+                "action": "K",
+                "target": "matchgirl"
+              }
+            ],
+            "deliveries": [
+              {
+                "turnId": "night-1",
+                "night": 1,
+                "gem": "ruby",
+                "recipient": "seamstress"
+              },
+              {
+                "turnId": "night-2",
+                "night": 2,
+                "gem": "eye",
+                "recipient": "writer"
+              }
+            ],
+            "draft": "",
+            "closureAction": null,
+            "closureReason": "swallow_initiated_departure",
+            "revision": 16
+          }
+        }
+      ]
+    },
+    {
+      "work": "행복한 왕자 · 제비",
+      "reason": "응답만으로 전달하지 않음. 보석을 떼고도 전하지 않을 수 있으며 눈은 자동 복구되지 않음",
+      "paths": [
+        {
+          "id": "d2ec5492-6a62-4077-a48e-f2f5090a61d6",
+          "version": "swallow-delivery-v2",
+          "episode": "happy-prince-v1",
+          "role": "prince-swallow",
+          "parentId": null,
+          "checkpoint": {
+            "node": "night",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "sapphire",
+            "place": "encounter",
+            "history": [
+              {
+                "node": "night",
+                "action": "sw-task",
+                "speech": "이번에는 누구에게 무엇을 전해 드리면 되나요?",
+                "gist": "부탁의 내용 확인하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "다락방의 젊은 작가에게 먹을 것과 땔감이 필요해. 루비는 없지만 내 눈은 사파이어란다. 하나를 가져다주렴.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "작가에게 사파이어를 보내 달라는 부탁",
+                  "location": "보관 1910년 영문판 731~755행",
+                  "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "sw-agree",
+                "speech": "한밤 더 머물며 도와드릴게요. 하지만 왕자님의 눈을 뽑는 일은 마음이 아파요.",
+                "gist": "이번 부탁에 응하겠다고 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "그 눈으로 그는 먹을 것과 땔감을 구할 수 있을 거야. 제비야, 그에게 전해 주렴.",
+                "origin": {
+                  "kind": "new",
+                  "note": "원작의 인물과 상황을 바탕으로 새로 만든 가상 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "eyes": 2,
+              "carryingEye": false,
+              "deliveredEye": false
+            },
+            "last": {
+              "speaker": "prince",
+              "text": "그 눈으로 그는 먹을 것과 땔감을 구할 수 있을 거야. 제비야, 그에게 전해 주렴.",
+              "origin": {
+                "kind": "new",
+                "note": "원작의 인물과 상황을 바탕으로 새로 만든 가상 대화예요."
+              },
+              "transition": ""
+            },
+            "end": null,
+            "revision": 2
+          }
+        },
+        {
+          "id": "d2ec5492-6a62-4077-a48e-f2f5090a61d6",
+          "version": "swallow-delivery-v2",
+          "episode": "happy-prince-v1",
+          "role": "prince-swallow",
+          "parentId": null,
+          "checkpoint": {
+            "node": "night",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "garret",
+            "place": "encounter",
+            "history": [
+              {
+                "node": "night",
+                "action": "sw-task",
+                "speech": "이번에는 누구에게 무엇을 전해 드리면 되나요?",
+                "gist": "부탁의 내용 확인하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "다락방의 젊은 작가에게 먹을 것과 땔감이 필요해. 루비는 없지만 내 눈은 사파이어란다. 하나를 가져다주렴.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "작가에게 사파이어를 보내 달라는 부탁",
+                  "location": "보관 1910년 영문판 731~755행",
+                  "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "sw-agree",
+                "speech": "한밤 더 머물며 도와드릴게요. 하지만 왕자님의 눈을 뽑는 일은 마음이 아파요.",
+                "gist": "이번 부탁에 응하겠다고 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "그 눈으로 그는 먹을 것과 땔감을 구할 수 있을 거야. 제비야, 그에게 전해 주렴.",
+                "origin": {
+                  "kind": "new",
+                  "note": "원작의 인물과 상황을 바탕으로 새로 만든 가상 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "sapphire",
+                "action": "sw-carry-eye",
+                "kind": "action",
+                "speech": "왕자의 사파이어 눈 하나를 떼어 물고, 작가의 다락방으로 날아간다.",
+                "gist": "사파이어 하나를 물고 다락방으로 날아가기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "observation",
+                "response": "지붕의 구멍으로 들어왔다. 작가는 손에 고개를 묻고 있다. 책상에는 종이와 시든 제비꽃이 있다. 내 날갯짓에 고개를 들지 않는다.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 764~775행",
+                  "note": "원작의 전달 행동과 작가의 말을 제비의 시점에서 짧게 옮겼어요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 1,
+                  "carryingEye": true,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "eyes": 1,
+              "carryingEye": true,
+              "deliveredEye": false
+            },
+            "last": {
+              "speaker": "observation",
+              "text": "지붕의 구멍으로 들어왔다. 작가는 손에 고개를 묻고 있다. 책상에는 종이와 시든 제비꽃이 있다. 내 날갯짓에 고개를 들지 않는다.",
+              "origin": {
+                "kind": "adapted",
+                "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                "location": "The Happy Prince · 보관 1910년 영문판 764~775행",
+                "note": "원작의 전달 행동과 작가의 말을 제비의 시점에서 짧게 옮겼어요."
+              },
+              "transition": ""
+            },
+            "end": null,
+            "revision": 3
+          }
+        },
+        {
+          "id": "d2ec5492-6a62-4077-a48e-f2f5090a61d6",
+          "version": "swallow-delivery-v2",
+          "episode": "happy-prince-v1",
+          "role": "prince-swallow",
+          "parentId": null,
+          "checkpoint": {
+            "node": "night",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "garret",
+            "place": "ended",
+            "history": [
+              {
+                "node": "night",
+                "action": "sw-task",
+                "speech": "이번에는 누구에게 무엇을 전해 드리면 되나요?",
+                "gist": "부탁의 내용 확인하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "다락방의 젊은 작가에게 먹을 것과 땔감이 필요해. 루비는 없지만 내 눈은 사파이어란다. 하나를 가져다주렴.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "작가에게 사파이어를 보내 달라는 부탁",
+                  "location": "보관 1910년 영문판 731~755행",
+                  "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "sw-agree",
+                "speech": "한밤 더 머물며 도와드릴게요. 하지만 왕자님의 눈을 뽑는 일은 마음이 아파요.",
+                "gist": "이번 부탁에 응하겠다고 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "그 눈으로 그는 먹을 것과 땔감을 구할 수 있을 거야. 제비야, 그에게 전해 주렴.",
+                "origin": {
+                  "kind": "new",
+                  "note": "원작의 인물과 상황을 바탕으로 새로 만든 가상 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "sapphire",
+                "action": "sw-carry-eye",
+                "kind": "action",
+                "speech": "왕자의 사파이어 눈 하나를 떼어 물고, 작가의 다락방으로 날아간다.",
+                "gist": "사파이어 하나를 물고 다락방으로 날아가기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "observation",
+                "response": "지붕의 구멍으로 들어왔다. 작가는 손에 고개를 묻고 있다. 책상에는 종이와 시든 제비꽃이 있다. 내 날갯짓에 고개를 들지 않는다.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 764~775행",
+                  "note": "원작의 전달 행동과 작가의 말을 제비의 시점에서 짧게 옮겼어요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 1,
+                  "carryingEye": true,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "garret",
+                "action": "sw-place-eye",
+                "kind": "action",
+                "speech": "시든 제비꽃 위에 사파이어를 내려놓는다.",
+                "gist": "시든 제비꽃 위에 사파이어 놓기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "writer",
+                "response": "이제 내 작품을 알아주는 사람이 생겼구나. 나를 아주 좋아하는 사람이 보냈나 봐. 이제 희곡을 마칠 수 있겠어.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 764~775행",
+                  "note": "원작의 전달 행동과 작가의 말을 제비의 시점에서 짧게 옮겼어요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 1,
+                  "carryingEye": false,
+                  "deliveredEye": true
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "eyes": 1,
+              "carryingEye": false,
+              "deliveredEye": true
+            },
+            "last": {
+              "speaker": "writer",
+              "text": "이제 내 작품을 알아주는 사람이 생겼구나. 나를 아주 좋아하는 사람이 보냈나 봐. 이제 희곡을 마칠 수 있겠어.",
+              "origin": {
+                "kind": "adapted",
+                "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                "location": "The Happy Prince · 보관 1910년 영문판 764~775행",
+                "note": "원작의 전달 행동과 작가의 말을 제비의 시점에서 짧게 옮겼어요."
+              },
+              "transition": ""
+            },
+            "end": "delivered",
+            "revision": 4
+          }
+        },
+        {
+          "id": "d2ec5492-6a62-4077-a48e-f2f5090a61d6",
+          "version": "swallow-delivery-v2",
+          "episode": "happy-prince-v1",
+          "role": "prince-swallow",
+          "parentId": null,
+          "checkpoint": {
+            "node": "night",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "garret",
+            "place": "ended",
+            "history": [
+              {
+                "node": "night",
+                "action": "sw-task",
+                "speech": "이번에는 누구에게 무엇을 전해 드리면 되나요?",
+                "gist": "부탁의 내용 확인하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "다락방의 젊은 작가에게 먹을 것과 땔감이 필요해. 루비는 없지만 내 눈은 사파이어란다. 하나를 가져다주렴.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "작가에게 사파이어를 보내 달라는 부탁",
+                  "location": "보관 1910년 영문판 731~755행",
+                  "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "sw-agree",
+                "speech": "한밤 더 머물며 도와드릴게요. 하지만 왕자님의 눈을 뽑는 일은 마음이 아파요.",
+                "gist": "이번 부탁에 응하겠다고 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "그 눈으로 그는 먹을 것과 땔감을 구할 수 있을 거야. 제비야, 그에게 전해 주렴.",
+                "origin": {
+                  "kind": "new",
+                  "note": "원작의 인물과 상황을 바탕으로 새로 만든 가상 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "sapphire",
+                "action": "sw-carry-eye",
+                "kind": "action",
+                "speech": "왕자의 사파이어 눈 하나를 떼어 물고, 작가의 다락방으로 날아간다.",
+                "gist": "사파이어 하나를 물고 다락방으로 날아가기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "observation",
+                "response": "지붕의 구멍으로 들어왔다. 작가는 손에 고개를 묻고 있다. 책상에는 종이와 시든 제비꽃이 있다. 내 날갯짓에 고개를 들지 않는다.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 764~775행",
+                  "note": "원작의 전달 행동과 작가의 말을 제비의 시점에서 짧게 옮겼어요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 1,
+                  "carryingEye": true,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "garret",
+                "action": "sw-hold-eye",
+                "kind": "action",
+                "speech": "사파이어를 내려놓지 않고 그대로 물고 있는다.",
+                "gist": "아직 내려놓지 않고 물고 있기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "observation",
+                "response": "사파이어는 내 부리에 남아 있다. 책상 위에는 내가 놓은 보석이 없다.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 748~770행",
+                  "note": "왕자가 움직이지 못하고 제비가 눈을 전한다는 조건을 유지했어요. 전달을 미루는 행동과 그 자리의 모습은 가상이에요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 1,
+                  "carryingEye": true,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "eyes": 1,
+              "carryingEye": true,
+              "deliveredEye": false
+            },
+            "last": {
+              "speaker": "observation",
+              "text": "사파이어는 내 부리에 남아 있다. 책상 위에는 내가 놓은 보석이 없다.",
+              "origin": {
+                "kind": "new",
+                "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                "location": "The Happy Prince · 보관 1910년 영문판 748~770행",
+                "note": "왕자가 움직이지 못하고 제비가 눈을 전한다는 조건을 유지했어요. 전달을 미루는 행동과 그 자리의 모습은 가상이에요."
+              },
+              "transition": ""
+            },
+            "end": "holding",
+            "revision": 4
+          }
+        },
+        {
+          "id": "d2ec5492-6a62-4077-a48e-f2f5090a61d6",
+          "version": "swallow-delivery-v2",
+          "episode": "happy-prince-v1",
+          "role": "prince-swallow",
+          "parentId": null,
+          "checkpoint": {
+            "node": "night",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "sapphire",
+            "place": "ended",
+            "history": [
+              {
+                "node": "night",
+                "action": "sw-task",
+                "speech": "이번에는 누구에게 무엇을 전해 드리면 되나요?",
+                "gist": "부탁의 내용 확인하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "다락방의 젊은 작가에게 먹을 것과 땔감이 필요해. 루비는 없지만 내 눈은 사파이어란다. 하나를 가져다주렴.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "작가에게 사파이어를 보내 달라는 부탁",
+                  "location": "보관 1910년 영문판 731~755행",
+                  "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "sw-agree",
+                "speech": "한밤 더 머물며 도와드릴게요. 하지만 왕자님의 눈을 뽑는 일은 마음이 아파요.",
+                "gist": "이번 부탁에 응하겠다고 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "그 눈으로 그는 먹을 것과 땔감을 구할 수 있을 거야. 제비야, 그에게 전해 주렴.",
+                "origin": {
+                  "kind": "new",
+                  "note": "원작의 인물과 상황을 바탕으로 새로 만든 가상 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "sapphire",
+                "action": "sw-wait-eye",
+                "kind": "action",
+                "speech": "눈에는 손대지 않고 왕자의 받침대 곁에 머문다.",
+                "gist": "눈을 가져가지 않고 곁에 머물기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "observation",
+                "response": "왕자의 두 눈은 그대로다. 나는 사파이어를 가져가지 않았다.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 748~770행",
+                  "note": "왕자가 움직이지 못하고 제비가 눈을 전한다는 조건을 유지했어요. 전달을 미루는 행동과 그 자리의 모습은 가상이에요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "eyes": 2,
+              "carryingEye": false,
+              "deliveredEye": false
+            },
+            "last": {
+              "speaker": "observation",
+              "text": "왕자의 두 눈은 그대로다. 나는 사파이어를 가져가지 않았다.",
+              "origin": {
+                "kind": "new",
+                "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                "location": "The Happy Prince · 보관 1910년 영문판 748~770행",
+                "note": "왕자가 움직이지 못하고 제비가 눈을 전한다는 조건을 유지했어요. 전달을 미루는 행동과 그 자리의 모습은 가상이에요."
+              },
+              "transition": ""
+            },
+            "end": "waiting-eye",
+            "revision": 3
+          }
+        },
+        {
+          "id": "f2e5545e-d3be-4b36-97c5-df7f4188cee1",
+          "version": "swallow-delivery-v2",
+          "episode": "happy-prince-v1",
+          "role": "prince-swallow",
+          "parentId": "d2ec5492-6a62-4077-a48e-f2f5090a61d6",
+          "checkpoint": {
+            "node": "night",
+            "place": "encounter",
+            "history": [],
+            "facts": {},
+            "last": null,
+            "end": null,
+            "revision": 0
+          },
+          "state": {
+            "node": "garret",
+            "place": "ended",
+            "history": [
+              {
+                "node": "night",
+                "action": "sw-task",
+                "speech": "이번에는 누구에게 무엇을 전해 드리면 되나요?",
+                "gist": "부탁의 내용 확인하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "다락방의 젊은 작가에게 먹을 것과 땔감이 필요해. 루비는 없지만 내 눈은 사파이어란다. 하나를 가져다주렴.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "작가에게 사파이어를 보내 달라는 부탁",
+                  "location": "보관 1910년 영문판 731~755행",
+                  "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "answer",
+                "action": "sw-agree",
+                "speech": "한밤 더 머물며 도와드릴게요. 하지만 왕자님의 눈을 뽑는 일은 마음이 아파요.",
+                "gist": "이번 부탁에 응하겠다고 하기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "prince",
+                "response": "그 눈으로 그는 먹을 것과 땔감을 구할 수 있을 거야. 제비야, 그에게 전해 주렴.",
+                "origin": {
+                  "kind": "new",
+                  "note": "원작의 인물과 상황을 바탕으로 새로 만든 가상 대화예요."
+                },
+                "transition": "",
+                "listeners": [
+                  "prince"
+                ],
+                "facts": {
+                  "eyes": 2,
+                  "carryingEye": false,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "sapphire",
+                "action": "sw-carry-eye",
+                "kind": "action",
+                "speech": "왕자의 사파이어 눈 하나를 떼어 물고, 작가의 다락방으로 날아간다.",
+                "gist": "사파이어 하나를 물고 다락방으로 날아가기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "observation",
+                "response": "지붕의 구멍으로 들어왔다. 작가는 손에 고개를 묻고 있다. 책상에는 종이와 시든 제비꽃이 있다. 내 날갯짓에 고개를 들지 않는다.",
+                "origin": {
+                  "kind": "adapted",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 764~775행",
+                  "note": "원작의 전달 행동과 작가의 말을 제비의 시점에서 짧게 옮겼어요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 1,
+                  "carryingEye": true,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              },
+              {
+                "node": "garret",
+                "action": "sw-hold-eye",
+                "kind": "action",
+                "speech": "사파이어를 내려놓지 않고 그대로 물고 있는다.",
+                "gist": "아직 내려놓지 않고 물고 있기",
+                "authored": false,
+                "meaningDriven": false,
+                "speaker": "observation",
+                "response": "사파이어는 내 부리에 남아 있다. 책상 위에는 내가 놓은 보석이 없다.",
+                "origin": {
+                  "kind": "new",
+                  "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                  "location": "The Happy Prince · 보관 1910년 영문판 748~770행",
+                  "note": "왕자가 움직이지 못하고 제비가 눈을 전한다는 조건을 유지했어요. 전달을 미루는 행동과 그 자리의 모습은 가상이에요."
+                },
+                "transition": "",
+                "listeners": [],
+                "facts": {
+                  "eyes": 1,
+                  "carryingEye": true,
+                  "deliveredEye": false
+                },
+                "place": "encounter"
+              }
+            ],
+            "facts": {
+              "eyes": 1,
+              "carryingEye": true,
+              "deliveredEye": false
+            },
+            "last": {
+              "speaker": "observation",
+              "text": "사파이어는 내 부리에 남아 있다. 책상 위에는 내가 놓은 보석이 없다.",
+              "origin": {
+                "kind": "new",
+                "scene": "둘째 밤 · 작가에게 전하는 사파이어",
+                "location": "The Happy Prince · 보관 1910년 영문판 748~770행",
+                "note": "왕자가 움직이지 못하고 제비가 눈을 전한다는 조건을 유지했어요. 전달을 미루는 행동과 그 자리의 모습은 가상이에요."
+              },
+              "transition": ""
+            },
+            "end": "holding",
+            "revision": 4
+          },
+          "retryFrom": 3
+        }
+      ]
+    }
+  ]
+}

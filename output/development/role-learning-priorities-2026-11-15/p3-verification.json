@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-15",
+  "unit": {
+    "passed": 652,
+    "failed": 0,
+    "log": "p3-unit-tests.log"
+  },
+  "browser": [
+    {
+      "suite": "p3-browser",
+      "passed": 15,
+      "scope": "Engine-generated parent records; actual retry controls in local Chrome emulation; no physical-device/student study"
+    },
+    {
+      "suite": "p3-prince-browser",
+      "passed": 3,
+      "scope": "Chrome emulation, not physical-device or student observation"
+    },
+    {
+      "suite": "p3-regression",
+      "passed": 33,
+      "scope": "Chrome emulated screens; no physical-device or student observation"
+    }
+  ],
+  "files": {
+    "web/dist/retry-situation.js": "7bb85a4b203625a22c599907dfd291bb786caa7831d8b329d159f42c1af5a10f",
+    "web/dist/character-experience.js": "065eeb11b56acd10ac287b09bc8248baac3cdb65ee1709607e741b01b647ac8d",
+    "web/dist/tokki-experience.js": "6cda055ceb851855c46958424b8b5da29744ebd61968afa9c1e18e537a3224bc",
+    "web/dist/reflection-stage.js": "ca3864f9ff124382a146fd6a43fc8b147a747f7b8e2b7f228b6f700ecc50b540",
+    "web/dist/reflection-stage.css": "9ec28d8a766d691e995d9d8bd5ac288247e6d436b6aa380517c32edf86c5a951",
+    "web/experiments/prince-preview.js": "a4d4ff949a7602fc621367447635f86f7fd71595f1bc3a6fd900fc9147e29342",
+    "web/dist/prince-three-nights/prince-preview.js": "010fb2715b514261ec1a60d26d8e7bcf829d98040b9f33f245a9bf4ed726d45c",
+    "web/tests/retry-situation.test.js": "b014bdaf851a50e91afaaac0b9bcdcdcc5be906209b2c337bd723f33b69dad8e",
+    "web/tests/retry-situation-browser.mjs": "ac209eb321d3cb61190999870a3df54423294e1ab3359715697326b974dc17db"
+  },
+  "notVerified": [
+    "실제 학생 교육효과",
+    "실기기 Safari",
+    "P4/P5 통합",
+    "원격 배포"
+  ]
+}

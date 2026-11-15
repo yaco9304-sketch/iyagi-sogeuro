@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-16",
+  "goal": "우선순위대로 프로그램에 적용하자, 구현계획 세우고 시작해",
+  "scope": "Approved P1–P5 only, not all historical product requests",
+  "requirements": [
+    {
+      "priority": "P1",
+      "acceptance": "5작품 11개 혼자 하기 역할과 10개 모둠 대화 역할의 시작 상황·목적·제약·정보 경계",
+      "evidence": [
+        "p1-browser/results.json",
+        "p5-grounding.json"
+      ],
+      "status": "implemented-and-self-verified"
+    },
+    {
+      "priority": "P2",
+      "acceptance": "5작품 인과 감사·제비의 소지/전달 조건을 혼자 하기 및 새 모둠에 연결",
+      "evidence": [
+        "p2-causal-witnesses.json",
+        "p2-browser/results.json",
+        "p5-grounding.json"
+      ],
+      "status": "implemented-and-self-verified"
+    },
+    {
+      "priority": "P3",
+      "acceptance": "같은 출발점에서 바꾼 한 행동 직후 비교 및 읽기 화면에서 직접 열기",
+      "evidence": [
+        "p3-browser/results.json",
+        "p3-prince-browser/results.json",
+        "p3-verification.json"
+      ],
+      "status": "implemented-and-self-verified"
+    },
+    {
+      "priority": "P4",
+      "acceptance": "5작품 11역할 원작 표현 표시·해석 저장/재개/내려받기 및 새 수업 제출",
+      "evidence": [
+        "p4-browser/results.json",
+        "p4-verification.json",
+        "p5-verification.json"
+      ],
+      "status": "implemented-and-self-verified"
+    },
+    {
+      "priority": "P5",
+      "acceptance": "4명 개인 판단 유지/변경·친구의 이유·원작 근거 저장/제출·교사 읽기/내려받기/삭제",
+      "evidence": [
+        "p5-verification.json"
+      ],
+      "status": "implemented-and-self-verified"
+    }
+  ],
+  "currentUnitPass": 682,
+  "newClassroomDefinitions": 10,
+  "preservedClassroomDefinitions": 29,
+  "soloActiveRoles": 11,
+  "fixedWorks": 5,
+  "lessonCountUnchanged": 4,
+  "runtimeAIAdded": false,
+  "newStudyEvidenceClaimed": false,
+  "referenceApplicationHistory": [
+    "ROLE-DRAMA-ROLE-WALL-20261115",
+    "ROLE-DRAMA-CONSCIENCE-ALLEY-20261115",
+    "ROLE-CHO-2014-20261115",
+    "ROLE-ASHWELL-2006-20261115"
+  ],
+  "limits": [
+    "Existing short routes are not all expanded into new dialogue scenes",
+    "Nine viewpoint-reading roles remain reading roles",
+    "Swallow physical delivery uses an existing illustration; no new first-person action media",
+    "Browser evidence uses Chrome emulation, not native device or student observation",
+    "No remote deployment or new outside review"
+  ],
+  "earlierEvidencePolicy": "P1–P4 browser results describe the tested stage and dates; current full unit checks cover combined tree. P5 changes classroom adapters/shared records; changed solo-class-memory is covered by current unit and classroom checks."
+}

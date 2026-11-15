@@ -1,5 +1,11 @@
 # 논문·레퍼런스 기록
 
+2026-11-15 [인물 체험 프로그램 22개·역할극 12기법 비교 조사](../../docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md): 메인이 공식 소개·교육연극 활동 안내·국내 논문 3편의 KCI 서지/초록을 직접 열람했다. 5작품 적용 후보와 4차시 설계안 포함. 게임 실행·논문 전문 읽기·제품 구현·학생 효과 검증은 하지 않았다. [출처별 열람 기록](../development/role-experience-reference-research-2026-11-15/sources.json).
+
+2026-11-15 후속: 사용자가 프로그램 내 AI 미사용을 확정했다. 위 조사안의 자연어 의미 분석 제안을 철회하고 행동·정보 상태에 따른 작성된 반응과 자유 표현 보존으로 수정했다. AutoTutor·Human-AI 자료는 미채택 조사 이력으로 유지한다.
+
+2026-11-15 [대비 역할·자유 발화·학생 복구 개선 조사안](../../docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md): ICAP·AutoTutor·Agency와 관점 취하기 안내, Human-AI 지침·AWS·Stripe 문서를 직접 확인했다. 새5건 등록, 기존2건 재열람 기록 및 Agency DOI 보완. 조사·추천안이며 구현·효과 검증 없음.
+
 2026-11-07 [현재 UI/UX 휴리스틱 평가](../development/uiux-expert-review-2026-11-07/report.md): NN/g·W3C 공식 HTML 관련 항목을 재열람하고 실제 화면 조작과 구분해 기록했다. 학생 사용성 검사·효과 검증이 아니다.
 
 2026-11-07 N4b–N6: [실제 Cursor 공식자료3건](../development/finish-2026-11-07/references/report.md), [15역할 적용 결정](../development/finish-2026-11-07/n5/curation.md), [원전 대조 범위](../development/finish-2026-11-07/source-collation.md). 상태 변화의 접근성·관점·장면 짜임을 참고했다. 게임 실행·새 효과 실험이 아니며 동일 URL은 기존 기록에 추가 열람으로 병합했다.
@@ -346,3 +352,19 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 2026-11-15 E3: [다섯 작품 이어 읽기·4차시 운영](../development/reading-route-2026-11-15/report.md). 기존 원전·교육과정 분석을 재사용했다. PG902 일부 재열람, 다른4원문은 도구 접근 실패를 구분해 기록했다. 새 논문·전문 번역·학생 소요 시간 검증은 없다. HTML 가이드 전편 열람과 적용을 중앙 목록에 등록했다.
 
 - 2026-11-15 [혼자 하기→모둠→원작 해석 통합 보완](../development/solo-class-integration-2026-11-15/report.md): 기존 연구 적용 판단 D/E 재사용. forms 기술 가이드 전편 열람. 새 논문·교육효과 검증 없음.
+
+- 2026-11-15: [교사 의견·제출본 연결 보완](../development/feedback-revision-2026-11-15/report.md). forms 전문 열람·적용, 새 논문 추가 없음.
+
+- 2026-11-15: [차시 사이 원작 읽기 이어하기](../development/class-reading-resume-2026-11-15/report.md). 기존4차시 재개 기준 적용·검증. 새 논문 열람 없음.
+
+- [수업의 닫힌 탭 복구](../development/class-tab-recovery-2026-11-15/report.md): `CLASS-TAB-RECOVERY-20261115`. forms 전문 열람·복구 진입/입력 적용·5작품 자체 검증. 새 논문 열람 없음.
+
+- [배경 마우스 효과 제거·BGM 시작 재생](../development/landing-music-autoplay-2026-11-15/report.md): `LANDING-AUDIO-20261115`. Chrome/WebKit 자동재생 정책과 accessibility 가이드. 브라우저가 차단하면 실제 첫 입력에서 재시도.
+
+- 2026-11-15: [랜딩 Helios·동작별 효과음 후보](../development/landing-sound-design-2026-11-15/report.md). CC BY4.0/CC0 원출처 확인; 랜딩만 로컬 교체, 효과음 조사 후보. 직접 청음 미실시.
+
+- 2026-11-15: [효과음 적용·CC0 재배포 출처·검증](../development/sound-effects-2026-11-15/report.md). 5작품 공통 동작에 적용, 직접 청음 미실시.
+
+## 2026-11-16 역할 체험 P5 적용 이력
+
+기존 Role on the Wall·Conscience Alley 공식 안내의 일부 구조를 5작품·새 수업 10역할에 적용했다. 새 논문을 추가하거나 기존 열람 범위를 늘린 것은 아니다. `library.json`의 두 자료 `implementation_history`와 [구현·검증 기록](../development/role-learning-priorities-2026-11-15/report.md)을 연결했다. 서지정보·BibTeX는 그대로 보존한다. 실제 교육효과 관찰은 아직 없다.

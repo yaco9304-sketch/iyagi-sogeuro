@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-16",
+  "status": "implemented-and-self-verified",
+  "unit": {
+    "pass": 682,
+    "fail": 0,
+    "log": "p5-final-unit-tests.log"
+  },
+  "browser": [
+    {
+      "suite": "p5-browser-final-a",
+      "passed": 5,
+      "roles": [
+        "gildong",
+        "king",
+        "emperor-king",
+        "father",
+        "prince-swallow"
+      ]
+    },
+    {
+      "suite": "p5-browser-followup",
+      "passed": 5,
+      "roles": [
+        "rabbit",
+        "prince-statue",
+        "emperor-minister",
+        "shirt-changnam",
+        "shirt-teacher"
+      ]
+    },
+    {
+      "suite": "p5-header-check",
+      "passed": 1,
+      "roles": [
+        "shirt-teacher"
+      ]
+    }
+  ],
+  "uniqueClassRoles": 10,
+  "works": 5,
+  "studentsPerScenario": 4,
+  "teacherPerScenario": 1,
+  "viewports": [
+    [
+      1024,
+      768
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "initialFailure": "p5-browser/evidence.json: rabbit later source reading lost height to added launch button; fixed placement and reran all ten roles",
+  "lastChange": "Scoped discussion modal sticky header padding; reran teacher role through all three reason viewports and full classroom journey",
+  "student_effect_observed": false,
+  "external_review": false,
+  "physical_device_test": false,
+  "deployed": false,
+  "sha256": {
+    "web/dist/dialogue-activity.js": "f7c1a862e73e3029ceb5fb559219966bc917155c94bbd39c261346d5f2a09243",
+    "web/dist/classroom-dialogue.js": "c3280f3f2f1ceea5262937b1295294b40442496c563824393846a1fd4f9e9324",
+    "web/dist/classroom.js": "2f1661b46b5a314d6b1b72faeedc7fa957e06341897e25a5b5d73954cc4c6205",
+    "web/dist/experience-records.js": "de22f53e8076af47c09205a28459e5e59bdab23fab7eada463c9af4b541f8967",
+    "web/dist/solo-class-memory.js": "33b555d2ff3e6dd5f7a042db90cf0f2a3f7814c2ad142fefc43a5a168e022e64",
+    "web/dist/conversation-stage.css": "87f410000b7862236d2b9798e178878316641825cfff570839258712fa4e4123",
+    "web/dist/role-briefing-view.js": "e88ea0927d96822c4f7719f218fd0ecb4e0fb0b691a4addcf778c4c2f1eee52b",
+    "web/dist/swallow-delivery.js": "5354d120f0571aaae21950c236337f75debfb010327f5d0d34c086a09602aef5",
+    "web/server/class-writing-store.js": "0816a81e87a5345042cf353664a2fd5e153b327db04b34eb32639456f55c9926",
+    "web/tests/role-learning-classroom.test.js": "f8898c7b8db67abf060010a40c955a6813c64f3d4f5f8e0fd480744fa308ed0e",
+    "web/tests/representative-classroom-browser.mjs": "bb1d8980e61a935b2a18c74918ac2b91fdb323944c5765347332806d2d20cec3"
+  }
+}
