@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -7,6 +8,39 @@ from prepare_recap_timeline import DEFAULT, ROOT, build, subtitle_chunks, timed_
 
 
 class RecapTimelineTests(unittest.TestCase):
+    def test_split_shots_keep_absolute_times_and_reject_stale_images_or_gaps(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'output') as directory:
+            folder = Path(directory)
+            image = folder / 'frame.png'
+            image.write_bytes(b'fixture-image')
+            data = json.loads((DEFAULT / 'storyboard-draft.json').read_text())
+            data['source_manifest'] = str((DEFAULT / 'sources/manifest.json').relative_to(ROOT))
+            scene = data['works'][0]['scenes'][1]
+            duration = scene['duration_seconds'] * 1000
+            scene['visual_segments'] = [
+                {'start_ms': 0, 'end_ms': 4000, 'image': str(image.relative_to(ROOT)),
+                 'sha256': hashlib.sha256(image.read_bytes()).hexdigest()},
+                {'start_ms': 4000, 'end_ms': duration, 'image': None,
+                 'status': 'planned-not-generated'}]
+            source, out = folder / 'storyboard.json', folder / 'result'
+            source.write_text(json.dumps(data))
+            cut = build(source, out)['works'][0]['cuts'][1]
+            self.assertEqual(cut['visual_segments'][0]['start_ms'], cut['start_ms'])
+            self.assertEqual(cut['visual_segments'][0]['end_ms'], cut['start_ms'] + 4000)
+            self.assertEqual(cut['visual_segments'][1]['end_ms'], cut['end_ms'])
+            self.assertIsNone(cut['visual_segments'][1]['image'])
+            self.assertEqual(cut['visual_segments'][1]['status'], 'planned-not-generated')
+            image.write_bytes(b'changed-image')
+            with self.assertRaisesRegex(ValueError, 'Visual image changed'):
+                build(source, out)
+            image.write_bytes(b'fixture-image')
+            for start, end in [(4001, duration), (3999, duration), (4000, duration - 1)]:
+                with self.subTest(start=start, end=end):
+                    scene['visual_segments'][1].update(start_ms=start, end_ms=end)
+                    source.write_text(json.dumps(data))
+                    with self.assertRaisesRegex(ValueError, 'visual segments|Visual segments'):
+                        build(source, out)
+
     def test_all_draft_words_and_cut_lengths_survive_subtitle_timing(self):
         data = json.loads((DEFAULT / 'storyboard-draft.json').read_text())
         for work in data['works']:

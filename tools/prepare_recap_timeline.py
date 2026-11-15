@@ -65,14 +65,17 @@ def render_vtt(cues):
 def build(input_path, output_path):
     if not output_path.resolve().is_relative_to((ROOT / 'output').resolve()):
         raise ValueError('Review output must stay under output/; product files are not a destination')
-    source_manifest = json.loads((input_path.parent / 'sources/manifest.json').read_text())
-    sources = {item['id']: item for item in source_manifest}
     data = json.loads(input_path.read_text())
+    manifest_path = ROOT / data['source_manifest'] if data.get('source_manifest') else input_path.parent / 'sources/manifest.json'
+    source_manifest = json.loads(manifest_path.read_text())
+    sources = {item['id']: item for item in source_manifest}
     bundle = {'status': 'DRAFT: editorial/media approval pending; not deployed',
               'input': str(input_path.relative_to(ROOT)), 'input_sha256': digest(input_path),
+              'source_manifest': str(manifest_path.relative_to(ROOT)),
+              'source_manifest_sha256': digest(manifest_path),
               'policy': {'line_characters': LINE_LIMIT, 'max_lines': 2, 'min_cue_ms': MIN_MS,
                          'max_nonspace_cps': MAX_CPS,
-                         'basis': 'Conservative production heuristic, not validated grade 5/6 reading speed'},
+                         'basis': 'Conservative production heuristic, not validated grade 6 reading speed'},
               'works': []}
     ids = set()
     for work in data['works']:
@@ -96,6 +99,25 @@ def build(input_path, output_path):
                          'keyframe_status': scene['keyframe_status'], 'reference': asset,
                          'reference_sha256': digest(ROOT / asset) if asset else None,
                          'temporal_note': scene.get('temporal_note'), 'cue_ids': [c['id'] for c in current]})
+            segments = scene.get('visual_segments')
+            if segments is not None:
+                segment_end = 0
+                for segment in segments:
+                    if (segment['start_ms'] != segment_end or
+                            not segment_end < segment['end_ms'] <= duration):
+                        raise ValueError(f"Non-contiguous visual segments: {scene['id']}")
+                    image = segment.get('image')
+                    if image:
+                        if digest(ROOT / image) != segment.get('sha256'):
+                            raise ValueError(f"Visual image changed: {image}")
+                    elif segment.get('status') != 'planned-not-generated' or segment.get('sha256'):
+                        raise ValueError(f"Unidentified visual image: {scene['id']}")
+                    segment_end = segment['end_ms']
+                if segment_end != duration:
+                    raise ValueError(f"Visual segments do not cover cut: {scene['id']}")
+                cuts[-1]['visual_segments'] = [
+                    {**segment, 'start_ms': cursor + segment['start_ms'],
+                     'end_ms': cursor + segment['end_ms']} for segment in segments]
             cues.extend(current)
             cursor += duration
         return_duration = int(work['return_seconds'] * 1000)
@@ -109,7 +131,7 @@ def build(input_path, output_path):
             raise ValueError(f"Estimated duration disagrees with cuts: {work['id']}")
         vtt = render_vtt(cues)
         bundle['works'].append({'id': work['id'], 'title': work['title'], 'episode': work['episode'],
-                                'duration_ms': cursor, 'source': source,
+                                'duration_ms': cursor, 'source': source, 'role_return_texts': work.get('role_return_texts', {}), 'return_policy': work.get('return_policy'),
                                 'extracted_sha256': digest(ROOT / source['extracted']),
                                 'cuts': cuts, 'cues': cues, 'vtt_sha256': hashlib.sha256(vtt.encode()).hexdigest()})
     output_path.mkdir(parents=True, exist_ok=True)
@@ -124,8 +146,9 @@ def build(input_path, output_path):
     for work in bundle['works']:
         report.append(f"| {work['title']} | {len(work['cuts']) - 1} | {len(work['cues'])} | {work['duration_ms'] / 1000:g}초 | {max(c['cps'] for c in work['cues']):g}자/초 |")
     report.extend(['', '모든 컷은 검수 전이다. 참조 이미지 해시는 채택을 뜻하지 않는다.',
-                   '마지막 전환은 원작 사건이 아니다. 특정 역할/시간대로 돌아간다는 안내가 모든 역할과 맞는지 검수한다.',
-                   'Kling에서 생성할 클립 길이는 자막 체류 시간과 별개다. 현재 모델·가격 확인과 대표 1컷 시험 뒤 결정한다.',
+                   'visual_segments의 시간은 영상 시작 기준이다. planned-not-generated는 미제작이며 사용할 그림이 아니다.',
+                   '마지막 전환은 원작 사건이 아닌 인물 선택 안내다. 역할별 복귀 문구는 메타데이터만 준비됐으며 앱 연결 전 별도 검토한다.',
+                   'Google Flow에서 Terra가 순차 제작한다. 클립 길이는 자막 체류 시간과 별개이며 생성/채택/앱 적용을 구별한다.',
                    '신규 영상·음성·음악 생성 및 앱 배포는 하지 않았다.'])
     (output_path / 'README.md').write_text('\n'.join(report) + '\n')
     return bundle

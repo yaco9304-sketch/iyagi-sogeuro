@@ -1,6 +1,6 @@
 import { episodes } from './episode-registry.js';
 import { mediaCredits } from './asset-credits-data.js';
-import { commonMusic, landingMusic } from './music-registry.js';
+import { commonMusic, landingMusic, workMusic } from './music-registry.js';
 
 const safe = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const link = (url, text) => `<a href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(text)}</a>`;
@@ -11,4 +11,4 @@ document.querySelector('#all-sources').innerHTML = `
   <details><summary>AI 생성 삽화·배경 영상</summary>${[...mediaCredits.landing, ...mediaCredits.illustrations].map(media).join('')}</details>
   <details><summary>배경 재질</summary>${mediaCredits.materials.map(media).join('')}</details>
   <details><summary>글꼴</summary>${mediaCredits.fonts.map(font => `<p>${link(font.url, font.name)} · ${safe(font.license)}</p>`).join('')}</details>
-  <details><summary>음악</summary>${[landingMusic, commonMusic].map(track => `<p>${link(track.sourcePage, track.title)} · ${safe(track.artist)}</p><p>${link(track.licenseUrl, track.license)} · ${safe(track.modification)}</p><p>${safe(track.attribution)}</p>`).join('')}</details>`;
+  <details><summary>음악</summary>${[landingMusic, commonMusic, ...Object.values(workMusic)].map(track => `<p>${link(track.sourcePage, track.title)} · ${safe(track.artist)}</p><p>${link(track.licenseUrl, track.license)} · ${safe(track.modification)}</p><p>${safe(track.attribution)}</p>`).join('')}</details>`;

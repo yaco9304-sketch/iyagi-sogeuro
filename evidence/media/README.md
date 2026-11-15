@@ -179,3 +179,167 @@ GPT 내장 image_gen으로 용왕·길동 아버지·길동 어머니·체조 �
 ### 2026-11-12 아버지 선택 초상 적용
 
 Flow Nano Banana Pro 표시 모델로 실제 Terra가 생성한 M05를 실제 Claude Fable 5.2 후보 검수 후 로컬 적용했다. [입력·참조·원본](../../output/assets/flow-refresh-2026-11-12/generation-M05.json), [검수](../../output/development/media-refresh-2026-11-12/claude-fable-review/M05-review.md), [변환/해시](../../output/development/media-refresh-2026-11-12/applied-media.json). cwebp 품질90 변환만 수행. 원본·기존 초상 유지. 실제 내부 합성 모델ID와 권리 세부는 미확인이고 관모·복식은 삽화적 해석이다. 외부 재배포 없음.
+
+2026-11-13 왕자 본편 B-1~3 수정: 기존 Growing Up 파일을 같은 음량 키/출처 표기와 함께 독립 페이지에서 재사용했다(신규 다운로드·변환 아님). [메인 실행 캡처·해시](../../output/development/completion-2026-11-13/carbon-final-fixes/media-registration.json), [반영·검증 범위](../../output/development/completion-2026-11-13/carbon-final-fixes/response.md). 실제 Cursor 앞선43장도 해당 worker 기록과 중앙 목록에 연결하며 메인 실행으로 표시하지 않는다.
+
+2026-11-13 홍길동 줄거리 키프레임 후보2장: 실제 Terra가 Google Flow의 Nano Banana Pro 표시 모델로 순차 생성했다. [생성·프롬프트·참조·원본 해시](../../output/development/recap-keyframes-2026-11-13/terra/generation-recovery.json), [메인 직접 열람](../../output/development/recap-keyframes-2026-11-13/main-review.md). 원본1376×768·서비스 표시 보존. 미채택/본편 미반영/Claude 검수 대기이며 새 영상 제작을 뜻하지 않는다.
+
+### 2026-11-13 Cursor B-1~B-3 독립 실행
+
+실제 Cursor Grok 4.7의 Chrome headless 캡처 34장을 등록했다. [보고·범위](../../output/development/completion-2026-11-13/cursor-final-fixes/report.md), [파일 해시](../../output/development/completion-2026-11-13/cursor-final-fixes/media-registration.json). 관련 단위검사24개 및 지정 브라우저 검사2개와 추가 반례 실행. 실제 학생·실기기·Claude 판정이 아니다. 메인은 제품18파일/캡처34장 해시를 대조했다.
+
+### 2026-11-13 Opus A-F1~A-F3 수정 증거
+
+[메인 수정과 실행 범위](../../output/development/completion-2026-11-13/opus-fixes/response.md), [캡처 해시·수정 전 구분](../../output/development/completion-2026-11-13/opus-fixes/media-registration.json). 합성 QA Chrome headless 결과이며 실제 학생/실기기/Claude 재검수 통과가 아니다.
+
+### 2026-11-13 H01 Flow 보정 후보
+
+[최초 Terra 보정 실패·H02 미제출](../../output/development/recap-keyframes-2026-11-13/terra-retouch/report.md), [프롬프트·참조·출력 해시](../../output/development/recap-keyframes-2026-11-13/terra-retouch/generation.json), [메인 원본 비교·재검수 후보 유지 이유](../../output/development/recap-keyframes-2026-11-13/retouch-main-review.md). H01 v2는 미채택. 기존 원본/실패 판정 보존, 앱/영상 미반영.
+
+### 2026-11-13 H02 Flow 후속 보정 후보
+
+[후속 생성·범위](../../output/development/recap-keyframes-2026-11-13/terra-retouch/h02-followup-report.md), [프롬프트·참조·해시](../../output/development/recap-keyframes-2026-11-13/terra-retouch/h02-followup-generation.json). H02v1 원본에 H01v2 의상만 참조해 편집1회. [메인 직접 비교](../../output/development/recap-keyframes-2026-11-13/retouch-main-review.md). Opus 재검수 전 미채택/미배포.
+
+### 2026-11-13 사용자 요청 Flow 표시 컷편집
+
+사용자 요청으로 H01v2/H02v2 오른쪽 아래 별 표시가 프레임 밖이 되도록 가장자리를 잘랐다. 원본·생성 이력은 그대로 보존. [좌표·해시·직접 확인 범위](../../output/development/recap-keyframes-2026-11-13/crop-manifest.json). 1216×684 PNG, 업스케일/AI 재생성 없음. 재검수 후보, 앱 미반영.
+
+### 2026-11-13 H03 구제 장면 후보
+
+[실제 Flow 생성 입력·원본 해시](../../output/development/recap-keyframes-2026-11-13/terra-h03/generation.json), [메인 직접 검토](../../output/development/recap-keyframes-2026-11-13/h03-main-review.md). 성인2명 머리 잘림으로 미채택. 원전122의 구제 행위와 삽화 재구성 세부를 구분하며 기존 자막의 인과 수정 후보도 별도로 기록. 앱/영상 미반영.
+
+### 2026-11-13 H03 새 원경 후보
+
+기존 구도편집 실패 뒤 H02v2만 참조한 새 Flow 생성으로 원경v3를 제작. [프롬프트/입력/원본](../../output/development/recap-keyframes-2026-11-13/terra-h03-wide/generation.json), [직접확인](../../output/development/recap-keyframes-2026-11-13/h03-main-review.md), [크롭해시](../../output/development/recap-keyframes-2026-11-13/crop-manifest.json). 미채택/미배포/Opus대기.
+
+- 2026-11-13 H04 궁궐 사례 후보: Terra Flow Nano Banana Pro 새 생성 1회, H02v2 참조. 원본·입력·설정 이력 등록. 메인 전체 열람 후 관모/깃/손 자세 검토 필요로 미채택. 동일 크롭 미적용, 실제 Opus 검수 대기. `output/development/recap-keyframes-2026-11-13/h04-main-review.md` 참조.
+
+2026-11-13 H04v2 편집 후보: [입력·프롬프트·모델 표시·해시](../../output/development/recap-keyframes-2026-11-13/terra-h04-retouch/generation.json), [메인 직접검토](../../output/development/recap-keyframes-2026-11-13/h04-retouch-main-review.md). 실제 Opus 재검수 전, 크롭/앱 반영 없음. 원본·표시 보존.
+
+2026-11-13 H03b v1·H04 원경 v3: [Flow 입력·모델 표시·원본 해시](../../output/development/recap-keyframes-2026-11-13/terra-next-images/generation.json), [메인 직접 검토 및 미채택 이유](../../output/development/recap-keyframes-2026-11-13/next-images-main-review.md). 반출 방향 오류와 중복 인물/구도 실패로 앱·영상에 적용하지 않음. 원본·서비스 표시·실패 이력 보존, 내부 합성 모델 ID·권리 세부·실제 청구 미확인.
+
+2026-11-13 단순화 장면 후보: [Flow 입력/원본](../../output/development/recap-keyframes-2026-11-13/terra-simplified-scenes/generation.json), [메인 직접 열람과 크롭 한계](../../output/development/recap-keyframes-2026-11-13/simplified-scenes-main-review.md). H03b v2의 명확한 반출 장면 크롭 후보와 H04v4 표시 보존 원본을 실제 Opus 재검수 후보로 보존, 아직 앱 미반영.
+
+2026-11-13 LD1 잔여검증: [실제 Cursor Chrome headless 캡처19장과 해시 대조](../../output/development/overall-review-2026-11-13/learning-residual-check/main-intake.json). 합성 입력, 실제 학생/실기기/메인 브라우저 검증 아님.
+
+2026-11-13 수업범위/마침링크: [실제 Cursor 캡처21장·원자료와 해시](../../output/development/overall-review-2026-11-13/scope-and-finish-check/main-intake.json). 메모리서버 합성 입력, 강제색 검사 FAIL 및 기준 재검토 별도 보존. 실제 학생/실기기/메인 실행 아님.
+
+2026-11-13 실제 Opus 묶음후속 [정지 후보 판정](../../output/development/overall-review-2026-11-13/opus-bundled-followup/media-verdicts.json): H03b 원본/크롭 조건부, H04v4 표시보존 조건부후보. [메인 반영과 한계](../../output/development/overall-review-2026-11-13/opus-followup-fixes/response.md). 새생성/크롭 변경/앱채택 없음. H03v4 자막·구간경로만 갱신, 이전 판정과 원본 보존.
+
+- 2026-11-13 [Opus 후속 실제Cursor 캡처8장](../../output/development/overall-review-2026-11-13/opus-followup-check/main-intake.json): 길동 수업 범위·강제색/앱고대비. 합성자료/Chrome headless, 실제 학생/실기기 아님. 이전FAIL보존.
+
+- 2026-11-13 [LD3 실제Cursor 비교 화면 원검증](../../output/development/overall-review-2026-11-13/record-perspectives-check/main-intake.json): 제목 오류 수정 전 증거/합성 기록/Chrome headless, 원FAIL 및 키보드 미검증 보존.
+
+- 2026-11-13 H05a·H05b·H06: [Flow 생성 이력](../../output/development/recap-keyframes-2026-11-13/terra-next-story-scenes/generation.json), [메인 원본 검토](../../output/development/recap-keyframes-2026-11-13/next-story-scenes-main-review.md). 원본 해시 일치. H05a 검수 후보, H05b/H06 구도 보정 필요. 미채택·앱/영상 미반영.
+
+- 2026-11-13 [H05b/H06 후속 원본 검토](../../output/development/recap-keyframes-2026-11-13/story-scenes-correction-main-review.md): H05b 구도 보정 실패, H06 전신 개선·장면 의미 미검증. 실제 Opus 미검수, 앱 미반영.
+
+2026-11-14 H05b 새 원경 1회: [Flow 입력·표시 모델·원본 해시와 결과](../../output/development/recap-keyframes-2026-11-13/terra-mother-wide/generation.json), [직접 확인](../../output/development/recap-keyframes-2026-11-13/terra-mother-wide/report.md). 인물 크기·발 위치 수치 조건 미충족, 검수 대기 및 앱 미반영. 내부 모델 ID·권리·실제 청구 미확인.
+
+- 2026-11-14 [H05b 새 원경과 H05a/H05b 크롭 검토](../../output/development/recap-keyframes-2026-11-13/h05-h06-final-candidates-main-review.md), [원본/프롬프트/참조](../../output/development/recap-keyframes-2026-11-13/terra-mother-wide/generation.json). 원본 보존·확대 없음, 전신 보존 확인, Opus 검수 전 미채택.
+
+- 2026-11-14 [실제 Opus H05/H06 판정](../../output/development/recap-keyframes-2026-11-13/opus-h05-h06-review/media-verdicts.json): H05b 정지채택가능, H05a 국소보정 조건부, H06 수정필요. [메인 반영·v5 스테이징](../../output/development/recap-keyframes-2026-11-13/opus-h05-h06-response.md). 영상/앱 채택 아님.
+
+- 2026-11-14 Opus 후속 H05a·H06a·H06b: [실제 Terra Flow 입력·원본·해시](../../output/development/recap-keyframes-2026-11-13/terra-opus-media-fixes/generation.json), [직접 관찰과 한계](../../output/development/recap-keyframes-2026-11-13/terra-opus-media-fixes/report.md). H05a 국소 외 변화로 조건 미달, H06a 지휘관 크기 지시 미달. 세 원본 보존·앱/영상 미적용; 내부 모델 ID·권리·실제 청구 미확인.
+
+2026-11-14 LD3 재검증: 실제 Cursor Grok4.7 캡처21장, 40 PASS/0 FAIL와 네이티브 select 키 입력 미검증을 [접수 기록](../../output/development/overall-review-2026-11-13/ld3-opus-fixes-check/main-intake.json)에 구분했다. 첫 화면 학생 글 도달성은 개선 여지가 남는다. Flow 후보3장과 컷편집2장은 [메인 확인](../../output/development/recap-keyframes-2026-11-13/opus-media-fixes-main-review.md) 및 생성 원본·프롬프트·참조·crop-manifest에 연결했다. H05a는 국소 보정 성공이 아니라 재생성 후보, 세 장 모두 Opus 판정 전·미배포다.
+
+2026-11-14 H06b 왕 표지 보정: Flow Nano Banana Pro 1회, 원본/참조/프롬프트/화면2장과1216×684 컷편집을 [이력](../../output/development/recap-keyframes-2026-11-13/terra-king-markers/generation.json) 및 [메인 확인](../../output/development/recap-keyframes-2026-11-13/terra-king-markers/main-review.md)에 기록. 국소 픽셀 보존 보증 없음, 실제 Opus 재검수 전·앱/영상 미적용.
+
+2026-11-14 LD3 긴제목 검증: 실제 Cursor 캡처21장을 등록. 48PASS/2FAIL 원본 보존, 실패를 통과로 표시하지 않음. [접수 기록](../../output/development/overall-review-2026-11-13/ld3-final-ux-check/main-intake.json). 후속CSS 재검증 대기.
+
+2026-11-14 LD3 여백 후속: 실제 Cursor 동일50검사재실행50PASS, 캡처21장등록. 긴 제목 응답첫줄최소여유12px, 네이티브select방향키미검증유지. [접수](../../output/development/overall-review-2026-11-13/ld3-long-title-check/main-intake.json). Opus최종검수요청과왕표지후보를연결하며미배포.
+
+2026-11-14 H06b markers-v2: [실제 Opus 정지 범위 통과](../../output/development/overall-review-2026-11-13/opus-ld3-king-final-review/media-verdicts.json), v7 제작안에 crop 연결. 금색 장식띠 추가도 기록하며 엄밀한 국소 픽셀 편집 보증 없음. 영상·권리·배포 승인이 아님.
+
+2026-11-14 H06 영상2컷: [Flow Veo 3.1 Quality 원본·참조·프롬프트·비용 표시](../../output/development/recap-keyframes-2026-11-13/terra-h06-video-draft/generation.json), [접수·해시/영상 정보 대조](../../output/development/recap-keyframes-2026-11-13/terra-h06-video-draft/main-intake.json). 각7.93초/720p/AAC, 각1회·217초 간격·표시100크레딧. 실제 청구 미확인. H06b 관모 변형 보고로 보류, 연속 시청·청취/자막 안전 영역/최고 제공 모델 비교 미확인. 앱 미적용.
+
+2026-11-14 H06b 영상 보정1회 실패: [동일 시작·종료 참조/프롬프트/모델/실패 안내](../../output/development/recap-keyframes-2026-11-13/terra-h06b-video-correction/generation.json). 결과 영상 없음. 서비스 환불 안내와 실제 반영 미확인을 구분. 반복 제출 없음, 기존 관모 변형 v1은 적용 제외 유지.
+
+2026-11-14 사용자 직접 재생성 H06b: [Flow 표시·프롬프트·참조 확인 범위·원본 해시](../../output/development/recap-keyframes-2026-11-13/user-h06b-regeneration/generation.json), [정지 프레임 확인·한계](../../output/development/recap-keyframes-2026-11-13/user-h06b-regeneration/report.md). 원본 보존, 권리·실제 청구 미확인, 채택·앱 적용 아님.
+
+2026-11-14 사용자 H06b 재생성본: [사용자 생성·Flow 표시·다운로드 이력](../../output/development/recap-keyframes-2026-11-13/user-h06b-regeneration/generation.json), [메인 표본 직접 확인](../../output/development/recap-keyframes-2026-11-13/user-h06b-regeneration/main-review.md). 원본 해시 일치. 중간에 새 기둥이 생기는 배경 변형으로 적용 보류, 관모 유지 판단은 3개 표본 한정. 연속 시청·청취·실제 청구·권리 미확인. 추가 생성 없음.
+
+2026-11-14 왕자 관찰 그림 제작 차단: [설정·프롬프트·참조·경고 기록](../../output/development/prince-night-visuals-2026-11-14/generation.json). 청년1회 제출 후 비정상활동경고, 결과0. 아이 미제출, 자동 재시도 없음. UI 요금미청구 안내 확인, 독립 청구조회 아님.
+
+2026-11-14 H06a 자막 검증: [Cursor 기존 배치 FAIL](../../output/development/recap-keyframes-2026-11-13/cursor-h06a-video-check/report.md), [독립 배치 시안](../../output/development/recap-caption-layout-2026-11-14/main-review.md), [6초 무음 편집/원본 동일 픽셀144프레임](../../output/development/recap-caption-layout-2026-11-14/media-edit.json). Flow표시/원본 프레이밍 유지, 제품 미적용.
+
+2026-11-14 H06a 실제 Cursor 독립 검증 캡처62장 등록: [보고](../../output/development/recap-caption-layout-2026-11-14/cursor-check/report.md). VTT 안내 FAIL은 [메인 재현·수정](../../output/development/recap-caption-layout-2026-11-14/error-fix.md)과 구분. 제품 미적용.
+
+2026-11-14 H06a 오류 안내 Cursor 재검증 캡처22장: [실제 검증](../../output/development/recap-caption-layout-2026-11-14/cursor-error-recheck/report.md), [해시 대조](../../output/development/recap-caption-layout-2026-11-14/error-recheck-intake.json). 52항PASS는 제한된5조건/2폭/배치·설명검사이며제품통과아님.
+
+2026-11-14 H06a Opus 수정필요4건 메인반영: [시안 수정 및 제한검증](../../output/development/recap-caption-layout-2026-11-14/opus-fixes.md). 원Opus판정보존, 제품미적용/실기미검증.
+
+2026-11-14 H06a Opus수정 후 실제Cursor 캡처17장: [보고](../../output/development/recap-caption-layout-2026-11-14/cursor-opus-fixes-check/report.md). End키FAIL보존, [메인최종한줄수정](../../output/development/recap-caption-layout-2026-11-14/end-key-fix.md)과구별.
+
+2026-11-14 H06a 배포형식v3: [인코딩설정·해시·크기/키프레임](../../output/development/recap-caption-layout-2026-11-14/delivery-encode.json), [검토범위](../../output/development/recap-caption-layout-2026-11-14/delivery-review.md). 손실압축, 원본과픽셀동일아님. 원본보존/제품미적용/iPad미검증.
+
+2026-11-14 토끼전 전체 영상 탐색 후보: [명령·원본/후보 해시·권리 이력](../../output/assets/tokki-delivery-2026-11-14/provenance.json), [측정·용량 비교](../../output/development/video-delivery-policy-2026-11-14/candidate-review.md). 기존 파일 재인코딩이며 새 AI/Flow 생성 아님. v3 용량 증가로 미채택, v4 독립 검증 대기. 원본/제품/VTT 유지.
+
+2026-11-14 기존 Flow 청년 그림 회수: [원본·표시 정보·프롬프트·참조 불확실성](../../output/development/media-completion-2026-11-14/recovered-writer/generation.json), [직접 관찰](../../output/development/media-completion-2026-11-14/recovered-writer/report.md). 기존 결과 다운로드이며 새 생성·채택·제품 적용 아님. 생성자·시각·권리·실제 청구 미확인.
+
+2026-11-14 토끼전 v4 로컬 연결: [실제 Opus 최종 판정](../../output/development/video-delivery-policy-2026-11-14/opus-final-candidate-review/verdict.json)의 세 조건 검증 후 새 파일명으로 연결. [해시·원본 보존·자막 동일·적용 상태](../../output/development/video-delivery-policy-2026-11-14/application.json). 새 생성 아님, 원본과 권리 미확인 상태 유지. 공개 배포 미실행.
+
+2026-11-14 왕자 첫 부탁 시제품: [재사용 자산·해시·표시 변경·배제 사유](../../output/development/immersion-reassessment-2026-11-14/first-request/implementation-evidence.json). 기존 왕자 시점 그림 하나의 CSS 표시 영역을 조정했으며 새 AI 생성·파일 편집 없음. 먼 창문 그림은 생성 이력상 제비 시점이므로 이번 왕자 화면 적용에서 제외. 상태 도식과 실제 새 칼자루 삽화를 구별. 기존 권리 미확인 정보 유지. 메인 브라우저 캡처는 자동 검사 증거이며 실제 Cursor/Opus 검수 아님.
+
+2026-11-14 첫 부탁 Opus 지적 수정: [메인 실행 캡처·해시](../../output/development/immersion-reassessment-2026-11-14/first-request/opus-fixes/media-registration.json)를 등록했다. 기존 제비/도시 그림의 런타임 크롭과 창문 표지이며 새 삽화 생성·원본 편집이 아니다. F-C2 새 삽화는 미해결이고 실제 Cursor/Opus 재검수 전이다. 수정 전 failure.png는 진단용으로 보존한다.
+
+2026-11-14 왕자 몰입 자산: GPT 내장 image_gen으로 7개 파일 생성/편집, 메인 미채택1개와 검수 후보6개를 구분했다. [프롬프트·원본·참조·해시](../../output/assets/prince-first-request-2026-11-14/generation.json), [자체 관찰·영상 대기 범위](../../output/development/prince-first-request-media-2026-11-14/report.md). 실제 합성 모델 ID 미반환, Flow 생성 결과가 아니며 제품 미연결/Opus 검수 전이다.
+
+### 2026-11-14 행복한 왕자 Opus R1 후 재생성
+
+실제 Opus는 청년 1장만 삽화 적합 판정. 메인이 GPT 내장 도구로 7장 추가 제작(현재 재검수 후보5/중간 실패2). 구판·실패도 보존. `output/assets/prince-first-request-2026-11-14/generation.json`에 정확한 생성/참조/해시를 기록. `output/development/prince-first-request-media-2026-11-14/revision-2/report.md`에 수정과 미확인점 기록. 새 이미지 제품 미적용, 영상 미생성.
+
+### 2026-11-14 왕자 관찰 삽화 R3
+- 실제 Opus R2 승인 window-v3와 R1 승인 writer-observation-v1 원본 PNG를 제품 scenes에 그대로 복사했다. 해시·프롬프트·참조와 판정은 `output/assets/prince-first-request-2026-11-14/generation.json` 및 overrides에 연결했다. 영상 승인이나 Phase 완료가 아니다.
+- 창문 확대는 같은 파일의 CSS 표시 영역만 바꾼다. 새 시점 그림이나 원본 수정이 아니다. 청년 도움 이후/시력 상실 후에는 해당 관찰 삽화를 쓰지 않는다.
+- ruby-before-v4, matchgirl-observation-v4는 GPT 내장 생성 후보이며 실제 합성 모델 ID는 도구에서 반환되지 않았다. R3 검수 전 제품 미적용. 원본·이전 탈락 이력 유지.
+- revision-3/browser-check.mjs 및 PNG는 메인의 Chrome 헤드리스 검증 자료이며 실제 기기·학생 관찰·AI 이미지 생성물이 아니다.
+
+### 2026-11-14 R4 국소 편집 후보
+제비 축소 ruby-before-v5, 성냥 축소 matchgirl-observation-v5를 GPT 내장 image_gen으로 생성. 실제 합성 모델 ID 미반환, 프롬프트는 requests/*-v5.json, 원본/해시는 generation.json. Opus R4 전 미적용. R3 탈락판정과 원본 유지. 영상계획의 기존 끝그림쌍은 revision-4/video-jobs-before-r4.json에 보존하고 실행 jobs를 단일시작+승인영상끝프레임 방식으로 교체했다. 영상 생성은 아직 없음.
+
+### 2026-11-14 관찰 무대 레이아웃 수정 검증
+`output/development/prince-first-request-media-2026-11-14/layout-fix/` PNG는 메인 Playwright/Chrome 에뮬레이션 캡처다. 원본 삽화 파일 변경 없이 전체 비율을 유지하고 안내/버튼을 그림 밖으로 옮겼다. 실제 기기·학생 관찰 자료가 아니다.
+
+### 2026-11-14 세 밤 줄거리 연결 검증
+`output/development/immersion-reassessment-2026-11-14/prince-synopsis/`의 PNG는 메인 Chrome/Playwright 에뮬레이션 캡처. 신규 합성이미지/실기기사진/학생관찰 자료가 아니다. 8개줄거리모달조건과 기존5작품×3크기15경로 회귀 검사 기록을 분리했다.
+
+- 2026-11-14 설정 겹침 후속: `output/development/prince-first-request-media-2026-11-14/layout-fix/clipping-{top,bottom}.png`는 메인의 Chrome 헤드리스 390×844/앱 글자 125% 로컬 검증 캡처다. 새 생성 삽화/실기기/Claude 검수 아님. 기존 채택 그림은 변경하지 않았다. 판정과 실행 코드는 같은 폴더 `clipping-followup.md`, `clipping-check.mjs`에 기록.
+
+### 2026-11-14 외부 검수 중단 후 R4 로컬 적용
+루비 before-v5와 성냥팔이 아이 observation-v5를 원본 PNG 그대로 복사했다. 메인 시각/브라우저 확인이며 Opus R4 승인 아님. 프롬프트·참조·원본/해시는 `output/assets/prince-first-request-2026-11-14/generation.json`, 적용 범위·한계·캡처는 `output/development/prince-first-request-media-2026-11-14/revision-4/application.md` 및 `application.json`. 영상은 아직 미생성, 공개 배포 미실행. 기존 생성/탈락 이력 보존.
+
+### 2026-11-14 제비 출발 영상 2후보와 종료 그림
+Flow Veo 3.1 Quality 720p/24fps 영상 2개 원본은 `output/assets/prince-first-request-2026-11-14/flow/`에 보존. 설정/프롬프트/해시는 `flow-production/attempt-1`, `attempt-2`의 generation.json. 메인 프레임 관찰로 두 후보 미채택, 음성 확인은 미실시. `gpt/ruby-away-v5.png`는 GPT 내장 국소 편집으로 만든 새 종료 후보. 실제 합성 모델 ID 미반환, 프롬프트/참조/원본은 해당 자산 묶음 generation.json 및 requests/ruby-away-v5.json. 제품 미적용.
+
+## 2026-11-14 첫 부탁의 정지 그림 상태 적용
+
+루비를 보낸 뒤/제비 귀환 그림을 로컬 제품에 연결했다. GPT 내장 생성 원본·프롬프트·참조·해시는 `output/assets/prince-first-request-2026-11-14/generation.json`에 보존한다. 실제 합성 모델 ID 및 별도 약관 권리 확인은 미확인이다. 외부 검수 없이 메인 자체 확인이며 Flow 영상 3편은 미채택, 추가 자동 생성 중단이다. [구현·검증 기록](../../output/development/prince-first-request-media-2026-11-14/still-state-application/implementation.md).
+
+
+### 2026-11-14 작품별 BGM 비교 녹음 확보
+공유마당 공개 플레이어 파일5개(CC BY4.0), Commons 원본 사티1개(CC0)를 원형 그대로 내려받았다. 출처·권리 링크·다운로드시각·해시·코덱은 `output/development/bgm-research-2026-11-14/recording-candidates/manifest.json`. 설문 다운로드 원본과 공개 재생 파일을 구별했다. 직접 청음·최종 채택·제품 교체 없음. 원본 디코드/음량 계측은 technical-results.json이며 청음 판정이 아니다.
+
+### 2026-11-15 홍길동전 H06 편집 구간 선택
+사용자 생성 왕좌 영상 앞36프레임을4초로 늘려 대치6초와 연결했다. 전체 원본의 기둥 변형 판정은 유지하고 선택 구간만 사용. 새 생성 없음, 원본/음원 보존, 출력 무음. 크롭·편집 명령·해시·시각/디코드/브라우저 범위: [edit.json](../../output/development/honggildong-video-edit-2026-11-15/edit.json). 최종 조립용10초 컷이며 전체 복습영상/제품 연결/배포 아님.
+
+### 2026-11-15 BGM 비교 녹음4개 추가
+공유마당 구아리랑 피아노, Kevin MacLeod 사티/바흐2개, Marcelo Fernandez 미뉴에트1개를 공개 원출처 링크로 다운로드했다. 원본 편집 없음. [다운로드·권리·해시](../../output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/manifest.json), [직접 열람·실패·한계](../../output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/README.md), [디코드 계측](../../output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/technical-results.json). 청음·채택·제품 반영 아님.
+
+### 2026-11-15 BGM 비교 음량 준비
+확보 원본10개에서 첫60초만 발췌하여 일정 게인과 짧은 경계 페이드를 적용한 비교 MP3를 만들었다. 원본 보존, 새 녹음/AI 생성 아님. 원출처·라이선스·변경 내역·해시·전체 디코드 결과는 `output/development/bgm-research-2026-11-14/audition-2026-11-15/manifest.json`, 표시 크레딧은 `output/assets/bgm-audition-2026-11-15/credits.md`. 직접 청음·제품 반영·최종 선정 미실시.
+
+### 2026-11-15 H07 노년 길동·계승 시작 그림
+Google Flow Nano Banana Pro UI로 Terra가2장 생성·다운로드. 원본1376×768과 메인 컷편집1280×720 각2장 보존. 실제 내부 모델 ID·세부 권리·실청구 미확인. `output/development/recap-keyframes-2026-11-13/terra-h07-recovery-2026-11-15/continued/generation.json` 및 `main-selection.json`에 프롬프트·참조·해시·크롭·선정/가림 한계를 연결. 메인의 시작 그림 적합성 확인이며 외부 검수·영상 완성·제품 배포 아님.
+
+### 2026-11-15 H07 최고 품질 영상 원본과 부분 편집
+Flow Veo3.1 Quality로2원본 회수. 메인은 H07a 앞128프레임을 로고 가장자리 컷편집·무음 출력, H07b는 확대/자세변화로 미채택. 원본·AAC·실패증거 보존. 프롬프트/참조/표시비용/모델/해시는 h07-video-production-2026-11-15/generation.json, 편집과 판정은 h07-main-edit-2026-11-15/selection-and-edit.json. 실제 청음·외부 검수·제품 반영 없음.
+
+2026-11-15 H07b v2/H01 Flow 영상2개 회수: [생성 설정·프롬프트·입출력 해시](../../output/development/recap-keyframes-2026-11-13/h01-h02-h07b-production-2026-11-15/generation.json), [메인2fps 검토](../../output/development/recap-keyframes-2026-11-13/h01-h07b-main-review-2026-11-15/review.json). H07b 기둥 이동 미채택, H01 상세 움직임 확인 보류. H02 크레딧 제한 뒤 결과 미확인. 충전·제한우회·제품적용 없음.
+
+2026-11-15 H02 기존 제출 결과 원본 회수(추가 생성0), [선택 구간·편집·증거](../../output/development/recap-keyframes-2026-11-13/h01-h07b-main-review-2026-11-15/H02-edit.json). 초반 걸음 제외,118원본프레임을240출력프레임/10초로 편집. 원본AAC보존·편집본무음. 크롭/배속이력 보존,제품미적용.
+
+## 2026-11-15 작품별 배경 음악
+
+사용자 승인에 따라 기존 확보 녹음 5곡을 음량/페이드 조정해 적용했다. [원본·라이선스·가공 명령·배포본 해시](../../output/development/bgm-application-2026-11-15/manifest.json), [사용 범위·검증 한계](../../output/development/bgm-application-2026-11-15/README.md). 원본과 이전 다운로드/권리 기록 보존, 실제 청취/공개 배포 미실행.

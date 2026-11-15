@@ -77,7 +77,7 @@ export function createMusicController({ createAudio, volume = defaultMusicVolume
   return { state, enable, stop, setVolume, setTrack, reset };
 }
 
-export function mountMusicSettings({ volume: initialVolume } = {}) {
+export function mountMusicSettings({ volume: initialVolume, assetBase } = {}) {
   const toggle = document.querySelector('#music-toggle');
   const input = document.querySelector('#music-volume');
   const output = document.querySelector('#music-volume-output');
@@ -122,7 +122,7 @@ export function mountMusicSettings({ volume: initialVolume } = {}) {
   function selectTrack(track) {
     if (currentTrack === track) return;
     currentTrack = track;
-    controller.setTrack(track);
+    controller.setTrack(assetBase ? { ...track, src: new URL(track.src, assetBase).href } : track);
     trackLink.href = track.sourcePage;
     licenseLink.href = track.licenseUrl;
     credit.replaceChildren(track.attribution, document.createElement('br'), trackLink, ' · ', licenseLink, ` · ${track.modification}`);
@@ -150,7 +150,7 @@ export function mountMusicSettings({ volume: initialVolume } = {}) {
     if ((context === 'group' && previousContext !== 'group') ||
         (groupRoute && previousHash !== hash) ||
         (discussion && previousDiscussion === false)) controller.stop();
-    selectTrack(musicForContext(context));
+    selectTrack(musicForContext(context, document.body.dataset.bgmWork));
     previousContext = context;
     previousDiscussion = ['true', 'false'].includes(signal) ? discussion : null;
     previousHash = hash;
@@ -159,19 +159,28 @@ export function mountMusicSettings({ volume: initialVolume } = {}) {
   const observer = new MutationObserver(syncContext);
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
+  const videoMessage = '영상 소리와 겹치지 않도록 음악을 껐어요.';
+  const hasVideoSound = video => video?.tagName === 'VIDEO' && !video.paused && !video.ended && !video.muted && video.volume > 0;
+  function stopForVideo(event) {
+    if (controller.state().armed && hasVideoSound(event.target)) controller.stop(videoMessage);
+  }
   try {
     observer.observe(document.body, {
       attributes: true,
-      attributeFilter: ['data-bgm-context', 'data-bgm-discussion'],
+      attributeFilter: ['data-bgm-context', 'data-bgm-discussion', 'data-bgm-work'],
     });
     window.addEventListener('hashchange', syncContext, options);
     window.addEventListener('pagehide', () => controller.stop(), options);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') controller.stop();
     }, options);
+    for (const type of ['play', 'volumechange']) {
+      document.addEventListener(type, stopForVideo, { ...options, capture: true });
+    }
     toggle.addEventListener('click', () => {
       syncContext();
       if (document.visibilityState !== 'visible' || controller.state().armed) controller.stop();
+      else if ([...document.querySelectorAll('video')].some(hasVideoSound)) controller.stop(videoMessage);
       else void controller.enable();
     }, options);
     input.addEventListener('input', () => {

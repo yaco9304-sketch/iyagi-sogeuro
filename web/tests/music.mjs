@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
-import { commonMusic, landingMusic } from '../dist/music-registry.js';
+import { commonMusic, landingMusic, workMusic } from '../dist/music-registry.js';
 
 const run = process.argv[2];
 if (!run) throw Error('Pass a run started by verify/scripts/launch.sh');
@@ -92,7 +92,7 @@ try {
   for (const work of works) {
     await openSoloBook(page, work);
     assert.equal((await audioState(page)).armed, true);
-    assert.equal((await audioState(page)).source, commonMusic.src);
+    assert.equal((await audioState(page)).source, workMusic[work].src);
   }
   await openSoloBook(page, 'palace-draft-v4');
   await page.locator('[name="role"]').nth(1).check();
@@ -100,7 +100,7 @@ try {
   await page.waitForURL(url => url.hash !== '#solo');
   await page.locator('#chapter-title').waitFor();
   assert.equal((await audioState(page)).armed, true);
-  step('real solo entry and all catalogue selections preserve Growing Up playback', { works, activityUrl: page.url(), activityTitle: await page.locator('#chapter-title').innerText(), ...await audioState(page) });
+  step('real solo entry and all catalogue selections switch to their work music', { works, activityUrl: page.url(), activityTitle: await page.locator('#chapter-title').innerText(), ...await audioState(page) });
   await sound(page);
 
   await page.locator('#music-volume').fill('67');
