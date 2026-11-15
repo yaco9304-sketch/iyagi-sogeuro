@@ -10,14 +10,14 @@ export const commonMusic = Object.freeze({
 });
 
 export const landingMusic = Object.freeze({
-  title: 'Solstice',
+  title: 'Helios',
   artist: 'Scott Buckley',
-  src: 'assets/music/solstice.mp3',
-  sourcePage: 'https://www.scottbuckley.com.au/library/solstice/',
+  src: 'assets/music/helios.mp3',
+  sourcePage: 'https://www.scottbuckley.com.au/library/helios/',
   license: 'CC BY 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   modification: '원본 무편집',
-  attribution: "'Solstice' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  attribution: "'Helios' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
 });
 
 export const workMusic = Object.freeze({

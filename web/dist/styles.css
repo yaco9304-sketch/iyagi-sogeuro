@@ -28,7 +28,7 @@ h1 em { font-style: normal; color: var(--rust); }
 .mobile-break { display: none; }
 .audience { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 0 8px; color: #fff9eb; text-shadow: 0 1px 2px #25352a, 0 2px 6px #25352acc; font-size: calc(16px * var(--read-scale)); line-height: 1.5; }
 .hero-art { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100svh; padding: 0; overflow: clip; pointer-events: none; }
-.art-drift { position: absolute; inset: -28px; height: calc(100% + 56px); transform: perspective(1100px) translate3d(var(--art-x, 0px), var(--art-y, 0px), 0) rotateX(var(--art-rotate-x, 0deg)) rotateY(var(--art-rotate-y, 0deg)); transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+.art-drift { position: absolute; inset: -28px; height: calc(100% + 56px); }
 .art-breathe { position: relative; height: 100%; transform-origin: 60% 75%; animation: story-breathe 11s ease-in-out infinite; }
 .scene-picture { display: block; width: 100%; height: 100%; }
 .story-illustration { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; animation: illustration-in 1.3s both; }
@@ -102,6 +102,12 @@ select { width: 100%; min-height: 50px; padding: 10px 14px; color: var(--ink); b
 .music-source a { color: var(--ink); text-underline-offset: 3px; }
 #settings-dialog .settings-pages { flex-wrap: wrap; }
 #settings-dialog .settings-pages button { white-space: nowrap; }
+#settings-dialog [data-settings-section="sound"] p { margin: 6px 0; }
+#settings-dialog [data-settings-section="sound"] .setting-label { margin: 10px 0 4px; }
+#settings-dialog [data-settings-section="sound"] h3 { margin: 10px 0; }
+#settings-dialog [data-settings-section="sound"] details { padding: 8px 0; }
+#settings-dialog [data-settings-section="sound"] hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+#effects-save-notice:empty { display: none; }
 .save-notice { padding: 0 28px 20px; margin: 0; font-size: 14px; color: #8a3b2a; }
 details { border-bottom: 1px solid var(--border); padding: 18px 0; }
 details:first-child { padding-top: 0; }

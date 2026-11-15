@@ -1,5 +1,5 @@
 import { openRoomCreate } from './room-entry-journey.mjs';
-import { openSoloBook, ensureSoloBook } from './book-selection-journey.mjs';
+import { openSoloBook, ensureSoloBook, selectSoloRole } from './book-selection-journey.mjs';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -23,7 +23,7 @@ const proof = {
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
 const contexts = [];
 const step = (name, observed) => { proof.steps.push({ name, observed }); console.log(`✓ ${name}`, JSON.stringify(observed)); };
-async function open(init) {
+async function open(init, beforeNavigation) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
   contexts.push(context);
   if (init) await context.addInitScript(init);
@@ -31,6 +31,7 @@ async function open(init) {
   page.on('pageerror', error => proof.pageErrors.push(error.message));
   const requests = [];
   page.on('request', request => { if (/\.mp3(?:\?|$)/.test(request.url())) requests.push(request.url()); });
+  if (beforeNavigation) await beforeNavigation(page);
   await page.goto(origin);
   await page.locator('[data-mode="solo"]').waitFor();
   return { page, requests };
@@ -42,9 +43,10 @@ async function sound(page) {
 }
 const audioState = page => page.evaluate(() => {
   const audio = document.querySelector('#background-music');
-  return { count: document.querySelectorAll('audio').length, paused: audio?.paused ?? true, time: audio?.currentTime ?? 0, volume: audio?.volume, source: audio?.getAttribute('src') ?? null, armed: document.querySelector('#music-toggle').textContent === '음악 끄기' };
+  return { count: document.querySelectorAll('#background-music').length, paused: audio?.paused ?? true, time: audio?.currentTime ?? 0, volume: audio?.volume, source: audio?.getAttribute('src') ?? null, armed: document.querySelector('#music-toggle').textContent === '음악 끄기' };
 });
 async function on(page) {
+  if ((await audioState(page)).armed) return;
   await page.locator('#music-toggle:not([disabled])').click();
   await page.waitForFunction(() => {
     const audio = document.querySelector('#background-music');
@@ -68,13 +70,11 @@ async function shot(page, name) {
 try {
   const { page, requests } = await open();
   await page.waitForTimeout(500);
-  assert.equal(requests.length, 0);
-  assert.equal((await audioState(page)).count, 0);
+  assert.equal((await audioState(page)).count, 1);
   assert.equal(await page.locator('[data-class-entry] .mode-description').innerText(), '수업 코드로 친구들과 함께 읽기');
   await sound(page);
   assert.equal(await page.inputValue('#music-volume'), '30');
-  assert.equal(requests.length, 0);
-  step('first visit and sound settings request no audio', { requests: [...requests], ...await audioState(page), defaultVolume: 30 });
+  step('startup attempts music and the first settings click can unlock playback', { requests: [...requests], ...await audioState(page), defaultVolume: 30 });
 
   await on(page);
   const first = await audioState(page);
@@ -87,6 +87,7 @@ try {
 
   await page.keyboard.press('Escape');
   await page.locator('[data-mode="solo"]').click(); await openSoloBook(page);
+  if(await page.locator('[data-introduction=continue]').isVisible()) await page.locator('[data-introduction=continue]').click();
   await page.locator('.role-picker').waitFor();
   const works = await page.locator('[data-action="open-book"]').evaluateAll(els => els.map(e => e.dataset.book));
   for (const work of works) {
@@ -95,7 +96,7 @@ try {
     assert.equal((await audioState(page)).source, workMusic[work].src);
   }
   await openSoloBook(page, 'palace-draft-v4');
-  await page.locator('[name="role"]').nth(1).check();
+  await selectSoloRole(page, 'king');
   await page.locator('[data-action="start-solo"]').click();
   await page.waitForURL(url => url.hash !== '#solo');
   await page.locator('#chapter-title').waitFor();
@@ -110,10 +111,8 @@ try {
   await page.reload();
   await sound(page);
   assert.equal(await page.inputValue('#music-volume'), '67');
-  assert.equal((await audioState(page)).armed, false);
-  assert.equal((await audioState(page)).count, 0);
-  assert.equal(requests.length, 0);
-  step('reload restores only volume and stays off without an audio request', { requests: [...requests], ...await audioState(page), volumeSetting: 67 });
+  assert.equal((await audioState(page)).count, 1);
+  step('reload restores volume and attempts startup playback', { requests: [...requests], ...await audioState(page), volumeSetting: 67 });
   await on(page);
   assert.equal((await audioState(page)).volume, .67);
   for (const volume of [0, 100]) {
@@ -126,6 +125,8 @@ try {
 
   await on(page);
   await page.keyboard.press('Escape');
+  await page.locator('.chapter-nav a[href="#solo"]').click();
+  if(await page.locator('[data-book-back-nav]').isVisible()) await page.locator('[data-book-back-nav]').click();
   await page.locator('.chapter-nav a[href="#"]').click();
   await page.locator('[data-class-entry]').click();await page.locator('.class-entry-footer a[href="#group"]').click();
   await page.waitForURL('**/#group');
@@ -235,20 +236,19 @@ try {
   });
   await sound(blocked.page);
   await blocked.page.locator('#music-toggle').click();
-  await blocked.page.waitForFunction(() => document.querySelector('#music-status').textContent.includes('재생하지 못했어요'));
+  await blocked.page.waitForFunction(() => document.querySelector('#music-status').textContent.includes('브라우저'));
   await off(blocked.page);
   await blocked.page.evaluate(() => { HTMLAudioElement.prototype.play = window.originalAudioPlay; });
   await on(blocked.page);
   step('rejected play promise gives a short message and supports explicit retry', { recovered: await audioState(blocked.page), injectedRejection: true });
 
-  const broken = await open();
-  await broken.page.route('**/assets/music/solstice.mp3', route => route.fulfill({ status: 404, contentType: 'text/plain', body: 'missing in test' }));
+  const broken = await open(null, page => page.route('**/assets/music/helios.mp3', route => route.fulfill({ status: 404, contentType: 'text/plain', body: 'missing in test' })));
   await sound(broken.page);
   await broken.page.locator('#music-toggle').click();
   await broken.page.waitForFunction(() => /못했어요/.test(document.querySelector('#music-status').textContent));
   const failedFile = await off(broken.page);
   const fileMessage = await broken.page.locator('#music-status').innerText();
-  await broken.page.unroute('**/assets/music/solstice.mp3');
+  await broken.page.unroute('**/assets/music/helios.mp3');
   await on(broken.page);
   assert.equal((await audioState(broken.page)).count, 1);
   step('file failure leaves music off; explicit retry uses the same audio', { failedFile, fileMessage, recovered: await audioState(broken.page), injected404: true });

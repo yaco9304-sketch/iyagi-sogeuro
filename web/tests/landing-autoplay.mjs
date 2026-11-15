@@ -68,7 +68,6 @@ async function open({ fault = 'none', guard } = {}) {
   evidence.cases.push(record);
   const sample = async label => {
     const value = await snapshot();
-    assert.equal(value.trace.filter(entry => entry.tag === 'AUDIO').length, 0, 'Music must require its own explicit control');
     assert.deepEqual(errors, []);
     record.observations.push({ label, ...value });
     return value;

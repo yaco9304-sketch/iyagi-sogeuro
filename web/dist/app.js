@@ -1,11 +1,9 @@
 const root = document.documentElement;
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 const fontInput = document.querySelector('#text-size');
 const fontOutput = document.querySelector('#text-size-output');
 const motionInput = document.querySelector('#motion-preference');
 const saveNotice = document.querySelector('#save-notice');
-const hero = document.querySelector('.landing');
 const bgVideo = document.querySelector('.story-video');
 const portraitQuery = window.matchMedia('(max-aspect-ratio: 3/4)');
 const defaults = { scale: 100, motion: 'system', spacing: 'comfortable', contrast: 'paper' };
@@ -25,18 +23,7 @@ try {
   // Reading remains available when the browser blocks local storage.
 }
 
-let frame = 0;
-let pointer = { x: 0, y: 0 };
 const reducedMotion = () => settings.motion === 'reduce' || motionQuery.matches;
-
-function resetArtwork() {
-  cancelAnimationFrame(frame);
-  frame = 0;
-  root.style.removeProperty('--art-x');
-  root.style.removeProperty('--art-y');
-  root.style.removeProperty('--art-rotate-x');
-  root.style.removeProperty('--art-rotate-y');
-}
 
 function applySettings() {
   root.style.setProperty('--read-scale', settings.scale / 100);
@@ -48,7 +35,6 @@ function applySettings() {
   motionInput.value = settings.motion;
   document.querySelector('#line-spacing').value = settings.spacing;
   document.querySelector('#reading-background').value = settings.contrast;
-  if (reducedMotion()) resetArtwork();
   syncBackgroundVideo();
 }
 
@@ -126,7 +112,6 @@ document.querySelector('#reset-settings').addEventListener('click', () => {
   } catch {}
 });
 motionQuery.addEventListener('change', applySettings);
-pointerQuery.addEventListener('change', resetArtwork);
 if (bgVideo) {
   bgVideo.addEventListener('playing', () => { if (!bgVideo.paused && bgVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !reducedMotion() && !portraitQuery.matches) root.dataset.bgVideo = 'playing'; });
   bgVideo.addEventListener('error', () => delete root.dataset.bgVideo, true);
@@ -143,24 +128,6 @@ document.querySelectorAll('[data-setting-page]').forEach(button => {
     document.querySelectorAll('[data-settings-section]').forEach(section => { section.hidden = section.dataset.settingsSection !== button.dataset.settingPage; });
   });
 });
-
-hero.addEventListener('pointermove', (event) => {
-  if (!pointerQuery.matches || reducedMotion() || event.pointerType === 'touch') return;
-  const bounds = hero.getBoundingClientRect();
-  pointer = {
-    x: ((event.clientX - bounds.left) / bounds.width - .5) * 32,
-    y: ((event.clientY - bounds.top) / bounds.height - .5) * 20,
-  };
-  if (frame) return;
-  frame = requestAnimationFrame(() => {
-    root.style.setProperty('--art-x', `${pointer.x.toFixed(2)}px`);
-    root.style.setProperty('--art-y', `${pointer.y.toFixed(2)}px`);
-    root.style.setProperty('--art-rotate-x', `${(-pointer.y / 7).toFixed(2)}deg`);
-    root.style.setProperty('--art-rotate-y', `${(pointer.x / 8).toFixed(2)}deg`);
-    frame = 0;
-  });
-});
-hero.addEventListener('pointerleave', resetArtwork);
 
 document.querySelectorAll('[data-dialog]').forEach((button) => {
   button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
@@ -179,7 +146,8 @@ document.querySelectorAll('dialog').forEach((dialog) => {
 
 import('./music-controller.js')
   .then(({ mountMusicSettings }) => {
-    musicSettings = mountMusicSettings({ volume: musicResetRequested ? 30 : undefined });
+    musicSettings = mountMusicSettings({ volume: musicResetRequested ? 30 : undefined, autoplay: !musicResetRequested });
+    if (musicResetRequested) musicSettings.reset();
   })
   .catch(() => {
     document.querySelector('#music-toggle').disabled = true;

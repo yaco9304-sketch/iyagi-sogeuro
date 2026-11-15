@@ -67,6 +67,28 @@ test('a stopped pending play cannot re-arm or replace the off message', async ()
   assert.equal(controller.state().message, '음악이 꺼져 있어요.');
 });
 
+test('autoplay policy rejection is distinguished from a broken file and can retry', async () => {
+  let blocked = true;
+  const { controller, creations } = setup(() => blocked ? Promise.reject(new DOMException('gesture required', 'NotAllowedError')) : Promise.resolve());
+  assert.equal(await controller.enable(), 'blocked');
+  assert.equal(controller.state().armed, false);
+  assert.match(controller.state().message, /브라우저/);
+  blocked = false;
+  await controller.enable();
+  assert.equal(controller.state().armed, true);
+  assert.equal(creations(), 1);
+});
+
+test('cancelled autoplay rejection cannot request a gesture retry', async () => {
+  let reject;
+  const { controller } = setup(() => new Promise((_, fail) => { reject = fail; }));
+  const pending = controller.enable();
+  controller.stop();
+  reject(new DOMException('late policy rejection', 'NotAllowedError'));
+  assert.equal(await pending, undefined);
+  assert.equal(controller.state().message, '음악이 꺼져 있어요.');
+});
+
 test('a stale rejection cannot turn off a later explicit enable', async () => {
   let failFirst;
   let calls = 0;
@@ -95,7 +117,7 @@ for (const reject of [false, true]) test(`reset during pending play preserves of
   assert.equal(audio.loads, 1);
 });
 
-test('Solstice is exclusive to landing; other contexts keep Growing Up', () => {
+test('Helios is exclusive to landing; other contexts keep Growing Up', () => {
   assert.equal(musicForContext('landing'), landingMusic);
   for (const context of ['solo', 'group', undefined, 'unknown']) assert.equal(musicForContext(context), commonMusic);
 });

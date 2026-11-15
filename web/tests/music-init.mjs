@@ -92,7 +92,7 @@ async function observed(page) {
     volume: document.querySelector('#music-volume').value,
     output: document.querySelector('#music-volume-output').value,
     sourceHidden: document.querySelector('.music-source').hidden,
-    audioCount: document.querySelectorAll('audio').length,
+    audioCount: document.querySelectorAll('#background-music').length,
     playCalls: window.musicPlayCalls, writes: window.musicWrites,
     stored: localStorage.getItem('iyagi-music-volume'), observers: window.musicObservers,
   }));

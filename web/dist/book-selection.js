@@ -1,3 +1,4 @@
+import { playEffect } from './sound-effects.js';
 // Presentation only: no attempts, room commands, or persistence.
 const sheet = document.createElement('link');
 sheet.rel = 'stylesheet';
@@ -54,6 +55,7 @@ export class BookSelection {
   token = 0;
   animations = [];
   timer = 0;
+  soundTimer = 0;
   root = null;
   leaf = null;
   started = false;
@@ -78,6 +80,7 @@ export class BookSelection {
   }
 
   stop() {
+    clearTimeout(this.soundTimer);
     clearTimeout(this.timer);
     this.timer = 0;
     if (this.pageVideo) {
@@ -97,6 +100,7 @@ export class BookSelection {
   }
 
   reset(details = false) {
+    playEffect('stop');
     this.token++;
     this.stop();
     this.root = null;
@@ -117,6 +121,7 @@ export class BookSelection {
     this.reset();
     this.selected = id;
     this.phase = 'opening';
+    playEffect('lift');
     return true;
   }
 
@@ -234,6 +239,9 @@ export class BookSelection {
         { transform: `rotateY(${startAngle * .58}deg) rotateX(5deg)`, offset: .4 },
         { transform: 'rotateY(0deg) rotateX(0deg)' }
       ], 940);
+      this.soundTimer = setTimeout(() => {
+        if (this.token === current && this.phase === 'opening' && this.root?.isConnected) playEffect('open');
+      }, 580);
       animate(slot.querySelector('.book-cover'), [
         { transform: 'rotateY(0deg) translateZ(3px)' },
         { transform: 'rotateY(-168deg) translateZ(3px)' }

@@ -1,3 +1,4 @@
+import { mountSoundEffects } from './sound-effects.js';
 import { commonMusic, musicForContext } from './music-registry.js';
 
 export const defaultMusicVolume = 30;
@@ -50,8 +51,12 @@ export function createMusicController({ createAudio, volume = defaultMusicVolume
         message = '음악이 켜져 있어요.';
         emit();
       } else if (!armed) audio.pause();
-    } catch {
-      if (request === generation && armed) stop('음악을 재생하지 못했어요. 다시 켜 주세요.');
+    } catch (error) {
+      if (request === generation && armed) {
+        const blocked = error?.name === 'NotAllowedError';
+        stop(blocked ? '브라우저가 음악 재생을 막았어요. 음악 켜기를 눌러 주세요.' : '음악을 재생하지 못했어요. 다시 켜 주세요.');
+        if (blocked) return 'blocked';
+      }
     }
   }
 
@@ -77,7 +82,7 @@ export function createMusicController({ createAudio, volume = defaultMusicVolume
   return { state, enable, stop, setVolume, setTrack, reset };
 }
 
-export function mountMusicSettings({ volume: initialVolume, assetBase } = {}) {
+export function mountMusicSettings({ volume: initialVolume, assetBase, autoplay = false } = {}) {
   const toggle = document.querySelector('#music-toggle');
   const input = document.querySelector('#music-volume');
   const output = document.querySelector('#music-volume-output');
@@ -140,16 +145,21 @@ export function mountMusicSettings({ volume: initialVolume, assetBase } = {}) {
   let previousContext;
   let previousDiscussion;
   let previousHash;
+  let startupPending = autoplay;
+  function stopMusic(message) {
+    startupPending = false;
+    controller.stop(message);
+  }
   function syncContext() {
     const hash = location.hash;
-    const groupRoute = ['#group', '#room', '#lobby'].includes(hash);
-    // Solstice belongs to the landing only: until story-app reports the screen (slow or failed module), go by the hash.
+    const groupRoute = hash.startsWith('#class') || ['#group', '#room', '#lobby'].includes(hash);
+    // Landing music belongs to the landing only: until story-app reports the screen (slow or failed module), go by the hash.
     const context = groupRoute ? 'group' : document.body.dataset.bgmContext || (!hash || hash === '#play-modes' ? 'landing' : 'solo');
     const signal = document.body.dataset.bgmDiscussion;
     const discussion = signal === 'true';
     if ((context === 'group' && previousContext !== 'group') ||
         (groupRoute && previousHash !== hash) ||
-        (discussion && previousDiscussion === false)) controller.stop();
+        (discussion && previousDiscussion === false)) stopMusic();
     selectTrack(musicForContext(context, document.body.dataset.bgmWork));
     previousContext = context;
     previousDiscussion = ['true', 'false'].includes(signal) ? discussion : null;
@@ -162,7 +172,14 @@ export function mountMusicSettings({ volume: initialVolume, assetBase } = {}) {
   const videoMessage = '영상 소리와 겹치지 않도록 음악을 껐어요.';
   const hasVideoSound = video => video?.tagName === 'VIDEO' && !video.paused && !video.ended && !video.muted && video.volume > 0;
   function stopForVideo(event) {
-    if (controller.state().armed && hasVideoSound(event.target)) controller.stop(videoMessage);
+    if (hasVideoSound(event.target)) stopMusic(videoMessage);
+  }
+  async function startMusic() {
+    if (!startupPending || controller.state().armed) return;
+    syncContext();
+    if (!startupPending || document.visibilityState !== 'visible') return;
+    if ([...document.querySelectorAll('video')].some(hasVideoSound)) return stopMusic(videoMessage);
+    if (await controller.enable() !== 'blocked') startupPending = false;
   }
   try {
     observer.observe(document.body, {
@@ -170,14 +187,20 @@ export function mountMusicSettings({ volume: initialVolume, assetBase } = {}) {
       attributeFilter: ['data-bgm-context', 'data-bgm-discussion', 'data-bgm-work'],
     });
     window.addEventListener('hashchange', syncContext, options);
-    window.addEventListener('pagehide', () => controller.stop(), options);
+    window.addEventListener('pagehide', () => stopMusic(), options);
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'visible') controller.stop();
+      if (document.visibilityState !== 'visible') stopMusic();
     }, options);
+    for (const type of ['click', 'keydown', 'touchend']) {
+      document.addEventListener(type, event => {
+        if (event.isTrusted && !event.target.closest?.('#music-toggle, #reset-settings, #prince-reset-settings')) void startMusic();
+      }, options);
+    }
     for (const type of ['play', 'volumechange']) {
       document.addEventListener(type, stopForVideo, { ...options, capture: true });
     }
     toggle.addEventListener('click', () => {
+      startupPending = false;
       syncContext();
       if (document.visibilityState !== 'visible' || controller.state().armed) controller.stop();
       else if ([...document.querySelectorAll('video')].some(hasVideoSound)) controller.stop(videoMessage);
@@ -189,13 +212,17 @@ export function mountMusicSettings({ volume: initialVolume, assetBase } = {}) {
     }, options);
     toggle.disabled = false;
     input.disabled = false;
+    void startMusic();
   } catch (error) {
     listeners.abort();
     observer.disconnect();
     throw error;
   }
+  const effects = mountSoundEffects({ assetBase });
   return {
     reset() {
+      startupPending = false;
+      effects.reset();
       controller.reset();
       saveVolume();
     },

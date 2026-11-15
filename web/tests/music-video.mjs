@@ -42,8 +42,8 @@ try {
   await page.goto(origin);
   await enableMusic();
   const landing = await audioState();
-  assert.match(landing.source, /solstice/);
-  proof.checks.push('Muted landing video does not stop explicitly enabled Solstice');
+  assert.match(landing.source, /helios/);
+  proof.checks.push('Muted landing video does not stop explicitly enabled Helios');
   await page.goto(`${origin}/#solo`);
   // Same-document navigation keeps the enabled player and switches the landing track.
   await page.waitForFunction(() => document.querySelector('#background-music')?.src.includes('growing-up'));

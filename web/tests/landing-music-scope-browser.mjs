@@ -1,4 +1,4 @@
-// Solstice stays landing-only after restoring the original art. The legacy video poster may load in portrait.
+// Helios stays landing-only after restoring the original art. The legacy video poster may load in portrait.
 // Synthetic Chrome, in-memory store, port 0, stubbed play(). Usage: IYAGI_QA_OUTPUT=<dir> node tests/landing-music-scope-browser.mjs
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -11,7 +11,7 @@ const server = createServer({ store: new RoomStore() }); await new Promise(done 
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const checks = [], errors = [];
-const solstice = 'assets/music/solstice.mp3', growingUp = 'assets/music/growing-up.mp3';
+const helios = 'assets/music/helios.mp3', growingUp = 'assets/music/growing-up.mp3';
 async function open(viewport, storyApp) {
   const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
   await context.addInitScript(() => { HTMLMediaElement.prototype.play = function () { window.__played = this.getAttribute('src'); return Promise.resolve(); }; });
@@ -33,8 +33,8 @@ try {
     await page.waitForFunction(path => document.querySelector('.story-illustration').currentSrc.endsWith(path), shown);
     assert(requested.has(shown), `${name}: shown image requested`);
     for (const path of hidden) assert(!requested.has(path), `${name}: no retired background ${path}`);
-    assert.equal(await enable(page), solstice, `${name}: the landing plays Solstice`);
-    checks.push({ name, shown, retiredNotRequested: hidden, track: solstice });
+    assert.equal(await enable(page), helios, `${name}: the landing plays Helios`);
+    checks.push({ name, shown, retiredNotRequested: hidden, track: helios });
     await page.context().close();
   }
   for (const [name, storyApp, later] of [
@@ -44,7 +44,7 @@ try {
     const page = await open({ width: 1180, height: 820 }, storyApp);
     await page.goto(`${origin}/#solo`, { waitUntil: 'commit' }); await ready(page);
     assert((await page.locator('#music-credit').textContent()).includes('Growing Up'), `${name}: credit names the track that would play`);
-    assert.equal(await enable(page), growingUp, `${name}: an inner route never starts Solstice`);
+    assert.equal(await enable(page), growingUp, `${name}: an inner route never starts Helios`);
     if (later) await page.waitForFunction(value => document.body.dataset.bgmContext === value, later);
     assert.equal(await page.evaluate(() => window.__played), growingUp, `${name}: still Growing Up afterwards`);
     checks.push({ name, route: '#solo', track: growingUp });
@@ -52,8 +52,8 @@ try {
   }
   const page = await open({ width: 1180, height: 820 }, async route => { await new Promise(done => setTimeout(done, 1500)); await route.continue(); });
   await page.goto(`${origin}/#play-modes`, { waitUntil: 'commit' }); await ready(page);
-  assert((await page.locator('#music-credit').textContent()).includes('Solstice'), '#play-modes is the landing');
-  checks.push({ name: 'play-modes before story-app', track: solstice });
+  assert((await page.locator('#music-credit').textContent()).includes('Helios'), '#play-modes is the landing');
+  checks.push({ name: 'play-modes before story-app', track: helios });
   await page.context().close();
   if (errors.some(e => !/story-app|Failed to fetch dynamically/.test(e))) assert.deepEqual(errors, []);
 } catch (error) {
