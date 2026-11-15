@@ -49,3 +49,33 @@ test('forget clears failed pending locally, preserves generation defense and rep
   assert.match(client.storageWarning,/지우지 못.*새로고침/);
  } finally { if(prior===undefined)delete globalThis.sessionStorage;else globalThis.sessionStorage=prior; }
 });
+
+
+test('student recovery remembers its request across lost responses and reload', async () => {
+  const prior = globalThis.sessionStorage, data = new Map();
+  globalThis.sessionStorage = { getItem: k => data.get(k) ?? null, setItem: (k,v) => data.set(k,v), removeItem: k => data.delete(k) };
+  try {
+    const first = new RoomClient(); let sent;
+    first.request = async (_path, { body }) => { sent = body; throw Error('response lost'); };
+    assert.equal(await first.recover('123456', '654321'), false);
+    assert.equal(first.pending?.entry, 'student-recover');
+    const reloaded = new RoomClient(); reloaded.start = () => {};
+    reloaded.request = async (path, { body }) => {
+      assert.equal(path, '/api/rooms/123456/join'); assert.deepEqual(body, sent);
+      return { token: 'a'.repeat(64), snapshot: { code: '123456', protocol: 8, version: 2 } };
+    };
+    assert.equal(await reloaded.retry(), true); assert.equal(reloaded.pending, null);
+    assert.equal(data.has('iyagi-room-pending-v1'), false);
+    assert.equal(reloaded.session.token, 'a'.repeat(64));
+  } finally { if (prior === undefined) delete globalThis.sessionStorage; else globalThis.sessionStorage = prior; }
+});
+
+
+test('student recovery reuses an interrupted submission but separates a different code', async () => {
+  const client = new RoomClient(), sent = [];
+  client.request = async (_path, { body }) => { sent.push(body); throw Error('before send'); };
+  await client.recover('123456', '654321'); await client.recover('123456', '654321');
+  assert.deepEqual(sent[0], sent[1]);
+  await client.recover('123456', '111111'); assert.notEqual(sent[2].requestId, sent[1].requestId);
+  client.forget(); await client.recover('123456', '111111'); assert.notEqual(sent[3].requestId, sent[2].requestId);
+});

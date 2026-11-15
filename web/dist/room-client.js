@@ -62,12 +62,14 @@ export class RoomClient {
     } catch (error) { if (generation === this.generation) this.fail(error); return false; }
     finally { if (generation === this.generation) { this.busy = false; this.emit('status'); } }
   }
-  async recover(code, recoveryCode) {
+  async recover(code, recoveryCode, previous = null) {
     if (this.busy) return false;
+    const existing = this.pending?.entry === 'student-recover' && this.pending.code === code && this.pending.body.recoveryCode === recoveryCode ? this.pending : null;
+    const pending = previous || existing || { kind: 'entry', entry: 'student-recover', code, body: { protocol: 8, requestId: crypto.randomUUID(), recoveryCode } };
     const generation = this.generation;
-    this.busy = true; this.error = ''; this.submitting = 'entry'; this.emit('busy');
+    this.busy = true; this.error = ''; this.submitting = 'entry'; this.pending = pending; this.remember(); this.emit('busy');
     try {
-      const value = await this.request(`/api/rooms/${code}/join`, { method: 'POST', body: { protocol: 8, requestId: crypto.randomUUID(), recoveryCode } });
+      const value = await this.request(`/api/rooms/${pending.code}/join`, { method: 'POST', body: pending.body });
       if (generation !== this.generation) return false;
       this.session = { code: value.snapshot.code, token: value.token, protocol: value.snapshot.protocol || 4 }; this.pending = null; this.snapshot = null; this.error = ''; this.remember(); this.accept(value.snapshot); this.start(); return true;
     } catch (error) { if (generation === this.generation) this.fail(error); return false; }
@@ -107,6 +109,7 @@ export class RoomClient {
     finally { if (generation === this.generation) { this.busy = false; this.emit('status'); } }
   }
   async retry() {
+    if (this.pending?.kind === 'entry' && this.pending.entry === 'student-recover') return this.recover('', '', this.pending);
     if (this.pending?.kind === 'entry' && this.pending.entry === 'host-recover') return this.recoverHost('', '', this.pending);
     if (this.pending?.kind === 'entry') return this.enter(this.pending.entry, '', this.pending.code, this.pending);
     if (this.pending?.kind === 'command') return this.command('', {}, this.pending);

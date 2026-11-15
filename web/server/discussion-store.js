@@ -125,14 +125,24 @@ function reclaim(store, room, input) {
     throw recoveryError();
   };
   if (typeof input.recoveryCode !== 'string' || input.recoveryCode.length > 32) return failed();
-  const codeHash = hash(input.recoveryCode.trim());
+  const codeHash = hash(input.recoveryCode.trim()), signature = fingerprint(input);
+  const previous = Object.values(room.recoveries).find(value => value.receipt?.requestId === input.requestId);
+  if (previous && previous.receipt.signature !== signature) return failed();
   const found = Object.entries(room.recoveries).find(([, value]) => value.hash === codeHash);
   if (!found) return failed();
   const [id, value] = found, candidate = room.players.find(item => item.id === id);
-  if (room.phase !== 'playing' || !room.roster.some(item => item.id === id) || !candidate || (!room.classroom && candidate.id === room.hostId) || candidate.left || store.connected(candidate) || value.expires <= now || value.round !== room.round || value.instanceId !== room.instanceId) return failed();
+  if (room.phase !== 'playing' || !room.roster.some(item => item.id === id) || !candidate || (!room.classroom && candidate.id === room.hostId) || candidate.left || value.expires <= now || value.round !== room.round || value.instanceId !== room.instanceId) return failed();
+  if (value.receipt) {
+    if (value.receipt.requestId !== input.requestId || value.receipt.signature !== signature || value.receipt.tokenHash !== hash(candidate.token)) return failed();
+    store.seen.set(id, now);
+    return { token: candidate.token, snapshot: discussionView(store, room, candidate) };
+  }
+  if (store.connected(candidate)) return failed();
   const next = structuredClone(room), player = next.players.find(item => item.id === id);
   next.retiredTokens = [...(next.retiredTokens || []), hash(player.token)];
-  player.token = randomBytes(32).toString('hex'); player.joinKey = input.requestId; delete next.recoveries[id]; next.version++;
+  player.token = randomBytes(32).toString('hex'); player.joinKey = input.requestId;
+  next.recoveries[id].receipt = { requestId: input.requestId, signature, tokenHash: hash(player.token) };
+  next.version++;
   store.commit(next); store.seen.set(id, store.clock());
   return { token: player.token, snapshot: discussionView(store, next, player) };
 }

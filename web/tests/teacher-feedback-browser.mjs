@@ -57,6 +57,21 @@ export async function checkTeacherFeedback({teacher, student, peer, store, code,
   await form.locator('[data-feedback-status]').filter({hasText:'학생이 글을 다시 제출했어요'}).waitFor();
   assert.equal(await input.inputValue(),changedNote,'revision conflict preserves draft');
   await teacher.locator('#writing-load').click(); assert.equal(await input.inputValue(),changedNote);
+  await form.locator('button[type=submit]').click();
+  await form.locator('[data-feedback-status]').filter({hasText:'아직 보내지 않았습니다'}).waitFor();
+  assert.equal(store.classrooms[code].feedback[scope].writingRevision,1,'refresh does not move the draft to a new submission');
+  const review=form.locator('[data-feedback-review]');
+  assert(await review.evaluate(el=>document.activeElement===el),'blocked send focuses the review action');
+  for(const size of [{width:1024,height:768},{width:1366,height:768},{width:390,height:844}]) {
+    await teacher.setViewportSize(size); await review.scrollIntoViewIfNeeded();
+    assert(await teacher.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert((await review.boundingBox()).height>=48);
+    await teacher.screenshot({path:`${out}/${role}-feedback-review-${size.width}.png`});
+  }
+  await review.press('Enter');
+  assert.equal(store.classrooms[code].feedback[scope].writingRevision,1,'confirming review is not submission');
+  assert(await input.evaluate(el=>document.activeElement===el),'review returns to the preserved draft');
+  assert.equal(await input.inputValue(),changedNote);
   await form.locator('button[type=submit]').click();await form.locator('[data-feedback-status]').filter({hasText:'학생에게 보냈습니다'}).waitFor();
   assert.equal(store.classrooms[code].feedback[scope].writingRevision,2);
 

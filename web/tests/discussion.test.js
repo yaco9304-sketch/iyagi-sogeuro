@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync, existsSync, readdirSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { RoomStore } from '../server/room-store.js';
+import { encodeCloudStore, decodeCloudStore } from '../server/cloud-store.js';
 import { createServer } from '../server.js';
 import { episodes } from '../dist/episode-registry.js';
 import { createAttempt, submitAction, advance, programAction, historyOf } from '../dist/story-engine.js';
@@ -273,7 +274,7 @@ test('O7: failed recovery persistence keeps bytes, token, code, presence and fai
     assert.deepEqual(f.store.seen, seen); assert.deepEqual(f.store.recoveryAttempts.get(f.code), attempts);
     f.store.persist = persist;
     const recovered = recover(code); assert.equal(recovered.snapshot.me, id); assert.equal(recovered.snapshot.current.first, f.choices[0]);
-    assert.notEqual(recovered.token, oldToken); assert.equal(f.store.rooms[f.code].recoveries[id], undefined);
+    assert.notEqual(recovered.token, oldToken); assert.throws(() => f.store.join(f.code, { protocol: 4, requestId: randomUUID(), recoveryCode: code }), e => e.status === 400);
     assert.throws(() => f.store.get(f.code, oldToken, 4), e => e.status === 401 && e.message.includes('다른 기기로'));
     assert.throws(() => recover(code), e => e.status === 400);
   } finally { rmSync(directory, { recursive: true }); }
@@ -369,4 +370,82 @@ test('O7: authenticated round endings and host leave still retire outstanding re
     f.send(0, ending); assert.deepEqual(f.store.rooms[f.code].recoveries, {});
     assert.throws(() => f.store.join(f.code, { protocol: 4, requestId: randomUUID(), recoveryCode: code }), e => e.status === 400);
   }
+});
+
+
+test('lost recovery response retries once across persistence without rotating again', () => {
+  let time = 0; const dir = mkdtempSync(join(tmpdir(), 'iyagi-recovery-'));
+  try {
+    const file = join(dir, 'rooms.json'), f = setup({ file, clock: () => time });
+    f.send(1, 'first', { action: f.choices[1] });
+    const player = f.get(1).me, oldToken = f.tokens[1]; time = 13001; f.get(0);
+    const recoveryCode = f.send(0, 'reclaim-seat', { player }).recoveryCode;
+    const input = { protocol: 4, requestId: randomUUID(), recoveryCode };
+    const first = f.store.join(f.code, input), after = structuredClone(f.store.rooms[f.code]);
+    const retry = f.store.join(f.code, input);
+    assert.equal(retry.token, first.token); assert.deepEqual(f.store.rooms[f.code], after);
+    const restored = new RoomStore({ file, clock: () => time });
+    const replay = restored.join(f.code, input);
+    assert.equal(replay.token, first.token); assert.equal(replay.snapshot.me, player);
+    assert.equal(replay.snapshot.current.first, f.choices[1]); assert.equal(replay.snapshot.paused, true);
+    assert.throws(() => restored.get(f.code, oldToken, 4), e => e.status === 401);
+    assert.throws(() => restored.join(f.code, { ...input, requestId: randomUUID() }));
+    assert.throws(() => restored.join(f.code, { ...input, recoveryCode: 'bad' }));
+    assert(!readFileSync(file, 'utf8').includes(recoveryCode));
+    time += 13001; f.get(0);
+    f.send(0, 'reclaim-seat', { player });
+    assert.throws(() => f.store.join(f.code, input), 'reissuing invalidates the old receipt');
+    time += 300001;
+    assert.throws(() => restored.join(f.code, input), 'retry does not extend expiry');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+
+test('consumed recovery rejects changed identity, token generation and retired activities', () => {
+  for (const change of [
+    r => { r.phase = 'closed'; },
+    r => { r.roster = []; },
+    r => { r.players[1].left = true; },
+    r => { r.players[1].token = 'f'.repeat(64); },
+    r => { r.round = randomUUID(); },
+    r => { r.instanceId = randomUUID(); }
+  ]) {
+    let time = 0; const f = setup({ clock: () => time }), player = f.get(1).me;
+    time = 13001; f.get(0);
+    const input = { protocol: 4, requestId: randomUUID(), recoveryCode: f.send(0, 'reclaim-seat', { player }).recoveryCode };
+    f.store.join(f.code, input); change(f.store.rooms[f.code]);
+    assert.throws(() => f.store.join(f.code, input));
+  }
+});
+
+test('concurrent HTTP recovery and cloud state roundtrip preserve the same token', async () => {
+  let time = Date.now(); const f = setup({ clock: () => time }), player = f.get(1).me;
+  time += 13001; f.get(0);
+  const input = { protocol: 4, requestId: randomUUID(), recoveryCode: f.send(0, 'reclaim-seat', { player }).recoveryCode };
+  const server = createServer({ store: f.store });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const url = `http://127.0.0.1:${server.address().port}/api/rooms/${f.code}/join`;
+    const replies = await Promise.all([1,2].map(async () => {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+      assert.equal(r.status, 200); return r.json();
+    }));
+    assert.equal(replies[0].token, replies[1].token);
+    assert.equal(replies[0].snapshot.version, replies[1].snapshot.version);
+    const restored = decodeCloudStore(JSON.parse(JSON.stringify(encodeCloudStore(f.store))));
+    assert.equal(restored.join(f.code, input).token, replies[0].token);
+    assert(!JSON.stringify(replies[0].snapshot).includes('tokenHash'));
+  } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
+});
+
+
+test('a recovery request cannot switch to another student code', () => {
+  let time = 0; const f = setup({ clock: () => time });
+  const one = f.get(1).me, two = f.get(2).me; time = 13001; f.get(0);
+  const firstCode = f.send(0, 'reclaim-seat', { player: one }).recoveryCode;
+  const otherCode = f.send(0, 'reclaim-seat', { player: two }).recoveryCode;
+  const input = { protocol: 4, requestId: randomUUID(), recoveryCode: firstCode };
+  f.store.join(f.code, input);
+  assert.throws(() => f.store.join(f.code, { ...input, recoveryCode: otherCode }));
+  assert.equal(f.store.join(f.code, { ...input, requestId: randomUUID(), recoveryCode: otherCode }).snapshot.me, two);
 });
