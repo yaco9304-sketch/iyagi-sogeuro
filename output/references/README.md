@@ -261,3 +261,88 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 2026-11-12 후속 확정: 사용자가 대상 학년을 **초등학교 6학년**으로 승인했다. 앞선 미확정 상태를 갱신한다. [선정 근거·지도서 쪽수·개발 기준](../../docs/planning/대상학년-선정검토-2026-11-12.md), 중앙 E1 결정 이력에 기록. 교육과정의 5~6학년군 표현과 과거 연구 기록은 보존한다.
 
 - 2026-11-12 아버지 장면 비중첩 배치 기술 참고: `UI-MEDIA-NONOVERLAP-20261112` — [시안 및 열람·검증 범위](../development/media-refresh-2026-11-12/father-layout-preview/README.md). 제품 미적용.
+
+- 2026-11-13 [등장인물 복식 보고 대조·정정](../development/character-appearance-2026-11-13/main-response.md): 교복 자료, 안데르센 삽화판, 와일드 재현판의 실제 열람 범위 및 제작 기준의 한계. library.json과 참고문헌/BibTeX에 연결. 미디어 교체 전 단계.
+
+2026-11-13 원작 근거 표시·생각 변화 노출: `UI-REFLECTION-FORMS-20261113`, [도구 가이드와 적용 범위](../development/overall-review-2026-11-13/learning-fixes/implementation.md). 학습효과 연구로 인용하지 않는다.
+
+2026-11-13 수업 범위·마침 링크: [메인 적용 근거와 한계](../development/overall-review-2026-11-13/scope-and-finish-fixes/response.md). 기존 UI-REFLECTION-FORMS-20261113에 accessibility 가이드 재열람·설명 연결·native 링크 적용을 추가. 신규 논문/학습 효과 자료 아님.
+
+2026-11-13 AF5 강제색 검사 기준: [W3C 시스템색 표·MDN 공식 문서 대조](../development/overall-review-2026-11-13/scope-and-finish-check/forced-colors-assessment.md). 일반 모드 색 통일과 강제색 사용자 팔레트를 구분. 원래 FAIL·종료1을 보존하고 제품색 강제 변경 없음.
+
+- 2026-11-13 [LD3 기록 관점 비교 UI 기준](../development/overall-review-2026-11-13/record-perspectives/implementation.md): CLI 반응형·접근성 지침 전편 열람, 교육효과 근거 아님.
+
+- 2026-11-13 LD3 Opus 후속: UI-RECORD-PERSPECTIVES-20261113 접근성 가이드 전체587행 추가 열람. 기록 내 인물 이동/초점 처리에 적용, 문학 학습효과 근거 아님.
+
+2026-11-14: `UI-LD3-DISCLOSURE-20261114` — 기록 비교의 학생 글 우선 배치/네이티브 펼침 상태. 기술 가이드 전체 열람은 `output/development/overall-review-2026-11-13/ld3-final-ux-fixes/web-guidance.md`, 적용과 한계는 response.md.
+
+- 2026-11-14 자막/제어 분리 검증 시안: UI-RECAP-CAPTION-20261114, [기술 가이드 및 적용 범위](../development/recap-caption-layout-2026-11-14/main-review.md). 제품 미적용.
+
+- TECH-APPLE-VIDEO-20261114: [Apple HLS 인코딩관련절 적용범위](../development/recap-caption-layout-2026-11-14/delivery-review.md). progressiveMP4재생실기보증아님.
+
+- 2026-11-14 `TECH-RANGE-SLIDER-20261114`: 재생 막대 WebKit/Gecko 스타일·키보드 초점 유지. [공식 가이드](https://developer.chrome.com/docs/modern-web-guidance/guides/forms/slider). 독립 시안 적용, 실제 Safari 재확인 대기.
+
+- 2026-11-14 `TECH-CDP-NETWORK-20261114`: Network.emulateNetworkConditionsByRule 정의와 전송량 단위를 확인해 토끼전 영상 탐색의 제한 네트워크 측정에 사용. 단일 합성 조건이며 교실 성능 검증 아님. 원기록: video-delivery-policy-2026-11-14/seek-measurements.json.
+
+- 2026-11-14 BGM 추가 조사: [후보·사용 장면·무료 조건·청음 한계](../development/bgm-research-2026-11-14/report.md), [공식 출처](../development/bgm-research-2026-11-14/sources.json). 랜딩 Solstice 유지, 신규 음원 미적용.
+
+- 2026-11-14 후속: [전 단계 BGM·작품별 테마·임팩트 있는 랜딩 비교 후보](../development/bgm-research-2026-11-14/all-stages.md), [24단계 배치안](../development/bgm-research-2026-11-14/stage-map.json). 공식 상세 확인 24곡, 개별 조건/상세 미확인 4곡 보류. 청음/제품 반영 전 조사.
+
+- 2026-11-14 [작품별 시대·공간 BGM 방향](../development/bgm-research-2026-11-14/period-direction.md): 역사·악기 근거와 녹음 권리 구별, BGM-31~37. 미청음·제품 미교체.
+
+- 2026-11-14 어머니 장면 비중첩 배치: `UI-20261114-MOTHER-GRID`, [적용 근거와 열람 범위](../development/media-completion-2026-11-14/mother-layout-fix/change.md).
+
+2026-11-14 [어머니 장면 선택 모달 보완](../development/media-completion-2026-11-14/mother-layout-fix/modal-change.md): Modern Web Guidance dialog 전문 열람(UI-MWG-DIALOG-20261114). 로컬 구현, 실제 실행 검증 대기.
+
+
+2026-11-14 [선택 모달 초점 판정 점검](../development/media-completion-2026-11-14/mother-layout-fix/keyboard-investigation.md): WHATWG·MDN 관련 절 열람(UI-MODAL-FOCUS-20261114). 실제 배경 초점 유출 여부는 추가 실행 대기.
+
+2026-11-14 [몰입·학습 깊이와 사용자 영상 참고](../development/immersion-reassessment-2026-11-14/assessment.md): GAM-HABGOOD-2011 재참조, UI-USER-STARWARS-CRAWL-20261114 신규 등록(제목 확인, 실제 재생 미확인).
+
+2026-11-14 후속: 사용자 [오프닝 레퍼런스 관찰·적용 판단](../development/immersion-reassessment-2026-11-14/video-reference-decision.md). 실제 Cursor 정지 프레임 관찰 수신, 메인 캡처 확인. 청취/연속 시청 없음. 짧은 상황 도입과 전체 줄거리 읽기를 구별하며 코드 미반영.
+
+- 2026-11-14 [짧은 인물 체감: 메인 1차 조사](../development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md): 논문 관련 절과 게임 공식 소개, 직접플레이 아님. 적용 후보와 한계 분리.
+
+- 2026-11-14 [행복한 왕자 첫 부탁 시제품 적용 기록](../development/immersion-reassessment-2026-11-14/first-request/implementation.md): agency/의미 참여 논의의 부분 적용. 원작 사실·UI 해석·미해결 삽화·기능검사·검수 대기 구분. 기존 논문의 서지/열람 범위를 확대하지 않음.
+
+- 2026-11-14 [실제 Cursor 역할 몰입 조사 수신·채택/정정](../development/immersion-reassessment-2026-11-14/role-presence-research/main-intake.md): Ryan·Slater 논문 및 LCD, Please·The Republia Times 등록. Habgood·Sort the Court! 기존 항목에 후속 열람 범위 추가. ‘왕자가 처음에는 방 안을 모른다’는 제안은 원작과 달라 채택하지 않음. 새 시제품 검증 결과와 구분.
+
+- 2026-11-14: [영상/BGM 중첩 방지 근거](../development/bgm-runtime-2026-11-14/implementation.md) — MDN play·volumechange 이벤트, 직접 열람/로컬 적용.
+
+- 2026-11-15: [토생전 선택적 줄거리 사건 순서 수정](../development/tokki-synopsis-source-2026-11-14/implementation.md). 같은 소장본의 실제 사건/인물 발화를 대조, 후반부 예비 독해와 미확정 범위를 분리. N3-TOSAENG-SCAN-20261107 access_history 추가.
+
+- 2026-11-15 후속: [토생전 69쪽 직접 열람·전체 줄거리 대조](../development/tokki-synopsis-source-2026-11-14/full-synopsis-collation-2026-11-15.md). 기존 N3 소장본의 읽기 이력을 추가하고 최어진(2020)의 관련 절을 TOKKI-ENDING-CHOE-20261115로 등록. 전문 전사·전문가 교감·교육효과 검증과 구분.
+
+- 2026-11-15 [BGM 녹음4개 추가 확보·원출처/라이선스 대조](../development/bgm-research-2026-11-14/recording-expansion-2026-11-15/README.md): BGM-20261115-47~51 등록. 총10개 비교용 녹음, 직접 청음·제품 적용 없음. FreePD 종료와 Scott Buckley 다운로드406을 실제 확보와 구별.
+
+- 2026-11-15 [작품별 BGM 로컬 비교 화면](../assets/bgm-audition-2026-11-15/index.html): UI-BGM-AUDITION-AUDIO-20261115·UI-BGM-AUDITION-PLAY-20261115. MDN 관련 절 및 Modern Web Guidance html/accessibility 전문 열람. 10곡 재생 상태·키보드·4화면 크기 Headless Chrome 검사. 청취 평가·학생 앱 반영 없음.
+
+- 2026-11-15 공통 마침 링크·키보드 확인: `ui-ending-keyboard-verification-20261115`, [검증과 한계](../development/nonvideo-continuation-2026-11-15/README.md). 기술 지침이며 학습효과 논문이 아님.
+
+2026-11-15: [왕자 첫 부탁 심화·원전 대조](../development/prince-inquiry-2026-11-15/README.md) — 보관 원전 550–660행 직접 열람, GAM-HABGOOD-2011 기존 관련 절 기록 재참조. 논문 전문 재열람·효과 입증 아님. [작품별 BGM 적용](../development/bgm-application-2026-11-15/README.md): 기존 5곡 권리/원본 기록에 적용 이력 연결.
+
+- 2026-11-15 [온작품읽기 비판·교과서 연계·만료저작물 후보 검토](../development/literary-scope-review-2026-11-15/report.md): 논문 6편(5편 초록, 1편 원문 관련 구간), 과거 교과서 분석 1편 관련 구간, 제공 6-2 지도서 선택 페이지 대조. 연구 설계 제안이며 작품·제품 미변경.
+
+- 2026-11-15 학년 적합성 후속 정정: [교과서 제재 일치와 별도 작품 수업 구분](../development/literary-scope-review-2026-11-15/report.md#6-후속-정정-학년-적합성과-교과서-연계-적합성). 노제운2017·이인화2009 초록 참고. 교과서 연계형을 현재5작품에 바로 적용할 수 있다는 판단을 수정; 제품 변경 없음.
+
+- 2026-11-15 [독립형 문학학습 설계근거](독립형-문학학습-설계근거.md): 현재 확장 논의 핵심 논문19편의 서지·열람 범위·설계 활용·한계·원기록 연결. 중앙 목록/참고문헌/BibTeX 등록 대조 완료. [대조 기록](current-design-reference-check-2026-11-15.json).
+
+- 2026-11-15 **E1 / 2022 개정 국어과 교육과정 추가 분석**: [문학 수용·독립형 프로그램 개선·연구 설계](../development/curriculum-literary-reception-2026-11-15/report.md). 사용자 제공 PDF 관련 절 직접 열람 및 핵심 지면 대조. 기존 E1·참고문헌·BibTeX에 이력을 추가했으며 중복 서지는 만들지 않았다. 발췌와 전체 읽기의 관계, 5~6학년군과 6학년 대상의 구별, 근거·표현·소통·성찰 평가 제안. 제품 미적용.
+
+2026-11-15 [4차시 독립형 학습의 진입 구현 계획](../development/four-lesson-entry-2026-11-15/implementation-plan.md): 5작품 전체 줄거리와 선택 가능한 11역할의 시작 상황 안내를 반영했다. Modern Web Guidance accessibility 전체 CLI 열람은 기존 UI-REFLECTION-FORMS-20261113의 추가 열람 이력에 연결했다. AGY Gemini 4 Hydrogen의 디지털 활용 논문 조사는 별도 진행 중이며 아직 신규 논문 근거로 등록하지 않았다. 전체 4차시 구현·학생 효과 검증은 아니다.
+
+2026-11-15 [AGY Hydrogen 디지털 활용 논문 조사](../development/digital-affordance-research-2026-11-15/agy/report.md)를 수신했다. 신규 15건·기존 7건 재사용을 [중앙 연결표](../development/digital-affordance-research-2026-11-15/central-registration.json)에 기록하고 참고문헌·BibTeX에 연결했다. 열람 범위는 실제 조사자의 보고이며 메인이 모두 전문 재독한 것은 아니다. **[메인 적용 판단과 과장 해석 제한](../development/digital-affordance-research-2026-11-15/main-decision.md)을 원보고서와 함께 읽는다.** 초6에서 본 앱이 역할극보다 우월하다는 효과 근거는 확보하지 못했다.
+
+2026-11-15 [왕자 첫 읽기 반영](../development/prince-entry-reading-2026-11-15/completion.md): WE17 보존 원문 530–650행을 대조하고 선정 세 대목을 제작진이 한국어로 옮겼다. 최초 생각은 선택 작성으로 보존하며 이후 해석과 함께 볼 수 있다. forms 기술 가이드 재열람은 UI-REFLECTION-FORMS-20261113에 연결했다. AGY 연구의 과장 해석은 [원조사자 정정표](../development/digital-affordance-research-2026-11-15/agy/errata.md)를 반드시 함께 참조한다.
+
+2026-11-15 [다섯 작품 11역할의 첫 읽기·처음 생각·재경험 비교](../development/all-work-learning-2026-11-15/report.md): [선정 대목과 한계](../development/all-work-learning-2026-11-15/source-selection.md), 실제 적용 본문/URL/해시 기록. 기존 판본 대목과 연구 분석을 재사용했으며 새로운 논문·전편 재독·학습효과를 주장하지 않는다. forms 기술 가이드 재열람은 UI-REFLECTION-FORMS-20261113에 연결했다.
+
+2026-11-15 [D1 · 5작품 개인 생각 선택·수업 제출 연결](../development/solo-class-connection-2026-11-15/report.md): 기존 연구 적용 판단을 참고하여 학생이 선택한 글만 기존 제출 경로로 보낸다. Modern Web Guidance dialog 전문을 열람·적용했다. 새 논문·학습효과 증거 없음.
+
+2026-11-15 [4차시 운영·교사 피드백 구현](../development/lesson-feedback-2026-11-15/report.md): 기존 디지털 활용 연구의 D/E 설계를 적용했다. forms 기술 가이드는 전문 열람했고 새 논문은 추가하지 않았다. 피드백과 재제출 기능을 검증했으며 문학수용성 효과를 측정한 것은 아니다.
+
+2026-11-15 E2: [다섯 작품의 표현 읽기·처음 생각 연결](../development/expression-reading-2026-11-15/report.md). 기존 Rosenblatt/Langer/Miall·Kuiken 조사 기록을 설계에 재사용하고 library.json 적용 이력에 연결했다. 새 논문 원문 열람·학생 효과 검증은 없다. forms 가이드는 전편 재열람했고 질문·도움의 접근성 연결에 적용했다.
+
+2026-11-15 E3: [다섯 작품 이어 읽기·4차시 운영](../development/reading-route-2026-11-15/report.md). 기존 원전·교육과정 분석을 재사용했다. PG902 일부 재열람, 다른4원문은 도구 접근 실패를 구분해 기록했다. 새 논문·전문 번역·학생 소요 시간 검증은 없다. HTML 가이드 전편 열람과 적용을 중앙 목록에 등록했다.
+
+- 2026-11-15 [혼자 하기→모둠→원작 해석 통합 보완](../development/solo-class-integration-2026-11-15/report.md): 기존 연구 적용 판단 D/E 재사용. forms 기술 가이드 전편 열람. 새 논문·교육효과 검증 없음.

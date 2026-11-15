@@ -184,7 +184,8 @@
         "output/development/learning-design-research/papers/evidence-notes.md",
         "output/development/learning-design-research/papers/source-register.json",
         "output/development/learning-design-research/papers/sources/schrijvers-2019-review.pdf",
-        "output/development/learning-design-research/papers/sources/schrijvers-2019-source.json"
+        "output/development/learning-design-research/papers/sources/schrijvers-2019-source.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
       ],
       "online_first_year": 2018,
       "download_record": {
@@ -195,7 +196,22 @@
         "tool": "curl;초기urllib다운로드403후curl공개URL성공",
         "rights": "CC BY-NC (대학PDF표지표기);구체라이선스버전별도미확인",
         "use": "연구검토증빙보존;앱미배포"
-      }
+      },
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text_sections",
+          "read_scope": "UvA-DARE 공개 출판본 PDF 전문 중 초록·서론(lines 1-100), 과제유형·교사역할·텍스트태도 분석(lines 1451-1650), 논의·3대 설계원칙·비지지 연구·한계·결론(lines 1666-1920).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/schrijvers2019_uva.pdf.txt"
+          ]
+        }
+      ]
     },
     {
       "id": "R5",
@@ -401,7 +417,10 @@
         "output/development/learning-design-research/sources/moe-2022-subjects.zip",
         "docs/planning/작품5편-학년적합성-2026-11-03.md",
         "output/development/passage-selection-rationale-2026-11-09/cursor/sources.json",
-        "output/development/passage-selection-rationale-2026-11-09/main-decision.md"
+        "output/development/passage-selection-rationale-2026-11-09/main-decision.md",
+        "output/development/curriculum-literary-reception-2026-11-15/report.md",
+        "output/development/curriculum-literary-reception-2026-11-15/source-manifest.json",
+        "output/development/curriculum-literary-reception-2026-11-15/source.pdf"
       ],
       "download_record": {
         "url": "https://www.moe.go.kr/boardCnts/fileDown.do?fileSeq=1512facbda6c234a1641ac7e9c156ca2&m=&s=moe",
@@ -435,6 +454,16 @@
           "read_scope": "보존 교육과정 추출문 804–825행 재독; 공식 고시 URL 웹 열람은 메뉴 반환 중심이므로 본문 확인은 보존 원문에 근거.",
           "design_use": "5–6학년 적합성 및 분기 뒤 원작 비교 목표 재점검",
           "record": "output/development/literary-depth-reset-2026-11-11/grade-fit.md"
+        },
+        {
+          "actor": "main",
+          "date_accessed": "2026-11-15",
+          "read_scope": "사용자 제공 PDF 본문 3–6·11·38–40·59–67쪽(PDF 9–12·17·44–46·65–73쪽) 직접 읽기; PDF 17·44·45·69·73쪽 지면 이미지 대조. 표지·목차 확인. 222쪽 전편 정독 아님.",
+          "record": "output/development/curriculum-literary-reception-2026-11-15/source-manifest.json",
+          "report": "output/development/curriculum-literary-reception-2026-11-15/report.md",
+          "design_use": "독립형 첫 읽기→인물 체험→근거·표현 되읽기, 부분과 전체 읽기의 연결, 문학 수용 수행과 흥미의 분리 평가 제안",
+          "application_status": "analysis and proposal only; no product implementation",
+          "limitations": "5~6학년군 기준이며 6학년 전용 아님. 교육과정은 특정 분기 인과나 앱 효과를 입증하지 않음. 사용자 PDF와 공식 배포본 바이트 일치 미확인."
         }
       ],
       "design_applications": [
@@ -2278,6 +2307,29 @@
           "read_scope": "보관 TXT594–694행과 웹 원문, 첫 부탁·제비의 사정·첫 귀환. 중간 설명 생략 범위 명시.",
           "evidence_path": "output/development/n3-four-readings-2026-11-07/source-collation.md",
           "limitations": "관련 장면 대조이며 모음집 전편·초출·전문 문헌학 검수나 학생 효과의 검증 아님."
+        },
+        {
+          "date": "2026-11-15",
+          "read_scope": "메인: 보존 happy-prince.txt 530–650행 원문 대조; 565–578/581–593/601–614행 한국어 옮김. 전편 재독 아님.",
+          "application": "왕자 신규 체험 전 실제 대목 세 쪽; 원작 시점/생략/출처 유지.",
+          "status": "local implementation and self-verification; not evidence of learning effect",
+          "evidence_paths": [
+            "output/development/prince-entry-reading-2026-11-15/source-selection.json",
+            "output/development/prince-entry-reading-2026-11-15/completion.md"
+          ]
+        },
+        {
+          "reference_id": "WE17",
+          "title": "행복한 왕자",
+          "date": "2026-11-15",
+          "tool": "web.run open",
+          "result": "accessible",
+          "read_scope": "반환된 제목·언어·판 정보·목차와 앞부분(반환 행0–127). 전체 재독 아님.",
+          "evidence_paths": [
+            "output/development/reading-route-2026-11-15/report.md",
+            "output/development/reading-route-2026-11-15/source-check.json"
+          ],
+          "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
         }
       ]
     },
@@ -2320,6 +2372,19 @@
             "output/development/finish-2026-11-07/source-collation.md",
             "output/development/finish-2026-11-07/n5/manuscript-review/report.md"
           ]
+        },
+        {
+          "reference_id": "WE18",
+          "title": "만년 셔츠",
+          "date": "2026-11-15",
+          "tool": "web.run open",
+          "result": "tool could not access",
+          "read_scope": "새 원문 열람 없음. 기존 보관 자료와 출처 URL 재사용.",
+          "evidence_paths": [
+            "output/development/reading-route-2026-11-15/report.md",
+            "output/development/reading-route-2026-11-15/source-check.json"
+          ],
+          "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
         }
       ],
       "subsequent_reads": [
@@ -2372,6 +2437,19 @@
             "output/development/finish-2026-11-07/source-collation.md",
             "output/development/finish-2026-11-07/n5/manuscript-review/report.md"
           ]
+        },
+        {
+          "reference_id": "WE19",
+          "title": "벌거벗은 임금님",
+          "date": "2026-11-15",
+          "tool": "web.run open",
+          "result": "tool could not access",
+          "read_scope": "새 원문 열람 없음. 기존 보관 자료와 출처 URL 재사용.",
+          "evidence_paths": [
+            "output/development/reading-route-2026-11-15/report.md",
+            "output/development/reading-route-2026-11-15/source-check.json"
+          ],
+          "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
         }
       ]
     },
@@ -5914,7 +5992,7 @@
       "design_use": "학습 내용을 게임 행동에 연결하는 설계와 활동 뒤 성찰을 함께 검토. 문학에서는 말·행동·맥락을 해석한 결과가 대화·행동에 쓰이게 하는 제안.",
       "limitations": "수학 게임 연구이며 문학 수용 효과를 입증하지 않는다. 7–11세 대상 두 연구, 학습/자유 선택 사용시간의 다른 표본·설계를 구분. 전투·수학 정답 구조를 문학 해석에 복제하지 않음.",
       "accessed_on": "2026-11-04",
-      "application_status": "조사·설계 제안. 프로그램 미적용",
+      "application_status": "왕자 첫 부탁 v4 설계 원리 적용. 현재 프로그램의 문학 수용성/몰입 효과 미측정.",
       "evidence_paths": [
         "output/development/gamification-2026-11-04/research-notes.md",
         "docs/planning/문학체험-게임요소-설계안.md"
@@ -5938,6 +6016,41 @@
             "docs/analysis/통합분석.md"
           ],
           "limitations": "현재 앱 효과와 학생 반응은 미측정. 이번 내용은 설계 진단."
+        },
+        {
+          "accessed_on": "2026-11-14",
+          "read_scope": "기존 등록부/관련 발췌 열람기록 재참조. 이번 검색 출판사 초록 요약 확인, 직접 열기403. 전문 재열람 아님.",
+          "design_use": "학습내용이 핵심 행동에 통합되는 설계 원리 후보. 문학 효과 직접 추론 금지.",
+          "evidence_paths": [
+            "output/development/immersion-reassessment-2026-11-14/assessment.md"
+          ]
+        },
+        {
+          "accessed_on": "2026-11-14",
+          "investigator": "실제 Cursor Grok 조사 보고 수신; 메인 이번 원문 재열람 아님",
+          "read_scope": "초록, 내재적 통합 정의, Study1 참여자/지연검사, Study2 시간/참여자. 전편 정독 아님.",
+          "limitations": "수학 연구. 이번 보고의 세부 통계는 메인 독립 대조 전이므로 효과 수치로 재사용하지 않음.",
+          "evidence_paths": [
+            "output/development/immersion-reassessment-2026-11-14/role-presence-research/report.md",
+            "output/development/immersion-reassessment-2026-11-14/role-presence-research/sources.json",
+            "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-intake.md"
+          ]
+        },
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "기존 서지와 관련 절 열람 기록 재참조. 논문 전문 재열람 없음.",
+          "design_use": "왕자 첫 부탁의 관찰→상대 사정→재결정→근거 되읽기에 설계 원리 적용. 수학 연구 결과를 문학 효과 증거로 전용하지 않음.",
+          "evidence_paths": [
+            "output/development/prince-inquiry-2026-11-15/README.md"
+          ]
+        }
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
         }
       ]
     },
@@ -6690,6 +6803,16 @@
             "output/development/learning-design-cursor-2026-11-06/round2/report.md",
             "output/development/learning-design-cursor-2026-11-06/round2/observations.json"
           ]
+        },
+        {
+          "accessed_on": "2026-11-14",
+          "investigator": "실제 Cursor Grok",
+          "read_scope": "헤드리스 Chrome1280×800에서 King 선택, 조언자 등장, Y/N 이후 대사와 손짓. 초기 수치 유지; 인구 변경 청원/일일 결산 미확인.",
+          "limitations": "메인 직접 플레이 아님. 이전 실행 기록 보존. 게임 자산 제품 반입 없음.",
+          "evidence_paths": [
+            "output/development/immersion-reassessment-2026-11-14/role-presence-research/report.md",
+            "output/development/immersion-reassessment-2026-11-14/role-presence-research/play-2026-11-14/observation.json"
+          ]
         }
       ],
       "access_history": [
@@ -6971,7 +7094,8 @@
         "output/development/learning-design-cursor-2026-11-06/sources.json",
         "output/development/learning-design-cursor-2026-11-06/round2/errata.md",
         "output/development/learning-design-review-2026-11-06/decision.md",
-        "output/development/learning-design-review-2026-11-06/claude/consultation.md"
+        "output/development/learning-design-review-2026-11-06/claude/consultation.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
       ],
       "doi": "10.1371/journal.pone.0154732",
       "journal": "PLOS ONE",
@@ -6995,6 +7119,21 @@
             "output/development/learning-design-review-2026-11-06/source-checks-main.json",
             "output/development/learning-design-review-2026-11-06/claude/source-checks.json",
             "output/development/learning-design-review-2026-11-06/claude/report.md"
+          ]
+        }
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text_sections",
+          "read_scope": "PMC4883771 전문 텍스트 중 초록, 방법(lines 660-715), 결과 및 논의(lines 1275-1560).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/hartung2016_pmc.html.txt"
           ]
         }
       ]
@@ -7029,7 +7168,8 @@
         "output/development/learning-design-cursor-2026-11-06/sources.json",
         "output/development/learning-design-cursor-2026-11-06/round2/errata.md",
         "output/development/learning-design-review-2026-11-06/decision.md",
-        "output/development/learning-design-review-2026-11-06/claude/consultation.md"
+        "output/development/learning-design-review-2026-11-06/claude/consultation.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
       ],
       "doi": "10.1080/10508406.2019.1573730",
       "journal": "Journal of the Learning Sciences",
@@ -7053,6 +7193,20 @@
             "output/development/learning-design-review-2026-11-06/source-checks-main.json",
             "output/development/learning-design-review-2026-11-06/claude/source-checks.json",
             "output/development/learning-design-review-2026-11-06/claude/report.md"
+          ]
+        }
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "reused_project_record",
+          "read_scope": "기존 중앙목록 및 2026-11-06 보고서 확인 범위(영국 10~11세 72학급 관찰).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md"
           ]
         }
       ]
@@ -7086,7 +7240,8 @@
         "output/development/learning-design-cursor-2026-11-06/sources.json",
         "output/development/learning-design-cursor-2026-11-06/round2/errata.md",
         "output/development/learning-design-review-2026-11-06/decision.md",
-        "output/development/learning-design-review-2026-11-06/claude/consultation.md"
+        "output/development/learning-design-review-2026-11-06/claude/consultation.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
       ],
       "year_basis": "PDF CreationDate 2014-03-02와 호스트 fdg2014.org. 1쪽에는 연도가 인쇄되어 있지 않음.",
       "subsequent_observations": [
@@ -7099,6 +7254,20 @@
             "output/development/learning-design-review-2026-11-06/source-checks-main.json",
             "output/development/learning-design-review-2026-11-06/claude/source-checks.json",
             "output/development/learning-design-review-2026-11-06/claude/report.md"
+          ]
+        }
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "reused_project_record",
+          "read_scope": "기존 중앙목록 및 2026-11-06 보고서 확인 범위(8쪽 전문).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md"
           ]
         }
       ]
@@ -7171,7 +7340,22 @@
       "evidence_paths": [
         "output/development/learning-design-cursor-2026-11-06/report.md",
         "output/development/learning-design-cursor-2026-11-06/sources.json",
-        "output/development/learning-design-cursor-2026-11-06/round2/errata.md"
+        "output/development/learning-design-cursor-2026-11-06/round2/errata.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "reused_project_record",
+          "read_scope": "기존 중앙목록 및 2026-11-06 보고서 확인 범위(Study 1, N=193 대학생).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md"
+          ]
+        }
       ]
     },
     {
@@ -7887,6 +8071,19 @@
             "output/development/finish-2026-11-07/source-collation.md",
             "output/development/finish-2026-11-07/n5/manuscript-review/report.md"
           ]
+        },
+        {
+          "reference_id": "N2-WIKISOURCE-GILDONG-460078-20261107",
+          "title": "홍길동전",
+          "date": "2026-11-15",
+          "tool": "web.run open",
+          "result": "tool could not access",
+          "read_scope": "새 원문 열람 없음. 기존 보관 자료와 출처 URL 재사용.",
+          "evidence_paths": [
+            "output/development/reading-route-2026-11-15/report.md",
+            "output/development/reading-route-2026-11-15/source-check.json"
+          ],
+          "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
         }
       ]
     },
@@ -8145,6 +8342,41 @@
             "output/development/finish-2026-11-07/source-collation.md",
             "output/development/finish-2026-11-07/n5/manuscript-review/report.md"
           ]
+        },
+        {
+          "accessed_on": "2026-11-15",
+          "investigator": "메인 자체 원문 대조",
+          "read_scope": "보관 스캔 PDF 1–4 및 39–69쪽 이미지 열람; 44–45쪽 재확인. 35–38쪽은 2026-11-09 전사/대조 기록 열람. 5–8쪽 출력 잘림, 9–16쪽 렌더만 수행.",
+          "design_use": "선택적 줄거리에서 자라의 귀환 단정을 제거하고 토끼의 산행까지 확인된 사건으로 교체. 토끼의 주장과 실제 사건 구분.",
+          "limitations": "전편 확정 전사·고문헌 교감·후반 줄거리 완성 아님. 이번 외부 검수 없음. 다른 판본 결말 미혼용.",
+          "evidence_paths": [
+            "output/development/tokki-synopsis-source-2026-11-14/source-check.json",
+            "output/development/tokki-synopsis-source-2026-11-14/implementation.md"
+          ]
+        },
+        {
+          "accessed_on": "2026-11-15",
+          "investigator": "메인 전체 줄거리 후속",
+          "read_scope": "이번 후속에서 PDF 1–69쪽을 개별/소수 묶음의 전체 쪽 이미지로 직접 열람. 이전 source-check.json의 미열람 범위를 이번에 보완. 서사 흐름과 요약에 필요한 대목 판독이며 전 문장 확정 전사·전문가 교감은 아님.",
+          "design_use": "동일 판본 시작~결말의 선택적 요약 10절 반영. 인물의 주장·회상과 실제 사건 구별.",
+          "limitations": "전편 확정 전사·전문가 교감·학생효과 입증 아님. 외부 검수 없음.",
+          "evidence_paths": [
+            "output/development/tokki-synopsis-source-2026-11-14/full-synopsis-check.json",
+            "output/development/tokki-synopsis-source-2026-11-14/full-synopsis-collation-2026-11-15.md"
+          ]
+        },
+        {
+          "reference_id": "N3-TOSAENG-SCAN-20261107",
+          "title": "토생전",
+          "date": "2026-11-15",
+          "tool": "web.run open",
+          "result": "tool could not access",
+          "read_scope": "새 원문 열람 없음. 기존 보관 자료와 출처 URL 재사용.",
+          "evidence_paths": [
+            "output/development/reading-route-2026-11-15/report.md",
+            "output/development/reading-route-2026-11-15/source-check.json"
+          ],
+          "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
         }
       ]
     },
@@ -9176,6 +9408,23 @@
           "path": "output/development/passage-selection-rationale-2026-11-09/final-application/completion.md",
           "scope": "기준 ID와 텍스트 이유 연결·일부 대목 보완. 연구가 특정 대목을 직접 지정한 것은 아님."
         }
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ],
+      "application_history": [
+        {
+          "date": "2026-11-15",
+          "actor": "main",
+          "scope": "기존 서지·열람 기록 및 독립형 설계 근거 항목 재사용. 이번 새 원문 열람 없음.",
+          "application": "E2 다섯 작품의 표현 중심 질문·체험 전후 생각과 근거 비교. 초등6학년 또는 현재 프로그램의 효과 검증으로 해석하지 않음.",
+          "evidence": "output/development/expression-reading-2026-11-15/report.md"
+        }
       ]
     },
     {
@@ -9206,6 +9455,23 @@
           "id": "PASSAGE-SELECTION-APPLIED-20261109",
           "path": "output/development/passage-selection-rationale-2026-11-09/final-application/completion.md",
           "scope": "기준 ID와 텍스트 이유 연결·일부 대목 보완. 연구가 특정 대목을 직접 지정한 것은 아님."
+        }
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ],
+      "application_history": [
+        {
+          "date": "2026-11-15",
+          "actor": "main",
+          "scope": "기존 서지·열람 기록 및 독립형 설계 근거 항목 재사용. 이번 새 원문 열람 없음.",
+          "application": "E2 다섯 작품의 표현 중심 질문·체험 전후 생각과 근거 비교. 초등6학년 또는 현재 프로그램의 효과 검증으로 해석하지 않음.",
+          "evidence": "output/development/expression-reading-2026-11-15/report.md"
         }
       ]
     },
@@ -9238,6 +9504,14 @@
           "id": "PASSAGE-SELECTION-APPLIED-20261109",
           "path": "output/development/passage-selection-rationale-2026-11-09/final-application/completion.md",
           "scope": "기준 ID와 텍스트 이유 연결·일부 대목 보완. 연구가 특정 대목을 직접 지정한 것은 아님."
+        }
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
         }
       ]
     },
@@ -9292,6 +9566,23 @@
           "path": "output/development/passage-selection-rationale-2026-11-09/final-application/completion.md",
           "scope": "기준 ID와 텍스트 이유 연결·일부 대목 보완. 연구가 특정 대목을 직접 지정한 것은 아님."
         }
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ],
+      "application_history": [
+        {
+          "date": "2026-11-15",
+          "actor": "main",
+          "scope": "기존 서지·열람 기록 및 독립형 설계 근거 항목 재사용. 이번 새 원문 열람 없음.",
+          "application": "E2 다섯 작품의 표현 중심 질문·체험 전후 생각과 근거 비교. 초등6학년 또는 현재 프로그램의 효과 검증으로 해석하지 않음.",
+          "evidence": "output/development/expression-reading-2026-11-15/report.md"
+        }
       ]
     },
     {
@@ -9337,6 +9628,14 @@
           "path": "output/development/passage-selection-rationale-2026-11-09/final-application/completion.md",
           "scope": "기준 ID와 텍스트 이유 연결·일부 대목 보완. 연구가 특정 대목을 직접 지정한 것은 아님."
         }
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
       ]
     },
     {
@@ -9381,6 +9680,14 @@
           "id": "PASSAGE-SELECTION-APPLIED-20261109",
           "path": "output/development/passage-selection-rationale-2026-11-09/final-application/completion.md",
           "scope": "기준 ID와 텍스트 이유 연결·일부 대목 보완. 연구가 특정 대목을 직접 지정한 것은 아님."
+        }
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
         }
       ]
     },
@@ -10560,7 +10867,8 @@
       "reused_existing_id": null,
       "evidence_paths": [
         "output/development/literary-depth-reset-2026-11-11/cursor/sources.json",
-        "output/development/literary-depth-reset-2026-11-11/cursor/report.md"
+        "output/development/literary-depth-reset-2026-11-11/cursor/report.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
       ],
       "verification": "Cursor 보고 수신; 메인 전편 독립 검증 아님.",
       "recorded_on": "2026-11-12",
@@ -10568,7 +10876,21 @@
       "coordinator_check": {
         "date": "2026-11-12",
         "scope": "KCI 공식 서지·초록 재열람. 저자/연도2016/권호8(2)/쪽73–95 확인. 전문 미열람."
-      }
+      },
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "reused_project_record",
+          "read_scope": "기존 프로젝트 기록 확인 범위(초록만 열람, 전문 미확보).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md"
+          ]
+        }
+      ]
     },
     {
       "id": "CURSOR-HA-2023-CHARACTER",
@@ -10629,11 +10951,26 @@
       "reused_existing_id": null,
       "evidence_paths": [
         "output/development/literary-depth-reset-2026-11-11/cursor/sources.json",
-        "output/development/literary-depth-reset-2026-11-11/cursor/report.md"
+        "output/development/literary-depth-reset-2026-11-11/cursor/report.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
       ],
       "verification": "Cursor 보고 수신; 메인 전편 독립 검증 아님.",
       "recorded_on": "2026-11-12",
-      "citekey": "CURSORKIM2012PROCESS"
+      "citekey": "CURSORKIM2012PROCESS",
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "reused_project_record",
+          "read_scope": "기존 프로젝트 기록(literary-depth-reset-2026-11-11/cursor/sources.json) 확인 범위.",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md"
+          ]
+        }
+      ]
     },
     {
       "id": "CURSOR-SEON-2014-VERISIMILITUDE",
@@ -10751,7 +11088,17 @@
         "output/development/literary-depth-reset-2026-11-11/cursor/report.md"
       ],
       "verification": "Cursor 보고 수신; 메인 전편 독립 검증 아님.",
-      "recorded_on": "2026-11-12"
+      "recorded_on": "2026-11-12",
+      "subsequent_observations": [
+        {
+          "accessed_on": "2026-11-14",
+          "investigator": "메인",
+          "read_scope": "공식 소개/프레스킷 본문 재열람. 직접실행없음.",
+          "evidence_paths": [
+            "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md"
+          ]
+        }
+      ]
     },
     {
       "id": "IMMERSION-NLCY-INTRO-20261111",
@@ -10973,7 +11320,17 @@
         "https://www.papersplea.se/presskit/"
       ],
       "category": "game-design-reference",
-      "design_use": "능력치·자원·상태·선택 누적 규칙의 비교. 상세 적용 판단은 원보고서와 메인 판단 참조."
+      "design_use": "능력치·자원·상태·선택 누적 규칙의 비교. 상세 적용 판단은 원보고서와 메인 판단 참조.",
+      "subsequent_observations": [
+        {
+          "accessed_on": "2026-11-14",
+          "investigator": "메인",
+          "read_scope": "공식 소개/프레스킷 본문 재열람. 직접실행없음.",
+          "evidence_paths": [
+            "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md"
+          ]
+        }
+      ]
     },
     {
       "id": "GS-PP-DEVLOG-TIG10-20261112",
@@ -11163,7 +11520,18 @@
         "report": "output/development/numeric-game-review-2026-11-12/report.md",
         "errata": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/errata.md",
         "scope": "원작 부분/행 검증 및 설계 검수. 효과 연구 아님."
-      }
+      },
+      "subsequent_reads": [
+        {
+          "accessed_on": "2026-11-15",
+          "investigator": "메인 직접",
+          "read_scope": "보관 전사 550–660행 직접 열람. 부탁→이집트 응답→재부탁→수락→루비 전달 순서 확인.",
+          "design_use": "새 첫밤 관찰/재결정, 가상 철회와 원작 대목 구별. 기존 수치 안 승인으로 해석하지 않음.",
+          "evidence_paths": [
+            "output/development/prince-inquiry-2026-11-15/README.md"
+          ]
+        }
+      ]
     },
     {
       "id": "GS-NUM-TOKKI-20261112",
@@ -11517,6 +11885,2814 @@
         "output/development/media-refresh-2026-11-12/claude-fable-review/applied-review.md"
       ],
       "limitations": "도구 제공 기술 가이드이며 학습효과 근거가 아니다. 실제 검증은 Chrome 에뮬레이션 도입·첫선택만. 실기기·전체 대화 미검증."
+    },
+    {
+      "id": "ui-scrollability-affordance-20261113",
+      "category": "ui-technical-guidance",
+      "title": "Scrollability Affordance Hints",
+      "authors": null,
+      "urls": [],
+      "accessed_on": "2026-11-13",
+      "read_scope": "modern-web-guidance CLI scrollability-affordance-hints 전체 안내. 로컬 사본 보존.",
+      "design_use": "긴 원작 패널의 후속 내용 표시: 글자 페이드 대신 스크롤 그림자, 막대 보완.",
+      "application_status": "reflection-stage.css에 적용, Chrome3크기 실행 확인",
+      "limitations": "실기기 Safari/Firefox 미확인. 문학 학습 효과 근거 아님.",
+      "evidence_paths": [
+        "output/development/completion-2026-11-13/reading-scroll/scrollability-guide.md",
+        "output/development/completion-2026-11-13/reading-scroll/report.md"
+      ]
+    },
+    {
+      "id": "ui-native-dialog-20261113",
+      "category": "ui-technical-guidance",
+      "title": "Dialog",
+      "authors": null,
+      "urls": [],
+      "accessed_on": "2026-11-13",
+      "read_scope": "modern-web-guidance CLI dialog 전체 220행. navigation 링크 검색 두 차례는 직접 맞는 신규 가이드 없음.",
+      "design_use": "왕자 본편 읽기 설정의 native dialog/showModal, method=dialog 닫기, 자동 초점 복귀. 별도 focus trap/문서 overflow 잠금을 추가하지 않음. 2026-11-13 후속: 왕자 기록 삭제 확인은 native dialog/showModal과 취소 autofocus, Esc 취소를 사용. 설정 대화상자 닫기도 native 동작을 유지.",
+      "application_status": "prince-reading-settings.js에 적용; Chrome 네 크기에서 설정 변경/닫기/초점/재로드 확인.",
+      "limitations": "문학/학습효과 근거가 아닌 UI 기술 지침. 실기기 Safari/화면읽기 도구 미검증.",
+      "evidence_paths": [
+        "output/development/completion-2026-11-13/carbon-fixes/references/dialog.md",
+        "output/development/completion-2026-11-13/carbon-fixes/prince-production/results.json",
+        "output/development/completion-2026-11-13/carbon-final-fixes/references/dialog.md",
+        "output/development/completion-2026-11-13/carbon-final-fixes/response.md"
+      ]
+    },
+    {
+      "id": "appearance-school-uniform-20261113",
+      "category": "literary-art-reference",
+      "title": "교복",
+      "authors": [
+        "이민정"
+      ],
+      "urls": [
+        "https://encykorea.aks.ac.kr/Article/E0005480"
+      ],
+      "accessed_on": "2026-11-13",
+      "read_scope": "페이지 도입/저자정보 및 검색 결과의1919 교원 제복·패검 폐지 단락. 본문 전편 미확인.",
+      "design_use": "교사 복식 후보 근거; 정장만 가능하다는 결론에는 사용하지 않음.",
+      "application_status": "제작 기준 정정에만 사용; 미디어·제품 미적용",
+      "limitations": "작품 속 특정 인물의 의복 자체를 입증하거나 학습효과를 입증하지 않음.",
+      "evidence_paths": [
+        "output/development/character-appearance-2026-11-13/main-response.md"
+      ]
+    },
+    {
+      "id": "appearance-pedersen-editions-20261113",
+      "category": "literary-art-reference",
+      "title": "Om at illustrere — især H.C. Andersen",
+      "authors": [
+        "Herluf Jensenius"
+      ],
+      "urls": [
+        "https://museumodense.dk/udgivelser/om-at-illustrere-isaer-h-c-andersen/"
+      ],
+      "accessed_on": "2026-11-13",
+      "read_scope": "웹 저자정보, 검색 반환의1847 작업 및1849–50 첫 덴마크어 삽화판 설명. 전편·작품별 원화 미확인.",
+      "design_use": "원작 초판과 후대 삽화판 구분.",
+      "application_status": "제작 기준 정정에만 사용; 미디어·제품 미적용",
+      "limitations": "작품 속 특정 인물의 의복 자체를 입증하거나 학습효과를 입증하지 않음.",
+      "evidence_paths": [
+        "output/development/character-appearance-2026-11-13/main-response.md"
+      ]
+    },
+    {
+      "id": "appearance-wilde-impression-20261113",
+      "category": "literary-art-reference",
+      "title": "The Happy Prince and Other Tales, seventh impression",
+      "authors": [
+        "Oscar Wilde"
+      ],
+      "urls": [
+        "https://www.gutenberg.org/files/902/902-h/902-h.htm"
+      ],
+      "accessed_on": "2026-11-13",
+      "read_scope": "표제, 삽화가2명,1910 seventh impression 및1888 first edition 표, 작품 도입.",
+      "design_use": "디지털 재현판을1888초판 실물로 오기하지 않음.",
+      "application_status": "제작 기준 정정에만 사용; 미디어·제품 미적용",
+      "limitations": "작품 속 특정 인물의 의복 자체를 입증하거나 학습효과를 입증하지 않음.",
+      "evidence_paths": [
+        "output/development/character-appearance-2026-11-13/main-response.md"
+      ]
+    },
+    {
+      "id": "ui-responsive-design-20261113",
+      "category": "ui-technical-guidance",
+      "title": "Responsive design",
+      "authors": null,
+      "urls": [],
+      "accessed_on": "2026-11-13",
+      "read_scope": "modern-web-guidance CLI responsive-design 전체 가이드. 실제 Cursor/Opus 캡처 지적 A-F1과 함께 적용.",
+      "design_use": "짧은 가로 화면의 왕자 듣기 그림 높이에 dvh를 사용하고 설정 전용 영역을 제외. 글자/버튼 축소 및 그림 자르기 없이 첫 행동 노출. 기존 object-fit:contain 유지.",
+      "application_status": "로컬 반영/Chrome 네 크기 측정. Cursor 재확인 및 Opus 재검수 대기.",
+      "limitations": "문학 교육효과 근거 아님. 실기기 Safari 미검증.",
+      "evidence_paths": [
+        "output/development/completion-2026-11-13/opus-fixes/responsive-design-reference.md",
+        "output/development/completion-2026-11-13/opus-fixes/response.md",
+        "output/development/completion-2026-11-13/opus-fixes/after/results.json"
+      ]
+    },
+    {
+      "id": "ui-whole-review-guidelines-20261113",
+      "category": "ui-guideline",
+      "title": "Vercel Web Interface Guidelines",
+      "urls": [
+        "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md"
+      ],
+      "accessed_on": "2026-11-13",
+      "read_scope": "공식 command.md 전체 웹 열람",
+      "design_use": "전체 프로그램 접근성·조작·피드백·뷰포트 검수",
+      "application_status": "검수 기준 적용; 제품 수정 없음",
+      "limitations": "학생 관찰/학습 효과의 증거 아님; 1인칭 및 문학 본문 보존은 프로젝트 지시 우선",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/main-findings.md"
+      ]
+    },
+    {
+      "id": "costume-nfm-success-20261113",
+      "category": "educational-reference",
+      "title": "출세 | 국립민속박물관 한국문화상자",
+      "authors": [
+        "국립민속박물관"
+      ],
+      "year": null,
+      "urls": [
+        "https://www.nfm.go.kr/k-box/ui/sarangbang/success.do"
+      ],
+      "accessed_on": "2026-11-13",
+      "read_scope": "공식 페이지 설명문 전체. 도판2개 열기 timeout으로 도판 시각열람하지 못함.",
+      "design_use": "H04 관복 생성 프롬프트 구성, 원전219와대조",
+      "application_status": "제작 후보 지시; 앱미반영",
+      "limitations": "정확한시기별관복색/무늬고증아님. 도판생성입력없음.",
+      "evidence_paths": [
+        "output/development/recap-keyframes-2026-11-13/h04-costume-references.md"
+      ]
+    },
+    {
+      "id": "costume-samogwandae-20261113",
+      "category": "educational-reference",
+      "title": "사모관대 | 한국민족문화대백과사전",
+      "authors": [
+        "홍나영"
+      ],
+      "year": 2022,
+      "urls": [
+        "https://encykorea.aks.ac.kr/Article/E0079813"
+      ],
+      "accessed_on": "2026-11-13",
+      "read_scope": "정의·내용요약·연원·형태및용도·변천및현황·의의및평가, 집필2022/수정2023-11-20 확인. 참고문헌의 논문전문 미열람.",
+      "design_use": "H04 관복 생성 프롬프트 구성, 원전219와대조",
+      "application_status": "제작 후보 지시; 앱미반영",
+      "limitations": "정확한시기별관복색/무늬고증아님. 도판생성입력없음.",
+      "evidence_paths": [
+        "output/development/recap-keyframes-2026-11-13/h04-costume-references.md"
+      ]
+    },
+    {
+      "id": "UI-PERSPECTIVE-MODAL-APG-20261113",
+      "title": "Dialog (Modal) Pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "author": "W3C WAI ARIA Authoring Practices Guide",
+      "accessed": "2026-11-13",
+      "read_scope": "공식 페이지 Keyboard Interaction 및 초기·복귀 초점 설명 직접 열람",
+      "application": "관점 읽기 창 Tab/Shift+Tab 순환 보완",
+      "status": "로컬 수정, Cursor 브라우저 재검증 대기",
+      "limitations": "규범을 참고한 구현이며 실제 기기/보조공학 전체 인증 아님",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/perspective-focus-fix.md"
+      ]
+    },
+    {
+      "id": "UI-REFLECTION-FORMS-20261113",
+      "title": "Modern Web Guidance — Forms and Accessibility",
+      "author": "modern-web-guidance tool (source authors not verified)",
+      "url": null,
+      "accessed": "2026-11-13",
+      "read_scope": "도구가 반환한 forms/accessibility 가이드 관련 전체 구간 열람. 새 논문/학생 관찰 아님.",
+      "application": "생각 변화 라디오를 접지 않고 노출; 원작 문장 선택에 native button, aria-describedby, aria-pressed 사용; 기존 레이블/fieldset 유지.",
+      "status": "로컬 구현·단위검사 통과, 실제 Cursor 화면검사와 Opus 재검수 대기",
+      "limitations": "도구 가이드이며 독립적인 학습효과 근거 아님. 선택 표시는 사전 해석 검사로 취급하지 않음.",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/learning-fixes/modern-web-guidance.md",
+        "output/development/overall-review-2026-11-13/learning-fixes/implementation.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-13",
+          "read_scope": "Modern Web Guidance accessibility 재열람; native 링크와 설명 연결 기준",
+          "application": "수업 장면 안내 aria-describedby 연결, 마침 링크의 native 동작/초점 유지",
+          "status": "메인 구현, 관련27단위 통과; 실제 Cursor/Opus 대기",
+          "evidence_paths": [
+            "output/development/overall-review-2026-11-13/scope-and-finish-fixes/response.md",
+            "output/development/overall-review-2026-11-13/scope-and-finish-fixes/modern-web-guidance-accessibility.md"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "read_scope": "Modern Web Guidance CLI search manage focus navigation → retrieve accessibility의 587행 전체 열람. 원 WCAG 문서 재열람은 아님.",
+          "application": "5작품 진입 화면의 줄거리 앞/뒤 이동에 native button 사용, 갱신한 부분 제목으로 초점 이동; 전체 글 모달과 초점 복귀 유지.",
+          "status": "메인 구현; 5작품×3크기 Chrome 자동화 통과. 실기기·학생 효과 검증 아님.",
+          "evidence_paths": [
+            "output/development/four-lesson-entry-2026-11-15/web-guidance.md",
+            "output/development/four-lesson-entry-2026-11-15/implementation-plan.md",
+            "output/development/four-lesson-entry-2026-11-15/browser/results.json"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "read_scope": "Modern Web Guidance forms 417행 전문 열람.",
+          "application": "visible label/textarea/name, optional draft, native form submit, source-page navigation preserving text and heading focus; no keyboard Enter hijack.",
+          "status": "local implementation verified in Chrome emulation",
+          "evidence_paths": [
+            "output/development/prince-entry-reading-2026-11-15/forms-guide.md",
+            "output/development/prince-entry-reading-2026-11-15/completion.md"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "read_scope": "Modern Web Guidance CLI search multi step form 및 forms 417행 전체 열람. 원 WCAG·논문 재열람 아님.",
+          "application": "5작품 11역할의 첫 읽기·선택 메모. native form/label/textarea/name, 초안 및 쪽 보존, 시작 버튼의 native submit, 재그림 후 제목 초점, 읽기 글자 설정 반영.",
+          "status": "메인 구현·단위 및 Chrome 모의 화면 검사. 실기기·학생 효과·외부 모델 검수 아님.",
+          "evidence_paths": [
+            "output/development/all-work-learning-2026-11-15/forms-guide.md",
+            "output/development/all-work-learning-2026-11-15/report.md"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "actor": "main",
+          "read_scope": "Modern Web Guidance forms 417행 전편. 검색 associate input instructions.",
+          "application": "질문과 도움을 textarea aria-describedby에 연결, 모달 내 처음 메모 열람 및 초안 보존.",
+          "evidence_paths": [
+            "output/development/expression-reading-2026-11-15/report.md",
+            "output/development/expression-reading-2026-11-15/forms-guide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UI-REFLECTION-REPARENT-20261113",
+      "title": "Modern Web Guidance: Move DOM Element Without Losing State",
+      "url": null,
+      "accessed": "2026-11-13",
+      "read_scope": "npx tool search/retrieve 전체 가이드 열람",
+      "application": "좁은 화면의 글쓰기 우선 배치; moveBefore feature detection과 insertBefore 초점 복구 fallback",
+      "status": "로컬 구현, Cursor/Opus 검증 대기",
+      "limitations": "도구 가이드. 실제 Safari/학생 검증 아님",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/learning-fixes/followup-fixes.md"
+      ]
+    },
+    {
+      "id": "UI-NATIVE-DIALOG-H102-20261113",
+      "title": "H102: Creating modal dialogs with the HTML dialog element",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H102",
+      "accessed": "2026-11-13",
+      "read_scope": "Description 26–36행 공식페이지 직접 열람",
+      "application": "Tab 측정에서 배경 링크 초점과 BODY/브라우저 영역을 구분. 중복trap 추가 전 진단",
+      "status": "진단 기준 적용; 제품 수정 없음",
+      "limitations": "공식 기술 지침. 우리앱 정상 판정이나 실제기기 검증의 대체 아님",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/learning-fixes/tab-diagnosis.md"
+      ]
+    },
+    {
+      "id": "UI-NATIVE-DIALOG-CHROME-20261113",
+      "title": "Dialog — Modern Web Guidance",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/dialog",
+      "accessed": "2026-11-13",
+      "read_scope": "Overview/Rule1 87–110행 공식페이지 직접 열람",
+      "application": "Tab 측정에서 배경 링크 초점과 BODY/브라우저 영역을 구분. 중복trap 추가 전 진단",
+      "status": "진단 기준 적용; 제품 수정 없음",
+      "limitations": "공식 기술 지침. 우리앱 정상 판정이나 실제기기 검증의 대체 아님",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/learning-fixes/tab-diagnosis.md"
+      ]
+    },
+    {
+      "id": "UI-FORCED-COLORS-W3C-20261113",
+      "title": "CSS Color Adjustment Module Level 1",
+      "author": "W3C CSS Working Group",
+      "url": "https://www.w3.org/TR/css-color-adjust-1/",
+      "read_scope": "§5.2 forced-colors light/dark 에뮬레이션 시스템색 표 직접 열람",
+      "publication_date": "2025-12-16",
+      "accessed": "2026-11-13",
+      "application": "강제색 에뮬레이션에서 링크와 본문을 같은 색으로 요구한 AF5 실패 기준 재검토",
+      "status": "규격/실제측정 대조 완료, 제품 추가변경 없음; Opus 판정 대기",
+      "limitations": "새 학생효과 연구/실기기 검증 아님; 이전 FAIL 결과는 보존",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/scope-and-finish-check/forced-colors-assessment.md"
+      ]
+    },
+    {
+      "id": "UI-FORCED-COLORS-MDN-20261113",
+      "title": "forced-colors CSS media feature",
+      "author": "MDN contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+      "read_scope": "Syntax, Usage notes, Accessibility concerns 직접 열람",
+      "accessed": "2026-11-13",
+      "application": "강제색 에뮬레이션에서 링크와 본문을 같은 색으로 요구한 AF5 실패 기준 재검토",
+      "status": "규격/실제측정 대조 완료, 제품 추가변경 없음; Opus 판정 대기",
+      "limitations": "새 학생효과 연구/실기기 검증 아님; 이전 FAIL 결과는 보존",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/scope-and-finish-check/forced-colors-assessment.md"
+      ]
+    },
+    {
+      "id": "UI-RECORD-PERSPECTIVES-20261113",
+      "title": "Modern Web Guidance — Responsive design / Accessibility",
+      "author": "modern-web-guidance",
+      "url": null,
+      "accessed": "2026-11-13",
+      "read_scope": "CLI retrieve responsive-design,accessibility 전체606행 직접 열람; package version guide 2026_11_09-5bcc021b; 2026-11-13 accessibility 추가 전체587행 직접열람",
+      "application": "LD3 native select/explicit submit, sequential DOM, container-based columns, no text clipping, focus preservation; native button section jumps with focusable headings, unchanged hash routing, no redundant key handlers",
+      "status": "implemented, browser review pending",
+      "limitations": "UI implementation guidance, not evidence of literary learning effects",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/record-perspectives/ui-guidance.md",
+        "output/development/overall-review-2026-11-13/record-perspectives/implementation.md",
+        "output/development/overall-review-2026-11-13/ld3-opus-fixes/accessibility-guidance.md"
+      ]
+    },
+    {
+      "id": "UI-LD3-DISCLOSURE-20261114",
+      "title": "Modern Web Guidance — content-first-noise-reduction / accordion / html",
+      "author": "modern-web-guidance",
+      "url": null,
+      "accessed": "2026-11-14",
+      "read_scope": "CLI retrieve 세 가이드 전체926행 열람; guide 2026_11_09-5bcc021b",
+      "application": "LD3 보조 정보 순서/여백 조정, native details 유지, 비교 상대 변경과 같은 화면 재렌더의 펼침 상태 구별",
+      "status": "local spacing follow-up after actual Cursor48PASS2FAIL; recheck pending",
+      "limitations": "기술/UX 구현 참고, 학생 학습 효과 근거 아님. 스크롤 상태 질의/새 팝오버는 미적용.",
+      "evidence_paths": [
+        "output/development/overall-review-2026-11-13/ld3-final-ux-fixes/web-guidance.md",
+        "output/development/overall-review-2026-11-13/ld3-final-ux-fixes/response.md",
+        "output/development/overall-review-2026-11-13/ld3-long-title-spacing/response.md"
+      ]
+    },
+    {
+      "id": "UI-RECAP-CAPTION-20261114",
+      "title": "Modern Web Guidance — accessibility / form-factor-adaptation",
+      "author": "modern-web-guidance",
+      "url": null,
+      "accessed": "2026-11-14",
+      "read_scope": "CLI search accessible video captions 및 retrieve 두 가이드 698행 열람; 2026_11_09-5bcc021b",
+      "application": "자막/영상/재생 제어 분리, native button/range/dialog, 안전 영역·글자 확대·키보드와 오류 안내",
+      "status": "isolated review candidate; product not changed",
+      "limitations": "기술 지침. 실제 학생 효과/실기/Safari 검증 아님. 영상 의미 및 생성 품질 근거 아님.",
+      "evidence_paths": [
+        "output/development/recap-caption-layout-2026-11-14/web-guidance.md",
+        "output/development/recap-caption-layout-2026-11-14/main-review.md"
+      ]
+    },
+    {
+      "id": "TECH-APPLE-VIDEO-20261114",
+      "title": "HTTP Live Streaming authoring specification for Apple devices",
+      "author": "Apple",
+      "url": "https://developer.apple.com/streaming/hls-authoring-specification-for-apple-devices.html",
+      "accessed": "2026-11-14",
+      "read_scope": "Video1.3,1.4,1.11,1.13 and nearbyencodingclauses; notfulltext",
+      "application": "H06a deliveryH264High/appropriatelevel/periodickeyframes choice",
+      "status": "local deliverycandidate",
+      "limitations": "HLSreference; progressiveMP4notHLSconformity; actualiPadunverified;1sintervalisproductionchoice",
+      "evidence_paths": [
+        "output/development/recap-caption-layout-2026-11-14/delivery-review.md",
+        "output/development/recap-caption-layout-2026-11-14/delivery-encode.json"
+      ]
+    },
+    {
+      "id": "TECH-RANGE-SLIDER-20261114",
+      "title": "Brand-Consistent Range Slider",
+      "author": "Chrome for Developers",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/forms/slider",
+      "accessed": "2026-11-14",
+      "read_scope": "Official guide and modern-web-guidance slider retrieve full text",
+      "application": "Native range preserved; vendor pseudo-elements separated; JS percentage fallback for Safari 18; focus/48px target preserved",
+      "status": "standalone prototype implementation; Safari verification pending",
+      "limitations": "Technical styling guidance, not learning effect evidence; headless WebKit is not installed Safari",
+      "evidence_paths": [
+        "output/development/recap-caption-layout-2026-11-14/seek-style-change.json",
+        "output/development/recap-caption-layout-2026-11-14/seek-style-check.mjs"
+      ]
+    },
+    {
+      "id": "TECH-CDP-NETWORK-20261114",
+      "title": "Chrome DevTools Protocol Network domain",
+      "author": "ChromeDevTools",
+      "url": "https://github.com/ChromeDevTools/devtools-protocol/blob/master/json/browser_protocol.json",
+      "accessed": "2026-11-14",
+      "read_scope": "Network emulateNetworkConditions deprecation and emulateNetworkConditionsByRule parameters/return values, related throughput units; not full protocol",
+      "application": "Isolated headless measurement using fresh browser contexts, cache disabled and explicit bandwidth/latency",
+      "status": "measurement implementation",
+      "limitations": "Synthetic single observations, not classroom wireless or physical-device validation; protocol master changes over time",
+      "evidence_paths": [
+        "output/development/video-delivery-policy-2026-11-14/measure-seek.mjs",
+        "output/development/video-delivery-policy-2026-11-14/seek-measurements.json"
+      ]
+    },
+    {
+      "id": "BGM-20261114-01",
+      "title": "Solstice",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/solstice/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "순환 피아노·현악·아코디언",
+      "design_use": "랜딩 전용 확정 유지",
+      "limitations": "다른 페이지에 확장하지 않는다. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "existing landing decision",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-02",
+      "title": "Growing Up",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/growing-up/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "단순하고 사색적인 피아노 독주",
+      "design_use": "현행 대조군·원작 읽기 후보",
+      "limitations": "전 화면 공통 반복을 유지할지는 새 후보와 비교. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "research candidate; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-03",
+      "title": "Childhood",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/childhood/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "단순한 피아노·현악",
+      "design_use": "1차 청음: 책 고르기·만년 샤쓰 일상 도입",
+      "limitations": "가난·수치심·갈등을 귀여운 장면처럼 만들지 않는지 확인. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "research candidate; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-04",
+      "title": "A Kind Of Hope",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "달콤쌉싸름한 피아노·현악·신시사이저",
+      "design_use": "1차 청음: 행복한 왕자 도입/장면 전환",
+      "limitations": "슬픔·희생을 정답 감정으로 강요하지 않도록 원작 해석·쓰기에는 낮추거나 끈다. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "research candidate; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-05",
+      "title": "Moonlight",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/moonlight/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "회상적 피아노·현악",
+      "design_use": "1차 청음: 홍길동전 달밤·차분한 대화",
+      "limitations": "작곡가의 연인과 춤추는 이미지와 장면의 부자 갈등이 맞는지 실제 화면 대조 필요. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "research candidate; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-06",
+      "title": "Beautiful Korea(뷰티플 코리아)",
+      "author": "윤영현",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13048827",
+      "license": "CC BY (상세 표시, 버전 미확인)",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "국악·오케스트라·빠르고 고조되는 성격; 공식 길이 2:39",
+      "design_use": "2차 청음: 토끼전·홍길동전 진입/줄거리 전환",
+      "limitations": "긴 대화·읽기의 상시 BGM은 비추천. 왕의 명령이나 탈출을 무조건 승리로 미화하지 않도록 구간 선별. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "research candidate; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-07",
+      "title": "Jade",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/jade/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "큰 현악·금관의 모험적 오케스트라",
+      "design_use": "보류: 짧은 영상 전환 비교만",
+      "limitations": "상시 읽기에 지나치게 강할 가능성. 제목으로 국악곡이라 판단하지 않는다. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "research candidate; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-08",
+      "title": "Discovery",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/discovery/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 소개·다운로드 안내·라이선스 문구 열람. 음원 청취·다운로드·파형 분석 안 함.",
+      "description": "아르페지오 신스·극적 금관/현악·독주 첼로 구간",
+      "design_use": "보류: 영상용 대안",
+      "limitations": "현재 책·수채화 분위기보다 추진감이 강할 가능성. 실제 청음 전 채택하지 않는다. 분위기 적용은 공식 설명 기반 메인 제안이며 학습효과 검증이 아님.",
+      "status": "research candidate; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-09",
+      "title": "Scott Buckley — Using This Music",
+      "url": "https://www.scottbuckley.com.au/library/using-this-music/",
+      "date_accessed": "2026-11-14",
+      "read_scope": "CC BY 4.0·저작자 표시·YouTube 설명란·remix 예외·Content ID 안내",
+      "status": "license reference",
+      "design_use": "무료 조건·출처 표기 기준",
+      "limitations": "청취 및 학생 실사용 미실시",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-10",
+      "title": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "date_accessed": "2026-11-14",
+      "read_scope": "라이선스 요약: 공유·변형·상업 이용, 출처/라이선스 링크/변경 표시. 법률 원문 전편은 읽지 않음",
+      "status": "license reference",
+      "design_use": "무료 조건·출처 표기 기준",
+      "limitations": "청취 및 학생 실사용 미실시",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-11",
+      "title": "Sneaky Snitch — Kevin MacLeod (검색 후보)",
+      "url": "https://bensound.incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100772",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 도메인 검색 색인의 곡 설명·CC BY 4.0 표시만 확인. 실제 상세 열기는 시간 초과, 주 도메인은 Loading track. 청취 안 함",
+      "status": "held; detail and listening verification required",
+      "design_use": "벌거벗은 임금님 코믹 전환의 비교 후보. 상시 재생 채택 안 함.",
+      "limitations": "청취 및 학생 실사용 미실시",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/report.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-12",
+      "title": "Undertow",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/undertow/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "어둡고 밀려드는 피아노·현악·신스",
+      "design_use": "갈등의 여운을 표현하는 제한 후보",
+      "limitations": "상시 갈등 음악으로 쓰면 모든 상황을 비극으로 몰 수 있음",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-13",
+      "title": "Filaments",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/filaments/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "따뜻하지만 침울한 피아노·현악·신스; 공식 설명상 약 4:10 극적 마무리",
+      "design_use": "행복한 왕자 영상의 정서 전환 예비 후보",
+      "limitations": "4:10 전후 고조는 직접 청음 전 반복 구간에서 제외 검토",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-14",
+      "title": "Reverie",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/reverie/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "몽환적이고 가까운 피아노·신스·현악",
+      "design_use": "원작 읽기·내 말 쓰기·기록 보기 우선 후보",
+      "limitations": "긴 잔향이 실제 읽기를 방해하는지 무음과 비교",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-15",
+      "title": "Hiraeth",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/hiraeth/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "차분한 신스 패드·현악·그리움을 담은 독주 첼로",
+      "design_use": "홍길동전 가족과 소속의 갈등·다른 인물 재경험 후보",
+      "limitations": "그리움이라는 정서를 학생의 유일한 해석으로 강요하지 않음",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-16",
+      "title": "Midsommar",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/midsommar/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "단순한 피아노·현악, 밝음과 약간의 쓸쓸함",
+      "design_use": "책 선택·벌거벗은 임금님 일상·마무리 후보",
+      "limitations": "동명 영화 음악이 아님; 작품의 궁중/시대 음악이라는 주장은 하지 않음",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-17",
+      "title": "Felicity",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/felicity/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "희망적인 포크 팝 피아노·만돌린·리드 바이올린·신스·드럼",
+      "design_use": "마무리·책장 복귀의 활기 있는 대안",
+      "limitations": "리듬이 강할 수 있어 읽기·토의 기본곡으로 제외",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-18",
+      "title": "Home Was You",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/home-was-you/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "평온하고 회상적인 피아노·현악·아코디언; 후반 타악 뒤 피아노 독주로 끝남",
+      "design_use": "책장·수업 시작 대기·마무리 우선 후보",
+      "limitations": "후반 타악의 존재감과 초반/후반 반복 연결 미청취",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-19",
+      "title": "In This Moment",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/in-this-moment/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "달콤쌉싸름하고 사색적인 피아노 독주",
+      "design_use": "개인 감상·기록 돌아보기 대안",
+      "limitations": "슬픈 선택을 했다는 음악적 평가로 사용하지 않음",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-20",
+      "title": "With These Hands",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/with-these-hands/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "몽환적·회상적·사색적인 피아노·현악·신스",
+      "design_use": "행복한 왕자 일상·만년 샤쓰 관계 장면·작품 마무리 대안",
+      "limitations": "제목만으로 재봉 장면이나 노동을 직접 묘사하는 곡이라고 판단하지 않음",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-21",
+      "title": "Aurora",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/aurora/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "따뜻하고 느린 신스·현악 앰비언트; 공식 설명상 5:00 절정 뒤 반짝이는 분위기",
+      "design_use": "책 속 진입·토끼전 용궁 공간·주변 관찰 우선 후보",
+      "limitations": "신비로운 공간 연출 후보이지 전통 국악 아님; 후반 절정은 상시 반복에 주의",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-22",
+      "title": "The Miracle of Flight",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/the-miracle-of-flight/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "비행·자유에 영감을 받은 상승감의 오케스트라와 보컬",
+      "design_use": "줄거리의 이동 장면 예비 후보; 본편 기본에서는 보류",
+      "limitations": "보컬 존재 확인. 대사·글 읽기와 겹칠 수 있고 제비의 희생을 승리로 미화할 수 있음",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-23",
+      "title": "Reawakening",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/reawakening/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "피아노·현악·목관, 순수하고 자유로운 탐험과 발견의 분위기",
+      "design_use": "인물 고르기·다른 관점으로 시작·책장 후보",
+      "limitations": "강한 랜딩 임팩트 최우선곡은 아님; 기존 Solstice의 부드러운 대안",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-24",
+      "title": "Age of Wonder",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/age-of-wonder/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "용기·인내·발견에 영감을 받은 크고 장엄한 오케스트라, 합창·현악·금관의 피날레",
+      "design_use": "랜딩 강한 임팩트 우선 후보 2",
+      "limitations": "후반 합창과 규모가 전쟁 게임 예고편처럼 느껴질 수 있어 화면 비교 필요",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "공식 소개·CC BY4.0·MP3 링크 웹 열람. 직접 다운로드406 실패.",
+          "status": "not downloaded or auditioned",
+          "evidence_paths": [
+            "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BGM-20261114-25",
+      "title": "Ascension",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/ascension/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "슬픔·희망을 섞은 오케스트라와 추진력 있는 왜곡 신스",
+      "design_use": "감정적 랜딩 대안",
+      "limitations": "현재 수채화 책 분위기에는 무겁고 드라마틱할 가능성",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-26",
+      "title": "Call To Adventure",
+      "author": "Scott Buckley",
+      "url": "https://www.scottbuckley.com.au/library/call-to-adventure/",
+      "license": "CC BY 4.0",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 곡 상세의 작곡가 설명·다운로드·라이선스 문구 열람. 음원 직접 청음·다운로드 없음.",
+      "description": "모험 영웅 테마 오케스트라. 공식 설명상 1:21 부드러운 B테마, 2:17 피날레로 전개",
+      "design_use": "랜딩 우선 후보 1·책 속 진입의 모험감",
+      "limitations": "첫 수 초의 실제 임팩트는 미청음. 강한 부분만 반복하면 피곤할 수 있음",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-15",
+          "read_scope": "공식 소개·CC BY4.0·MP3 링크 웹 열람. 직접 다운로드406 실패.",
+          "status": "not downloaded or auditioned",
+          "evidence_paths": [
+            "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BGM-20261114-27",
+      "title": "Tong tong (통통)",
+      "author": "이혜린",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13048800",
+      "license": "CC BY; 상세 페이지의 버전 표시는 미확인",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 상세의 저작자·태그·이용조건·45초 재생시간 확인; 미청음",
+      "description": "밝고 코믹한 키보드·신스. 공식 길이 45초.",
+      "design_use": "벌거벗은 임금님 진입의 짧은 코믹 대안",
+      "limitations": "6학년에게 유치할 가능성, 짧은 반복 피로. 예전 서예지의 33초 가야금 Tong tong(13333653)과 다른 저작물.",
+      "status": "research candidate, not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-28",
+      "title": "Thinking Music",
+      "author": "Kevin MacLeod",
+      "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600060",
+      "date_accessed": "2026-11-14",
+      "read_scope": "공식 도메인 검색 색인: 현악·하프, 코믹하고 긴장되는 3:16/125bpm, CC BY 4.0 표기",
+      "limitations": "상세 열기는 Loading track. 사고 시간의 압박을 만들 수 있어 원작 비교·글쓰기 기본곡으로 부적합 음원 미청음.",
+      "status": "held, not approved for use",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-29",
+      "title": "Dreams Become Real",
+      "author": "Kevin MacLeod",
+      "url": "https://incompetech.com/wordpress/2015/04/dreams-become-real/",
+      "date_accessed": "2026-11-14",
+      "read_scope": "작곡가 블로그: 몽환적 피아노와 숨은 신스 질감",
+      "limitations": "개별 무료 라이선스 표기 상세 확보 안 됨; 무료 다운로드/사용 확정 후보 제외 음원 미청음.",
+      "status": "held, not approved for use",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-30",
+      "title": "Carefree",
+      "author": "Kevin MacLeod",
+      "url": "https://incompetech.com/wordpress/2014/08/carefree/",
+      "date_accessed": "2026-11-14",
+      "read_scope": "작곡가 블로그: 여러 속도와 짧은 버전 제공 소개",
+      "limitations": "블로그만 열람; 개별 무료 라이선스 상세 미확보. 앱의 문학 분위기와 비교 전 채택 불가 음원 미청음.",
+      "status": "held, not approved for use",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/all-stages.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-31",
+      "title": "풍류음악",
+      "author": "국립국악원",
+      "url": "https://www.gugak.go.kr/ency/topic/view/209",
+      "date_accessed": "2026-11-14",
+      "read_scope": "검색 반환 정의·요약·편성; 직접 페이지 열기 500 실패",
+      "description": "조선 후기 양반·중인 풍류와 거문고 중심 영산회상",
+      "design_use": "홍길동전 음악 양식 참조",
+      "limitations": "현행 연주를 특정 원작 사건 연대와 동일시하지 않음",
+      "status": "research direction; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/period-direction.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-32",
+      "title": "수궁가",
+      "author": "국립국악원",
+      "url": "https://www.gugak.go.kr/ency/topic/view/782",
+      "date_accessed": "2026-11-14",
+      "read_scope": "검색 반환 정의·요약·이명",
+      "description": "토끼전과 수궁가의 관계",
+      "design_use": "토끼전 음악적 전통 참조",
+      "limitations": "가창을 대사 배경에 넣는 결정 또는 공연 녹음 재이용 허가 아님",
+      "status": "research direction; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/period-direction.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-33",
+      "title": "풍금",
+      "author": "한국학중앙연구원 한국민족문화대백과사전",
+      "url": "https://encykorea.aks.ac.kr/Article/E0060347",
+      "date_accessed": "2026-11-14",
+      "read_scope": "검색 반환 도입 역사·1910년 이후 학교 활용 단락",
+      "description": "근대 학교의 풍금 사용",
+      "design_use": "만년 샤쓰 음색 후보 근거",
+      "limitations": "작품 속 학교의 실제 악기 보유 여부는 미확인",
+      "status": "research direction; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/period-direction.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-34",
+      "title": "조선정악전습소",
+      "author": "한국학중앙연구원 한국민족문화대백과사전",
+      "url": "https://encykorea.aks.ac.kr/Article/E0052208",
+      "date_accessed": "2026-11-14",
+      "read_scope": "검색 반환 설립 및 교육과목",
+      "description": "풍금·바이올린 등 교육 기록",
+      "design_use": "근대 한국의 악기 편성 후보",
+      "limitations": "일반 학교의 동일 편성 또는 특정 연주의 증거 아님",
+      "status": "research direction; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/period-direction.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-35",
+      "title": "Schumann - Kinderszenen 1.ogg",
+      "author": "Leonard Vertighel (연주·녹음); Robert Schumann (작곡)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schumann_-_Kinderszenen_1.ogg",
+      "date_accessed": "2026-11-14",
+      "read_scope": "파일 설명·연주자·복수 라이선스; 미청음",
+      "description": "어린이 정경 1곡 피아노 녹음",
+      "design_use": "행복한 왕자 비교 후보",
+      "limitations": "CC BY-SA의 편집·동기화 조건 확인 전 채택 보류",
+      "status": "research direction; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/period-direction.md"
+      ],
+      "license": "CC BY-SA 3.0 및 다른 선택 라이선스 파일에 명시"
+    },
+    {
+      "id": "BGM-20261114-36",
+      "title": "Mozart K525 Serenade in G Major 3 - Minuet.ogg",
+      "author": "Wolfgang Amadeus Mozart (작곡); 녹음 연주자 미확인",
+      "url": "https://commons.wikimedia.org/wiki/File:Mozart_K525_Serenade_in_G_Major_3_-_Minuet.ogg",
+      "date_accessed": "2026-11-14",
+      "read_scope": "파일 설명·Musopen 연결·미국 PD 표기; 미청음",
+      "description": "미뉴에트 악장",
+      "design_use": "벌거벗은 임금님 양식 비교 후보",
+      "limitations": "미국 PD 표시만으로 한국 내 녹음 사용권 확정 불가",
+      "status": "research direction; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/period-direction.md"
+      ],
+      "license": "미국 public domain 표기; 서비스 배포 권리 확정 보류"
+    },
+    {
+      "id": "BGM-20261114-37",
+      "title": "14,269개의 국악 디지털 음원을 무료로 사용할 수 있다고?",
+      "author": "문화포털",
+      "url": "https://www.culture.go.kr/portal/cltLife/cltVideo/viewPortal.do?category=digital&idx=8374&menuNo=200045",
+      "date_accessed": "2026-11-14",
+      "read_scope": "검색 반환 영상 소개·대본 일부·소개 영상 공공누리4유형",
+      "description": "국립국악원 디지털 음원 서비스 소개",
+      "design_use": "전통 악기 제작 재료 탐색",
+      "limitations": "소개 영상 이용조건과 개별 국악 음원 조건을 혼동하지 않음; 완성곡 확보 아님",
+      "status": "research direction; no product change",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/period-direction.md"
+      ]
+    },
+    {
+      "id": "UI-20261114-MOTHER-GRID",
+      "title": "CSS Layouts and Responsive Design — modern-web-guidance css-layout",
+      "author": "modern-web-guidance (CLI package)",
+      "url": null,
+      "date_accessed": "2026-11-14",
+      "read_scope": "retrieve css-layout 반환 321행 전문; 원본 URL 미반환",
+      "design_use": "어머니 그림을 컨트롤 뒤에 놓는 full-stage 매핑을 기존 비중첩 grid 배치로 전환",
+      "limitations": "이번 API 신설 없음; 실제 브라우저 검증 별도; 지원표 독립 검증 안 함",
+      "status": "applied locally; runtime checks pending",
+      "evidence_paths": [
+        "output/development/media-completion-2026-11-14/mother-layout-fix/css-layout-guidance.md",
+        "output/development/media-completion-2026-11-14/mother-layout-fix/change.md"
+      ]
+    },
+    {
+      "id": "UI-MWG-DIALOG-20261114",
+      "category": "technical",
+      "title": "Modern Web Guidance: Dialog",
+      "authors": null,
+      "urls": [],
+      "accessed_on": "2026-11-14",
+      "read_scope": "CLI retrieve dialog 반환 전문 220줄. 원문 URL 미반환.",
+      "design_use": "어머니 장면의 긴 선택을 native dialog로 분리. showModal, accessible name, native Escape/focus, scroll containment.",
+      "application_status": "로컬 구현; 실제 Cursor 실행 및 검수 대기",
+      "limitations": "도구 가이드이며 논문 아님. 지원표 사실은 채택하지 않음. 실기기·학생 검증 없음.",
+      "evidence_paths": [
+        "output/development/media-completion-2026-11-14/mother-layout-fix/dialog-guidance.md",
+        "output/development/media-completion-2026-11-14/mother-layout-fix/modal-change.md"
+      ]
+    },
+    {
+      "id": "UI-MODAL-FOCUS-20261114",
+      "category": "technical",
+      "title": "WHATWG sequential focus navigation; MDN dialog accessibility",
+      "urls": [
+        "https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+      ],
+      "accessed_on": "2026-11-14",
+      "read_scope": "WHATWG §6.6.5 및 system focus 관련 단락, MDN dialog Accessibility/showModal 관련 단락 직접 열람. 전문 전편 아님.",
+      "design_use": "모달 Tab 검사에서 BODY/브라우저 제어와 배경 요소 초점 혼동 방지. 선택 전 비활성 버튼과 선택 후 키보드 접근 구별.",
+      "application_status": "검증 기준 보완; 추가 실행 대기, 제품 변경 없음",
+      "limitations": "공식 동작 설명은 실제 앱 통과 증거가 아님. 실기기/Safari 미검증.",
+      "evidence_paths": [
+        "output/development/media-completion-2026-11-14/mother-layout-fix/keyboard-investigation.md"
+      ]
+    },
+    {
+      "id": "UI-USER-STARWARS-CRAWL-20261114",
+      "category": "visual-reference",
+      "title": "Star Wars (1977) original opening crawl",
+      "urls": [
+        "https://www.youtube.com/watch?v=iXDnFYu91vY"
+      ],
+      "accessed_on": "2026-11-14",
+      "read_scope": "실제 Cursor Grok4.7: 원본 YouTube 페이지 재생 시작 후 0.4–114초 구간 14개 시점 정지 프레임 관찰. 연속 시청·청취 없음. 메인: 보고서/관찰JSON 및24초/70초 캡처 직접 열람.",
+      "design_use": "전체 줄거리 정지글과 체험 직전 상황 도입의 연결 검토",
+      "application_status": "로컬 코드 반영: 책 펼침 뒤 제목·상황 문장 순차 등장, 멈춤·정지글·인물 고르기, 별도 줄거리 모달. 실제 Cursor 독립 검증 및 Opus 판정 대기. 공개 배포 미실시.",
+      "limitations": "전체 영화 줄거리 요약이 아닌 이전 상황 설명. 음향 분석 없음. 패드/휴대폰 실제 재생 미확인. 원근 가독성과 학생 효과에 대한 제안은 가설. 원본 자산 제품 복제 없음.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/assessment.md",
+        "output/development/immersion-reassessment-2026-11-14/cursor-video-reference/report.md",
+        "output/development/immersion-reassessment-2026-11-14/cursor-video-reference/observation.json",
+        "output/development/immersion-reassessment-2026-11-14/video-reference-decision.md",
+        "output/development/immersion-reassessment-2026-11-14/introduction-implementation.md"
+      ]
+    },
+    {
+      "id": "GAM-AGENCY-RECONSIDERED-2009",
+      "category": "paper",
+      "title": "Agency Reconsidered",
+      "authors": [
+        "Noah Wardrip-Fruin",
+        "Michael Mateas",
+        "Steven Dow",
+        "Serdar Sali"
+      ],
+      "year": 2009,
+      "venue": "Proceedings of DiGRA 2009",
+      "doi": null,
+      "urls": [
+        "https://www.cs.uky.edu/~sgware/reading/papers/wardripfruin2009agency.pdf"
+      ],
+      "read_scope": "메인: PDF1–2쪽 초록/도입과 PDF5–6쪽 Agency and Interfaces 관련 구간. 전문 완독 아님.",
+      "limitations": "개념적 논의. 본문이 인용하는 Dow의 원실험은 독립 미확인. 초등6학년 문학앱 효과 아님.",
+      "design_use": "인물 처지에서 원하는 행동과 실제 지원 행동·인식 가능한 결과를 맞추는 설계 후보",
+      "accessed_on": "2026-11-14",
+      "investigator": "메인 직접 웹 열람",
+      "application_status": "설계 추론을 행복한 왕자 첫 부탁 로컬 시제품의 관찰/행동/상태 표시 개선에 부분 적용. 실제 검수 및 몰입 효과 확인 전.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md",
+        "output/development/immersion-reassessment-2026-11-14/first-request/implementation.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "GAM-COMMITMENT-MEANING-PDF-20261114",
+      "category": "paper",
+      "title": "Commitment to Meaning: A Reframing of Agency in Games",
+      "authors": [
+        "Karen Tanenbaum",
+        "Theresa Tanenbaum"
+      ],
+      "year": null,
+      "venue": null,
+      "doi": null,
+      "urls": [
+        "https://escholarship.org/content/qt6f49r74n/qt6f49r74n_noSplash_305fd28ab3e5a5fe4d03d722afe8a8d8.pdf"
+      ],
+      "read_scope": "메인: PDF1쪽 초록/도입,8쪽 마무리 관련 구간. 전편 미열람. 서지메타데이터 페이지 로봇확인으로 미열람.",
+      "limitations": "개념적 논의. 연도/venue미확인. 제목 다른2010논문과 구별. 아동효과 검증 아님.",
+      "design_use": "선택 자유/수량보다 인물로서 의미 있는 표현과 행동을 검토",
+      "accessed_on": "2026-11-14",
+      "investigator": "메인 직접 웹 열람",
+      "application_status": "설계 추론을 행복한 왕자 첫 부탁 로컬 시제품의 관찰/행동/상태 표시 개선에 부분 적용. 실제 검수 및 몰입 효과 확인 전.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md",
+        "output/development/immersion-reassessment-2026-11-14/first-request/implementation.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "GAME-BEFORE-YOUR-EYES-OFFICIAL-20261114",
+      "category": "game-design-reference",
+      "title": "Before Your Eyes",
+      "authors": [
+        "GoodbyeWorld Games"
+      ],
+      "publishers": [
+        "Skybound Games"
+      ],
+      "year": 2021,
+      "urls": [
+        "https://www.beforeyoureyesgame.com/",
+        "https://store.steampowered.com/app/1082430/Coda/"
+      ],
+      "read_scope": "메인: 공식 홈페이지 연결 Steam About This Game 본문. 게임/영상 실행 없음.",
+      "limitations": "첫30초 실측이나 몰입·아동학습 효과 근거 아님. 눈추적/카메라/강제시간흐름 도입안 아님.",
+      "design_use": "감각·조작이 서사 의미와 연결되는 구조의 비교 후보",
+      "accessed_on": "2026-11-14",
+      "investigator": "메인 직접 웹 열람",
+      "application_status": "조사 및 설계 후보. 게임 규칙 제품 미적용.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-first-pass.md"
+      ]
+    },
+    {
+      "id": "GAM-RYAN-RIGBY-PRZYBYLSKI-2006",
+      "category": "research_paper",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "authors": [
+        "Richard M. Ryan",
+        "C. Scott Rigby",
+        "Andrew Przybylski"
+      ],
+      "year": 2006,
+      "journal": "Motivation and Emotion",
+      "volume": "30",
+      "pages": "347-363",
+      "doi": "10.1007/s11031-006-9051-8",
+      "urls": [
+        "https://doi.org/10.1007/s11031-006-9051-8",
+        "https://selfdeterminationtheory.org/wp-content/uploads/2020/10/2006_RyanRigbyPrzybylski_MandE.pdf"
+      ],
+      "accessed_on": "2026-11-14",
+      "investigator": "실제 Cursor Grok",
+      "read_scope": "내려받은 PDF에서 초록, 도입, Study 1 방법(대학생, Super Mario 64, 20분)과 Table 1-2. Study 2 이후 수치는 이번 설계 근거로 쓰지 않음.",
+      "design_use": "자율성·유능감·직관적 조작과 실재감의 연관. 문학 효과로 일반화하지 않는 설계 추론의 배경.",
+      "limitations": "미국 대학생, 수업 크레딧, 마리오. 초등 6학년 문학 수용 증거가 아님.",
+      "application_status": "중앙 등록. 실제 Cursor 조사 범위만 확인; 설계 참고 후보, 새 게임 규칙 제품 미적용.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/report.md",
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-intake.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "GAM-SLATER-PI-PSI-2009",
+      "category": "research_paper",
+      "title": "Place illusion and plausibility can lead to realistic behaviour in immersive virtual environments",
+      "authors": [
+        "Mel Slater"
+      ],
+      "year": 2009,
+      "journal": "Philosophical Transactions of the Royal Society B",
+      "volume": "364",
+      "issue": "1535",
+      "pages": "3549-3557",
+      "doi": "10.1098/rstb.2009.0138",
+      "urls": [
+        "https://doi.org/10.1098/rstb.2009.0138",
+        "https://www.cl.cam.ac.uk/~pr10/rs/slater.pdf"
+      ],
+      "accessed_on": "2026-11-14",
+      "investigator": "실제 Cursor Grok",
+      "read_scope": "cl.cam.ac.uk의 For Review Only 투고 원고에서 초록, 1-2절, Psi가 나를 향한 사건이라고 설명하는 단락, 가상 신체 단락, 용어 정리. 왕립학회 조판 PDF는 403. 출판 쪽번호는 이 원고에서 확인하지 못함.",
+      "design_use": "장소 환상과, 내가 일으키지 않은 사건이 나를 향하는 그럴듯함을 구분. 화면 분위기를 실재감으로 단정하지 않기 위한 개념.",
+      "limitations": "성인 몰입형 VR 종합. 인용된 밀그램·낭떠러지 실험 원문은 이번엔 안 읽음. 6학년 문학 효과 아님.",
+      "application_status": "중앙 등록. 실제 Cursor 조사 범위만 확인; 설계 참고 후보, 새 게임 규칙 제품 미적용.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/report.md",
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-intake.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "PLAY-REPUBLIA-TIMES-20261114",
+      "category": "design_reference",
+      "title": "The Republia Times",
+      "authors": [
+        "Lucas Pope"
+      ],
+      "year": 2012,
+      "urls": [
+        "https://dukope.com/trt/play.html"
+      ],
+      "accessed_on": "2026-11-14",
+      "investigator": "실제 Cursor Grok",
+      "read_level": "direct_play_day1_briefing_only",
+      "read_scope": "공식 HTML5. Day 1 편집장 브리핑과 Start Work 버튼까지. 지면 편집과 다음 날은 클릭이 먹지 않아 미실행.",
+      "design_use": "역할·목표·제약이 글 브리핑으로 먼저 주어지는 경우의 한계. 물건 조작 체인은 이번 실행으로 확인하지 않음.",
+      "limitations": "가족 인질과 충성도 수치를 수업에 가져오지 않음. 구매·로그인 없음.",
+      "application_status": "중앙 등록. 실제 Cursor 조사 범위만 확인; 설계 참고 후보, 새 게임 규칙 제품 미적용.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/play-2026-11-14/observation.json",
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-intake.md"
+      ]
+    },
+    {
+      "id": "PLAY-LCD-PLEASE-20261114",
+      "category": "design_reference",
+      "title": "LCD, Please",
+      "authors": [
+        "Lucas Pope",
+        "Keiko Pope"
+      ],
+      "year": 2023,
+      "urls": [
+        "https://dukope.itch.io/lcd-please",
+        "https://dukope.com/devlogs/papers-please/lcdplease/"
+      ],
+      "accessed_on": "2026-11-14",
+      "investigator": "실제 Cursor Grok",
+      "read_level": "partial_direct_play_plus_official_devlog",
+      "read_scope": "itch 실행에서 제목, MODE/VIEW/DENY/APPROVE, LUCAS 얼굴, 이어서 KEIKO 얼굴. 여권 대조와 점수 변화는 못 봄. 개발 기록 2023-08-17의 기본 순서 절을 읽음.",
+      "design_use": "한 화면에 얼굴과 서류를 같이 두지 않는 대조. 이야기가 빠진 도장 놀이는 문학 이해로 보지 않음.",
+      "limitations": "Papers, Please 본편을 플레이한 것이 아님. 본편은 구매하지 않음. 신용 점수를 수업에 가져오지 않음.",
+      "application_status": "중앙 등록. 실제 Cursor 조사 범위만 확인; 설계 참고 후보, 새 게임 규칙 제품 미적용.",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/play-2026-11-14/observation.json",
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/play-2026-11-14/lcd-devlog.html",
+        "output/development/immersion-reassessment-2026-11-14/role-presence-research/main-intake.md"
+      ]
+    },
+    {
+      "id": "UI-PRINCE-CURSOR-FOLLOWUP-20261114",
+      "category": "technical_reference",
+      "title": "modern-web-guidance accessibility · 첫 부탁 반응형 후속",
+      "authors": [],
+      "year": null,
+      "urls": [],
+      "accessed_on": "2026-11-14",
+      "investigator": "메인",
+      "read_level": "full_cli_guide",
+      "read_scope": "npx modern-web-guidance@latest retrieve accessibility 출력 587행 전문 열람. 관련 원 WCAG 문서 재열람은 아님.",
+      "design_use": "작은 화면에서 글자와 동작 대상 최소 크기를 유지하며 선택 화면의 그림 최소 높이만 조정. 스크롤 접근 유지.",
+      "limitations": "도구 지침이며 학생 효과/기기 실측 근거 아님.",
+      "application_status": "로컬 적용·메인 Chrome 에뮬레이션; Opus 재검수 전",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/first-request/opus-fixes/cursor-followup/accessibility-guidance.md",
+        "output/development/immersion-reassessment-2026-11-14/first-request/opus-fixes/cursor-followup/report.md"
+      ]
+    },
+    {
+      "id": "responsive-observation-detail-20261114",
+      "title": "modern-web-guidance: responsive-design",
+      "source": "/Users/yaco/.agents/skills/modern-web-guidance/SKILL.md; responsive-design guidance retrieved via skill search",
+      "accessed": "2026-11-14",
+      "readScope": "Responsive-design guidance; aspect-ratio and dynamic viewport units",
+      "use": "Applied aspect-ratio reserved region and dvh-constrained same-image detail dialog in prince preview",
+      "limitations": "Technical UI guidance, not evidence of learning or immersion effect",
+      "status": "applied",
+      "evidence": "output/development/prince-first-request-media-2026-11-14/revision-3/integration-report.md",
+      "layoutFollowup": {
+        "evidence": "output/development/prince-first-request-media-2026-11-14/layout-fix/response.md",
+        "applied": "Natural aspect-ratio image frame, landscape grid and portrait stack; controls outside art",
+        "accessed": "2026-11-14"
+      }
+    },
+    {
+      "id": "prince-synopsis-native-dialog-20261114",
+      "title": "modern-web-guidance: dialog",
+      "source": "modern-web-guidance retrieve dialog",
+      "accessed": "2026-11-14",
+      "readScope": "Full 220-line guide",
+      "use": "Reuse native synopsis dialog in standalone prince scene; preserve Escape/focus and storage independence",
+      "limitations": "Technical implementation guidance; not a literary learning-effect claim",
+      "status": "applied",
+      "evidence": "output/development/immersion-reassessment-2026-11-14/prince-synopsis/implementation.md"
+    },
+    {
+      "id": "prince-later-night-accessible-images-20261114",
+      "title": "modern-web-guidance: accessibility",
+      "source": "modern-web-guidance retrieve accessibility",
+      "accessed": "2026-11-14",
+      "readScope": "587-line guide retrieved and read; relevant image alt and native controls sections applied",
+      "use": "Narrative state images carry matching alternative text, existing focus and native controls retained",
+      "limitations": "Technical guidance; no literary effect evidence or screen reader live test",
+      "status": "applied",
+      "evidence": "output/development/prince-first-request-media-2026-11-14/later-nights/implementation.md"
+    },
+    {
+      "id": "BGM-20261114-38",
+      "title": "국악연주곡_중광지곡_상령산1-2",
+      "author": "한국저작권위원회",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13263764",
+      "date_accessed": "2026-11-14",
+      "read_scope": "개별 파일 설명·CC 라이선스 링크 직접 확인, 공개 재생/원본 링크 파일 회수. 미청음.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ko",
+      "description": "작품별 시대감 비교용 실제 녹음 후보",
+      "design_use": "honggildong 비교 후보; 제품 미적용",
+      "limitations": "Period/style fit and listening quality not confirmed. Author is credited holder on source page; individual performer unknown.",
+      "status": "2026-11-15 사용자 승인에 따라 로컬 제품 적용; 공개 배포/청취 평가 미실행",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-candidates/technical-results.json",
+        "output/development/bgm-application-2026-11-15/manifest.json"
+      ]
+    },
+    {
+      "id": "BGM-20261114-39",
+      "title": "국악연주곡_중광지곡_상령산5-4",
+      "author": "한국저작권위원회",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13263782",
+      "date_accessed": "2026-11-14",
+      "read_scope": "개별 파일 설명·CC 라이선스 링크 직접 확인, 공개 재생/원본 링크 파일 회수. 미청음.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ko",
+      "description": "작품별 시대감 비교용 실제 녹음 후보",
+      "design_use": "honggildong 비교 후보; 제품 미적용",
+      "limitations": "Period/style fit and listening quality not confirmed. Author is credited holder on source page; individual performer unknown.",
+      "status": "downloaded candidate; listening pending; not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-candidates/technical-results.json"
+      ]
+    },
+    {
+      "id": "BGM-20261114-40",
+      "title": "국악연주곡_청춘가 피아노ver.",
+      "author": "한국저작권위원회",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13263068",
+      "date_accessed": "2026-11-14",
+      "read_scope": "개별 파일 설명·CC 라이선스 링크 직접 확인, 공개 재생/원본 링크 파일 회수. 미청음.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ko",
+      "description": "작품별 시대감 비교용 실제 녹음 후보",
+      "design_use": "everlasting-shirt 비교 후보; 제품 미적용",
+      "limitations": "Period/style fit and listening quality not confirmed. Author is credited holder on source page; individual performer unknown.",
+      "status": "downloaded candidate; listening pending; not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-candidates/technical-results.json"
+      ]
+    },
+    {
+      "id": "BGM-20261114-41",
+      "title": "국악 배경음악 #72",
+      "author": "공유마당",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13379655",
+      "date_accessed": "2026-11-14",
+      "read_scope": "개별 파일 설명·CC 라이선스 링크 직접 확인, 공개 재생/원본 링크 파일 회수. 미청음.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ko",
+      "description": "작품별 시대감 비교용 실제 녹음 후보",
+      "design_use": "tokki 비교 후보; 제품 미적용",
+      "limitations": "Period/style fit and listening quality not confirmed. Author is credited holder on source page; individual performer unknown.",
+      "status": "2026-11-15 사용자 승인에 따라 로컬 제품 적용; 공개 배포/청취 평가 미실행",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-candidates/technical-results.json",
+        "output/development/bgm-application-2026-11-15/manifest.json"
+      ]
+    },
+    {
+      "id": "BGM-20261114-42",
+      "title": "국악 배경음악 #199",
+      "author": "공유마당",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13379782",
+      "date_accessed": "2026-11-14",
+      "read_scope": "개별 파일 설명·CC 라이선스 링크 직접 확인, 공개 재생/원본 링크 파일 회수. 미청음.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ko",
+      "description": "작품별 시대감 비교용 실제 녹음 후보",
+      "design_use": "tokki 비교 후보; 제품 미적용",
+      "limitations": "Period/style fit and listening quality not confirmed. Author is credited holder on source page; individual performer unknown.",
+      "status": "downloaded candidate; listening pending; not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-candidates/technical-results.json"
+      ]
+    },
+    {
+      "id": "BGM-20261114-43",
+      "title": "Gymnopédie No. 1",
+      "author": "Teknopazzo (source file author); Erik Satie (composition)",
+      "url": "https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg",
+      "date_accessed": "2026-11-14",
+      "read_scope": "개별 파일 설명·CC 라이선스 링크 직접 확인, 공개 재생/원본 링크 파일 회수. 미청음.",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "description": "작품별 시대감 비교용 실제 녹음 후보",
+      "design_use": "happy-prince 비교 후보; 제품 미적용",
+      "limitations": "Not a historically documented in-story performance. Modern recording, sensory quality not yet assessed.",
+      "status": "downloaded candidate; listening pending; not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-candidates/technical-results.json"
+      ]
+    },
+    {
+      "id": "BGM-20261114-44",
+      "title": "Boccerini Op11 n°5 G275 Satz3 Minuett.ogg",
+      "author": "Rafael Krux (recording credited by Commons); Luigi Boccherini (composition)",
+      "url": "https://commons.wikimedia.org/wiki/File:Boccerini_Op11_n%C2%B05_G275_Satz3_Minuett.ogg",
+      "date_accessed": "2026-11-14",
+      "read_scope": "파일 설명·라이선스와 안내 단락 또는 라이선스 요약 직접 열람",
+      "description": "파일 CC0 표시 확인. 원출처 freepd.com/misc.php는404. 원 녹음 라이선스 추가 확인까지 미다운로드·미채택.",
+      "design_use": "녹음 후보 권리 검토",
+      "limitations": "직접 청음·앱 적용 없음",
+      "status": "reference only",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/README.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-45",
+      "title": "Jaan Patterson Gnossiennes No1",
+      "author": "Jaan Patterson; Erik Satie",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaan_Patterson_-_05_-_Gnossiennes_No1_ric_Alfred_Leslie_Satie.ogg",
+      "date_accessed": "2026-11-14",
+      "read_scope": "파일 설명·라이선스와 안내 단락 또는 라이선스 요약 직접 열람",
+      "description": "CC0 표기 옆 외부 원출처 라이선스 검토 미완료 안내 확인. 확인 전 미다운로드·미채택.",
+      "design_use": "녹음 후보 권리 검토",
+      "limitations": "직접 청음·앱 적용 없음",
+      "status": "reference only",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/README.md"
+      ]
+    },
+    {
+      "id": "BGM-20261114-46",
+      "title": "저작자표시 4.0 국제",
+      "author": "Creative Commons",
+      "url": "https://creativecommons.org/licenses/by/4.0/deed.ko",
+      "date_accessed": "2026-11-14",
+      "read_scope": "파일 설명·라이선스와 안내 단락 또는 라이선스 요약 직접 열람",
+      "description": "공유·변경 허용과 출처/라이선스/변경 표시, 추가제한 금지 확인. 개별 녹음 권리는 각 파일의 표시로 별도 확인.",
+      "design_use": "녹음 후보 권리 검토",
+      "limitations": "직접 청음·앱 적용 없음",
+      "status": "reference only",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-candidates/README.md"
+      ]
+    },
+    {
+      "id": "BGM-RUNTIME-20261114-play",
+      "title": "HTMLMediaElement: play event",
+      "author": "MDN contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play_event",
+      "date_accessed": "2026-11-14",
+      "read_scope": "이벤트 설명·bubble 여부·예제 단락 직접 열람",
+      "design_use": "소리 있는 영상의 재생/음소거 변경 때 배경음악 중지; capture 이벤트 구독",
+      "limitations": "API 문서이며 청음 품질·교육 효과·실기기 검증을 뜻하지 않음",
+      "status": "applied locally",
+      "evidence_paths": [
+        "output/development/bgm-runtime-2026-11-14/implementation.md"
+      ]
+    },
+    {
+      "id": "BGM-RUNTIME-20261114-volumechange",
+      "title": "HTMLMediaElement: volumechange event",
+      "author": "MDN contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event",
+      "date_accessed": "2026-11-14",
+      "read_scope": "이벤트 설명·bubble 여부·예제 단락 직접 열람",
+      "design_use": "소리 있는 영상의 재생/음소거 변경 때 배경음악 중지; capture 이벤트 구독",
+      "limitations": "API 문서이며 청음 품질·교육 효과·실기기 검증을 뜻하지 않음",
+      "status": "applied locally",
+      "evidence_paths": [
+        "output/development/bgm-runtime-2026-11-14/implementation.md"
+      ]
+    },
+    {
+      "id": "TOKKI-ENDING-CHOE-20261115",
+      "category": "academic_paper",
+      "title": "판소리 문학에 나타난 ‘뜻밖의 결말’의 양상과 의미 — <토끼전>과 <옹고집전>을 중심으로",
+      "author": "최어진",
+      "year": 2020,
+      "journal": "국문학연구",
+      "volume": "42",
+      "pages": "181–211",
+      "published_on": "2020-11-30",
+      "doi": "10.52723/JKL.42.181",
+      "urls": [
+        "https://journal.kci.go.kr/kukmun/archive/articleView?artiId=ART002653468",
+        "https://journal.kci.go.kr/kukmun/archive/articlePdf?artiId=ART002653468"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "출판사 서지·초록, PDF1–4쪽(인쇄181–184쪽),185–186쪽 일부,187–190쪽 관련 절·주석. 31쪽 전문 열람 아님.",
+      "design_use": "이본의 결말 차이 검토와 국도본 유서 인용 대조. 같은 소장본의 서사와 회상을 구별하는 보조 근거.",
+      "limitations": "전문 열람 아님. 국도본 소장ID 동일성 미확인. 초등학생 학습효과·새 가상 사건의 근거 아님.",
+      "application_status": "선택적 전체 줄거리 작성 과정에 적용; 사건 근거는 원본 스캔",
+      "evidence_paths": [
+        "output/development/tokki-synopsis-source-2026-11-14/full-synopsis-collation-2026-11-15.md"
+      ]
+    },
+    {
+      "id": "BGM-20261115-47",
+      "title": "국악연주곡_구아리랑 피아노ver.",
+      "author": "한국저작권위원회",
+      "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200196&wrtSn=13263032",
+      "date_accessed": "2026-11-15",
+      "read_scope": "공개 원출처 HTML의 라이선스/저자/다운로드 링크 열람. Incompetech은 페이지가 명시한 pieces.json에서 해당 ISRC의 편성/설명/파일명을 대조. 브라우저 재생·직접 청음 아님.",
+      "description": "CC BY 4.0; source-1.html: individual CC BY 4.0 link; public player data-src",
+      "design_use": "everlasting-shirt 음악 비교 후보 확보",
+      "limitations": "Modern recording of a folk tune. Not evidence of music performed at the story school; individual performer unspecified.",
+      "status": "2026-11-15 사용자 승인에 따라 로컬 제품 적용; 공개 배포/청취 평가 미실행",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/credits.md",
+        "output/development/bgm-application-2026-11-15/manifest.json"
+      ]
+    },
+    {
+      "id": "BGM-20261115-48",
+      "title": "Gymnopedie No. 1",
+      "author": "Kevin MacLeod (recording/arrangement)",
+      "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787",
+      "date_accessed": "2026-11-15",
+      "read_scope": "공개 원출처 HTML의 라이선스/저자/다운로드 링크 열람. Incompetech은 페이지가 명시한 pieces.json에서 해당 ISRC의 편성/설명/파일명을 대조. 브라우저 재생·직접 청음 아님.",
+      "description": "CC BY 4.0; source-0.html: track template attribution code; incompetech-catalog.json: exact ISRC/file mapping",
+      "design_use": "happy-prince 음악 비교 후보 확보",
+      "limitations": "Publisher describes the arrangement; not independently auditioned. Alternate recording of the same composition, not a second distinct composition.",
+      "status": "2026-11-15 사용자 승인에 따라 로컬 제품 적용; 공개 배포/청취 평가 미실행",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/credits.md",
+        "output/development/bgm-application-2026-11-15/manifest.json"
+      ]
+    },
+    {
+      "id": "BGM-20261115-49",
+      "title": "Brandenburg Concerto No. 4 in G, Movement I (Allegro), BWV 1049",
+      "author": "Kevin MacLeod (recording/arrangement)",
+      "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100303",
+      "date_accessed": "2026-11-15",
+      "read_scope": "공개 원출처 HTML의 라이선스/저자/다운로드 링크 열람. Incompetech은 페이지가 명시한 pieces.json에서 해당 ISRC의 편성/설명/파일명을 대조. 브라우저 재생·직접 청음 아님.",
+      "description": "CC BY 4.0; source-0.html: track template attribution code; incompetech-catalog.json: exact ISRC/file mapping",
+      "design_use": "emperor-clothes 음악 비교 후보 확보",
+      "limitations": "Publisher describes the arrangement; not independently auditioned. Baroque ensemble reference, not a historical reconstruction of the story. Fast movement; may be too dense for reading. Publisher discloses sampled violin.",
+      "status": "downloaded candidate; not adopted",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/credits.md"
+      ]
+    },
+    {
+      "id": "BGM-20261115-50",
+      "title": "Minuet in D",
+      "author": "Marcelo Fernandez (marcelofg55)",
+      "url": "https://opengameart.org/content/minuet-in-d",
+      "date_accessed": "2026-11-15",
+      "read_scope": "공개 원출처 HTML의 라이선스/저자/다운로드 링크 열람. Incompetech은 페이지가 명시한 pieces.json에서 해당 ISRC의 편성/설명/파일명을 대조. 브라우저 재생·직접 청음 아님.",
+      "description": "CC BY 3.0; minuet-source.html: author upload, CC-BY 3.0 label and attribution notice",
+      "design_use": "emperor-clothes 음악 비교 후보 확보",
+      "limitations": "Modern original in minuet style, not an eighteenth-century composition or live historical performance. Audition still required.",
+      "status": "2026-11-15 사용자 승인에 따라 로컬 제품 적용; 공개 배포/청취 평가 미실행",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/manifest.json",
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/credits.md",
+        "output/development/bgm-application-2026-11-15/manifest.json"
+      ]
+    },
+    {
+      "id": "BGM-20261115-51",
+      "title": "FreePD.com closure notice",
+      "author": "FreePD.com",
+      "url": "https://freepd.com/",
+      "date_accessed": "2026-11-15",
+      "read_scope": "공식 폐쇄 안내 전체 열람; 로컬 HTML 보존",
+      "design_use": "Rafael Krux 미뉴에트의 사라진 원출처 확인. 저작권 소멸이나 기존 라이선스 취소로 해석하지 않음.",
+      "limitations": "이 안내는 특정 녹음의 이용허락 증거가 아님. Commons의 표시와 별도.",
+      "status": "source availability confirmed; recording adoption pending",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/recording-expansion-2026-11-15/freepd-closure.html"
+      ]
+    },
+    {
+      "id": "UI-BGM-AUDITION-AUDIO-20261115",
+      "title": "MDN: audio element",
+      "author": "MDN contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio",
+      "date_accessed": "2026-11-15",
+      "read_scope": "controls/preload 및 예제 관련 절 직접 열람",
+      "design_use": "단일 기본 오디오 재생기, 자동 재생 없음",
+      "limitations": "로컬 BGM 비교 도구에 적용. 실제 청취·실기기·스크린리더 검증 아님.",
+      "status": "applied-local-audition",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/audition-2026-11-15/ui-plan.md",
+        "output/development/bgm-research-2026-11-14/audition-2026-11-15/ui-verification.json"
+      ]
+    },
+    {
+      "id": "UI-BGM-AUDITION-PLAY-20261115",
+      "title": "MDN: HTMLMediaElement.play()",
+      "author": "MDN contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play",
+      "date_accessed": "2026-11-15",
+      "read_scope": "반환 Promise 및 NotAllowedError 관련 절 직접 열람",
+      "design_use": "재생 거부 처리 및 실제 playing/pause/ended 이벤트 상태 표시",
+      "limitations": "로컬 BGM 비교 도구에 적용. 실제 청취·실기기·스크린리더 검증 아님.",
+      "status": "applied-local-audition",
+      "evidence_paths": [
+        "output/development/bgm-research-2026-11-14/audition-2026-11-15/ui-plan.md",
+        "output/development/bgm-research-2026-11-14/audition-2026-11-15/ui-verification.json"
+      ]
+    },
+    {
+      "id": "ui-ending-keyboard-verification-20261115",
+      "category": "technical_reference",
+      "title": "modern-web-guidance: color / accessibility",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "CLI search accessible link colors → retrieve color,accessibility; 633행을 분할하여 전문 확인. 원 WCAG 문서를 독립 재열람한 것은 아님.",
+      "design_use": "공통 마침 링크의 색상 외 밑줄 표시와 키보드 초점·Enter 이동 확인. 기존 제품 CSS를 유지했다.",
+      "application_status": "verification-only; no new product styling",
+      "limitations": "기술 검증 참고이며 실기기·화면읽기 도구·학생 교육 효과 검증이 아님.",
+      "evidence_paths": [
+        "output/development/nonvideo-continuation-2026-11-15/web-guidance.md",
+        "output/development/nonvideo-continuation-2026-11-15/README.md",
+        "output/development/nonvideo-continuation-2026-11-15/ending/results.json"
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-R1",
+      "category": "research_paper",
+      "title": "온작품 읽기 교육에 대한 비판적 고찰",
+      "authors": [
+        "심영택"
+      ],
+      "year": 2022,
+      "journal": "한국초등국어교육",
+      "volume": null,
+      "issue": "73",
+      "pages": "75–108",
+      "doi": "10.22818/jeke.2022..73.75",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002840024"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·국영문 초록. 본문 미열람.",
+      "design_use": "온작품의 가치를 인정하면서 설계·실행·성찰의 난점을 검토. 온작품읽기 폐기론으로 해석하지 않는다.",
+      "limitations": "열람 범위 밖 세부 논증·통계 미확인. 이 앱의 교육 효과를 입증하지 않음.",
+      "application_status": "proposal; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-R2",
+      "category": "research_paper",
+      "title": "‘한 학기 한 권 읽기’의 오적용 양상과 개선 방안 — 초등학교를 중심으로",
+      "authors": [
+        "이경화"
+      ],
+      "year": 2019,
+      "journal": "한국초등교육",
+      "volume": "30",
+      "issue": "4",
+      "pages": "79–99",
+      "doi": "10.20972/kjee.30.4.201912.79",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002548303"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·초록. 본문 미열람.",
+      "design_use": "한 학기 한 권 읽기와 온작품읽기를 구분하고 참여 방식과 시간 배정을 검토.",
+      "limitations": "열람 범위 밖 세부 논증·통계 미확인. 이 앱의 교육 효과를 입증하지 않음.",
+      "application_status": "proposal; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-R3",
+      "category": "research_paper",
+      "title": "‘한 학기 한 권 읽기’의 실천에서 드러난 초등교사의 딜레마 탐색",
+      "authors": [
+        "이지영"
+      ],
+      "year": 2019,
+      "journal": "아동청소년문학연구",
+      "volume": null,
+      "issue": "24",
+      "pages": "71–102",
+      "doi": "10.24993/JKLCY.2019.06.30.71",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002487255",
+        "https://childlit.or.kr/homepage/boardMedia/90586"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·초록 및 학회 공개 PDF 인쇄71–80·87–98쪽 관련 구간(PDF1–10·17–28). 전편 정독 아님.",
+      "design_use": "체험 중 확인 활동과 체험 뒤 핵심 되읽기의 배치 검토. 6명 교사 사례를 앱 효과로 일반화하지 않는다.",
+      "limitations": "열람 범위 밖 세부 논증·통계 미확인. 이 앱의 교육 효과를 입증하지 않음.",
+      "application_status": "proposal; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-R4",
+      "category": "research_paper",
+      "title": "‘한 학기 한 권 읽기’의 실행 양상과 개선 방안 — 교사의 인식을 중심으로",
+      "authors": [
+        "서수현"
+      ],
+      "year": 2019,
+      "journal": "우리말교육현장연구",
+      "volume": "13",
+      "issue": "2",
+      "pages": "35–65",
+      "doi": "10.23109/fsikle.2019.13.2.002",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002528347"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·초록. 본문 미열람.",
+      "design_use": "읽기 시간·수준 차이를 고려한다. 교사4855명 인식 조사이며 학생 효과 실험이 아니다.",
+      "limitations": "열람 범위 밖 세부 논증·통계 미확인. 이 앱의 교육 효과를 입증하지 않음.",
+      "application_status": "proposal; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-R5",
+      "category": "research_paper",
+      "title": "‘한 학기 한 권 읽기’의 교육적 실천을 강화하기 위한 개선점 제안",
+      "authors": [
+        "안부영"
+      ],
+      "year": 2022,
+      "journal": "한국초등국어교육",
+      "volume": null,
+      "issue": "73",
+      "pages": "109–125",
+      "doi": "10.22818/jeke.2022..73.109",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002840023"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·초록. 본문 미열람.",
+      "design_use": "활동 수행과 학습 내용을 구분. 중학교 교과서 분석을 초등6학년 실험으로 인용하지 않는다.",
+      "limitations": "열람 범위 밖 세부 논증·통계 미확인. 이 앱의 교육 효과를 입증하지 않음.",
+      "application_status": "proposal; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-R6",
+      "category": "research_paper",
+      "title": "교재를 활용한 온작품 읽기 수업 실행 연구 — 교재를 통한 깊이 읽기 사례",
+      "authors": [
+        "고미령",
+        "심영택"
+      ],
+      "year": 2020,
+      "journal": "학교와 수업 연구",
+      "volume": "5",
+      "issue": "2",
+      "pages": "1–33",
+      "doi": "10.23041/jsst.2020.5.2.001",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002647122"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·초록. 본문 미열람.",
+      "design_use": "교과서·교육과정·온작품 연결. 초등4학년 실행연구이며 발췌만으로 충분하다는 근거가 아니다.",
+      "limitations": "열람 범위 밖 세부 논증·통계 미확인. 이 앱의 교육 효과를 입증하지 않음.",
+      "application_status": "proposal; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-TEXTBOOK",
+      "category": "education_material",
+      "title": "사용자 제공 6-2 지도서의 만료저작물 후보 대조",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "보관 텍스트 g6-2-2-1 PDF7–8·11–12, g6-2-2-6 PDF15–16·21–26의 제재·출처·쪽 표기 관련 부분. 기존 6-1·6-2 전편 읽기 보고서 재참조. 이번 전편 재독 아님.",
+      "design_use": "하여가·단심가·길·옹고집전·알라딘 원전 후보와 현대 개작문 구분.",
+      "limitations": "판권지·정식 발행연도 미확인. 현대어 교과서 문장 자체의 이용 허락을 뜻하지 않음.",
+      "application_status": "candidate-only; fixed five works unchanged",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md",
+        "output/development/learning-design-research/teacher-guides/text/g6-2-2-1.txt",
+        "output/development/learning-design-research/teacher-guides/text/g6-2-2-6.txt"
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-RIGHTS",
+      "category": "legal_reference",
+      "title": "만료저작물 이용 관련 유의사항",
+      "authors": [
+        "이선민"
+      ],
+      "publisher": "한국저작권보호원",
+      "year": 2024,
+      "urls": [
+        "https://www.kcopa.or.kr/lay1/bbs/S1T233C496/A/88/view.do?article_seq=6103&cpage=9&rows=10"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "공식 칼럼 질문1–6 관련 본문. 게시일2024-12-02.",
+      "design_use": "국내 보호기간 경과조치·외국 저작물·원작 만료와 권리 범위 구분.",
+      "limitations": "개별 번역본·삽화의 이용 허락 검증 아님.",
+      "application_status": "research criteria",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-GIL",
+      "category": "primary_source_metadata",
+      "title": "공유마당 윤동주 저작자 정보·길",
+      "urls": [
+        "https://gongu.copyright.or.kr/gongu/authr/authr/viewWrtrPage.do?authrSn=2145&menuNo=200186",
+        "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200025&wrtSn=9000742"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "공식 검색 색인의 저작자 사망연도1945·작품 서지. 상세 페이지 접근 제한, 파일 미다운로드.",
+      "design_use": "길 원작의 만료 판단과 원문 확보 후보.",
+      "limitations": "파일별 이용표시·실제 파일 검증 미완료.",
+      "application_status": "candidate-only",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-KWAK",
+      "category": "research_paper",
+      "title": "초등학교 국어 교과서 문학 통합의 두 가지 유형 — 1~4학년을 중심으로",
+      "authors": [
+        "곽춘옥"
+      ],
+      "year": 2014,
+      "journal": "청람어문교육",
+      "issue": "51",
+      "pages": "267–293",
+      "doi": null,
+      "urls": [
+        "https://oak.go.kr/central/journallist/journaldetail.do?article_seq=19646"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "OAK 서지·초록 및 과거 교과서 수록 작품을 열거한 관련 본문. 전문 정독 아님.",
+      "design_use": "만년샤쓰 과거4-2 수록을 현재6학년 수록과 구분.",
+      "limitations": "7차~2009 교육과정 교과서 논의. 최신 교과서 목록 아님. DOI 미확인.",
+      "application_status": "historical evidence only",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ]
+    },
+    {
+      "id": "LITSCOPE-20261115-BANG",
+      "category": "reference_work",
+      "title": "방정환 — 한국민족문화대백과사전",
+      "urls": [
+        "https://encykorea.aks.ac.kr/Article/E0021783"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "검색 결과에 표시된 공식 백과 사망연도1931 및 서지 개요.",
+      "design_use": "만년샤쓰 원작 저자의 사망연도 대조.",
+      "limitations": "이번 백과 항목 전문 정독 아님.",
+      "application_status": "rights research",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ]
+    },
+    {
+      "id": "GRADE6-NOH-2017",
+      "category": "research_paper",
+      "title": "초등 국어교과서 수록 아동극, 애니메이션, 희곡 제재의 교과서 수록 양상에 대한 비판적 고찰 — 2009개정 교육과정을 중심으로",
+      "authors": [
+        "노제운"
+      ],
+      "year": 2017,
+      "journal": "한국초등국어교육",
+      "issue": "62",
+      "pages": "5–36",
+      "doi": "10.22818/jeke.2017..62.5",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002220166"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·초록. 본문 미열람.",
+      "design_use": "학년 적합성 판단의 한계·원작 특성 보존과 서사 체험 설계 참고.",
+      "limitations": "6학년 적합성 실험이나 현재 앱 효과 근거가 아님.",
+      "application_status": "research-only; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "GRADE6-LEE-2009",
+      "category": "research_paper",
+      "title": "서사 체험에서 텍스트의 장르 조건 연구 — 방정환과 현덕의 작품을 중심으로",
+      "authors": [
+        "이인화"
+      ],
+      "year": 2009,
+      "journal": "국어교육연구",
+      "issue": "24",
+      "pages": "377–412",
+      "doi": "10.17313/jkorle.2009..24.377",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001404549"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_scope": "KCI 서지·초록. 본문 미열람.",
+      "design_use": "학년 적합성 판단의 한계·원작 특성 보존과 서사 체험 설계 참고.",
+      "limitations": "6학년 적합성 실험이나 현재 앱 효과 근거가 아님.",
+      "application_status": "research-only; no product changes",
+      "evidence_paths": [
+        "output/development/literary-scope-review-2026-11-15/report.md"
+      ],
+      "design_reference_history": [
+        {
+          "date": "2026-11-15",
+          "record": "output/references/독립형-문학학습-설계근거.md",
+          "scope": "교과서 비의존형 확장 설계의 참고 연결. 신규 독서·구현 완료·효과 입증을 뜻하지 않음.",
+          "status": "proposal"
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-TAKACS-2015",
+      "title": "Benefits and Pitfalls of Multimedia and Interactive Features in Technology-Enhanced Storybooks: A Meta-Analysis",
+      "authors": [
+        "Zsofia K. Takacs",
+        "Elise K. Swart",
+        "Adriana G. Bus"
+      ],
+      "year": 2015,
+      "journal": "Review of Educational Research",
+      "volume": "85",
+      "issue": "4",
+      "pages": "698-739",
+      "doi": "10.3102/0034654314566989",
+      "category": "research_paper",
+      "urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4647204/",
+        "https://doi.org/10.3102/0034654314566989"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "full_text_sections",
+      "read_scope": "AGY 보고: PMC4647204 전문 텍스트 중 초록, 방법/포함기준(lines 600-725), 이야기 이해·표현어휘·몰입 결과, 조절변수 분석, 인지부하/과제전환 논의(lines 1680-1985).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "대상 연령(3~10세)이 초등 6학년보다 어리고, 주요 요소가 핫스팟·사전·미니게임 등 디지털 동화 상호작용이어서 본 앱의 텍스트 기반 도덕·인물 판단 분기와 동일하지 않음.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/takacs2015_pmc.html.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text_sections",
+          "read_scope": "PMC4647204 전문 텍스트 중 초록, 방법/포함기준(lines 600-725), 이야기 이해·표현어휘·몰입 결과, 조절변수 분석, 인지부하/과제전환 논의(lines 1680-1985).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/takacs2015_pmc.html.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-DAY-2025",
+      "title": "Examining an Interactive E-Book With Branching Storylines for Teaching Comprehension Strategies and Vocabulary to Elementary Students",
+      "authors": [
+        "Stephanie L. Day",
+        "Jin Kyoung Hwang",
+        "Tracy Arner",
+        "Danielle S. McNamara",
+        "Carol M. Connor"
+      ],
+      "year": 2025,
+      "journal": "Journal of Computer Assisted Learning",
+      "volume": "41",
+      "issue": "2",
+      "pages": "e70023",
+      "doi": "10.1111/jcal.70023",
+      "category": "research_paper",
+      "urls": [
+        "https://arxiv.org/abs/2403.02496",
+        "https://doi.org/10.1111/jcal.70023"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "full_text_sections",
+      "read_scope": "AGY 보고: arXiv:2403.02496 원고 전문 중 서론, 방법, 참여자·설계, 결과, Table 1-3, 한계(lines 30-860).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "무통제 단일집단 설계여서 성숙/반복측정 효과를 배제할 수 없음. 초3~5 어휘/전략 중심이며 초6 문학수용·대면 역할극 비교가 아님.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/day2024_arxiv.pdf.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text_sections",
+          "read_scope": "arXiv:2403.02496 원고 전문 중 서론, 방법, 참여자·설계, 결과, Table 1-3, 한계(lines 30-860).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/day2024_arxiv.pdf.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-CLARK-2016",
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "authors": [
+        "Douglas B. Clark",
+        "Emily E. Tanner-Smith",
+        "Stephen S. Killingsworth"
+      ],
+      "year": 2016,
+      "journal": "Review of Educational Research",
+      "volume": "86",
+      "issue": "1",
+      "pages": "79-122",
+      "doi": "10.3102/0034654315582065",
+      "category": "research_paper",
+      "urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4748544/",
+        "https://doi.org/10.3102/0034654315582065"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "full_text_sections",
+      "read_scope": "AGY 보고: PMC4748544 전문 텍스트 중 초록, 선행 메타분석(Wouters 2013 포함) 개관, 방법/조절변수 정의(lines 600-770), 매체 비교 및 부가가치(value-added) 비교 결과, 디자인 조절변수 회귀표·논의(lines 1440-1870).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "대부분 STEM·외국어·역사/사회 교과이며 문학 수용·대면 역할극 직접 대조 비율은 극히 제한적임.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/clark2016_pmc.html.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text_sections",
+          "read_scope": "PMC4748544 전문 텍스트 중 초록, 선행 메타분석(Wouters 2013 포함) 개관, 방법/조절변수 정의(lines 600-770), 매체 비교 및 부가가치(value-added) 비교 결과, 디자인 조절변수 회귀표·논의(lines 1440-1870).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/clark2016_pmc.html.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-SAPOUNA-2010",
+      "title": "Virtual learning intervention to reduce bullying victimization in primary school: a controlled trial",
+      "authors": [
+        "Maria Sapouna",
+        "Dieter Wolke",
+        "Natalie Vannini",
+        "Scott Watson",
+        "Sarah Woods",
+        "Wolfgang Schneider",
+        "Sibylle Enz",
+        "Lynne Hall",
+        "Ana Paiva",
+        "Elisabeth André",
+        "Kerstin Dautenhahn",
+        "Ruth Aylett"
+      ],
+      "year": 2010,
+      "journal": "Journal of Child Psychology and Psychiatry",
+      "volume": "51",
+      "issue": "1",
+      "pages": "104-112",
+      "doi": "10.1111/j.1469-7610.2009.02137.x",
+      "category": "research_paper",
+      "urls": [
+        "https://uhra.herts.ac.uk/bitstream/handle/2299/5496/903766.pdf",
+        "https://doi.org/10.1111/j.1469-7610.2009.02137.x"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "full_text_sections",
+      "read_scope": "AGY 보고: UHRA 저자 최종본(preprint) 전문 중 초록, 개입 설계(FearNot! 조건부 확률·정서 상태 전이), 표본/절차(lines 90-550), Table 1-3(lines 681-880).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "초등 6학년보다 어린 연령, 사회정서(학교폭력) 주제이며 문학수용 연구가 아님. 교사 주도의 대면 역할극과 직접 비교하지 않음.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/sapouna2010.pdf.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text_sections",
+          "read_scope": "UHRA 저자 최종본(preprint) 전문 중 초록, 개입 설계(FearNot! 조건부 확률·정서 상태 전이), 표본/절차(lines 90-550), Table 1-3(lines 681-880).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/sapouna2010.pdf.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-HANITA-2024",
+      "title": "U.S. History through Young People's Eyes: A Randomized Controlled Trial of Mission US",
+      "authors": [
+        "Makoto Hanita",
+        "Graham Buhrman",
+        "Joy Kennedy",
+        "Jacqueline Zweig",
+        "Hai Lun Tan",
+        "Alice Kaiser",
+        "Kevin Waterman"
+      ],
+      "year": 2024,
+      "journal": "Society for Research on Educational Effectiveness (SREE 2024 Conference Paper; ERIC ED663632)",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": null,
+      "category": "research_paper",
+      "urls": [
+        "https://eric.ed.gov/?id=ED663632"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "structured_abstract_eric",
+      "read_scope": "AGY 보고: ERIC API(ED663632) 상세 구조화 초록 전부(배경, 연구질문, 표본, 처치/대조군, 측정도구, 신뢰도, 예비 Hedges' g 결과, 한계). 학회 전문 PDF 미확보(edc.org 403 / sree.org 미공개).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "동료심사 학술지 최종본이 아닌 2024년 SREE 학회 예비결과 초록이며, 공변량 보정 및 하위집단 분석은 진행 중으로 기술됨. 8~10학년 역사 교과 대상.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "structured_abstract_eric",
+          "read_scope": "ERIC API(ED663632) 상세 구조화 초록 전부(배경, 연구질문, 표본, 처치/대조군, 측정도구, 신뢰도, 예비 Hedges' g 결과, 한계). 학회 전문 PDF 미확보(edc.org 403 / sree.org 미공개).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-BACOS-2019",
+      "title": "Exploring Choice and Counterfactual Thinking in Interactive Narrative Games",
+      "authors": [
+        "Christian A. Bacos",
+        "Michael P. McCreery",
+        "P. G. Schrader",
+        "Desiree Head",
+        "Jordyn Fiorentini",
+        "Mackenzie Carroll"
+      ],
+      "year": 2019,
+      "journal": "Proceedings of the 2019 AERA Annual Meeting",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": "10.3102/1428781",
+      "category": "research_paper",
+      "urls": [
+        "https://par.nsf.gov/servlets/purl/10105375",
+        "https://doi.org/10.3102/1428781"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "full_text",
+      "read_scope": "AGY 보고: NSF PAR 공개 학회 논문 PDF 전문(lines 1-461).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "성인 대상 범죄/알리바이 추리 게임이며 문학 수용·대면 역할극 대조군 없음. 반복 측정 외 대조 조건 부재.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/aera_counterfactual_2019.pdf.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text",
+          "read_scope": "NSF PAR 공개 학회 논문 PDF 전문(lines 1-461).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/aera_counterfactual_2019.pdf.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-LIN-2025",
+      "title": "A Comparison of Virtual Classroom Simulation and Traditional Role-Play in Two Mathematics Teaching Methods Courses",
+      "authors": [
+        "Yung-Chi Lin"
+      ],
+      "year": 2025,
+      "journal": "International Journal of Science and Mathematics Education",
+      "volume": "23",
+      "issue": null,
+      "pages": "1599-1627",
+      "doi": "10.1007/s10763-024-10527-6",
+      "category": "research_paper",
+      "urls": [
+        "https://eric.ed.gov/?id=EJ1492962",
+        "https://doi.org/10.1007/s10763-024-10527-6"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_only",
+      "read_scope": "AGY 보고: Springer 출판사 공개 초록·참고문헌 일부(lin2025_oa.html.txt) 및 ERIC EJ1492962 초록. 본문 PDF 유료벽으로 미열람.",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "예비 수학교사 대상이며 초록만 열람하여 측정도구·효과크기·p값·세부 질적 코딩을 확인하지 못함.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/lin2025_oa.html.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_only",
+          "read_scope": "Springer 출판사 공개 초록·참고문헌 일부(lin2025_oa.html.txt) 및 ERIC EJ1492962 초록. 본문 PDF 유료벽으로 미열람.",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/lin2025_oa.html.txt",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-FESEL-2018",
+      "title": "Individual Variation in Children's Reading Comprehension across Digital Text Types",
+      "authors": [
+        "Sabine S. Fesel",
+        "Eliane Segers",
+        "Ludo Verhoeven"
+      ],
+      "year": 2018,
+      "journal": "Journal of Research in Reading",
+      "volume": "41",
+      "issue": "1",
+      "pages": "106-121",
+      "doi": "10.1111/1467-9817.12098",
+      "category": "research_paper",
+      "urls": [
+        "https://eric.ed.gov/?id=EJ1165947",
+        "https://doi.org/10.1111/1467-9817.12098"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_only",
+      "read_scope": "AGY 보고: Crossref/OpenAlex/ERIC EJ1165947 초록만 열람. Wiley pdfdirect 및 RU 저장소 모두 HTTP 403으로 전문 PDF 미확보.",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "초록만 열람하여 텍스트 장르(설명문/서사 여부), 세부 상호작용 방식, 통계치를 확인하지 못함. 문학 수용·대면 역할극 비교 아님.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_only",
+          "read_scope": "Crossref/OpenAlex/ERIC EJ1165947 초록만 열람. Wiley pdfdirect 및 RU 저장소 모두 HTTP 403으로 전문 PDF 미확보.",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-LEE-2015",
+      "title": "The Effect of Drama-Based Pedagogy on PreK–16 Outcomes: A Meta-Analysis of Research from 1985 to 2012",
+      "authors": [
+        "Bridget Kiger Lee",
+        "Erika A. Patall",
+        "Stephanie W. Cawthon",
+        "Rebecca R. Steingut"
+      ],
+      "year": 2015,
+      "journal": "Review of Educational Research",
+      "volume": "85",
+      "issue": "1",
+      "pages": "3-49",
+      "doi": "10.3102/0034654314540477",
+      "category": "research_paper",
+      "urls": [
+        "https://eric.ed.gov/?id=EJ1052099",
+        "https://doi.org/10.3102/0034654314540477"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_only",
+      "read_scope": "AGY 보고: Crossref/OpenAlex/ERIC EJ1052099 초록만 열람(SAGE 비OA로 전문 미확보).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "원문/초록 범위와 main-decision.md의 일반화 제한을 따른다.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_only",
+          "read_scope": "Crossref/OpenAlex/ERIC EJ1052099 초록만 열람(SAGE 비OA로 전문 미확보).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-FURENES-2021",
+      "title": "A Comparison of Children's Reading on Paper Versus Screen: A Meta-Analysis",
+      "authors": [
+        "May Irene Furenes",
+        "Natalia Kucirkova",
+        "Adriana G. Bus"
+      ],
+      "year": 2021,
+      "journal": "Review of Educational Research",
+      "volume": "91",
+      "issue": "4",
+      "pages": "483-517",
+      "doi": "10.3102/0034654321998074",
+      "category": "research_paper",
+      "urls": [
+        "https://doi.org/10.3102/0034654321998074"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_only",
+      "read_scope": "AGY 보고: Crossref/OpenAlex 초록만 열람(SAGE·ORO 403, hdl.handle.net/11250/3051332 JS 렌더링 필요로 전문 미확보).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "원문/초록 범위와 main-decision.md의 일반화 제한을 따른다.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_only",
+          "read_scope": "Crossref/OpenAlex 초록만 열람(SAGE·ORO 403, hdl.handle.net/11250/3051332 JS 렌더링 필요로 전문 미확보).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-WOUTERS-2013",
+      "title": "A meta-analysis of the cognitive and motivational effects of serious games",
+      "authors": [
+        "Pieter Wouters",
+        "Christof van Nimwegen",
+        "Herre van Oostendorp",
+        "Erik D. van der Spek"
+      ],
+      "year": 2013,
+      "journal": "Journal of Educational Psychology",
+      "volume": "105",
+      "issue": "2",
+      "pages": "249-265",
+      "doi": "10.1037/a0031311",
+      "category": "research_paper",
+      "urls": [
+        "https://doi.org/10.1037/a0031311"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_plus_secondary_summary",
+      "read_scope": "AGY 보고: OpenAlex 초록(batch2_summary.txt) 및 Clark et al.(2016) 본문 내 요약(lines 625-631). 원문 PDF 비OA로 미열람.",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "원문/초록 범위와 main-decision.md의 일반화 제한을 따른다.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/clark2016_pmc.html.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_plus_secondary_summary",
+          "read_scope": "OpenAlex 초록(batch2_summary.txt) 및 Clark et al.(2016) 본문 내 요약(lines 625-631). 원문 PDF 비OA로 미열람.",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/clark2016_pmc.html.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-ROTH-2026",
+      "title": "Stories and systems: educational interactive storytelling to foster media literacy and systemic thinking",
+      "authors": [
+        "Christian Roth",
+        "Rahmin Bender-Salazar",
+        "Breanne Pitt"
+      ],
+      "year": 2026,
+      "journal": "Pedagogy, Culture & Society",
+      "volume": "34",
+      "issue": "5",
+      "pages": "1259-1282",
+      "doi": "10.1080/14681366.2026.2678550",
+      "category": "research_paper",
+      "urls": [
+        "https://arxiv.org/abs/2508.11059",
+        "https://doi.org/10.1080/14681366.2026.2678550"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "full_text_sections",
+      "read_scope": "AGY 보고: arXiv:2508.11059 전문 중 CLASS 프레임워크, 4인 역할 시뮬레이션 사례(Bezmarisk), 교실 시간/디브리핑 한계 논의(lines 1-60, 500-860).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "원문/초록 범위와 main-decision.md의 일반화 제한을 따른다.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/arxiv2508_11059.pdf.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "full_text_sections",
+          "read_scope": "arXiv:2508.11059 전문 중 CLASS 프레임워크, 4인 역할 시뮬레이션 사례(Bezmarisk), 교실 시간/디브리핑 한계 논의(lines 1-60, 500-860).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/arxiv2508_11059.pdf.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-LEAVITT-2011",
+      "title": "Story Spoilers Don't Spoil Stories",
+      "authors": [
+        "Jonathan D. Leavitt",
+        "Nicholas J. S. Christenfeld"
+      ],
+      "year": 2011,
+      "journal": "Psychological Science",
+      "volume": "22",
+      "issue": "9",
+      "pages": "1152-1154",
+      "doi": "10.1177/0956797611417007",
+      "category": "research_paper",
+      "urls": [
+        "https://doi.org/10.1177/0956797611417007"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_only",
+      "read_scope": "AGY 보고: OpenAlex/PubMed 초록·서지(PMID 21841150)만 열람. SAGE 비OA로 실험 세부 수치 미열람.",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "원문/초록 범위와 main-decision.md의 일반화 제한을 따른다.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_only",
+          "read_scope": "OpenAlex/PubMed 초록·서지(PMID 21841150)만 열람. SAGE 비OA로 실험 세부 수치 미열람.",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-JOHNSON-2015",
+      "title": "Spoiler Alert: Consequences of Narrative Spoilers for Dimensions of Enjoyment, Appreciation, and Transportation",
+      "authors": [
+        "Benjamin K. Johnson",
+        "Judith E. Rosenbaum"
+      ],
+      "year": 2015,
+      "journal": "Communication Research",
+      "volume": "42",
+      "issue": "8",
+      "pages": "1068-1088",
+      "doi": "10.1177/0093650214564051",
+      "category": "research_paper",
+      "urls": [
+        "https://doi.org/10.1177/0093650214564051"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_only",
+      "read_scope": "AGY 보고: Crossref/OpenAlex 초록만 열람(SAGE 비OA).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "원문/초록 범위와 main-decision.md의 일반화 제한을 따른다.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_only",
+          "read_scope": "Crossref/OpenAlex 초록만 열람(SAGE 비OA).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGY-DAR-LEVINE-2016",
+      "title": "The Effect of Spoilers on the Enjoyment of Short Stories",
+      "authors": [
+        "William H. Levine",
+        "Michelle Betzner",
+        "Kevin S. Autry"
+      ],
+      "year": 2016,
+      "journal": "Discourse Processes",
+      "volume": "53",
+      "issue": "7",
+      "pages": "513-531",
+      "doi": "10.1080/0163853X.2016.1141350",
+      "category": "research_paper",
+      "urls": [
+        "https://doi.org/10.1080/0163853X.2016.1141350"
+      ],
+      "accessed_on": "2026-11-15",
+      "read_level": "abstract_only",
+      "read_scope": "AGY 보고: OpenAlex 초록만 열람(Taylor & Francis 403).",
+      "application_status": "research candidate; main interpretation restrictions recorded; not implemented or efficacy proven",
+      "limitations": "원문/초록 범위와 main-decision.md의 일반화 제한을 따른다.",
+      "design_use": "B 실제 대목 첫 읽기 / C 조건·선택 비교 / D 구두 토의 재료 / E 해석 근거 연결의 후보. 논문 결과와 설계 추론을 구별한다.",
+      "evidence_paths": [
+        "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+        "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+        "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt",
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-15",
+          "investigator": "AGY Gemini 4 Hydrogen High",
+          "read_level": "abstract_only",
+          "read_scope": "OpenAlex 초록만 열람(Taylor & Francis 403).",
+          "status": "research received; interpretation qualified by main-decision.md; not evidence of product efficacy",
+          "evidence_paths": [
+            "output/development/digital-affordance-research-2026-11-15/agy/sources.json",
+            "output/development/digital-affordance-research-2026-11-15/agy/report.md",
+            "output/development/digital-affordance-research-2026-11-15/main-decision.md",
+            "output/development/digital-affordance-research-2026-11-15/agy/evidence/batch2_summary.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEACHER-FEEDBACK-FORMS-20261115",
+      "category": "technical_reference",
+      "title": "modern-web-guidance: forms",
+      "organization": "modern-web-guidance CLI",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "search submit form feedback 후 forms 가이드 417행 전체 열람. 원 WHATWG/W3C 문서 신규 열람 아님.",
+      "design_use": "교사 피드백 native form·label·name·textarea, 명시 POST, 서버 검증·권한 검사, 입력 초안과 재전송 요청 구분, 한글 조합 중 폼 갱신 지연.",
+      "application_status": "로컬 구현 및 메인 자체 검증. 외부 검수 미실시.",
+      "limitations": "기술 가이드이며 문학수용성 향상·학생 효과의 근거가 아님.",
+      "evidence_paths": [
+        "output/development/lesson-feedback-2026-11-15/forms-guide.md",
+        "output/development/lesson-feedback-2026-11-15/report.md"
+      ]
+    },
+    {
+      "id": "READING-ROUTE-HTML-20261115",
+      "category": "technical_guidance",
+      "title": "Modern Web Guidance — HTML",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "npx search accessible disclosure links 후 retrieve html 431행 전편 열람. 원 WHATWG 문서를 새로 연 것은 아님.",
+      "design_use": "details/summary와 native 링크로 선택적 이어 읽기·새 탭 자료 확인.",
+      "limitations": "UI 구현 지침이며 학생 학습 효과 근거 아님.",
+      "application_status": "로컬 구현·자체 검사",
+      "evidence_paths": [
+        "output/development/reading-route-2026-11-15/report.md",
+        "output/development/reading-route-2026-11-15/html-guide.md"
+      ]
+    },
+    {
+      "id": "SOLO-CLASS-INTEGRATION-20261115",
+      "category": "technical_guidance",
+      "title": "혼자 하기와 모둠 수업 연결 · Modern Web Guidance forms",
+      "urls": [],
+      "accessed_on": "2026-11-15",
+      "read_scope": "npx search accessible form submission 후 retrieve forms 417행 전편. 기존 4차시 설계와 디지털 활용 연구 적용 판단 D/E 재참조. 새 논문 열람 없음.",
+      "design_use": "내 기록 읽기 전용 회상, 실제 첫/재선택 병치, 명시 제출, native fieldset/legend, 터치 영역과 고정 닫기.",
+      "limitations": "구현 지침이며 학생 효과 근거 아님. Chrome 모의 화면과 실제 수업 관찰 구분.",
+      "application_status": "로컬 구현·메인 자체 검증",
+      "evidence_paths": [
+        "output/development/solo-class-integration-2026-11-15/report.md",
+        "output/development/solo-class-integration-2026-11-15/forms-guide.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md"
+      ]
     }
   ],
   "archived_catalogs": [
@@ -12044,6 +15220,17 @@
         "output/development/solo-ux-clarity-2026-11-11/journeys.json"
       ],
       "limitations": "실제 학생 관찰 아님. 전체 싱글플레이 흐름 검사 아님."
+    },
+    {
+      "date": "2026-11-13",
+      "title": "세 밤 글과 행동 구분·반응형 입력 폼",
+      "evidence_path": "output/development/completion-2026-11-13/main-response.md",
+      "status": "로컬 구현·Cursor 실행 재확인 대기",
+      "sources": [
+        "modern-web-guidance forms",
+        "modern-web-guidance responsive-design"
+      ],
+      "scope": "CLI retrieve 전문 열람; 교육효과 근거 아님"
     }
   ],
   "exclusions": [
@@ -12052,7 +15239,7 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-11-12",
+  "updated_at": "2026-11-15",
   "implementation_records": [
     {
       "phase": 29,
@@ -12594,6 +15781,59 @@
       "title": "통합 개편안 발문·역할 진입·정적 캐시",
       "evidence_path": "output/development/literary-refinement-2026-11-12/source-check.md",
       "status": "구현 및 검증 중; 실제 문학 검수 대기"
+    },
+    {
+      "id": "UI-PRINCE-FIRST-REQUEST-PROTOTYPE-20261114",
+      "date": "2026-11-14",
+      "title": "행복한 왕자 첫 부탁 시선 전환·전달 상태 표시 시제품",
+      "source_ids": [
+        "GAM-AGENCY-RECONSIDERED-2009",
+        "GAM-COMMITMENT-MEANING-PDF-20261114"
+      ],
+      "status": "로컬 시제품·메인 기능검사; 실제 Cursor/Opus 검수 대기",
+      "evidence_paths": [
+        "output/development/immersion-reassessment-2026-11-14/first-request/implementation.md",
+        "output/development/immersion-reassessment-2026-11-14/first-request/implementation-evidence.json"
+      ],
+      "limitations": "초등학생 몰입/문학수용성 효과 미측정. 기존 상태의 표시 개선이며 원작 대목/분기 엔진/저장 판본 새 작성 아님. 창문/칼자루 전용 삽화 미해결."
+    },
+    {
+      "id": "ALL-WORK-FIRST-READING-20261115",
+      "date": "2026-11-15",
+      "title": "5작품 11역할의 첫 읽기·처음 생각·동일 출발 비교 연결",
+      "evidence_paths": [
+        "output/development/all-work-learning-2026-11-15/source-selection.md",
+        "output/development/all-work-learning-2026-11-15/selection-mapping.json",
+        "output/development/all-work-learning-2026-11-15/report.md"
+      ],
+      "status": "로컬 구현·자체 검증. 신규 논문 서지 없음.",
+      "limitations": "기존 원문 대목을 재사용했다. 이번에 5작품 원전을 모두 다시 완독하지 않음. 4차시 전체 구현 및 초6 문학수용성 효과 검증 아님."
+    },
+    {
+      "id": "SOLO-CLASS-CONNECTION-20261115",
+      "date": "2026-11-15",
+      "title": "5작품 개인 생각 선택·수업 제출 연결",
+      "status": "로컬 구현·메인 검증, 학습효과 미측정",
+      "read_scope": "기존 디지털 활용 연구 적용 판단 재참조. Modern Web Guidance dialog 220행 전문 열람. 새 논문 없음.",
+      "application": "학생이 한 글을 골라 확인 후 수업 초안 뒤에 추가. native dialog/showModal, 명시 제출 전 비전송.",
+      "limitations": "화면 확인·자동화는 Chrome 모의 환경. 과거 선택 경로의 서버 인증이나 역할극 대비 효과를 주장하지 않음.",
+      "evidence_paths": [
+        "output/development/solo-class-connection-2026-11-15/dialog-guide.md",
+        "output/development/solo-class-connection-2026-11-15/report.md"
+      ]
+    },
+    {
+      "id": "LESSON-FEEDBACK-20261115",
+      "date": "2026-11-15",
+      "title": "5작품 4차시 운영 안내와 제출본별 교사 피드백",
+      "status": "로컬 구현·메인 검증; 학습효과 미측정",
+      "read_scope": "기존 4차시 계획과 digital-affordance-research/main-decision의 D/E 설계 재사용. 새 논문 열람 없음. 기술 forms 가이드 전문 열람.",
+      "application": "혼자 생각→모둠 대화→원작 근거→교사 의견→학생 재제출 연결. 학생 본인 공개, 제출본 revision 연결, 명시 전송, 재전송 중복 방지, 삭제·기존 보관기한 적용.",
+      "limitations": "4차시 안내는 교사의 운영안이며 자동 차시 진행·실제 160분 분량 또는 교육적 효과를 검증한 것이 아님. 작품 고유 표현 활동과 전체 읽기 경로 점검은 별도 남음.",
+      "evidence_paths": [
+        "output/development/lesson-feedback-2026-11-15/report.md",
+        "output/development/digital-affordance-research-2026-11-15/main-decision.md"
+      ]
     }
   ]
 }
