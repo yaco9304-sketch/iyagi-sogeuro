@@ -1,0 +1,1393 @@
+{
+  "date": "2026-11-16",
+  "commit": "557ac981df0a63a337f7d288d9ff9ef767e41f88",
+  "deploymentId": "dpl_6YafaHzjzQ3CK2jB7cEUyYWyDTFh",
+  "target": "production",
+  "state": "READY",
+  "url": "https://iyagi-sogeuro.vercel.app",
+  "immutableUrl": "https://iyagi-sogeuro-dl5414blr-yaco9304-1355s-projects.vercel.app",
+  "verifiedBy": "vercel inspect --wait; Ready and production aliases confirmed",
+  "applicationFileBytesMatchCommit": true,
+  "stagedFileCount": 275,
+  "totalBytes": 154134183,
+  "unitTests": {
+    "passed": 682,
+    "log": "../role-learning-priorities-2026-11-15/p5-final-unit-tests.log",
+    "run": "before commit; final tested sources unchanged"
+  },
+  "applicationFiles": [
+    {
+      "path": ".vercelignore",
+      "bytes": 107,
+      "sha256": "541255830f804313812edf49bc536676bcaca198a4187022506da9c0144a2c57"
+    },
+    {
+      "path": "api/index.js",
+      "bytes": 91,
+      "sha256": "921dd8e2714263e667e3bb11d74125ae6f8cf0b9d1436e8ed4e9fe4893103386"
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 6881,
+      "sha256": "fdac0a71d501135c1325527615df7c64e5cba830eb806e425e62f301435bd302"
+    },
+    {
+      "path": "dist/asset-credits-data.js",
+      "bytes": 6289,
+      "sha256": "8c208b8dfc94d562760a48e8ba4fe07b45f361863f110a9ff42bb7cf4a16cced"
+    },
+    {
+      "path": "dist/asset-credits.js",
+      "bytes": 1916,
+      "sha256": "967c39ecf535690a913db9def23008c09676a2671539e1fd1ab61eab8b33c38d"
+    },
+    {
+      "path": "dist/assets/book.svg",
+      "bytes": 284,
+      "sha256": "d3be88791187627ce255ee4cc0854324d6a0f09a1ab586a4e07b529d838c79f9"
+    },
+    {
+      "path": "dist/assets/fonts/OFL.txt",
+      "bytes": 4397,
+      "sha256": "49a57cc769fa9affd6eefb9070a61e3d3f6b757c97cafb15848bc6d1c81acc78"
+    },
+    {
+      "path": "dist/assets/fonts/hahmlet/Hahmlet[wght].ttf",
+      "bytes": 3559144,
+      "sha256": "892bffe530255770a7435226154a02f519055ff6bedf64254f37f21d15a59279"
+    },
+    {
+      "path": "dist/assets/fonts/hahmlet/OFL.txt",
+      "bytes": 4477,
+      "sha256": "ddadb10d28a303e3ef3b1f7ec55d3027903b9ec566d2f87d3ee03f3c87c91711"
+    },
+    {
+      "path": "dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.ttf",
+      "bytes": 3074720,
+      "sha256": "bc9ed8e60d93fe6db054b8fb988481b625f2eef8cb2317ad0e9834681b8fe3f3"
+    },
+    {
+      "path": "dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+      "bytes": 3058408,
+      "sha256": "7ed9e8653a8ed04285d51dc343ffea6eb3d9c73afc27383ea8929ee4ffd03205"
+    },
+    {
+      "path": "dist/assets/fonts/nanummyeongjo/OFL.txt",
+      "bytes": 4497,
+      "sha256": "8eb1c1019fe7fe6d0b6e7d7bbbba1d9cbdd969d8c5f26455708f6cfb8a77284c"
+    },
+    {
+      "path": "dist/assets/fonts/title.woff2",
+      "bytes": 28716,
+      "sha256": "091b0bcf6bc89a3e905b20d25fa701a96bd0d7bc8fd32e4117094e141142e1a2"
+    },
+    {
+      "path": "dist/assets/landing-bg-poster.jpg",
+      "bytes": 412159,
+      "sha256": "14504309907f088571edea3e795a284a1920fcf36784c7b1a73e98618811997a"
+    },
+    {
+      "path": "dist/assets/landing-bg.mp4",
+      "bytes": 2463938,
+      "sha256": "765e7f576550295814bc29a70b9ec8cb40ab3955b9e63f5935b361fd0c4f7d26"
+    },
+    {
+      "path": "dist/assets/landing-bg.webm",
+      "bytes": 2413409,
+      "sha256": "3a9e13fadcc73cc1c20faa78ab4f6d66f979b05e5d7381a072f2b5255d2fedac"
+    },
+    {
+      "path": "dist/assets/music/emperor-minuet.mp3",
+      "bytes": 1401318,
+      "sha256": "964cc4d098e912685364a9fb3777a399acd4a0d613a6beae98106a704bc4af22"
+    },
+    {
+      "path": "dist/assets/music/gildong-sangryeongsan.mp3",
+      "bytes": 1669654,
+      "sha256": "60c8de219c7c776e1629c41f82c12f2b09737c04f40c23c4b1cda04a58ed1f5a"
+    },
+    {
+      "path": "dist/assets/music/growing-up.mp3",
+      "bytes": 4611322,
+      "sha256": "3e2ae6d6eaf813d2a1fcc48c461a9287f4bf23b25af73429425e219a7ea19dd7"
+    },
+    {
+      "path": "dist/assets/music/helios.mp3",
+      "bytes": 14327825,
+      "sha256": "43f7396f067cf3f2c9a5c6822ef5de800121140cdde91576e6dfc5562ea34b63"
+    },
+    {
+      "path": "dist/assets/music/prince-gymnopedie.mp3",
+      "bytes": 2994743,
+      "sha256": "fb0494cc1fc6530e3d16dd93985ed608028027bd08359d3569e621ca04548853"
+    },
+    {
+      "path": "dist/assets/music/shirt-gu-arirang.mp3",
+      "bytes": 1565582,
+      "sha256": "ffeb539f204e1f7976e52d9d43c5bf0eefb9550c3c6ecbb90e3f6047613c570b"
+    },
+    {
+      "path": "dist/assets/music/solstice.mp3",
+      "bytes": 7568391,
+      "sha256": "2a8ec70a5d907d1381b468a9b8fe566a810fcfa08a0d86f9773c0567baee4094"
+    },
+    {
+      "path": "dist/assets/music/tokki-gugak-72.mp3",
+      "bytes": 969572,
+      "sha256": "51d6b5ade5e74168f7a489b13939511716d24ef31058d8fc96920846731c0828"
+    },
+    {
+      "path": "dist/assets/paper/book-paper.svg",
+      "bytes": 331,
+      "sha256": "52a26a1dcdd95f8d3f666c03ee0ff90a4e4ebed1957486d55bdd54a7d16a7c37"
+    },
+    {
+      "path": "dist/assets/paper/hanji.svg",
+      "bytes": 934,
+      "sha256": "b49e90d4e7130d4276dff109bad0d8df2c77426b2b06ace70f3385e269754439"
+    },
+    {
+      "path": "dist/assets/paper/parchment.svg",
+      "bytes": 585,
+      "sha256": "2dd12ff04ba89265091802956c6ef6a5a716139e09046e070984feba469f9408"
+    },
+    {
+      "path": "dist/assets/portraits/brother.jpg",
+      "bytes": 114401,
+      "sha256": "7e0569b42781b8509fd487f289502db53a931fb3f8659689e31aa4731b0fe87f"
+    },
+    {
+      "path": "dist/assets/portraits/emperor-child-v1.webp",
+      "bytes": 197724,
+      "sha256": "e01797fe3a1a847fa696367d4c358d83a8b684b1fff97ffbc124442323c6d3d0"
+    },
+    {
+      "path": "dist/assets/portraits/emperor-king-v1.webp",
+      "bytes": 241952,
+      "sha256": "d25e085846029a34f725e8e66d17df476b61e94f43dd6a4ab601493d40461315"
+    },
+    {
+      "path": "dist/assets/portraits/emperor-minister-v2.webp",
+      "bytes": 173788,
+      "sha256": "f19388ea47c4b83305d2e56e70a506138b8c4b0eafd5b17c6386adb85c6ea743"
+    },
+    {
+      "path": "dist/assets/portraits/emperor-parent-v2.webp",
+      "bytes": 171362,
+      "sha256": "1f446242392253895490b4181d9c77087a186da217b24a0b457e700b8c58d8bf"
+    },
+    {
+      "path": "dist/assets/portraits/father-scholar-v2.webp",
+      "bytes": 125980,
+      "sha256": "41bc069a1a4b32478dd55f25950e24103dfcb04525b647f719b636606c30e1f8"
+    },
+    {
+      "path": "dist/assets/portraits/father.jpg",
+      "bytes": 108981,
+      "sha256": "c9e397940e6affd6f9f48c84b741ca334ab81fec028fd5f44151293d5c88d610"
+    },
+    {
+      "path": "dist/assets/portraits/gildong.jpg",
+      "bytes": 104923,
+      "sha256": "c394c93e04575828ddf17124249f682318b130b79a556e52ba9778932265a304"
+    },
+    {
+      "path": "dist/assets/portraits/king.jpg",
+      "bytes": 453081,
+      "sha256": "c8cedac6db1aaec424beb385730e1a8b1615da0ccc11dbbbb27ffeb8ae4f6f10"
+    },
+    {
+      "path": "dist/assets/portraits/minister.jpg",
+      "bytes": 153841,
+      "sha256": "27da0d1ef1b2879772a94025d68b7c0076f3cf95d256fd751aae1b42709e0d67"
+    },
+    {
+      "path": "dist/assets/portraits/mother.jpg",
+      "bytes": 99136,
+      "sha256": "3823ab37583da98f1eda4941d5b8c96593b47aa817b5e8b9b774aceb642fd61a"
+    },
+    {
+      "path": "dist/assets/portraits/prince-mayor-v1.webp",
+      "bytes": 217254,
+      "sha256": "14fe3849bab07d2e5df7ab7ac28c1539b8a30ba314bfd8ec4f6deeb812b67bf3"
+    },
+    {
+      "path": "dist/assets/portraits/prince-mother-v1.webp",
+      "bytes": 199538,
+      "sha256": "656d8ed1e4447bc10eab89ec9600658fc8fafaa973ef5cbe298d1e4ec8e4f6fb"
+    },
+    {
+      "path": "dist/assets/portraits/prince-statue-v1.webp",
+      "bytes": 244800,
+      "sha256": "b8d0e44c28209073fdcd1855873621d5245db429da0dcb397ff03898246d79ac"
+    },
+    {
+      "path": "dist/assets/portraits/prince-swallow-v1.webp",
+      "bytes": 123042,
+      "sha256": "cf3020208f3c4533876bd392ddb7a77c4cc4f12caace4a638b310402aedde074"
+    },
+    {
+      "path": "dist/assets/portraits/rabbit.jpg",
+      "bytes": 80076,
+      "sha256": "b8d069bc31fb08511f22d1ddeeb64f532c69c32d408f423c8d5561157dcce4d3"
+    },
+    {
+      "path": "dist/assets/portraits/shirt-changnam-v1.webp",
+      "bytes": 189622,
+      "sha256": "1ab88b9e31a9451a0b9662aae5500d55014f4cba72a32bf6b18d926e25d94b9e"
+    },
+    {
+      "path": "dist/assets/portraits/shirt-friend-v1.webp",
+      "bytes": 160150,
+      "sha256": "1c51ce11dfb53f8d7ec75097243e87cf29f36265f1d07c1b745dc155cf657571"
+    },
+    {
+      "path": "dist/assets/portraits/shirt-mother-v1.webp",
+      "bytes": 151828,
+      "sha256": "fc58860a0903b6a40a9b3c2362cd1253880b1192f5bf910d53635c4def04d89c"
+    },
+    {
+      "path": "dist/assets/portraits/shirt-teacher-v1.webp",
+      "bytes": 158626,
+      "sha256": "79aa8fb343f8682b1f2cb332ae7f1c99f2fcd9f61d87c1ffffb162d10568aaf4"
+    },
+    {
+      "path": "dist/assets/portraits/turtle.jpg",
+      "bytes": 120850,
+      "sha256": "59bfaf542406f30b81311f8b6499d43f2256f79a87d34b832fc6ed2c60a6af70"
+    },
+    {
+      "path": "dist/assets/pov/chamber-v1.webp",
+      "bytes": 446634,
+      "sha256": "3b5b6ad3da7973c876d8bbeac01af7465dd6902f04dc2f044ab2d66487fe0f28"
+    },
+    {
+      "path": "dist/assets/pov/court-immersive-v4.webp",
+      "bytes": 497138,
+      "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+    },
+    {
+      "path": "dist/assets/pov/foyer-immersive-v3.webp",
+      "bytes": 342968,
+      "sha256": "de649cb340aeafec69be962c57eb3d86b83f2dbb03a7e926f26186554a2cd733"
+    },
+    {
+      "path": "dist/assets/pov/foyer-v1.webp",
+      "bytes": 316878,
+      "sha256": "a2302294dafc21eeef3409960952bdd6c0aa66a923c72d0e0d8bb6c79289e152"
+    },
+    {
+      "path": "dist/assets/pov/king-v1.webp",
+      "bytes": 351806,
+      "sha256": "a3d72615770af17204661d9abb74beaa900c96d29ab0e0f09ff6f1f8ef16df97"
+    },
+    {
+      "path": "dist/assets/pov/turtle-v1.webp",
+      "bytes": 280666,
+      "sha256": "f7b6a560b84ce080bd48494266c9cebd85c394cbcd899bafe92328e4a2f26c7d"
+    },
+    {
+      "path": "dist/assets/reading/prince-distant-window-v2.webp",
+      "bytes": 197408,
+      "sha256": "2dad19d02c9b2ed05f5f1b29d97c6cdaa47d8010a95b6f21ecdc6fcce75af44c"
+    },
+    {
+      "path": "dist/assets/reading/prince-pov-v1.webp",
+      "bytes": 358498,
+      "sha256": "12915f8200f3944cd89675594ed2dfd8bd69daa24f293abf2a467564222186b7"
+    },
+    {
+      "path": "dist/assets/reading/prince-pov-v2.webp",
+      "bytes": 234042,
+      "sha256": "7337b29bb545b35a1e5a2757e06c389f5e28db527a8aa019d12955f0b03a0773"
+    },
+    {
+      "path": "dist/assets/reading/seamstress-interior-flow-v1.webp",
+      "bytes": 232822,
+      "sha256": "6e097c82936ef8e7e49b1bdf1ab05cf90ff6a15ab3f08930dcf531e7eb830452"
+    },
+    {
+      "path": "dist/assets/reading/seamstress-room-v1.webp",
+      "bytes": 379578,
+      "sha256": "fbf2a277629bcd1c4f22eedfc0342357a8c2569c167582a660a51ac27ee226e9"
+    },
+    {
+      "path": "dist/assets/reading/tokki-court-v1.webp",
+      "bytes": 442674,
+      "sha256": "025844de335f51cdf29a7eb2f8ed621bc9d1dc8dc77f9abf2775001892ac57fd"
+    },
+    {
+      "path": "dist/assets/reading/tokki-departure-v1.webp",
+      "bytes": 368188,
+      "sha256": "3e518f73d1b2b69239e952b9ccf37e2b690c72379c227eb36b27fa8d4228808e"
+    },
+    {
+      "path": "dist/assets/reading/tokki-foyer-v1.webp",
+      "bytes": 455818,
+      "sha256": "dac96946c8efc3520639236c8738b8e307759962601341f03091cdc4cffd3146"
+    },
+    {
+      "path": "dist/assets/reading/tokki-king-ill-v1.webp",
+      "bytes": 437802,
+      "sha256": "84e55e7f50358574e2d8358a0349573fe4213264c325f4bfd64eedc803f01105"
+    },
+    {
+      "path": "dist/assets/reading/tokki-rabbit-ride-v2.webp",
+      "bytes": 404592,
+      "sha256": "e873cafd2a86c487b718dd05296be1263a18c470c4e261620d3b11dc652542df"
+    },
+    {
+      "path": "dist/assets/reading/tokki-shore-separation-v1.webp",
+      "bytes": 412036,
+      "sha256": "13c3664d6b1794156ec5e601d423cec3186a97fd2bae41d70770df84b9990701"
+    },
+    {
+      "path": "dist/assets/reading/tokki-shore-v1.webp",
+      "bytes": 422114,
+      "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+    },
+    {
+      "path": "dist/assets/reading/tokki-turtle-departs-v2.webp",
+      "bytes": 245562,
+      "sha256": "e39c86bc02b9ec337b7e463c5a859df9a6d623854ee28c9beb22288ccdb2d760"
+    },
+    {
+      "path": "dist/assets/scene-portrait.png",
+      "bytes": 3366433,
+      "sha256": "90c6183aea28b29f309c4816ef61f816ae0ea4f906d952fe771150b78afcc037"
+    },
+    {
+      "path": "dist/assets/scenes/S01.webp",
+      "bytes": 205426,
+      "sha256": "284fdc59b3fc23aa377310b61093d82001c4e58ba4fdec7dba4cd3781154ec20"
+    },
+    {
+      "path": "dist/assets/scenes/S02.webp",
+      "bytes": 210348,
+      "sha256": "f5f70e2169646f4c7d7e2d4217b4e9b3b5779178b7cca3fc8104e173ac1671dc"
+    },
+    {
+      "path": "dist/assets/scenes/S03.webp",
+      "bytes": 112692,
+      "sha256": "b15ff49914f930964e411d2b2fe64d63c41b6962c7ee675e4d4b6db9005250d7"
+    },
+    {
+      "path": "dist/assets/scenes/S04.webp",
+      "bytes": 207546,
+      "sha256": "60e72be5a665881b5d436d673da7958343d88ceb8a72354a3aed673736286575"
+    },
+    {
+      "path": "dist/assets/scenes/S05.webp",
+      "bytes": 125696,
+      "sha256": "07a6d6b1dbae63b94d3cad7e86ee0bb5bd95d71c332c37dd844192eb0cdb146a"
+    },
+    {
+      "path": "dist/assets/scenes/S06.webp",
+      "bytes": 202470,
+      "sha256": "a78fbfdd87757d0f2b3983909a6287cbf726ba119f6226e483b6091ed1d3efb8"
+    },
+    {
+      "path": "dist/assets/scenes/S07.webp",
+      "bytes": 137176,
+      "sha256": "9fd710cdb99e813747fcf379af83aef549e72596258844321e29e1db03ca331c"
+    },
+    {
+      "path": "dist/assets/scenes/S08.webp",
+      "bytes": 152870,
+      "sha256": "e5acad9c3d769ac31d7f624a536de2c87f69d385a5300f4de97fefc248ced41d"
+    },
+    {
+      "path": "dist/assets/scenes/brother-gildong-pov-v2.webp",
+      "bytes": 316418,
+      "sha256": "249f4c0a47bc8ae6d167c125f04e92bb94c7384c810d4986e92dff15d94ce782"
+    },
+    {
+      "path": "dist/assets/scenes/child-procession-pov-v1.webp",
+      "bytes": 477746,
+      "sha256": "e86b09181b72c611f8483e8d5535883f78fbd174b0ab123781d080e687a054df"
+    },
+    {
+      "path": "dist/assets/scenes/emperor-check-v1.webp",
+      "bytes": 198864,
+      "sha256": "d9d379ab63a6f2496bd6bcb06fe4dfe72c470c5c2c40f262c4eaa68c95bb4f74"
+    },
+    {
+      "path": "dist/assets/scenes/emperor-child-v1.webp",
+      "bytes": 213910,
+      "sha256": "5c0864b1b440c45d3ab8ced84bd7831363da12d4a8a1768c2cdc595d7efc7363"
+    },
+    {
+      "path": "dist/assets/scenes/emperor-listen-v1.webp",
+      "bytes": 159176,
+      "sha256": "2921dd4bb3a88cabb9cd71c2a73c50b7ab99366775bdd4801aa3b6520b196df7"
+    },
+    {
+      "path": "dist/assets/scenes/emperor-report-v1.webp",
+      "bytes": 202316,
+      "sha256": "0de205c67c8230b3bb8702a2af9480395bd5a5e59db512a466526c88314cced7"
+    },
+    {
+      "path": "dist/assets/scenes/father-gildong-pov-v1.webp",
+      "bytes": 325438,
+      "sha256": "86b9fbbf22f80a99add464188c879eabbe2e52533bf62703b602641e6537389f"
+    },
+    {
+      "path": "dist/assets/scenes/gildong-father-pov-v1.webp",
+      "bytes": 388550,
+      "sha256": "cdb65e4b03c1d186973e4f5f04b19be48a7664a179cdda75acc16664a7b25b61"
+    },
+    {
+      "path": "dist/assets/scenes/gildong-father-pov-v2.webp",
+      "bytes": 382886,
+      "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+    },
+    {
+      "path": "dist/assets/scenes/gildong-mother-pov-v1.webp",
+      "bytes": 297118,
+      "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+    },
+    {
+      "path": "dist/assets/scenes/king-rabbit-pov-v1.webp",
+      "bytes": 227940,
+      "sha256": "89430d5d7368cd5f2c47b081610df3399f88490cd50b1ba00c8ab105e545da1d"
+    },
+    {
+      "path": "dist/assets/scenes/mayor-square-winter-pov-v2.webp",
+      "bytes": 257718,
+      "sha256": "fb49405c1486263779a957a55586ecf6b38f5d45d2b98d5b891f0204975a84ea"
+    },
+    {
+      "path": "dist/assets/scenes/minister-court-pov-v1.webp",
+      "bytes": 358206,
+      "sha256": "1f0ea99bdd037e4877e41e788154e732156e6b4c3a459c36fcbc4f48c68f068e"
+    },
+    {
+      "path": "dist/assets/scenes/mother-gildong-pov-v1.webp",
+      "bytes": 364900,
+      "sha256": "6ba8aa7d89ee35a93b8c6ca757c8afd8c449100e36369c0220a0e70dc99f2bc2"
+    },
+    {
+      "path": "dist/assets/scenes/parent-child-pov-v1.webp",
+      "bytes": 451398,
+      "sha256": "e0a53c70873d1fe33a0a17b9bf85f356598ffe21a683883e978a96b3ffefd943"
+    },
+    {
+      "path": "dist/assets/scenes/prince-city-pov-v1.webp",
+      "bytes": 279446,
+      "sha256": "f63484a7fe261bddee545cc307415759a16f0256e46024d74e13bf400375e49a"
+    },
+    {
+      "path": "dist/assets/scenes/prince-depart-v1.webp",
+      "bytes": 131654,
+      "sha256": "dbe4ab4f7ec293f5e0f06d605332040c68bf3633286d2d0b3b9d3e36f2ce989f"
+    },
+    {
+      "path": "dist/assets/scenes/prince-listen-v1.webp",
+      "bytes": 164380,
+      "sha256": "9eb0293b39551d328789b11cddf36f927b2b9160949fdf2e899e675859e9528a"
+    },
+    {
+      "path": "dist/assets/scenes/prince-matchgirl-observation-v5.png",
+      "bytes": 2950821,
+      "sha256": "2b2c93d067203076f2a4e748c65eea1846a56686b1f51b2020481a865c8589ac"
+    },
+    {
+      "path": "dist/assets/scenes/prince-request-v1.webp",
+      "bytes": 150132,
+      "sha256": "64219c57d4a964ee50528d56c55e5e40526f39157eb7e8eb73555276e2081489"
+    },
+    {
+      "path": "dist/assets/scenes/prince-ruby-away-v5.png",
+      "bytes": 2962598,
+      "sha256": "08069ea63d2379c46b153365b8177263e3b902d48a5185fcc8c62cd5ceb5c474"
+    },
+    {
+      "path": "dist/assets/scenes/prince-ruby-before-v5.png",
+      "bytes": 3121487,
+      "sha256": "6ff34c74b48dc44422133110a9ce606fd59fbf15fc0320b4f7129f01a4122f0e"
+    },
+    {
+      "path": "dist/assets/scenes/prince-ruby-returned-v5.png",
+      "bytes": 3036488,
+      "sha256": "3051b457a25d677bd3db3c8e6fbc22d527223e7ee06e3cc3db4cfbd11fa084f1"
+    },
+    {
+      "path": "dist/assets/scenes/prince-swallow-pov-v1.webp",
+      "bytes": 308136,
+      "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+    },
+    {
+      "path": "dist/assets/scenes/prince-window-observation-v3.png",
+      "bytes": 3271995,
+      "sha256": "7941c94bb305ef9ce6dc5d05c1cc1a8ad368dc3191a01c3c142df85aae191560"
+    },
+    {
+      "path": "dist/assets/scenes/prince-writer-observation-v1.png",
+      "bytes": 2877446,
+      "sha256": "4bf9201ab563bb9f5334711e8a9a7b430e4ae10b0ee63b11be78bb21ef9036d4"
+    },
+    {
+      "path": "dist/assets/scenes/seamstress-arrival-pov-v2.webp",
+      "bytes": 214854,
+      "sha256": "fd99f8d0d8252f24c7d22abee50b8d71b916df828eee534c61088394a3b80d1b"
+    },
+    {
+      "path": "dist/assets/scenes/seamstress-arrival-pov-v6.webp",
+      "bytes": 179918,
+      "sha256": "d2300714502953fc4cff9af3c41ca778759154b9230ca92c75370b98e4876074"
+    },
+    {
+      "path": "dist/assets/scenes/seamstress-departed-pov-v3.webp",
+      "bytes": 169124,
+      "sha256": "3e2ff682542d8aa313f5e1544d2ec23224279730ac74332272e16b73b17d7e80"
+    },
+    {
+      "path": "dist/assets/scenes/seamstress-table-pov-v2.webp",
+      "bytes": 177110,
+      "sha256": "f4a7c7a936b97198e320ef58270b5a8ad779ff265e27617d93632f13c119b956"
+    },
+    {
+      "path": "dist/assets/scenes/seamstress-table-pov-v6.webp",
+      "bytes": 186908,
+      "sha256": "90e691a1842fb644df7f978f090521be829a31a02d6700bd81b3ab4f7aef7e65"
+    },
+    {
+      "path": "dist/assets/scenes/shirt-class-v1.webp",
+      "bytes": 120576,
+      "sha256": "1bb8a2cf66faf959a3c1322340b58740f10b98cf44ffbc6c41f4092dc6735b84"
+    },
+    {
+      "path": "dist/assets/scenes/shirt-friend-v1.webp",
+      "bytes": 102532,
+      "sha256": "a2852534cda3605ea8429d1c3269473f24077661e74a6e6bc05971a1c114b9a5"
+    },
+    {
+      "path": "dist/assets/scenes/shirt-home-v1.webp",
+      "bytes": 110614,
+      "sha256": "0f30bd3a8949c718bc65caf041390a899e459c3a3430966bdf138b00e9d29a2f"
+    },
+    {
+      "path": "dist/assets/scenes/shirt-speak-v1.webp",
+      "bytes": 155118,
+      "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+    },
+    {
+      "path": "dist/assets/scenes/teacher-changnam-pov-v1.webp",
+      "bytes": 329590,
+      "sha256": "1c493f5c8aed18ea2a7183bba03f7e28c1c0d5543ea6e196953312f6a3a9b583"
+    },
+    {
+      "path": "dist/assets/scenes/teacher-changnam-pov-v2.webp",
+      "bytes": 156012,
+      "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+    },
+    {
+      "path": "dist/assets/scenes/turtle-court-pov-v1.webp",
+      "bytes": 377714,
+      "sha256": "fdaf9d1961345b981956bd046286ad340b54c5f41b499dbbad1b682a50681e84"
+    },
+    {
+      "path": "dist/assets/shelf/binding-emperor-v1.webp",
+      "bytes": 102906,
+      "sha256": "8b68861c57ad31a97148440a2f3c09d0fd6e8f5d9fd18f906d027989623433d5"
+    },
+    {
+      "path": "dist/assets/shelf/binding-gildong-v1.webp",
+      "bytes": 89092,
+      "sha256": "629f0abdfafdc1f627bd57120ac9e30aec564d85481464c2a269845d0cf17905"
+    },
+    {
+      "path": "dist/assets/shelf/binding-prince-v1.webp",
+      "bytes": 115788,
+      "sha256": "454678ca0b3fde3864c80d5e33813bfaa64fa410ce325f27f81370e3e65520d0"
+    },
+    {
+      "path": "dist/assets/shelf/binding-shirt-v1.webp",
+      "bytes": 58368,
+      "sha256": "71e1b142488151a1f50ba28a93f35a3673fa241c127c33a6e271047499617949"
+    },
+    {
+      "path": "dist/assets/shelf/binding-tokki-v1.webp",
+      "bytes": 91276,
+      "sha256": "c31b86b2face6cce2a90f1da9c4124d0e67c7d3d37be3b6a070cf1232106c49d"
+    },
+    {
+      "path": "dist/assets/shelf/shelf-complete-v1.webp",
+      "bytes": 507598,
+      "sha256": "fea5c84c131c514bd453454219f739131153e23f82bc30fec30aa449f22c5bf0"
+    },
+    {
+      "path": "dist/assets/shelf/shelf-empty-v2.webp",
+      "bytes": 285128,
+      "sha256": "222f93f4768262b691aefa78da6735e16370c89c9858ef1b4e3c7f9f96a0cc7f"
+    },
+    {
+      "path": "dist/assets/shelf/study-room-empty-v2.webp",
+      "bytes": 115044,
+      "sha256": "67cafd9aeff9a63d22e9070ee2a5151662c78770223556996e95ee7274339755"
+    },
+    {
+      "path": "dist/assets/shelf/study-room-v1.webp",
+      "bytes": 223140,
+      "sha256": "b3e47c69e91d15bfb5ddb1f8bee9993de64792f8501c58a1507ae2c955e03f34"
+    },
+    {
+      "path": "dist/assets/sounds/book-lift.mp3",
+      "bytes": 10888,
+      "sha256": "bcb89d1f0641bd5e1c71eee1c6e76ac5fed5807fe171bca9395d4ec4920182f0"
+    },
+    {
+      "path": "dist/assets/sounds/book-open.mp3",
+      "bytes": 19395,
+      "sha256": "62722153ee2448d95e67a22f4190bdd64f8dfacf065380dbd49b4fdeeb83a1e3"
+    },
+    {
+      "path": "dist/assets/sounds/confirm.mp3",
+      "bytes": 1087,
+      "sha256": "e118210b7c9b66e53b8e4f1cf015f3900b0280dd4f0782f3294e3991ff642f59"
+    },
+    {
+      "path": "dist/assets/sounds/page-turn.mp3",
+      "bytes": 10944,
+      "sha256": "2d72666f3ee01c7654f7bc7293a3d2deeba2165678270ba56b146b035d047870"
+    },
+    {
+      "path": "dist/assets/video/tokki-recap-seek-v4.mp4",
+      "bytes": 29656989,
+      "sha256": "dc8d4f56bf9219193021014ab8ab17397a1f50234fb1c6ff6b1c875e3ad1bc80"
+    },
+    {
+      "path": "dist/assets/video/tokki-recap-v2.ko.vtt",
+      "bytes": 1787,
+      "sha256": "865acc10c1d759c3a3a1b88d059a4d4f133f21343cd77178ae001fee940d3f3a"
+    },
+    {
+      "path": "dist/assets/video/tokki-recap-v2.mp4",
+      "bytes": 29430053,
+      "sha256": "9a1182be3a37d9f52193b3099f4114721f6c0101f993dce9f035a3eeba77ad7f"
+    },
+    {
+      "path": "dist/attempt-comparison.js",
+      "bytes": 1678,
+      "sha256": "0b000db81bd8983efabe3f3edbb5626c3b1b500c5f35167eec43d4a9ed283c39"
+    },
+    {
+      "path": "dist/book-bindings.css",
+      "bytes": 15536,
+      "sha256": "2dc1626baadb990ed5d8eb7c91d4dc7351c21ddfe53d881790228a8aed0e92fb"
+    },
+    {
+      "path": "dist/book-presentation.css",
+      "bytes": 8562,
+      "sha256": "ac8099d58a886ec2f98cc3376b21cf6de41142458c0b3c72506975a946658a3f"
+    },
+    {
+      "path": "dist/book-presentation.js",
+      "bytes": 4351,
+      "sha256": "f3cf8de176b5d18a3da6c7009a5a5357b10d5b94cd66a1fbdf659e254dc57226"
+    },
+    {
+      "path": "dist/book-selection.css",
+      "bytes": 16054,
+      "sha256": "288440b055ca80d0177d2740dcc4b270844efce5b85854383c5ea6ae0c52a4fc"
+    },
+    {
+      "path": "dist/book-selection.js",
+      "bytes": 15874,
+      "sha256": "e424767359ab42961fe0f05cb0561b3467378167a206ca36658be5b29f46153b"
+    },
+    {
+      "path": "dist/branch-basis.js",
+      "bytes": 3375,
+      "sha256": "f3c050334b72c677a70a03f53c54dfd1b936b53f5264bb0cfea10afe1d045ce5"
+    },
+    {
+      "path": "dist/branch-grounding-data.js",
+      "bytes": 2019,
+      "sha256": "2b2b1f42d516e91475ac003258f1d5199e1b5d0c80a2961c99225f53cf22121e"
+    },
+    {
+      "path": "dist/branch-grounding-short-data.js",
+      "bytes": 12539,
+      "sha256": "2d17bbc8147d04a42ed0e9084fda5a7b64e2683ab0c5470ec1096b2ea4491533"
+    },
+    {
+      "path": "dist/character-experience-data.js",
+      "bytes": 42023,
+      "sha256": "2019d4e430d755819ed1fc5fcb94884004915355d53afa3ac46f782129bcf996"
+    },
+    {
+      "path": "dist/character-experience-engine.js",
+      "bytes": 4326,
+      "sha256": "7b4078ee408f94e36307b4d2e2621ad3dbcfbdd96eee86f9c59f8a867f273731"
+    },
+    {
+      "path": "dist/character-experience.css",
+      "bytes": 6294,
+      "sha256": "1ce72ea4a035a9578e93c9c22440b972b900aae8f017f9ce79b6130608dba962"
+    },
+    {
+      "path": "dist/character-experience.js",
+      "bytes": 48172,
+      "sha256": "065eeb11b56acd10ac287b09bc8248baac3cdb65ee1709607e741b01b647ac8d"
+    },
+    {
+      "path": "dist/character-script.js",
+      "bytes": 2415,
+      "sha256": "4e5b8b4577494f385d1135ebf170818e56bc61c99b31b997212a8f07f2aa5cdb"
+    },
+    {
+      "path": "dist/class-entry.js",
+      "bytes": 5169,
+      "sha256": "c3a932302004805b3020ca69b070cf9e6c66079c0427f0a0f2fd8739180ea29b"
+    },
+    {
+      "path": "dist/class-reading-writing.js",
+      "bytes": 15099,
+      "sha256": "9f71d7e13ba5112da08fe0a8ce80d8531bf640f4468ade699bf20022ab190645"
+    },
+    {
+      "path": "dist/class-roster-ui.js",
+      "bytes": 1862,
+      "sha256": "43c1a6fe5538b866529e9af9c7e1e465812ec6bbe93e1f435ebe99cb10d60205"
+    },
+    {
+      "path": "dist/class-writing-policy.js",
+      "bytes": 65,
+      "sha256": "8a0ed159758e9e8ead4ffd337631ca462225c7900a788c5595c823e96ca7f2d1"
+    },
+    {
+      "path": "dist/classroom-dialogue.js",
+      "bytes": 48577,
+      "sha256": "c3280f3f2f1ceea5262937b1295294b40442496c563824393846a1fd4f9e9324"
+    },
+    {
+      "path": "dist/classroom.css",
+      "bytes": 12518,
+      "sha256": "c1f2eb5faa0acce659342c0e6d0da7d5952afebbd47e286bc4ce8f1caabb0ded"
+    },
+    {
+      "path": "dist/classroom.html",
+      "bytes": 627,
+      "sha256": "7441997e76fd2e4eb1eff188966437750a68342e9db49854e236078be70e39ac"
+    },
+    {
+      "path": "dist/classroom.js",
+      "bytes": 37782,
+      "sha256": "2f1661b46b5a314d6b1b72faeedc7fa957e06341897e25a5b5d73954cc4c6205"
+    },
+    {
+      "path": "dist/comparison-view.js",
+      "bytes": 4130,
+      "sha256": "06ef48599dec0429782c7bc6db24bd29f05ca1783c278763b8aa3389026dce84"
+    },
+    {
+      "path": "dist/content-digest.js",
+      "bytes": 282,
+      "sha256": "d8c735c1d4668ae23c37c6d6c719da9db5e706ca8b01ffe2024caa54d44fcedd"
+    },
+    {
+      "path": "dist/conversation-stage.css",
+      "bytes": 18128,
+      "sha256": "87f410000b7862236d2b9798e178878316641825cfff570839258712fa4e4123"
+    },
+    {
+      "path": "dist/conversation-stage.js",
+      "bytes": 12427,
+      "sha256": "fdf8a195ec8d356649adc985cd8c3961f4d2cbc7fb455bb799339957c404340b"
+    },
+    {
+      "path": "dist/dialogue-activity.js",
+      "bytes": 12849,
+      "sha256": "f7c1a862e73e3029ceb5fb559219966bc917155c94bbd39c261346d5f2a09243"
+    },
+    {
+      "path": "dist/discussion-engine.js",
+      "bytes": 2418,
+      "sha256": "ab2d0802579543fbb78fb42e90a66ff8e75dfe8fa3d7e1b8c62040a18fde44a8"
+    },
+    {
+      "path": "dist/discussion-records.js",
+      "bytes": 6051,
+      "sha256": "eb46e44256bce6c83b3ab8a924e4fd0c37327a7dc7fd29132c6c9c7f866a6f33"
+    },
+    {
+      "path": "dist/discussion-ui.js",
+      "bytes": 14476,
+      "sha256": "62322770ebd65e8b865cf4b414a64b436f4912573b66bbdec5bd41d8ba096a01"
+    },
+    {
+      "path": "dist/emperor-clothes-data.js",
+      "bytes": 9137,
+      "sha256": "04a2c1d6d3ecfd03ec28e51eead5f93dc09895e0c5e9477c2063b65e752e3d9c"
+    },
+    {
+      "path": "dist/entry-design.css",
+      "bytes": 5511,
+      "sha256": "8811e3a95fac5a12cf4f9eee26fe855aed3f88ad50fdf91d353332eddf21fdb2"
+    },
+    {
+      "path": "dist/episode-registry.js",
+      "bytes": 1678,
+      "sha256": "6cd8a1dd777380f5f437a8d36e07598fa4c255fb58a87e4a8a9377be3e665067"
+    },
+    {
+      "path": "dist/everlasting-shirt-data.js",
+      "bytes": 9288,
+      "sha256": "cd933a81c7991c6271d3cb629a6502f7199ea349ba94ba2bc1b169b6a0bab6d0"
+    },
+    {
+      "path": "dist/experience-comparison.js",
+      "bytes": 7285,
+      "sha256": "a3c1bfd2fa1b64543cf6c66bf56f3cf934b234b9e6bceab0f3172343d7c2d26f"
+    },
+    {
+      "path": "dist/experience-records.css",
+      "bytes": 6788,
+      "sha256": "d852c05a6bd2cd92fbcddfbf35e0b9d46f66989202cf9c1d7ea4b975ad761d72"
+    },
+    {
+      "path": "dist/experience-records.js",
+      "bytes": 22980,
+      "sha256": "de22f53e8076af47c09205a28459e5e59bdab23fab7eada463c9af4b541f8967"
+    },
+    {
+      "path": "dist/first-reading.js",
+      "bytes": 7784,
+      "sha256": "6473650a9588bb4ccddff6a3915837835a374e52569693aa3cc57b50f5e43a42"
+    },
+    {
+      "path": "dist/friend-host-key.js",
+      "bytes": 872,
+      "sha256": "0e2f25fa688cd9dd0d37c9835fa1384e7340489eca69170d44d5d50a30cedc9a"
+    },
+    {
+      "path": "dist/gildong-branch-basis-data.js",
+      "bytes": 31086,
+      "sha256": "c3d7e59b302669fe12b2ecc36766cb93666c30f2e6c97de027ed609ac3c45656"
+    },
+    {
+      "path": "dist/gildong-linked-basis-data.js",
+      "bytes": 70033,
+      "sha256": "d4152a0bd07af5253ee3ee0c65ad9649b815e165d25f424ac4166a5f87ab1935"
+    },
+    {
+      "path": "dist/gildong-linked-scenes.js",
+      "bytes": 10001,
+      "sha256": "9f22913fada6dcd698a8aac57dc0dc1bcfd9a44bf29670dbdadee7b1a814e2c9"
+    },
+    {
+      "path": "dist/gildong-reading.js",
+      "bytes": 4977,
+      "sha256": "af09b446533f1079cdcf3339e9cbde1c6506f1fa695828351ed8123b454bb4b9"
+    },
+    {
+      "path": "dist/happy-prince-data.js",
+      "bytes": 9493,
+      "sha256": "f14df45efefe54d756c9a0296fcd1a98c90505b3b4a5190f72369ad545e03d7a"
+    },
+    {
+      "path": "dist/honggildong-data-v2.js",
+      "bytes": 2128,
+      "sha256": "63fd57b7e20fba2963cdc79d61ee3ce147be52748200cfdddd5384d66e16915b"
+    },
+    {
+      "path": "dist/honggildong-data.js",
+      "bytes": 8536,
+      "sha256": "50ed4b8d6d487f1a3a150dd9c02588e88bd979f7bcf52b7875507c747c39047a"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 14447,
+      "sha256": "509c88b43993db9521ef66b24c3a0bea1b59fc0a50e2459d855ecf4576329c2d"
+    },
+    {
+      "path": "dist/lesson-sequence.js",
+      "bytes": 2786,
+      "sha256": "f458c30f37e96cedea084230516a428a39753b96f4216341e31fa05d414bb4c7"
+    },
+    {
+      "path": "dist/literary-reader-data.json",
+      "bytes": 42066,
+      "sha256": "9268b34dd4142e89f2535026c6f105995f76780896475633dad09bfd6c4721c3"
+    },
+    {
+      "path": "dist/literary-reader-state.js",
+      "bytes": 2442,
+      "sha256": "991fa4c0265f25598466cd6dafcf7f3418f5d77c693b4a24aa6bf225512f7f21"
+    },
+    {
+      "path": "dist/literary-reader.css",
+      "bytes": 15206,
+      "sha256": "fc2917c2ebcd9ae786089cbbbc04b4bf1384ba9f0a37ae69278fbc0fa0979ea6"
+    },
+    {
+      "path": "dist/literary-reader.js",
+      "bytes": 24177,
+      "sha256": "38a1b2e98735616bff441a027a2807f356a0c2ae0c516d5499a37f547d4512cb"
+    },
+    {
+      "path": "dist/literature.js",
+      "bytes": 3836,
+      "sha256": "9a3a45b304c2ccda212a063b085c20a14ef62a4aa1e3d3c06eab9f6fb2f275e9"
+    },
+    {
+      "path": "dist/minister-conversation-v3.js",
+      "bytes": 6672,
+      "sha256": "a68509eeaba911303668fd103815cba3eb5b4d114fb2931b7f830a50eca72f18"
+    },
+    {
+      "path": "dist/minister-conversation-v4.js",
+      "bytes": 5013,
+      "sha256": "d0237ce02bfac935d3db24230dcb77eb10a332674375018d643464f6db679c3e"
+    },
+    {
+      "path": "dist/music-controller.js",
+      "bytes": 8281,
+      "sha256": "211a0862e8b01c503598ebe263f5da39a27009fd4ce482bd5f0c21a6c9bf7c5b"
+    },
+    {
+      "path": "dist/music-registry.js",
+      "bytes": 4440,
+      "sha256": "e74d28d4a77f6e010d5034bfdaffd152c1542dc5cad1a5ed36554afb5461fa2f"
+    },
+    {
+      "path": "dist/own-reading-data.js",
+      "bytes": 2991,
+      "sha256": "849936eeebf17fe28f1a507bc533620b98e2e4c441bbcbcf6b4bfd2d44a917c4"
+    },
+    {
+      "path": "dist/palace-reading-depth.js",
+      "bytes": 2196,
+      "sha256": "56dec3df78547dd0dd509bb43e3afb409d7a49c8f56fe5658d08eb36f389ef30"
+    },
+    {
+      "path": "dist/palace-role-dialogue-data.js",
+      "bytes": 12601,
+      "sha256": "22162259b3547e1f96f5562640a0b6fe8c88cf6a6c99930bea0e35401ee70b0c"
+    },
+    {
+      "path": "dist/perspective-reading.js",
+      "bytes": 3507,
+      "sha256": "477e3fe57a103297aeba29acf3aa2bdf6e4ec41b78c6c6504c794cf770689e5d"
+    },
+    {
+      "path": "dist/prince-three-nights/build-manifest.json",
+      "bytes": 3869,
+      "sha256": "0c7256a8a01d1081e4364012ca1cb9a1a1b6f8875c6e94571dbe846fe6f685b1"
+    },
+    {
+      "path": "dist/prince-three-nights/dialogue-draft.json",
+      "bytes": 92196,
+      "sha256": "6d9fbea0c191ce71709766b4178d6aceb0a27958f1486f03fe6c056c694225b4"
+    },
+    {
+      "path": "dist/prince-three-nights/index.html",
+      "bytes": 77225,
+      "sha256": "3aedf12861b1437cdab6fcdc46272471406c5167beb1038b043458e285bb4cca"
+    },
+    {
+      "path": "dist/prince-three-nights/prince-preview.css",
+      "bytes": 15547,
+      "sha256": "f749203746052fbe15b7deaef52c7bb46b04c53d20c5429904801b5e353257d5"
+    },
+    {
+      "path": "dist/prince-three-nights/prince-preview.js",
+      "bytes": 179024,
+      "sha256": "3aef079041d0f61600f11e05932c6bbe0eed92b8aadbe64aebe35c3573144e9f"
+    },
+    {
+      "path": "dist/prince-three-nights/prince-records.js",
+      "bytes": 36469,
+      "sha256": "50bf25835f9ec0d46bb2ed13f969ccb47f57b48f2c6c6f3543b89ba5fc308777"
+    },
+    {
+      "path": "dist/prince-three-nights/reading-pages.json",
+      "bytes": 9102,
+      "sha256": "a413ba3eda337f9d0d16c73a65bda6b7674ba84a78e78c14d162ba5e3bee5821"
+    },
+    {
+      "path": "dist/reading-activity.js",
+      "bytes": 2270,
+      "sha256": "7a75aef0df932913f74d308032efe21fc47902923b4b5eeeb7fc3d510fab18d5"
+    },
+    {
+      "path": "dist/reading-guide.html",
+      "bytes": 19829,
+      "sha256": "0c63aea2439e41c9934cfd87e1ea8e8f44b535060070f3fcdce30fdd8876c0eb"
+    },
+    {
+      "path": "dist/reading-notes.js",
+      "bytes": 3310,
+      "sha256": "a744ec1d1b714b6a0ec9d9076f3688efcb743f8f53abd064c19b70a92adcadae"
+    },
+    {
+      "path": "dist/reading-room.js",
+      "bytes": 18852,
+      "sha256": "f22997d74af283a8606abe90682143972d09ce2de3364b360e15f9b1736e3684"
+    },
+    {
+      "path": "dist/reading-support.js",
+      "bytes": 14653,
+      "sha256": "99ca302a83d705bf867f25de152d6a6c43a62ccde7c1ea5aa0f8d0dcb48ac8fb"
+    },
+    {
+      "path": "dist/reflection-stage.css",
+      "bytes": 8694,
+      "sha256": "9ec28d8a766d691e995d9d8bd5ac288247e6d436b6aa380517c32edf86c5a951"
+    },
+    {
+      "path": "dist/reflection-stage.js",
+      "bytes": 13898,
+      "sha256": "814f2c4522ff7b6ba448cac6cb51ed7abc9b4d0032baa787d2f3c25a4184c70d"
+    },
+    {
+      "path": "dist/representative-readings.js",
+      "bytes": 16680,
+      "sha256": "744fa1a0df7b650018f2cee905dd379ed86a938b1a84834363b979faf153fa6c"
+    },
+    {
+      "path": "dist/retry-situation.js",
+      "bytes": 4135,
+      "sha256": "7bb85a4b203625a22c599907dfd291bb786caa7831d8b329d159f42c1af5a10f"
+    },
+    {
+      "path": "dist/role-activity-info.js",
+      "bytes": 5008,
+      "sha256": "f3bfd98d92b24b1a6b6606bd4e4cbe3c68e6f19001f5d83980a772a7103f1768"
+    },
+    {
+      "path": "dist/role-briefing-view.js",
+      "bytes": 5256,
+      "sha256": "e88ea0927d96822c4f7719f218fd0ecb4e0fb0b691a4addcf778c4c2f1eee52b"
+    },
+    {
+      "path": "dist/role-depth-data.js",
+      "bytes": 5055,
+      "sha256": "47c88842aad2c57fe90af72cbd0354d9ff312f9d66dc88af4846766c281a0914"
+    },
+    {
+      "path": "dist/role-experience-data.js",
+      "bytes": 33617,
+      "sha256": "47dd30c37f2124c5c495997b56c809dd7112b3dee7743232cb356bf7be01de8b"
+    },
+    {
+      "path": "dist/role-paths.js",
+      "bytes": 1769,
+      "sha256": "25708072101883f0882721d7f64235a959cbe441943ad84ae87d9a0129f74c3c"
+    },
+    {
+      "path": "dist/role-scene-art.js",
+      "bytes": 4052,
+      "sha256": "aecf66ec7248e488d490f8b091c6f637eb282fc072b107c7633c23d0305d9718"
+    },
+    {
+      "path": "dist/room-client.js",
+      "bytes": 12209,
+      "sha256": "020c8e27e03bd4c2d57ebe25f8447b4b405583ba468059057ea279ba0ad2b500"
+    },
+    {
+      "path": "dist/room-records.js",
+      "bytes": 1137,
+      "sha256": "c7deb48f39eeb78196fae045776d05d3e9954d35cee705affca95e4d6ec1a70d"
+    },
+    {
+      "path": "dist/scene-art-assets.js",
+      "bytes": 2016,
+      "sha256": "1353919b1cac497c93ee8a1d20c9fc0bd3c42e05d6cfaeaf08865d5d2254bed5"
+    },
+    {
+      "path": "dist/scene-art.js",
+      "bytes": 1241,
+      "sha256": "c5950819fdfdef25e75f3e9fe6cd358f3e0d8f1ce4fe46235f3a00bd3bb203e2"
+    },
+    {
+      "path": "dist/seamstress-experience-data.js",
+      "bytes": 8596,
+      "sha256": "ed012cedadf77d404c25deb497099e85916f3cd3372a32b1a737b310f8c18201"
+    },
+    {
+      "path": "dist/shared-role-grounded-data.js",
+      "bytes": 16244,
+      "sha256": "c2dbcc458261f6e8648c62b25b40bee6086abd74843f3526b6e86d8327c3a2bf"
+    },
+    {
+      "path": "dist/shirt-conversation-depth.js",
+      "bytes": 9983,
+      "sha256": "01b5eac259ebb3dd0997b584e8def71b2b61f735048f1015a428e65825aacc25"
+    },
+    {
+      "path": "dist/shirt-friend-experience-data.js",
+      "bytes": 10031,
+      "sha256": "48c83e11cc7731df58d0c7227813e13822006285f01848fcab0ae087e1b81d9a"
+    },
+    {
+      "path": "dist/solo-class-memory.js",
+      "bytes": 5451,
+      "sha256": "33b555d2ff3e6dd5f7a042db90cf0f2a3f7814c2ad142fefc43a5a168e022e64"
+    },
+    {
+      "path": "dist/solo-role-briefing.js",
+      "bytes": 1858,
+      "sha256": "0bf72bdaf6c255aceb31069c9286d778ae281e6c232ae0a7c0aab2772408ae81"
+    },
+    {
+      "path": "dist/solo-to-class.js",
+      "bytes": 5835,
+      "sha256": "a11d2687d8120dcad70d0bf0340d90d4b88bb3907a797ec9e174dd7d280833cb"
+    },
+    {
+      "path": "dist/sound-effects.js",
+      "bytes": 5549,
+      "sha256": "d61c9397c232fe88ca1c17e3b6048f7bd17e1157389efbe6466a47892c17d43f"
+    },
+    {
+      "path": "dist/story-app.js",
+      "bytes": 120799,
+      "sha256": "7cebe56e1586455244de5cdba755ce90da221ac6abce8b8856d54e84e1d98557"
+    },
+    {
+      "path": "dist/story-data-v1.js",
+      "bytes": 3873,
+      "sha256": "3e19f669788813e669cfbbef227c9e6b6d6a7ddc5d1c3ee7fb29ab0170c69bc1"
+    },
+    {
+      "path": "dist/story-data-v3.js",
+      "bytes": 2083,
+      "sha256": "ee01b55c8faccc84a9ca5d6fef5e12f7eba5a4770d2bb2489fae80d444069959"
+    },
+    {
+      "path": "dist/story-data.js",
+      "bytes": 3891,
+      "sha256": "f592d00877459631f1216735634aa91ae2e6874ab4edda58badce5d9d1d955cb"
+    },
+    {
+      "path": "dist/story-engine.js",
+      "bytes": 3318,
+      "sha256": "2779ec7e98f7551ceef3019668e8dbdcf3ea5a42ab9ceae7109be544b79ec257"
+    },
+    {
+      "path": "dist/story.css",
+      "bytes": 34881,
+      "sha256": "5dd21fa3b4bf8a96de63a5a3fe4375530c88bdfb1765a46e063af06dee059da0"
+    },
+    {
+      "path": "dist/study-entry.css",
+      "bytes": 22150,
+      "sha256": "f1f11d100e1333915425bf3b0192c736684e7dbc27028db636d71100de3df587"
+    },
+    {
+      "path": "dist/styles.css",
+      "bytes": 18015,
+      "sha256": "7e724fa7896a6d18c722f3186aea877658403592b32520d76e9986772c750a4c"
+    },
+    {
+      "path": "dist/swallow-delivery.js",
+      "bytes": 5757,
+      "sha256": "5354d120f0571aaae21950c236337f75debfb010327f5d0d34c086a09602aef5"
+    },
+    {
+      "path": "dist/teacher-feedback.js",
+      "bytes": 7867,
+      "sha256": "d97e1bdf321c1ddb9e4e900225f15ca6ff37a17ca384e473837daa3ddf14edca"
+    },
+    {
+      "path": "dist/teacher-guide.html",
+      "bytes": 11529,
+      "sha256": "010686ac293e056c9eed7892b3444cdce832b3d8223c72c29118fb35cc79b753"
+    },
+    {
+      "path": "dist/theme-preview.html",
+      "bytes": 2321,
+      "sha256": "7d28fcb510962cb747a2cc97f42ae8cb9a0ab6a194a760d70258489fa3bd0957"
+    },
+    {
+      "path": "dist/theme-preview.js",
+      "bytes": 2770,
+      "sha256": "f2b89278ad95a4dff8477e7c157169a63b0f1c6f859a79f2775e8e2be45d5a72"
+    },
+    {
+      "path": "dist/tokki-court-class.js",
+      "bytes": 5174,
+      "sha256": "03cf7747119db88a2d918bbc9e7936dca3290b02534bbe5f3deccfebe6300679"
+    },
+    {
+      "path": "dist/tokki-experience-data-v5.js",
+      "bytes": 2597,
+      "sha256": "65ebbbebeb7e0d9ad98ab17c8366cca92d58138366e5e538695388aa3efb81a7"
+    },
+    {
+      "path": "dist/tokki-experience-data-v5r2-interim.js",
+      "bytes": 4325,
+      "sha256": "5c38c7b86afdc28263b44056a41abce616e5d6c88c33aff3616deed361e330f0"
+    },
+    {
+      "path": "dist/tokki-experience-data-v5r2.js",
+      "bytes": 4322,
+      "sha256": "4e5fc7c59f7a98fe8418cba8d11cbb35d69caa3675bac2ed3d12cd5741966027"
+    },
+    {
+      "path": "dist/tokki-experience-data.js",
+      "bytes": 10389,
+      "sha256": "6dee212c7abdcf23a821cff0693e7fe70627c86e90df824471d02ef4c8572737"
+    },
+    {
+      "path": "dist/tokki-experience-engine.js",
+      "bytes": 11630,
+      "sha256": "7fbb09538dde4f77aa3cf598590a4d8bc6f424b4160891568864470ddd7edb60"
+    },
+    {
+      "path": "dist/tokki-experience.css",
+      "bytes": 37587,
+      "sha256": "1f8e2365b5e15d6d94bef79f8636fb9a4c7522bb3ff6309e583c2ea7ea8ed0c8"
+    },
+    {
+      "path": "dist/tokki-experience.js",
+      "bytes": 45659,
+      "sha256": "24f191a55af654fbb55cf412923715635ebc3a4823f23be91b5cf37e6692c145"
+    },
+    {
+      "path": "dist/tokki-reading-origins.js",
+      "bytes": 928,
+      "sha256": "4df0a80f7729c55dc54542eba5dad32f098f417f99405fc07b0e0ffae36b27f2"
+    },
+    {
+      "path": "dist/tokki-recap.js",
+      "bytes": 9736,
+      "sha256": "4bdbd6ed1f43a9ad3b83d55357efb9a3e1cb225942de92b0c1bc5576bc3771d7"
+    },
+    {
+      "path": "dist/tokki-retry-comparison.js",
+      "bytes": 1313,
+      "sha256": "754f812edda10eea5b9dad557db3401a1c5a726c508da64c06f4b43691713d68"
+    },
+    {
+      "path": "dist/tokki-source.js",
+      "bytes": 3853,
+      "sha256": "1ae580202a1bc416445264de272219603632eedb988dd6c07fc79dab9c231aa0"
+    },
+    {
+      "path": "dist/tokki-stage.js",
+      "bytes": 2058,
+      "sha256": "08b852f20f23beac269302d5b918a9363571f3328deaca79621bfb1bcfbda704"
+    },
+    {
+      "path": "dist/tools-dialog.css",
+      "bytes": 2182,
+      "sha256": "461b9384b5f02c784c797c114c583056b966f65b13f0f5fa7de86c047f3fa3f4"
+    },
+    {
+      "path": "dist/turn-notice.js",
+      "bytes": 998,
+      "sha256": "b81799aad2eed3eee1c21c28b3bdebe71ecf9661c10a61d418d62f1750ed5185"
+    },
+    {
+      "path": "dist/work-introduction-data.js",
+      "bytes": 14111,
+      "sha256": "f5f0bb462f609a7bc81e11475c33b71c32de787a9b82fcadb35b14303682a609"
+    },
+    {
+      "path": "dist/work-introduction.css",
+      "bytes": 7064,
+      "sha256": "63b1d9f4ab378ee26b2e0bb32692fe19629d7615691a2366fdd7930554bfb14a"
+    },
+    {
+      "path": "dist/work-introduction.js",
+      "bytes": 5954,
+      "sha256": "934665944fe93866d57eff465e07ab9606a2f91c5cda51ad803a13e0e967b2fc"
+    },
+    {
+      "path": "dist/work-reading-route.js",
+      "bytes": 10276,
+      "sha256": "c16f72fee81baf4afbe6d8072ab6ebbdddf744886d9755d26f358c791a4b8c92"
+    },
+    {
+      "path": "dist/work-synopsis.js",
+      "bytes": 1887,
+      "sha256": "27341265740b2fbbdeabf2b474a52305ef9c5ef29918bf6eed0fc43b02e2b747"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 20450,
+      "sha256": "26183f0a02a823bce425c882c422c605f5b84c0913d2c284850fc09c9f5249ef"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1050,
+      "sha256": "568002995a387a56ebb756e4c234dd520d48e3400de62cea8c5d033b42958c5f"
+    },
+    {
+      "path": "server/class-reading-writing.js",
+      "bytes": 8380,
+      "sha256": "c5fc48555d546953487eb96f6808556b95e59da4407dbb60c65ffd66ee6d95b5"
+    },
+    {
+      "path": "server/class-roster.js",
+      "bytes": 3601,
+      "sha256": "dfc5ca39b6417d97eb180bd9b68c2d4fa934458eaa4b539732fee30ce56a335d"
+    },
+    {
+      "path": "server/class-writing-store.js",
+      "bytes": 21611,
+      "sha256": "0816a81e87a5345042cf353664a2fd5e153b327db04b34eb32639456f55c9926"
+    },
+    {
+      "path": "server/classroom-store.js",
+      "bytes": 21532,
+      "sha256": "a18456cc7f3fe322b4e2b5893177dd53c19a201804aa1e8c7ebce764052f6ab4"
+    },
+    {
+      "path": "server/cloud-handler.js",
+      "bytes": 3477,
+      "sha256": "0df860a3f7fafbdc7dbb6fca32b372554ebaf9c977a277b644a72d82943ae6ca"
+    },
+    {
+      "path": "server/cloud-store.js",
+      "bytes": 2719,
+      "sha256": "d3b5995a500268e013191b832a298f5c91de8bc73aa5c4f4092bc678d78fc08b"
+    },
+    {
+      "path": "server/dialogue-flow.js",
+      "bytes": 8245,
+      "sha256": "dec10f5fd9ecdd4afa38ad9ae0da27f584f8ea9ce678fa53d3199f5b0b6fe699"
+    },
+    {
+      "path": "server/discussion-store.js",
+      "bytes": 24461,
+      "sha256": "82e054e5d3f68a5872125f41d6ff23ad8e459a938da6ebbec7336b1caeaee001"
+    },
+    {
+      "path": "server/friend-host-recovery.js",
+      "bytes": 4614,
+      "sha256": "8f657ae15b88e85590fe5acd05d256f21ca23470f1bc0a5105cddc84f3166202"
+    },
+    {
+      "path": "server/reading-flow.js",
+      "bytes": 10081,
+      "sha256": "6db0dbfb9b25e396d0b6d0adbb4da923356b5015bec24d0fa81de20ce80f4e9c"
+    },
+    {
+      "path": "server/room-store.js",
+      "bytes": 19539,
+      "sha256": "267ffb71aa667f3c88bc5f38f493ca29c3aefa2d95b73a019216a1f960f8a9ee"
+    },
+    {
+      "path": "server/teacher-recovery.js",
+      "bytes": 2643,
+      "sha256": "097a20a50077814f16ed06b9d07cf4669515637546801dd29e623420971c58d9"
+    },
+    {
+      "path": "server.js",
+      "bytes": 9621,
+      "sha256": "1ead6e6cc41637b7df4aab8429b9f9901fee3362f41b39c4948768695e4c49dd"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 641,
+      "sha256": "600d9667c0e50c173f443a3d471f1beda0ec8977dc0f111a264583edbd45fa0a"
+    }
+  ],
+  "newPublicBrowserTest": false,
+  "localDataUploaded": false,
+  "envFilesUploaded": false
+}
