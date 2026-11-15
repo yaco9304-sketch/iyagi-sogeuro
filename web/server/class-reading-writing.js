@@ -94,6 +94,7 @@ export function readingWritingText(store, c, records, participation) {
       }
     };
     show(record.reflections);
+    if(record.feedback?.text)lines.push(`교사 피드백 · ${record.feedback.writingRevision}회째 제출 글에 대한 의견`,record.feedback.text);
     for (const earlier of record.history) { lines.push(`앞서 제출한 글 · ${earlier.revision}회`); show(earlier.reflections); }
   }
   return { filename: `수업-${c.code}-학생글.txt`, text: lines.join('\n') + '\n' };

@@ -1,3 +1,6 @@
+import { studentFeedback } from './teacher-feedback.js';
+import {mountSoloThoughtPicker} from './solo-to-class.js';
+import {mountSoloMemory} from './solo-class-memory.js';
 import { thoughtChanges, discussionChanges } from './reading-support.js';
 import { CharacterExperience } from './character-experience.js';
 import { characterChoices, characterMoment, validAuthoredSpeech } from './character-experience-engine.js';
@@ -24,7 +27,7 @@ export const classroomRecordId = (round, participant) => `class-${round}-${parti
 
 export class ClassroomDialogue extends CharacterExperience {
   constructor(room, storage = safeLocalStorage()) {
-    super(new ExperienceRecords(storage, { key: classroomRecordKey, validate: validClassroomDialogueRecord }));
+    super(new ExperienceRecords(storage, { key: classroomRecordKey, validate: validClassroomDialogueRecord }), { firstReading:false });
     this.room = room; this.storage = storage; this.configure(dialogueWork.episode);
     this.context = null; this.candidates = []; this.renderKey = ''; this.composing = false; this.stale = false; this.serverKey = null;
     this.forgottenIds = new Set();
@@ -212,7 +215,7 @@ export class ClassroomDialogue extends CharacterExperience {
     if (c.done) return `<p role="status">활동을 마쳤어요.</p>${this.recordTools()}`;
     // Collecting classes send the words when finishing. If that fails the student may still finish;
     // the words stay on this device and can be sent later.
-    return `${button('done', s.writingVersion ? (this.writingFailed ? '다시 제출하고 마치기' : '제출하고 활동 마치기') : '활동 마치기', this.locked || this.writingBusy)}${s.writingVersion && (this.writingFailed || this.definition.learningSupport) ? button('done-unsent', '제출하지 않고 마치기', this.locked || this.writingBusy) : ''}`;
+    return `${button('done', s.writingVersion ? (this.writingFailed ? '다시 제출하고 마치기' : '제출하고 활동 마치기') : '활동 마치기', this.locked || this.writingBusy)}${s.writingVersion ? button('done-unsent', '제출하지 않고 마치기', this.locked || this.writingBusy) : ''}`;
   }
   // After this student finished or the class closed: read, take or delete the words on this device.
   // Closing the tab keeps them; only the confirmed delete removes them.
@@ -295,9 +298,13 @@ export class ClassroomDialogue extends CharacterExperience {
     return `${feedback}${moved}${absent}${kicker}${s.paused ? '<p role="status">선생님이 잠시 멈췄어요. 쓰던 글은 남아 있어요.</p>' : ''}${content}`;
   }
   discussionTools() {
-    if (!this.definition.learningSupport || !['branch', 'compare', 'wrap'].includes(this.room.snapshot.stage)) return '';
+    if (!['branch', 'wrap'].includes(this.room.snapshot.stage)) return '';
     const selected = this.annotations[this.passage(0).id]?.discussionChange;
-    return `<button type="button" class="story-button" data-conversation-extra data-discussion-launch aria-haspopup="dialog">토의 뒤 내 생각 · 선택</button><dialog class="conversation-tools-dialog" data-discussion-dialog aria-labelledby="discussion-change-title"><h2 id="discussion-change-title">친구의 말을 듣고 나니</h2><p>선택하지 않고 돌아가도 좋아요. 제출할 때만 선생님께 전해져요.</p><fieldset>${Object.entries(discussionChanges).map(([value, label]) => `<label><input type="radio" name="discussion-thought-change" value="${value}" ${selected === value ? 'checked' : ''}>${label}</label>`).join('')}</fieldset><button type="button" class="story-button" data-discussion-clear>선택 지우기</button><form method="dialog"><button class="story-button" autofocus>돌아가기</button></form></dialog>`;
+    const current=this.room.snapshot.current;
+    const marking=this.readingSupportEnabled()
+      ? `<p>선택하지 않고 돌아가도 좋아요. 제출할 때만 선생님께 전해져요.</p><fieldset><legend>토의 뒤 내 생각 · 선택</legend>${Object.entries(discussionChanges).map(([value, label]) => `<label><input type="radio" name="discussion-thought-change" value="${value}" ${selected === value ? 'checked' : ''}>${label}</label>`).join('')}</fieldset><button type="button" class="story-button" data-discussion-clear>선택 지우기</button>`
+      : '<p>생각을 유지하거나 바꾼 까닭은 내 생각 쓰기 칸에 남겨 주세요.</p>';
+    return `<button type="button" class="story-button" data-conversation-extra data-discussion-launch aria-haspopup="dialog">토의 전후 내 판단 보기</button><dialog class="conversation-tools-dialog" data-discussion-dialog aria-labelledby="discussion-change-title"><header class="solo-memory-header"><h2 id="discussion-change-title">친구의 말을 듣고 나니</h2><form method="dialog"><button class="story-button" autofocus>돌아가기</button></form></header><section data-class-judgments><p>토의 전 내가 고른 뜻</p><blockquote>${esc(startLabel(this.work,current.first))}</blockquote><p>토의 뒤 내가 고른 뜻</p><blockquote>${esc(startLabel(this.work,current.final))}</blockquote></section><p>선택이 같아도 까닭은 달라질 수 있어요. 친구에게 들은 까닭과 작품에서 짚은 말을 떠올려 보세요.</p>${marking}</dialog>`;
   }
   // Peer polling only updates what can be pressed; it never replaces a field being typed in.
   refreshLocks(container) {
@@ -307,6 +314,20 @@ export class ClassroomDialogue extends CharacterExperience {
   mount(container, render) {
     super.mount(container, render);
     const signal = this.mountSignal(container);
+    const snapshot=this.room.snapshot;
+    if(!this.stale && snapshot?.phase==='playing' && snapshot.participation?.me!=='excluded' && ['first','discuss','final'].includes(snapshot.stage)){
+      mountSoloMemory(container,{episode:snapshot.episode,role:this.work.role,storage:this.storage,signal});
+    }
+    if(snapshot?.stage==='wrap'){
+      const launch=container.querySelector('[data-discussion-launch]');
+      const label=container.querySelector('label[for="character-reflection"]');
+      if(launch && label)label.before(launch);
+    }
+    if(this.room.snapshot?.writingVersion){
+      const recordId=this.recordId;
+      mountSoloThoughtPicker(container,{selector:'#character-reflection',episode:this.room.snapshot.episode,role:this.work.role,
+        allowed:()=>this.recordId===recordId && this.room.snapshot?.phase==='playing' && !this.writingBusy,storage:this.store.storage});
+    }
     this.rerender = () => render({ focus: false });
     container.addEventListener('change', event => {
       if (event.target.name !== 'discussion-thought-change' || !Object.hasOwn(discussionChanges, event.target.value)) return;
@@ -351,7 +372,7 @@ export class ClassroomDialogue extends CharacterExperience {
     }
     const status = this.writingBusy ? '선생님께 보내고 있어요.' : this.writingStatus || (pending ? '보내지 못한 제출이 이 기기에 있어요. 다시 보내면 같은 글을 보내요.' : '마칠 때 쓴 대사와 감상을 선생님께 제출해요.');
     const own = this.writingOwn;
-    return `<section class="class-writing-tools" data-writing-pending="${pending ? 'yes' : 'no'}"><p role="status" data-writing-status>${esc(status)}</p><p class="small-note">쓰는 중인 글과 표시는 보내지 않아요. 제출하기 또는 제출하고 활동 마치기를 눌러야 보내요. 제출한 글은 선생님만 읽어요.</p><p class="small-note" data-writing-cleared ${this.clearedOnServer().length ? '' : 'hidden'}>${esc(this.clearedNotice())}</p><button type="button" class="story-button" data-writing-submit ${this.writingBusy ? 'disabled' : ''}>${this.writingBusy ? '제출 중' : pending ? '보내지 못한 글 다시 보내기' : '지금 쓴 글 제출하기'}</button><button type="button" class="story-button" data-writing-own ${this.writingBusy ? 'disabled' : ''}>선생님께 제출한 내 글 보기</button>${own ? `<details open data-writing-own-record><summary>선생님께 제출한 내 글 · ${own.revision}회 제출</summary>${own.speeches.length ? own.speeches.map(v => `<p class="user-text">${esc(v.text)}</p>`).join('') : '<p>직접 쓴 대사 없음</p>'}${own.reflections.map(v => `<p>${esc(v.title)} · ${v.text ? esc(v.text) : '글로 남기지 않음'}</p>${v.mark ? `<blockquote>표시한 말 · ${esc(v.mark.text)}</blockquote>` : ''}${v.change ? `<p>원작을 읽고 · ${esc(thoughtChanges[v.change])}</p>` : ''}${v.discussionChange ? `<p>토의 뒤 · ${esc(discussionChanges[v.discussionChange])}</p>` : ''}`).join('')}</details>` : ''}</section>`;
+    return `<section class="class-writing-tools" data-writing-pending="${pending ? 'yes' : 'no'}"><p role="status" data-writing-status>${esc(status)}</p><p class="small-note">쓰는 중인 글과 표시는 보내지 않아요. 제출하기 또는 제출하고 활동 마치기를 눌러야 보내요. 제출한 글은 선생님만 읽어요.</p><p class="small-note" data-writing-cleared ${this.clearedOnServer().length ? '' : 'hidden'}>${esc(this.clearedNotice())}</p><button type="button" class="story-button" data-writing-submit ${this.writingBusy ? 'disabled' : ''}>${this.writingBusy ? '제출 중' : pending ? '보내지 못한 글 다시 보내기' : '지금 쓴 글 제출하기'}</button><button type="button" class="story-button" data-writing-own ${this.writingBusy ? 'disabled' : ''}>제출한 글·선생님 의견 보기</button>${own ? `<details open data-writing-own-record><summary>선생님께 제출한 내 글 · ${own.revision}회 제출</summary>${studentFeedback(own, { closed: s.phase === 'closed' })}${own.speeches.length ? own.speeches.map(v => `<p class="user-text">${esc(v.text)}</p>`).join('') : '<p>직접 쓴 대사 없음</p>'}${own.reflections.map(v => `<p>${esc(v.title)} · ${v.text ? esc(v.text) : '글로 남기지 않음'}</p>${v.mark ? `<blockquote>표시한 말 · ${esc(v.mark.text)}</blockquote>` : ''}${v.change ? `<p>원작을 읽고 · ${esc(thoughtChanges[v.change])}</p>` : ''}${v.discussionChange ? `<p>토의 뒤 · ${esc(discussionChanges[v.discussionChange])}</p>` : ''}`).join('')}</details>` : ''}</section>`;
   }
   slotFor(s = this.room.snapshot) { return this.recordId ? { id: this.recordId, code: s.code, round: s.round } : null; }
   async loadWriting() {

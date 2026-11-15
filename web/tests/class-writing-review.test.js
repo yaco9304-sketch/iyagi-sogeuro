@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { RoomStore } from '../server/room-store.js';
 import { createClassroom, joinClassroom, classroomCommand, recoverTeacher, classroomInfo, getClassroom } from '../server/classroom-store.js';
-import { putStudentWriting, getStudentWriting, getTeacherWriting, deleteTeacherWriting, writingVersion, writingRetentionMs, historyLimit } from '../server/class-writing-store.js';
+import { putTeacherFeedback, teacherWritingText, putStudentWriting, getStudentWriting, getTeacherWriting, deleteTeacherWriting, writingVersion, writingRetentionMs, historyLimit } from '../server/class-writing-store.js';
 import { createServer, writingBodyLimit } from '../server.js';
 import { dialogueDefinitions, dialogueNextIds, replayDialogue } from '../dist/dialogue-activity.js';
 import { ClassroomDialogue, classWritingPendingKey, classroomRecordKey } from '../dist/classroom-dialogue.js';
@@ -228,4 +228,64 @@ test('client: a recovered device merges the server lines it does not know and sa
   f.command('close'); fresh.sync(); fresh.dialogue.persist();
   const html = fresh.dialogue.view();
   assert.match(html, /선생님께 이미 제출한 글은 서버에 남아요/);
+});
+
+const feedbackFor = (f, i = 0, text = '어느 말이 그 생각을 뒷받침하나요?') => {
+  const record = getStudentWriting(f.store, f.state(i).code, f.students[i].token).record;
+  return { requestId: randomUUID(), round: record.round, participant: record.participant, writingRevision: record.revision, expectedRevision: record.feedback?.revision || 0, text };
+};
+test('teacher feedback stays private, links to the submitted revision, survives resubmission and exports', () => {
+  const f = lesson(); f.toBranch(); f.put(0, f.body(0)); f.put(1, f.body(1));
+  const note = feedbackFor(f), send = body => putTeacherFeedback(f.store, f.code, f.teacher.token, body);
+  assert.throws(() => putTeacherFeedback(f.store, f.code, f.students[0].token, note), status(401));
+  const other = lesson(); assert.throws(() => putTeacherFeedback(f.store, f.code, other.teacher.token, note), status(401));
+  const first = send(note); assert.equal(first.feedback.writingRevision, 1); assert.equal(first.feedback.revision, 1);
+  assert.deepEqual(send(note), first, 'retry is idempotent');
+  assert.throws(() => send({ ...note, text: '같은 요청 다른 글' }), status(400));
+  for (const snapshot of [f.state(0), f.state(1), classroomInfo(f.store, f.code), getClassroom(f.store, f.code, f.teacher.token), getStudentWriting(f.store, f.state(1).code, f.students[1].token)]) assert(!JSON.stringify(snapshot).includes(note.text));
+  f.put(0, f.body(0, { reflections: { [passages[0]]: '근거를 덧붙인 생각' } }));
+  const own = getStudentWriting(f.store, f.state(0).code, f.students[0].token).record;
+  assert.equal(own.revision, 2); assert.equal(own.feedback.writingRevision, 1); assert.equal(own.feedback.text, note.text);
+  assert.throws(() => send({ ...note, requestId: randomUUID(), expectedRevision: 1 }), status(409), 'old student revision cannot receive a new note');
+  const second = feedbackFor(f, 0, '두 번째 의견'); assert.equal(send(second).feedback.revision, 2);
+  assert.throws(() => send({ ...second, requestId: randomUUID() }), status(409), 'other teacher tab cannot overwrite');
+  assert.equal(getTeacherWriting(f.store, f.code, f.teacher.token).records[0].feedback.text, second.text);
+  assert(teacherWritingText(f.store, f.code, f.teacher.token).text.includes('2회째 제출 글에 대한 의견]\n두 번째 의견'));
+  const cleared = send(feedbackFor(f, 0, '')); assert.equal(cleared.feedback.text, ''); assert.equal(cleared.feedback.revision, 3);
+  assert.equal(getStudentWriting(f.store, f.state(0).code, f.students[0].token).record.revision, 2, 'feedback never changes student words');
+});
+test('feedback validation, revoked teacher token, restart, deletion and expiration', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'iyagi-feedback-')), file = join(dir, 'state.json');
+  try {
+    const f = lesson({ file }); f.toBranch(); f.put(0, f.body(0)); const note = feedbackFor(f);
+    const send = body => putTeacherFeedback(f.store, f.code, f.teacher.token, body);
+    for (const patch of [{ text: null }, { text: '가'.repeat(1001) }, { unexpected: 1 }, { participant: [] }, { requestId: 'invalid' }]) assert.throws(() => send({ ...note, ...patch }), status(400));
+    for (const patch of [{ writingRevision: '1' }, { expectedRevision: -1 }, { participant: 'missing' }]) assert.throws(() => send({ ...note, ...patch }), status(409));
+    send(note);
+    const restarted = new RoomStore({ file });
+    assert.equal(getStudentWriting(restarted, f.state(0).code, f.students[0].token).record.feedback.text, note.text);
+    const recovered = recoverTeacher(f.store, f.code, { teacherKey: 'ABCD-EFGH-JKMN', requestId: randomUUID() });
+    assert.throws(() => send(feedbackFor(f)), status(401));
+    classroomCommand(f.store, f.code, recovered.token, { type: 'close', requestId: randomUUID() });
+    deleteTeacherWriting(f.store, f.code, recovered.token, { requestId: randomUUID() });
+    assert(!JSON.stringify(f.store.classrooms[f.code]).includes(note.text));
+    assert.throws(() => putTeacherFeedback(f.store, f.code, recovered.token, note), status(410));
+    const expired = lesson(); expired.toBranch(); expired.put(0, expired.body(0)); const old = feedbackFor(expired); expired.time(writingRetentionMs + 1);
+    assert.throws(() => putTeacherFeedback(expired.store, expired.code, expired.teacher.token, old), status(404));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('feedback endpoint requires teacher authorization, POST and same origin', async () => {
+  const f = lesson(); f.toBranch(); f.put(0, f.body(0));
+  const server = createServer({ store: f.store }); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const origin = `http://127.0.0.1:${server.address().port}`, url = `${origin}/api/classes/${f.code}/feedback`, note = feedbackFor(f);
+  try {
+    assert.equal((await fetch(url)).status, 405);
+    const post = (token, from = origin, body = note) => fetch(url, { method: 'POST', headers: { Origin: from, 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
+    assert.equal((await post(f.students[0].token)).status, 401);
+    assert.equal((await post(f.teacher.token, 'https://other.example')).status, 403);
+    assert.equal((await post(f.teacher.token, origin, { ...note, text: '가'.repeat(1001) })).status, 400);
+    const response = await post(f.teacher.token); assert.equal(response.status, 200); assert.equal((await response.json()).feedback.text, note.text);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+  } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });

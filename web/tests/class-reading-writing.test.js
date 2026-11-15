@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { RoomStore } from '../server/room-store.js';
 import { createClassroom, joinClassroom, classroomCommand, classroomInfo, getClassroom, recoverTeacher } from '../server/classroom-store.js';
-import { putStudentWriting, getStudentWriting, getTeacherWriting, teacherWritingText, deleteTeacherWriting } from '../server/class-writing-store.js';
+import { putTeacherFeedback, putStudentWriting, getStudentWriting, getTeacherWriting, teacherWritingText, deleteTeacherWriting } from '../server/class-writing-store.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
 import { readingWritingDefinition } from '../server/class-reading-writing.js';
 import { episodes } from '../dist/episode-registry.js';
@@ -62,6 +62,10 @@ for (const input of cases) test(`short collection: ${input.episode}/${input.role
   assert.equal(getTeacherWriting(f.store, f.code, f.teacher.token).version, readingWritingVersion);
   const exported = teacherWritingText(f.store, f.code, f.teacher.token).text;
   assert(exported.includes(text)); assert(exported.includes(p.reading)); assert(exported.includes(`원작 대목 · ${p.readingLabel}`)); assert(!exported.includes('현대어로 옮김'));
+  const record = value.record;
+  putTeacherFeedback(f.store, f.code, f.teacher.token, { requestId: randomUUID(), round: record.round, participant: record.participant, writingRevision: record.revision, expectedRevision: 0, text: '작품에서 다시 살펴볼 말은?' });
+  assert.equal(getStudentWriting(f.store, f.state(0).code, f.students[0].token).record.feedback.text, '작품에서 다시 살펴볼 말은?');
+  assert(teacherWritingText(f.store, f.code, f.teacher.token).text.includes('작품에서 다시 살펴볼 말은?'));
 });
 
 test('short: unknown source, forged interpretation, fake speech, oversized text, wrong edition and stale revision rejected; explicit clear keeps history', () => {

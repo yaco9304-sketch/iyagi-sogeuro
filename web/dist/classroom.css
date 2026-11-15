@@ -130,3 +130,11 @@ main.class-setup { margin-bottom: 24px; }
  .setup-heading { margin-bottom: 18px; }
  .lesson-options h2 { margin-bottom: 16px; }.group-count { margin-top: 18px; }.setup-footer { margin-top: 20px; }
 }
+
+.teacher-feedback-form { margin-block: 1.5rem; padding-block-start: 1rem; border-top: 1px solid var(--line, #c8cec8); }
+.teacher-feedback-form label { display: block; font-weight: 700; }
+.teacher-feedback-form textarea { display: block; width: 100%; box-sizing: border-box; min-height: 7rem; padding: .75rem; font: inherit; line-height: 1.6; color: inherit; background: #fff; border: 1px solid #68776d; resize: vertical; }
+.teacher-feedback-form [role="status"] { min-height: 1.5em; overflow-wrap: anywhere; }
+.teacher-feedback-form blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+#four-lesson-guide { margin-block: 1.5rem; }
+#four-lesson-guide li { margin-block: 1rem; }

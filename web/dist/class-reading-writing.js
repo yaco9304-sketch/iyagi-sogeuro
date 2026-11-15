@@ -1,3 +1,5 @@
+import { studentFeedback } from './teacher-feedback.js';
+import {mountSoloThoughtPicker} from './solo-to-class.js';
 import { readingWritingVersion } from './class-writing-policy.js';
 
 export const readingWritingPrefix = 'iyagi-class-reading-writing-v1:';
@@ -118,13 +120,18 @@ export class ClassReadingWriting {
     const cleared = this.cleared(e);
     return `<section class="class-writing-tools" data-class-writing-context="${safe(e.context.id)}">${field ? `<label for="class-writing-${safe(field.replace(':', '-'))}">${safe(label)}</label><textarea id="class-writing-${safe(field.replace(':', '-'))}" data-class-writing-field="${safe(field)}" rows="2" maxlength="500">${safe(this.value(field))}</textarea>${note?.memo || note?.passage ? `<button type="button" class="story-button quiet" id="class-writing-copy" data-class-writing-copy="${safe(field)}">이 메모를 제출 칸으로 가져오기</button>` : ''}` : ''}${blankOverSubmitted ? '<p class="small-note">이 기기에는 아직 없어요. 빈칸으로 마쳐도 선생님께 제출한 글은 남아요.</p>' : ''}
       <p role="status" data-class-writing-status>${safe(e.status || '마칠 때 이 글을 선생님께 제출해요.')}</p>${e.warning ? `<p role="alert">${safe(e.warning)}</p>` : ''}<p class="small-note" data-class-writing-clear-notice ${cleared.length ? '' : 'hidden'}>직접 비운 칸을 다시 제출하면 선생님 제출본에서도 비워져요. 앞서 낸 글은 제출 이력에 남아요.</p>
-      ${e.failed && finishable ? `<button type="button" class="story-button quiet" id="class-writing-skip" data-class-writing-skip ${disabled ? 'disabled' : ''}>제출하지 않고 마치기</button>` : ''}
-      <details class="class-writing-record"><summary>제출한 내 글·기기 보관</summary><button type="button" class="story-button quiet" id="class-writing-send" data-class-writing-send ${disabled ? 'disabled' : ''}>${e.pending ? '보내지 못한 같은 글 다시 보내기' : '지금 쓴 글 제출하기'}</button><button type="button" class="story-button quiet" id="class-writing-own" data-class-writing-own ${e.busy ? 'disabled' : ''}>선생님께 제출한 내 글 보기</button>${e.own ? e.own.reflections.map(r => `<p>${safe(r.title)}</p><p class="user-text">${safe(r.text || '글로 남기지 않음')}</p>`).join('') : ''}<button type="button" class="story-button quiet" id="class-writing-download" data-class-writing-download>제출할 글 내려받기</button><button type="button" class="story-button quiet" id="class-writing-clear" data-class-writing-clear ${e.busy ? 'disabled' : ''}>${mirrored ? '이 기기의 보내지 못한 제출 지우기' : '이 기기의 제출 칸 지우기'}</button><p class="small-note">${mirrored ? '생각 칸의 글은 이 기기 기록에 남아요. 선생님께 제출한 글도 남아요.' : '기기 글을 지워도 선생님께 제출한 글과 개인 메모는 남아요.'}</p></details></section>`;
+      ${finishable ? `<button type="button" class="story-button quiet" id="class-writing-skip" data-class-writing-skip ${disabled ? 'disabled' : ''}>제출하지 않고 마치기</button>` : ''}
+      <details class="class-writing-record"><summary>제출한 내 글·기기 보관</summary><button type="button" class="story-button quiet" id="class-writing-send" data-class-writing-send ${disabled ? 'disabled' : ''}>${e.pending ? '보내지 못한 같은 글 다시 보내기' : '지금 쓴 글 제출하기'}</button><button type="button" class="story-button quiet" id="class-writing-own" data-class-writing-own ${e.busy ? 'disabled' : ''}>제출한 글·선생님 의견 보기</button>${studentFeedback(e.own, { closed: this.room.snapshot.phase === 'closed' })}${e.own ? e.own.reflections.map(r => `<p>${safe(r.title)}</p><p class="user-text">${safe(r.text || '글로 남기지 않음')}</p>`).join('') : ''}<button type="button" class="story-button quiet" id="class-writing-download" data-class-writing-download>제출할 글 내려받기</button><button type="button" class="story-button quiet" id="class-writing-clear" data-class-writing-clear ${e.busy ? 'disabled' : ''}>${mirrored ? '보내지 못한 제출 지우기' : '제출 칸만 비우기'}</button><p class="small-note">${mirrored ? '생각 칸의 글과 선생님 제출본은 그대로 남아요.' : '이 기기의 제출 칸만 지워요. 선생님께 이미 낸 글과 내 메모는 남아요.'}</p></details></section>`;
   }
   cleared(e = this.entry()) { return (e?.own?.reflections || []).filter(r => r.text && Object.hasOwn(e.drafts, r.passage) && !e.drafts[r.passage].text.trim()); }
   finishLabel() { const e = this.entry(); return e?.busy ? '제출 중' : e?.failed ? '다시 제출하고 마치기' : '제출하고 활동 마치기'; }
   mount(root, { redraw, noteFor = () => null, skip = () => {} }) {
     this.redraw = redraw; this.noteFor = noteFor; this.skip = skip;
+    if(this.enabled){
+      const context=this.context().id;
+      mountSoloThoughtPicker(root,{selector:'[data-class-writing-field], #room-reflection',episode:this.room.snapshot.episode,role:this.room.snapshot.sharedRole,
+        allowed:()=>this.context()?.id===context && this.room.snapshot?.phase==='playing' && !this.entry()?.busy,storage:()=>this.storage()});
+    }
     if (this.root === root) return;
     this.root = root;
     root.addEventListener('input', event => {
@@ -138,7 +145,7 @@ export class ClassReadingWriting {
       if (target.hasAttribute('data-class-writing-send')) this.submit();
       if (target.hasAttribute('data-class-writing-own')) this.load();
       if (target.hasAttribute('data-class-writing-download')) this.download();
-      if (target.hasAttribute('data-class-writing-clear') && window.confirm(this.mirrored ? '이 기기의 보내지 못한 제출을 지울까요? 생각 칸의 글과 선생님 제출본은 남아요.' : '이 기기의 제출 칸과 보내지 못한 제출을 지울까요? 선생님 제출본과 개인 메모는 남아요.')) { this.clear({ mirrored: this.mirrored }); this.refresh(); }
+      if (target.hasAttribute('data-class-writing-clear') && window.confirm(this.mirrored ? '보내지 못한 제출을 지울까요? 생각 칸의 글과 선생님 제출본은 그대로 남아요.' : '이 기기의 제출 칸만 비울까요? 선생님께 이미 낸 글과 내 메모는 남아요.')) { this.clear({ mirrored: this.mirrored }); this.refresh(); }
       // Finishing without submitting holds the failed request on this device; only the student's later click sends it.
       if (target.hasAttribute('data-class-writing-skip')) { const e = this.entry(); if (e.pending) { e.held = true; this.persist(e); } this.skip(); }
       if (target.dataset.classWritingCopy) {

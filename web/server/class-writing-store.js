@@ -25,7 +25,9 @@ function student(store, code, token) {
  need(!c.writingDeleted, '선생님이 이 수업의 수집 글을 지웠어요.', 410);
  return { room, player, c, key: `${room.round}:${player.id}` };
 }
-const own = (c, key) => ({ revision: c.writings?.[key]?.revision || 0, record: c.writings?.[key] || null, expiresAt: c.retentionUntil });
+const withFeedback = (c, r) => r && c.feedback?.[`${r.round}:${r.participant}`]
+ ? { ...r, feedback: structuredClone(c.feedback[`${r.round}:${r.participant}`]) } : r;
+const own = (c, key) => ({ revision: c.writings?.[key]?.revision || 0, record: withFeedback(c, c.writings?.[key]) || null, expiresAt: c.retentionUntil });
 export function getStudentWriting(store, code, token) { const { c, key } = student(store, code, token); return own(c, key); }
 export function putStudentWriting(store, code, token, input) {
  fields(input, ['requestId', 'round', 'contentDigest', 'expectedRevision', 'speeches', 'reflections']); requestId(input.requestId);
@@ -103,14 +105,36 @@ function recordParticipation(store, c, r) {
 function teacher(store, code, token) { const c = lesson(store, code); need(token && token === c.token, '교사 수업 화면에서 다시 열어 주세요.', 401); return c; }
 export function getTeacherWriting(store, code, token) {
  const c = teacher(store, code, token);
- const records = Object.values(c.writings || {});
+ const records = Object.values(c.writings || {}).map(r => withFeedback(c, r));
  if (!c.rosterVersion) return { version: c.writingVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), records };
  return { version: c.writingVersion, rosterVersion: c.rosterVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), participation: groupParticipation(store, c), records: records.map(r => ({ ...r, participation: recordParticipation(store, c, r) || null })) };
+}
+export function putTeacherFeedback(store, code, token, input) {
+ fields(input, ['requestId', 'round', 'participant', 'writingRevision', 'expectedRevision', 'text']);
+ requestId(input.requestId);
+ const c = teacher(store, code, token);
+ need(!c.writingDeleted, '선생님이 이 수업의 수집 글을 지웠어요.', 410);
+ need(typeof input.round === 'string' && typeof input.participant === 'string' && input.round.length <= 100 && input.participant.length <= 100, '제출한 학생 글을 확인해 주세요.', 400);
+ need(typeof input.text === 'string' && input.text.length <= 1000, '피드백은 1000자 안으로 작성해 주세요.', 400);
+ const key = `${input.round}:${input.participant}`, record = c.writings?.[key], signature = digest(input), receipt = c.feedbackReceipts?.[input.requestId];
+ if (receipt) {
+  need(receipt.signature === signature, '같은 요청으로 다른 피드백을 보낼 수 없어요.', 400);
+  return { feedback: c.feedback?.[key] || null, acceptedRevision: receipt.revision };
+ }
+ need(record && Number.isInteger(input.writingRevision) && record.revision === input.writingRevision, '학생이 글을 다시 제출했어요. 학생 글을 새로 불러온 뒤 확인해 주세요.');
+ const old = c.feedback?.[key];
+ need(Number.isInteger(input.expectedRevision) && input.expectedRevision === (old?.revision || 0), '다른 화면에서 피드백이 바뀌었어요. 학생 글을 새로 불러와 주세요.');
+ const feedback = { revision: (old?.revision || 0) + 1, writingRevision: record.revision, text: input.text.trim(), updatedAt: store.clock() };
+ const receipts = { ...c.feedbackReceipts, [input.requestId]: { signature, revision: feedback.revision } };
+ for (const id of Object.keys(receipts).slice(0, Math.max(0, Object.keys(receipts).length - 1000))) delete receipts[id];
+ const next = { ...c, feedback: { ...c.feedback, [key]: feedback }, feedbackReceipts: receipts };
+ store.commitClassrooms(store.rooms, { ...store.classrooms, [code]: next });
+ return { feedback, acceptedRevision: feedback.revision };
 }
 export function deleteTeacherWriting(store, code, token, input) {
  fields(input, ['requestId']); requestId(input.requestId); const c = teacher(store, code, token);
  need(c.closed, '수업을 마친 뒤 수집 글을 지울 수 있어요.');
- const next = { ...c, writings: {}, writingReceipts: {}, writingDeleted: true };
+ const next = { ...c, writings: {}, writingReceipts: {}, feedback: {}, feedbackReceipts: {}, writingDeleted: true };
  store.commitClassrooms(store.rooms, { ...store.classrooms, [code]: next }); return { deleted: true };
 }
 
@@ -121,7 +145,7 @@ const when = ms => new Date(ms).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul'
 const indent = (text, pad = '   ') => String(text).split('\n').map(line => pad + line).join('\n');
 export function teacherWritingText(store, code, token) {
  const c = teacher(store, code, token);
- if (c.writingVersion === readingWritingVersion) return readingWritingText(store, c, Object.values(c.writings || {}), groupParticipation(store, c));
+ if (c.writingVersion === readingWritingVersion) return readingWritingText(store, c, Object.values(c.writings || {}).map(r => withFeedback(c, r)), groupParticipation(store, c));
  const definition = dialogueDefinitionFor(store.rooms[c.groups[0]] || c), work = definition.work, episode = getEpisode(c.episode);
  const label = id => work.nodes[work.start].choices.find(x => x.id === id)?.label || '고르지 않음';
  const passage = id => { const reading = work.readings.find(r => (r.id || r.passage) === id); if (!reading) return null; const p = episode.passages.find(x => x.id === reading.passage) || {}; return { ...p, ...reading }; };
@@ -158,6 +182,8 @@ export function teacherWritingText(store, code, token) {
    if (mine?.mark) lines.push(indent(`표시한 말: ${mine.mark.text}`));
    if (mine?.change) lines.push(indent(`읽고 난 내 생각: ${thoughtChanges[mine.change]}`));
   }
+  const teacherNote = c.feedback?.[`${r.round}:${r.participant}`];
+  if (teacherNote?.text) lines.push('', `[교사 피드백 · ${teacherNote.writingRevision}회째 제출 글에 대한 의견]`, teacherNote.text);
   if (r.history?.length) {
    lines.push('', '[앞서 제출한 글 · 고친 과정]');
    for (const h of r.history) {
