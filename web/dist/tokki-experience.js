@@ -1,9 +1,11 @@
+import { playEffect } from './sound-effects.js';
 import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot,mountFirstReading} from './first-reading.js';
-import { markedConversationLine, displayReadingText, rabbitReadingQuestion } from './reading-support.js';
+import { markedConversationLine, displayReadingText, rabbitReadingQuestion, thoughtChanges } from './reading-support.js';
 import { comparisonView, bindComparison, reflectionSelection, returnToReflection } from './comparison-view.js';
 import { recapMarkup, mountRecap } from './tokki-recap.js';
 import { stageFor } from './tokki-stage.js';
 import { retryComparisonFor } from './tokki-retry-comparison.js';
+import { rabbitRetrySituation, retryContextMarkup, retryNextMarkup, retryScopeMarkup } from './retry-situation.js';
 import * as tokkiData from './tokki-experience-data-v5r2.js';
 import * as tokkiDataR1 from './tokki-experience-data-v5.js';
 import * as tokkiDataInterim from './tokki-experience-data-v5r2-interim.js';
@@ -51,7 +53,7 @@ export class TokkiExperience {
     this.comparisonPane = 'source'; this.presentedRevision = null;
     this.cleanupRecap?.(); this.cleanupRecap = null;
     this.attempt = createExperience(); this.completed = []; this.page = 'cover';
-    this.selected = ''; this.originalIndex = 0; this.topic = 'claim'; this.marked = null;
+    this.selected = ''; this.originalIndex = 0; this.topic = 'claim'; this.marked = null; this.reflectionPage = null; this.markNotice = '';
     this.responses = {}; this.annotations = {}; this.readReturn = null; this.drafts = {}; this.draftEdits = {}; this.editing = false; this.seenStages = new Set(); this.stagePlace = null;
     this.entered = false; this.entry = null; this.resumeId = null; this.confirm = false; this.deleted = false; this.deleteFailed = false;
   }
@@ -86,6 +88,7 @@ export class TokkiExperience {
     this.draftEdits = Object.fromEntries(Object.entries(ui.draftEdits || {}).filter(([key, value]) => Object.hasOwn(this.drafts, key) && value === true));
     this.topic = originalPages.some(p => p.id === ui.topic) ? ui.topic : 'claim';
     this.marked = originalPages.some(p => p.id === ui.marked) ? ui.marked : null;
+    this.reflectionPage = Number.isInteger(ui.sourcePage) && topicOf(originalPages[ui.sourcePage] || {}) === this.topic ? ui.sourcePage : null;
     this.originalIndex = Number.isInteger(ui.originalIndex) && ui.originalIndex >= 0 && ui.originalIndex < originalPages.length ? ui.originalIndex : 0;
     this.readReturn = (ui.readReturn === 'play' && this.page === 'opening' && !ended) || (ui.readReturn === 'finish' && this.page === 'original' && ended) ? ui.readReturn : null;
   }
@@ -96,14 +99,14 @@ export class TokkiExperience {
       ...(item.authored ? [{ kind: 'meaning', label: '이야기에 전한 뜻', text: item.gist }] : []),
       { kind: 'reply', label: `${names[item.speaker]} · ${this.originLabel(item.origin)}`, text: item.response }]);
     return { workTitle: '토끼전', title: introduction.title, roleName: '토끼', lines, ending: ending ? `${ending.title} ${ending.text}` : null,
-      readings: [...this.originalPages.map(p => ({ title: topicNames[p.id] || p.title, label: p.passage ? '원작 대목 · 현대어' : '원작 줄거리', text: [p.before, p.text, p.after, p.location].filter(Boolean).join('\n\n'), response: responses[p.id] || '', ...(markedConversationLine({ speakers: names }, attempt, annotations[p.id]?.mark) ? { marked: markedConversationLine({ speakers: names }, attempt, annotations[p.id].mark).text } : {}) })), ...firstReadingSnapshot(this.firstReadingConfig(), this.firstReading)],
+      readings: [...this.originalPages.map(p => ({ title: topicNames[p.id] || p.title, label: p.passage ? '원작 대목 · 현대어' : '원작 줄거리', text: [p.before, p.text, p.after, p.location].filter(Boolean).join('\n\n'), response: responses[p.id] || '', ...(this.readingMarkFor(p.id, annotations[p.id]?.mark, attempt) ? { marked: `${this.readingMarkFor(p.id, annotations[p.id].mark, attempt).label} · ${this.readingMarkFor(p.id, annotations[p.id].mark, attempt).text}` } : {}), ...(thoughtChanges[annotations[p.id]?.change] ? { thoughtChange: thoughtChanges[annotations[p.id].change], thoughtBasis: comparisonFor(attempt, p.id)?.gist || '' } : {}) })), ...firstReadingSnapshot(this.firstReadingConfig(), this.firstReading)],
       drafts: attempt === this.attempt ? [...new Set(Object.entries(this.drafts).filter(([key, value]) => value.trim() && this.draftEdits[key]).map(([, value]) => value))].slice(0, 20) : [] };
   }
   record(status, attempt = this.attempt, responses = this.responses, annotations = this.annotations) {
     const now = Date.now(), current = attempt === this.attempt;
     return { id: attempt.id, kind: 'tokki-experience', work: tokkiWork, role: 'rabbit', script: this.script, parentId: attempt.parentId,
       status, createdAt: now, updatedAt: now, attempt, responses: { ...responses }, annotations: structuredClone(annotations), snapshot: this.snapshot(attempt, responses, annotations),
-      ui: current ? { page: this.page, selected: this.selected, editing: this.editing, drafts: { ...this.drafts }, draftEdits: { ...this.draftEdits }, topic: this.topic, marked: this.marked, originalIndex: this.originalIndex, readReturn: this.readReturn, ...(this.firstReading ? {firstReading:structuredClone(this.firstReading)} : {}) } : { page: 'finish' } };
+      ui: current ? { page: this.page, selected: this.selected, editing: this.editing, drafts: { ...this.drafts }, draftEdits: { ...this.draftEdits }, topic: this.topic, sourcePage: this.sourcePage, marked: this.marked, originalIndex: this.originalIndex, readReturn: this.readReturn, ...(this.firstReading ? {firstReading:structuredClone(this.firstReading)} : {}) } : { page: 'finish' } };
   }
   persist() {
     if (!this.store || this.entry || this.page === 'done') return;
@@ -169,11 +172,55 @@ export class TokkiExperience {
   draftError(value) {
     return !value.trim() ? '할 말을 써 주세요.' : [...value].length > speechLimit ? `${speechLimit}자 안으로 써 주세요.` : '';
   }
+  get sourcePage() {
+    return Number.isInteger(this.reflectionPage) && topicOf(this.originalPages[this.reflectionPage] || {}) === this.topic
+      ? this.reflectionPage : this.originalPages.findIndex(p => p.id === this.topic);
+  }
+  sourceBlocks(page) { return page.blocks || (page.passage ? [{ kind: 'speech', text: page.text }] : []); }
+  readingMarkFor(topic, mark, attempt = this.attempt) {
+    if (mark?.turn !== undefined) {
+      const line = markedConversationLine({ speakers: names }, attempt, mark);
+      return line ? { ...line, label: '가상 체험에서 짚은 말' } : null;
+    }
+    if (!Number.isInteger(mark?.page) || !Number.isInteger(mark?.block)) return null;
+    const page = this.originalPages[mark.page];
+    if (!page?.passage || topicOf(page) !== topic) return null;
+    const block = this.sourceBlocks(page)[mark.block];
+    if (!block || block.kind === 'omission') return null;
+    return { page: mark.page, block: mark.block, text: block.speaker ? `${block.speaker}: ${block.text}` : block.text, label: '원작 대목에서 짚은 말' };
+  }
+  selectedReadingMark() { return this.readingMarkFor(this.topic, this.annotations[this.topic]?.mark); }
+  markSourceLine(mark) {
+    if (mark && (mark.turn !== undefined || !this.readingMarkFor(this.topic, mark))) return false;
+    const annotation = { ...this.annotations[this.topic] };
+    this.markNotice = mark && annotation.mark && JSON.stringify(annotation.mark) !== JSON.stringify(mark) ? '앞서 짚은 말을 새 말로 바꿨어요.' : '';
+    if (mark) annotation.mark = { page: mark.page, block: mark.block };
+    else delete annotation.mark;
+    this.annotations[this.topic] = annotation;
+    this.persist();
+    return true;
+  }
+  reflectionLegend() {
+    const meaning = comparisonFor(this.attempt, this.topic)?.gist;
+    return meaning ? `체험에서 ‘${meaning}’를 고를 때 한 생각은, 원작을 읽고 나니` : '원작을 읽고 나니';
+  }
+  syncReadingMarkControls(root) {
+    const marked = this.selectedReadingMark();
+    root.querySelectorAll('[data-palace="mark-line"]').forEach(control => control.setAttribute('aria-pressed', String(marked?.turn === Number(control.dataset.markTurn) && marked?.part === control.dataset.markPart)));
+    root.querySelectorAll('[data-palace="clear-mark"]').forEach(control => { control.hidden = !marked; });
+    root.querySelectorAll('[data-reading-mark-status]').forEach(node => { node.textContent = [this.markNotice, marked ? `${marked.label} · ${marked.text}` : '아직 짚은 말이 없어요.'].filter(Boolean).join(' '); });
+  }
+  sourceTurns() {
+    const pages = this.originalPages.map((p, i) => topicOf(p) === this.topic ? i : -1).filter(i => i >= 0);
+    if (pages.length < 2) return '';
+    return `<nav class="palace-turns" aria-label="원작 대목 쪽 넘기기">${button('source-prev', '← 앞쪽', this.sourcePage === pages[0] ? 'disabled' : '')}${button('source-next', '뒤쪽 →', this.sourcePage === pages.at(-1) ? 'disabled' : '')}</nav>`;
+  }
   sourceText(page, full = true) {
-    const blocks = !full && page.compareBefore ? page.blocks?.filter(block => block.kind !== 'narration') : page.blocks;
-    const excerpt = blocks ? blocks.map(block => block.kind ? `<p data-original-kind="${block.kind}"${block.kind === 'omission' ? ' class="palace-write-note"' : ''}>${escape(block.text)}</p>` : `<div class="palace-utterance"><span class="palace-speaker">${escape(block.speaker)}</span><blockquote>${escape(block.text)}</blockquote></div>`).join('') : page.passage
-      ? `<blockquote>${escape(page.text)}</blockquote>`
-      : `<p class="palace-source-summary">${escape(page.text)}</p>`;
+    const blocks = this.sourceBlocks(page);
+    const excerpt = blocks.length ? blocks.map((block, index) => {
+      const mark = page.passage && block.kind !== 'omission' ? ` data-source-block="${index}"` : '';
+      return block.speaker ? `<div class="palace-utterance"${mark}><span class="palace-speaker">${escape(block.speaker)}</span><blockquote>${escape(block.text)}</blockquote></div>` : `<p data-original-kind="${block.kind}"${mark}${block.kind === 'omission' ? ' class="palace-write-note"' : ''}>${escape(block.text)}</p>`;
+    }).join('') : `<p class="palace-source-summary">${escape(page.text)}</p>`;
     const lead = full ? page.before : page.compareBefore ?? page.before;
     return `<div class="palace-source-text">${lead ? `<p><small>앞뒤 줄거리 요약</small> ${escape(lead)}</p>` : ''}${excerpt}${full && page.after ? `<p>${escape(page.after)}</p>` : ''}</div>`;
   }
@@ -199,9 +246,9 @@ export class TokkiExperience {
   }
   readingSupport(topic) {
     const history = this.attempt.state.history, mark = this.annotations[topic.id]?.mark;
-    const selected = markedConversationLine({ speakers: names }, this.attempt, mark);
+    const selected = this.selectedReadingMark(), annotation = this.annotations[topic.id] || {};
     const turns = history.map((_, i) => i).slice(-2);
-    return `${button('reading-support', selected ? '표시한 말 다시 보기' : '다시 들리는 말 짚기', 'aria-haspopup="dialog"')}<dialog class="conversation-tools-dialog" data-rabbit-reading-support aria-labelledby="rabbit-reading-support-title"><h2 id="rabbit-reading-support-title">원작을 읽고 다시 들리는 말</h2><p>용궁의 토끼는 용왕의 의심과 자라의 반박을 들어요. 자라가 나중에 육지에서 할 말은 이때 듣지 않았어요.</p><p>독자는 뒤의 육지에서 “요술인 줄 몰랐더냐?”라는 말과, 자라가 토끼의 웃음을 잘못 알아들은 서술까지 읽어요.</p><small>근거: 『토생전』 PDF 21–23·27·38–39쪽. 체험 속 대화는 원작과 구별해요.</small><p>지금 다르게 들리는 말이 있나요? 표시하지 않아도 좋아요.</p><ol>${turns.flatMap(turn => ['said', 'heard'].map(part => `<li>${button('mark-line', escape(markedConversationLine({ speakers: names }, this.attempt, { turn, part }).text), `data-mark-turn="${turn}" data-mark-part="${part}" aria-pressed="${mark?.turn === turn && mark?.part === part}"`)}</li>`)).join('')}</ol>${selected ? button('clear-mark', '표시 지우기') : ''}<form method="dialog"><button class="story-button" autofocus>돌아가기</button></form></dialog>${selected ? `<blockquote data-marked-line>${escape(selected.text)}</blockquote>` : ''}`;
+    return `<div class="palace-reading-support">${button('reading-support', selected ? '표시한 말 다시 보기' : '다시 들리는 말 짚기', 'aria-haspopup="dialog"')}<dialog class="conversation-tools-dialog" data-rabbit-reading-support aria-labelledby="rabbit-reading-support-title"><h2 id="rabbit-reading-support-title">원작을 읽고 다시 들리는 말</h2><p>용궁의 토끼는 용왕의 의심과 자라의 반박을 들어요. 자라가 나중에 육지에서 할 말은 이때 듣지 않았어요.</p><p>독자는 뒤의 육지에서 “요술인 줄 몰랐더냐?”라는 말과, 자라가 토끼의 웃음을 잘못 알아들은 서술까지 읽어요.</p><small>근거: 『토생전』 PDF 21–23·27·38–39쪽. 체험 속 대화는 원작과 구별해요.</small><p>지금 다르게 들리는 말이 있나요? 표시하지 않아도 좋아요.</p><p data-reading-mark-status role="status"></p><ol>${turns.flatMap(turn => ['said', 'heard'].map(part => `<li>${button('mark-line', escape(markedConversationLine({ speakers: names }, this.attempt, { turn, part }).text), `data-mark-turn="${turn}" data-mark-part="${part}" aria-pressed="${mark?.turn === turn && mark?.part === part}"`)}</li>`)).join('')}</ol>${button('clear-mark', '표시 지우기', selected ? '' : 'hidden')}<form method="dialog"><button class="story-button" autofocus>돌아가기</button></form></dialog>${selected ? `<blockquote data-marked-line>${escape(selected.text)}</blockquote>` : ''}<details><summary>읽고 난 내 생각 · 선택</summary><fieldset><legend>원작을 읽고 나니</legend>${Object.entries(thoughtChanges).map(([value, label]) => `<label><input type="radio" name="reading-thought-change" value="${value}" ${annotation.change === value ? 'checked' : ''}>${label}</label>`).join('')}${button('clear-thought-change', '선택 지우기')}</fieldset></details></div>`;
   }
   readingQuestion(topic) {
     return rabbitReadingQuestion(topic);
@@ -211,10 +258,11 @@ export class TokkiExperience {
     const previous = this.completed.find(record => record.attempt.id === this.attempt.parentId)?.attempt;
     const pair = retryComparisonFor(this.attempt, previous);
     if (!pair) return '';
-    const column = (label, item) => `<section aria-label="${label}"><h3>${label}</h3>${this.spoken(item)}<p class="palace-retry-response"><span class="palace-speaker">${names[item.speaker]}의 대답</span>${escape(item.response)}</p>${this.originNote(item.origin)}${item.meaningDriven ? '<small>고른 뜻에 따른 장면</small>' : ''}</section>`;
+    const situation = rabbitRetrySituation(this.attempt, previous);
+    const column = (label, item, next) => `<section aria-label="${label}"><h3>${label}</h3>${this.spoken(item)}<p class="palace-retry-response"><span class="palace-speaker">${names[item.speaker]}의 대답</span>${escape(item.response)}</p>${this.originNote(item.origin)}${item.meaningDriven ? '<small>고른 뜻에 따른 장면</small>' : ''}${retryNextMarkup(next)}</section>`;
     const sameReply = pair.before.response === pair.after.response;
     const authored = pair.before.authored || pair.after.authored || pair.kind === 'mode';
-    return `<details class="palace-retry-comparison" data-retry-difference="${pair.kind}"><summary>앞서 한 말과 비교하기</summary><p class="palace-kicker">내가 바꾼 장면 · 가상 체험</p><p>용왕 앞의 같은 상황에서 비교해요. 병풍 밖에서 오간 말은 그대로예요. 여기서는 처음 달라진 말에 바로 돌아온 답을 살펴봐요.</p><div class="palace-retry-grid">${column('앞서 한 말', pair.before)}${column('다시 해 본 말', pair.after)}</div>${sameReply ? '<p class="palace-write-note">대답은 같았어요.</p>' : ''}${authored ? '<p class="palace-write-note">이야기는 고른 뜻에 따라 이어져요.</p>' : ''}<div class="palace-reread">${button('reread', '토끼의 장담 다시 읽기')}</div></details>`;
+    return `<details class="palace-retry-comparison" data-retry-difference="${pair.kind}"><summary>앞서 한 말과 비교하기</summary><p class="palace-kicker">내가 바꾼 장면 · 가상 체험</p><p>병풍 밖에서 오간 말은 그대로예요. 같은 갈림길의 두 선택을 비교해요.</p>${retryContextMarkup(situation)}<div class="palace-retry-grid">${column('앞서 한 말', pair.before, situation?.left)}${column('다시 해 본 말', pair.after, situation?.right)}</div>${retryScopeMarkup(situation)}${sameReply ? '<p class="palace-write-note">대답은 같았어요.</p>' : ''}${authored ? '<p class="palace-write-note">이야기는 고른 뜻에 따라 이어져요.</p>' : ''}<div class="palace-reread">${button('reread', '토끼의 장담 다시 읽기')}</div></details>`;
   }
   view() {
     const a = this.attempt, s = a.state, ending = outcome(a), originalPages = this.originalPages;
@@ -235,9 +283,9 @@ export class TokkiExperience {
       const page = originalPages[this.originalIndex];
       body = `<section class="palace-original palace-illustrated"><header><p class="palace-kicker">${page.passage ? '원작 대목 · 현대어' : '원작 줄거리'} · ${this.originalIndex + 1} / ${originalPages.length}</p>${this.heading(page.title)}</header><div class="palace-scene-spread">${this.sceneFigure(page.art || page.id)}<div class="palace-scene-copy">${this.sourceText(page)}${button('mark', this.marked === topicOf(page) ? '마음에 남은 대목으로 표시됨' : '이 대목으로 이야기하고 싶어요', `aria-pressed="${this.marked === topicOf(page)}"`)}<nav class="palace-turns" aria-label="작품 대목 넘기기">${this.originalIndex ? button('original-back', '← 앞 장면') : ''}${this.originalIndex < originalPages.length - 1 ? button('original-next', '다음 장면 →') : this.readReturn ? '' : button('original-next', '내게 남은 장면 →')}${this.readReturn ? button('reading-return', '쓰던 생각으로 돌아가기') : ''}</nav></div></div></section>`;
     } else if (this.page === 'finish') {
-      const topic = originalPages.find(p => p.id === this.topic);
+      const topic = originalPages.find(p => p.id === this.topic), source = originalPages[this.sourcePage];
       const help = topic.id === 'claim' && ['claim', 'persist'].includes(comparisonFor(a, 'claim').action) ? sharedClaimHelp : topic.help;
-      body = `<section class="palace-original palace-reflection"><nav class="palace-topics" aria-label="이야기할 대목">${originalPages.filter(p => topicOf(p) === p.id).map(p => button('topic', topicNames[p.id], `data-topic="${p.id}" aria-pressed="${p.id === this.topic}"`)).join('')}</nav>${this.heading(this.readingQuestion(topic))}${comparisonView(`<section aria-labelledby="palace-source-title"><h2 id="palace-source-title">작품의 토끼 · ${topic.passage ? '현대어' : '줄거리'}</h2>${this.sourceText(topic, false)}<div class="palace-reread">${button('reread', '장면 앞뒤 다시 읽기')}</div></section>`, this.comparison(), this.comparisonPane)}${this.readingSupport(topic)}<label for="palace-reflection">내 느낌과 그 까닭 · 말로 이야기해도 좋아요.</label><div class="experience-finish"><textarea id="palace-reflection" rows="2" maxlength="1000">${escape(this.responses[this.topic] || '')}</textarea><button type="button" class="story-button" data-record-action="finish-activity">활동 마치기</button></div><div class="palace-reflection-tools">${firstReadingMemory(this.firstReadingConfig(),this.firstReading)}<details class="palace-retry"><summary>다른 말로 다시 해 보기</summary><p>용왕 앞에 섰던 순간부터 돌아가요. 병풍 밖에서 한 말은 자라가 기억해요. 앞선 생각은 내 기록에 남아요.</p>${button('retry', '다른 방법으로 해 보기')}${button('restart', '처음부터 읽기')}</details>${this.retryComparison()}<details class="palace-reference-tools"><summary>도움·기록·출처</summary><details class="palace-reading-help"><summary>생각을 이어 가려면</summary><p>${escape(displayReadingText(help))}</p><p>함께 읽는다면 같은 대목을 두고 서로 다르게 느낀 곳을 이야기해 보아요.</p>${this.attempt.state.history.some(item => item.authored) ? '<p>내가 쓴 말이 고른 뜻을 잘 전할까? 상대는 다르게 들을 수도 있을까?</p>' : ''}</details>${this.history()}${this.completed.length ? `<details class="palace-past"><summary>앞서 읽고 남긴 생각</summary>${this.completed.map((record, i) => `<p>${i + 1}번째 길 · ${escape(outcome(record.attempt).condition)}</p>${this.history(record.attempt)}${originalPages.filter(p => record.responses[p.id]).map(p => `<p>${escape(topicNames[p.id])}: ${escape(record.responses[p.id])}</p>`).join('')}`).join('')}</details>` : ''}${this.sources()}</details></div></section>`;
+      body = `<section class="palace-original palace-reflection"><nav class="palace-topics" aria-label="이야기할 대목">${originalPages.filter(p => topicOf(p) === p.id).map(p => button('topic', topicNames[p.id], `data-topic="${p.id}" aria-pressed="${p.id === this.topic}"`)).join('')}</nav>${this.heading(this.readingQuestion(topic))}${comparisonView(`<section aria-labelledby="palace-source-title"><h2 id="palace-source-title">작품의 토끼 · ${topic.passage ? '현대어' : '줄거리'}</h2>${this.sourceText(source, false)}${this.sourceTurns()}<div class="palace-reread">${button('reread', '장면 앞뒤 다시 읽기')}</div></section>`, this.comparison(), this.comparisonPane)}${this.readingSupport(topic)}<label for="palace-reflection">내 느낌과 그 까닭 · 말로 이야기해도 좋아요.</label><div class="experience-finish"><textarea id="palace-reflection" rows="2" maxlength="1000">${escape(this.responses[this.topic] || '')}</textarea><button type="button" class="story-button" data-record-action="finish-activity">활동 마치기</button></div><div class="palace-reflection-tools">${firstReadingMemory(this.firstReadingConfig(),this.firstReading)}<details class="palace-retry"><summary>다른 말로 다시 해 보기</summary><p>용왕 앞에 섰던 순간부터 돌아가요. 병풍 밖에서 한 말은 자라가 기억해요. 앞선 생각은 내 기록에 남아요.</p>${button('retry', '다른 방법으로 해 보기')}${button('restart', '처음부터 읽기')}</details>${this.retryComparison()}<details class="palace-reference-tools"><summary>도움·기록·출처</summary><details class="palace-reading-help"><summary>생각을 이어 가려면</summary><p>${escape(displayReadingText(help))}</p><p>함께 읽는다면 같은 대목을 두고 서로 다르게 느낀 곳을 이야기해 보아요.</p>${this.attempt.state.history.some(item => item.authored) ? '<p>내가 쓴 말이 고른 뜻을 잘 전할까? 상대는 다르게 들을 수도 있을까?</p>' : ''}</details>${this.history()}${this.completed.length ? `<details class="palace-past"><summary>앞서 읽고 남긴 생각</summary>${this.completed.map((record, i) => `<p>${i + 1}번째 길 · ${escape(outcome(record.attempt).condition)}</p>${this.history(record.attempt)}${originalPages.filter(p => record.responses[p.id]).map(p => `<p>${escape(topicNames[p.id])}: ${escape(record.responses[p.id])}</p>`).join('')}`).join('')}</details>` : ''}${this.sources()}</details></div></section>`;
     } else {
       const foyer = s.place === 'foyer', prompt = turnPrompt(a);
       const scene = stageFor(a, this.page);
@@ -271,6 +319,9 @@ export class TokkiExperience {
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) observation.close();
     });
     sheet.addEventListener('change', event => {
+      if (event.target.name === 'reading-thought-change' && Object.hasOwn(thoughtChanges, event.target.value)) {
+        this.annotations[this.topic] = { ...this.annotations[this.topic], change: event.target.value }; this.persist(); syncSaveStatus(sheet, this.store); return;
+      }
       if (event.target.name !== 'palace-action') return;
       this.chooseMeaning(event.target.value);
       const preview = sheet.querySelector('[data-palace-speech]');
@@ -319,23 +370,33 @@ export class TokkiExperience {
       else if (action === 'commit') {
         const next = applyAction(this.attempt, this.selected, Number(sheet.dataset.palaceRevision), this.editing && this.hasOwnDraft() ? this.drafts[this.draftKey()] : undefined);
         if (next === this.attempt) return;
+        playEffect('confirm');
         delete this.drafts[this.draftKey()]; delete this.draftEdits[this.draftKey()]; this.editing = false;
         this.attempt = next; this.selected = ''; this.page = outcome(next) ? 'ending' : 'play';
       } else if (action === 'original') { this.readReturn = this.page === 'finish' ? 'finish' : null; this.page = 'original'; this.originalIndex = 0; }
       else if (action === 'reread') { this.reflectionSelection = reflectionSelection(container, 'palace-reflection'); this.readReturn = 'finish'; this.originalIndex = this.originalPages.findIndex(p => topicOf(p) === this.topic); this.page = 'original'; }
       else if (action === 'original-next') {
-        if (this.originalIndex < this.originalPages.length - 1) this.originalIndex++;
+        if (this.originalIndex < this.originalPages.length - 1) { this.originalIndex++; playEffect('page'); }
         else { this.page = 'finish'; this.readReturn = null; }
-      } else if (action === 'original-back') this.originalIndex = Math.max(0, this.originalIndex - 1);
+      } else if (action === 'original-back' && this.originalIndex > 0) { this.originalIndex--; playEffect('page'); }
       else if (action === 'reading-return') { this.page = this.readReturn || 'finish'; this.readReturn = null; }
       else if (action === 'mark') { this.topic = topicOf(this.originalPages[this.originalIndex]); this.marked = this.topic; }
-      else if (action === 'topic') { this.topic = control.dataset.topic; this.comparisonPane = 'source'; }
-      else if (action === 'reading-support') { sheet.querySelector('[data-rabbit-reading-support]').showModal(); return; }
+      else if (action === 'topic') { this.topic = control.dataset.topic; this.reflectionPage = null; this.markNotice = ''; this.comparisonPane = 'source'; }
+      else if (action === 'source-prev' || action === 'source-next') {
+        const pages = this.originalPages.map((p, i) => topicOf(p) === this.topic ? i : -1).filter(i => i >= 0);
+        const position = pages.indexOf(this.sourcePage) + (action === 'source-prev' ? -1 : 1);
+        if (pages[position] === undefined) return;
+        this.reflectionPage = pages[position]; playEffect('page');
+      }
+      else if (action === 'reading-support') { this.syncReadingMarkControls(sheet); sheet.querySelector('[data-rabbit-reading-support]').showModal(); return; }
       else if (action === 'mark-line' || action === 'clear-mark') {
         const mark = action === 'clear-mark' ? null : { turn: Number(control.dataset.markTurn), part: control.dataset.markPart };
         if (mark && !markedConversationLine({ speakers: names }, this.attempt, mark)) return;
-        this.annotations[this.topic] = mark ? { mark } : {};
+        const annotation = { ...this.annotations[this.topic] };
+        if (mark) annotation.mark = mark; else delete annotation.mark;
+        this.markNotice = ''; this.annotations[this.topic] = annotation;
       }
+      else if (action === 'clear-thought-change') { delete this.annotations[this.topic]?.change; }
       else if (action === 'retry') {
         const next = retryExperience(this.attempt);
         if (next === this.attempt) return;

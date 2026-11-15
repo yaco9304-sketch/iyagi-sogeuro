@@ -56,7 +56,7 @@ test('only an exact registered digest of the same activity, work and role select
   assert.equal(dialogueDefinitionFor({ ...base, role: 'king', contentDigest: interimDigest }), null);
   assert.equal(dialogueDefinitionFor({ ...base, episode: 'happy-prince-v1', contentDigest: interimDigest }), null);
   assert.equal(dialogueDefinitionFor({ activityVersion: 'tokki-court-dialogue-v2', episode: 'palace-draft-v4', role: 'rabbit', contentDigest: interimDigest }).digest, 'tokki-court-class-v2#4dc2031f', 'another activity id ignores it');
-  assert.equal(Object.keys(dialogueDefinitions).length, 29); assert.equal(dialogueDefinitions[activityVersion].digest, correctedDigest);
+  assert.equal(Object.keys(dialogueDefinitions).filter(id => !dialogueDefinitions[id].roleLearning).length, 29); assert.equal(dialogueDefinitions[activityVersion].digest, correctedDigest);
   assert.equal(dialogueForRole('palace-draft-v4', 'rabbit').digest, correctedDigest, 'new classes use the corrected manuscript');
   const record = script => ({ kind: 'classroom-dialogue', work: 'palace-draft-v4', role: 'rabbit', script });
   assert(dialogueRecordCurrent(record(interimDigest))); assert(dialogueRecordCurrent(record(correctedDigest)));

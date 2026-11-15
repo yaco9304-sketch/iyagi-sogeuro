@@ -28,7 +28,7 @@ test('the v4 solo manuscript, the v1 court class and every other class digest st
   assert.equal(characterScript(tokkiCourtWork), before.tokkiCourtV1);
   for (const [id, digest] of Object.entries(before.dialogues)) assert.equal(dialogueDefinitions[id].digest, digest, id);
   // The later mayor picture edition (Phase K remaining) is the only other addition.
-  assert.deepEqual(Object.keys(dialogueDefinitions).filter(id => !before.dialogues[id]), ['tokki-court-dialogue-v2', 'mayor-grounded-dialogue-v2', 'child-grounded-dialogue-v1', 'swallow-grounded-dialogue-v1', 'tokki-court-dialogue-v3', 'prince-dialogue-v2', 'minister-dialogue-v2', 'changnam-dialogue-v2', 'teacher-perspective-dialogue-v2']);
+  assert.deepEqual(Object.keys(dialogueDefinitions).filter(id => !dialogueDefinitions[id].roleLearning).filter(id => !before.dialogues[id]), ['tokki-court-dialogue-v2', 'mayor-grounded-dialogue-v2', 'child-grounded-dialogue-v1', 'swallow-grounded-dialogue-v1', 'tokki-court-dialogue-v3', 'prince-dialogue-v2', 'minister-dialogue-v2', 'changnam-dialogue-v2', 'teacher-perspective-dialogue-v2']);
   assert.match(tokkiScript, /^tokki-palace-experience-v5#/); assert.notEqual(tokkiScript, before.tokkiScript);
 });
 
@@ -95,7 +95,7 @@ test('court class v1 keeps the v4 routes; v2 and v3 follow v5, and v3 is the one
   assert.deepEqual(ends(v2), ['end-escort', 'end-hold', 'end-refused']);
   const v3 = dialogueDefinitions['tokki-court-dialogue-v3'];
   assert.deepEqual(ends(v3), ends(v2));
-  assert.equal(dialogueForRole('palace-draft-v4', 'rabbit'), v3);
+  assert.equal(dialogueForRole('palace-draft-v4', 'rabbit').work, v3.work);
   assert.deepEqual(v3.work.readings.find(r => r.id === 'class-tokki-shore').actions, ['escort']);
   assert.deepEqual(v2.work.readings.find(r => r.id === 'class-tokki-shore').actions, ['escort']);
   assert.equal(v2.labels.lesson, v1.labels.lesson);
@@ -144,7 +144,7 @@ test('an old v1 court class keeps the v4 reply through progress, a server restar
     for (let i = 1; i < 4; i++) send2(i, 'dialogue-action', { action: 'search', dialogueRevision: 1 });
     for (let i = 0; i < 4; i++) send2(i, 'read');
     const now = fresh.get(current.students[0].snapshot.code, current.students[0].token, 8);
-    assert.equal(now.activityVersion, 'tokki-court-dialogue-v3'); assert.equal(now.stage, 'compare');
+    assert.equal(now.activityVersion, 'rabbit-role-learning-dialogue-v1'); assert.equal(now.stage, 'compare');
     const replayed = replayDialogue(now.current.dialogue.actions, undefined, dialogueDefinitionFor(now));
     assert.equal(replayed.state.end, 'end-refused'); assert.equal(replayed.state.last.text, groundedData.medicineReplies.search);
   } finally { rmSync(dir, { recursive: true, force: true }); }

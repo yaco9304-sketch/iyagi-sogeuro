@@ -44,3 +44,12 @@ test('every primary classroom shows actual first and final judgments without ena
   }
  }
 });
+
+test('a thought-change-only record remains readable without uploading or inventing a reflection',()=>{
+ const fixture=soloFixture('honggildong-v3','father','');const data=JSON.parse(fixture.value);
+ data.records[0].snapshot.readings[0].thoughtChange='생각이 그대로예요';
+ data.records[0].snapshot.readings[0].thoughtBasis='끝까지 듣기';
+ const disk={getItem:()=>JSON.stringify(data),setItem(){assert.fail('must not write');}};
+ const item=soloMemories(disk,'honggildong-v3').items[0];
+ assert.equal(item.readings[0].thoughtChange,'생각이 그대로예요');assert.equal(item.readings[0].thoughtBasis,'끝까지 듣기');assert.equal(item.readings[0].response,'');
+});

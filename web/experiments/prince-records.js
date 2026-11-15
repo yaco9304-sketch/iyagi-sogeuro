@@ -1,3 +1,5 @@
+import { princeEvidenceLine } from './prince-reading-evidence.js';
+import { thoughtChanges } from '../dist/reading-support.js';
 import {restorePreview} from './prince-preview-state.js';
 import {princeEntryReading} from './prince-entry-reading.js';
 export const princeStorageKey='iyagi-prince-three-nights-v1';
@@ -39,8 +41,9 @@ export function princeMemories(storage) {
    readings:[
     ...(entry.ui.entryReading?.note?.trim()?[{title:'체험 전 생각',response:entry.ui.entryReading.note,label:princeEntryReading.label,
      text:princeEntryReading.pages.map(p=>[p.title,...p.paragraphs].join('\n')).join('\n\n')}]:[]),
-    ...(entry.ui.reflection?.trim()?[{title:'원작을 읽고 남긴 생각',response:entry.ui.reflection,label:'내가 쓴 해석',text:'',
-     ...(entry.ui.evidence!==null?{marked:`당시 원작 읽기 화면의 ${entry.ui.evidence+1}번째 대목을 골랐어요. 원전의 쪽 번호는 아니에요.`}:{})}]:[]),
+    ...(entry.ui.reflection?.trim() || entry.ui.evidence!==null || thoughtChanges[entry.ui.thoughtChange] ?[{title:'원작을 읽고 남긴 생각',response:entry.ui.reflection,label:'내가 쓴 해석',text:'',
+     ...(thoughtChanges[entry.ui.thoughtChange]?{thoughtChange:thoughtChanges[entry.ui.thoughtChange]}:{}),
+     ...(princeEvidenceLine(entry.ui.evidenceMark)?{marked:`${princeEvidenceLine(entry.ui.evidenceMark).label} · ${princeEvidenceLine(entry.ui.evidenceMark).title} · “${princeEvidenceLine(entry.ui.evidenceMark).text}”`}:entry.ui.evidence!==null?{marked:`당시 원작 읽기 화면의 ${entry.ui.evidence+1}번째 대목을 골랐어요. 원전의 쪽 번호는 아니에요.`}:{})}]:[]),
    ],
   }))};
  }catch{return {items:[],unreadable:true};}

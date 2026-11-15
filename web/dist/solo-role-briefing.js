@@ -1,8 +1,10 @@
+import { roleFrameFor } from './role-briefing-view.js';
+export { roleBriefingMarkup } from './role-briefing-view.js';
 import { characterWorkFor } from './character-experience-data.js';
 import { getEpisode } from './episode-registry.js';
 
 // New solo entry follows the current manuscript, not an older shared-room situation.
-export function soloRoleBriefing(episodeId, roleId) {
+function openingFor(episodeId, roleId) {
   const role = getEpisode(episodeId)?.roles.find(item => item.id === roleId);
   if (!role) return null;
   if (episodeId === 'happy-prince-v1' && roleId === 'prince-statue') return {
@@ -26,4 +28,9 @@ export function soloRoleBriefing(episodeId, roleId) {
     name: role.name, lines: [...work.opening],
     basis: `current character manuscript: ${episodeId}/${roleId}`,
   } : null;
+}
+
+export function soloRoleBriefing(episodeId, roleId) {
+  const opening = openingFor(episodeId, roleId);
+  return opening ? { ...opening, ...(roleFrameFor(roleId) ? { frame: roleFrameFor(roleId) } : {}) } : null;
 }

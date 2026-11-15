@@ -36,7 +36,7 @@ test('the agreed digest table, the frozen modules and every earlier class defini
   assert.deepEqual(Object.fromEntries(characterWorks.map(w => [`${w.episode}/${w.role}`, characterScript(w)])), before('script-digests.json').allCharacterWorks);
   const old = before('dialogue-definitions.json');
   for (const [id, digest] of Object.entries(old)) assert.equal(dialogueDefinitions[id].digest, digest, id);
-  assert.deepEqual(Object.keys(dialogueDefinitions).filter(id => !old[id]), ['tokki-court-dialogue-v3', 'prince-dialogue-v2', 'minister-dialogue-v2', 'changnam-dialogue-v2', 'teacher-perspective-dialogue-v2']);
+  assert.deepEqual(Object.keys(dialogueDefinitions).filter(id => !dialogueDefinitions[id].roleLearning).filter(id => !old[id]), ['tokki-court-dialogue-v3', 'prince-dialogue-v2', 'minister-dialogue-v2', 'changnam-dialogue-v2', 'teacher-perspective-dialogue-v2']);
   const hashes = JSON.parse(readFileSync(new URL('../../output/development/passage-selection-rationale-2026-11-09/final-application/before-hashes.json', import.meta.url)));
   for (const name of ['tokki-experience-data.js', 'tokki-experience-data-v5.js', 'tokki-source.js', 'happy-prince-data.js']) assert.equal(sha(name), hashes[`web/dist/${name}`], name);
   const recorded = Object.fromEntries(readFileSync(new URL('../../output/development/passage-selection-rationale-2026-11-09/final-application/claude/implementation/before/dist-sha256.txt', import.meta.url), 'utf8').trim().split('\n').map(line => line.trim().split(/\s+/).reverse()));
@@ -121,7 +121,7 @@ test('prince v3 links the gold, the mayor and professor, and the heart and God; 
   assert.deepEqual(getEpisode('happy-prince-v1').passages.map(item => item.id), ['prince-feet', 'prince-night', 'prince-useful']);
   assert.equal(dialogueDefinitions['prince-dialogue-v1'].work, princeV2());
   assert.equal(dialogueDefinitions['prince-dialogue-v2'].work, princeConversationV3);
-  assert.equal(dialogueForRole('happy-prince-v1', 'prince-statue').activityVersion, 'prince-dialogue-v2');
+  assert.equal(dialogueForRole('happy-prince-v1', 'prince-statue').activityVersion, 'prince-statue-role-learning-dialogue-v1');
   assert.deepEqual(princeConversationV3.nodes, princeV2().nodes, 'the conversation does not change');
   const old = new CharacterExperience(); old.configure(princeV2());
   assert.equal(old.passage(2).pages, undefined); assert.equal(old.passage(2).reading, '이제 아름답지 않으니 더는 쓸모가 없군.');
@@ -169,7 +169,7 @@ test('a saved prince v2 solo resumes as v2 through render, reload and retry; lea
 });
 
 test('retained prince and minister v2 editions resume; unsupported older editions stay read-only', () => {
-  assert.deepEqual(resumableCharacterEditions.map(work => work.version), ['gildong-conversation-v3', 'gildong-linked-scenes-v1', 'prince-conversation-v2', 'minister-conversation-v2', 'minister-conversation-v3', 'changnam-conversation-v2', 'teacher-perspective-v1', 'turtle-perspective-v1', 'king-perspective-v1']);
+  assert.deepEqual(resumableCharacterEditions.map(work => work.version), ['gildong-conversation-v3', 'gildong-linked-scenes-v1', 'prince-conversation-v2', 'minister-conversation-v2', 'minister-conversation-v3', 'changnam-conversation-v2', 'teacher-perspective-v1', 'turtle-perspective-v1', 'king-perspective-v1', 'swallow-grounded-conversation-v1']);
   const stale = { kind: 'character-experience', work: 'happy-prince-v1', role: 'prince-mayor', script: 'mayor-grounded-conversation-v1#0c5ad524', attempt: { version: 'mayor-grounded-conversation-v1', state: { history: [] } } };
   assert.equal(characterRecordRestorable(stale), false);
 });
@@ -183,8 +183,8 @@ test('rooms opened with the earlier definitions keep their manuscript; a new roo
     assert.equal(store.get(student.snapshot.code, student.token, 8).contentDigest, dialogueDefinitions[activityVersion].digest, activityVersion);
     assert.equal(dialogueDefinitions[activityVersion].digest, before('dialogue-definitions.json')[activityVersion]);
   }
-  assert.equal(dialogueForRole('palace-draft-v4', 'rabbit').activityVersion, 'tokki-court-dialogue-v3');
-  assert.equal(dialogueForRole('happy-prince-v1', 'prince-statue').activityVersion, 'prince-dialogue-v2');
+  assert.equal(dialogueForRole('palace-draft-v4', 'rabbit').activityVersion, 'rabbit-role-learning-dialogue-v1');
+  assert.equal(dialogueForRole('happy-prince-v1', 'prince-statue').activityVersion, 'prince-statue-role-learning-dialogue-v1');
 });
 
 // A longer solo story must not silently change the classroom manuscript or protocol.
@@ -192,7 +192,7 @@ test('new Gildong solo entry and classroom create/rejoin select their own editio
   const solo = new CharacterExperience(); solo.configure('honggildong-v3');
   assert.equal(solo.work.version, 'gildong-linked-scenes-v2');
   const definition = dialogueForRole('honggildong-v3', 'gildong');
-  assert.equal(definition.activityVersion, 'gildong-dialogue-v1');
+  assert.equal(definition.activityVersion, 'gildong-role-learning-dialogue-v1');
   assert.equal(definition.digest, 'gildong-conversation-v3#7e3980f8');
   {
     const store = new RoomStore();

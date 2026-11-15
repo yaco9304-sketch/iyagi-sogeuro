@@ -23,13 +23,14 @@ export function speakAsCharacter(work, attempt, id, authored, revision = attempt
   if (attempt.version !== work.version || revision !== attempt.state.revision
       || (authored !== undefined && !validAuthoredSpeech(authored))) return attempt;
   const choice = characterChoices(work, attempt).find(item => item.id === id);
-  if (!choice) return attempt;
+  if (!choice || (choice.kind === 'action' && authored !== undefined)) return attempt;
   const prior = [...attempt.state.history].reverse().find(item => choice.after?.[item.action]);
   const conditional = choice.replies?.find(item => Object.entries(item.when).every(([key, value]) => attempt.state.facts[key] === value));
   const reply = conditional || (prior ? choice.after[prior.action] : choice.reply);
   const next = structuredClone(attempt);
   Object.assign(next.state.facts, choice.sets);
   next.state.history.push({ node: attempt.state.node, action: id,
+    ...(choice.kind === 'action' ? { kind: 'action' } : {}),
     speech: authored === undefined ? choice.speech : authored, gist: choice.gist || choice.label,
     authored: authored !== undefined, meaningDriven: authored !== undefined || attempt.state.history.some(item => item.authored),
     speaker: reply.speaker, response: reply.text, ...(reply.origin ? { origin: structuredClone(reply.origin) } : {}), transition: choice.transition || '', listeners: choice.listeners || [reply.speaker], facts: structuredClone(next.state.facts), place: 'encounter' });

@@ -123,3 +123,6 @@ body[data-production=true] #stage.observation-stage .scene.observation,#stage.ob
 .top .reference-tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}.top .reference-tools button{margin-left:0}
 
 .observations{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.observations button{min-height:44px;background:transparent;color:inherit;border:1px solid currentColor}.observations button[aria-pressed=true]{background:#e9e1cd;color:#233b39}.observations button:focus-visible{outline:3px solid #ad632f;outline-offset:3px}
+
+.evidence-quotes button{display:block;width:100%;text-align:start;margin-block:12px;overflow-wrap:anywhere}.evidence-quotes button[aria-pressed=true]{border:2px solid currentColor;text-decoration:underline;text-underline-offset:4px}[data-thought-change]{min-inline-size:0;margin-block:20px;padding:16px}[data-thought-change] .evidence{min-height:48px}
+dialog label[for="reflection-draft"]{display:block;margin-block-start:16px}

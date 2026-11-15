@@ -13,7 +13,7 @@ export function soloMemories(storage,episode) {
     if((record.work==='tokki-palace'?'palace-draft-v4':record.work)!==episode)continue;
     const s=record.snapshot;
     items.push({role:record.role,roleName:s.roleName,title:s.title,attempt:index+1,lines:s.lines,
-     readings:s.readings.filter(r=>r.response.trim()||r.marked)});
+     readings:s.readings.filter(r=>r.response.trim()||r.marked||r.thoughtChange||r.discussionChange||r.discussionReason)});
    }
   }
  }catch{unreadable=true;}
@@ -54,6 +54,10 @@ export function mountSoloMemory(root,{episode,role,storage=safeLocalStorage(),si
      const block=el('details');block.append(el('summary',reading.title));
      if(reading.response)block.append(el('p','내가 쓴 생각 · '+reading.response));
      if(reading.marked)block.append(el('p','기록한 표시 · '+reading.marked));
+     if(reading.thoughtBasis)block.append(el('p','생각을 비교한 선택 · '+reading.thoughtBasis));
+     if(reading.thoughtChange)block.append(el('p','원작을 읽고 · '+reading.thoughtChange));
+     if(reading.discussionReason)block.append(el('p','토의 뒤 판단한 까닭 · '+reading.discussionReason));
+     if(reading.discussionChange)block.append(el('p','토의 뒤 · '+reading.discussionChange));
      if(reading.text){const source=el('details');source.append(el('summary','그때 생각을 남긴 대목'),el('p',reading.label),el('blockquote',reading.text));block.append(source);}
      content.append(block);
     }

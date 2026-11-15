@@ -14,7 +14,7 @@ const plain = value => value && typeof value === 'object' && !Array.isArray(valu
 const fields = (value, keys) => need(plain(value) && Object.keys(value).every(k => keys.includes(k)), '제출 형식을 확인해 주세요.', 400);
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export const historyLimit = 10;
-const words = (speeches, reflections) => JSON.stringify([speeches.map(v => [v.requestId, v.text]).sort(), reflections.map(v => [v.passage, v.text, v.interpretation ?? null, v.source ?? null, v.mark ?? null, v.change ?? null, v.discussionChange ?? null]).sort()]);
+const words = (speeches, reflections) => JSON.stringify([speeches.map(v => [v.requestId, v.text]).sort(), reflections.map(v => [v.passage, v.text, v.interpretation ?? null, v.source ?? null, v.mark ?? null, v.change ?? null, v.discussionChange ?? null, v.discussionReason ?? null]).sort()]);
 const sameWords = (old, speeches, reflections) => words(old.speeches, old.reflections) === words(speeches, reflections);
 function lesson(store, code) {
  const c = store.classrooms[code]; need(c && store.clock() < expiresAt(c, store.ttlMs), '수업 기록을 찾을 수 없어요.', 404);
@@ -45,15 +45,15 @@ export function putStudentWriting(store, code, token, input) {
  speeches = input.speeches.map(value => {
   fields(value, ['requestId', 'text']); need(typeof value.text === 'string' && value.text.trim().length > 0 && [...value.text].length <= 100, '대사는 100자 안으로 제출해 주세요.', 400);
   const index = actions.findIndex(a => a.requestId === value.requestId); need(index >= 0 && !seen.has(value.requestId), '실제로 전한 대사인지 확인해 주세요.', 400); seen.add(value.requestId);
-  const h = history[index]; return { requestId: value.requestId, sequence: index, text: value.text, action: h.action, meaning: h.gist, speaker: h.speaker, response: h.response, origin: h.origin };
+  const h = history[index]; need(h.kind !== 'action', '물건 행동에는 대사를 제출할 수 없어요.', 400); return { requestId: value.requestId, sequence: index, text: value.text, action: h.action, meaning: h.gist, speaker: h.speaker, response: h.response, origin: h.origin };
  });
  reflections = Object.entries(input.reflections).map(([id, value]) => {
-  if (typeof value !== 'string') { need(definition.learningSupport, '이 판본은 글만 제출할 수 있어요.', 400); fields(value, ['text', 'mark', 'change', 'discussionChange']); }
+  if (typeof value !== 'string') { need(definition.learningSupport, '이 판본은 글만 제출할 수 있어요.', 400); fields(value, ['text', 'mark', 'change', 'discussionChange', ...(definition.roleLearning ? ['discussionReason'] : [])]); }
   const text = typeof value === 'string' ? value : value.text;
   const reading = definition.work.readings.find(r => (r.id || r.passage) === id); need(reading && typeof text === 'string' && [...text].length <= 1000, '감상 대목과 글 길이를 확인해 주세요.', 400);
   // A student excluded before reading their own story has no reading to reflect on.
   need(['branch', 'compare', 'wrap'].includes(isExcluded(room, player.id) ? room.excluded[player.id].stage : room.stage), '이야기를 읽은 뒤 감상을 제출해 주세요.');
-  let mark = null, change = null, discussionChange = null;
+  let mark = null, change = null, discussionChange = null, discussionReason = '';
   if (typeof value !== 'string') {
    if (value.mark != null) {
     fields(value.mark, value.mark.turn === undefined ? ['page', 'block'] : ['turn', 'part']);
@@ -61,10 +61,11 @@ export function putStudentWriting(store, code, token, input) {
     const submittedHistory = history.map((h, index) => ({ ...h, speech: speeches.find(v => v.sequence === index)?.text || h.speech }));
     mark = readingMark(definition.work, { state: { history: submittedHistory } }, p, value.mark); need(mark, '표시한 말의 위치를 확인해 주세요.', 400);
    }
+   if (value.discussionReason !== undefined) { need(typeof value.discussionReason === 'string' && value.discussionReason.length <= 1000, '토의 뒤 판단한 까닭은 1000자 안으로 남겨 주세요.', 400); discussionReason = value.discussionReason; }
    if (value.discussionChange != null) { need(Object.hasOwn(discussionChanges, value.discussionChange), '토의 뒤 생각 선택을 확인해 주세요.', 400); discussionChange = value.discussionChange; }
    if (value.change != null) { need(Object.hasOwn(thoughtChanges, value.change), '생각 변화 선택을 확인해 주세요.', 400); change = value.change; }
   }
-  return { passage: id, text, title: reading.title || id, ...(definition.learningSupport ? { mark, change, discussionChange } : {}) };
+  return { passage: id, text, title: reading.title || id, ...(definition.learningSupport ? { mark, change, discussionChange, ...(definition.roleLearning ? { discussionReason } : {}) } : {}) };
  });
  }
  const next = structuredClone(c), old = c.writings?.[key];
@@ -178,6 +179,7 @@ export function teacherWritingText(store, code, token) {
   for (const reading of work.readings) {
    const id = reading.id || reading.passage, p = passage(id), mine = r.reflections.find(v => v.passage === id);
    lines.push(`- ${p.title} · ${p.readingLabel || '원작 대목'}`, indent(p.reading || p.quote || '이 판본 자료에 대목 글이 없어요.'), indent(`감상: ${!mine ? '제출하지 않음' : mine.text ? mine.text : '비워서 제출함'}`));
+   if (mine?.discussionReason) lines.push(indent(`토의 뒤 판단한 까닭: ${mine.discussionReason}`));
    if (mine?.discussionChange) lines.push(indent(`토의 뒤 내 생각: ${discussionChanges[mine.discussionChange]}`));
    if (mine?.mark) lines.push(indent(`표시한 말: ${mine.mark.text}`));
    if (mine?.change) lines.push(indent(`읽고 난 내 생각: ${thoughtChanges[mine.change]}`));
@@ -188,7 +190,7 @@ export function teacherWritingText(store, code, token) {
    lines.push('', '[앞서 제출한 글 · 고친 과정]');
    for (const h of r.history) {
     lines.push(`- ${h.revision}회째 제출 · ${when(h.submittedAt)}`);
-    for (const v of h.reflections) lines.push(indent(`${passage(v.passage)?.title || v.passage}: ${v.text || '비워서 제출함'}`), ...(v.mark ? [indent(`표시한 말: ${v.mark.text}`)] : []), ...(v.change ? [indent(`원작을 읽고: ${thoughtChanges[v.change]}`)] : []), ...(v.discussionChange ? [indent(`토의 뒤: ${discussionChanges[v.discussionChange]}`)] : []));
+    for (const v of h.reflections) lines.push(indent(`${passage(v.passage)?.title || v.passage}: ${v.text || '비워서 제출함'}`), ...(v.mark ? [indent(`표시한 말: ${v.mark.text}`)] : []), ...(v.change ? [indent(`원작을 읽고: ${thoughtChanges[v.change]}`)] : []), ...(v.discussionChange ? [indent(`토의 뒤: ${discussionChanges[v.discussionChange]}`)] : []), ...(v.discussionReason ? [indent(`토의 뒤 판단한 까닭: ${v.discussionReason}`)] : []));
     for (const v of h.speeches) lines.push(indent(`직접 쓴 말: ${v.text}`));
    }
   }

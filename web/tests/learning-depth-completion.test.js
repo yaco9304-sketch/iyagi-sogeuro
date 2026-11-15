@@ -49,7 +49,7 @@ test('one chosen exchange returns to reading without inventing the remainder, in
 });
 test('new teacher classes accept only canonical marked lines; other students never receive them; edits preserve earlier submission', () => {
   const d = dialogueForRole('everlasting-shirt-v1', 'shirt-teacher'), store = new RoomStore();
-  assert.equal(d.activityVersion, 'teacher-perspective-dialogue-v2');
+  assert.equal(d.activityVersion, 'shirt-teacher-role-learning-dialogue-v1');
   const t = createClassroom(store, { episode: d.episode, role: d.role, activityVersion: d.activityVersion, groups: 1, writingVersion: 'class-writing-v1', requestId: randomUUID() });
   const students = Array.from({ length: 4 }, (_, i) => joinClassroom(store, t.snapshot.code, { group: 1, nickname: `학생${i}`, protocol: 6, requestId: randomUUID() }));
   const state = i => store.get(students[i].snapshot.code, students[i].token, 6);

@@ -3,9 +3,10 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const root = new URL('../../', import.meta.url);
 const files = new Map([
+ ['/output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json',['output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json','application/json; charset=utf-8']],
  ['/', ['web/experiments/prince-preview.html','text/html; charset=utf-8']],
- ...['prince-preview.js','prince-first-request.js','prince-reading-settings.js','prince-preview-state.js','prince-preview-content.js','prince-three-nights.js'].map(name=>['/'+name,['web/experiments/'+name,'text/javascript; charset=utf-8']]),
- ...['work-synopsis.js','work-introduction-data.js','music-controller.js','music-registry.js'].map(name=>['/dist/'+name,['web/dist/'+name,'text/javascript; charset=utf-8']]),
+ ...['prince-preview.js','prince-first-request.js','prince-reading-settings.js','prince-preview-state.js','prince-reading-evidence.js','prince-entry-reading.js','prince-replay-comparison.js','prince-preview-content.js','prince-three-nights.js'].map(name=>['/'+name,['web/experiments/'+name,'text/javascript; charset=utf-8']]),
+ ...['work-synopsis.js','work-introduction-data.js','music-controller.js','music-registry.js','role-briefing-view.js','solo-role-briefing.js','reading-support.js','work-reading-route.js','sound-effects.js'].map(name=>['/dist/'+name,['web/dist/'+name,'text/javascript; charset=utf-8']]),
  ['/dist/work-introduction.css',['web/dist/work-introduction.css','text/css; charset=utf-8']],
  ['/prince-preview.css',['web/experiments/prince-preview.css','text/css; charset=utf-8']],
  ...['dialogue-draft','reading-pages'].map(name=>['/'+name+'.json',['output/development/numeric-game-review-2026-11-12/manuscript/'+name+'.json','application/json; charset=utf-8']]),

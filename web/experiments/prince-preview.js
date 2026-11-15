@@ -1,5 +1,8 @@
+import { princeSourceQuotes, princeEvidenceLine } from './prince-reading-evidence.js';
+import { roleFrameFor, roleBriefingMarkup } from '../dist/role-briefing-view.js';
+import { playEffect } from '../dist/sound-effects.js';
 import { openSynopsis } from '../dist/work-synopsis.js';
-import { reflectionWritingHint } from '../dist/reading-support.js';
+import { reflectionWritingHint, thoughtChanges } from '../dist/reading-support.js';
 import { readingRoute } from '../dist/work-reading-route.js';
 import {mountPrinceReadingSettings} from './prince-reading-settings.js';
 import { princePrototypeActions, createPrincePrototype, retryPrinceSecondNight } from './prince-three-nights.js';
@@ -33,14 +36,14 @@ function save(next, redraw = true) {
   if(redraw)render();
   return true;
 }
-function changeUi(change, redraw=true){const next=structuredClone(pending || store.snapshot());Object.assign(activeEntry(next).ui,change);return save(next,redraw);}
+function changeUi(change, redraw=true){const next=structuredClone(pending || store.snapshot()),previous=activeEntry(next).ui;const turned=(change.page!==undefined && change.page!==previous.page)||(change.entryReading && change.entryReading.page!==previous.entryReading?.page);Object.assign(previous,change);const saved=save(next,redraw);if(saved && turned)playEffect('page');return saved;}
 function command(type, revision, value) {
   if(pending){
     if(type==='write')pending=dispatchPreview(pending,{type,value,revision:activeEntry(pending).record.state.revision});
     return;
   }
   const current=store.snapshot();const next=dispatchPreview(current,{type,revision,...(value!==undefined?{value}:{})});
-  if(next!==current)save(next,type!=='write');
+  if(next!==current && save(next,type!=='write') && ['request','ask_stay','finish_request','confirm','withdraw','say_goodbye','ask_about_egypt','ask_city_report','ask_leave_for_egypt'].includes(type))playEffect('confirm');
 }
 function makeDialog(title){
   const d=node('dialog'),h=node('h2',title);h.id='preview-dialog-title';h.tabIndex=-1;h.autofocus=true;
@@ -202,7 +205,11 @@ function renderEntryReading(entry){
   const help=node('p','이 기기에만 저장돼요. 체험 뒤에 다시 볼 수 있어요.','writing-help');help.id='entry-save-help';
   const begin=node('button','왕자가 되어 시작하기');begin.type='submit';begin.dataset.action='entry-start';nav.append(begin);
   form.onsubmit=event=>{event.preventDefault();if(!pending)update({note:field.value,entered:true});};
-  form.append(question,label,field,help,nav);stage.append(form,entrySource());
+  const boundary=node('details',null,'first-reading-role-boundary');
+  boundary.append(node('summary','인물이 되어 시작할 때, 내가 아는 것은?'));
+  boundary.insertAdjacentHTML('beforeend',roleBriefingMarkup({frame:roleFrameFor('prince-statue'),lines:[]}));
+  boundary.append(node('p','원작에서 읽은 제비의 속마음은, 왕자가 직접 들은 말과 달라요.','writing-help'));
+  form.append(question,boundary,label,field,help,nav);stage.append(form,entrySource());
  }
  focusStage(heading);
 }
@@ -225,7 +232,7 @@ function showReplayComparison(comparison){
   for(const beat of sceneBeats(manuscript,path.result))response.append(node('p',`${beat.speaker}: ${beat.text}`));
   section.append(response);layout.append(section);
  }
- dialog.append(layout,node('p',comparison.sameAction?'같은 뜻을 골랐어요. 직접 쓴 말이나 그 까닭은 달랐나요?':'부탁을 바꾸니 무엇이 달라지고, 무엇은 그대로 남았나요?'));
+ dialog.append(layout,node('p','두 선택 뒤에도 나는 받침대에 붙어 있어 직접 갈 수 없어요.','replay-unchanged'),node('p',comparison.sameAction?'같은 뜻을 골랐어요. 직접 쓴 말이나 그 까닭은 달랐나요?':'부탁을 바꾸니 무엇이 달라지고, 무엇은 그대로 남았나요?'));
  const source=reading.pages.find(page=>page.id==='second-night');
  if(source)dialog.append(pageText(source));
  dialog.append(node('p','두 번째 밤의 선택 직후를 비교해요. 그 뒤에 한 선택까지 한 번에 바꾼 효과로 보지는 않아요.','provenance'));
@@ -256,6 +263,9 @@ function renderReading(entry){
  if(entry.ui.completed){
   const result=node('section',null,'result');result.append(node('h2','내가 남긴 생각'),node('p',entry.ui.reflection||'글 대신 말로 생각을 나누었어요.'));
   if(entry.ui.evidence!==null)result.append(node('p','함께 읽은 대목: '+reading.pages[entry.ui.evidence].title));
+  const marked=princeEvidenceLine(entry.ui.evidenceMark);
+  if(marked)result.append(node('p',`${marked.label}에서 짚은 말: “${marked.text}”`));
+  if(thoughtChanges[entry.ui.thoughtChange])result.append(node('p','읽고 난 내 생각: '+thoughtChanges[entry.ui.thoughtChange]));
   const retry=retryPrinceSecondNight(entry.record);
   if(retry)result.append(control('두 번째 밤에서 다르게 말해 보기',()=>save(retryPreview(store.snapshot())),'retry-night'));
   const parent=store.snapshot().attempts.find(item=>item.record.id===entry.record.parentId);
@@ -297,14 +307,38 @@ function showWriting(){
   editor.append(first);
  }
  if(readingOwnWords(page,entry.record,manuscript))editor.append(node('p',readingOwnWords(page,entry.record,manuscript),'my-words'));
- if(entry.ui.evidence!==null && entry.ui.evidence!==entry.ui.page)editor.append(node('p','앞서 고른 근거: '+reading.pages[entry.ui.evidence].title));
+ const selected=node('p',null,'my-words');selected.dataset.selectedEvidence='';selected.setAttribute('role','status');
  const evidence=node('label',null,'evidence');const check=node('input');check.type='checkbox';check.checked=entry.ui.evidence===entry.ui.page;
- check.onchange=()=>changeUi({evidence:check.checked?entry.ui.page:null},false);evidence.append(check,document.createTextNode('이 대목을 근거로 남기기'));editor.append(evidence);
+ const quoteControls=[];
+ const clear=control('짚은 말 지우기',()=>{if(changeUi({evidenceMark:null},false))updateEvidence();},'clear-evidence-mark');
+ const updateEvidence=()=>{
+  const ui=activeEntry(pending || store.snapshot()).ui,line=princeEvidenceLine(ui.evidenceMark);
+  selected.textContent=line?`${line.label} · ${line.title} · “${line.text}”`:ui.evidence!==null?`근거로 고른 대목: ${reading.pages[ui.evidence].title} · 제작진 ${reading.pages[ui.evidence].kind}`:'아직 짚은 말이 없어요. 표시하지 않고 말로 이야기해도 좋아요.';
+  clear.hidden=!line;check.checked=ui.evidence===entry.ui.page;
+  for(const b of quoteControls)b.setAttribute('aria-pressed',String(line?.page===entry.ui.page && line?.quote===Number(b.dataset.quote)));
+ };
+ const quotes=princeSourceQuotes(entry.ui.page);
+ if(quotes.length){
+  const picker=node('details',null,'evidence-quotes');picker.append(node('summary','대사에서 근거 짚기'),node('p','다른 말을 짚으면 앞서 짚은 말이 바뀌어요.'));
+  for(const quote of quotes){
+   const b=control(`“${quote.text}” 짚기`,()=>{if(changeUi({evidence:entry.ui.page,evidenceMark:{page:entry.ui.page,quote:quote.quote}},false))updateEvidence();},'mark-evidence');
+   b.dataset.quote=String(quote.quote);b.setAttribute('aria-pressed','false');quoteControls.push(b);picker.append(b);
+  }
+  source.insertBefore(picker,nav);
+ }
+ check.onchange=()=>{if(changeUi({evidence:check.checked?entry.ui.page:null,evidenceMark:null},false))updateEvidence();};
+ evidence.append(check,document.createTextNode('이 대목을 근거로 남기기'));editor.append(evidence,selected,clear);updateEvidence();
  const label=node('label','내 느낌과 그 까닭 · 말로 나누어도 좋아요.');label.htmlFor='reflection-draft';const field=node('textarea');field.id='reflection-draft';field.maxLength=2000;field.value=entry.ui.reflection;
  field.setAttribute('aria-describedby','reflection-writing-focus reflection-writing-hint');
  field.oninput=()=>changeUi({reflection:field.value},false);
  const finish=control('생각 남기고 마치기',()=>{if(changeUi({reflection:field.value,completed:true}))dialog.close();},'finish');
- editor.append(label,field,finish);layout.append(editor);dialog.append(layout);dialog.showModal();
+ const thoughts=node('fieldset');thoughts.dataset.thoughtChange='';thoughts.append(node('legend','원작을 읽고 난 내 생각 · 선택'));
+ for(const [value,text] of Object.entries(thoughtChanges)){
+  const option=node('label',null,'evidence'),radio=node('input');radio.type='radio';radio.name='prince-thought-change';radio.value=value;radio.checked=entry.ui.thoughtChange===value;
+  radio.onchange=()=>changeUi({thoughtChange:value},false);option.append(radio,document.createTextNode(text));thoughts.append(option);
+ }
+ thoughts.append(control('선택 지우기',()=>{if(changeUi({thoughtChange:''},false))thoughts.querySelectorAll('input').forEach(input=>{input.checked=false;});},'clear-thought-change'));
+ editor.append(label,field,thoughts,finish);layout.append(editor);dialog.append(layout);dialog.showModal();
 }
 recordsDialog.addEventListener('close',()=>{if(recordsDialog.contains(notice))document.querySelector('.top').after(notice);});
 function downloadRecords(bundle = pending || store.snapshot(), onlyId = null){
@@ -317,6 +351,9 @@ function downloadRecords(bundle = pending || store.snapshot(), onlyId = null){
    const page=reading.pages[entry.ui.evidence];
    lines.push(`근거로 고른 대목: ${page.title} (제작진 ${page.kind})`,page.text);
   }
+  const marked=princeEvidenceLine(entry.ui.evidenceMark);
+  if(marked)lines.push(`${marked.label}에서 짚은 말: “${marked.text}”`);
+  if(thoughtChanges[entry.ui.thoughtChange])lines.push('읽고 난 내 생각: '+thoughtChanges[entry.ui.thoughtChange]);
   lines.push('내가 남긴 생각: '+(entry.ui.reflection || '아직 남기지 않았어요.'));
   return lines.join('\n\n');
  })].join('\n\n────────────────────\n\n');

@@ -59,6 +59,7 @@ try {
       for (const role of [rolePaths[id].main,...rolePaths[id].contrast]) {
         if (role !== rolePaths[id].main && !await page.locator('.role-alternatives').evaluate(el=>el.open)) await page.locator('.role-alternatives summary').click();
         await page.locator(`[name="role"][value="${role}"]`).check();
+        await page.locator('.role-briefing-context summary').click();
         const briefing = await page.locator('.role-detail').innerText();
         for (const line of soloRoleBriefing(id,role).lines) assert(briefing.includes(line));
       }

@@ -107,7 +107,7 @@ export function mountConversationStage(container, owner) {
     speakerPortrait.width = 52; speakerPortrait.height = 52;
   }
   const narration = element('section', 'conversation-narration'); narration.setAttribute('aria-label', '지금 내 앞의 상황');
-  const mine = element('section', 'conversation-mine'); mine.setAttribute('aria-label', '내가 보낸 말');
+  const mine = element('section', 'conversation-mine'); mine.setAttribute('aria-label', previousTurn?.kind === 'action' ? '내가 한 행동' : '내가 보낸 말');
   if (own) mine.append(own);
   const next = control('next', '계속 읽기 →');
   const previous = control('previous', '← 앞의 말');
@@ -147,10 +147,11 @@ export function mountConversationStage(container, owner) {
   }
   let ownLaunch;
   if (own) {
-    ownLaunch = control('own-line', '방금 내가 한 말 보기');
+    const ownLabel = previousTurn?.kind === 'action' ? '방금 내가 한 행동' : '방금 내가 한 말';
+    ownLaunch = control('own-line', `${ownLabel} 보기`);
     ownLaunch.setAttribute('aria-haspopup', 'dialog');
     const dialog = element('dialog', 'conversation-tools-dialog conversation-own-dialog');
-    dialog.setAttribute('aria-label', '방금 내가 한 말');
+    dialog.setAttribute('aria-label', ownLabel);
     const close = control('close-own', '닫기');
     dialog.append(close, own.cloneNode(true));
     sheet.append(dialog); footer.append(ownLaunch);

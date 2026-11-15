@@ -1,7 +1,8 @@
+import { roleBriefingMarkup } from './role-briefing-view.js';
 import { studentFeedback } from './teacher-feedback.js';
 import {mountSoloThoughtPicker} from './solo-to-class.js';
 import {mountSoloMemory} from './solo-class-memory.js';
-import { thoughtChanges, discussionChanges } from './reading-support.js';
+import { readingMark, thoughtChanges, discussionChanges } from './reading-support.js';
 import { CharacterExperience } from './character-experience.js';
 import { characterChoices, characterMoment, validAuthoredSpeech } from './character-experience-engine.js';
 import { ExperienceRecords, safeLocalStorage, saveStatusMarkup, validClassroomDialogueRecord, sharedDeviceNote, closeKeepsNote, confirmMarkup, deleteFailedMarkup, downloadRecordText } from './experience-records.js';
@@ -14,7 +15,7 @@ export const classroomForgottenKey = 'iyagi-class-dialogue-forgotten-v1';
 // so a lost reply or a reload never makes a second revision or loses the words. Keyed by record id.
 export const classWritingPendingKey = 'iyagi-class-writing-pending-v1';
 const markPosition = mark => mark.turn === undefined ? { page: mark.page, block: mark.block } : { turn: mark.turn, part: mark.part };
-const reflectionValue = (r, supported) => supported ? { text: r.text, mark: r.mark ? markPosition(r.mark) : null, change: r.change || null, discussionChange: r.discussionChange || null } : r.text;
+const reflectionValue = (r, supported, roleLearning = false) => supported ? { text: r.text, mark: r.mark ? markPosition(r.mark) : null, change: r.change || null, discussionChange: r.discussionChange || null, ...(roleLearning ? { discussionReason: r.discussionReason || '' } : {}) } : r.text;
 const wordsKey = (speeches, reflections) => JSON.stringify([speeches.map(v => [v.requestId, v.text]).sort(), Object.entries(reflections).sort()]);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const button = (action, label, disabled = false) => `<button type="button" class="story-button" data-dialogue="${action}" ${disabled ? 'disabled' : ''}>${label}</button>`;
@@ -82,8 +83,12 @@ export class ClassroomDialogue extends CharacterExperience {
     this.draft = typeof ui.draft === 'string' && ui.draft.length <= 2000 ? ui.draft : '';
     this.draftEdited = ui.draftEdited === true;
     this.page = ['opening', 'play', 'ending', 'finish'].includes(ui.page) ? ui.page : 'play';
-    this.topic = Number.isInteger(ui.topic) && ui.topic >= 0 && ui.topic < this.work.readings.length ? ui.topic : 0;
-    this.sourcePage = Number.isInteger(ui.sourcePage) && ui.sourcePage >= 0 && ui.sourcePage < 10 ? ui.sourcePage : 0;
+    if (ui.page === 'original' && ['compare', 'wrap'].includes(this.room.snapshot?.stage)) this.page = 'original';
+    const index = value => Number.isInteger(value) && value >= 0 && value < this.work.readings.length ? value : 0;
+    this.topic = index(ui.topic); this.originalIndex = index(ui.originalIndex);
+    const source = this.passage(this.page === 'original' ? this.originalIndex : this.topic);
+    this.sourcePage = Number.isInteger(ui.sourcePage) && ui.sourcePage >= 0 && ui.sourcePage < (source.pages?.length || 1) ? ui.sourcePage : 0;
+    this.readReturn = this.page === 'original' && ui.readReturn === 'finish' ? 'finish' : null;
     this.previousStage = typeof ui.stage === 'string' ? ui.stage : null;
     // Reflections the student edited on this device. Older records did not keep this; there, written text counts.
     this.touched = new Set(Array.isArray(ui.touched) ? ui.touched.filter(id => typeof id === 'string') : Object.keys(this.responses).filter(id => this.responses[id]?.trim()));
@@ -151,7 +156,7 @@ export class ClassroomDialogue extends CharacterExperience {
   snapshot(attempt = this.attempt, responses = this.responses) {
     const base = super.snapshot(attempt, responses), c = this.context || {};
     const choices = [...(c.first ? [{ kind: 'meaning', label: '처음 고른 행동', text: startLabel(this.work, c.first) }] : []), ...(c.final ? [{ kind: 'meaning', label: '다시 고른 행동', text: startLabel(this.work, c.final) }] : [])];
-    return { ...base, lines: [...choices, ...base.lines] };
+    return { ...base, lines: [...choices, ...base.lines], readings: base.readings.map((r, i) => { const reason = this.annotations[this.passage(i).id]?.discussionReason; return reason ? { ...r, discussionReason: reason } : r; }) };
   }
   // Peer names and paths stay out of the device record.
   record(status = 'active') {
@@ -207,6 +212,17 @@ export class ClassroomDialogue extends CharacterExperience {
   }
   retryTools() { return ''; }
   readingSupportEnabled() { return Boolean(this.definition?.learningSupport); }
+  classSourceMarkup() {
+    const p = this.passage(), mark = this.annotations[p.id]?.mark, blocks = p.pages?.[this.sourcePage] || [];
+    return `<h3>원작에서 짚기</h3><p>${esc(p.readingLabel)} · ${this.sourcePage + 1} / ${p.pages?.length || 1}쪽</p><div class="class-source-lines">${blocks.map((block, index) => {
+      const source = readingMark(this.work, this.attempt, p, {page:this.sourcePage,block:index});
+      return source ? `<button type="button" class="story-button" data-class-source-mark="${index}" aria-pressed="${mark?.page === this.sourcePage && mark?.block === index}">${esc(source.text)}</button>` : `<p>${esc(block.text)}</p>`;
+    }).join('')}</div><nav aria-label="표시할 원작 대목 넘기기"><button type="button" class="story-button" data-class-source-page="-1" ${this.sourcePage === 0 ? 'disabled' : ''}>앞쪽</button><button type="button" class="story-button" data-class-source-page="1" ${this.sourcePage >= (p.pages?.length || 1)-1 ? 'disabled' : ''}>다음 쪽</button></nav><h3>내 체험에서 짚기</h3>`;
+  }
+  readingSupportTools() {
+    const markup = super.readingSupportTools();
+    return this.definition?.roleLearning ? markup.replace('<ol>', `<section data-class-source>${this.classSourceMarkup()}</section><ol>`) : markup;
+  }
   annotationChanged(id) { (this.touched ||= new Set()).add(id); }
   finishControl() {
     const s = this.room.snapshot, c = s.current;
@@ -267,7 +283,7 @@ export class ClassroomDialogue extends CharacterExperience {
   }
   situation() {
     const node = this.work.nodes[this.work.start];
-    return `<details class="discussion-scene-reread"><summary>상황 다시 읽기</summary><span class="story-badge">가상 장면</span>${this.work.opening.map(t => `<p>${esc(t)}</p>`).join('')}<p>${esc(node.observation)}</p>${node.line ? `<p><span class="palace-speaker">${esc(this.work.speakers[node.line.speaker])}</span>${esc(node.line.text)}</p>` : ''}</details>`;
+    return `<details class="discussion-scene-reread"><summary>상황 다시 읽기</summary><span class="story-badge">가상 장면</span>${this.definition.roleLearning ? roleBriefingMarkup({frame:this.definition.roleFrame,lines:this.work.opening}) : this.work.opening.map(t => `<p>${esc(t)}</p>`).join('')}<p>${esc(node.observation)}</p>${node.line ? `<p><span class="palace-speaker">${esc(this.work.speakers[node.line.speaker])}</span>${esc(node.line.text)}</p>` : ''}</details>`;
   }
   view(feedback = '') {
     const content = this.activityView(feedback), s = this.room.snapshot, out = s?.participation?.me === 'excluded';
@@ -293,18 +309,20 @@ export class ClassroomDialogue extends CharacterExperience {
     const absent = absentNotice(s, esc);
     if (s.stage === 'discuss') return shell(`${moved}${absent}${this.heading(this.definition.learningSupport ? this.definition.labels.prompt : '왜 그 말을 골랐는지 친구에게 말해 보세요.')}<ul class="dialogue-first-choices">${c.firstChoices.map(p => `<li><strong>${esc(p.nickname)}</strong><span>${esc(startLabel(this.work, p.action))}</span></li>`).join('')}</ul><p>같은 행동이라도 까닭은 다를 수 있어요. ${esc(this.definition.labels.firstSpeaker)}의 대답은 토의 뒤에 나와요.</p>${this.situation()}${c.acknowledged.discussed ? '<p data-dialogue-wait>친구의 까닭을 듣고 있어요.</p>' : button('discussion-done', '서로의 까닭을 들었어요', this.locked)}`);
     if (['first', 'final'].includes(s.stage) && c[s.stage]) return shell(`${moved}${absent}${this.heading(s.stage === 'first' ? '첫 생각을 정했어요' : '다시 생각해 정했어요')}<p>${esc(startLabel(this.work, c[s.stage]))}</p><p data-dialogue-wait>친구들이 고르고 있어요. 내 선택의 까닭을 생각해 보세요.</p>`);
-    const content = super.view().replace('</article>', `${this.discussionTools()}</article>`);
+    const preparation = this.definition.roleLearning && ['first', 'final'].includes(s.stage) ? `<button type="button" class="story-button" data-conversation-extra data-role-preparation aria-haspopup="dialog">지금 내 처지</button><dialog class="conversation-tools-dialog" data-role-preparation-dialog aria-labelledby="role-preparation-title"><header class="solo-memory-header"><h2 id="role-preparation-title">${esc(this.work.roleName)}인 나의 처지</h2><form method="dialog"><button class="story-button" autofocus>돌아가기</button></form></header>${roleBriefingMarkup({frame:this.definition.roleFrame,lines:this.work.opening})}</dialog>` : '';
+    const content = super.view().replace('</article>', `${preparation}${this.discussionTools()}</article>`);
     const kicker = s.stage === 'final' ? `<p class="palace-kicker">다시 고르기 · 처음과 같아도 좋아요. 처음 고른 행동: ${esc(startLabel(this.work, c.first))}</p>` : '';
     return `${feedback}${moved}${absent}${kicker}${s.paused ? '<p role="status">선생님이 잠시 멈췄어요. 쓰던 글은 남아 있어요.</p>' : ''}${content}`;
   }
   discussionTools() {
-    if (!['branch', 'wrap'].includes(this.room.snapshot.stage)) return '';
-    const selected = this.annotations[this.passage(0).id]?.discussionChange;
+    if (!['branch', 'compare', 'wrap'].includes(this.room.snapshot.stage)) return '';
+    const annotation = this.annotations[this.passage(0).id] || {};
+    const selected = annotation.discussionChange;
     const current=this.room.snapshot.current;
     const marking=this.readingSupportEnabled()
       ? `<p>선택하지 않고 돌아가도 좋아요. 제출할 때만 선생님께 전해져요.</p><fieldset><legend>토의 뒤 내 생각 · 선택</legend>${Object.entries(discussionChanges).map(([value, label]) => `<label><input type="radio" name="discussion-thought-change" value="${value}" ${selected === value ? 'checked' : ''}>${label}</label>`).join('')}</fieldset><button type="button" class="story-button" data-discussion-clear>선택 지우기</button>`
       : '<p>생각을 유지하거나 바꾼 까닭은 내 생각 쓰기 칸에 남겨 주세요.</p>';
-    return `<button type="button" class="story-button" data-conversation-extra data-discussion-launch aria-haspopup="dialog">토의 전후 내 판단 보기</button><dialog class="conversation-tools-dialog" data-discussion-dialog aria-labelledby="discussion-change-title"><header class="solo-memory-header"><h2 id="discussion-change-title">친구의 말을 듣고 나니</h2><form method="dialog"><button class="story-button" autofocus>돌아가기</button></form></header><section data-class-judgments><p>토의 전 내가 고른 뜻</p><blockquote>${esc(startLabel(this.work,current.first))}</blockquote><p>토의 뒤 내가 고른 뜻</p><blockquote>${esc(startLabel(this.work,current.final))}</blockquote></section><p>선택이 같아도 까닭은 달라질 수 있어요. 친구에게 들은 까닭과 작품에서 짚은 말을 떠올려 보세요.</p>${marking}</dialog>`;
+    return `<button type="button" class="story-button" data-conversation-extra data-discussion-launch aria-haspopup="dialog">토의 전후 내 판단 보기</button><dialog class="conversation-tools-dialog" data-discussion-dialog aria-labelledby="discussion-change-title"><header class="solo-memory-header"><h2 id="discussion-change-title">친구의 말을 듣고 나니</h2><form method="dialog"><button class="story-button" autofocus>돌아가기</button></form></header><section data-class-judgments><p>토의 전 내가 고른 뜻</p><blockquote>${esc(startLabel(this.work,current.first))}</blockquote><p>토의 뒤 내가 고른 뜻</p><blockquote>${esc(startLabel(this.work,current.final))}</blockquote></section><p>선택이 같아도 까닭은 달라질 수 있어요. 친구에게 들은 까닭과 작품에서 짚은 말을 떠올려 보세요.</p>${marking}${this.definition?.roleLearning ? `<div class="discussion-reason-field"><label for="discussion-reason">친구의 어떤 까닭을 듣고, 나는 왜 그대로 또는 다르게 골랐나요? · 선택</label><p id="discussion-reason-help" class="small-note">친구 이름은 쓰지 않아도 돼요. 쓰는 중에는 이 기기에만 남고, 제출할 때 선생님께 전해져요.</p><textarea id="discussion-reason" name="discussion-reason" rows="3" maxlength="1000" aria-describedby="discussion-reason-help">${esc(annotation.discussionReason || '')}</textarea></div>` : ''}</dialog>`;
   }
   // Peer polling only updates what can be pressed; it never replaces a field being typed in.
   refreshLocks(container) {
@@ -318,10 +336,11 @@ export class ClassroomDialogue extends CharacterExperience {
     if(!this.stale && snapshot?.phase==='playing' && snapshot.participation?.me!=='excluded' && ['first','discuss','final'].includes(snapshot.stage)){
       mountSoloMemory(container,{episode:snapshot.episode,role:this.work.role,storage:this.storage,signal});
     }
-    if(snapshot?.stage==='wrap'){
+    if(['compare','wrap'].includes(snapshot?.stage)){
       const launch=container.querySelector('[data-discussion-launch]');
       const label=container.querySelector('label[for="character-reflection"]');
-      if(launch && label)label.before(launch);
+      if(launch && snapshot.stage==='compare')container.querySelector('.experience-finish')?.prepend(launch);
+      else if(launch && label)label.before(launch);
     }
     if(this.room.snapshot?.writingVersion){
       const recordId=this.recordId;
@@ -334,6 +353,17 @@ export class ClassroomDialogue extends CharacterExperience {
       const id = this.passage(0).id; this.annotations[id] = { ...this.annotations[id], discussionChange: event.target.value }; this.annotationChanged(id); this.persist();
     }, { signal });
     container.addEventListener('click', event => {
+      const sourceMark = event.target.closest('[data-class-source-mark]'), sourcePage = event.target.closest('[data-class-source-page]');
+      if (this.definition?.roleLearning && (sourceMark || sourcePage)) {
+        if (sourceMark && this.markSourceLine({page:this.sourcePage,block:Number(sourceMark.dataset.classSourceMark)})) this.annotationChanged(this.passage().id);
+        if (sourcePage && !sourcePage.disabled) this.sourcePage = Math.max(0, Math.min((this.passage().pages?.length || 1)-1, this.sourcePage + Number(sourcePage.dataset.classSourcePage)));
+        this.persist();
+        const region = container.querySelector('[data-class-source]'); if (region) region.innerHTML = this.classSourceMarkup();
+        this.syncReadingMarkControls(container);
+        const next = sourceMark ? region?.querySelector(`[data-class-source-mark="${sourceMark.dataset.classSourceMark}"]`) : region?.querySelector(`[data-class-source-page="${sourcePage.dataset.classSourcePage}"]:not(:disabled)`);
+        (next || region?.querySelector('button:not(:disabled)'))?.focus();
+      }
+      if (event.target.closest('[data-role-preparation]')) container.querySelector('[data-role-preparation-dialog]')?.showModal();
       if (event.target.closest('[data-discussion-launch]')) container.querySelector('[data-discussion-dialog]')?.showModal();
       if (event.target.closest('[data-discussion-clear]')) {
         const id = this.passage(0).id; if (this.annotations[id]) delete this.annotations[id].discussionChange;
@@ -342,6 +372,10 @@ export class ClassroomDialogue extends CharacterExperience {
     }, { signal });
     // Typing in a reflection marks it as the student's own decision for this device, including clearing it.
     container.addEventListener('input', event => {
+      if (event.target.id === 'discussion-reason' && this.definition?.roleLearning) {
+        const id = this.passage(0).id; this.annotations[id] = { ...this.annotations[id], discussionReason: event.target.value };
+        this.annotationChanged(id); this.persist(); return;
+      }
       if (event.target.id !== 'character-reflection') return;
       (this.touched ||= new Set()).add(this.passage().id); this.persist();
       // The notice follows the box as it is typed in, without redrawing the field.
@@ -372,7 +406,7 @@ export class ClassroomDialogue extends CharacterExperience {
     }
     const status = this.writingBusy ? '선생님께 보내고 있어요.' : this.writingStatus || (pending ? '보내지 못한 제출이 이 기기에 있어요. 다시 보내면 같은 글을 보내요.' : '마칠 때 쓴 대사와 감상을 선생님께 제출해요.');
     const own = this.writingOwn;
-    return `<section class="class-writing-tools" data-writing-pending="${pending ? 'yes' : 'no'}"><p role="status" data-writing-status>${esc(status)}</p><p class="small-note">쓰는 중인 글과 표시는 보내지 않아요. 제출하기 또는 제출하고 활동 마치기를 눌러야 보내요. 제출한 글은 선생님만 읽어요.</p><p class="small-note" data-writing-cleared ${this.clearedOnServer().length ? '' : 'hidden'}>${esc(this.clearedNotice())}</p><button type="button" class="story-button" data-writing-submit ${this.writingBusy ? 'disabled' : ''}>${this.writingBusy ? '제출 중' : pending ? '보내지 못한 글 다시 보내기' : '지금 쓴 글 제출하기'}</button><button type="button" class="story-button" data-writing-own ${this.writingBusy ? 'disabled' : ''}>제출한 글·선생님 의견 보기</button>${own ? `<details open data-writing-own-record><summary>선생님께 제출한 내 글 · ${own.revision}회 제출</summary>${studentFeedback(own, { closed: s.phase === 'closed' })}${own.speeches.length ? own.speeches.map(v => `<p class="user-text">${esc(v.text)}</p>`).join('') : '<p>직접 쓴 대사 없음</p>'}${own.reflections.map(v => `<p>${esc(v.title)} · ${v.text ? esc(v.text) : '글로 남기지 않음'}</p>${v.mark ? `<blockquote>표시한 말 · ${esc(v.mark.text)}</blockquote>` : ''}${v.change ? `<p>원작을 읽고 · ${esc(thoughtChanges[v.change])}</p>` : ''}${v.discussionChange ? `<p>토의 뒤 · ${esc(discussionChanges[v.discussionChange])}</p>` : ''}`).join('')}</details>` : ''}</section>`;
+    return `<section class="class-writing-tools" data-writing-pending="${pending ? 'yes' : 'no'}"><p role="status" data-writing-status>${esc(status)}</p><p class="small-note">쓰는 중인 글과 표시는 보내지 않아요. 제출하기 또는 제출하고 활동 마치기를 눌러야 보내요. 제출한 글은 선생님만 읽어요.</p><p class="small-note" data-writing-cleared ${this.clearedOnServer().length ? '' : 'hidden'}>${esc(this.clearedNotice())}</p><button type="button" class="story-button" data-writing-submit ${this.writingBusy ? 'disabled' : ''}>${this.writingBusy ? '제출 중' : pending ? '보내지 못한 글 다시 보내기' : '지금 쓴 글 제출하기'}</button><button type="button" class="story-button" data-writing-own ${this.writingBusy ? 'disabled' : ''}>제출한 글·선생님 의견 보기</button>${own ? `<details open data-writing-own-record><summary>선생님께 제출한 내 글 · ${own.revision}회 제출</summary>${studentFeedback(own, { closed: s.phase === 'closed' })}${own.speeches.length ? own.speeches.map(v => `<p class="user-text">${esc(v.text)}</p>`).join('') : '<p>직접 쓴 대사 없음</p>'}${own.reflections.map(v => `<p>${esc(v.title)} · ${v.text ? esc(v.text) : '글로 남기지 않음'}</p>${v.mark ? `<blockquote>표시한 말 · ${esc(v.mark.text)}</blockquote>` : ''}${v.change ? `<p>원작을 읽고 · ${esc(thoughtChanges[v.change])}</p>` : ''}${v.discussionChange ? `<p>토의 뒤 · ${esc(discussionChanges[v.discussionChange])}</p>` : ''}${v.discussionReason ? `<p class="user-text">토의 뒤 판단한 까닭 · ${esc(v.discussionReason)}</p>` : ''}`).join('')}</details>` : ''}</section>`;
   }
   slotFor(s = this.room.snapshot) { return this.recordId ? { id: this.recordId, code: s.code, round: s.round } : null; }
   async loadWriting() {
@@ -392,7 +426,7 @@ export class ClassroomDialogue extends CharacterExperience {
     let filled = false;
     for (const r of record.reflections) if (!(this.touched ||= new Set()).has(r.passage)) {
       if (r.text && !this.responses[r.passage]?.trim()) { this.responses[r.passage] = r.text; filled = true; }
-      if (this.readingSupportEnabled()) { this.annotations[r.passage] = { ...(r.mark ? { mark: markPosition(r.mark) } : {}), ...(r.change ? { change: r.change } : {}), ...(r.discussionChange ? { discussionChange: r.discussionChange } : {}) }; filled = true; }
+      if (this.readingSupportEnabled()) { this.annotations[r.passage] = { ...(r.mark ? { mark: markPosition(r.mark) } : {}), ...(r.change ? { change: r.change } : {}), ...(r.discussionChange ? { discussionChange: r.discussionChange } : {}), ...(this.definition?.roleLearning && r.discussionReason ? { discussionReason: r.discussionReason } : {}) }; filled = true; }
     }
     if (filled) this.persist();
     return filled;
@@ -408,7 +442,7 @@ export class ClassroomDialogue extends CharacterExperience {
     return { round: s.round, contentDigest: s.contentDigest,
       speeches: this.attempt.state.history.filter(h => h.source === 'authored').map(h => ({ requestId: h.requestId, text: h.speech })),
       // Written text is sent; an empty field only when the student emptied it on this device.
-      reflections: Object.fromEntries([...readings].filter(id => this.responses[id]?.trim() || this.touched?.has(id) || Object.keys(this.annotations[id] || {}).length).map(id => [id, reflectionValue({ text: this.responses[id] || '', ...this.annotations[id] }, this.readingSupportEnabled())])) };
+      reflections: Object.fromEntries([...readings].filter(id => this.responses[id]?.trim() || this.touched?.has(id) || Object.keys(this.annotations[id] || {}).length).map(id => [id, reflectionValue({ text: this.responses[id] || '', ...this.annotations[id] }, this.readingSupportEnabled(), this.definition?.roleLearning)])) };
   }
   async submitWriting({ resendOnly = false } = {}) {
     const s = this.room.snapshot, session = this.room.session, slot = this.slotFor(s);
@@ -428,8 +462,8 @@ export class ClassroomDialogue extends CharacterExperience {
       const body = this.writingBody(s);
       const byRequest = new Map((current.record?.speeches || []).map(v => [v.requestId, { requestId: v.requestId, text: v.text }])); for (const v of body.speeches) byRequest.set(v.requestId, v);
       body.speeches = [...byRequest.values()];
-      body.reflections = { ...Object.fromEntries((current.record?.reflections || []).map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled())])), ...body.reflections };
-      if (current.record && wordsKey(current.record.speeches, Object.fromEntries(current.record.reflections.map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled())]))) === wordsKey(body.speeches, body.reflections)) { settled(current); return this.room.session === session; }
+      body.reflections = { ...Object.fromEntries((current.record?.reflections || []).map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled(), this.definition?.roleLearning)])), ...body.reflections };
+      if (current.record && wordsKey(current.record.speeches, Object.fromEntries(current.record.reflections.map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled(), this.definition?.roleLearning)]))) === wordsKey(body.speeches, body.reflections)) { settled(current); return this.room.session === session; }
       const entry = { code: slot.code, round: slot.round, body: { ...body, requestId: crypto.randomUUID(), expectedRevision: current.revision } };
       const kept = this.keepPending(slot.id, entry);
       const result = await post(entry.body);

@@ -122,7 +122,7 @@ export function mountReflectionStage(container, owner) {
       thoughtSection.append(choices);
       support.querySelector(':scope > details')?.remove();
     }
-    support.querySelector('[data-character="reading-support"]').textContent = '체험의 말·읽기 도움';
+    support.querySelector('[data-character="reading-support"], [data-palace="reading-support"]').textContent = '체험의 말·읽기 도움';
     update();
   } else if (support) editor.append(support);
   // Rabbit's reading support predates the shared wrapper. Keep its live controls and listeners.
@@ -142,6 +142,27 @@ export function mountReflectionStage(container, owner) {
   const next = button('next', '내 말과 비교하기');
   const write = button('write', field.value.trim() ? '쓰던 생각 이어 쓰기' : '내 생각 남기기'); write.setAttribute('aria-haspopup', 'dialog');
   footer.append(more, next, write); sheet.append(footer, writeDialog, resources);
+  const retryComparison = tools?.querySelector('.palace-retry-comparison');
+  if (retryComparison) {
+    const compare = button('retry-comparison', '바꾼 선택 비교하기');
+    compare.setAttribute('aria-haspopup', 'dialog');
+    const retryDialog = dialog('같은 상황에서 바꾼 선택', 'reflection-retry-title');
+    retryDialog.dataset.reflectionRetry = '';
+    const originalParent = retryComparison.parentNode, originalNext = retryComparison.nextSibling;
+    let wasOpen = false;
+    compare.addEventListener('click', () => {
+      wasOpen = retryComparison.open;
+      retryComparison.open = true;
+      retryDialog.append(retryComparison);
+      retryDialog.showModal();
+    });
+    retryDialog.addEventListener('close', () => {
+      retryComparison.open = wasOpen;
+      originalParent.insertBefore(retryComparison, originalNext);
+    });
+    footer.insertBefore(compare, next);
+    sheet.append(retryDialog);
+  }
   const stacked = window.matchMedia('(max-width: 850px)');
   const syncColumns = () => {
     const before = stacked.matches ? null : editor;
@@ -187,8 +208,8 @@ export function mountReflectionStage(container, owner) {
     source.addEventListener('toggle', () => { if (source.isConnected) memory.sourceOpen = source.open; });
     const turns = element('nav', 'reflection-reference-turns');
     turns.setAttribute('aria-label', '쓰면서 원작 쪽 넘기기');
-    sourcePanel.querySelectorAll('[data-character="source-prev"], [data-character="source-next"]').forEach(original => {
-      const action = original.dataset.character;
+    sourcePanel.querySelectorAll('[data-character="source-prev"], [data-character="source-next"], [data-palace="source-prev"], [data-palace="source-next"]').forEach(original => {
+      const action = original.dataset.character || original.dataset.palace;
       const turn = button(action, original.textContent);
       turn.disabled = original.disabled;
       turn.addEventListener('click', () => {

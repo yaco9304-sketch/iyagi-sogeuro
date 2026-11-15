@@ -27,8 +27,8 @@ test('two new role editions preserve all prior scripts, class definitions, sourc
   for(const [id,digest]of Object.entries(baseline.definitions))assert.equal(dialogueDefinitions[id].digest,digest);
   const current=[...episodes.flatMap(e=>e.roles.map(r=>characterWorkFor(e.id,r.id))).filter(Boolean),...resumableCharacterEditions];
   for(const [version,script]of Object.entries(baseline.works))assert.equal(characterScript(current.find(w=>w.version===version)),script);
-  assert.equal(Object.keys(dialogueDefinitions).length,Object.keys(baseline.definitions).length+7);
-  for(const w of sharedRoleGroundedWorks){assert.equal(characterWorkFor(w.episode,w.role),w);assert.equal(dialogueForRole(w.episode,w.role).work,w);assert.match(roleActivityInfo(w.episode,w.role).label,/대화/);assert(!roleActivityInfo(w.episode,w.role,{shared:true}).situation.includes('undefined'));}
+  assert.equal(Object.keys(dialogueDefinitions).filter(id => !dialogueDefinitions[id].roleLearning).length,Object.keys(baseline.definitions).length+7);
+  for(const w of sharedRoleGroundedWorks){assert([characterWorkFor(w.episode,w.role),...resumableCharacterEditions].includes(w));assert.equal(dialogueDefinitions[w.role==='prince-swallow'?'swallow-grounded-dialogue-v1':'child-grounded-dialogue-v1'].work,w);assert.match(roleActivityInfo(w.episode,w.role).label,/대화/);assert(!roleActivityInfo(w.episode,w.role,{shared:true}).situation.includes('undefined'));}
 });
 
 for(const w of sharedRoleGroundedWorks)test(`${w.role}: all nine two-exchange paths keep actual replies, meaning, original context, and restorable records`,()=>{
@@ -66,7 +66,7 @@ test('all eight archived shared paths keep their responses after two roles move 
 
 for(const w of sharedRoleGroundedWorks)test(`${w.role}: collecting teacher class keeps four individual paths and submissions after restart`,()=>{
   const dir=mkdtempSync(join(tmpdir(),'iyagi-new-role-'));try{
-    const file=join(dir,'rooms.json'),d=dialogueForRole(w.episode,w.role);let store=new RoomStore({file});
+    const file=join(dir,'rooms.json'),d=dialogueDefinitions[w.role==='prince-swallow'?'swallow-grounded-dialogue-v1':'child-grounded-dialogue-v1'];let store=new RoomStore({file});
     const teacher=createClassroom(store,{episode:w.episode,role:w.role,activityVersion:d.activityVersion,groups:1,writingVersion,rosterVersion,teacherKey:'ABCD-EFGH-JKMN',requestId:randomUUID()});
     const students=Array.from({length:4},(_,i)=>joinClassroom(store,teacher.snapshot.code,{group:1,nickname:`검사${i}`,protocol:8,requestId:randomUUID()}));
     const state=i=>store.get(students[i].snapshot.code,students[i].token,8);

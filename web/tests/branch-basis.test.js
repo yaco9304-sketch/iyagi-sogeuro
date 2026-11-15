@@ -57,7 +57,7 @@ test('missing conditional evidence, source changes and manuscript drift fail the
 test('the sidecar does not rewrite solo or classroom editions, nor attach Gildong evidence to other roles', () => {
   const baseline = JSON.parse(readFileSync(new URL('../../output/development/literary-depth-reset-2026-11-11/implementation/baseline.json', import.meta.url)));
   assert.equal(characterScript(work), baseline.solo);
-  assert.deepEqual(Object.fromEntries(Object.entries(dialogueDefinitions).map(([id, definition]) => [id, definition.digest])), baseline.classroom);
+  assert.deepEqual(Object.fromEntries(Object.entries(dialogueDefinitions).filter(([, d]) => !d.roleLearning).map(([id, definition]) => [id, definition.digest])), baseline.classroom);
   const other = characterWorkFor('honggildong-v3', 'father');
   assert.equal(branchBasisMarkup(other, createCharacterAttempt(other)), '');
   assert.equal(branchBasisMarkup({ ...work, version: 'earlier-edition' }, createCharacterAttempt(work)), '');

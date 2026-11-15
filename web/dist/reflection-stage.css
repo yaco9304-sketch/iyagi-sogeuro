@@ -33,6 +33,10 @@
 .reflection-dialog:modal { overscroll-behavior: contain; }
 .reflection-dialog::backdrop { background: #182c2770; overflow: hidden; overscroll-behavior: contain; }
 .reflection-dialog[data-reflection-writing] { width: min(1180px, calc(100vw - 32px)); }
+.reflection-dialog[data-reflection-retry] { width: min(1180px, calc(100vw - 32px)); }
+.reflection-dialog[data-reflection-retry] .palace-retry-comparison { margin: 0; }
+.reflection-dialog[data-reflection-retry] .palace-retry-comparison > summary { display: none; }
+.reflection-footer [data-reflection="retry-comparison"] { background: transparent; color: var(--book-ink); text-decoration: underline; text-underline-offset: 5px; }
 .reflection-writing-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .reflection-references, .reflection-editor { min-width: 0; }
 .reflection-reference { border-block-start: 1px solid var(--book-line); padding-block: 12px; }

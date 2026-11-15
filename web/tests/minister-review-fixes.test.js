@@ -77,7 +77,7 @@ test('both old solo editions and all 26 class definitions and 20 role links rema
   assert.deepEqual(Object.fromEntries(Object.entries(dialogueDefinitions).filter(([, d]) => !d.learningSupport).map(([k, d]) => [k, d.digest])), baseline.classes);
   const upgraded = { 'emperor-clothes-v1/emperor-minister': 'minister-dialogue-v2', 'everlasting-shirt-v1/shirt-changnam': 'changnam-dialogue-v2', 'everlasting-shirt-v1/shirt-teacher': 'teacher-perspective-dialogue-v2' };
   for (const [key, version] of Object.entries(baseline.roleClasses)) {
-    assert.equal(dialogueForRole(...key.split('/'))?.activityVersion ?? null, upgraded[key] || version, key);
+    assert.equal(dialogueForRole(...key.split('/'))?.activityVersion ?? null, (dialogueForRole(...key.split('/'))?.roleLearning ? key.split('/')[1]+'-role-learning-dialogue-v1' : upgraded[key] || version), key);
   }
   for (const edition of [ministerConversationV2, ministerConversationV3]) {
     const attempt = follow(['e-detail', 'e-check'], edition);

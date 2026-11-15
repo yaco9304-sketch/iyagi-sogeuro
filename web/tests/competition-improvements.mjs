@@ -157,8 +157,8 @@ try {
     await page.getByRole('button', { name: '설정', exact: true }).click();
     await page.locator('[data-setting-page="sound"]').click();
     await page.getByRole('button', { name: '음악 켜기', exact: true }).click();
-    await page.waitForFunction(() => [...document.querySelectorAll('audio')].some(audio => audio.currentTime > 0));
-    media.audio = await page.locator('audio').evaluate(audio => ({ src: audio.currentSrc, time: audio.currentTime, readyState: audio.readyState }));
+    await page.waitForFunction(() => [...document.querySelectorAll('#background-music')].some(audio => audio.currentTime > 0));
+    media.audio = await page.locator('#background-music').evaluate(audio => ({ src: audio.currentSrc, time: audio.currentTime, readyState: audio.readyState }));
     await page.keyboard.press('Escape');
     for (const route of ['#group', '#room', '#class', '#class:123456', '#lobby']) {
       await page.goto(origin + route);

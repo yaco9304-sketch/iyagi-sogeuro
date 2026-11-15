@@ -29,7 +29,7 @@ test('v2 differs from v1 only in its version and picture; every existing class d
   assert.equal(art.src, 'assets/scenes/mayor-square-winter-pov-v2.webp'); assert(existsSync(webp));
   assert.equal(createHash('sha256').update(readFileSync(webp)).digest('hex'), 'fb49405c1486263779a957a55586ecf6b38f5d45d2b98d5b891f0204975a84ea');
   for (const [id, digest] of Object.entries(before.dialogues)) assert.equal(dialogueDefinitions[id].digest, digest, id);
-  assert.deepEqual(Object.keys(dialogueDefinitions).filter(id => !before.dialogues[id]), ['mayor-grounded-dialogue-v2', 'child-grounded-dialogue-v1', 'swallow-grounded-dialogue-v1', 'tokki-court-dialogue-v3', 'prince-dialogue-v2', 'minister-dialogue-v2', 'changnam-dialogue-v2', 'teacher-perspective-dialogue-v2']);
+  assert.deepEqual(Object.keys(dialogueDefinitions).filter(id => !dialogueDefinitions[id].roleLearning).filter(id => !before.dialogues[id]), ['mayor-grounded-dialogue-v2', 'child-grounded-dialogue-v1', 'swallow-grounded-dialogue-v1', 'tokki-court-dialogue-v3', 'prince-dialogue-v2', 'minister-dialogue-v2', 'changnam-dialogue-v2', 'teacher-perspective-dialogue-v2']);
   assert.equal(characterScript(mayorGroundedWork), 'mayor-grounded-conversation-v1#0c5ad524');
   assert.equal(characterWorkFor('happy-prince-v1', 'prince-mayor'), mayorGroundedWorkV2);
   assert.equal(dialogueForRole('happy-prince-v1', 'prince-mayor').activityVersion, 'mayor-grounded-dialogue-v2');

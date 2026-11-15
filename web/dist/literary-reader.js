@@ -1,3 +1,4 @@
+import { playEffect } from './sound-effects.js';
 import { createReaderState, readerSequence, decideReader, readingParts } from './literary-reader-state.js';
 import { readingContent, readingVersions, readingActivity, legacyReadingActivity, manuscriptForReading, decisionRereads } from './reading-activity.js';
 import { ReadingNotes, noteBlocks, readingNotePrefix } from './reading-notes.js';
@@ -87,7 +88,7 @@ export class LiteraryReader {
   lockedChoice() {
     return this.state.position === 'd1' ? this.state.choices.first : this.state.position === 'd2-first' ? this.state.choices.initial : this.state.choices.final;
   }
-  move(position, anchor = 0) { this.state = { ...this.state, position, anchor, candidate: null }; this.redraw(); }
+  move(position, anchor = 0) { if (position !== this.state.position || anchor !== this.state.anchor) playEffect('page'); this.state = { ...this.state, position, anchor, candidate: null }; this.redraw(); }
   async load() {
     if (this.loading || this.data) return;
     this.loading = true; this.error = false;
@@ -200,7 +201,7 @@ export class LiteraryReader {
       const value = this.state.candidate || (this.state.position === 'd2-final' ? this.state.choices.initial : null);
       const next = decideReader(this.state, value);
       if (next === this.state) return;
-      this.state = next; this.redraw(); return;
+      this.state = next; playEffect('confirm'); this.redraw(); return;
     }
     if (action === 'question') { this.state.question = target.dataset.question || null; this.redraw(false); return; }
     if (action === 'reread') {

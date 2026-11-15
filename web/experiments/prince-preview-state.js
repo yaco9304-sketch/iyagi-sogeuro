@@ -1,3 +1,4 @@
+import { princeEvidenceLine } from './prince-reading-evidence.js';
 import { createPrincePrototype, restorePrincePrototype, advancePrincePrototype, retryPrinceSecondNight } from './prince-three-nights.js';
 import { firstReadingPage } from './prince-preview-content.js';
 import { newEntryReading, validEntryReading } from './prince-entry-reading.js';
@@ -34,6 +35,8 @@ export function restorePreview(value) {
         !Number.isInteger(ui.page) || ui.page < 0 || ui.page >= 13 ||
         typeof ui.reflection !== 'string' || ui.reflection.length > 2000 ||
         !(ui.evidence === null || (Number.isInteger(ui.evidence) && ui.evidence >= 0 && ui.evidence < 13)) ||
+        !(ui.evidenceMark == null || (princeEvidenceLine(ui.evidenceMark) && ui.evidenceMark.page === ui.evidence)) ||
+        !(ui.thoughtChange === undefined || ['same', 'clearer', 'changed', ''].includes(ui.thoughtChange)) ||
         typeof ui.completed !== 'boolean' || (ui.completed && record.state.phase !== 'reading')) return null;
     ids.add(record.id);
   }

@@ -39,7 +39,7 @@ test('the pre-implementation baseline stays exact: sixteen class digests, thirte
   }
   assert.deepEqual(episodes.map(e => ({ episode: e.id, roles: e.roles.map(r => r.id) })), baseline.catalogue);
   // Step A added two class definitions, step B two more (brother, mayor), the resumed step one (tokki court v2), the mayor picture edition v2 and the 2026-11-09 reading editions (tokki court v3, prince v2); none replaced an earlier one.
-  assert.equal(Object.keys(dialogueDefinitions).length, Object.keys(baseline.dialogue).length + 13);
+  assert.equal(Object.keys(dialogueDefinitions).filter(id => !dialogueDefinitions[id].roleLearning).length, Object.keys(baseline.dialogue).length + 13);
 });
 
 test('each new edition differs from its predecessor only in its version and the one reviewed reply', () => {
@@ -55,7 +55,7 @@ test('each new edition differs from its predecessor only in its version and the 
 test('new starts choose the new editions; the previous class definitions remain for rooms that saved them', () => {
   for (const c of cases) {
     assert.equal(characterWorkFor(c.now.episode, c.now.role), c.now);
-    assert.equal(dialogueForRole(c.now.episode, c.now.role).activityVersion, c.classNow);
+    assert.equal(dialogueForRole(c.now.episode, c.now.role).activityVersion, c.now.role === 'father' ? 'father-role-learning-dialogue-v1' : c.classNow);
     assert.equal(dialogueDefinitions[c.classNow].digest, characterScript(c.now));
     assert.equal(dialogueDefinitions[c.classBefore].work, c.before);
     assert.equal(dialogueDefinitionFor({ activityVersion: c.classBefore, episode: c.now.episode, role: c.now.role }).work, c.before);
@@ -137,7 +137,7 @@ test('an old-edition class keeps its definition through progress, a server resta
       assert.notEqual(heard, c.text);
 
       const fresh = classroom(new RoomStore(), c, dialogueForRole(c.now.episode, c.now.role).activityVersion);
-      assert.equal(fresh.students[0].snapshot.activityVersion, c.classNow);
+      assert.equal(fresh.students[0].snapshot.activityVersion, c.now.role === 'father' ? 'father-role-learning-dialogue-v1' : c.classNow);
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

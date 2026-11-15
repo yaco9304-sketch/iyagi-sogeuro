@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
@@ -8,7 +8,7 @@ import {rolePaths} from '../dist/role-paths.js';
 import {firstReadingFor} from '../dist/first-reading.js';
 import {openSoloBook,selectSoloRole} from './book-selection-journey.mjs';
 const focused=process.env.IYAGI_FIRST_READING_FOCUS==='1';
-const out=new URL(`../../output/development/all-work-learning-2026-11-15/${focused?'expanded':'browser'}/`,import.meta.url);await mkdir(out,{recursive:true});
+const out=process.env.IYAGI_QA_OUTPUT?pathToFileURL(process.env.IYAGI_QA_OUTPUT+'/'):new URL(`../../output/development/all-work-learning-2026-11-15/${focused?'expanded':'browser'}/`,import.meta.url);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin=`http://127.0.0.1:${server.address().port}`;
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});

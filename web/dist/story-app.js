@@ -1,3 +1,4 @@
+import { playEffect } from './sound-effects.js';
 import { experienceComparisonRoute, experienceComparisonIds, experienceComparisonHref, experienceComparisonMarkup, perspectiveComparisonEntry } from './experience-comparison.js';
 import { rolePaths } from './role-paths.js';
 import { openPerspectiveReading } from './perspective-reading.js';
@@ -5,7 +6,7 @@ import { ClassReadingWriting } from './class-reading-writing.js';
 import { mountConversationStage } from './conversation-stage.js';
 import { mountReflectionStage } from './reflection-stage.js';
 import { roleActivityInfo } from './role-activity-info.js';
-import { soloRoleBriefing } from './solo-role-briefing.js';
+import { soloRoleBriefing, roleBriefingMarkup } from './solo-role-briefing.js';
 import { friendHostRecoveryVersion, normalizeHostKey } from './friend-host-key.js';
 import { ClassroomDialogue } from './classroom-dialogue.js';
 import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.js';
@@ -280,7 +281,7 @@ function roleCards() {
   const briefing = !pendingParent && soloRoleBriefing(episode.id, role.id);
   const option = item => `<label class="role-option"><input type="radio" name="role" value="${item.id}" ${item.id === chosenRole ? 'checked' : ''}><span class="portrait-stamp" data-portrait="${item.id}" aria-hidden="true">${item.name[0]}</span><span class="choice-title">${item.name}</span></label>`;
   const choices = plan ? `<div class="role-main-block"><p class="role-main-label">먼저 ${escape(available.find(r=>r.id===plan.main).name)}의 자리에서</p><div class="role-options role-main">${option(available.find(r=>r.id===plan.main))}</div></div><details class="role-alternatives" ${chosenRole !== plan.main ? 'open' : ''}><summary>다른 인물의 자리에서 체험하기</summary><div class="role-options role-contrasts">${available.filter(r=>r.id!==plan.main).map(option).join('')}</div></details>` : `<div class="role-options">${available.map(option).join('')}</div>`;
-  return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend>${choices}</fieldset><section class="role-detail" aria-label="인물의 처지">${briefing ? `<h2 class="role-briefing-title">지금, 나 · ${escape(briefing.name)}</h2>${briefing.lines.map(line => `<p>${escape(line)}</p>`).join('')}` : `<p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p>`}<p class="small-note" data-role-format>${briefing ? '체험을 시작할 때의 상황 · 제작진 안내' : escape(roleActivityInfo(episode.id, role.id).label)}</p></section>${plan ? `<details class="role-source-perspectives"><summary>다른 인물은 원작에서 읽기</summary>${plan.reading.map(id=>button('perspective-reading',escape(roleById(id).name),'quiet',`data-role="${id}" data-episode="${episode.id}" aria-haspopup="dialog"`)).join('')}</details>` : ''}`;
+  return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend>${choices}</fieldset><section class="role-detail" aria-label="인물의 처지">${briefing ? `<h2 class="role-briefing-title">지금, 나 · ${escape(briefing.name)}</h2>${roleBriefingMarkup(briefing)}` : `<p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p>`}<p class="small-note" data-role-format>${briefing ? '체험을 시작할 때의 상황 · 제작진 안내' : escape(roleActivityInfo(episode.id, role.id).label)}</p></section>${plan ? `<details class="role-source-perspectives"><summary>다른 인물은 원작에서 읽기</summary>${plan.reading.map(id=>button('perspective-reading',escape(roleById(id).name),'quiet',`data-role="${id}" data-episode="${episode.id}" aria-haspopup="dialog"`)).join('')}</details>` : ''}`;
 }
 
 function perspectiveAfter(episodeId, currentRole) {
@@ -966,7 +967,7 @@ container.addEventListener('change', event => {
     const confirm = container.querySelector('[data-command="action"]');
     if (confirm) confirm.disabled = room.busy || !room.connected || Boolean(room.pending) || room.snapshot?.paused;
   }
-  if (event.target.name === 'role') { chosenRole = event.target.value; render(); container.querySelector(`[name="role"][value="${chosenRole}"]`).focus(); document.querySelector('#role-announcement').textContent = (!pendingParent && soloRoleBriefing(episode.id, chosenRole)?.lines.join(' ')) || roleActivityInfo(episode.id, chosenRole).situation || roleById(chosenRole).situation; }
+  if (event.target.name === 'role') { playEffect('confirm'); chosenRole = event.target.value; render(); container.querySelector(`[name="role"][value="${chosenRole}"]`).focus(); document.querySelector('#role-announcement').textContent = (!pendingParent && soloRoleBriefing(episode.id, chosenRole)?.lines.join(' ')) || roleActivityInfo(episode.id, chosenRole).situation || roleById(chosenRole).situation; }
   if (event.target.name === 'choice') {
     selected = event.target.value;
     container.querySelector('[data-action="confirm"]').disabled = false;
@@ -1140,7 +1141,7 @@ container.addEventListener('click', event => {
   else if (action === 'lobby') { ready = false; go('#lobby'); }
   else if (action === 'ready') { ready = !ready; render(); document.querySelector('[data-action="ready"]').focus(); }
   else if (action === 'start-preview' && ready) start('preview', getEpisode(selectedEpisodeId).roles[0].id);
-  else if (action === 'confirm' && selected && attempt?.stage === 'scene') { updateAttempt(submitAction(attempt, selected)); render(); }
+  else if (action === 'confirm' && selected && attempt?.stage === 'scene') { const next = submitAction(attempt, selected); if (next !== attempt) { updateAttempt(next); playEffect('confirm'); render(); } }
   else if (action === 'program' && attempt?.stage === 'scene') { updateAttempt(submitAction(attempt, programAction(attempt))); render(); }
   else if (action === 'next' && attempt) { updateAttempt(advance(attempt)); render(); }
   else if (action === 'finish' && attempt?.stage === 'compare') { updateAttempt({ ...attempt, stage: 'finish' }); render(); }
@@ -1253,7 +1254,7 @@ document.querySelector('.skip-link').addEventListener('click', event => {
     document.querySelector('#chapter-title').focus();
   }
 });
-document.querySelector('#tool-source').addEventListener('click', event => { const target = event.target.closest('[data-source-page]'); if (target && !target.disabled) { toolSourceIndex += Number(target.dataset.sourcePage); refreshSourceTool(); const next = document.querySelector(`#tool-source [data-source-page="${target.dataset.sourcePage}"]`); (next.disabled ? document.querySelector('#tool-source [data-source-page]:not(:disabled)') : next)?.focus(); } });
+document.querySelector('#tool-source').addEventListener('click', event => { const target = event.target.closest('[data-source-page]'); if (target && !target.disabled) { toolSourceIndex += Number(target.dataset.sourcePage); playEffect('page'); refreshSourceTool(); const next = document.querySelector(`#tool-source [data-source-page="${target.dataset.sourcePage}"]`); (next.disabled ? document.querySelector('#tool-source [data-source-page]:not(:disabled)') : next)?.focus(); } });
 document.querySelector('[data-tool-link]').addEventListener('click', () => document.querySelector('#tools-dialog').close());
 window.addEventListener('hashchange', event => { if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); experienceConfirm = false; experienceDeleteFailed = false; entryGeneration++; roomDialogWork = null; books.reset(location.hash === '#solo' && Boolean(pendingParent)); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; comparisonIndex = 0; if (location.hash === '#records') recordIndex = 0; render(); });
 room.subscribe(function onRoomEvent(reason) {

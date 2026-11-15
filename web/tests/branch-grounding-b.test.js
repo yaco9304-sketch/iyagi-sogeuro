@@ -37,7 +37,7 @@ test('the pre-stage-B baseline stays exact: eighteen class digests, thirteen sol
   for (const old of baseline.solo) assert.equal(characterScript(editions.find(w => w.episode === old.episode && w.role === old.role && w.version === old.version)), old.script, old.version);
   assert.deepEqual(episodes.map(e => ({ episode: e.id, roles: e.roles.map(r => r.id) })), baseline.catalogue);
   // Brother and mayor, the resumed Phase K tokki court v2, the mayor picture edition v2, then the 2026-11-09 tokki court v3 and prince v2 reading editions.
-  assert.equal(Object.keys(dialogueDefinitions).length, Object.keys(baseline.dialogue).length + 11);
+  assert.equal(Object.keys(dialogueDefinitions).filter(id => !dialogueDefinitions[id].roleLearning).length, Object.keys(baseline.dialogue).length + 11);
 });
 
 test('the shared short scenes the review pointed at are unchanged for saved rooms, friend rooms and the other short activities', () => {

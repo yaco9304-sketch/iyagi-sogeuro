@@ -1,4 +1,388 @@
 (() => {
+  // output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json
+  var reading_pages_default = {
+    status: "\uC6D0\uC791 \uC77D\uAE30 \uCD08\uC548 \uBBF8\uAC80\uC218; \uC804\uCCB4 \uC791\uD488 \uB300\uCCB4 \uC544\uB2D8",
+    source: "evidence/literature/phase37/happy-prince.txt",
+    pages: [
+      {
+        id: "first-request",
+        title: "\uCCAB \uBD80\uD0C1",
+        source_lines: [
+          [
+            598,
+            645
+          ]
+        ],
+        kind: "\uC694\uC57D+\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\uC655\uC790\uB294 \uBC14\uB290\uC9C8\uD558\uB294 \uC5B4\uBA38\uB2C8\uC640 \uC544\uD508 \uC544\uC774\uB97C \uBCF4\uACE0 \uCE7C\uC790\uB8E8\uC758 \uB8E8\uBE44\uB97C \uAC00\uC838\uB2E4\uB2EC\uB77C\uACE0 \uD588\uB2E4. \uC81C\uBE44\uAC00 \uC774\uC9D1\uD2B8\uC5D0\uC11C \uCE5C\uAD6C\uB4E4\uC774 \uAE30\uB2E4\uB9B0\uB2E4\uACE0 \uD558\uC790 \uC655\uC790\uB294 \uAC70\uB4ED \uBD88\uB800\uB2E4. \u201C\uC81C\uBE44\uC57C, \uC81C\uBE44\uC57C, \uC791\uC740 \uC81C\uBE44\uC57C. \uD558\uB8FB\uBC24\uB9CC \uBA38\uBB3C\uB7EC \uB0B4 \uC2EC\uBD80\uB984\uC744 \uD574 \uC8FC\uC9C0 \uC54A\uACA0\uB2C8?\u201D \uC81C\uBE44\uB294 \uCDA5\uC9C0\uB9CC \u201C\uD558\uB8FB\uBC24\uB9CC \uBA38\uBB3C\uBA70 \uC2EC\uBD80\uB984\uC744 \uD574 \uC904\uAC8C\u201D\uB77C\uACE0 \uD588\uB2E4.",
+        question: "\uAC70\uB4ED \uBD80\uB974\uB294 \uC655\uC790\uC758 \uB9D0\uACFC \u201C\uD558\uB8FB\uBC24\u201D\uC774\uB77C\uB294 \uC81C\uBE44\uC758 \uB300\uB2F5\uC740 \uC5B4\uB5BB\uAC8C \uB4E4\uB9AC\uB098\uC694?"
+      },
+      {
+        id: "warmth",
+        title: "\uCD94\uC6B4 \uBC24\uC758 \uB9D0",
+        source_lines: [
+          [
+            673,
+            691
+          ]
+        ],
+        kind: "\uC694\uC57D+\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\uC81C\uBE44\uB294 \uC5B4\uBA38\uB2C8\uC758 \uACE8\uBB34 \uACC1\uC5D0 \uB8E8\uBE44\uB97C \uB193\uACE0, \uC544\uC774\uC758 \uC774\uB9C8\uC5D0 \uB0A0\uAC2F\uC9D3\uC73C\uB85C \uBC14\uB78C\uC744 \uBCF4\uB0B4 \uC8FC\uC5C8\uB2E4. \uB3CC\uC544\uC628 \uC81C\uBE44\uAC00 \uB9D0\uD588\uB2E4. \u201C\uC774\uB807\uAC8C \uCD94\uC6B4\uB370, \uC9C0\uAE08\uC740 \uC544\uC8FC \uB530\uB73B\uD574.\u201D \uC655\uC790\uB294 \u201C\uC88B\uC740 \uC77C\uC744 \uD588\uAE30 \uB54C\uBB38\uC774\uB780\uB2E4\u201D\uB77C\uACE0 \uB2F5\uD588\uB2E4.",
+        question: "\uCD94\uC6B4 \uBC24\uC778\uB370 \u201C\uB530\uB73B\uD574\u201D\uB77C\uACE0 \uD558\uB294 \uC81C\uBE44\uC758 \uB9D0\uC740 \uC5B4\uB5A4 \uB290\uB08C\uC744 \uC8FC\uB098\uC694?"
+      },
+      {
+        id: "second-night",
+        title: "\uB450 \uBC88\uC9F8 \uBC24",
+        source_lines: [
+          [
+            732,
+            757
+          ]
+        ],
+        kind: "\uC694\uC57D+\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\uC655\uC790\uB294 \uCD94\uC704\uC640 \uBC30\uACE0\uD514 \uB54C\uBB38\uC5D0 \uAE00\uC744 \uB05D\uB0B4\uC9C0 \uBABB\uD558\uB294 \uCCAD\uB144\uC744 \uBCF4\uC558\uB2E4. \uC81C\uBE44\uB294 \uD558\uB8FB\uBC24 \uB354 \uBA38\uBB3C\uBA70 \uB8E8\uBE44\uB97C \uD558\uB098 \uB354 \uAC00\uC838\uB2E4\uC904\uC9C0 \uBB3C\uC5C8\uB2E4. \uC655\uC790\uB294 \uB8E8\uBE44\uAC00 \uC5C6\uB2E4\uBA70 \uB208\uC758 \uC0AC\uD30C\uC774\uC5B4\uB97C \uCCAD\uB144\uC5D0\uAC8C \uC804\uD558\uB77C\uACE0 \uD588\uB2E4. \uC81C\uBE44\uB294 \u201C\uC655\uC790\uC57C, \uADF8\uAC74 \uBABB \uD558\uACA0\uC5B4\u201D\uB77C\uACE0 \uB9D0\uD558\uBA70 \uC6B8\uAE30 \uC2DC\uC791\uD588\uB2E4.",
+        question: "\uB8E8\uBE44\uB97C \uB354 \uAC00\uC838\uB2E4\uC904\uC9C0 \uBB3B\uB358 \uC81C\uBE44\uC758 \uB9D0\uC740 \uB208\uC758 \uBCF4\uC11D\uC744 \uBD80\uD0C1\uBC1B\uC740 \uB4A4 \uC5B4\uB5BB\uAC8C \uB2EC\uB77C\uC9C0\uB098\uC694?"
+      },
+      {
+        id: "words-of-request",
+        title: "\uBD80\uD0C1\uC5D0\uC11C \uBA85\uB839\uC73C\uB85C",
+        source_lines: [
+          [
+            748,
+            775
+          ]
+        ],
+        kind: "\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40+\uC694\uC57D",
+        text: "\u201C\uB0B4 \uB208\uC758 \uC0AC\uD30C\uC774\uC5B4 \uD558\uB098\uB97C \uBE7C\uC11C \uCCAD\uB144\uC5D0\uAC8C \uAC00\uC838\uB2E4\uC8FC\uB834.\u201D \uC81C\uBE44\uAC00 \uBABB \uD558\uACA0\uB2E4\uACE0 \uD558\uC790 \uC655\uC790\uB294 \uB9D0\uD588\uB2E4. \u201C\uB0B4\uAC00 \uC2DC\uD0A4\uB294 \uB300\uB85C \uD558\uB834.\u201D \uC81C\uBE44\uB294 \uC0AC\uD30C\uC774\uC5B4\uB97C \uC2DC\uB4E0 \uC81C\uBE44\uAF43 \uC704\uC5D0 \uB193\uC558\uB2E4. \uCCAD\uB144\uC740 \uC790\uAE30 \uAE00\uC744 \uC88B\uC544\uD558\uB294 \uC0AC\uB78C\uC774 \uBCF4\uB0B4 \uC900 \uAC83\uC774\uB77C \uC0DD\uAC01\uD588\uB2E4.",
+        question: "\u201C\uB0B4\uAC00 \uC2DC\uD0A4\uB294 \uB300\uB85C \uD558\uB834\u201D\uC740 \uC55E\uC120 \uBD80\uD0C1\uACFC \uC5B4\uB5BB\uAC8C \uB2E4\uB974\uAC8C \uB4E4\uB9AC\uB098\uC694?"
+      },
+      {
+        id: "third-night",
+        title: "\uB9C8\uC9C0\uB9C9 \uB208",
+        source_lines: [
+          [
+            786,
+            833
+          ]
+        ],
+        kind: "\uC694\uC57D+\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\uC81C\uBE44\uB294 \uC791\uBCC4\uD558\uB7EC \uC654\uB2E4. \uC655\uC790\uB294 \uC131\uB0E5\uC744 \uB5A8\uC5B4\uB728\uB9B0 \uC544\uC774\uC5D0\uAC8C \uB0A8\uC740 \uB208\uC758 \uBCF4\uC11D\uC744 \uC804\uD558\uB77C\uACE0 \uD588\uB2E4. \uC81C\uBE44\uB294 \u201C\uADF8\uB7EC\uBA74 \uC544\uBB34\uAC83\uB3C4 \uBCFC \uC218 \uC5C6\uC796\uC544\u201D\uB77C\uACE0 \uD588\uB2E4. \uC655\uC790\uB294 \uB2E4\uC2DC \u201C\uB0B4\uAC00 \uC2DC\uD0A4\uB294 \uB300\uB85C \uD558\uB834\u201D\uC774\uB77C\uACE0 \uB9D0\uD588\uB2E4. \uC81C\uBE44\uB294 \uC544\uC774\uC758 \uC190\uC5D0 \uBCF4\uC11D\uC744 \uC804\uD588\uB2E4. \uC544\uC774\uB294 \uADF8\uAC83\uC744 \uC720\uB9AC \uC870\uAC01\uC774\uB77C \uBD80\uB974\uBA70 \uC6C3\uACE0 \uB3CC\uC544\uAC14\uB2E4.",
+        question: "\u201C\uC544\uBB34\uAC83\uB3C4 \uBCFC \uC218 \uC5C6\uC796\uC544\u201D\uB77C\uB294 \uB9D0\uACFC \uC544\uC774\uC758 \uC6C3\uC74C\uC744 \uD568\uAED8 \uC77D\uC73C\uBA74 \uC5B4\uB5A4 \uC0DD\uAC01\uC774 \uB4DC\uB098\uC694?"
+      },
+      {
+        id: "stay-or-go",
+        title: "\uAC00\uB77C\uB294 \uB9D0\uACFC \uB0A8\uACA0\uB2E4\uB294 \uB9D0",
+        source_lines: [
+          [
+            831,
+            841
+          ]
+        ],
+        kind: "\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\u201C\uC774\uC81C \uB124\uAC00 \uC55E\uC744 \uBCFC \uC218 \uC5C6\uC73C\uB2C8, \uC5B8\uC81C\uB098 \uB124 \uACC1\uC5D0 \uC788\uC744\uAC8C.\u201D \uC81C\uBE44\uAC00 \uB9D0\uD588\uB2E4. \uC655\uC790\uB294 \uB2F5\uD588\uB2E4. \u201C\uC544\uB2C8\uC57C, \uC81C\uBE44\uC57C. \uB108\uB294 \uC774\uC9D1\uD2B8\uB85C \uAC00\uC57C \uD574.\u201D \uC81C\uBE44\uB294 \u201C\uB09C \uC5B8\uC81C\uB098 \uB124 \uACC1\uC5D0 \uC788\uC744\uAC8C\u201D\uB77C\uACE0 \uB9D0\uD558\uACE0 \uC655\uC790\uC758 \uBC1C\uCE58\uC5D0\uC11C \uC7A0\uB4E4\uC5C8\uB2E4.",
+        question: "\uAC00\uB77C\uB294 \uC655\uC790\uC640 \uB0A8\uACA0\uB2E4\uB294 \uC81C\uBE44\uC758 \uB9D0\uC5D0\uC11C \uC11C\uB85C\uB97C \uC5B4\uB5BB\uAC8C \uC0DD\uAC01\uD558\uB294 \uAC83 \uAC19\uB098\uC694?"
+      },
+      {
+        id: "looking-and-listening",
+        title: "\uB204\uAC00 \uBB34\uC5C7\uC744 \uBCFC\uAE4C",
+        source_lines: [
+          [
+            844,
+            876
+          ]
+        ],
+        kind: "\uC694\uC57D+\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\uB2E4\uC74C \uB0A0 \uC81C\uBE44\uB294 \uB0AF\uC120 \uB098\uB77C\uC5D0\uC11C \uBCF8 \uC774\uC57C\uAE30\uB97C \uB4E4\uB824\uC8FC\uC5C8\uB2E4. \uC655\uC790\uB294 \uADF8\uBCF4\uB2E4 \uB354 \uB180\uB77C\uC6B4 \uAC83\uC740 \uC0AC\uB78C\uB4E4\uC758 \uAD34\uB85C\uC6C0\uC774\uB77C\uACE0 \uD588\uB2E4. \u201C\uB3C4\uC2DC\uB97C \uB0A0\uC544\uB2E4\uB2C8\uBA70 \uBB34\uC5C7\uC774 \uBCF4\uC774\uB294\uC9C0 \uB4E4\uB824\uC8FC\uB834.\u201D \uC81C\uBE44\uB294 \uB2E4\uB140\uC640\uC11C \uC790\uC2E0\uC774 \uBCF8 \uAC83\uC744 \uC655\uC790\uC5D0\uAC8C \uC774\uC57C\uAE30\uD588\uB2E4.",
+        question: "\uC655\uC790\uAC00 \uC9C1\uC811 \uBCF4\uB358 \uB3C4\uC2DC\uB97C \uC774\uC81C \uC81C\uBE44\uC5D0\uAC8C \uB4E3\uB294\uB2E4\uB294 \uAC83\uC740 \uC5B4\uB5A4 \uCC28\uC774\uAC00 \uC788\uC744\uAE4C\uC694?"
+      },
+      {
+        id: "gold",
+        title: "\uADF8 \uB4A4\uC758 \uAE08\uBC15",
+        source_lines: [
+          [
+            879,
+            890
+          ]
+        ],
+        kind: "\uC694\uC57D",
+        text: "\uC655\uC790\uB294 \uBAB8\uC744 \uB36E\uC740 \uAE08\uBC15\uC744 \uD55C \uC7A5\uC529 \uB5BC\uC5B4 \uAC00\uB09C\uD55C \uC0AC\uB78C\uB4E4\uC5D0\uAC8C \uC8FC\uB77C\uACE0 \uD588\uB2E4. \uAE08\uBC15\uC774 \uC0AC\uB77C\uC9C4 \uC655\uC790\uB294 \uBE5B\uC744 \uC783\uACE0 \uD68C\uC0C9\uC774 \uB418\uC5C8\uB2E4. \uC544\uC774\uB4E4\uC740 \uBA39\uC744 \uBE75\uC774 \uC0DD\uACBC\uB2E4\uACE0 \uC678\uCCE4\uB2E4.",
+        question: "\uC655\uC790\uB294 \uD68C\uC0C9\uC774 \uB418\uACE0 \uC544\uC774\uB4E4\uC5D0\uAC8C\uB294 \uBE75\uC774 \uC0DD\uACA8\uC694. \uB450 \uBCC0\uD654\uB97C \uD568\uAED8 \uBCF4\uBA74 \uC5B4\uB5A4 \uB290\uB08C\uC778\uAC00\uC694?"
+      },
+      {
+        id: "winter",
+        title: "\uACA8\uC6B8\uC774 \uC628 \uB4A4",
+        source_lines: [
+          [
+            893,
+            901
+          ]
+        ],
+        kind: "\uC694\uC57D",
+        text: "\uB208\uC774 \uB0B4\uB9AC\uACE0 \uC11C\uB9AC\uAC00 \uB0B4\uB838\uB2E4. \uC81C\uBE44\uB294 \uC810\uC810 \uCD94\uC6CC\uC84C\uC9C0\uB9CC \uC655\uC790\uB97C \uB5A0\uB098\uB824 \uD558\uC9C0 \uC54A\uC558\uB2E4. \uC11C\uC220\uC790\uB294 \uC81C\uBE44\uAC00 \uC655\uC790\uB97C \uB108\uBB34 \uC0AC\uB791\uD588\uAE30 \uB54C\uBB38\uC774\uB77C\uACE0 \uB9D0\uD55C\uB2E4.",
+        question: "\uC11C\uC220\uC790\uAC00 \uC54C\uB824 \uC900 \uC81C\uBE44\uC758 \uB9C8\uC74C\uC744 \uC54C\uACE0 \uB098\uB2C8, \uC655\uC790 \uACC1\uC5D0 \uB0A8\uC558\uB358 \uD589\uB3D9\uC774 \uC5B4\uB5BB\uAC8C \uBCF4\uC774\uB098\uC694?"
+      },
+      {
+        id: "last-goodbye",
+        title: "\uB2E4\uB974\uAC8C \uC54C\uC544\uB4E4\uC740 \uC778\uC0AC",
+        source_lines: [
+          [
+            906,
+            930
+          ]
+        ],
+        kind: "\uC694\uC57D+\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\uC81C\uBE44\uAC00 \uC655\uC790\uC758 \uC5B4\uAE68\uB85C \uB0A0\uC544\uC640 \uB9D0\uD588\uB2E4. \u201C\uC798 \uC788\uC5B4, \uC0AC\uB791\uD558\uB294 \uC655\uC790\uC57C. \uB124 \uC190\uC5D0 \uC785\uC744 \uB9DE\uCD94\uC5B4\uB3C4 \uB420\uAE4C?\u201D \uC655\uC790\uB294 \uB9D0\uD588\uB2E4. \u201C\uB4DC\uB514\uC5B4 \uC774\uC9D1\uD2B8\uB85C \uAC04\uB2E4\uB2C8 \uAE30\uC058\uAD6C\uB098. \uD558\uC9C0\uB9CC \uB0B4 \uC785\uC220\uC5D0 \uC785\uC744 \uB9DE\uCD94\uB834. \uB098\uB294 \uB108\uB97C \uC0AC\uB791\uD558\uB2C8\uAE4C.\u201D \uC81C\uBE44\uB294 \u201C\uC774\uC9D1\uD2B8\uB85C \uAC00\uB294 \uAC8C \uC544\uB2C8\uC57C. \uC8FD\uC74C\uC758 \uC9D1\uC73C\uB85C \uAC00\uB294 \uAC70\uC57C\u201D\uB77C\uACE0 \uD588\uB2E4. \uC81C\uBE44\uAC00 \uC655\uC790\uC758 \uBC1C\uCE58\uC5D0\uC11C \uC8FD\uC790 \uB3D9\uC0C1 \uC548\uC758 \uB0A9 \uC2EC\uC7A5\uC774 \uB450 \uC870\uAC01\uC73C\uB85C \uAC08\uB77C\uC84C\uB2E4.",
+        question: "\uAC19\uC740 \uC791\uBCC4 \uC778\uC0AC\uB97C \uB450 \uC778\uBB3C\uC774 \uB2E4\uB974\uAC8C \uC54C\uC544\uB4E4\uC740 \uC7A5\uBA74\uC740 \uC5B4\uB5A4 \uB290\uB08C\uC744 \uC8FC\uB098\uC694?"
+      },
+      {
+        id: "mayor",
+        title: "\uC2DC\uC7A5\uC774 \uBCF8 \uC655\uC790",
+        source_lines: [
+          [
+            933,
+            961
+          ]
+        ],
+        kind: "\uC694\uC57D+\uB300\uC0AC \uD604\uB300\uC5B4 \uC62E\uAE40",
+        text: "\uC2DC\uC7A5\uC740 \uB8E8\uBE44\uB3C4 \uB208\uB3C4 \uAE08\uBE5B\uB3C4 \uC5C6\uC5B4\uC9C4 \uC655\uC790\uB97C \uBCF4\uBA70 \uAC70\uC9C0\uC640 \uB2E4\uB97C \uBC14 \uC5C6\uB2E4\uACE0 \uD588\uB2E4. \uC2DC\uC758\uC6D0\uB4E4\uC740 \uC2DC\uC7A5\uC758 \uB9D0\uC744 \uADF8\uB300\uB85C \uB530\uB77C \uD588\uB2E4. \uB300\uD559\uC758 \uBBF8\uC220 \uAD50\uC218\uB294 \uB9D0\uD588\uB2E4. \u201C\uC774\uC81C \uC544\uB984\uB2F5\uC9C0 \uC54A\uC73C\uB2C8 \uC4F8\uBAA8\uB3C4 \uC5C6\uC5B4.\u201D \uC0AC\uB78C\uB4E4\uC740 \uB3D9\uC0C1\uC744 \uB04C\uC5B4\uB0B4\uB838\uB2E4.",
+        question: "\uC655\uC790\uAC00 \uBCF4\uC11D\uACFC \uAE08\uBC15\uC744 \uB0B4\uC900 \uC55E \uC7A5\uBA74\uC744 \uC77D\uC740 \uB4A4, \u201C\uC544\uB984\uB2F5\uC9C0 \uC54A\uC73C\uB2C8 \uC4F8\uBAA8\uB3C4 \uC5C6\uC5B4\u201D\uB77C\uB294 \uB9D0\uC740 \uC5B4\uB5BB\uAC8C \uB4E4\uB9AC\uB098\uC694?"
+      },
+      {
+        id: "quarrel",
+        title: "\uB2E4\uC74C \uB3D9\uC0C1\uC740 \uB204\uAD6C\uC77C\uAE4C",
+        source_lines: [
+          [
+            965,
+            974
+          ]
+        ],
+        kind: "\uC694\uC57D",
+        text: "\uB3D9\uC0C1\uC744 \uB179\uC778 \uB4A4 \uC2DC\uC7A5\uC740 \uC790\uAE30 \uB3D9\uC0C1\uC744 \uC138\uC6B0\uC790\uACE0 \uD588\uB2E4. \uC2DC\uC758\uC6D0\uB4E4\uB3C4 \uC800\uB9C8\uB2E4 \uC790\uAE30 \uB3D9\uC0C1\uC774\uC5B4\uC57C \uD55C\uB2E4\uACE0 \uB2E4\uD25C\uB2E4. \uC11C\uC220\uC790\uB294 \uB9C8\uC9C0\uB9C9\uC73C\uB85C \uB4E4\uC5C8\uC744 \uB54C\uB3C4 \uADF8\uB4E4\uC774 \uC5EC\uC804\uD788 \uB2E4\uD22C\uACE0 \uC788\uC5C8\uB2E4\uACE0 \uB9D0\uD55C\uB2E4.",
+        question: "\uC2DC\uC7A5\uC758 \uB9D0\uC744 \uB530\uB77C \uD558\uB358 \uC2DC\uC758\uC6D0\uB4E4\uC774 \uC790\uAE30 \uB3D9\uC0C1\uC744 \uC138\uC6B0\uC790\uBA70 \uB2E4\uD22C\uB294 \uBAA8\uC2B5\uC740 \uC5B4\uB5BB\uAC8C \uBCF4\uC774\uB098\uC694?"
+      },
+      {
+        id: "precious",
+        title: "\uB2E4\uB978 \uAE30\uC900\uC758 \uADC0\uC911\uD568",
+        source_lines: [
+          [
+            977,
+            992
+          ]
+        ],
+        kind: "\uC694\uC57D",
+        text: "\uB179\uC9C0 \uC54A\uC740 \uB0A9 \uC2EC\uC7A5\uC740 \uC8FD\uC740 \uC81C\uBE44\uAC00 \uC788\uB358 \uC4F0\uB808\uAE30 \uB354\uBBF8\uC5D0 \uBC84\uB824\uC84C\uB2E4. \uC2E0\uC774 \uB3C4\uC2DC\uC5D0\uC11C \uAC00\uC7A5 \uADC0\uC911\uD55C \uB450 \uAC00\uC9C0\uB97C \uAC00\uC838\uC624\uB77C\uACE0 \uD558\uC790, \uCC9C\uC0AC\uB294 \uB0A9 \uC2EC\uC7A5\uACFC \uC8FD\uC740 \uC0C8\uB97C \uAC00\uC838\uAC14\uB2E4. \uC2E0\uC740 \uC62C\uBC14\uB974\uAC8C \uACE8\uB790\uB2E4\uACE0 \uB9D0\uD588\uB2E4.",
+        question: "\uBC84\uB824\uC9C4 \uB0A9 \uC2EC\uC7A5\uACFC \uC8FD\uC740 \uC0C8\uAC00 \u201C\uAC00\uC7A5 \uADC0\uC911\uD55C\u201D \uAC83\uC73C\uB85C \uBF51\uD78C \uAE4C\uB2ED\uC744 \uC5B4\uB290 \uC7A5\uBA74\uC5D0\uC11C \uCC3E\uC744 \uC218 \uC788\uB098\uC694?"
+      }
+    ],
+    omissions: "\uC774\uAD6D \uD48D\uACBD\uC758 \uAE34 \uB098\uC5F4\xB7\uC77C\uBD80 \uC8FC\uBCC0 \uB300\uD654 \uC0DD\uB7B5. \uC0AC\uAC74\uC758 \uC55E\uB4A4 \uC5F0\uACB0\uC740 \uC694\uC57D\uC774\uBA70 \uC5F0\uC18D \uC9C1\uC5ED \uBC1C\uCDCC\uB77C\uACE0 \uD45C\uC2DC\uD558\uC9C0 \uC54A\uC74C. \uAE30\uC900 \uC6D0\uC791\uC758 \uC885\uAD50\uC801 \uACB0\uB9D0\uB3C4 \uC694\uC57D\uD558\uB418 \uD574\uC11D\uC758 \uC815\uB2F5\uC73C\uB85C \uAC15\uC694\uD558\uC9C0 \uC54A\uC74C.",
+    context_rule: "\uACAA\uC74C/\uB2E4\uB974\uAC8C \uD568/\uACAA\uC9C0 \uC54A\uC74C\uC744 \uC774\uB825\uC73C\uB85C \uAD6C\uBD84. \uC774\uC9D1\uD2B8 \uC9C8\uBB38 \uACBD\uB85C\uB294 looking-and-listening\uC5D0 \uC5F0\uACB0. \uBAA8\uB4E0 \uACBD\uB85C\uC5D0 \uBAA8\uB4E0 \uB300\uBAA9 \uC811\uADFC."
+  };
+
+  // web/experiments/prince-reading-evidence.js
+  function princeSourceQuotes(page) {
+    const source = reading_pages_default.pages[page];
+    if (!source?.kind.includes("\uC62E\uAE40")) return [];
+    return [...source.text.matchAll(/“([^”]+)”/g)].map((match, quote) => ({ page, quote, text: match[1] }));
+  }
+  function princeEvidenceLine(mark) {
+    if (!Number.isInteger(mark?.page) || !Number.isInteger(mark?.quote)) return null;
+    const line = princeSourceQuotes(mark.page)[mark.quote];
+    return line ? { ...line, label: "\uC6D0\uC791 \uB300\uC0AC \xB7 \uC81C\uC791\uC9C4 \uD55C\uAD6D\uC5B4 \uC62E\uAE40", title: reading_pages_default.pages[mark.page].title } : null;
+  }
+
+  // web/dist/role-briefing-view.js
+  var frames = {
+    rabbit: {
+      known: "\uC6A9\uC655\uC774 \uBCD1\uC744 \uACE0\uCE58\uB824\uACE0 \uB0B4 \uAC04\uC744 \uAD6C\uD55C\uB2E4. \uC790\uB77C\uC640 \uD568\uAED8 \uC218\uAD81\uC5D0 \uC640 \uC788\uB2E4.",
+      purpose: "\uC0B4\uC544\uC11C \uC721\uC9C0\uB85C \uB3CC\uC544\uAC08 \uAE38\uC744 \uCC3E\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uBC14\uB2E4\uB97C \uAC74\uB108\uC654\uACE0, \uC9C0\uAE08\uC740 \uC6A9\uC655 \uC55E\uC5D0 \uC788\uB2E4.",
+      unknown: "\uB0B4 \uB9D0\uC744 \uB4E3\uACE0 \uC6A9\uC655\uACFC \uC790\uB77C\uAC00 \uC5B4\uB5BB\uAC8C \uB2F5\uD560\uC9C0\uB294 \uC544\uC9C1 \uBAA8\uB978\uB2E4."
+    },
+    turtle: {
+      known: "\uB0B4\uAC00 \uB370\uB824\uC628 \uD1A0\uB07C\uAC00 \uAC04\uC744 \uBAB8 \uBC16\uC5D0 \uB450\uACE0 \uC654\uB2E4\uACE0 \uB9D0\uD55C\uB2E4.",
+      purpose: "\uC6A9\uC655\uC758 \uBCD1\uC744 \uACE0\uCE60 \uC218 \uC788\uB3C4\uB85D \uB9E1\uC740 \uC77C\uC744 \uD574\uB0B4\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uB098\uB294 \uD1A0\uB07C\uAC00 \uB9D0\uD558\uB294 \uAC04\uC744 \uC9C1\uC811 \uBCF8 \uC801\uC774 \uC5C6\uB2E4.",
+      unknown: "\uD1A0\uB07C\uC758 \uB9D0\uC774 \uCC38\uC778\uC9C0, \uAC70\uC9D3\uC778\uC9C0 \uC544\uC9C1 \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uB2E4."
+    },
+    king: {
+      known: "\uC790\uB77C\uAC00 \uB370\uB824\uC628 \uD1A0\uB07C\uB294 \uAC04\uC744 \uC0B0\uC5D0 \uB450\uACE0 \uC654\uB2E4\uACE0 \uD55C\uB2E4.",
+      purpose: "\uBCD1\uC744 \uACE0\uCE60 \uBC29\uBC95\uC744 \uCC3E\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uBAB8\uC774 \uC544\uD504\uACE0, \uD1A0\uB07C\uC758 \uB9D0\uC744 \uBC14\uB85C \uD655\uC778\uD560 \uC218 \uC5C6\uB2E4.",
+      unknown: "\uD1A0\uB07C\uAC00 \uB0B4\uAC8C \uD558\uB294 \uB9D0\uB9CC\uC73C\uB85C\uB294 \uAC04\uC774 \uC788\uB294 \uACF3\uC744 \uD655\uC778\uD560 \uC218 \uC5C6\uB2E4."
+    },
+    gildong: {
+      known: "\uB098\uB294 \uC544\uBC84\uC9C0\uC640 \uD615\uC744 \uB2E4\uB978 \uC9D1 \uC790\uC2DD\uB4E4\uCC98\uB7FC \uBD80\uB974\uC9C0 \uBABB\uD55C\uB2E4.",
+      purpose: "\uC0BC\uCF30\uB358 \uB9D0\uACFC \uC11C\uB7EC\uC6B4 \uB9C8\uC74C\uC744 \uC544\uBC84\uC9C0\uAED8 \uC804\uD558\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uC5B4\uBA38\uB2C8\uC758 \uC2E0\uBD84 \uB54C\uBB38\uC5D0 \uC9D1\uC548\uC5D0\uC11C \uD638\uCE6D\uC744 \uD5C8\uB77D\uD558\uC9C0 \uC54A\uB294\uB2E4.",
+      unknown: "\uC544\uBC84\uC9C0\uAC00 \uC18D\uC73C\uB85C \uB098\uB97C \uC5B4\uB5BB\uAC8C \uC0DD\uAC01\uD558\uB294\uC9C0\uB294 \uC9C1\uC811 \uC54C \uC218 \uC5C6\uB2E4."
+    },
+    father: {
+      known: "\uBC24\uB2A6\uC740 \uB9C8\uB2F9\uC5D0\uC11C \uAE38\uB3D9\uC774 \uB0B4 \uC55E\uC5D0 \uC11C \uC788\uB2E4.",
+      purpose: "\uC544\uC774\uC5D0\uAC8C \uB2F5\uD558\uBA74\uC11C \uC9D1\uC548\uC758 \uBC95\uB3C4\uB3C4 \uC9C0\uD0A4\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uC544\uC774\uAC00 \uAC00\uC5FE\uC9C0\uB9CC, \uC704\uB85C\uD558\uBA74 \uBC95\uB3C4\uB97C \uB118\uC73C\uB824 \uD560\uAE4C \uAC71\uC815\uB41C\uB2E4.",
+      unknown: "\uB0B4 \uB300\uB2F5\uC744 \uB4E4\uC740 \uB4A4 \uAE38\uB3D9\uC774 \uC5B4\uB5A4 \uB9D0\uC744 \uB354 \uD560\uC9C0\uB294 \uC544\uC9C1 \uBAA8\uB978\uB2E4."
+    },
+    "prince-statue": {
+      known: "\uC800 \uCC3D\uAC00\uC5D0 \uBC14\uB290\uC9C8\uD558\uB294 \uC5B4\uBA38\uB2C8\uC640 \uC544\uD508 \uC544\uC774\uAC00 \uBCF4\uC778\uB2E4. \uACC1\uC5D0 \uC81C\uBE44\uAC00 \uC788\uB2E4.",
+      purpose: "\uCE7C\uC790\uB8E8\uC758 \uB8E8\uBE44\uB97C \uBCF4\uB0B4 \uC800 \uC9D1\uC744 \uB3D5\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uBC1C\uC774 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4 \uC9C1\uC811 \uAC08 \uC218 \uC5C6\uB2E4.",
+      unknown: "\uC81C\uBE44\uAC00 \uB0B4 \uBD80\uD0C1\uC5D0 \uC5B4\uB5BB\uAC8C \uB2F5\uD560\uC9C0\uB294 \uC544\uC9C1 \uB4E3\uC9C0 \uBABB\uD588\uB2E4."
+    },
+    "prince-swallow": {
+      known: "\uC5B4\uC82F\uBC24 \uB8E8\uBE44\uB97C \uC804\uD588\uB2E4. \uC624\uB298 \uBC24 \uC655\uC790\uC758 \uB450 \uB208\uC740 \uC544\uC9C1 \uD478\uB974\uAC8C \uBE5B\uB09C\uB2E4.",
+      purpose: "\uC655\uC790\uC5D0\uAC8C \uC778\uC0AC\uD558\uACE0 \uC774\uC9D1\uD2B8\uB85C \uB5A0\uB098\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uBC24\uBC14\uB78C\uC774 \uCC28\uAC11\uACE0, \uC655\uC790\uAC00 \uB0B4 \uC55E\uC5D0 \uC788\uB2E4.",
+      unknown: "\uC624\uB298 \uBC24 \uC655\uC790\uAC00 \uBB34\uC2A8 \uB9D0\uC744 \uD560\uC9C0\uB294 \uC544\uC9C1 \uB4E3\uC9C0 \uBABB\uD588\uB2E4."
+    },
+    "shirt-changnam": {
+      known: "\uBD88\uC774 \uB09C \uB4A4 \uC5B4\uBA38\uB2C8\uAED8 \uC154\uCE20\uB97C \uB4DC\uB838\uB2E4. \uC9C0\uAE08 \uC6C3\uC637 \uC548\uC5D0\uB294 \uC154\uCE20\uAC00 \uC5C6\uB2E4.",
+      purpose: "\uCCB4\uC870 \uC2DC\uAC04\uC5D0 \uB0B4 \uC0AC\uC815\uC744 \uC5B4\uB5BB\uAC8C \uB9D0\uD560\uC9C0 \uC815\uD558\uACE0 \uC2F6\uB2E4.",
+      constraint: "\uC120\uC0DD\uB2D8\uACFC \uCE5C\uAD6C\uB4E4\uC774 \uC788\uB294 \uC6B4\uB3D9\uC7A5\uC5D0\uC11C \uB9D0\uC744 \uD574\uC57C \uD55C\uB2E4.",
+      unknown: "\uCE5C\uAD6C\uB4E4\uC774 \uB0B4 \uC0AC\uC815\uC744 \uC54C\uACE0 \uC5B4\uB5A4 \uBC18\uC751\uC744 \uBCF4\uC77C\uC9C0\uB294 \uC544\uC9C1 \uBAA8\uB978\uB2E4."
+    },
+    "shirt-teacher": {
+      known: "\uCCB4\uC870 \uC2DC\uAC04\uC5D0 \uB2E4\uB978 \uD559\uC0DD\uB4E4\uC740 \uC6C3\uC637\uC744 \uBC97\uC5C8\uB294\uB370 \uCC3D\uB0A8\uC774\uB294 \uADF8\uB300\uB85C \uC788\uB2E4.",
+      purpose: "\uCC3D\uB0A8\uC774\uC5D0\uAC8C \uB9D0\uC744 \uAC74\uB124\uACE0 \uC218\uC5C5\uC744 \uC774\uC5B4\uAC00\uB824 \uD55C\uB2E4.",
+      constraint: "\uB2E4\uB978 \uD559\uC0DD\uB4E4\uC774 \uAE30\uB2E4\uB9AC\uACE0, \uCC3D\uB0A8\uC774\uAC00 \uBC97\uC9C0 \uC54A\uB294 \uAE4C\uB2ED\uC740 \uB4E3\uC9C0 \uBABB\uD588\uB2E4.",
+      unknown: "\uCC3D\uB0A8\uC774\uC758 \uC637 \uC18D\uC774\uB098 \uC9D1\uC548 \uC0AC\uC815\uC740 \uC544\uC9C1 \uC54C\uC9C0 \uBABB\uD55C\uB2E4."
+    },
+    "emperor-minister": {
+      known: "\uC0C8 \uC637\uC744 \uC0B4\uD53C\uB7EC \uC654\uC9C0\uB9CC \uB0B4 \uB208\uC5D0\uB294 \uC637\uAC10\uC774 \uBCF4\uC774\uC9C0 \uC54A\uB294\uB2E4.",
+      purpose: "\uC784\uAE08\uAED8 \uC0C8 \uC637\uC5D0 \uB300\uD574 \uBB34\uC5C7\uC744 \uC544\uB8B8\uC9C0 \uC815\uD558\uB824 \uD55C\uB2E4.",
+      constraint: "\uC637\uC744 \uBABB \uBCF4\uBA74 \uC5B4\uB9AC\uC11D\uAC70\uB098 \uC9C1\uCC45\uC5D0 \uB9DE\uC9C0 \uC54A\uB294\uB2E4\uB294 \uB9D0\uC744 \uB4E4\uC5C8\uB2E4.",
+      unknown: "\uB2E4\uB978 \uC0AC\uB78C \uB208\uC5D0\uB294 \uBB34\uC5C7\uC774 \uBCF4\uC774\uB294\uC9C0 \uC9C1\uC811 \uC54C \uC218 \uC5C6\uB2E4."
+    },
+    "emperor-king": {
+      known: "\uC2E0\uD558\uB4E4\uC740 \uC637\uC774 \uC544\uB984\uB2F5\uB2E4\uACE0 \uD55C\uB2E4. \uB0B4 \uB208\uC5D0\uB294 \uBCF4\uC774\uC9C0 \uC54A\uB294\uB2E4.",
+      purpose: "\uD070 \uD589\uC9C4\uC5D0\uC11C \uBB34\uC5C7\uC744 \uC785\uC744\uC9C0 \uC815\uD558\uB824 \uD55C\uB2E4.",
+      constraint: "\uB0B4\uAC00 \uC784\uAE08 \uB178\uB987\uC744 \uD560 \uC790\uACA9\uC774 \uC5C6\uC5B4\uC11C \uC548 \uBCF4\uC774\uB294 \uAC83\uC77C\uAE4C \uB450\uB835\uB2E4.",
+      unknown: "\uC2E0\uD558\uB4E4\uB3C4 \uB098\uCC98\uB7FC \uC637\uC744 \uBCF4\uC9C0 \uBABB\uD558\uB294\uC9C0\uB294 \uC544\uC9C1 \uBAA8\uB978\uB2E4."
+    }
+  };
+  function roleFrameFor(roleId) {
+    return frames[roleId] ? { ...frames[roleId] } : null;
+  }
+  var escape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function roleBriefingMarkup(briefing) {
+    if (!briefing) return "";
+    const frame = briefing.frame;
+    if (!frame) return briefing.lines.map((line) => `<p>${escape(line)}</p>`).join("");
+    return `<dl class="role-briefing-facts" data-role-briefing>${[["\uB0B4\uAC00 \uC544\uB294 \uC77C", frame.known], ["\uD574 \uBCF4\uACE0 \uC2F6\uC740 \uC77C", frame.purpose], ["\uAC78\uB9AC\uB294 \uAC83", frame.constraint]].map(([label, text]) => `<div><dt>${label}</dt><dd>${escape(text)}</dd></div>`).join("")}</dl><details class="role-briefing-context"><summary>\uC544\uC9C1 \uBAA8\uB974\uB294 \uAC83\uACFC \uC55E\uB4A4 \uC0C1\uD669</summary><p data-role-unknown>${escape(frame.unknown)}</p>${briefing.lines.map((line) => `<p>${escape(line)}</p>`).join("")}<p class="small-note">\uCCB4\uD5D8\uC744 \uC2DC\uC791\uD558\uB294 \uCC98\uC9C0\uB97C \uC815\uB9AC\uD55C \uC548\uB0B4\uC608\uC694. \uB2E4\uB978 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC120\uD0DD\uD574\uB3C4 \uAD1C\uCC2E\uC544\uC694.</p></details>`;
+  }
+
+  // web/dist/sound-effects.js
+  var preferenceKey = "iyagi-sound-effects";
+  var defaults = { enabled: true, volume: 25 };
+  var files = { lift: "book-lift.mp3", open: "book-open.mp3", page: "page-turn.mp3", confirm: "confirm.mp3" };
+  function playEffect(name) {
+    globalThis.document?.dispatchEvent(new CustomEvent("iyagi-sound", { detail: name }));
+  }
+  function createSoundEffects({ createAudio, allowed = () => true, now = () => performance.now(), preferences = defaults, resolve = (file) => `assets/sounds/${file}` }) {
+    let enabled = preferences.enabled !== false;
+    let volume = Number.isInteger(preferences.volume) && preferences.volume >= 0 && preferences.volume <= 100 ? preferences.volume : defaults.volume;
+    let audio, last = -Infinity, lastName;
+    function stop() {
+      if (!audio) return;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    }
+    function play(name) {
+      if (!files[name] || !enabled || !volume || !allowed() || name === lastName && now() - last < 120) return;
+      last = now();
+      lastName = name;
+      try {
+        if (!audio) {
+          audio = createAudio();
+          audio.preload = "none";
+          audio.addEventListener("error", stop);
+        }
+        stop();
+        audio.volume = volume / 100;
+        audio.src = resolve(files[name]);
+        void audio.play().catch(() => {
+        });
+      } catch {
+      }
+    }
+    function configure(next) {
+      if (typeof next.enabled === "boolean") enabled = next.enabled;
+      if (Number.isInteger(next.volume) && next.volume >= 0 && next.volume <= 100) volume = next.volume;
+      if (!enabled || !volume) stop();
+      else if (audio) audio.volume = volume / 100;
+    }
+    return { play, stop, configure, state: () => ({ enabled, volume }) };
+  }
+  function mountSoundEffects({ assetBase } = {}) {
+    const section = document.createElement("section");
+    section.setAttribute("aria-label", "\uD6A8\uACFC\uC74C \uC124\uC815");
+    section.innerHTML = `<hr><h3>\uD6A8\uACFC\uC74C</h3><button id="effects-toggle" type="button" class="solid-button">\uD6A8\uACFC\uC74C \uB044\uAE30</button><p class="small-note">\uCC45\uC744 \uD3BC\uCE58\uAC70\uB098 \uB9D0\uC744 \uD655\uC815\uD560 \uB54C \uC9E7\uAC8C \uB4E4\uB824\uC694.</p><label class="setting-label" for="effects-volume">\uD6A8\uACFC\uC74C \uD06C\uAE30 <output id="effects-volume-output" for="effects-volume">25%</output></label><input id="effects-volume" type="range" min="0" max="100" step="1" value="25"><p id="effects-save-notice" class="small-note" role="status"></p><details><summary>\uD6A8\uACFC\uC74C \uCD9C\uCC98</summary><p><a href="https://opengameart.org/content/10-book-page-flips" target="_blank" rel="noopener noreferrer">\uCC45\uC7A5 \uB179\uC74C \u2014 StarNinjas</a> \xB7 <a href="https://kenney.nl/assets/interface-sounds" target="_blank" rel="noopener noreferrer">\uD074\uB9AD \u2014 Kenney</a> \xB7 CC0 \xB7 \uC74C\uB7C9 \uC870\uC815</p></details>`;
+    document.querySelector("#music-toggle").parentElement.append(section);
+    const toggle = section.querySelector("#effects-toggle"), input = section.querySelector("#effects-volume");
+    let preferences = defaults;
+    try {
+      preferences = JSON.parse(localStorage.getItem(preferenceKey)) || defaults;
+    } catch {
+    }
+    const audibleVideo = () => [...document.querySelectorAll("video")].some((video) => !video.paused && !video.ended && !video.muted && video.volume > 0);
+    const allowed = () => document.visibilityState === "visible" && !location.hash.startsWith("#class") && !["#group", "#room", "#lobby"].includes(location.hash) && document.body.dataset.bgmContext !== "group" && document.body.dataset.bgmDiscussion !== "true" && !audibleVideo();
+    const effects = createSoundEffects({
+      preferences,
+      allowed,
+      resolve: (file) => new URL(`assets/sounds/${file}`, assetBase || document.baseURI).href,
+      createAudio() {
+        const audio = document.createElement("audio");
+        audio.id = "interface-sound";
+        audio.hidden = true;
+        document.body.append(audio);
+        return audio;
+      }
+    });
+    function render2() {
+      const state = effects.state();
+      toggle.textContent = state.enabled ? "\uD6A8\uACFC\uC74C \uB044\uAE30" : "\uD6A8\uACFC\uC74C \uCF1C\uAE30";
+      toggle.setAttribute("aria-pressed", String(state.enabled));
+      input.value = state.volume;
+      section.querySelector("#effects-volume-output").value = `${state.volume}%`;
+    }
+    function save2() {
+      const notice2 = section.querySelector("#effects-save-notice");
+      try {
+        localStorage.setItem(preferenceKey, JSON.stringify(effects.state()));
+        notice2.textContent = "";
+      } catch {
+        notice2.textContent = "\uD6A8\uACFC\uC74C \uC124\uC815\uC740 \uC774 \uD654\uBA74\uC5D0\uC11C\uB9CC \uC720\uC9C0\uB3FC\uC694.";
+      }
+      render2();
+    }
+    toggle.addEventListener("click", () => {
+      effects.configure({ enabled: !effects.state().enabled });
+      save2();
+    });
+    input.addEventListener("input", () => {
+      effects.configure({ volume: Number(input.value) });
+      save2();
+    });
+    document.addEventListener("iyagi-sound", (event) => event.detail === "stop" ? effects.stop() : effects.play(event.detail));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) effects.stop();
+    });
+    window.addEventListener("pagehide", effects.stop);
+    window.addEventListener("hashchange", effects.stop);
+    for (const type of ["play", "volumechange"]) document.addEventListener(type, () => {
+      if (audibleVideo()) effects.stop();
+    }, true);
+    const observer = new MutationObserver(() => {
+      if (!allowed()) effects.stop();
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["data-bgm-context", "data-bgm-discussion"] });
+    render2();
+    return { reset() {
+      effects.configure({ enabled: false, volume: defaults.volume });
+      save2();
+    } };
+  }
+
   // web/dist/work-introduction-data.js
   var workIntroductions = {
     "honggildong-v3": {
@@ -321,15 +705,15 @@
       adjust: "\uC2DC\uAC04\uC774 \uBD80\uC871\uD558\uBA74 \uC784\uAE08 \uC5ED\uD560 \uC7AC\uCCB4\uD5D8\uC744 \uBE7C\uACE0 \uC2E4\uC81C \uC784\uAE08 \uB300\uBAA9\uC744 \uD568\uAED8 \uC77D\uC2B5\uB2C8\uB2E4. \uC544\uC774\uC758 \uB9D0\uC774 \uD37C\uC9C0\uB294 \uB4A4 \uC7A5\uBA74\uC740 \uC774\uC5B4 \uC77D\uAE30 \uC9C8\uBB38\uC73C\uB85C \uB0A8\uAE38 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
     }
   };
-  var escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var escape2 = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   function readingRoute(id) {
     const work = workReadingRoutes[id];
     if (!work) return "";
-    return `<details class="work-reading-route"><summary>\uCC45\uC73C\uB85C \uB354 \uC77D\uACE0 \uC2F6\uB2E4\uBA74</summary><p>\uC774 \uC571\uC5D0\uC11C\uB294 \uC804\uCCB4 \uC904\uAC70\uB9AC\uC640 \uACE0\uB978 \uB300\uBAA9\uC744 \uC77D\uC5B4\uC694. \uC791\uD488 \uC804\uBB38\uC744 \uBAA8\uB450 \uC2E3\uC9C0\uB294 \uC54A\uC558\uC5B4\uC694.</p><p>${escape(work.next)}</p><p>\uD559\uAD50\uB098 \uB3C4\uC11C\uAD00\uC5D0\uC11C <strong>${escape(work.book)}</strong>\uC744 \uCC3E\uC544\uBCF4\uC138\uC694. ${escape(work.bookNote)}</p><details><summary>\uC571\uC774 \uCC38\uACE0\uD55C \uC6D0\uBB38 \uC790\uB8CC</summary><p>${escape(work.sourceNote)}</p><a href="${escape(work.url)}" target="_blank" rel="noopener noreferrer">${escape(work.sourceLabel)} \uBCF4\uAE30 \xB7 \uC0C8 \uD0ED</a><p>\uC778\uD130\uB137 \uC5F0\uACB0\uC774 \uD544\uC694\uD574\uC694. \uC790\uB8CC\uB97C \uC5F4\uC5C8\uB2E4\uACE0 \uB3C5\uC11C\uB97C \uB9C8\uCE5C \uAC83\uC73C\uB85C \uAE30\uB85D\uD558\uC9C0 \uC54A\uC544\uC694.</p></details></details>`;
+    return `<details class="work-reading-route"><summary>\uCC45\uC73C\uB85C \uB354 \uC77D\uACE0 \uC2F6\uB2E4\uBA74</summary><p>\uC774 \uC571\uC5D0\uC11C\uB294 \uC804\uCCB4 \uC904\uAC70\uB9AC\uC640 \uACE0\uB978 \uB300\uBAA9\uC744 \uC77D\uC5B4\uC694. \uC791\uD488 \uC804\uBB38\uC744 \uBAA8\uB450 \uC2E3\uC9C0\uB294 \uC54A\uC558\uC5B4\uC694.</p><p>${escape2(work.next)}</p><p>\uD559\uAD50\uB098 \uB3C4\uC11C\uAD00\uC5D0\uC11C <strong>${escape2(work.book)}</strong>\uC744 \uCC3E\uC544\uBCF4\uC138\uC694. ${escape2(work.bookNote)}</p><details><summary>\uC571\uC774 \uCC38\uACE0\uD55C \uC6D0\uBB38 \uC790\uB8CC</summary><p>${escape2(work.sourceNote)}</p><a href="${escape2(work.url)}" target="_blank" rel="noopener noreferrer">${escape2(work.sourceLabel)} \uBCF4\uAE30 \xB7 \uC0C8 \uD0ED</a><p>\uC778\uD130\uB137 \uC5F0\uACB0\uC774 \uD544\uC694\uD574\uC694. \uC790\uB8CC\uB97C \uC5F4\uC5C8\uB2E4\uACE0 \uB3C5\uC11C\uB97C \uB9C8\uCE5C \uAC83\uC73C\uB85C \uAE30\uB85D\uD558\uC9C0 \uC54A\uC544\uC694.</p></details></details>`;
   }
 
   // web/dist/work-synopsis.js
-  var escape2 = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var escape3 = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   function openSynopsis(id, opener) {
     const work = workIntroductions[id];
     if (!work) return;
@@ -342,7 +726,7 @@
     dialog.id = "work-synopsis";
     dialog.className = "work-synopsis";
     dialog.setAttribute("aria-labelledby", "work-synopsis-title");
-    dialog.innerHTML = `<header><h2 id="work-synopsis-title" tabindex="-1">${escape2(work.title)} \xB7 \uC904\uAC70\uB9AC</h2><button type="button" data-synopsis-close aria-label="\uC904\uAC70\uB9AC \uB2EB\uAE30">\uB2EB\uAE30 \xD7</button></header><article><p>\uC904\uAC70\uB9AC\uB294 \uCCB4\uD5D8\uC744 \uB9C8\uCE5C \uB4A4 \uC77D\uC5B4\uB3C4 \uC88B\uC544\uC694.</p><p class="synopsis-scope">${escape2(work.scope)}</p>${work.parts.map((part) => `<section><h3>${escape2(part.title)}</h3><p>${escape2(part.text)}</p></section>`).join("")}<footer><p>\uC81C\uC791\uC9C4\uC774 \uC6D0\uC791\uC744 \uAC04\uCD94\uB9B0 \uAE00</p><p>${escape2(work.source)}</p></footer></article>`;
+    dialog.innerHTML = `<header><h2 id="work-synopsis-title" tabindex="-1">${escape3(work.title)} \xB7 \uC904\uAC70\uB9AC</h2><button type="button" data-synopsis-close aria-label="\uC904\uAC70\uB9AC \uB2EB\uAE30">\uB2EB\uAE30 \xD7</button></header><article><p>\uC904\uAC70\uB9AC\uB294 \uCCB4\uD5D8\uC744 \uB9C8\uCE5C \uB4A4 \uC77D\uC5B4\uB3C4 \uC88B\uC544\uC694.</p><p class="synopsis-scope">${escape3(work.scope)}</p>${work.parts.map((part) => `<section><h3>${escape3(part.title)}</h3><p>${escape3(part.text)}</p></section>`).join("")}<footer><p>\uC81C\uC791\uC9C4\uC774 \uC6D0\uC791\uC744 \uAC04\uCD94\uB9B0 \uAE00</p><p>${escape3(work.source)}</p></footer></article>`;
     document.body.append(dialog);
     dialog.querySelector("footer").insertAdjacentHTML("beforeend", readingRoute(id));
     dialog.querySelector("[data-synopsis-close]").addEventListener("click", () => dialog.close());
@@ -359,6 +743,7 @@
   }
 
   // web/dist/reading-support.js
+  var thoughtChanges = { same: "\uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC608\uC694", clearer: "\uC0DD\uAC01\uC740 \uAC19\uACE0, \uAE4C\uB2ED\uC774 \uB354 \uBD84\uBA85\uD574\uC84C\uC5B4\uC694", changed: "\uC0DD\uAC01\uC774 \uB2EC\uB77C\uC84C\uC5B4\uC694" };
   function reflectionWritingHint(hasFirstThought) {
     return hasFirstThought ? "\uCC98\uC74C \uC0DD\uAC01\uACFC \uACAC\uC8FC\uC5B4, \uC9C0\uAE08 \uC0DD\uAC01\uC758 \uAE4C\uB2ED\uC774 \uB418\uB294 \uB9D0\uC744 \uC368 \uBCF4\uC138\uC694. \uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC5EC\uB3C4 \uAD1C\uCC2E\uC544\uC694." : "\uC791\uD488\uC5D0\uC11C \uC5B4\uB5A4 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC77D\uACE0 \uADF8\uB807\uAC8C \uC0DD\uAC01\uD588\uB294\uC9C0 \uD568\uAED8 \uC368 \uBCF4\uC138\uC694.";
   }
@@ -375,14 +760,14 @@
     attribution: "'Growing Up' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
   });
   var landingMusic = Object.freeze({
-    title: "Solstice",
+    title: "Helios",
     artist: "Scott Buckley",
-    src: "assets/music/solstice.mp3",
-    sourcePage: "https://www.scottbuckley.com.au/library/solstice/",
+    src: "assets/music/helios.mp3",
+    sourcePage: "https://www.scottbuckley.com.au/library/helios/",
     license: "CC BY 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
     modification: "\uC6D0\uBCF8 \uBB34\uD3B8\uC9D1",
-    attribution: "'Solstice' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+    attribution: "'Helios' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
   });
   var workMusic = Object.freeze({
     "honggildong-v3": {
@@ -486,8 +871,12 @@
           message = "\uC74C\uC545\uC774 \uCF1C\uC838 \uC788\uC5B4\uC694.";
           emit();
         } else if (!armed) audio.pause();
-      } catch {
-        if (request === generation && armed) stop("\uC74C\uC545\uC744 \uC7AC\uC0DD\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694. \uB2E4\uC2DC \uCF1C \uC8FC\uC138\uC694.");
+      } catch (error) {
+        if (request === generation && armed) {
+          const blocked = error?.name === "NotAllowedError";
+          stop(blocked ? "\uBE0C\uB77C\uC6B0\uC800\uAC00 \uC74C\uC545 \uC7AC\uC0DD\uC744 \uB9C9\uC558\uC5B4\uC694. \uC74C\uC545 \uCF1C\uAE30\uB97C \uB20C\uB7EC \uC8FC\uC138\uC694." : "\uC74C\uC545\uC744 \uC7AC\uC0DD\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694. \uB2E4\uC2DC \uCF1C \uC8FC\uC138\uC694.");
+          if (blocked) return "blocked";
+        }
       }
     }
     function setVolume(value) {
@@ -508,7 +897,7 @@
     }
     return { state, enable, stop, setVolume, setTrack, reset };
   }
-  function mountMusicSettings({ volume: initialVolume, assetBase } = {}) {
+  function mountMusicSettings({ volume: initialVolume, assetBase, autoplay = false } = {}) {
     const toggle = document.querySelector("#music-toggle");
     const input = document.querySelector("#music-volume");
     const output = document.querySelector("#music-volume-output");
@@ -569,13 +958,18 @@
     let previousContext;
     let previousDiscussion;
     let previousHash;
+    let startupPending = autoplay;
+    function stopMusic(message) {
+      startupPending = false;
+      controller.stop(message);
+    }
     function syncContext() {
       const hash = location.hash;
-      const groupRoute = ["#group", "#room", "#lobby"].includes(hash);
+      const groupRoute = hash.startsWith("#class") || ["#group", "#room", "#lobby"].includes(hash);
       const context = groupRoute ? "group" : document.body.dataset.bgmContext || (!hash || hash === "#play-modes" ? "landing" : "solo");
       const signal = document.body.dataset.bgmDiscussion;
       const discussion = signal === "true";
-      if (context === "group" && previousContext !== "group" || groupRoute && previousHash !== hash || discussion && previousDiscussion === false) controller.stop();
+      if (context === "group" && previousContext !== "group" || groupRoute && previousHash !== hash || discussion && previousDiscussion === false) stopMusic();
       selectTrack(musicForContext(context, document.body.dataset.bgmWork));
       previousContext = context;
       previousDiscussion = ["true", "false"].includes(signal) ? discussion : null;
@@ -588,7 +982,14 @@
     const videoMessage = "\uC601\uC0C1 \uC18C\uB9AC\uC640 \uACB9\uCE58\uC9C0 \uC54A\uB3C4\uB85D \uC74C\uC545\uC744 \uAED0\uC5B4\uC694.";
     const hasVideoSound = (video) => video?.tagName === "VIDEO" && !video.paused && !video.ended && !video.muted && video.volume > 0;
     function stopForVideo(event) {
-      if (controller.state().armed && hasVideoSound(event.target)) controller.stop(videoMessage);
+      if (hasVideoSound(event.target)) stopMusic(videoMessage);
+    }
+    async function startMusic() {
+      if (!startupPending || controller.state().armed) return;
+      syncContext();
+      if (!startupPending || document.visibilityState !== "visible") return;
+      if ([...document.querySelectorAll("video")].some(hasVideoSound)) return stopMusic(videoMessage);
+      if (await controller.enable() !== "blocked") startupPending = false;
     }
     try {
       observer.observe(document.body, {
@@ -596,14 +997,20 @@
         attributeFilter: ["data-bgm-context", "data-bgm-discussion", "data-bgm-work"]
       });
       window.addEventListener("hashchange", syncContext, options);
-      window.addEventListener("pagehide", () => controller.stop(), options);
+      window.addEventListener("pagehide", () => stopMusic(), options);
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState !== "visible") controller.stop();
+        if (document.visibilityState !== "visible") stopMusic();
       }, options);
+      for (const type of ["click", "keydown", "touchend"]) {
+        document.addEventListener(type, (event) => {
+          if (event.isTrusted && !event.target.closest?.("#music-toggle, #reset-settings, #prince-reset-settings")) void startMusic();
+        }, options);
+      }
       for (const type of ["play", "volumechange"]) {
         document.addEventListener(type, stopForVideo, { ...options, capture: true });
       }
       toggle.addEventListener("click", () => {
+        startupPending = false;
         syncContext();
         if (document.visibilityState !== "visible" || controller.state().armed) controller.stop();
         else if ([...document.querySelectorAll("video")].some(hasVideoSound)) controller.stop(videoMessage);
@@ -615,13 +1022,17 @@
       }, options);
       toggle.disabled = false;
       input.disabled = false;
+      void startMusic();
     } catch (error) {
       listeners.abort();
       observer.disconnect();
       throw error;
     }
+    const effects = mountSoundEffects({ assetBase });
     return {
       reset() {
+        startupPending = false;
+        effects.reset();
         controller.reset();
         saveVolume();
       }
@@ -632,8 +1043,8 @@
   function mountPrinceReadingSettings() {
     if (document.body.dataset.production !== "true") return;
     const key = "iyagi-reading-settings", root = document.documentElement;
-    const defaults = { scale: 100, motion: "system", spacing: "comfortable", contrast: "paper" };
-    let settings = { ...defaults }, stored = {};
+    const defaults2 = { scale: 100, motion: "system", spacing: "comfortable", contrast: "paper" };
+    let settings = { ...defaults2 }, stored = {};
     try {
       stored = JSON.parse(localStorage.getItem(key)) || {};
     } catch {
@@ -672,7 +1083,7 @@
       }
     }
     dialog.querySelector("#prince-reset-settings").onclick = () => {
-      settings = { ...defaults };
+      settings = { ...defaults2 };
       apply();
       persist();
       music.reset();
@@ -1193,7 +1604,7 @@
       if (!value || value.version !== 1 || !Number.isSafeInteger(value.revision) || value.revision < 0 || !Array.isArray(value.attempts) || !value.attempts.length) return null;
       const ids = /* @__PURE__ */ new Set();
       for (const { record, ui } of value.attempts) {
-        if (!restorePrincePrototype(record) || ids.has(record.id) || !ui || !(ui.entryReading === void 0 || validEntryReading(ui.entryReading) && (ui.entryReading.entered || record.state.phase === "n1_context" && record.state.history.length === 0)) || !(ui.firstRequestPresentation === void 0 || ui.firstRequestPresentation === 2 || ui.firstRequestPresentation === 3) || !(ui.firstLook === void 0 || ["swallow", "window", "ruby"].includes(ui.firstLook)) || !Number.isInteger(ui.beat) || ui.beat < 0 || ui.beat > 30 || !Number.isInteger(ui.page) || ui.page < 0 || ui.page >= 13 || typeof ui.reflection !== "string" || ui.reflection.length > 2e3 || !(ui.evidence === null || Number.isInteger(ui.evidence) && ui.evidence >= 0 && ui.evidence < 13) || typeof ui.completed !== "boolean" || ui.completed && record.state.phase !== "reading") return null;
+        if (!restorePrincePrototype(record) || ids.has(record.id) || !ui || !(ui.entryReading === void 0 || validEntryReading(ui.entryReading) && (ui.entryReading.entered || record.state.phase === "n1_context" && record.state.history.length === 0)) || !(ui.firstRequestPresentation === void 0 || ui.firstRequestPresentation === 2 || ui.firstRequestPresentation === 3) || !(ui.firstLook === void 0 || ["swallow", "window", "ruby"].includes(ui.firstLook)) || !Number.isInteger(ui.beat) || ui.beat < 0 || ui.beat > 30 || !Number.isInteger(ui.page) || ui.page < 0 || ui.page >= 13 || typeof ui.reflection !== "string" || ui.reflection.length > 2e3 || !(ui.evidence === null || Number.isInteger(ui.evidence) && ui.evidence >= 0 && ui.evidence < 13) || !(ui.evidenceMark == null || princeEvidenceLine(ui.evidenceMark) && ui.evidenceMark.page === ui.evidence) || !(ui.thoughtChange === void 0 || ["same", "clearer", "changed", ""].includes(ui.thoughtChange)) || typeof ui.completed !== "boolean" || ui.completed && record.state.phase !== "reading") return null;
         ids.add(record.id);
       }
       if (!ids.has(value.activeId)) return null;
@@ -1324,9 +1735,12 @@
     return true;
   }
   function changeUi(change, redraw = true) {
-    const next = structuredClone(pending || store.snapshot());
-    Object.assign(activeEntry(next).ui, change);
-    return save(next, redraw);
+    const next = structuredClone(pending || store.snapshot()), previous = activeEntry(next).ui;
+    const turned = change.page !== void 0 && change.page !== previous.page || change.entryReading && change.entryReading.page !== previous.entryReading?.page;
+    Object.assign(previous, change);
+    const saved = save(next, redraw);
+    if (saved && turned) playEffect("page");
+    return saved;
   }
   function command(type, revision, value) {
     if (pending) {
@@ -1335,7 +1749,7 @@
     }
     const current = store.snapshot();
     const next = dispatchPreview(current, { type, revision, ...value !== void 0 ? { value } : {} });
-    if (next !== current) save(next, type !== "write");
+    if (next !== current && save(next, type !== "write") && ["request", "ask_stay", "finish_request", "confirm", "withdraw", "say_goodbye", "ask_about_egypt", "ask_city_report", "ask_leave_for_egypt"].includes(type)) playEffect("confirm");
   }
   function makeDialog(title) {
     const d = node("dialog"), h = node("h2", title);
@@ -1593,7 +2007,11 @@
         event.preventDefault();
         if (!pending) update({ note: field.value, entered: true });
       };
-      form.append(question, label, field, help, nav);
+      const boundary = node("details", null, "first-reading-role-boundary");
+      boundary.append(node("summary", "\uC778\uBB3C\uC774 \uB418\uC5B4 \uC2DC\uC791\uD560 \uB54C, \uB0B4\uAC00 \uC544\uB294 \uAC83\uC740?"));
+      boundary.insertAdjacentHTML("beforeend", roleBriefingMarkup({ frame: roleFrameFor("prince-statue"), lines: [] }));
+      boundary.append(node("p", "\uC6D0\uC791\uC5D0\uC11C \uC77D\uC740 \uC81C\uBE44\uC758 \uC18D\uB9C8\uC74C\uC740, \uC655\uC790\uAC00 \uC9C1\uC811 \uB4E4\uC740 \uB9D0\uACFC \uB2EC\uB77C\uC694.", "writing-help"));
+      form.append(question, boundary, label, field, help, nav);
       stage.append(form, entrySource());
     }
     focusStage(heading);
@@ -1627,7 +2045,7 @@
       section.append(response);
       layout.append(section);
     }
-    dialog.append(layout, node("p", comparison.sameAction ? "\uAC19\uC740 \uB73B\uC744 \uACE8\uB790\uC5B4\uC694. \uC9C1\uC811 \uC4F4 \uB9D0\uC774\uB098 \uADF8 \uAE4C\uB2ED\uC740 \uB2EC\uB790\uB098\uC694?" : "\uBD80\uD0C1\uC744 \uBC14\uAFB8\uB2C8 \uBB34\uC5C7\uC774 \uB2EC\uB77C\uC9C0\uACE0, \uBB34\uC5C7\uC740 \uADF8\uB300\uB85C \uB0A8\uC558\uB098\uC694?"));
+    dialog.append(layout, node("p", "\uB450 \uC120\uD0DD \uB4A4\uC5D0\uB3C4 \uB098\uB294 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4 \uC9C1\uC811 \uAC08 \uC218 \uC5C6\uC5B4\uC694.", "replay-unchanged"), node("p", comparison.sameAction ? "\uAC19\uC740 \uB73B\uC744 \uACE8\uB790\uC5B4\uC694. \uC9C1\uC811 \uC4F4 \uB9D0\uC774\uB098 \uADF8 \uAE4C\uB2ED\uC740 \uB2EC\uB790\uB098\uC694?" : "\uBD80\uD0C1\uC744 \uBC14\uAFB8\uB2C8 \uBB34\uC5C7\uC774 \uB2EC\uB77C\uC9C0\uACE0, \uBB34\uC5C7\uC740 \uADF8\uB300\uB85C \uB0A8\uC558\uB098\uC694?"));
     const source = reading.pages.find((page) => page.id === "second-night");
     if (source) dialog.append(pageText(source));
     dialog.append(node("p", "\uB450 \uBC88\uC9F8 \uBC24\uC758 \uC120\uD0DD \uC9C1\uD6C4\uB97C \uBE44\uAD50\uD574\uC694. \uADF8 \uB4A4\uC5D0 \uD55C \uC120\uD0DD\uAE4C\uC9C0 \uD55C \uBC88\uC5D0 \uBC14\uAFBC \uD6A8\uACFC\uB85C \uBCF4\uC9C0\uB294 \uC54A\uC544\uC694.", "provenance"));
@@ -1668,6 +2086,9 @@
       const result = node("section", null, "result");
       result.append(node("h2", "\uB0B4\uAC00 \uB0A8\uAE34 \uC0DD\uAC01"), node("p", entry.ui.reflection || "\uAE00 \uB300\uC2E0 \uB9D0\uB85C \uC0DD\uAC01\uC744 \uB098\uB204\uC5C8\uC5B4\uC694."));
       if (entry.ui.evidence !== null) result.append(node("p", "\uD568\uAED8 \uC77D\uC740 \uB300\uBAA9: " + reading.pages[entry.ui.evidence].title));
+      const marked = princeEvidenceLine(entry.ui.evidenceMark);
+      if (marked) result.append(node("p", `${marked.label}\uC5D0\uC11C \uC9DA\uC740 \uB9D0: \u201C${marked.text}\u201D`));
+      if (thoughtChanges[entry.ui.thoughtChange]) result.append(node("p", "\uC77D\uACE0 \uB09C \uB0B4 \uC0DD\uAC01: " + thoughtChanges[entry.ui.thoughtChange]));
       const retry = retryPrinceSecondNight(entry.record);
       if (retry) result.append(control("\uB450 \uBC88\uC9F8 \uBC24\uC5D0\uC11C \uB2E4\uB974\uAC8C \uB9D0\uD574 \uBCF4\uAE30", () => save(retryPreview(store.snapshot())), "retry-night"));
       const parent2 = store.snapshot().attempts.find((item) => item.record.id === entry.record.parentId);
@@ -1736,14 +2157,45 @@
       editor.append(first);
     }
     if (readingOwnWords(page, entry.record, manuscript)) editor.append(node("p", readingOwnWords(page, entry.record, manuscript), "my-words"));
-    if (entry.ui.evidence !== null && entry.ui.evidence !== entry.ui.page) editor.append(node("p", "\uC55E\uC11C \uACE0\uB978 \uADFC\uAC70: " + reading.pages[entry.ui.evidence].title));
+    const selected = node("p", null, "my-words");
+    selected.dataset.selectedEvidence = "";
+    selected.setAttribute("role", "status");
     const evidence = node("label", null, "evidence");
     const check = node("input");
     check.type = "checkbox";
     check.checked = entry.ui.evidence === entry.ui.page;
-    check.onchange = () => changeUi({ evidence: check.checked ? entry.ui.page : null }, false);
+    const quoteControls = [];
+    const clear = control("\uC9DA\uC740 \uB9D0 \uC9C0\uC6B0\uAE30", () => {
+      if (changeUi({ evidenceMark: null }, false)) updateEvidence();
+    }, "clear-evidence-mark");
+    const updateEvidence = () => {
+      const ui = activeEntry(pending || store.snapshot()).ui, line = princeEvidenceLine(ui.evidenceMark);
+      selected.textContent = line ? `${line.label} \xB7 ${line.title} \xB7 \u201C${line.text}\u201D` : ui.evidence !== null ? `\uADFC\uAC70\uB85C \uACE0\uB978 \uB300\uBAA9: ${reading.pages[ui.evidence].title} \xB7 \uC81C\uC791\uC9C4 ${reading.pages[ui.evidence].kind}` : "\uC544\uC9C1 \uC9DA\uC740 \uB9D0\uC774 \uC5C6\uC5B4\uC694. \uD45C\uC2DC\uD558\uC9C0 \uC54A\uACE0 \uB9D0\uB85C \uC774\uC57C\uAE30\uD574\uB3C4 \uC88B\uC544\uC694.";
+      clear.hidden = !line;
+      check.checked = ui.evidence === entry.ui.page;
+      for (const b of quoteControls) b.setAttribute("aria-pressed", String(line?.page === entry.ui.page && line?.quote === Number(b.dataset.quote)));
+    };
+    const quotes = princeSourceQuotes(entry.ui.page);
+    if (quotes.length) {
+      const picker = node("details", null, "evidence-quotes");
+      picker.append(node("summary", "\uB300\uC0AC\uC5D0\uC11C \uADFC\uAC70 \uC9DA\uAE30"), node("p", "\uB2E4\uB978 \uB9D0\uC744 \uC9DA\uC73C\uBA74 \uC55E\uC11C \uC9DA\uC740 \uB9D0\uC774 \uBC14\uB00C\uC5B4\uC694."));
+      for (const quote of quotes) {
+        const b = control(`\u201C${quote.text}\u201D \uC9DA\uAE30`, () => {
+          if (changeUi({ evidence: entry.ui.page, evidenceMark: { page: entry.ui.page, quote: quote.quote } }, false)) updateEvidence();
+        }, "mark-evidence");
+        b.dataset.quote = String(quote.quote);
+        b.setAttribute("aria-pressed", "false");
+        quoteControls.push(b);
+        picker.append(b);
+      }
+      source.insertBefore(picker, nav);
+    }
+    check.onchange = () => {
+      if (changeUi({ evidence: check.checked ? entry.ui.page : null, evidenceMark: null }, false)) updateEvidence();
+    };
     evidence.append(check, document.createTextNode("\uC774 \uB300\uBAA9\uC744 \uADFC\uAC70\uB85C \uB0A8\uAE30\uAE30"));
-    editor.append(evidence);
+    editor.append(evidence, selected, clear);
+    updateEvidence();
     const label = node("label", "\uB0B4 \uB290\uB08C\uACFC \uADF8 \uAE4C\uB2ED \xB7 \uB9D0\uB85C \uB098\uB204\uC5B4\uB3C4 \uC88B\uC544\uC694.");
     label.htmlFor = "reflection-draft";
     const field = node("textarea");
@@ -1755,7 +2207,25 @@
     const finish = control("\uC0DD\uAC01 \uB0A8\uAE30\uACE0 \uB9C8\uCE58\uAE30", () => {
       if (changeUi({ reflection: field.value, completed: true })) dialog.close();
     }, "finish");
-    editor.append(label, field, finish);
+    const thoughts = node("fieldset");
+    thoughts.dataset.thoughtChange = "";
+    thoughts.append(node("legend", "\uC6D0\uC791\uC744 \uC77D\uACE0 \uB09C \uB0B4 \uC0DD\uAC01 \xB7 \uC120\uD0DD"));
+    for (const [value, text] of Object.entries(thoughtChanges)) {
+      const option = node("label", null, "evidence"), radio = node("input");
+      radio.type = "radio";
+      radio.name = "prince-thought-change";
+      radio.value = value;
+      radio.checked = entry.ui.thoughtChange === value;
+      radio.onchange = () => changeUi({ thoughtChange: value }, false);
+      option.append(radio, document.createTextNode(text));
+      thoughts.append(option);
+    }
+    thoughts.append(control("\uC120\uD0DD \uC9C0\uC6B0\uAE30", () => {
+      if (changeUi({ thoughtChange: "" }, false)) thoughts.querySelectorAll("input").forEach((input) => {
+        input.checked = false;
+      });
+    }, "clear-thought-change"));
+    editor.append(label, field, thoughts, finish);
     layout.append(editor);
     dialog.append(layout);
     dialog.showModal();
@@ -1776,6 +2246,9 @@
         const page = reading.pages[entry.ui.evidence];
         lines.push(`\uADFC\uAC70\uB85C \uACE0\uB978 \uB300\uBAA9: ${page.title} (\uC81C\uC791\uC9C4 ${page.kind})`, page.text);
       }
+      const marked = princeEvidenceLine(entry.ui.evidenceMark);
+      if (marked) lines.push(`${marked.label}\uC5D0\uC11C \uC9DA\uC740 \uB9D0: \u201C${marked.text}\u201D`);
+      if (thoughtChanges[entry.ui.thoughtChange]) lines.push("\uC77D\uACE0 \uB09C \uB0B4 \uC0DD\uAC01: " + thoughtChanges[entry.ui.thoughtChange]);
       lines.push("\uB0B4\uAC00 \uB0A8\uAE34 \uC0DD\uAC01: " + (entry.ui.reflection || "\uC544\uC9C1 \uB0A8\uAE30\uC9C0 \uC54A\uC558\uC5B4\uC694."));
       return lines.join("\n\n");
     })].join("\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n");

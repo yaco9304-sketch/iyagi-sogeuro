@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
 import {createPreview,activeEntry,dispatchPreview} from '../experiments/prince-preview-state.js';
 import {princePrototypeActions} from '../experiments/prince-three-nights.js';
-const out=new URL('../../output/development/prince-entry-reading-2026-11-15/replay/',import.meta.url);await mkdir(out,{recursive:true});
+const out=process.env.IYAGI_QA_OUTPUT?pathToFileURL(process.env.IYAGI_QA_OUTPUT+'/'):new URL('../../output/development/prince-entry-reading-2026-11-15/replay/',import.meta.url);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin=`http://127.0.0.1:${server.address().port}`,key='iyagi-prince-three-nights-v1';
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});

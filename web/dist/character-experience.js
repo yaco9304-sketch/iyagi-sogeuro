@@ -1,3 +1,4 @@
+import { playEffect } from './sound-effects.js';
 import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot,mountFirstReading} from './first-reading.js';
 import { comparisonView, bindComparison, reflectionSelection, returnToReflection } from './comparison-view.js';
 import { readingMark, readingSupport, literaryReadingQuestion, thoughtChanges, discussionChanges, displayReadingText, passageVocabulary } from './reading-support.js';
@@ -8,6 +9,7 @@ import { getEpisode } from './episode-registry.js';
 import { characterWorkFor } from './character-experience-data.js';
 import { createCharacterAttempt, characterChoices, speakAsCharacter, characterResult, retryCharacter, retryExchangeRead, characterMoment, speechLimit, validAuthoredSpeech } from './character-experience-engine.js';
 import { retryComparisonFor } from './tokki-retry-comparison.js';
+import { characterRetrySituation, retryContextMarkup, retryNextMarkup, retryScopeMarkup } from './retry-situation.js';
 import { chooseMarkup, doneMarkup, saveStatusMarkup, syncSaveStatus, downloadRecordText } from './experience-records.js';
 import { sourceRelationLabels } from './gildong-reading.js';
 import { branchBasisMarkup } from './branch-basis.js';
@@ -132,12 +134,12 @@ export class CharacterExperience {
     return `<nav class="palace-turns" aria-label="원작 대목 쪽 넘기기">${button('source-prev', '← 앞쪽', this.sourcePage ? '' : 'disabled')}${button('source-next', '뒤쪽 →', this.sourcePage < p.pages.length - 1 ? '' : 'disabled')}</nav>`;
   }
   // Hooks a classroom adapter may replace; the solo experience keeps these defaults.
-  speechLines(item) { return [{ kind: 'mine', label: item.authored ? '내가 쓴 말' : '나', text: item.speech }, ...(item.authored ? [{ kind: 'meaning', label: '이야기에 전한 뜻', text: item.gist }] : [])]; }
+  speechLines(item) { return [{ kind: 'mine', label: item.kind === 'action' ? '내가 한 행동' : item.authored ? '내가 쓴 말' : '나', text: item.speech }, ...(item.authored ? [{ kind: 'meaning', label: '이야기에 전한 뜻', text: item.gist }] : [])]; }
   heardItems() { return this.attempt.state.history; }
   canCommit() { return true; }
   endingControls() { return button('original', escape(this.work.readingPrompt || '작품에서는 어떻게 했을까?')); }
   spoken(item) {
-    return `<p class="palace-spoken">${item.authored ? '내가 쓴 말' : '나'}: ${escape(item.speech)}</p>${item.authored ? `<p class="palace-meaning">이야기에 전한 뜻: ${escape(item.gist)}</p>` : ''}`;
+    return `<p class="palace-spoken">${item.kind === 'action' ? '내가 한 행동' : item.authored ? '내가 쓴 말' : '나'}: ${escape(item.speech)}</p>${item.authored ? `<p class="palace-meaning">이야기에 전한 뜻: ${escape(item.gist)}</p>` : ''}`;
   }
   originNote(origin) { return origin ? `<details class="character-origin"><summary>이 대답의 바탕</summary><p>${escape(sourceRelationLabels[origin.kind])}</p>${origin.note ? `<p>${escape(origin.note)}</p>` : ''}${origin.scene ? `<p>${escape(origin.scene)}</p>` : ''}</details>` : ''; }
   reaction(item) { return `<p class="character-reaction"><span class="palace-speaker">${escape(this.work.speakers[item.speaker])}</span>${escape(item.response)}</p>${this.originNote(item.origin)}`; }
@@ -153,8 +155,10 @@ export class CharacterExperience {
     const previous = this.completed.find(item => item.attempt.id === this.attempt.parentId)?.attempt;
     const pair = retryComparisonFor(this.attempt, previous);
     if (!pair) return '';
-    const column = (title, item) => `<section><h3>${title}</h3>${this.spoken(item)}${this.reaction(item)}</section>`;
-    return `<details class="palace-retry-comparison"><summary>앞서 한 말과 비교하기</summary><p class="palace-kicker">내가 바꾼 장면 · 가상 체험</p><p>같은 갈림길에서 비교해요. 이 말 앞까지의 대화는 그대로예요. 여기서는 바꾼 말에 바로 돌아온 답을 살펴봐요.</p><div class="palace-retry-grid">${column('앞서 한 말', pair.before)}${column('다시 해 본 말', pair.after)}</div>${pair.before.response === pair.after.response ? '<p class="palace-write-note">대답은 같았어요.</p>' : ''}${pair.before.meaningDriven || pair.after.meaningDriven ? '<p class="palace-write-note">이야기는 고른 뜻에 따라 이어져요.</p>' : ''}<div class="palace-reread">${button('reread', `${escape(this.passage().title)} 다시 읽기`)}</div></details>`;
+    const situation = characterRetrySituation(this.work, this.attempt, previous);
+    const action = pair.before.kind === 'action' || pair.after.kind === 'action';
+    const column = (title, item, next) => `<section><h3>${title}</h3>${this.spoken(item)}${this.reaction(item)}${retryNextMarkup(next)}</section>`;
+    return `<details class="palace-retry-comparison"><summary>${action ? '앞서 한 행동과 비교하기' : '앞서 한 말과 비교하기'}</summary><p class="palace-kicker">내가 바꾼 장면 · 가상 체험</p><p>같은 갈림길의 두 선택을 비교해요.</p>${retryContextMarkup(situation)}<div class="palace-retry-grid">${column(action ? '앞서 한 행동' : '앞서 한 말', pair.before, situation?.left)}${column(action ? '다시 해 본 행동' : '다시 해 본 말', pair.after, situation?.right)}</div>${retryScopeMarkup(situation)}${pair.before.response === pair.after.response ? '<p class="palace-write-note">대답은 같았어요.</p>' : ''}${pair.before.meaningDriven || pair.after.meaningDriven ? '<p class="palace-write-note">이야기는 고른 뜻에 따라 이어져요.</p>' : ''}<div class="palace-reread">${button('reread', `${escape(this.passage().title)} 다시 읽기`)}</div></details>`;
   }
   sources() {
     const episode = getEpisode(this.work.episode), source = episode.source;
@@ -170,7 +174,7 @@ export class CharacterExperience {
   rereadLabel(p) { return `${this.work.flexibleMeaning ? '이 대목' : '장면 앞뒤'} ${this.readThrough.has(p.id) ? '다시 읽기' : '처음부터 읽기'}`; }
   finishControl() { return '<button type="button" class="story-button" data-record-action="finish-activity">활동 마치기</button>'; }
   retryTools() {
-    return `${button('retry-picker', '한 갈림길 다시 해 보기', 'aria-haspopup="dialog"')}<dialog class="conversation-tools-dialog" data-retry-picker aria-labelledby="retry-picker-title"><h2 id="retry-picker-title">어느 말부터 바꿔 볼까?</h2><p>그 말 직전으로 돌아가요. 앞선 대화와 생각은 남아요.</p><ol>${this.attempt.state.history.map((item, index) => `<li>${button('retry', escape(item.speech), `data-retry-index="${index}"`)}</li>`).join('')}</ol><form method="dialog"><button type="submit" class="story-button" autofocus>돌아가기</button></form></dialog>`;
+    return `${button('retry-picker', '한 갈림길 다시 해 보기', 'aria-haspopup="dialog"')}<dialog class="conversation-tools-dialog" data-retry-picker aria-labelledby="retry-picker-title"><h2 id="retry-picker-title">${this.work.hasActions ? '어느 말·행동부터 바꿔 볼까?' : '어느 말부터 바꿔 볼까?'}</h2><p>그 갈림길 직전으로 돌아가요. 앞선 경험과 생각은 남아요.</p><ol>${this.attempt.state.history.map((item, index) => `<li>${button('retry', escape(item.speech), `data-retry-index="${index}"`)}</li>`).join('')}</ol><form method="dialog"><button type="submit" class="story-button" autofocus>돌아가기</button></form></dialog>`;
   }
   readingTopics() {
     return `<nav class="palace-topics" aria-label="이야기할 대목">${button('topic', escape(this.passage(0).title), `data-topic="0" aria-pressed="${this.topic === 0}"`)}${this.work.readings.length > 1 ? `<details class="character-extra-readings"><summary>${escape(this.work.extraReadingsLabel || '원작의 다른 대목도 읽기')}${this.topic > 0 ? `<small data-extra-reading-current> · 지금 읽는 대목: ${escape(this.passage().title)}</small>` : ''}</summary>${this.work.readings.slice(1).map((_, i) => button('topic', escape(this.passage(i + 1).title), `data-topic="${i + 1}" aria-pressed="${this.topic === i + 1}"`)).join('')}</details>` : ''}</nav>`;
@@ -221,14 +225,14 @@ export class CharacterExperience {
   }
   finishView() {
     const p = this.passage();
-    return `<section class="palace-original palace-reflection">${this.readingTopics()}${this.heading(this.readingQuestion())}${this.comparison()}${this.readingSupportTools()}<label for="character-reflection">내 느낌과 그 까닭 · 말로 이야기해도 좋아요.</label><div class="experience-finish"><textarea id="character-reflection" rows="2" maxlength="1000">${escape(this.responses[p.id] || '')}</textarea>${this.finishControl()}</div><div class="palace-reflection-tools">${firstReadingMemory(this.firstReadingConfig(),this.firstReading)}${this.retryTools()}${this.pair()}<details class="palace-reference-tools"><summary>도움·기록·출처</summary><details class="palace-reading-help"><summary>생각을 이어 가려면</summary><p>${escape(displayReadingText(this.work.readings[this.topic].help))}</p></details><details class="palace-memory"><summary>내가 한 말 되짚기</summary>${this.history()}</details>${this.completed.length ? `<details class="palace-past"><summary>앞서 읽고 남긴 생각</summary>${this.completed.map(item => `${this.history(item.attempt)}${this.work.readings.filter(r => item.responses[r.passage]).map(r => `<p>${escape(item.responses[r.passage])}</p>`).join('')}`).join('')}</details>` : ''}${this.sources()}</details></div></section>`;
+    return `<section class="palace-original palace-reflection">${this.readingTopics()}${this.heading(this.readingQuestion())}${this.comparison()}${this.readingSupportTools()}<label for="character-reflection">내 느낌과 그 까닭 · 말로 이야기해도 좋아요.</label><div class="experience-finish"><textarea id="character-reflection" rows="2" maxlength="1000">${escape(this.responses[p.id] || '')}</textarea>${this.finishControl()}</div><div class="palace-reflection-tools">${firstReadingMemory(this.firstReadingConfig(),this.firstReading)}${this.retryTools()}${this.pair()}<details class="palace-reference-tools"><summary>도움·기록·출처</summary><details class="palace-reading-help"><summary>생각을 이어 가려면</summary><p>${escape(displayReadingText(this.work.readings[this.topic].help))}</p></details><details class="palace-memory"><summary>${this.work.hasActions ? '내 말·행동 되짚기' : '내가 한 말 되짚기'}</summary>${this.history()}</details>${this.completed.length ? `<details class="palace-past"><summary>앞서 읽고 남긴 생각</summary>${this.completed.map(item => `${this.history(item.attempt)}${this.work.readings.filter(r => item.responses[r.passage]).map(r => `<p>${escape(item.responses[r.passage])}</p>`).join('')}`).join('')}</details>` : ''}${this.sources()}</details></div></section>`;
   }
   controls(node) {
     const choices = characterChoices(this.work, this.attempt);
     const selected = choices.find(item => item.id === this.selected);
     const meanings = `<fieldset><legend>${escape(node.question)}</legend>${choices.map(item => `<label><input type="radio" name="character-action" value="${item.id}" ${item.id === this.selected ? 'checked' : ''}><span data-choice-speech="${escape(item.speech)}">${escape(item.label)}</span></label>`).join('')}</fieldset>`;
     if (this.editing) return `<section class="palace-composer${this.work.flexibleMeaning ? ' character-flexible-composer' : ''}">${this.work.flexibleMeaning ? `<div class="palace-choices">${meanings}</div>` : ''}<p class="palace-meaning" data-character-meaning>내가 고른 뜻: ${escape(selected?.gist || selected?.label || '전할 뜻을 골라 주세요.')}</p><label for="character-authored">내가 할 말</label><textarea id="character-authored" rows="3" aria-describedby="character-rule character-error">${escape(this.draft)}</textarea><p id="character-rule" class="palace-write-note">이야기는 고른 뜻에 따라 이어져요.</p><p id="character-error" class="palace-write-note" aria-live="polite">${this.draftError()}</p>${button('commit', this.commitLabel(selected), this.canCommit() && validAuthoredSpeech(this.draft) ? '' : 'disabled')}${button('cancel', '선택으로 돌아가기')}</section>`;
-    return `<form class="palace-choices">${meanings}<p class="palace-speech" data-character-speech aria-live="polite">${selected ? escape(selected.speech) : '고르면 내가 할 말을 먼저 볼 수 있어요.'}</p><div class="palace-answer-actions"><div class="palace-compose-tools">${button('edit', this.hasOwnDraft() ? '쓰던 말로 돌아가기' : '내 말로 고쳐 쓰기', selected ? '' : 'hidden')}</div>${button('commit', this.commitLabel(selected), this.canCommit() && selected ? '' : 'disabled')}</div></form>`;
+    return `<form class="palace-choices">${meanings}<p class="palace-speech" data-character-speech aria-live="polite">${selected ? escape(selected.speech) : (choices.some(item => item.kind === 'action') ? '어떤 행동을 할지 골라 주세요.' : '고르면 내가 할 말을 먼저 볼 수 있어요.')}</p><div class="palace-answer-actions"><div class="palace-compose-tools">${button('edit', this.hasOwnDraft() ? '쓰던 말로 돌아가기' : '내 말로 고쳐 쓰기', selected && selected.kind !== 'action' ? '' : 'hidden')}</div>${button('commit', this.commitLabel(selected), this.canCommit() && selected ? '' : 'disabled')}</div></form>`;
   }
   commitAction(revision) {
     const next = speakAsCharacter(this.work, this.attempt, this.selected, this.authoredSpeech(), revision);
@@ -237,7 +241,7 @@ export class CharacterExperience {
     this.page = characterResult(this.work, next) || retryExchangeRead(next) ? 'ending' : 'play';
     return true;
   }
-  commitLabel(selected) { return this.work.flexibleMeaning && this.editing ? `‘${selected.gist || selected.label}’ 뜻으로 말하기` : this.editing ? '이 뜻으로 이어가기' : this.hasOwnDraft() ? '예시 문장으로 말하기' : '이렇게 말하기'; }
+  commitLabel(selected) { if (selected?.kind === 'action') return '이렇게 하기'; return this.work.flexibleMeaning && this.editing ? `‘${selected.gist || selected.label}’ 뜻으로 말하기` : this.editing ? '이 뜻으로 이어가기' : this.hasOwnDraft() ? '예시 문장으로 말하기' : '이렇게 말하기'; }
   selectedChoice() { return characterChoices(this.work, this.attempt).find(item => item.id === this.selected); }
   // An input event marks a draft as the student's even when it equals an example. Text that matches no example
   // cannot be a program default, so it is kept as well; equal text without an input stays the example.
@@ -247,6 +251,7 @@ export class CharacterExperience {
     if (this.work.flexibleMeaning && this.editing && !this.hasOwnDraft()) this.draft = this.selectedChoice().speech;
   }
   openComposer() {
+    if (!this.selectedChoice() || this.selectedChoice().kind === 'action') return;
     if (!this.hasOwnDraft()) this.draft = this.selectedChoice().speech;
     this.editing = true;
   }
@@ -254,6 +259,7 @@ export class CharacterExperience {
   authoredSpeech() { return this.editing && (!this.work.flexibleMeaning || this.hasOwnDraft()) ? this.draft : undefined; }
   draftError() { return !this.draft.trim() ? '할 말을 써 주세요.' : [...this.draft].length > speechLimit ? `${speechLimit}자 안으로 써 주세요.` : ''; }
   dialogueLine(line, observation) {
+    if (line?.speaker === 'observation') return `<p class="palace-observation">${escape(line.text)}</p>`;
     if (!line) return observation ? `<p class="palace-observation">${escape(observation)}</p>` : '';
     if (!this.work.mixedDialogue) return `${observation ? `<p class="palace-observation">${escape(observation)}</p>` : ''}<div class="palace-utterance"><span class="palace-speaker">${escape(this.work.speakers[line.speaker])}</span><p>${escape(line.text)}</p></div>`;
     const parts = splitLine(line.text);
@@ -281,8 +287,8 @@ export class CharacterExperience {
       content = `<section class="palace-original"><p class="palace-kicker">원작 대목 · ${escape(p.readingLabel)}</p>${this.heading(p.title)}${this.sourceText(p)}<nav class="palace-turns" aria-label="작품 대목 넘기기">${this.sourcePage ? button('source-prev', '← 앞쪽') : ''}${last && this.readReturn ? '' : button('next', last ? '내게 남은 장면 →' : '뒤쪽 →')}${this.readReturn ? button('return', '쓰던 생각으로 돌아가기') : ''}</nav></section>`;
     } else if (this.page === 'finish') content = this.finishView();
     else {
-      const ending = characterResult(w, this.attempt) || (retryExchangeRead(this.attempt) ? { title: '바꾼 말에 돌아온 답', text: '이 한 번의 대화를 앞선 말과 비교해 보아요.' } : null), line = state.last || node.line;
-      content = `<header class="palace-status"><span>내가 바꾸는 장면 · 가상 체험</span><span>나 · ${escape(w.roleName)}</span></header><div class="palace-pov-heading">${this.heading(ending?.title || node.title)}</div><p class="palace-place palace-kicker">${escape(node.location || w.location)}</p><div class="palace-encounter"><section class="palace-performance" aria-label="눈앞의 장면">${this.image(art, state.end || 'play')}<div class="character-scene-context" role="status">${state.history.length ? `<div class="palace-my-line">${this.spoken(state.history.at(-1))}${state.history.at(-1).meaningDriven ? '<small>고른 뜻에 따른 장면</small>' : ''}</div>` : ''}${line?.transition ? `<p class="character-transition palace-observation">${escape(line.transition)}</p>` : ''}<p id="character-scene-observation" class="palace-observation">${escape(ending?.text || node.observation)}${node?.recallFirstSpeech && state.history.length ? `<br>${escape('그날 내가 한 말: '+state.history[0].speech)}` : ''}</p></div>${ending ? '' : `<div class="palace-tools">${button('context', '처음 상황 다시 읽기')}${firstReadingMemory(this.firstReadingConfig(),this.firstReading)}<details class="palace-memory"><summary>내가 한 말 되짚기</summary>${this.history()}</details></div>`}</section><section class="palace-reply" aria-label="대화와 내 차례"><div class="palace-dialogue" role="status" aria-describedby="character-scene-observation" data-new-reaction="${newReaction}">${state.history.length ? '<p class="character-response-cue">내 말에 돌아온 답</p>' : ''}${this.dialogueLine(line, '')}</div>${ending ? this.endingControls() : this.controls(node)}</section></div>`;
+      const ending = characterResult(w, this.attempt) || (retryExchangeRead(this.attempt) ? { title: w.hasActions ? '바꾼 행동 뒤의 상황' : '바꾼 말에 돌아온 답', text: w.hasActions ? '같은 갈림길에서 앞서 한 말·행동과 비교해 보아요.' : '이 한 번의 대화를 앞선 말과 비교해 보아요.' } : null), line = state.last || node.line;
+      content = `<header class="palace-status"><span>내가 바꾸는 장면 · 가상 체험</span><span>나 · ${escape(w.roleName)}</span></header><div class="palace-pov-heading">${this.heading(ending?.title || node.title)}</div><p class="palace-place palace-kicker">${escape(node.location || w.location)}</p><div class="palace-encounter"><section class="palace-performance" aria-label="눈앞의 장면">${this.image(art, state.end || 'play')}<div class="character-scene-context" role="status">${state.history.length ? `<div class="palace-my-line">${this.spoken(state.history.at(-1))}${state.history.at(-1).meaningDriven ? '<small>고른 뜻에 따른 장면</small>' : ''}</div>` : ''}${line?.transition ? `<p class="character-transition palace-observation">${escape(line.transition)}</p>` : ''}<p id="character-scene-observation" class="palace-observation">${escape(ending?.text || node.observation)}${node?.recallFirstSpeech && state.history.length ? `<br>${escape('그날 내가 한 말: '+state.history[0].speech)}` : ''}</p></div>${ending ? '' : `<div class="palace-tools">${button('context', '처음 상황 다시 읽기')}${firstReadingMemory(this.firstReadingConfig(),this.firstReading)}<details class="palace-memory"><summary>${this.work.hasActions ? '내 말·행동 되짚기' : '내가 한 말 되짚기'}</summary>${this.history()}</details></div>`}</section><section class="palace-reply" aria-label="대화와 내 차례"><div class="palace-dialogue" role="status" aria-describedby="character-scene-observation" data-new-reaction="${newReaction}">${state.history.length ? `<p class="character-response-cue">${state.history.at(-1).kind === 'action' ? '내 행동 뒤의 상황' : '내 말에 돌아온 답'}</p>` : ''}${this.dialogueLine(line, '')}</div>${ending ? this.endingControls() : this.controls(node)}</section></div>`;
     }
     const page = this.entry ? 'choose' : this.page;
     return `<article class="palace-sheet character-work" data-character-page="${page}" data-character-work="${w.episode}" data-character-version="${w.version}" data-character-revision="${state.revision}">${this.page === 'done' && !this.entry ? '' : saveStatusMarkup(this.store)}${content}</article>`;
@@ -308,7 +314,7 @@ export class CharacterExperience {
       commit.disabled = !this.canCommit() || (this.editing && !validAuthoredSpeech(this.draft));
       commit.textContent = this.commitLabel(selected);
       const edit = sheet.querySelector('[data-character="edit"]');
-      if (edit) edit.hidden = false;
+      if (edit) edit.hidden = selected.kind === 'action';
       this.persist(); syncSaveStatus(sheet, this.store);
     });
     sheet.addEventListener('input', event => {
@@ -334,15 +340,18 @@ export class CharacterExperience {
       else if (action === 'cancel') this.editing = false;
       else if (action === 'commit') {
         if (!this.commitAction(Number(sheet.dataset.characterRevision))) return;
+        playEffect('confirm');
       } else if (action === 'original') { this.page = 'original'; this.originalIndex = 0; this.sourcePage = 0; this.readReturn = null; }
       
       else if (action === 'next') {
-        if (this.sourcePage < (this.passage(this.originalIndex).pages?.length || 1) - 1) this.sourcePage++;
+        if (this.sourcePage < (this.passage(this.originalIndex).pages?.length || 1) - 1) { this.sourcePage++; playEffect('page'); }
         else { this.topic = this.originalIndex; this.page = 'finish'; this.sourcePage = this.comparePage(); this.readReturn = null; }
       }
       else if (action === 'source-prev' || action === 'source-next') {
         const p = this.passage(this.page === 'original' ? this.originalIndex : this.topic);
+        const previous = this.sourcePage;
         this.sourcePage = Math.max(0, Math.min((p.pages?.length || 1) - 1, this.sourcePage + (action === 'source-prev' ? -1 : 1)));
+        if (previous !== this.sourcePage) playEffect('page');
       }
       else if (action === 'reread') { this.reflectionSelection = reflectionSelection(container, 'character-reflection'); this.comparedPage = this.sourcePage; this.originalIndex = this.topic; this.page = 'original'; this.sourcePage = 0; this.readReturn = 'finish'; }
       else if (action === 'return') { this.page = this.readReturn || 'finish'; this.readReturn = null; this.sourcePage = this.comparedPage ?? this.comparePage(); this.comparedPage = null; }

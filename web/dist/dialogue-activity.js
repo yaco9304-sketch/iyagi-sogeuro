@@ -1,3 +1,4 @@
+import { roleFrameFor } from './role-briefing-view.js';
 import { readingWritingVersion } from './class-writing-policy.js';
 import { roleWorks } from './role-experience-data.js';
 import { roleDepthWorks } from './role-depth-data.js';
@@ -40,7 +41,7 @@ const firstResponder = work => { const names = new Set(work.nodes[work.start].ch
 const define = (activityVersion, work, protocol = 5) => ({ activityVersion, episode: work.episode, role: work.role, work, digest: characterScript(work), protocol,
   labels: { prompt: prompts[work.role][0], comparePrompt: prompts[work.role][1], firstSpeaker: firstResponder(work),
     lesson: [tokkiCourtWork, tokkiCourtWorkV2, tokkiCourtWorkV3].includes(work) ? '용왕 앞 장면에서 시작해요. 혼자 하기의 병풍 밖 대화는 없어요.' : '같은 인물이 되어 고른 뒤, 각자의 대화와 원작을 함께 읽어요.' } });
-export const dialogueDefinitions = Object.freeze(Object.fromEntries([
+const baseDefinitions = [
   define(dialogueActivity, dialogueWork, 4),
   define('prince-dialogue-v1', characterWorkFor('happy-prince-v1')),
   define('changnam-dialogue-v1', characterWorkFor('everlasting-shirt-v1')),
@@ -63,7 +64,19 @@ export const dialogueDefinitions = Object.freeze(Object.fromEntries([
   { ...define('minister-dialogue-v2', ministerConversationV4), learningSupport: true },
   { ...define('changnam-dialogue-v2', changnamConversationV3), learningSupport: true },
   { ...define('teacher-perspective-dialogue-v2', teacherPerspectiveV2), learningSupport: true, labels: { ...define('teacher-perspective-dialogue-v2', teacherPerspectiveV2).labels, prompt: '창남이가 서 있는 운동장에서 어느 말이나 모습 때문에 그렇게 골랐니?' } },
-].map(d => [d.activityVersion, Object.freeze(d)])));
+ ];
+// New classrooms opt into role preparation and private discussion reasons. Existing ids retain their manuscripts.
+const roleLearningIds = ['gildong-dialogue-v1', 'father-perspective-dialogue-v3', 'tokki-court-dialogue-v3',
+  'king-perspective-dialogue-v1', 'prince-dialogue-v2', 'swallow-grounded-dialogue-v1',
+  'changnam-dialogue-v2', 'teacher-perspective-dialogue-v2', 'minister-dialogue-v2', 'emperor-king-perspective-dialogue-v2'];
+const roleLearningDefinitions = baseDefinitions.filter(d => roleLearningIds.includes(d.activityVersion)).map(previous => {
+  const work = previous.role === 'prince-swallow' ? characterWorkFor(previous.episode, previous.role) : previous.work;
+  const roleFrame = roleFrameFor(work.role);
+  if (work.role === 'prince-swallow') roleFrame.unknown = '왕자는 한밤 더 머물러 달라고 한다. 어떤 일을 부탁할지는 아직 듣지 못했다.';
+  return { ...define(`${work.role}-role-learning-dialogue-v1`, work), learningSupport: true, roleLearning: true, previousActivityVersion: previous.activityVersion,
+    roleFrame, labels: { ...previous.labels } };
+});
+export const dialogueDefinitions = Object.freeze(Object.fromEntries([...baseDefinitions, ...roleLearningDefinitions].map(d => [d.activityVersion, Object.freeze(d)])));
 export const isDialogueActivity = value => Boolean(dialogueDefinitions[value?.activityVersion]);
 // One activity id was served with an earlier wording before it was corrected. A room that opened on it keeps its
 // manuscript, found only by the exact digest it stored; new rooms and any other digest get the listed definition.
@@ -74,15 +87,17 @@ export function dialogueDefinitionFor(value) {
   return correctedEditions[d.activityVersion]?.find(edition => edition.digest === value.contentDigest) ?? d;
 }
 // The court class has no solo CharacterExperience; its current class manuscript is named here.
-const currentClassWorks = [gildongConversationV3,kingPerspectiveV1, tokkiCourtWorkV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2];
+const currentClassWorks = [gildongConversationV3,kingPerspectiveV1, tokkiCourtWorkV3, ministerConversationV4, changnamConversationV3, teacherPerspectiveV2, swallowGroundedWork];
 export const dialogueForRole = (episode, role) => {
+  const learning = roleLearningDefinitions.find(d => d.episode === episode && d.role === role);
+  if (learning) return dialogueDefinitions[learning.activityVersion];
   const current = currentClassWorks.find(work => work.episode === episode && work.role === role) || characterWorkFor(episode, role);
   return Object.values(dialogueDefinitions).find(d => d.episode === episode && d.role === role && (!current || d.work === current));
 };
 export const dialogueRecordCurrent = record => {
   if (record?.kind !== 'classroom-dialogue') return false;
   const current = dialogueForRole(record.work, record.role);
-  return Boolean(current) && [current, ...(correctedEditions[current.activityVersion] || [])].some(edition => edition.digest === record.script);
+  return Boolean(current) && [current, ...(correctedEditions[current.previousActivityVersion || current.activityVersion] || [])].some(edition => edition.digest === record.script);
 };
 // Classes opened with the roster edition can start with three students and continue without one who left.
 // Protocol 7 keeps older tabs, which count every group as four, out of those rooms.

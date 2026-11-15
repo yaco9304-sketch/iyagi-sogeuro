@@ -33,7 +33,7 @@ test('court-derived class has exactly the 38 original court paths, same choices,
 });
 test('every new class route has an actual shared-passage moment and isolated source ids',()=>{
  for(const d of defs){for(const path of routes(d)){const a=replayDialogue(path,undefined,d);assert(characterMoment(d.work,a,d.work.readings[0].passage),d.activityVersion);}
- const ui=new ClassroomDialogue({snapshot:null});ui.configure(d.work);assert(ui.passage().reading);assert.equal(dialogueRecordCurrent({kind:'classroom-dialogue',work:d.episode,role:d.role,script:d.digest}),dialogueForRole(d.episode,d.role)===d);}
+ const ui=new ClassroomDialogue({snapshot:null});ui.configure(d.work);assert(ui.passage().reading);assert.equal(dialogueRecordCurrent({kind:'classroom-dialogue',work:d.episode,role:d.role,script:d.digest}),dialogueForRole(d.episode,d.role)?.digest===d.digest);}
 });
 test('new activities refuse old-tab joins, GET and commands without mutating any classroom state',()=>{
  for(const d of defs.filter(d=>d.protocol===5)){const f=classFixture(d);const before=JSON.stringify([f.store.rooms,f.store.classrooms]);
