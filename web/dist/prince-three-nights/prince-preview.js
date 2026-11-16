@@ -263,11 +263,18 @@
     return frames[roleId] ? { ...frames[roleId] } : null;
   }
   var escape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  function roleBriefingMarkup(briefing) {
+  function roleBriefingFactsMarkup(briefing) {
     if (!briefing) return "";
     const frame = briefing.frame;
     if (!frame) return briefing.lines.map((line) => `<p>${escape(line)}</p>`).join("");
-    return `<dl class="role-briefing-facts" data-role-briefing>${[["\uB0B4\uAC00 \uC544\uB294 \uC77C", frame.known], ["\uD574 \uBCF4\uACE0 \uC2F6\uC740 \uC77C", frame.purpose], ["\uAC78\uB9AC\uB294 \uAC83", frame.constraint]].map(([label, text]) => `<div><dt>${label}</dt><dd>${escape(text)}</dd></div>`).join("")}</dl><details class="role-briefing-context"><summary>\uC544\uC9C1 \uBAA8\uB974\uB294 \uAC83\uACFC \uC55E\uB4A4 \uC0C1\uD669</summary><p data-role-unknown>${escape(frame.unknown)}</p>${briefing.lines.map((line) => `<p>${escape(line)}</p>`).join("")}<p class="small-note">\uCCB4\uD5D8\uC744 \uC2DC\uC791\uD558\uB294 \uCC98\uC9C0\uB97C \uC815\uB9AC\uD55C \uC548\uB0B4\uC608\uC694. \uB2E4\uB978 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC120\uD0DD\uD574\uB3C4 \uAD1C\uCC2E\uC544\uC694.</p></details>`;
+    return `<dl class="role-briefing-facts" data-role-briefing>${[["\uB0B4\uAC00 \uC544\uB294 \uC77C", frame.known], ["\uD574 \uBCF4\uACE0 \uC2F6\uC740 \uC77C", frame.purpose], ["\uAC78\uB9AC\uB294 \uAC83", frame.constraint]].map(([label, text]) => `<div><dt>${label}</dt><dd>${escape(text)}</dd></div>`).join("")}</dl>`;
+  }
+  function roleBriefingContextMarkup(briefing) {
+    if (!briefing) return "";
+    return `${briefing.frame ? `<p data-role-unknown>${escape(briefing.frame.unknown)}</p>` : ""}${briefing.lines.map((line) => `<p>${escape(line)}</p>`).join("")}<p class="small-note">\uCCB4\uD5D8\uC744 \uC2DC\uC791\uD558\uB294 \uCC98\uC9C0\uB97C \uC815\uB9AC\uD55C \uC548\uB0B4\uC608\uC694. \uB2E4\uB978 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC120\uD0DD\uD574\uB3C4 \uAD1C\uCC2E\uC544\uC694.</p>`;
+  }
+  function roleBriefingMarkup(briefing) {
+    return roleBriefingFactsMarkup(briefing) + (briefing?.frame ? `<details class="role-briefing-context"><summary>\uC544\uC9C1 \uBAA8\uB974\uB294 \uAC83\uACFC \uC55E\uB4A4 \uC0C1\uD669</summary>${roleBriefingContextMarkup(briefing)}</details>` : "");
   }
 
   // dist/sound-effects.js

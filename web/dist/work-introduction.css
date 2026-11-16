@@ -35,13 +35,12 @@ body:has(.solo-book-details:not([hidden]) .work-introduction) .resume-card { vis
 .role-briefing-context summary:focus-visible, .first-reading-role-boundary > summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .first-reading-role-boundary { margin-block: 16px; }
 /* Selection and briefing are separate steps in the same dialog. */
-.solo-book-stage dialog.solo-role-dialog:has([data-action="show-role-situation"]),
-.solo-book-stage dialog.solo-role-dialog:has([data-action="choose-role"]) { display: flex; flex-direction: column; gap: 20px; }
+.solo-book-stage dialog.solo-role-dialog[open] { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px 24px; align-items: center; }
 .solo-role-dialog .role-selection-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 24px; }
 .solo-role-dialog .role-detail { max-width: none; }
 .solo-role-dialog .chapter-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .solo-role-dialog :is([data-action="show-role-situation"],[data-action="start-solo"]) { margin-left: auto; }
-.solo-role-dialog:has([data-action="choose-role"]) .role-briefing-facts > div { grid-template-columns: minmax(0,1fr); gap: 6px; padding-block: 14px; }
+
 @media (max-width:600px) {
  .role-briefing-facts > div { grid-template-columns: minmax(0,1fr); gap: 4px; }
 }
@@ -76,10 +75,43 @@ html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .wo
  .work-introduction .introduction-controls { padding-top: 8px; }
 }
 
-.solo-book-stage dialog.solo-role-dialog > * { flex-shrink: 0; }
+
 .work-introduction .introduction-heading .introduction-source { text-align: center; }
 
-.solo-book-stage dialog.solo-role-dialog:has([data-action="show-role-situation"]),
-.solo-book-stage dialog.solo-role-dialog:has([data-action="choose-role"]) { align-items: stretch; }
+
 .solo-role-dialog > .book-back { align-self: flex-start; }
 .solo-role-dialog > .role-picker { width: 100%; }
+
+/* Briefing stays in document flow, including enlarged text and short screens. */
+.solo-book-stage dialog.solo-role-dialog[open] > .book-back { grid-column: 1; grid-row: 1; justify-self: start; }
+.solo-book-stage dialog.solo-role-dialog[open] > .chapter-eyebrow { grid-column: 2; grid-row: 1; justify-self: end; }
+.solo-role-dialog .role-briefing-layout { display: grid; grid-template-columns: minmax(130px, .7fr) minmax(0, 2fr); gap: 28px; align-items: center; }
+.solo-role-dialog .role-briefing-portrait { display: grid; justify-items: center; gap: 12px; font-family: var(--book-reading-font); font-size: calc(22px * var(--read-scale,1)); }
+.solo-role-dialog .role-briefing-portrait .portrait-stamp { width: min(100%,200px); aspect-ratio: 1; }
+.solo-role-dialog .role-briefing-layout .role-detail { padding: 0; border: 0; min-width: 0; }
+.solo-role-dialog .role-briefing-facts { margin: 0; font-size: calc(18px * var(--read-scale,1)); line-height: 1.65; }
+.solo-role-dialog .role-briefing-facts > div { grid-template-columns: 7.4em minmax(0,1fr); gap: 12px; padding-block: 12px; }
+.solo-role-dialog .role-briefing-facts > div:first-child { padding-top: 0; }
+.solo-role-dialog .role-briefing-reading { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.solo-role-dialog .role-briefing-reading :is(a,button),
+.solo-role-dialog [data-action="role-context"] { min-height: 48px; display: inline-flex; align-items: center; font-size: calc(16px * var(--read-scale,1)); padding: 8px 0; }
+.solo-role-dialog:has(.role-briefing-layout) > .chapter-actions { padding-top: 16px; border-top: 1px solid var(--book-border,#b0b4a9); justify-content: space-between; }
+.solo-role-dialog :is([data-action="start-solo"],[data-action="show-role-situation"]) { background: #24352f; color: #fffdf7; min-height: 52px; padding: 12px 22px; }
+.solo-role-dialog:modal, .role-context:modal, .perspective-reader:modal { overscroll-behavior: contain; }
+.solo-role-dialog::backdrop, .role-context::backdrop, .perspective-reader::backdrop { overflow: hidden; overscroll-behavior: contain; }
+.solo-role-dialog .role-context { width: min(740px,calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; color: var(--book-ink,#24352f); background-color: var(--book-paper,#fffdf7); background-image: var(--book-texture); }
+.role-context header form { margin: 0; }
+.role-context nav { display: flex; flex-wrap: wrap; gap: 12px; }
+.role-context nav button { min-height: 48px; padding: 10px 16px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; cursor: pointer; }
+.role-context :is(button,h2):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 700px) {
+ .solo-book-stage dialog.solo-role-dialog[open] { gap: 12px; grid-template-columns: minmax(0,1fr) auto; }
+ .solo-role-dialog .role-briefing-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+ .solo-role-dialog .role-briefing-portrait { display: flex; gap: 16px; }
+ .solo-role-dialog .role-briefing-portrait .portrait-stamp { width: 80px; flex-shrink: 0; }
+ .solo-role-dialog .role-briefing-facts > div { grid-template-columns: minmax(0,1fr); gap: 4px; }
+ .solo-role-dialog .chapter-actions { align-items: stretch; }
+ .solo-role-dialog:has(.role-briefing-layout) > .chapter-actions { flex-direction: column; }
+ .solo-role-dialog :is([data-action="start-solo"],[data-action="show-role-situation"]) { margin-left: 0; width: 100%; }
+}
+html[data-contrast="contrast"] .solo-role-dialog .role-context { background: #fff; color: #000; }

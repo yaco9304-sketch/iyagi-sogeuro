@@ -1,3 +1,5 @@
+import { isEnsemble } from '../dist/ensemble-content.js';
+import { validEnsembleRoom } from './ensemble-flow.js';
 import { expiresAt } from './class-writing-store.js';
 import { isDialogueActivity, acceptsDialogueProtocol } from '../dist/dialogue-activity.js';
 import { validDialogueRoom } from './dialogue-flow.js';
@@ -37,7 +39,7 @@ export class RoomStore {
     requireState([1, 2, 3].includes(saved.version), '지원하지 않는 방 기록이에요. 원본을 보존했어요.', 500);
     requireState(saved.rooms && typeof saved.rooms === 'object' && !Array.isArray(saved.rooms), '방 기록을 읽지 못했어요.', 500);
     for (const room of Object.values(saved.rooms)) {
-      requireState(room && typeof room === 'object' && Array.isArray(room.players) && (!Object.hasOwn(room, 'activityVersion') || (room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room))), '지원하지 않는 방 활동이에요. 원본을 보존했어요.', 500);
+      requireState(room && typeof room === 'object' && Array.isArray(room.players) && (!Object.hasOwn(room, 'activityVersion') || (room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room))), '지원하지 않는 방 활동이에요. 원본을 보존했어요.', 500);
       requireState(validFriendHostRoom(room), '진행자 복구 정보를 읽지 못했어요. 원본을 보존했어요.', 500);
     }
     requireState(!saved.classrooms || (typeof saved.classrooms === 'object' && !Array.isArray(saved.classrooms) && Object.values(saved.classrooms).every(value => value && Array.isArray(value.groups) && value.groups.every(code => saved.rooms[code]?.classroom === value.code))), '수업 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
@@ -49,6 +51,7 @@ export class RoomStore {
         room.episode ??= room.attempt?.episode || 'palace-draft-v2';
         requireState(getEpisode(room.episode), '방의 작품 정보를 읽지 못했어요.', 500);
       } else if (!discussionContentMatches(room)) continue;
+      if (isEnsemble(room)) requireState(validEnsembleRoom(room), '역할 분담 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
       if (isDialogueActivity(room)) requireState(validDialogueRoom(room), '방 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
       requireState(validRoster(room), '방 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
       if (pauseOnRestore && room.phase === 'playing' && !room.paused) {
@@ -117,15 +120,15 @@ export class RoomStore {
       if (this.clock() >= expiresAt(room, this.ttlMs)) {
         const next = { ...this.rooms }; delete next[code]; this.persist(next); this.rooms = next; this.recoveryAttempts.delete(code); continue;
       }
-      if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room)) && !discussionContentMatches(room)) continue;
-      if ((isReadingActivity(room) || isDialogueActivity(room)) && room.classroom) continue;
+      if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room)) && !discussionContentMatches(room)) continue;
+      if ((isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room)) && room.classroom) continue;
       if (room.phase === 'playing' && !room.paused && !this.connected(room.players.find(player => player.id === room.hostId))) {
         this.commit({ ...room, paused: true, pauseReason: 'host-offline', version: room.version + 1 });
       }
     }
   }
   view(room, player) {
-    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room))) return discussionView(this, room, player);
+    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room))) return discussionView(this, room, player);
     return { code: room.code, version: room.version, episode: room.episode, phase: room.phase, paused: room.paused, pauseReason: room.pauseReason,
       me: player.id, host: player.id === room.hostId, round: room.round,
       players: room.players.filter(item => !item.left).map(item => ({ id: item.id, nickname: item.nickname, role: item.role, ready: item.ready, done: Boolean(item.done || item.npc), npc: item.npc, connected: this.connected(item), host: item.id === room.hostId })),
@@ -147,12 +150,12 @@ export class RoomStore {
   join(code, input) {
     if (input.recoveryCode !== undefined) {
       const candidate = this.rooms[code];
-      if ((candidate?.activityVersion === activityVersion || isReadingActivity(candidate) || isDialogueActivity(candidate))) guardDiscussion(candidate);
-      if (!candidate || (candidate.activityVersion !== activityVersion && !isReadingActivity(candidate) && !isDialogueActivity(candidate)) || this.clock() >= expiresAt(candidate, this.ttlMs)) throw recoveryError();
+      if ((candidate?.activityVersion === activityVersion || isReadingActivity(candidate) || isDialogueActivity(candidate) || isEnsemble(candidate))) guardDiscussion(candidate);
+      if (!candidate || (candidate.activityVersion !== activityVersion && !isReadingActivity(candidate) && !isDialogueActivity(candidate) && !isEnsemble(candidate)) || this.clock() >= expiresAt(candidate, this.ttlMs)) throw recoveryError();
     }
     let room = this.room(code);
     requireState(!room.classroom || input.recoveryCode !== undefined, '수업 코드로 참가해 주세요.', 403);
-    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room))) { guardDiscussion(room); return joinDiscussion(this, room, input); }
+    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room))) { guardDiscussion(room); return joinDiscussion(this, room, input); }
     requireState(getEpisode(room.episode).roles.length === 4 ? [3, 4, 5, 6].includes(input.protocol) : (room.episode.startsWith('palace-') || input.protocol >= 2), '화면을 새로고침한 뒤 다시 참가해 주세요.');
     const key = requestId(input.requestId), name = nickname(input.nickname);
     let player = room.players.find(item => item.joinKey === key && !item.left);
@@ -183,10 +186,10 @@ export class RoomStore {
   }
   command(code, token, input) {
     let room = this.room(code);
-    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room))) guardDiscussion(room);
+    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room))) guardDiscussion(room);
     const player = this.auth(room, token);
     this.sweep(); room = this.room(code);
-    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room))) return discussionCommand(this, room, player, input);
+    if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room))) return discussionCommand(this, room, player, input);
     const id = requestId(input.requestId), key = `${player.id}:${id}`, hash = fingerprint(input);
     if (room.receipts[key]) {
       requireState(room.receipts[key] === hash, '이미 쓴 요청이에요. 다시 골라 주세요.', 400);

@@ -1,3 +1,5 @@
+import { isEnsemble } from '../dist/ensemble-content.js';
+import { ensembleDigest, ensemblePublic, ensembleCommand, startEnsemble } from './ensemble-flow.js';
 import { isDialogueActivity, dialogueDefinitionFor, acceptsDialogueProtocol, roomProtocol } from '../dist/dialogue-activity.js';
 import { activeRoster, sharedRoster, markShared, everyActive, isActive, isExcluded, sees, participationView } from './class-roster.js';
 import { startDialogue, publicDialogueRound, dialogueCommand, settleDialogue } from './dialogue-flow.js';
@@ -18,11 +20,12 @@ export function digestFor(id) {
   if (!digests.has(id)) digests.set(id, hash(JSON.stringify(episode)));
   return digests.get(id);
 }
-export const discussionContentMatches = room => isDialogueActivity(room) ? Boolean(room.classroom && dialogueDefinitionFor(room)?.digest === room.contentDigest) : isReadingActivity(room) ? room.episode === 'happy-prince-v1' && room.contentDigest === readingDigestFor(room.activityVersion) : room.activityVersion === activityVersion && Boolean(getEpisode(room.episode)) && room.contentDigest === digestFor(room.episode);
+export const discussionContentMatches = room => isEnsemble(room) ? Boolean(room.classroom && ensembleDigest(room.episode) === room.contentDigest) : isDialogueActivity(room) ? Boolean(room.classroom && dialogueDefinitionFor(room)?.digest === room.contentDigest) : isReadingActivity(room) ? room.episode === 'happy-prince-v1' && room.contentDigest === readingDigestFor(room.activityVersion) : room.activityVersion === activityVersion && Boolean(getEpisode(room.episode)) && room.contentDigest === digestFor(room.episode);
 export function guardDiscussion(room) { need(discussionContentMatches(room), '작품 자료가 바뀌었어요. 진행자에게 알려 주세요.'); }
 export const recoveryError = () => new RoomError(400, '방과 복구코드를 확인해 주세요.');
 const seat = (name, key) => ({ id: randomUUID(), nickname: name, token: randomBytes(32).toString('hex'), joinKey: key, ready: false, left: false });
 const fields = {
+  'ensemble-action': ['action', 'ensembleRevision', 'speech', 'sourceScene'],
   'dialogue-action': ['action', 'dialogueRevision'],
   'reading-action': ['action', 'value', 'page', 'capacity', 'readingRevision'], 'reading-advance': [],
   'set-role': ['role'], ready: ['ready'], start: [], first: ['action'], 'discussion-done': [], 'open-final': [], final: ['action'], read: [],
@@ -58,10 +61,10 @@ export function discussionView(store, room, player) {
     ...(room.hostRecovery ? { hostRecoveryVersion: room.hostRecovery.version } : {}),
     ...(room.writingVersion ? {writingVersion:room.writingVersion,retentionUntil:room.retentionUntil} : {}), ...(room.rosterVersion ? { rosterVersion: room.rosterVersion, participation: participationView(room, player) } : {}), classroom: room.classroom || null, group: room.group || null, phase: room.phase, stage: room.stage, round: room.round, beat: room.beat, configEpoch: room.configEpoch, sharedRole: room.sharedRole,
     paused: room.paused, pauseReason: room.pauseReason, host: room.hostId === player.id, me: player.id,
-    players: livePlayers(room).map(item => ({ id: item.id, nickname: item.nickname, ready: item.ready, connected: store.connected(item), host: item.id === room.hostId, role: room.sharedRole, done: Boolean(room.acks.done[item.id]) })),
-    current: isDialogueActivity(room) ? room.roster.length ? publicDialogueRound(room, player) : null : isReadingActivity(room) ? readingPublic(room, player) : room.roster.length ? publicRound(room, player) : null,
-    records: isDialogueActivity(room) ? [] : isReadingActivity(room) ? [] : [...room.archivedRounds, ...(room.roster.length ? [room] : [])].filter(item => item.roster.some(member => member.id === player.id)).map(item => roundRecord(item, player)),
-    prelude: isDialogueActivity(room) || isReadingActivity(room) ? null : discussionPrelude(room.episode, room.sharedRole),
+    players: livePlayers(room).map(item => ({ id: item.id, nickname: item.nickname, ready: item.ready, connected: store.connected(item), host: item.id === room.hostId, role: isEnsemble(room) ? ensemblePublic(room, item)?.role || null : room.sharedRole, done: Boolean(room.acks.done[item.id]) })),
+    current: isEnsemble(room) ? ensemblePublic(room, player) : isDialogueActivity(room) ? room.roster.length ? publicDialogueRound(room, player) : null : isReadingActivity(room) ? readingPublic(room, player) : room.roster.length ? publicRound(room, player) : null,
+    records: isEnsemble(room) ? [] : isDialogueActivity(room) ? [] : isReadingActivity(room) ? [] : [...room.archivedRounds, ...(room.roster.length ? [room] : [])].filter(item => item.roster.some(member => member.id === player.id)).map(item => roundRecord(item, player)),
+    prelude: isEnsemble(room) || isDialogueActivity(room) || isReadingActivity(room) ? null : discussionPrelude(room.episode, room.sharedRole),
   };
 }
 export function createDiscussion(store, input) {
@@ -163,10 +166,12 @@ export function discussionCommand(store, room, player, input, teacher = false, {
   guardDiscussion(room);
   if (isDialogueActivity(room) && !teacher) need(!['set-role', 'start', 'pause', 'resume', 'abort-round', 'next-round', 'reading-advance', 'open-final', 'open-wrap', 'compare-page', 'remove', 'reclaim-seat'].includes(input.type), '선생님이 수업을 진행해요.', 403);
   validateInput(input);
+  if (isEnsemble(room)) need(['ensemble-action','ready','start','pause','resume','leave','remove','reclaim-seat'].includes(input.type),'이 역할 분담 활동에서는 사용할 수 없어요.',400);
+  else need(input.type !== 'ensemble-action','역할 분담 활동을 확인해 주세요.',400);
   if (!isDialogueActivity(room)) need(input.type !== 'dialogue-action', '이 방의 대화 활동을 확인해 주세요.', 400);
   if (isReadingActivity(room)) need(['ready', 'start', 'pause', 'resume', 'leave', 'remove', 'reclaim-seat', 'reading-action', 'reading-advance'].includes(input.type), '이 읽기 활동에서는 사용할 수 없어요.', 400);
   else need(!input.type.startsWith('reading-'), '이 방의 읽기 활동을 확인해 주세요.', 400);
-  if (room.classroom && !teacher) need(!['set-role', 'start', 'pause', 'resume', 'abort-round', 'next-round', 'reading-advance'].includes(input.type), '선생님이 수업을 진행해요.', 403);
+  if (room.classroom && !teacher) need(!['set-role', 'start', 'pause', 'resume', 'abort-round', 'next-round', 'reading-advance', ...(isEnsemble(room) ? ['remove','reclaim-seat'] : [])].includes(input.type), '선생님이 수업을 진행해요.', 403);
   need(acceptsDialogueProtocol(room, input.protocol) && input.activityVersion === room.activityVersion && input.instanceId === room.instanceId && input.contentDigest === room.contentDigest, '화면과 작품 판본을 새로고침해 주세요.');
   const key = `${player.id}:${input.requestId}`, stamp = fingerprint(input);
   if (room.receipts[key]) { need(room.receipts[key] === stamp, '이미 쓴 요청이에요.', 400); return discussionView(store, room, player); }
@@ -183,12 +188,13 @@ export function discussionCommand(store, room, player, input, teacher = false, {
   if (!teacher && next.phase === 'playing' && roundCommands.includes(input.type)) need(!isExcluded(next, me.id), '이번 활동에서 빠졌어요. 선생님에게 알려 주세요.');
   let recoveryCode;
   if (!isDialogueActivity(next) || !dialogueCommand(next, me, input, store.clock())) switch (input.type) {
+    case 'ensemble-action': ensembleCommand(next, me, input); break;
     case 'reading-action': need(input.readingRevision === next.readers?.[me.id]?.revision); readingAction(next, me, input); next.readers[me.id].revision++; break;
     case 'reading-advance': need(teacher, '선생님이 다음 장을 열어요.', 403); advanceReading(next); break;
     case 'set-role': host(); lobby(); need(roleFor(next.episode, input.role), '인물을 골라 주세요.', 400); next.sharedRole = input.role; next.configEpoch++; next.players.forEach(item => { item.ready = false; }); break;
     case 'ready': lobby(); need(typeof input.ready === 'boolean', '준비를 확인해 주세요.', 400); me.ready = input.ready; break;
     case 'start': host(); lobby(); need(validateDiscussionEpisode(getEpisode(next.episode))); need(livePlayers(next).length === (next.rosterVersion && teacher ? participants : groupSize) && livePlayers(next).every(item => item.ready && store.connected(item)), '네 명 모두 준비하면 시작해요.'); next.roster = livePlayers(next).map(item => ({ id: item.id, nickname: item.nickname })); next.phase = 'playing';
-      if (next.rosterVersion) { next.startedWith = { count: next.roster.length, decision: next.roster.length === groupSize ? 'full' : 'teacher-three', at: store.clock() }; next.excluded = {}; } if (isReadingActivity(next)) startReading(next); else { if (isDialogueActivity(next)) startDialogue(next); move('first'); } break;
+      if (next.rosterVersion) { next.startedWith = { count: next.roster.length, decision: next.roster.length === groupSize ? 'full' : 'teacher-three', at: store.clock() }; next.excluded = {}; } if (isEnsemble(next)) startEnsemble(next); else if (isReadingActivity(next)) startReading(next); else { if (isDialogueActivity(next)) startDialogue(next); move('first'); } break;
     case 'first':
     case 'final': {
       stage(input.type); need(isActive(next, me.id));
@@ -222,7 +228,7 @@ export function discussionCommand(store, room, player, input, teacher = false, {
     }
   }
   next.version++; next.receipts[key] = stamp;
-  const keys = Object.keys(next.receipts); if (keys.length > 512) delete next.receipts[keys[0]];
+  const keys = Object.keys(next.receipts); if (!isEnsemble(next) && keys.length > 512) delete next.receipts[keys[0]];
   store.commit(next);
   const view = discussionView(store, next, me);
   if (recoveryCode) { store.recoveryAttempts.delete(room.code); view.recoveryCode = recoveryCode; }

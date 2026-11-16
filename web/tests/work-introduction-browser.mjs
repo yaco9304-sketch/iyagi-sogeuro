@@ -67,9 +67,11 @@ try {
         await page.locator('[data-action=show-role-situation]').click();
         assert.equal(await page.locator('.role-picker').count(),0);
         assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-title');
-        await page.locator('.role-briefing-context summary').click();
-        const briefing = await page.locator('.role-detail').innerText();
+        await page.locator('[data-action=role-context]').click();
+        const briefing = await page.locator('#role-context').innerText();
         for (const line of soloRoleBriefing(id,role).lines) assert(briefing.includes(line));
+        await page.keyboard.press('Escape');
+        assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'role-context');
         await page.screenshot({path:`${out}/briefing-${id}-${role}-${viewport.width}.png`});
         await page.locator('[data-action=choose-role]').click();
         assert(await page.locator(`[name="role"][value="${role}"]`).isChecked());

@@ -2348,6 +2348,15 @@
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
         }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
+        }
       ]
     },
     {
@@ -2413,6 +2422,15 @@
           "design_use": "composite friend dialogue and changing laughter/silence across times; private household disclosure shifted earlier only in fiction",
           "limitations": "Source edition remains the archived Wikisource transcription; no new facsimile collation, licence determination or pupil learning observation."
         }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
+        }
       ]
     },
     {
@@ -2467,6 +2485,15 @@
             "output/development/reading-route-2026-11-15/source-check.json"
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
+        }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
         }
       ]
     },
@@ -4481,6 +4508,26 @@
       "limitations": "전체 WCAG 준수 인증 아님. 실제 학생·스크린리더 검증은 미실시.",
       "evidence_paths": [
         "output/development/phase-44/design-notes.md"
+      ],
+      "access_history": [
+        {
+          "urls": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+          ],
+          "accessed_on": "2026-11-16",
+          "read_level": "full_article",
+          "read_scope": "AGY 보고: W3C 공식 Understanding SC 1.4.10 Reflow 관련 본문 열람.",
+          "design_use": "320 CSS px(또는 글자 확대/작은 화면)에서 양방향 스크롤·요소 겹침 없이 세로 흐름으로 리플로우되도록 sticky 하단 바를 조건부로 제한하는 설계 근거.",
+          "limitations": "접근성 규격 해설이며 실제 인증 아님.",
+          "application_status": "역할 안내 UI에 부분 적용: 핵심/보조 정보 분리·초상·시작 버튼·리플로우. 학생 효과 미검증.",
+          "rights": "W3C 공개 문서 열람.",
+          "evidence_paths": [
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+          ],
+          "investigator": "AGY Gemini 4 Hydrogen",
+          "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+        }
       ]
     },
     {
@@ -7464,6 +7511,36 @@
             "https://quandarygame.org/faq"
           ],
           "research_batch": "role-experience-reference-research-2026-11-15"
+        },
+        {
+          "doi": null,
+          "uci": null,
+          "urls": [
+            "https://quandarygame.org/",
+            "https://quandarygame.org/play"
+          ],
+          "accessed_on": "2026-11-16",
+          "read_level": "interactive_execution_and_screenshots",
+          "read_scope": "AGY 보고: 공개 HTML5 웹앱 직접 실행(Play as guest → 선장 캐릭터 선택 → Episode 1 도입 패널 1~2장 진행 및 캡처).",
+          "observed_elements": [
+            "로그인 없이 Play as guest 진입 제공",
+            "1단계(캐릭터 선택)는 두 아바타만 제시하고 긴 텍스트를 붙이지 않음",
+            "2단계(상황 브리핑)는 매 컷 짧은 캡션·말풍선 1~3개와 우측 하단 고정 Next 버튼으로 첫 화면 안에 Next가 항상 노출됨"
+          ],
+          "design_use": "역할 선택 후 다음 단계에서 상황/갈등만 짧게 제시하고 진행(Next/시작) 버튼을 뷰포트 우측 하단에 고정 노출하는 2단계 흐름 참고.",
+          "limitations": "고정 1024×768 캔버스 iframe 기반이라 반응형 리플로우 및 한국어·스크린리더 텍스트 구조가 취약함(캔버스 내부는 접근성 트리에 노출되지 않음). 그대로 모방하지 않고 HTML 시맨틱/반응형 구조로 재설계 필요.",
+          "application_status": "역할 안내 UI에 부분 적용: 핵심/보조 정보 분리·초상·시작 버튼·리플로우. 학생 효과 미검증.",
+          "rights": "공식 무료 공개 웹게임 실행 관찰; 그래픽/코드 복제 금지.",
+          "evidence_paths": [
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/quandary-play.png",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/quandary-step2.png",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/quandary-episode.png",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/quandary-briefing2.png",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+          ],
+          "investigator": "AGY Gemini 4 Hydrogen",
+          "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
         }
       ]
     },
@@ -8209,6 +8286,15 @@
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
         }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
+        }
       ]
     },
     {
@@ -8501,6 +8587,15 @@
             "output/development/reading-route-2026-11-15/source-check.json"
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
+        }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
         }
       ]
     },
@@ -10526,6 +10621,33 @@
       "evidence_paths": [
         "output/development/solo-ux-clarity-2026-11-11/cursor/report.md",
         "output/development/solo-ux-clarity-2026-11-11/cursor/sources.json"
+      ],
+      "access_history": [
+        {
+          "doi": null,
+          "uci": null,
+          "urls": [
+            "https://www.choiceofgames.com/dragon/"
+          ],
+          "accessed_on": "2026-11-16",
+          "read_level": "interactive_execution_and_screenshots",
+          "read_scope": "AGY 보고: 공개 웹게임 첫 화면 직접 실행 및 DOM·스크린샷 확인.",
+          "observed_elements": [
+            "별도 설정서/아코디언 없이 짧은 3문단 상황 서술 + 라디오 선택 + 1개 전체폭 Next CTA를 한 뷰포트 안에 수납",
+            "보조 정보(Stats, Achievements)는 상단 작은 보조 버튼으로 분리해 주 읽기 흐름을 끊지 않음"
+          ],
+          "design_use": "보조 정보 버튼을 상단/보조 영역으로 분리하고 본문 끝 단일 주 행동 버튼을 첫 화면 안에 유지하는 문서형 웹 구조 참고.",
+          "limitations": "삽화·인물 초상 없는 순수 영문 텍스트 UI이며, 능력치(Stats) 요소는 본 프로그램에 부적합.",
+          "application_status": "조사 후보. 제품 미반영.",
+          "rights": "공식 무료 웹 체험 열람; 텍스트·코드 재사용 불가.",
+          "evidence_paths": [
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/choice-of-dragon.png",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+          ],
+          "investigator": "AGY Gemini 4 Hydrogen",
+          "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+        }
       ]
     },
     {
@@ -10798,6 +10920,26 @@
       "evidence_paths": [
         "output/development/father-and-reading-ux-2026-11-11/plan.md",
         "output/development/father-and-reading-ux-2026-11-11/sources.json"
+      ],
+      "access_history": [
+        {
+          "urls": [
+            "https://www.nngroup.com/articles/progressive-disclosure/"
+          ],
+          "accessed_on": "2026-11-16",
+          "read_level": "full_article",
+          "read_scope": "AGY 보고: NN/g 공식 아티클 전문 직접 열람.",
+          "design_use": "초기 화면(핵심 3요소+시작)과 보조 화면('더 알아보기' 모달) 분리 및 버튼 라벨의 명확한 정보 향기(information scent) 설계 근거.",
+          "limitations": "일반 인터랙션 디자인 원칙.",
+          "application_status": "역할 안내 UI에 부분 적용: 핵심/보조 정보 분리·초상·시작 버튼·리플로우. 학생 효과 미검증.",
+          "rights": "공개 웹 문서 열람.",
+          "evidence_paths": [
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+            "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+          ],
+          "investigator": "AGY Gemini 4 Hydrogen",
+          "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+        }
       ]
     },
     {
@@ -12317,6 +12459,16 @@
             "output/development/expression-reading-2026-11-15/report.md",
             "output/development/expression-reading-2026-11-15/forms-guide.md"
           ]
+        },
+        {
+          "date": "2026-11-16",
+          "actor": "main",
+          "read_scope": "CLI search announce form status → retrieve accessibility 587행 전체 열람. WCAG 원문 재열람 아님.",
+          "application": "한 곳의 상태 알림, native dialog/폼, 차례 전환 제목 초점, 입력 초안·선택 보존.",
+          "evidence_paths": [
+            "output/development/ensemble-implementation-2026-11-16/accessibility-guide.md",
+            "web/dist/ensemble-ui.js"
+          ]
         }
       ]
     },
@@ -13179,6 +13331,23 @@
           "use": "자유 입력 기대와 실제 지원 행동의 일치, 의미 있는 상태 반응 설계",
           "status": "proposal; no product change",
           "evidence": "docs/planning/체험깊이-자유발화-복구개선-조사안-2026-11-15.md"
+        },
+        {
+          "date": "2026-11-16",
+          "scope": "PDF1쪽 초록·도입(웹 추출0–69행) 재열람. 이번 전문 완독 아님.",
+          "use": "인물이 바라는 행동·지원 행동·확인 가능한 결과를 공유 사건 규칙에 연결",
+          "status": "design proposal; no new product implementation or student-effect evidence",
+          "evidence": "output/development/story-expansion-design-2026-11-16/source-reading.md",
+          "design": "docs/planning/이야기확장-역할분담멀티-상세설계-2026-11-16.md"
+        }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
         }
       ]
     },
@@ -15423,6 +15592,23 @@
           "scope": "5작품의 새 모둠 대화 10역할에 상황·제약 안내 및 토의 전후 개인 선택/유지·변경 이유/원작 근거를 연결.",
           "evidence": "output/development/role-learning-priorities-2026-11-15/report.md",
           "limitation": "4명 공동 인물 수업에 맞춘 제작진의 변형. 원 활동 그대로의 구현·교실 실행·교육효과 검증 아님."
+        },
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
+        }
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-16",
+          "scope": "공식 HTML 활동 진행·성찰·변형(웹 추출24–72행) 재열람.",
+          "use": "인물이 받은 외부 정보와 내면 추론의 구분·수정",
+          "status": "design proposal; no new product implementation or student-effect evidence",
+          "evidence": "output/development/story-expansion-design-2026-11-16/source-reading.md",
+          "design": "docs/planning/이야기확장-역할분담멀티-상세설계-2026-11-16.md"
         }
       ]
     },
@@ -15735,6 +15921,25 @@
       "investigator": "메인 직접 웹 열람",
       "evidence_paths": [
         "docs/planning/인물체험-프로그램과-역할극-레퍼런스-2026-11-15.md"
+      ],
+      "access_history": [
+        {
+          "date": "2026-11-16",
+          "scope": "KCI 서지·국문/영문 초록 재열람. 논문 전문 미독.",
+          "use": "대본 재현보다 역할의 탐구·자발적 발견을 지원하는 설계 후보",
+          "status": "design proposal; no new product implementation or student-effect evidence",
+          "evidence": "output/development/story-expansion-design-2026-11-16/source-reading.md",
+          "design": "docs/planning/이야기확장-역할분담멀티-상세설계-2026-11-16.md"
+        }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "artifact": "web/dist/ensemble-content.js",
+          "scope": "5작품 연결 사건·역할 분담판. 기존 열람 기록 재사용; 새 원전 열람 범위와 번역은 원고근거 문서 참조.",
+          "evidence": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+          "limitation": "논문은 분기 사실이나 학습효과의 검증이 아님."
+        }
       ]
     },
     {
@@ -15809,6 +16014,374 @@
       "evidence_paths": [
         "output/development/book-opening-crawl-2026-11-16/README.md"
       ]
+    },
+    {
+      "id": "UX-REF-HISTWAR-20261116",
+      "category": "program_reference",
+      "title": "역사전쟁: 삼국시대 (싱글 AI 대전 설정 및 내 나라 선택 화면)",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://history-war.onrender.com/",
+        "https://history-war.onrender.com/single",
+        "https://history-war.onrender.com/single/ai-setup",
+        "https://history-war.onrender.com/single/ai-nation-select?difficulty=easy&turns=9"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "interactive_execution_and_screenshots",
+      "read_scope": "AGY 보고: 공개 웹앱 직접 실행(랜딩 → 혼자 해보기 → AI 대전 상대 선택 → 내 나라 선택). 멀티 수업·플레이 본편은 미실행.",
+      "observed_elements": [
+        "상단 좌측 ← 돌아가기 단일 뒤로가기",
+        "초상화 + 인물/나라 이름 + 1줄 정체성 태그 + 2줄 상황 설명 + 카드 하단 즉시 시작 CTA 일체형 배치",
+        "1280×720 뷰포트 첫 화면 내 스크롤 없이 모든 선택 카드와 시작 CTA 노출"
+      ],
+      "design_use": "역할 초상·이름·짧은 요약·시작 CTA를 한 시야 안에 묶어 10~20초 안에 진입 판단을 내리게 하는 화면 밀도 참고.",
+      "limitations": "전작의 군사·경제·외교·문화 수치 막대는 문학 수용 프로그램(점수·능력치 배제 확정)에 이식하지 않음. 이미지·코드·문구 복제 금지 원칙 유지. 효과 검증 자료 아님.",
+      "application_status": "조사 후보. 제품 미반영.",
+      "rights": "공개 웹 열람 및 UX 구조 관찰; 이미지·코드·문구 복제 금지.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/history-war-setup.png",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/history-war-nation-select.png",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-ABCD-20261116",
+      "category": "program_reference",
+      "title": "국립중앙박물관 문화다양성 온라인 교육 플랫폼 <모두! ABCD> (활자 탐구소 진입 허브)",
+      "authors": [
+        "국립중앙박물관 어린이박물관"
+      ],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://abcd.museum.go.kr/",
+        "https://abcd.museum.go.kr/hub",
+        "https://abcd.museum.go.kr/letter"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "interactive_execution_and_screenshots",
+      "read_scope": "AGY 보고: 공개 웹 직접 실행(홈 → 로그인 없이 시작하기 → /hub 활자 탐구소 → /letter 입장 직전 화면). WebGL 본편 플레이는 로딩 화면까지 확인.",
+      "observed_elements": [
+        "로그인 없이 시작하기 경로 제공",
+        "주제 제목 + 2줄 과제 목표 + 고대비 '시작하기 →' CTA를 중앙 상단에 직접 배치",
+        "이용 방법(i 아이콘)을 보조 모달 버튼으로 분리해 본문 시선을 방해하지 않음"
+      ],
+      "design_use": "보조 도움말('이용 방법'/더 알아보기)을 상단·아이콘·보조 버튼으로 분리하고, 제목-짧은 목표-즉시 시작 버튼을 첫 화면 최상위 위계로 두는 구성 참고.",
+      "limitations": "다섯 작품의 1인칭 역할 상황·제약 안내와 달리 짧은 탐험 과제 소개 중심임. 본편 WebGL 내부 조작과 초등 6학년 실제 사용성은 미관찰.",
+      "application_status": "역할 안내 UI에 부분 적용: 핵심/보조 정보 분리·초상·시작 버튼·리플로우. 학생 효과 미검증.",
+      "rights": "공공기관 공개 웹 열람; 자산 재배포 권한 미확인.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/abcd-museum-hub.png",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/abcd-museum-step2.png",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-UNDERWORLD-20261116",
+      "category": "program_reference",
+      "title": "언더월드 오피스: 유령사무소 (Google Play 공식 소개 및 스크린샷)",
+      "authors": [
+        "Buff Studio Co., Ltd."
+      ],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://play.google.com/store/apps/details?id=com.buffstudio.uwoffice&hl=ko"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "official_store_screenshots_and_description",
+      "read_scope": "AGY 보고: Google Play 공식 한국어 페이지 및 게시된 스크린샷 1~4번 열람. 유료 앱 설치·직접 실행은 미수행.",
+      "observed_elements": [
+        "인물('유진') 화면에서 상단 뒤로가기(<) + 중앙 인물명 + 인물 전신/초상 중앙 앵커 배치",
+        "에피소드('Chapter 1 유진') 히스토리와 인물 정보 화면을 별도 단위로 분리"
+      ],
+      "design_use": "인물 확인 화면에서 뒤로가기-인물명-초상을 최상단 시각 앵커로 묶는 모바일/패드 세로형 레이아웃 참고.",
+      "limitations": "만 12세 이상·공포 소재 유료 모바일 앱이며 실제 터치 흐름이나 초등 교실 적합성은 미검증. 호감도/칭호 수집 요소는 이식 대상 아님.",
+      "application_status": "조사 후보. 제품 미반영.",
+      "rights": "Google Play 공개 스토어 화면 관찰; 앱 이미지·자산 재사용 권한 없음.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/underworld-office-gplay.png",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-MAZM-20261116",
+      "category": "program_reference",
+      "title": "MazM: 지킬 앤 하이드 / MazM: 페치카 (Google Play 공식 소개 및 배너·스크린샷)",
+      "authors": [
+        "MazM (Story Games) / 자라나는씨앗"
+      ],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://play.google.com/store/apps/details?id=com.Gseeds.JekyllAndHyde&hl=ko",
+        "https://play.google.com/store/apps/details?id=com.Gseeds.Pechka&hl=ko"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "official_store_screenshots_and_description",
+      "read_scope": "AGY 보고: Google Play 공식 한국어 페이지 및 배너·스크린샷 열람. Steam 페이지(store.steampowered.com/app/1178150/) 및 mazm.co.kr은 본 네트워크에서 DNS 해석 실패(ERR_NAME_NOT_RESOLVED / 000ERR). 앱 실행 미수행.",
+      "observed_elements": [
+        "지킬 앤 하이드: 1인칭 정체성 문구('나는 찾는 자')와 인물 초상을 나란히 배치",
+        "페치카: 좌측 하단 인물 초상 + 이름표('Eungchil Ahn') + 1인칭 상황/발화 동시 노출"
+      ],
+      "design_use": "고전 서사·역사 체험에서 인물 초상과 짧은 1인칭 자기 규정 문구를 인접 배치해 역할을 즉시 각인시키는 시각 구조 참고.",
+      "limitations": "Steam 페이지 접근 실패. 만 12세 이상 스릴러/역사 비극 앱이며 인앱 구매·도감 수집 구조는 본 프로그램에 이식하지 않음.",
+      "application_status": "조사 후보. 제품 미반영.",
+      "rights": "Google Play 공개 스토어 화면 관찰; 자산 재사용 권한 없음.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/mazm-jekyll-gplay.png",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/captures/mazm-pechka-gplay.png",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-GSCHOOL-20261116",
+      "category": "program_reference_access_limited",
+      "title": "지스쿨 (G-School) 인문영역 교육용 게임콘텐츠",
+      "authors": [
+        "게임문화재단"
+      ],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://gschool.gcei.or.kr/",
+        "https://gschool.gcei.or.kr/edu/humanities",
+        "https://gschool.gcei.or.kr/center/guide/list"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "catalog_and_metadata_only",
+      "read_scope": "AGY 보고: 카탈로그·교과 단원 소개·가이드 FAQ 페이지 열람. 실제 게임 실행은 로그인 및 PC(.exe)/Android(.apk) 설치가 필요하며 iOS/iPadOS 미지원 안내로 인해 실행 차단.",
+      "observed_elements": [
+        "카탈로그에서 대상 학년('국어: 초등 3~6학년')과 1~2줄 핵심 활동 요약 제공"
+      ],
+      "design_use": "실제 게임 내부 역할 소개 화면은 확인하지 못함. 단, iPad 미지원·로그인 장벽이 초등 수업 즉시 진입에 큰 제약임을 확인하는 반례로 기록.",
+      "limitations": "게임 실행 화면 미확인(로그인·설치 장벽). 실제 역할 브리핑 UI 사례로 인용하지 않음.",
+      "application_status": "접근 제한으로 구조 참고 한정.",
+      "rights": "공식 안내 페이지 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-ICIVICS-20261116",
+      "category": "program_reference_access_limited",
+      "title": "iCivics (Student Hub / Brief the Chief)",
+      "authors": [
+        "iCivics"
+      ],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://ed.icivics.org/students",
+        "https://ed.icivics.org/resources/game/3326226/brief-the-chief"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "catalog_and_metadata_only",
+      "read_scope": "AGY 보고: 학생 허브 목록(/students)에서 게임 제목·대상 학년(6–8, 9–12)·1줄 소개 확인. 개별 게임 상세 페이지(/brief-the-chief)는 빈 스냅샷/계정 유도 상태로 실제 게임 화면 미확인.",
+      "observed_elements": [
+        "학년군·예상 소요시간·1문장 역할 프레이밍('Take on the job of advising the president...')"
+      ],
+      "design_use": "1문장 역할 프레이밍 문구 밀도 확인; 게임 내부 UI는 미관찰.",
+      "limitations": "실제 게임 실행 및 상세 화면 미확인.",
+      "application_status": "접근 제한으로 메타데이터 확인 한정.",
+      "rights": "공식 공개 페이지 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-KIM2019-KCI",
+      "category": "paper",
+      "citekey": "Kim2019ElementaryGameFlow",
+      "authors": [
+        "김정이"
+      ],
+      "year": 2019,
+      "title": "초등학생의 교육용 게임 몰입에 영향을 미치는 디자인 요인에 대한 사례조사 연구",
+      "journal": "컴퓨터게임및콘텐츠논문지 (한국컴퓨터게임학회논문지)",
+      "volume": "32",
+      "issue": "3",
+      "pages": "33–40",
+      "article_number": null,
+      "doi": "10.22819/kscg.2019.32.3.004",
+      "uci": null,
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002506775"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "abstract_and_biblio",
+      "read_scope": "AGY 보고: KCI 공식 상세 페이지에서 서지정보·DOI·국문 및 영문 초록 직접 열람. 전문 PDF 미열람.",
+      "design_use": "초등학생용 교육 게임의 몰입 설계 요인을 학습 성취·매력(간접 경험·시각·청각·조작감)·상호작용성으로 구분하고 연령별 인지·지각 특성 반영 필요성을 확인.",
+      "limitations": "대상 사례가 초등 저학년 EBSmath 교구형 수학 게임이므로 6학년 문학 역할 체험의 UI 레이아웃 수치 근거로 직접 일반화할 수 없음. 전문 미독.",
+      "application_status": "참고 후보. 효과 검증 근거 아님.",
+      "rights": "KCI 공식 서지·초록 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-CHOI2016-KCI",
+      "category": "paper",
+      "citekey": "Choi2016SeriousGameDesign",
+      "authors": [
+        "최은영"
+      ],
+      "year": 2016,
+      "title": "인지 심리적 모형을 기반으로 한 초등 수학 교육용 기능성게임 디자인 설계전략",
+      "journal": "만화애니메이션연구",
+      "volume": null,
+      "issue": "45",
+      "pages": "299–320",
+      "article_number": null,
+      "doi": null,
+      "uci": "G704-001980.2016..45.002",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002189143"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "abstract_and_biblio",
+      "read_scope": "AGY 보고: KCI 공식 상세 페이지에서 서지정보·UCI·국/영문 초록 직접 열람. 전문 미열람.",
+      "design_use": "결과 지향 설계가 내재적 동기·몰입을 간과할 수 있으며 학습자의 인지 확장 변화를 반영한 설계 전략이 필요함을 확인.",
+      "limitations": "초등 수학 기능성게임 문헌 리뷰 연구이며 전문 미열람. 본 프로그램의 문학 UI 레이아웃 효과를 직접 입증하지 않음.",
+      "application_status": "참고 후보. 배경 근거 한정.",
+      "rights": "KCI 공식 서지·초록 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-NNG-KIDS2018",
+      "category": "technical_document",
+      "authors": [
+        "Jakob Nielsen",
+        "Kara Pernice",
+        "Feifei Liu"
+      ],
+      "year": 2018,
+      "title": "Children's UX: Usability Issues in Designing for Young People",
+      "urls": [
+        "https://www.nngroup.com/articles/childrens-websites-usability-issues/"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "full_article",
+      "read_scope": "AGY 보고: NN/g 공식 아티클 전문 직접 열람(Study 1~3, 3~12세 및 9~12세 비교 표·연령별 설계 절 포함).",
+      "design_use": "9~12세(초등 고학년)는 텍스트를 정독하지 않고 스캔(scanning)하며, 긴 안내 문단을 건너뛰고 캐릭터·그림을 먼저 탭하려 하며, 중복 내비게이션에 쉽게 혼란을 느끼고 명확한 뒤로가기 버튼을 신뢰한다는 관찰 근거를 브리핑 위계 설계에 적용.",
+      "limitations": "미국·중국·이스라엘 아동 대상 3차례 사용성 연구 종합 문서이며 한국 6학년 국어 수업 효과 검증 자료가 아님.",
+      "application_status": "설계 판단 근거로 추천안 도출에 활용.",
+      "rights": "공개 웹 문서 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-NNG-KIDSCOG2018",
+      "category": "technical_document",
+      "authors": [
+        "Feifei Liu"
+      ],
+      "year": 2018,
+      "title": "Designing for Kids: Cognitive Considerations",
+      "urls": [
+        "https://www.nngroup.com/articles/kids-cognition/"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "full_article",
+      "read_scope": "AGY 보고: NN/g 공식 아티클 전문 직접 열람.",
+      "design_use": "아동의 작업 기억(working memory) 한계를 고려해 목표와 다음 행동을 구체적으로 제시하고, 시각적 단서(초상)와 기존 멘탈 모델로 외재적 인지 부하를 낮추는 원칙 참고.",
+      "limitations": "일반 아동 UX 가이드라인이며 본 프로그램 실제 테스트 아님.",
+      "application_status": "설계 판단 근거로 추천안 도출에 활용.",
+      "rights": "공개 웹 문서 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-NNG-ACCORDION2014",
+      "category": "technical_document",
+      "authors": [
+        "Hoa Loranger"
+      ],
+      "year": 2014,
+      "title": "Accordions for Complex Website Content on Desktops",
+      "urls": [
+        "https://www.nngroup.com/articles/accordions-complex-content/"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "full_article",
+      "read_scope": "AGY 보고: NN/g 공식 아티클 전문 직접 열람.",
+      "design_use": "현재 화면의 두 연속 <details> 아코디언이 클릭 비용과 인지 부담을 높이고 접힌 채 과도한 세로 여백을 만들어 시작 버튼을 밀어내는 현상 진단 근거.",
+      "limitations": "데스크톱 웹 아코디언 연구.",
+      "application_status": "현행 진단 근거로 활용.",
+      "rights": "공개 웹 문서 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "UX-REF-NNG-COGLOAD2013",
+      "category": "technical_document",
+      "authors": [
+        "Kathryn Whitenton"
+      ],
+      "year": 2013,
+      "title": "Minimize Cognitive Load to Maximize Usability",
+      "urls": [
+        "https://www.nngroup.com/articles/minimize-cognitive-load/"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_level": "full_article",
+      "read_scope": "AGY 보고: NN/g 공식 아티클 전문 직접 열람.",
+      "design_use": "Offload tasks(초상 재표시로 역할 정체성 인지 부담 덜기), 시각적 잡음/과도한 구분선·여백 절제 근거.",
+      "limitations": "일반 UX 지침.",
+      "application_status": "추천안 설계 근거로 활용.",
+      "rights": "공개 웹 문서 열람.",
+      "evidence_paths": [
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/report.md",
+        "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
+      ],
+      "investigator": "AGY Gemini 4 Hydrogen",
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
     }
   ],
   "archived_catalogs": [

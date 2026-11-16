@@ -1,3 +1,4 @@
+import { isEnsemble } from './ensemble-content.js';
 import { playEffect } from './sound-effects.js';
 import { experienceComparisonRoute, experienceComparisonIds, experienceComparisonHref, experienceComparisonMarkup, perspectiveComparisonEntry } from './experience-comparison.js';
 import { rolePaths } from './role-paths.js';
@@ -6,7 +7,9 @@ import { ClassReadingWriting } from './class-reading-writing.js';
 import { mountConversationStage } from './conversation-stage.js';
 import { mountReflectionStage } from './reflection-stage.js';
 import { roleActivityInfo } from './role-activity-info.js';
-import { soloRoleBriefing, roleBriefingMarkup } from './solo-role-briefing.js';
+import { soloRoleBriefing } from './solo-role-briefing.js';
+import { roleBriefingFactsMarkup } from './role-briefing-view.js';
+import { openRoleContext } from './role-context.js';
 import { friendHostRecoveryVersion, normalizeHostKey } from './friend-host-key.js';
 import { ClassroomDialogue } from './classroom-dialogue.js';
 import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.js';
@@ -282,7 +285,7 @@ function roleCards() {
   const option = item => `<label class="role-option"><input type="radio" name="role" value="${item.id}" ${item.id === chosenRole ? 'checked' : ''}><span class="portrait-stamp" data-portrait="${item.id}" aria-hidden="true">${item.name[0]}</span><span class="choice-title">${item.name}</span></label>`;
   const choices = `<div class="role-options role-selection-options">${available.map(option).join('')}</div>`;
   if (bookEntry !== 'briefing') return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend>${choices}</fieldset>`;
-  return `<section class="role-detail" aria-label="인물의 처지">${briefing ? roleBriefingMarkup(briefing) : `<p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p>`}</section>${plan ? `<details class="role-source-perspectives"><summary>다른 인물은 원작에서 읽기</summary>${plan.reading.map(id=>button('perspective-reading',escape(roleById(id).name),'quiet',`data-role="${id}" data-episode="${episode.id}" aria-haspopup="dialog"`)).join('')}</details>` : ''}`;
+  return `<div class="role-briefing-layout"><div class="role-briefing-portrait" aria-hidden="true"><span class="portrait-stamp" data-portrait="${role.id}">${role.name[0]}</span><span>${escape(role.name)}</span></div><section class="role-detail" aria-label="인물의 처지">${briefing ? roleBriefingFactsMarkup(briefing) : `<p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p>`}${briefing || plan?.reading.length ? button('role-context', '상황 더 알아보기', 'quiet', 'aria-haspopup="dialog"') : ''}</section></div>`;
 }
 
 function perspectiveAfter(episodeId, currentRole) {
@@ -302,8 +305,9 @@ function preparation() {
   const particle = (roleName.charCodeAt(roleName.length - 1) - 0xAC00) % 28 ? '이' : '가';
   const introEntry = bookEntry === 'intro' && !parent;
   const recapEntry = episode.id === defaultEpisode.id && bookEntry === 'recap' && !parent;
+  const readingLinks = `<a class="reader-preview-link" href="ensemble.html?solo=${episode.id}">여러 사건 이어 체험하기</a>${button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"')}${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}${episode.id === 'happy-prince-v1' ? '<a class="reader-preview-link" href="#reading-preview">제비로 길게 읽기</a>' : ''}`;
   const content = introEntry ? introductionMarkup(episode.id) : recapEntry ? recapMarkup(true) : `<p class="chapter-eyebrow">${episode.title}</p><header class="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabindex="-1">${bookEntry === 'briefing' ? `지금, 나 · ${escape(roleName)}` : parent ? `지난번에는 ${parentName}${(parentName.charCodeAt(parentName.length - 1) - 0xAC00) % 28 ? '이었어요' : '였어요'}` : '누가 되어 볼까요?'}</h1></header>
-    ${cards}<div class="chapter-actions" data-ui-layer="start">${button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"')}${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}${bookEntry === 'briefing' ? button('choose-role', '← 인물 다시 고르기', 'quiet') + button('start-solo', `${roleName}${particle} 되어 시작`) : button('show-role-situation', `${roleName}의 상황 보기 →`)}${parent ? button('cancel-retry', '취소', 'quiet') : ''}</div>${episode.id === 'happy-prince-v1' ? '<a class="reader-preview-link" href="#reading-preview">제비로 길게 읽기</a>' : ''}`;
+    ${cards}${bookEntry === 'briefing' ? `<nav class="role-briefing-reading" aria-label="작품 다시 보기">${readingLinks}</nav>` : ''}<div class="chapter-actions" data-ui-layer="start">${bookEntry === 'briefing' ? button('choose-role', '← 인물 다시 고르기', 'quiet') + button('start-solo', `${roleName}${particle} 되어 시작`) : readingLinks + button('show-role-situation', `${roleName}의 상황 보기 →`)}${parent ? button('cancel-retry', '취소', 'quiet') : ''}</div>`;
   const resume = current ? `<aside class="resume-card">${current.stage === 'finish' ? button('read-record', `${episodeFor(current).title} · 지난 기록 보기`, 'quiet', `data-id="${escape(current.id)}"`) : button('resume', `${episodeFor(current).title} · 지난 이야기 이어하기`, 'quiet')}</aside>` : '';
   return books.markup(episodes, content, resume, { roleDialog: !recapEntry && !introEntry });
 }
@@ -321,7 +325,7 @@ function groupEntry() {
   const locked = room.busy || pending;
   const nicknameField = `<label for="room-nickname">별명</label><input id="room-nickname" name="nickname" maxlength="12" required autocomplete="off" value="${escape(nickname)}" ${locked ? 'readonly' : ''}>`;
   const form = `<form id="room-entry" class="room-form">${!['recover', 'host-recover'].includes(entryMode) ? nicknameField : ''}${entryMode !== 'create' ? `<label for="room-code">방 코드</label><input id="room-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${escape(entryDraft.code)}" ${entryMode === 'host-recover' && locked ? 'readonly' : ''}>` : ''}${entryMode === 'recover' ? `<label for="recovery-code">복구코드</label><input id="recovery-code" name="recoveryCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${escape(entryDraft.recoveryCode)}">` : ''}${entryMode === 'host-recover' ? `<label for="host-recovery-key">진행자 복구 열쇠</label><input id="host-recovery-key" name="hostKey" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKMN" required value="${escape(entryDraft.hostKey)}" ${locked ? 'readonly' : ''}><p class="small-note">방을 만들 때 적어 둔 열쇠예요. 다른 기기에 쓴 생각과 메모는 옮겨지지 않아요.</p>` : ''}<div class="room-entry-actions"><button type="submit" class="story-button primary" data-room-command ${locked ? 'disabled' : ''}>${entryMode === 'create' ? '방 만들기' : entryMode === 'host-recover' ? '진행자 자리로 돌아가기' : entryMode === 'recover' ? '자리로 돌아가기' : '참가'}</button>${dialogOpen ? button('close-room-dialog', '취소', 'quiet', `data-room-command ${room.busy ? 'disabled' : ''}`) : ''}</div></form>`;
-  return `<nav class="class-entry-links" aria-label="교실 수업"><a href="#class">수업 코드로 참가</a><a href="classroom.html">선생님 · 수업 열기</a></nav>${title('함께 읽기', entryMode === 'host-recover' ? '진행자 자리로 돌아가기' : '함께 읽을 책을 골라요')}${dialogOpen ? '' : pendingSummary + roomFeedback()}
+  return `<nav class="class-entry-links" aria-label="교실 수업"><a href="#class">수업 코드로 참가</a><a href="classroom.html">선생님 · 같은 인물 수업</a><a href="ensemble.html?teacher">선생님 · 서로 다른 인물 수업</a></nav>${title('함께 읽기', entryMode === 'host-recover' ? '진행자 자리로 돌아가기' : '함께 읽을 책을 골라요')}${dialogOpen ? '' : pendingSummary + roomFeedback()}
     <div class="entry-mode">${button('entry-create', '방 만들기', 'secondary', `aria-pressed="${entryMode === 'create'}"`)}${button('entry-join', '방 참가', 'secondary', `aria-pressed="${entryMode === 'join'}"`)}</div>
     ${entryMode === 'create' ? `<p class="room-work-prompt">어떤 책으로 방을 만들까요?</p>${workPicker()}${dialogOpen ? `<dialog id="room-create-dialog" class="room-dialog" aria-labelledby="room-dialog-title"><h2 id="room-dialog-title"><span class="room-work-name">${escape(getEpisode(roomDialogWork).title)}</span>함께 읽을 준비</h2>${roomFeedback()}<p class="room-group-size"><span aria-hidden="true">○ ○ ○ ○</span> 네 명이 함께 읽어요.</p>${form}</dialog>` : ''}` : form}
     ${entryMode !== 'recover' ? button('entry-recover', '복구코드로 돌아가기', 'quiet') : ''}${entryMode !== 'host-recover' ? button('entry-host-recover', '진행자 · 열쇠로 돌아가기', 'quiet') : ''}`;
@@ -381,7 +385,7 @@ function roomButton(type, label, style = 'primary', extra = '') {
 }
 
 function roomAttempt(snapshot = room.snapshot) {
-  if (isDialogueActivity(snapshot)) return null;
+  if (isEnsemble(snapshot) || isDialogueActivity(snapshot)) return null;
   if (snapshot?.activityVersion) return discussionLog.find(`${snapshot.round}-${snapshot.me}`);
   return snapshot && library.attempts.find(item => item.id === `${snapshot.round}-${snapshot.me}`);
 }
@@ -397,6 +401,7 @@ function recoveryButtons(state) {
 function saveRoomRecords() {
   const snapshot = room.snapshot;
   if (!snapshot) return;
+  if (isEnsemble(snapshot)) return;
   if (isDialogueActivity(snapshot)) { classroomDialogue.sync(); return; }
   if (isReadingActivity(snapshot)) { readingRoom.sync(); return; }
   if (snapshot.activityVersion) { discussionLog.merge(snapshot); return; }
@@ -419,6 +424,7 @@ function roomView() {
   if (!room.session) return groupEntry();
   if (!state) return `${title('함께 하기', '방을 불러오고 있어요')}${roomFeedback()}${button('retry-room', '다시 연결', 'secondary')}`;
   if (state.contentChanged) return `${title('모둠 활동', '작품 자료가 바뀌었어요')}<p>진행자에게 알려 주세요.</p>${button('forget-room', '다른 방으로')}`;
+  if (isEnsemble(state)) { location.replace('./ensemble.html'); return '<p>서로 다른 인물의 이야기로 들어가요.</p>'; }
   if (isDialogueActivity(state)) return classroomDialogue.view(roomFeedback());
   if (isReadingActivity(state)) return readingRoom.view(roomFeedback());
   if (state.activityVersion) { const content = discussionView(state, { title, button, roomButton, escape, feedback: roomFeedback(), hostAway: hostAway(state) ? button('leave-room', '이 기기에서 방 나가기', 'quiet', room.busy ? 'disabled' : '') : '', wrap: () => { const attempt = roomAttempt(); return attempt ? attempt.stage === 'finish' ? finish(attempt, true) : comparison(attempt, true) : ''; } });
@@ -982,7 +988,7 @@ container.addEventListener('click', event => {
 container.addEventListener('click', event => {
   if (event.target.matches('#solo-role-dialog')) {
     const box = event.target.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) event.target.querySelector('[data-action="pick-book"]').click();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) event.target.querySelector(bookEntry === 'briefing' ? '[data-action="choose-role"]' : '[data-action="pick-book"]').click();
     return;
   }
   const target = event.target.closest('[data-action]');
@@ -1004,6 +1010,7 @@ container.addEventListener('click', event => {
   }
   else if (action === 'show-role-situation') { bookEntry = 'briefing'; render(); }
   else if (action === 'choose-role') { bookEntry = 'roles'; render(); container.querySelector(`[name="role"][value="${chosenRole}"]`)?.focus({ preventScroll: true }); }
+  else if (action === 'role-context') { openRoleContext(episode, roleById(chosenRole), !pendingParent && soloRoleBriefing(episode.id, chosenRole), !pendingParent ? rolePaths[episode.id]?.reading : [], target); }
   else if (action === 'read-synopsis') { openSynopsis(episode.id, target); }
   else if (action === 'watch-tokki-recap') { bookEntry = 'recap'; render(); }
   else if (action === 'pick-book' || action === 'cancel-book') {
@@ -1205,7 +1212,7 @@ container.addEventListener('keydown', event => {
 container.addEventListener('cancel', event => {
   if (event.target.id === 'solo-role-dialog') {
     event.preventDefault();
-    event.target.querySelector('[data-action="pick-book"]').click();
+    event.target.querySelector(bookEntry === 'briefing' ? '[data-action="choose-role"]' : '[data-action="pick-book"]').click();
     return;
   }
   if (event.target !== container.querySelector('#room-create-dialog')) return;

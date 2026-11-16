@@ -1,3 +1,4 @@
+import { isEnsemble } from './ensemble-content.js';
 import { roleFrameFor } from './role-briefing-view.js';
 import { readingWritingVersion } from './class-writing-policy.js';
 import { roleWorks } from './role-experience-data.js';
@@ -102,8 +103,8 @@ export const dialogueRecordCurrent = record => {
 // Classes opened with the roster edition can start with three students and continue without one who left.
 // Protocol 7 keeps older tabs, which count every group as four, out of those rooms.
 export const rosterVersion = 'class-roster-v1';
-export const roomProtocol = room => room?.writingVersion === readingWritingVersion ? 8 : room?.rosterVersion ? 7 : room?.writingVersion ? 6 : dialogueDefinitions[room?.activityVersion]?.protocol || 4;
-export const acceptsDialogueProtocol = (room, protocol) => [4, 5, 6, 7, 8].includes(Number(protocol)) && (room.writingVersion !== readingWritingVersion || Number(protocol) >= 8) && (!room.writingVersion || Number(protocol) >= 6) && (!room.rosterVersion || Number(protocol) >= 7) && (!isDialogueActivity(room) || Number(protocol) >= (dialogueDefinitions[room.activityVersion]?.protocol || 4));
+export const roomProtocol = room => isEnsemble(room) ? 9 : room?.writingVersion === readingWritingVersion ? 8 : room?.rosterVersion ? 7 : room?.writingVersion ? 6 : dialogueDefinitions[room?.activityVersion]?.protocol || 4;
+export const acceptsDialogueProtocol = (room, protocol) => [4, 5, 6, 7, 8, 9].includes(Number(protocol)) && (!isEnsemble(room) || Number(protocol) >= 9) && (room.writingVersion !== readingWritingVersion || Number(protocol) >= 8) && (!room.writingVersion || Number(protocol) >= 6) && (!room.rosterVersion || Number(protocol) >= 7) && (!isDialogueActivity(room) || Number(protocol) >= (dialogueDefinitions[room.activityVersion]?.protocol || 4));
 const legacy = dialogueDefinitions[dialogueActivity];
 // Words stay on the device; the server replays only the canonical selected meanings.
 export function replayDialogue(actions, speechFor = () => undefined, definition = legacy) {

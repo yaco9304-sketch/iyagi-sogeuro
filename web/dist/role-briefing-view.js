@@ -71,9 +71,18 @@ const frames = {
 export function roleFrameFor(roleId) { return frames[roleId] ? { ...frames[roleId] } : null; }
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function roleBriefingMarkup(briefing) {
+export function roleBriefingFactsMarkup(briefing) {
   if (!briefing) return '';
   const frame = briefing.frame;
   if (!frame) return briefing.lines.map(line => `<p>${escape(line)}</p>`).join('');
-  return `<dl class="role-briefing-facts" data-role-briefing>${[['내가 아는 일',frame.known],['해 보고 싶은 일',frame.purpose],['걸리는 것',frame.constraint]].map(([label,text])=>`<div><dt>${label}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl><details class="role-briefing-context"><summary>아직 모르는 것과 앞뒤 상황</summary><p data-role-unknown>${escape(frame.unknown)}</p>${briefing.lines.map(line=>`<p>${escape(line)}</p>`).join('')}<p class="small-note">체험을 시작하는 처지를 정리한 안내예요. 다른 말이나 행동을 선택해도 괜찮아요.</p></details>`;
+  return `<dl class="role-briefing-facts" data-role-briefing>${[['내가 아는 일',frame.known],['해 보고 싶은 일',frame.purpose],['걸리는 것',frame.constraint]].map(([label,text])=>`<div><dt>${label}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>`;
+}
+
+export function roleBriefingContextMarkup(briefing) {
+  if (!briefing) return '';
+  return `${briefing.frame ? `<p data-role-unknown>${escape(briefing.frame.unknown)}</p>` : ''}${briefing.lines.map(line=>`<p>${escape(line)}</p>`).join('')}<p class="small-note">체험을 시작하는 처지를 정리한 안내예요. 다른 말이나 행동을 선택해도 괜찮아요.</p>`;
+}
+
+export function roleBriefingMarkup(briefing) {
+  return roleBriefingFactsMarkup(briefing) + (briefing?.frame ? `<details class="role-briefing-context"><summary>아직 모르는 것과 앞뒤 상황</summary>${roleBriefingContextMarkup(briefing)}</details>` : '');
 }

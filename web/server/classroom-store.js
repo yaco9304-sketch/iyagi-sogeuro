@@ -1,3 +1,5 @@
+import { isEnsemble, ensembleWorks, ensembleWritingVersion } from '../dist/ensemble-content.js';
+import { ensembleDigest, ensembleTeacherProgress } from './ensemble-flow.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
 import { readingWritingDefinition } from './class-reading-writing.js';
 import { writingVersion, writingRetentionMs, expiresAt } from './class-writing-store.js';
@@ -63,7 +65,7 @@ export function classroomInfo(store, code) {
 }
 export function classroomView(store, value) {
   return { ...(value.writingVersion ? {writingVersion:value.writingVersion,retentionUntil:value.retentionUntil,writingDeleted:Boolean(value.writingDeleted)} : {}), ...(value.rosterVersion ? { rosterVersion: value.rosterVersion } : {}), code: value.code, episode: value.episode, role: value.role, ...(value.activityVersion ? { activityVersion: value.activityVersion } : {}), closed: value.closed, version: value.version,
-    groups: childRooms(store, value).map(room => ({ number: room.group, phase: room.phase, stage: room.stage, paused: room.paused, pauseReason: room.pauseReason, canStart: ready(store, room), ...rosterSummary(store, room), ...(isReadingActivity(room) ? { canAdvance: canAdvanceReading(room), initialCount: room.readers ? activeRoster(room).filter(p => room.readers[p.id]?.choices.initial).length : 0 } : {}),
+    groups: childRooms(store, value).map(room => ({ number: room.group, phase: room.phase, stage: room.stage, paused: room.paused, pauseReason: room.pauseReason, ...(isEnsemble(room) ? {ensemble:ensembleTeacherProgress(room)} : {}), canStart: ready(store, room), ...rosterSummary(store, room), ...(isReadingActivity(room) ? { canAdvance: canAdvanceReading(room), initialCount: room.readers ? activeRoster(room).filter(p => room.readers[p.id]?.choices.initial).length : 0 } : {}),
       players: live(room).map(p => ({ id: p.id, nickname: p.nickname, ready: p.ready, connected: store.connected(p), facilitator: p.id === room.hostId, ...(room.rosterVersion && isExcluded(room, p.id) ? { excluded: true } : {}) })),
       ...(isDialogueActivity(room) ? { waiting: dialogueWaiting(room) } : {}),
       counts: isDialogueActivity(room) ? dialogueCounts(room) : Object.fromEntries(['discussed', 'read', 'compared', 'done'].map(key => [key, (room.roster.length ? activeRoster(room) : []).filter(p => room.acks[key][p.id]).length])) })) };
@@ -72,14 +74,15 @@ export function getClassroom(store, code, token) { const value = classroom(store
 export function createClassroom(store, input) {
   fields(input, ['episode', 'role', 'groups', 'requestId', 'activityVersion', 'teacherKey', 'writingVersion', 'rosterVersion']); requestId(input.requestId);
   need(input.rosterVersion === undefined || input.rosterVersion === rosterVersion, '모둠 인원 판본을 확인해 주세요.', 400);
+  need(!isEnsemble(input) || (input.rosterVersion === undefined && input.writingVersion === ensembleWritingVersion),'역할 분담 활동은 네 명·별도 글 수집 판본으로 열어요.',400);
   // Optional: a class opened without a key keeps working the old way, from the tab that opened it.
   need(input.teacherKey === undefined || validTeacherKey(input.teacherKey), '교사 복구 열쇠 형식을 확인해 주세요.', 400);
   const keyHash = input.teacherKey === undefined ? null : teacherKeyHash(input.teacherKey);
   const signed = keyHash ? { ...input, teacherKey: keyHash } : input;
-  need(input.writingVersion === undefined || ((input.writingVersion === writingVersion && dialogueDefinitionFor(input)) || (input.writingVersion === readingWritingVersion && readingWritingDefinition(input))), '글 수집 판본을 확인해 주세요.', 400);
+  need(input.writingVersion === undefined || (input.writingVersion === ensembleWritingVersion && isEnsemble(input) && ensembleWorks[input.episode]) || ((input.writingVersion === writingVersion && dialogueDefinitionFor(input)) || (input.writingVersion === readingWritingVersion && readingWritingDefinition(input))), '글 수집 판본을 확인해 주세요.', 400);
   const episode = episodes.find(e => e.id === input.episode);
   need(episode && roleFor(episode.id, input.role), '작품과 인물을 확인해 주세요.', 400);
-  need(input.activityVersion === undefined || Boolean(dialogueDefinitionFor(input)) || (input.activityVersion === readingActivity && input.episode === 'happy-prince-v1' && input.role === 'prince-swallow'), '이 작품과 인물의 읽기 판본을 확인해 주세요.', 400);
+  need(input.activityVersion === undefined || (isEnsemble(input) && ensembleWorks[input.episode]) || Boolean(dialogueDefinitionFor(input)) || (input.activityVersion === readingActivity && input.episode === 'happy-prince-v1' && input.role === 'prince-swallow'), '이 작품과 인물의 읽기 판본을 확인해 주세요.', 400);
   need(Number.isInteger(input.groups) && input.groups >= 1 && input.groups <= 10, '모둠 수는 1~10개로 정해 주세요.', 400);
   const previous = Object.values(store.classrooms).find(c => c.createKey === input.requestId && store.clock() < expiresAt(c, store.ttlMs));
   if (previous) { need(previous.createStamp === stamp(signed), '같은 요청으로 다른 수업을 만들 수 없어요.', 400); need(!previous.teacherRecovery, '이미 다른 화면에서 이어받은 수업이에요. 교사 복구 열쇠로 이어받아 주세요.', 409); return { token: previous.token, snapshot: classroomView(store, previous) }; }
@@ -94,6 +97,7 @@ export function createClassroom(store, input) {
     for (let i = 1; i <= input.groups; i++) {
       const roomCode = availableCode(draft);
       const room = newDiscussion(draft, { episode, code: roomCode, key: randomUUID() });
+      if (isEnsemble(input)) { room.activityVersion=input.activityVersion; room.contentDigest=ensembleDigest(input.episode); }
       if (input.activityVersion === readingActivity) { room.activityVersion = readingActivity; room.contentDigest = readingDigest; }
       if (dialogueDefinitionFor(input)) { room.activityVersion = input.activityVersion; room.contentDigest = dialogueDefinitionFor(input).digest; }
       if(input.writingVersion){room.writingVersion=input.writingVersion;room.retentionUntil=value.retentionUntil;}
@@ -125,13 +129,13 @@ export function classroomCommand(store, code, token, input) {
   need(!value.closed, '끝난 수업이에요.');
   if (rosterCommands.includes(input.type)) return rosterCommand(store, code, value, input, signature);
   if (['recover', 'remove', 'reading-advance'].includes(input.type)) need(Number.isInteger(input.group) && input.group >= 1 && input.group <= value.groups.length && (input.type === 'reading-advance' ? input.player === undefined : typeof input.player === 'string'), '모둠과 학생을 확인해 주세요.', 400);
-  else if ((isDialogueActivity(value) || value.rosterVersion) && ['pause', 'resume', 'close'].includes(input.type) && input.group !== undefined) need(Number.isInteger(input.group) && input.group >= 1 && input.group <= value.groups.length && input.player === undefined, '모둠을 확인해 주세요.', 400);
+  else if ((isEnsemble(value) || isDialogueActivity(value) || value.rosterVersion) && ['pause', 'resume', 'close'].includes(input.type) && input.group !== undefined) need(Number.isInteger(input.group) && input.group >= 1 && input.group <= value.groups.length && input.player === undefined, '모둠을 확인해 주세요.', 400);
   else need(input.group === undefined && input.player === undefined, '요청 형식을 확인해 주세요.', 400);
   return transaction(store, draft => {
     const next = draft.classrooms[code]; let recovery;
     for (const room of childRooms(draft, next)) {
       if (input.group && input.group !== room.group) continue;
-      if (!(isDialogueActivity(room) && input.type === 'close')) guardDiscussion(room);
+      if (!((isDialogueActivity(room) || isEnsemble(room)) && input.type === 'close')) guardDiscussion(room);
       if (input.type === 'close' && room.phase === 'closed') continue;
       // Finished means every active participant finished; an excluded student is neither waited for nor counted as done.
       if (input.type === 'close') { room.phase = 'closed'; room.paused = true; room.aborted = room.stage !== 'wrap' || (room.rosterVersion ? !everyActive(room, p => room.acks.done[p.id]) : Object.keys(room.acks.done).length !== groupSize); room.recoveries = {}; room.version++; continue; }

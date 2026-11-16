@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-16",
+  "author": "main GPT session; exact model ID not recorded by tool",
+  "runtime_ai": false,
+  "edition": "ensemble-v1",
+  "scope": "가상 선택 원고 및 보관 원문 기반 표시용 발췌·번역·요약. 기존 판본을 수정하지 않음.",
+  "reading_record": "docs/planning/역할분담-구현과-원고근거-2026-11-16.md",
+  "instruction": "6학년용 5작품 연결 사건과 역할 분담형 멀티 구현. 원작의 인물·정보·시점·물건·허락을 보존하며 가상 분기와 원작 읽기를 구별한다.",
+  "external_review": false,
+  "hashes": [
+    {
+      "path": "web/dist/ensemble-content.js",
+      "sha256": "e52c06a8d35d50042de118ab0fff1718760bcbefa61853b9e93100214cf95a5c"
+    },
+    {
+      "path": "web/dist/ensemble-extra-readings.js",
+      "sha256": "6de24569709d1d70c57a7c0e016ed5a07753854b2e2629cad487c57f239549de"
+    },
+    {
+      "path": "web/dist/ensemble-readings.js",
+      "sha256": "cdb3d6ef6d5d23ee39588e2190aa927ce95ea3519d3cbc6b7e35bc22ff9768be"
+    },
+    {
+      "path": "web/dist/ensemble-engine.js",
+      "sha256": "bbfc0f8a175b2d311153c5790809673de3b8acd3a2f41cc6ea3666c06c3645ac"
+    },
+    {
+      "path": "web/server/ensemble-flow.js",
+      "sha256": "5a44500c872b9833a727e3a86dc3fb0cdf9b810944b634b5535e389917a8bf9b"
+    },
+    {
+      "path": "evidence/literature/honggildong.txt",
+      "sha256": "daae70ccee76a32fa38cf5eed8a9933fb20fcf13a293a3ac9231aea74a15d4ff"
+    },
+    {
+      "path": "evidence/literature/phase37/happy-prince.txt",
+      "sha256": "1029a63f6a04312a637ae2a5bc48af18555db21c4c04c163261e6df93f9e0113"
+    },
+    {
+      "path": "evidence/literature/phase37/shirt.txt",
+      "sha256": "6f9305d398e645ae5b202ebf883ba619ba5b1a07f2ad8d7cb61fbbb61d5d46dd"
+    },
+    {
+      "path": "evidence/literature/phase37/emperor-wikisource.txt",
+      "sha256": "0220a1068d99c6bfa9c97ddb3dcbd5bb231c4bf72534b758dbeb47d3d67ee476"
+    },
+    {
+      "path": "web/dist/tokki-source.js",
+      "sha256": "1ae580202a1bc416445264de272219603632eedb988dd6c07fc79dab9c231aa0"
+    },
+    {
+      "path": "web/dist/tokki-experience-data-v5r2.js",
+      "sha256": "4e5fc7c59f7a98fe8418cba8d11cbb35d69caa3675bac2ed3d12cd5741966027"
+    }
+  ]
+}

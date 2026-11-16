@@ -1,3 +1,5 @@
+import { ensembleWritingVersion } from '../dist/ensemble-content.js';
+import { ensembleWritingRecords } from './ensemble-flow.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
 import { readingMark, thoughtChanges, discussionChanges } from '../dist/reading-support.js';
 import { readingWritingDefinition, normalizeReadingWriting, readingWritingText } from './class-reading-writing.js';
@@ -18,7 +20,7 @@ const words = (speeches, reflections) => JSON.stringify([speeches.map(v => [v.re
 const sameWords = (old, speeches, reflections) => words(old.speeches, old.reflections) === words(speeches, reflections);
 function lesson(store, code) {
  const c = store.classrooms[code]; need(c && store.clock() < expiresAt(c, store.ttlMs), '수업 기록을 찾을 수 없어요.', 404);
- need([writingVersion, readingWritingVersion].includes(c.writingVersion), '이 수업은 글을 서버에 모으지 않아요.', 409); return c;
+ need([writingVersion, readingWritingVersion, ensembleWritingVersion].includes(c.writingVersion), '이 수업은 글을 서버에 모으지 않아요.', 409); return c;
 }
 function student(store, code, token) {
  const room = store.room(code), player = store.auth(room, token), c = lesson(store, room.classroom);
@@ -106,7 +108,7 @@ function recordParticipation(store, c, r) {
 function teacher(store, code, token) { const c = lesson(store, code); need(token && token === c.token, '교사 수업 화면에서 다시 열어 주세요.', 401); return c; }
 export function getTeacherWriting(store, code, token) {
  const c = teacher(store, code, token);
- const records = Object.values(c.writings || {}).map(r => withFeedback(c, r));
+ const records = c.writingVersion === ensembleWritingVersion ? (c.writingDeleted ? [] : ensembleWritingRecords(store,c)) : Object.values(c.writings || {}).map(r => withFeedback(c, r));
  if (!c.rosterVersion) return { version: c.writingVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), records };
  return { version: c.writingVersion, rosterVersion: c.rosterVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), participation: groupParticipation(store, c), records: records.map(r => ({ ...r, participation: recordParticipation(store, c, r) || null })) };
 }
@@ -136,7 +138,9 @@ export function deleteTeacherWriting(store, code, token, input) {
  fields(input, ['requestId']); requestId(input.requestId); const c = teacher(store, code, token);
  need(c.closed, '수업을 마친 뒤 수집 글을 지울 수 있어요.');
  const next = { ...c, writings: {}, writingReceipts: {}, feedback: {}, feedbackReceipts: {}, writingDeleted: true };
- store.commitClassrooms(store.rooms, { ...store.classrooms, [code]: next }); return { deleted: true };
+ const rooms = c.writingVersion === ensembleWritingVersion ? structuredClone(store.rooms) : store.rooms;
+ if (c.writingVersion === ensembleWritingVersion) for (const id of c.groups) for (const world of rooms[id]?.worlds || []) { world.reflections = {}; for (const event of world.events) delete event.speech; }
+ store.commitClassrooms(rooms, { ...store.classrooms, [code]: next }); return { deleted: true };
 }
 
 // A readable copy for the teacher. Original passages come from the server's own edition data, never from
@@ -147,6 +151,16 @@ const indent = (text, pad = '   ') => String(text).split('\n').map(line => pad +
 export function teacherWritingText(store, code, token) {
  const c = teacher(store, code, token);
  if (c.writingVersion === readingWritingVersion) return readingWritingText(store, c, Object.values(c.writings || {}).map(r => withFeedback(c, r)), groupParticipation(store, c));
+ if (c.writingVersion === ensembleWritingVersion) {
+  const records = c.writingDeleted ? [] : ensembleWritingRecords(store, c);
+  const lines = [`${getEpisode(c.episode).title} · 역할 분담 활동`, `수업 코드 ${c.code}`, c.writingDeleted ? '서버 수집 글을 삭제했습니다.' : '학생이 전한 말과 제출한 감상입니다.'];
+  for (const r of records) {
+   lines.push('', `${r.group}모둠 ${r.pair}쌍 · ${r.nickname} · ${r.role}`);
+   for (const speech of r.speeches) lines.push(`[${speech.meaning}]`, speech.text);
+   for (const reflection of r.reflections) lines.push(`[${reflection.title}]`, reflection.text, '함께 읽은 원작 요약', reflection.source.text);
+  }
+  return {filename:`수업-${c.code}-학생글.txt`, text:lines.join('\n')+'\n'};
+ }
  const definition = dialogueDefinitionFor(store.rooms[c.groups[0]] || c), work = definition.work, episode = getEpisode(c.episode);
  const label = id => work.nodes[work.start].choices.find(x => x.id === id)?.label || '고르지 않음';
  const passage = id => { const reading = work.readings.find(r => (r.id || r.passage) === id); if (!reading) return null; const p = episode.passages.find(x => x.id === reading.passage) || {}; return { ...p, ...reading }; };

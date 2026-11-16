@@ -1,7 +1,7 @@
 import { roomProtocol } from './dialogue-activity.js';
 import { friendHostRecoveryVersion, newHostKey, normalizeHostKey } from './friend-host-key.js';
 // Protocols a saved session polls with. A room answers with its own protocol, which the session keeps.
-const knownProtocols = [5, 6, 7, 8];
+const knownProtocols = [5, 6, 7, 8, 9];
 const sessionKey = 'iyagi-room-v1', pendingKey = 'iyagi-room-pending-v1';
 const read = key => { try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; } };
 const validSession = value => value && /^\d{6}$/.test(value.code) && /^[a-f0-9]{64}$/.test(value.token);
@@ -38,8 +38,8 @@ export class RoomClient {
     if (previous && this.errorKind === 'command' && (previous.beat !== snapshot.beat || previous.round !== snapshot.round || previous.phase !== snapshot.phase || previous.attempt?.stage !== snapshot.attempt?.stage || previous.attempt?.actions.length !== snapshot.attempt?.actions.length)) { this.error = ''; this.errorKind = ''; }
     if (previous && this.errorKind === 'command' && previous.current?.dialogue?.revision !== snapshot.current?.dialogue?.revision) { this.error = ''; this.errorKind = ''; }
     // A dialogue choice whose answer was lost is confirmed by its own request id in a later snapshot.
-    const lost = this.pending?.kind === 'command' && !this.busy && ['first', 'final', 'dialogue-action'].includes(this.pending.body.type) ? this.pending.body.requestId : null, current = snapshot.current;
-    if (lost && current && (current.firstRequestId === lost || current.finalRequestId === lost || current.dialogue?.actions?.some(item => item.requestId === lost))) { this.pending = null; this.error = ''; this.errorKind = ''; this.remember(); }
+    const lost = this.pending?.kind === 'command' && !this.busy && ['first', 'final', 'dialogue-action', 'ensemble-action'].includes(this.pending.body.type) ? this.pending.body.requestId : null, current = snapshot.current;
+    if (lost && current && (current.events?.some(e=>e.requestId===lost) || current.reflection?.requestId===lost || current.firstRequestId === lost || current.finalRequestId === lost || current.dialogue?.actions?.some(item => item.requestId === lost))) { this.pending = null; this.error = ''; this.errorKind = ''; this.remember(); }
     const changed = JSON.stringify(this.snapshot) !== JSON.stringify(snapshot);
     if (snapshot.recoveryCode) { this.recoveryCode = snapshot.recoveryCode; delete snapshot.recoveryCode; }
     this.snapshot = snapshot; this.connected = true; this.unavailable = false;
@@ -65,7 +65,7 @@ export class RoomClient {
   async recover(code, recoveryCode, previous = null) {
     if (this.busy) return false;
     const existing = this.pending?.entry === 'student-recover' && this.pending.code === code && this.pending.body.recoveryCode === recoveryCode ? this.pending : null;
-    const pending = previous || existing || { kind: 'entry', entry: 'student-recover', code, body: { protocol: 8, requestId: crypto.randomUUID(), recoveryCode } };
+    const pending = previous || existing || { kind: 'entry', entry: 'student-recover', code, body: { protocol: 9, requestId: crypto.randomUUID(), recoveryCode } };
     const generation = this.generation;
     this.busy = true; this.error = ''; this.submitting = 'entry'; this.pending = pending; this.remember(); this.emit('busy');
     try {

@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {RoomStore} from '../server/room-store.js';
+import {createClassroom,joinClassroom,classroomCommand} from '../server/classroom-store.js';
+import {ensembleWorks,ensembleVersion,ensembleWritingVersion} from '../dist/ensemble-content.js';
+import {ensembleChoices,createEnsembleWorld,ensembleStep,ensembleNode} from '../dist/ensemble-engine.js';
+import {getTeacherWriting,deleteTeacherWriting,teacherWritingText} from '../server/class-writing-store.js';
+const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince-v1':'prince-statue','everlasting-shirt-v1':'shirt-changnam','emperor-clothes-v1':'emperor-minister'};
+function fixture(episode){
+ const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:ensembleVersion,writingVersion:ensembleWritingVersion,requestId:randomUUID()});
+ const students=Array.from({length:4},(_,i)=>joinClassroom(store,t.snapshot.code,{group:1,nickname:`학생${i+1}`,protocol:9,requestId:randomUUID()}));
+ const state=i=>store.get(students[i].snapshot.code,students[i].token,9);
+ const body=(i,action,extra={})=>{const s=state(i);return {type:'ensemble-action',action,ensembleRevision:s.current?.revision,protocol:9,activityVersion:s.activityVersion,instanceId:s.instanceId,contentDigest:s.contentDigest,version:s.version,round:s.round,beat:s.beat,configEpoch:s.configEpoch,requestId:randomUUID(),...extra};};
+ const cmd=(i,b)=>store.command(students[i].snapshot.code,students[i].token,clean(b));
+ students.forEach((_,i)=>cmd(i,body(i,undefined,{type:'ready',ready:true,action:undefined,ensembleRevision:undefined})));
+ classroomCommand(store,t.snapshot.code,t.token,{type:'start',requestId:randomUUID()});
+ return {store,t,students,state,body,cmd};
+}
+// Fields with undefined still count in direct store calls; use an HTTP-shaped request.
+function clean(o){return JSON.parse(JSON.stringify(o));}
+for(const episode of Object.keys(ensembleWorks))test(`${episode}: four students share two isolated worlds; reading, private reflection, export, deletion`,()=>{
+ const f=fixture(episode);
+ assert.equal(f.state(0).current.world,1);assert.equal(f.state(2).current.world,2);
+ for(let pair=0;pair<2;pair++){
+  let steps=0;
+  while(f.state(pair*2).current.node!=='end'){
+   assert(++steps<60);const turn=f.state(pair*2).current.actor, i=pair*2+turn, s=f.state(i);
+   const first=s.current.choices[0];assert(first);
+   const b=f.body(i,first.id,{speech:steps===1?'우리 쌍만 읽을 말':undefined});
+   const oldRevision=s.current.revision;
+   f.cmd(i,b);f.cmd(i,b);assert.equal(f.state(i).current.revision,oldRevision+1);
+   if(pair===0)assert.equal(f.state(2).current.revision,0);
+  }
+ }
+ for(let i=0;i<4;i++)f.cmd(i,f.body(i,'read-original'));
+ assert.equal(f.state(0).current.comparisons.length,2);
+ assert(!JSON.stringify(f.state(2).current.comparisons).includes('우리 쌍만 읽을 말'));
+ f.cmd(0,f.body(0,'reflect',{speech:'원작의 말을 근거로 한 내 생각',sourceScene:0}));
+ assert(!JSON.stringify(f.state(1)).includes('원작의 말을 근거로 한 내 생각'));
+ const writing=getTeacherWriting(f.store,f.t.snapshot.code,f.t.token);assert(writing.records.some(r=>r.reflections.some(v=>v.text.includes('내 생각'))));
+ assert(teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text.includes('원작의 말을 근거로 한 내 생각'));
+ const restored=new RoomStore({snapshot:{version:3,rooms:f.store.rooms,classrooms:f.store.classrooms},pauseOnRestore:false});
+ assert.equal(restored.get(f.students[0].snapshot.code,f.students[0].token,9).current.reflection.text,'원작의 말을 근거로 한 내 생각');
+ classroomCommand(f.store,f.t.snapshot.code,f.t.token,{type:'close',requestId:randomUUID()});
+ deleteTeacherWriting(f.store,f.t.snapshot.code,f.t.token,{requestId:randomUUID()});
+ assert.equal(getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.length,0);
+ assert(!JSON.stringify(f.store.rooms).includes('우리 쌍만 읽을 말'));assert(!teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text.includes('내 생각'));
+});
+test('Prince refusal does not deliver ruby; out-of-turn actions and stale revisions cannot act for partner',()=>{
+ const f=fixture('happy-prince-v1');
+ assert.throws(()=>f.cmd(1,f.body(1,'request')));
+ f.cmd(0,f.body(0,'request'));
+ const old=f.body(1,'accept');f.cmd(1,f.body(1,'decline'));
+ assert.throws(()=>f.cmd(1,old));
+ const w=f.store.room(f.students[0].snapshot.code).worlds[0];assert.equal(w.facts.rubyDelivered,undefined);assert.equal(w.node,'end');
+});
+test('private observation stays with swallow until an explicit report',()=>{
+ const f=fixture('happy-prince-v1');for(const [i,id] of [[0,'request'],[1,'accept'],[1,'deliver'],[1,'fan']])f.cmd(i,f.body(i,id));
+ assert(!f.state(0).current.events.some(e=>e.label.includes('바람')));
+ assert(f.state(1).current.events.some(e=>e.label.includes('바람')));
+ f.cmd(1,f.body(1,'report'));assert(f.state(0).current.events.some(e=>e.label.includes('잠들어')));
+});
+test('first-day disclosure changes the teacher next-day context',()=>{
+ let w=createEnsembleWorld('everlasting-shirt-v1',['a','b']);
+ for(const [actor,id] of [[1,'ask'],[0,'fire'],[0,'ask'],[1,'allow'],[0,'wait']])w=ensembleStep(w,actor,id);
+ assert.equal(w.facts.fireKnown,true);assert.equal(w.node,'tomorrow');
+});
+
+test('all reachable choices lead to a finite, valid world with scene evidence; every role acts',()=>{
+ for(const [id,work]of Object.entries(ensembleWorks)){
+  const seen=new Set(),nodes=new Set(),actors=new Set();
+  function walk(w,path=new Set()){
+   const key=JSON.stringify([w.node,w.facts]);assert(!path.has(key),`${id}: non-progressing cycle at ${w.node}`);
+   assert(w.revision<65,`${id}: excessive path`);if(seen.has(key))return;seen.add(key);
+   if(w.node==='end'){assert(w.facts.outcome);return;}
+   const n=ensembleNode(w);nodes.add(w.node);actors.add(n.actor);assert(work.scenes[n.scene].source);assert(ensembleChoices(w).length);
+   for(const c of ensembleChoices(w)){assert(!c.set.outcome||c.next==='end');walk(ensembleStep(w,n.actor,c.id),new Set([...path,key]));}
+  }
+  walk(createEnsembleWorld(id,['a','b']));assert.equal(nodes.size,Object.keys(work.nodes).length,`${id}: unreachable node`);assert.equal(actors.size,2);
+ }
+});
+
+test('classroom commands retain teacher authority; pause and restore preserve both pairs',()=>{
+ const f=fixture('everlasting-shirt-v1');
+ for(const type of ['start','pause','resume','reclaim-seat'])assert.throws(()=>f.cmd(0,f.body(0,undefined,{type,action:undefined,ensembleRevision:undefined})),e=>e.status===403);
+ const pause={type:'pause',requestId:randomUUID()};classroomCommand(f.store,f.t.snapshot.code,f.t.token,pause);
+ assert.throws(()=>f.cmd(1,f.body(1,'ask')));assert.equal(f.state(0).current.revision,0);
+ classroomCommand(f.store,f.t.snapshot.code,f.t.token,{type:'resume',requestId:randomUUID()});
+ f.cmd(1,f.body(1,'ask'));const before=f.state(0).current;
+ const restored=new RoomStore({snapshot:{version:3,rooms:f.store.rooms,classrooms:f.store.classrooms}});
+ const s=restored.get(f.students[0].snapshot.code,f.students[0].token,9);assert(s.paused);assert.deepEqual(s.current,before);
+});
+
+test('response lost on seat recovery can be retried once without rotating another token or losing the world',()=>{
+ const f=fixture('happy-prince-v1');f.cmd(0,f.body(0,'request'));
+ const r=f.store.rooms[f.students[1].snapshot.code],player=r.players[1];f.store.seen.delete(player.id);
+ const recover=classroomCommand(f.store,f.t.snapshot.code,f.t.token,{type:'recover',group:1,player:player.id,requestId:randomUUID()}).recovery;
+ const body={protocol:9,requestId:randomUUID(),recoveryCode:recover.code};
+ const one=f.store.join(recover.room,body),two=f.store.join(recover.room,body);assert.equal(one.token,two.token);assert.equal(two.snapshot.current.node,'ruby-answer');assert.equal(two.snapshot.current.seat,1);
+ assert.throws(()=>f.store.get(recover.room,f.students[1].token,9),e=>e.status===401);
+});
+
+test('read and reflection gate, changed duplicate bodies, and tampered saved worlds are rejected',()=>{
+ const f=fixture('palace-draft-v4');assert.throws(()=>f.cmd(0,f.body(0,'read-original')));assert.throws(()=>f.cmd(0,f.body(0,'reflect',{speech:'x',sourceScene:0})));
+ const b=f.body(0,'liver');f.cmd(0,b);assert.throws(()=>f.cmd(0,{...b,action:'stop'}));
+ const snapshot={version:3,rooms:structuredClone(f.store.rooms),classrooms:f.store.classrooms};snapshot.rooms[f.students[0].snapshot.code].worlds[0].facts.onLand=true;
+ assert.throws(()=>new RoomStore({snapshot}),e=>e.status===500);
+});
+
+
+test('a changed manuscript is held read-only and can still be closed by its teacher',()=>{
+ const f=fixture('happy-prince-v1'),room=f.store.rooms[f.students[0].snapshot.code];room.contentDigest='old-edition';
+ assert.equal(f.state(0).contentChanged,true);
+ assert.throws(()=>f.cmd(0,f.body(0,'request')));
+ classroomCommand(f.store,f.t.snapshot.code,f.t.token,{type:'close',requestId:randomUUID()});assert.equal(f.store.rooms[room.code].phase,'closed');
+});
