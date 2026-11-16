@@ -43,7 +43,7 @@ try {
  await p.locator('[data-action="next-comparison"]').click();
  assert.match(await p.locator('.attempt-column').first().innerText(),/아직 행동하지 않았어요/);
  await p.reload();assert.equal(await p.locator('[name="comparison-partner"]:checked').inputValue(),ids.third);
- await p.locator('[data-dialog="tools-dialog"]').click();await p.getByText('내 메모',{exact:true}).click();
+ await p.locator('[data-activity-tools]').click();await p.getByText('내 메모',{exact:true}).click();
  assert(await p.locator('#private-memo').isDisabled());assert.equal(await p.locator('#private-memo').inputValue(),'두 번째 메모');await p.keyboard.press('Escape');
  await choose(ids.first);
  await p.locator('.comparison-select summary').click();

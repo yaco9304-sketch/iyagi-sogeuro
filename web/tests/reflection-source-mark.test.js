@@ -1,9 +1,10 @@
+import {recordContentMarkup} from './render-record-content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CharacterExperience } from '../dist/character-experience.js';
 import { characterChoices, speakAsCharacter, characterResult } from '../dist/character-experience-engine.js';
 import { characterScript } from '../dist/character-script.js';
-import { validExperienceRecord, recordText, recordViewMarkup } from '../dist/experience-records.js';
+import { validExperienceRecord, recordText } from '../dist/experience-records.js';
 
 const roles = [['honggildong-v3', 'gildong'], ['everlasting-shirt-v1', 'shirt-changnam'], ['emperor-clothes-v1', 'emperor-minister'], ['happy-prince-v1', 'prince-swallow']];
 for (const [episode, role] of roles) {
@@ -38,7 +39,7 @@ for (const [episode, role] of roles) {
     assert(output.includes(`원작 대목 · ${restored.selectedReadingMark().text}`));
     assert(output.includes('생각이 달라졌어요'));
     assert(output.includes(`생각을 비교한 기준: 체험에서 ‘${ui.reflectionMeaning()}’를 고를 때 한 생각`));
-    assert(recordViewMarkup(record, { restorable: true }).includes(`‘${ui.reflectionMeaning()}’를 고를 때 한 생각`));
+    assert(recordContentMarkup(record, { restorable: true }).includes(`‘${ui.reflectionMeaning()}’를 고를 때 한 생각`));
     const legacy = structuredClone(record);
     legacy.snapshot.readings.forEach(reading => delete reading.thoughtBasis);
     assert(validExperienceRecord(legacy));

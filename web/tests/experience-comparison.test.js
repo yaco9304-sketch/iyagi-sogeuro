@@ -1,11 +1,14 @@
+import {perspectiveContentMarkup,recordContentMarkup} from './render-record-content.mjs';
+import {experienceFixture,classroomFixture} from './record-fixtures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { perspectivePartners, experienceComparisonIds, experienceComparisonHref, experienceComparisonMarkup, perspectiveComparisonEntry } from '../dist/experience-comparison.js';
+import { perspectivePartners, experienceComparisonIds, experienceComparisonHref } from '../dist/experience-comparison.js';
 import { tokkiWork } from '../dist/tokki-experience.js';
 import { characterWorkFor } from '../dist/character-experience-data.js';
 
-const record = (id, role, extra = {}) => ({
-  id, role, work: 'honggildong-v3', kind: 'character-experience', status: 'finished', updatedAt: 1000,
+const base=experienceFixture('honggildong-v3','gildong');
+const record = (id, role, extra = {}) => ({ ...structuredClone(extra.kind==='classroom-dialogue'?classroomFixture(base):base),
+  id, role, ui: {}, work: 'honggildong-v3', kind: 'character-experience', status: 'finished', updatedAt: 1000,
   snapshot: { workTitle: '홍길동전', roleName: role, title: '아버지와 마주한 밤', lines: [], ending: null,
     readings: [{ title: '달밤', label: '제작진 현대어 옮김', text: '옛 기록의 대목', response: '내 해석', marked: '원작 · 짚은 말' }] }, ...extra,
 });
@@ -24,7 +27,7 @@ test('only completed solo records of another role in the same work are eligible'
 test('malformed, deleted or unrelated requested partners do not silently select a replacement', () => {
   const current = record('a', 'gildong'), father = record('b', 'father');
   for (const id of ['deleted', 'other-work', 'same-role']) {
-    const markup = experienceComparisonMarkup([current, father, record('other-work', 'king', { work: 'tokki' }), record('same-role', 'gildong')], ['a', id]);
+    const markup = perspectiveContentMarkup([current, father, record('other-work', 'king', { work: 'tokki' }), record('same-role', 'gildong')], ['a', id]);
     assert.match(markup, /고른 기록을 함께 읽을 수 없어요/);
     assert.doesNotMatch(markup, /record-perspective-pair/);
   }
@@ -40,8 +43,8 @@ test('rabbit and palace roles compare across their actual work IDs without rewri
   const list = [rabbit, ...others, record('outside', 'father')], before = JSON.stringify(list);
   assert.deepEqual(perspectivePartners(rabbit, list).map(r => r.id), ['turtle', 'king', 'minister']);
   for (const other of others) assert(perspectivePartners(other, list).includes(rabbit));
-  const markup = experienceComparisonMarkup(list, ['rabbit', 'turtle']);
-  assert.match(markup, /가상 체험에서 표시한 말 · 나: 제 말을 들어 주세요/);
+  const markup = perspectiveContentMarkup(list, ['rabbit', 'turtle']);
+  assert.match(markup, /표시한 말 · 나: 제 말을 들어 주세요/);
   assert.match(markup, /그때 읽은 원작 대목 펼치기/);
   assert.equal(JSON.stringify(list), before);
 });
@@ -51,7 +54,7 @@ test('comparison preserves historical scene and source snapshots, is read-only a
   father.snapshot.title = '떠나는 날';
   father.snapshot.readings[0].response = '<img src=x onerror=alert(1)>\n내 글';
   const list = [current, father], before = JSON.stringify(list);
-  const markup = experienceComparisonMarkup(list, ['a', 'b'], r => r.id === 'a');
+  const markup = perspectiveContentMarkup(list, ['a', 'b'], r => r.id === 'a');
   assert.match(markup, /서로 다른 때의 이야기일 수 있어요/);
   assert.match(markup, /아버지와 마주한 밤/); assert.match(markup, /떠나는 날/);
   assert.match(markup, /이전 원고 · 당시 문장으로 읽어요/);
@@ -63,9 +66,9 @@ test('comparison preserves historical scene and source snapshots, is read-only a
 
 test('missing completed counterpart and empty thoughts are honest, not a forced replay task', () => {
   const current = record('a', 'gildong');
-  assert.match(experienceComparisonMarkup([current], ['a']), /다른 인물로 마친 기록이 아직 없어요/);
+  assert.match(perspectiveContentMarkup([current], ['a']), /다른 인물로 마친 기록이 아직 없어요/);
   const empty = record('b', 'father'); empty.snapshot.readings = [];
-  assert.match(experienceComparisonMarkup([current, empty], ['a', 'b']), /글이나 표시로 남긴 생각이 없어요/);
-  assert.equal(perspectiveComparisonEntry(record('c', 'father', { kind: 'classroom-dialogue' })), '');
-  assert.match(experienceComparisonMarkup([], ['deleted']), /함께 읽을 기록이 없어요/);
+  assert.match(perspectiveContentMarkup([current, empty], ['a', 'b']), /글이나 표시로 남긴 생각이 없어요/);
+  assert.doesNotMatch(recordContentMarkup(record('c', 'father', {kind:'classroom-dialogue'})), /record-perspective-entry/);
+  assert.match(perspectiveContentMarkup([], ['deleted']), /함께 읽을 기록이 없어요/);
 });

@@ -1,3 +1,4 @@
+import {recordContentMarkup} from './render-record-content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -7,7 +8,7 @@ import { putStudentWriting, getStudentWriting, getTeacherWriting, teacherWriting
 import { dialogueDefinitions, dialogueForRole, dialogueNextIds, replayDialogue } from '../dist/dialogue-activity.js';
 import { ClassroomDialogue } from '../dist/classroom-dialogue.js';
 import { readingMark } from '../dist/reading-support.js';
-import { validClassroomDialogueRecord, recordText, recordViewMarkup } from '../dist/experience-records.js';
+import { validClassroomDialogueRecord, recordText } from '../dist/experience-records.js';
 
 const definitions = Object.values(dialogueDefinitions).filter(d => d.roleLearning);
 const roles = ['rabbit', 'king', 'gildong', 'father', 'prince-statue', 'prince-swallow', 'shirt-changnam', 'shirt-teacher', 'emperor-minister', 'emperor-king'];
@@ -62,7 +63,7 @@ for(const d of definitions)test(`${d.role}: four individual judgments, optional 
   ui.annotations[id]={discussionReason:reason,discussionChange:'clearer',change:'same',mark:sourceMark(ui)};
   ui.annotationChanged(id);ui.persist();
   const held=ui.store.get(ui.recordId);assert(validClassroomDialogueRecord(held));assert(recordText(held).includes(reason));
-  assert(recordViewMarkup(held,{restorable:true}).includes('&lt;b&gt;내 글&lt;/b&gt;'));
+  assert(recordContentMarkup(held,{restorable:true}).includes('&lt;b&gt;내 글&lt;/b&gt;'));
   const restored=new ClassroomDialogue(room,storage);restored.sync();assert.equal(restored.annotations[id].discussionReason,reason);
   const draft=restored.writingBody(room.snapshot);assert.equal(draft.reflections[id].discussionReason,reason);
   assert.equal(getStudentWriting(f.store,room.snapshot.code,f.students[0].token).record,null,'draft never uploads');

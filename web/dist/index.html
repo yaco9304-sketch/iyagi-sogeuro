@@ -87,24 +87,7 @@
 
   <dialog id="settings-dialog" data-react-settings aria-labelledby="settings-title"></dialog>
 
-  <dialog id="tools-dialog" aria-labelledby="tools-title">
-    <div class="dialog-header"><h2 id="tools-title">활동 기록·도움</h2><button class="close-button" type="button" data-close aria-label="활동 기록·도움 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div class="dialog-body">
-      <p class="small-note" data-room-turn-notice role="status" hidden></p><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="activity" aria-pressed="true" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
-      <section class="tools-group" id="tools-activity" aria-labelledby="tools-activity-title">
-      <h3 id="tools-activity-title">내 활동</h3>
-      <details><summary>사건 기록</summary><div id="tool-history"></div><a class="text-button" href="#records" data-tool-link>시도별 기록 보기</a></details>
-      <details data-tool-memo><summary>내 메모</summary><label for="private-memo">이 기기에 남기는 짧은 생각</label><textarea id="private-memo" rows="4" maxlength="2000" placeholder="체험을 시작하면 메모할 수 있어요."></textarea><p class="small-note" id="memo-status">이 기기의 브라우저에만 보관해요. 자동 공유하지 않아요.</p></details>
-      </section>
-      <section class="tools-group tools-help" id="tools-help" aria-labelledby="tools-help-title" hidden>
-      <h3 id="tools-help-title">도움이 필요할 때</h3>
-      <details><summary>사용 방법</summary><ol><li>인물을 고르고 상황을 읽어요.</li><li>내가 할 말을 전하고, 상대의 반응을 읽어요.</li><li>원작과 내 체험을 비교하고, 내 생각을 남겨요.</li></ol></details>
-      <details><summary>연결이 끊겼을 때</summary><p>같은 탭에서 새로고침하면 하던 자리로 돌아와요. 돌아오지 못하면 선생님께 복구코드를 받아요.</p><a href="#class-recover" data-tool-link>복구코드 입력하기</a></details>
-      <details><summary>내 글은 어디에 남나요?</summary><p>수업에서 제출한 대사와 감상은 선생님이 읽어요. 역할을 나누는 수업의 대사는 같은 쌍의 상대에게도 보여요. 쓰는 중인 글과 혼자 하기 기록은 이 기기에 남아요.</p></details>
-      </section>
-    </div>
-    <form method="dialog" class="tools-footer"><button class="story-button primary" type="submit">닫고 계속하기</button></form>
-  </dialog>
+  <dialog id="tools-dialog" data-react-tools aria-labelledby="tools-title"></dialog>
 
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">
     <div class="dialog-header"><h2 id="privacy-title">개인정보처리방침</h2><button class="close-button" type="button" data-close aria-label="개인정보처리방침 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>

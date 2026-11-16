@@ -248,17 +248,6 @@ export function statusLabel(record, restorable) {
 }
 const statusNames = { active: '진행 중', retried: '다시 해 본 앞 시도', finished: '마침', incomplete: '미완료' };
 
-function transcript(snapshot) {
-  return snapshot.lines.length ? `<ol class="experience-transcript">${snapshot.lines.map(line => `<li data-line="${line.kind}">${line.label ? `<span class="palace-speaker">${escape(line.label)}</span>` : ''}${escape(line.text)}</li>`).join('')}</ol>` : '<p>아직 한 말이 없어요.</p>';
-}
-
-export function recordViewMarkup(record, { restorable, resumable = restorable, confirm, deleteFailed, childCount, perspectiveEntry = '' }) {
-  const s = record.snapshot;
-  const scope = childCount ? '이 시도 하나만' : '이 기록을';
-  const readings = s.readings.filter(r => r.response.trim() || r.marked || r.thoughtChange || r.discussionChange || r.discussionReason);
-  return `<article class="experience-record" data-record-id="${escape(record.id)}" data-record-script="${restorable ? 'same' : 'changed'}"><header class="chapter-header"><p class="chapter-eyebrow">읽기 전용 · ${escape(s.workTitle)}</p><h1 id="chapter-title" tabindex="-1">${escape(s.roleName)}의 체험 기록</h1><p class="chapter-intro">${escape(s.title)} · ${escape(statusLabel(record, restorable))}</p></header>${perspectiveEntry}${restorable ? '' : '<p class="small-note" data-record-script-note>이야기 원고가 바뀌어 당시 문장으로만 읽어요.</p>'}<section><h2>내가 한 말과 들은 대답 · 가상 체험</h2>${transcript(s)}${s.drafts?.length ? `<p class="small-note">아직 전하지 않고 쓰던 말</p>${s.drafts.map(value => `<p class="user-text">${escape(value)}</p>`).join('')}` : ''}${s.ending ? `<p>${escape(s.ending)}</p>` : ''}</section><section><h2>원작 대목과 내 생각</h2>${readings.length ? readings.map(r => `<details class="reading-record" open><summary>${escape(r.title)}</summary><p class="small-note">${escape(editorialText(r.label))}</p><blockquote>${escape(editorialText(r.text))}</blockquote>${r.marked ? `<p class="user-text">표시한 말 · ${escape(r.marked)}</p>` : ''}${r.thoughtChange ? `${r.thoughtBasis ? `<p>체험에서 ‘${escape(r.thoughtBasis)}’를 고를 때 한 생각은, 원작을 읽고 나니</p>` : ''}<p>원작을 읽고 · ${escape(r.thoughtChange)}</p>` : ''}${r.discussionChange ? `<p>토의 뒤 · ${escape(r.discussionChange)}</p>` : ''}${r.discussionReason ? `<p class="user-text">토의 뒤 판단한 까닭 · ${escape(r.discussionReason)}</p>` : ''}${r.response ? `<p class="user-text">내가 쓴 생각 · ${escape(r.response)}</p>` : ''}</details>`).join('') : '<p>글로 남긴 생각이 없어요.</p>'}</section><p class="small-note" data-shared-device-note>${sharedDeviceNote} ${closeKeepsNote}</p><div class="chapter-actions">${resumable && record.status === 'active' ? actionButton('resume', '이어 하기') : ''}${actionButton('download-text', '글 내려받기')}${actionButton('delete-ask', '이 기기에서 지우기', `aria-expanded="${Boolean(confirm || deleteFailed)}"`)}<button type="button" class="story-button secondary" data-action="records">기록 목록</button></div>${deleteFailed ? deleteFailedMarkup({ download: false }) : confirm ? confirmMarkup(childCount ? `${scope}(다시 해 본 뒤 시도 ${childCount}개는 남아요)` : scope) : ''}</article>`;
-}
-
 export function recordText(record) {
   const s = record.snapshot;
   const lines = [`${s.workTitle} · 인물 체험 기록`, `인물: ${s.roleName}`, `장면: ${s.title}`, `상태: ${statusNames[record.status]}`, '',
