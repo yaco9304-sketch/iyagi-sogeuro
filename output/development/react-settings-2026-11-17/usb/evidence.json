@@ -1,0 +1,181 @@
+{
+  "checks": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "rabbit",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "localFile": true,
+      "legacyExperience": true,
+      "actualAction": true,
+      "imageLoaded": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "minister",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "father",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "mother",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "role": "brother",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-mother",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-mayor",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-friend",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "embeddedReader": true
+    },
+    {
+      "route": "#group",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "#class",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "ensemble.html?class=123456",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "ensemble.html?teacher=1",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "teacher.html",
+      "serverNeededGuard": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

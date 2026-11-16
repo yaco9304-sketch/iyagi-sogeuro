@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "policy": "no-user-gesture-required",
+      "startupWithoutGesture": true,
+      "mouseParallaxRemoved": true,
+      "audio": {
+        "count": 1,
+        "paused": false,
+        "time": 0.866955,
+        "volume": 0.3,
+        "src": "http://127.0.0.1:64863/assets/music/helios.mp3",
+        "message": "음악이 켜져 있어요."
+      }
+    },
+    {
+      "manualOffRespected": true,
+      "classEntryStopsMusic": true,
+      "volumeAfterReload": 47
+    },
+    {
+      "videoStopsMusic": true
+    },
+    {
+      "resetStaysOff": true
+    },
+    {
+      "policy": "no-user-gesture-required",
+      "directClassEntrySilent": true
+    },
+    {
+      "policy": "document-user-activation-required",
+      "blockedBeforeGesture": true,
+      "syntheticClickIgnored": true,
+      "firstMouseClickPlays": true
+    },
+    {
+      "firstKeyboardGesturePlays": true,
+      "firstTouchPlays": true
+    },
+    {
+      "policy": "document-user-activation-required",
+      "directClassEntrySilent": true
+    }
+  ],
+  "errors": [],
+  "scope": "System Chrome, real audio currentTime and policy flags. No native Safari/iPad or physical listening claim."
+}

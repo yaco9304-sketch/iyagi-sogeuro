@@ -16648,7 +16648,7 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "React 실행 시범·의존성 설치·전환 후 회귀 검사·교육효과·성능 측정 미실시. Vite는 비교안이며 미채택. ego 스킬과 실행 도구는 기존 설치가 확인되어 재설치하지 않음.",
-      "application_status": "교사+5작품 연결 사건 React·TypeScript 구현·검증·운영 Ready; 책 선택/기존 체험/설정 전환 진행 중",
+      "application_status": "교사+5작품 연결 사건+공통 읽기/소리 설정 React·TypeScript 구현·자체 검증·운영 Ready; 책 선택/기존 체험/도구 전환 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json"
@@ -16673,6 +16673,16 @@
             "output/development/react-student-2026-11-17/verification.json"
           ],
           "limitations": "실제 패드/학생 연구·성능 측정 아님. 기존 인물 안내의 시점 어긋남은 후속으로 구별."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "Modern Web Guidance dialog 전문 저장본 재확인. TypeScript 및 타입 시스템 스킬 적용. React 문서 신규 열람을 주장하지 않음.",
+          "design_use": "native dialog·닫기·초점 복귀·미지원 light-dismiss 대안, React 공통 설정과 비동기 오디오 수명 분리",
+          "evidence_paths": [
+            "output/development/react-settings-2026-11-17/README.md",
+            "output/development/react-settings-2026-11-17/dialog-guide.md"
+          ],
+          "limitations": "실제 패드/학생/청취 연구·성능·외부 검수 아님. 기존 체험과 책 UI는 후속."
         }
       ],
       "implementation_history": [
@@ -16689,6 +16699,13 @@
           "validation": "output/development/react-student-2026-11-17/verification.json",
           "deployment": "output/development/react-student-2026-11-17/deployment.json",
           "limitations": "구형 체험·책 선택·설정 내부 전환은 남음. 자체 검증이며 외부 검수·실기기·효과 입증 아님."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "인덱스/5작품 연결 사건/왕자 세 밤 공통 설정 React·TypeScript 전환, 연결 사건의 기존 채택 BGM 제공, USB 공유 설정 classic bundle",
+          "validation": "output/development/react-settings-2026-11-17/verification.json",
+          "deployment": "output/development/react-settings-2026-11-17/deployment.json",
+          "limitations": "전체 전환 완료가 아님. 자체 검증/Chrome 에뮬레이션."
         }
       ]
     },

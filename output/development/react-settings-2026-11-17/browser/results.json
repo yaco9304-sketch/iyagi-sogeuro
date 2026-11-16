@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "id": "palace-draft-v4",
+      "correctWorkTrackActuallyPlaying": true,
+      "preferencesReload": true,
+      "storyStorageUnchanged": true,
+      "escapeFocus": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "honggildong-v3",
+      "correctWorkTrackActuallyPlaying": true,
+      "preferencesReload": true,
+      "storyStorageUnchanged": true,
+      "escapeFocus": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "correctWorkTrackActuallyPlaying": true,
+      "preferencesReload": true,
+      "storyStorageUnchanged": true,
+      "escapeFocus": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "correctWorkTrackActuallyPlaying": true,
+      "preferencesReload": true,
+      "storyStorageUnchanged": true,
+      "escapeFocus": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "correctWorkTrackActuallyPlaying": true,
+      "preferencesReload": true,
+      "storyStorageUnchanged": true,
+      "escapeFocus": true,
+      "duplicateIds": false
+    },
+    {
+      "path": "/",
+      "sharedSettingsAcrossThreePresenters": true,
+      "tabletAndLowLaptopAndPhone125": true,
+      "zeroVolumeAndReset": true
+    },
+    {
+      "path": "/ensemble.html?solo=happy-prince-v1&seat=1",
+      "sharedSettingsAcrossThreePresenters": true,
+      "tabletAndLowLaptopAndPhone125": true,
+      "zeroVolumeAndReset": true
+    },
+    {
+      "path": "/prince-three-nights/index.html",
+      "sharedSettingsAcrossThreePresenters": true,
+      "tabletAndLowLaptopAndPhone125": true,
+      "zeroVolumeAndReset": true
+    },
+    {
+      "mode": "missing",
+      "readingAndNavigationRemainAvailable": true,
+      "resetDuringAudioDelay": false
+    },
+    {
+      "mode": "delay-reset",
+      "readingAndNavigationRemainAvailable": true,
+      "resetDuringAudioDelay": true
+    },
+    {
+      "mode": "delay",
+      "readingAndNavigationRemainAvailable": true,
+      "resetDuringAudioDelay": false
+    },
+    {
+      "mode": "storage-denied",
+      "readingAndNavigationRemainAvailable": true,
+      "resetDuringAudioDelay": false
+    },
+    {
+      "groupAutoplayOff": true
+    },
+    {
+      "duplicateMountIdempotent": true,
+      "disposeRemountNoDuplicateNodesOrAutoPlayback": true
+    },
+    {
+      "threeNightsUsbNativeSettingsAndActualMusic": true
+    }
+  ],
+  "errors": [],
+  "scope": "Actual system Chrome playback, native dialogs, viewport/touch emulation; no physical tablet or listening study",
+  "passed": true
+}

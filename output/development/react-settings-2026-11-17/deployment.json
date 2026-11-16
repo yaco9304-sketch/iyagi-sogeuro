@@ -1,0 +1,18 @@
+{
+  "code_commit": "4633c3ef3ac02b6fe49e6b8a32cc2ec9b7c0a347",
+  "student": {
+    "id": "dpl_CmVbaVUKH1zj8QG27KT3s893y5aV",
+    "url": "https://iyagi-sogeuro-61zftzc12-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready",
+    "evidence": "inspect-student.log"
+  },
+  "teacher": {
+    "id": "dpl_9GTU37hm7DWK6BUHLhyzMv8AfRMQ",
+    "url": "https://iyagi-sogeuro-teacher-kp2pzrrx2-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready",
+    "evidence": "inspect-teacher.log"
+  },
+  "verification": "Vercel CLI inspect and production tsc/esbuild logs; no production URL fetched; existing push/production authorization"
+}
