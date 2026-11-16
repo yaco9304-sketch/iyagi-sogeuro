@@ -4,6 +4,7 @@
 .first-reading-stage h1 { font-size: clamp(1.6rem, 1rem + 2vw, 2.3rem); }
 .first-reading-passage { font-size: calc(1.2rem * var(--read-scale, 1)); line-height: 1.85; }
 .first-reading-passage blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
+.first-reading-passage .palace-speaker { display: block; margin-block-end: .25em; font-size: .85em; font-weight: 700; }
 .first-reading-passage h2 { font-size: 1.2em; }
 .first-reading-stage textarea { display: block; box-sizing: border-box; inline-size: 100%; min-block-size: 7rem; font: inherit; line-height: 1.7; resize: vertical; margin-block: .5rem 1rem; }
 .first-reading-stage .story-button { min-block-size: 48px; }

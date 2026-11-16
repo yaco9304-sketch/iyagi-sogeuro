@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { connectedEntriesV1 } from '../dist/connected-entry-data-v1.js';
+import { connectedEntry, newConnectedReading, validConnectedReading } from '../dist/connected-entry.js';
+import { createEnsembleWorld, ensembleNode, ensembleChoices, ensembleStep } from '../dist/ensemble-engine.js';
+import { editorialData } from '../dist/editorial-copy.js';
+import { firstReadingFor } from '../dist/first-reading.js';
+import { solo as parseSolo } from '../src/contracts/ensemble.ts';
+import { createEnsembleStore } from '../src/services/ensemble-store.ts';
+
+const values = new Map();
+Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) } });
+const read = key => JSON.parse(values.get(key));
+const keyFor = entry => `iyagi-ensemble-solo-v1:${entry.work}:seat${entry.seat}`;
+const open = entry => createEnsembleStore(`?solo=${entry.work}&seat=${entry.seat}`);
+const members = entry => entry.seat === 0 ? ['me', 'partner'] : ['partner', 'me'];
+
+test('published entry-v1 snapshots cannot silently change under existing notes', () => {
+  assert.equal(Object.keys(connectedEntriesV1).length, 10);
+  assert.equal(createHash('sha256').update(JSON.stringify(connectedEntriesV1)).digest('hex'), 'cbcf2aacbad010a49a2511cd91f2fcd8933321e7ab61cec003e7be8888bfcd63');
+  const copy = connectedEntry('happy-prince-v1', 'prince-swallow'); copy.config.pages[0].blocks[0].text = 'edited';
+  assert.notEqual(copy.config.pages[0].blocks[0].text, connectedEntry(copy.work, copy.role).config.pages[0].blocks[0].text);
+});
+
+for (const entry of Object.values(connectedEntriesV1)) {
+  test(`${entry.work}/${entry.role}: new start, note, full journey and exact restart archive`, async () => {
+    values.clear(); const store = open(entry), key = keyFor(entry);
+    assert.equal(store.getSnapshot().screen.kind, 'first-reading');
+    assert.deepEqual(store.getSnapshot().screen.config.pages, editorialData(entry.config.pages).map(page => ({ ...page, blocks: page.blocks.map(block => ({ ...block, speaker: block.speaker ?? null })) })));
+    assert.equal(read(key).firstReading, undefined);
+    assert.equal(read(key).world.node, entry.node);
+    store.firstNote('처음 읽고 쓴 내 생각');
+    for (let i = 0; i < entry.config.pages.length; i++) store.firstPage(1);
+    assert.equal(open(entry).getSnapshot().screen.reading.position, entry.config.pages.length);
+    store.begin();
+    for (let i = 0; i < 80 && store.getSnapshot().screen.kind !== 'ending'; i++) {
+      const s = store.getSnapshot().screen;
+      if (s.kind === 'role-change') store.confirmRole(s.roleKey, s.scene.view.role);
+      else { assert.equal(s.kind, 'turn'); if (s.scene.view.myTurn) { store.select(s.scene.view.choices[0].id); await store.submit(); } else await store.npc(); }
+    }
+    assert.equal(store.getSnapshot().screen.kind, 'ending');
+    assert.equal(store.getSnapshot().screen.firstThought, '처음 읽고 쓴 내 생각');
+    const previous = read(key); store.restart();
+    assert.deepEqual(read(`iyagi-ensemble-archive:${previous.id}`), previous);
+    assert.equal(store.getSnapshot().screen.kind, 'first-reading');
+    assert.equal(read(key).entryReading.note, '');
+    assert.notEqual(read(key).id, previous.id);
+  });
+
+  test(`${entry.work}/${entry.role}: old and mixed UI records retain their own excerpts and metadata`, () => {
+    values.clear(); const key = keyFor(entry), old = { id: 'old', world: createEnsembleWorld(entry.work, members(entry)), firstReading: { version: 'first-reading-v1', key: entry.config.key, position: 0, note: '旧版のメモ', entered: false, extra: { page: 'old-only' } }, future: { kept: true } };
+    values.set(key, JSON.stringify(old)); const store = open(entry);
+    assert.equal(store.getSnapshot().screen.legacyReading, true);
+    assert.deepEqual(store.getSnapshot().screen.config.pages.map(p => p.title), firstReadingFor(entry.work, entry.role).pages.map(p => p.title));
+    assert.deepEqual(read(key), old);
+    const mixed = { ...old, entryReading: { ...newConnectedReading(entry.work, entry.role), note: 'new note' } };
+    values.set(key, JSON.stringify(mixed)); const updated = open(entry); updated.firstNote('changed entry only');
+    assert.deepEqual(read(key).firstReading, old.firstReading);
+    assert.deepEqual(read(key).future, old.future);
+    const advanced = read(key); advanced.world = ensembleStep(advanced.world, ensembleNode(advanced.world).actor, ensembleChoices(advanced.world)[0].id);
+    values.set(key, JSON.stringify(advanced)); assert.notEqual(open(entry).getSnapshot().screen.kind, 'first-reading');
+    assert.deepEqual(read(key), advanced);
+  });
+
+  test(`${entry.work}/${entry.role}: invalid snapshot, work or seat cannot relabel a note`, () => {
+    const initial = newConnectedReading(entry.work, entry.role); assert(validConnectedReading(initial));
+    for (const bad of [{ ...initial, version: 'unknown' }, { ...initial, position: -1 }, { ...initial, position: 99 }, { ...initial, note: 'a'.repeat(1001) }, { ...initial, context: { ...initial.context, node: 'edited' } }]) assert.equal(validConnectedReading(bad), false);
+    assert.throws(() => parseSolo({ id: 'wrong-seat', world: createEnsembleWorld(entry.work, [...members(entry)].reverse()), entryReading: initial }));
+    values.clear(); const key = keyFor(entry), corrupted = { id: 'bad', world: createEnsembleWorld(entry.work, members(entry)), entryReading: { ...initial, context: {} } };
+    values.set(key, JSON.stringify(corrupted)); open(entry);
+    assert.deepEqual(read([...values.keys()].find(k => k.startsWith('iyagi-ensemble-incompatible:'))), corrupted);
+    values.clear(); const wrongSeat = { id: 'old-wrong-seat', world: createEnsembleWorld(entry.work, [...members(entry)].reverse()) };
+    values.set(key, JSON.stringify(wrongSeat)); open(entry);
+    assert.deepEqual(read([...values.keys()].find(k => k.startsWith('iyagi-ensemble-incompatible:'))), wrongSeat);
+    assert.equal(read(key).world.members.indexOf('me'), entry.seat);
+  });
+}

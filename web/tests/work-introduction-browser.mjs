@@ -5,6 +5,7 @@ import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { workIntroductions } from '../dist/work-introduction-data.js';
 import { rolePaths } from '../dist/role-paths.js';
+import { connectedEntry } from '../dist/connected-entry.js';
 import { soloRoleBriefing } from '../dist/solo-role-briefing.js';
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out); await mkdir(out, { recursive: true });
@@ -68,7 +69,7 @@ try {
         assert.equal(await page.locator('.role-picker').count(),0);
         assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-title');
         const briefing = await page.locator('.role-briefing-inline').innerText();
-        for (const line of soloRoleBriefing(id,role).lines) assert(briefing.includes(line));
+        for (const line of (connectedEntry(id,role)?.briefing ?? soloRoleBriefing(id,role)).lines) assert(briefing.includes(line));
         assert.equal(await page.locator('[data-action=role-context]').count(),0);
         await page.screenshot({path:`${out}/briefing-${id}-${role}-${viewport.width}.png`});
         await page.locator('[data-action=choose-role]').click();

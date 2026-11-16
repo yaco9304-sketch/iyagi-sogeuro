@@ -2,6 +2,7 @@ import { array, logical, numeric, object, text, workId } from './common.ts';
 import type { WorkId } from './common.js';
 import { validEnsembleWorld } from '../../dist/ensemble-engine.js';
 import { validFirstReading } from '../../dist/first-reading.js';
+import { validConnectedReading, connectedEntry } from '../../dist/connected-entry.js';
 
 export type Seat = 0 | 1;
 export function seat(value: unknown): Seat { if (value !== 0 && value !== 1) throw new Error('내 인물의 자리를 확인해 주세요.'); return value; }
@@ -29,13 +30,21 @@ export type World = ReturnType<typeof world>;
 export function firstReadingState(value: unknown) {
   if (!validFirstReading(value)) throw new Error('체험 전 읽기 기록을 확인해 주세요.');
   const s = object(value);
-  return { version: 'first-reading-v1', key: text(s.key), position: numeric(s.position), note: text(s.note), entered: logical(s.entered) } satisfies { version: 'first-reading-v1'; key: string; position: number; note: string; entered: boolean };
+  return { ...s, version: 'first-reading-v1', key: text(s.key), position: numeric(s.position), note: text(s.note), entered: logical(s.entered) } satisfies { version: 'first-reading-v1'; key: string; position: number; note: string; entered: boolean };
 }
 export type FirstReadingState = ReturnType<typeof firstReadingState>;
+export function connectedReadingState(value: unknown) {
+  if (!validConnectedReading(value)) throw new Error('처음 읽은 대목의 판본을 확인해 주세요.');
+  const s = object(value);
+  return { ...s, version: 'connected-reading-v1', key: text(s.key), position: numeric(s.position), note: text(s.note), entered: logical(s.entered) } satisfies { version: 'connected-reading-v1'; key: string; position: number; note: string; entered: boolean };
+}
+export type ConnectedReadingState = ReturnType<typeof connectedReadingState>;
 export function solo(value: unknown) {
   const s = object(value);
   if (!validEnsembleWorld(s.world)) throw new Error('이전 체험 기록의 판본을 확인해 주세요.');
-  return { ...s, id: text(s.id), world: world(s.world), ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }) };
+  const w = world(s.world), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
+  if (entry) { const [id, role] = entry.key.split('/'), context = connectedEntry(id, role); if (id !== w.episode || context?.seat !== w.members.indexOf('me')) throw new Error('처음 읽은 대목과 내 인물을 확인해 주세요.'); }
+  return { ...s, id: text(s.id), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
 }
 export type Solo = ReturnType<typeof solo>;
 export function current(value: unknown) {

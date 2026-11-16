@@ -18,7 +18,7 @@ try{
   for(const role of [rolePaths[work.id].main,...rolePaths[work.id].contrast]){
    const page=await fresh(base+'/#solo');await openSoloBook(page,work.id);await selectSoloRole(page,role);
    const name=work.roles.find(r=>r.id===role).name,connected=ensembleWorks[work.id].roles.includes(name);
-   if(connected){await page.locator('.short-experience > summary').click();await page.locator('[data-action=start-scene]').click();}
+   if(connected){await page.locator('.short-experience > summary').click();await page.locator('[data-action=show-scene-situation]').click();assert((await page.locator('#solo-role-dialog .chapter-eyebrow').innerText()).includes('한 장면'));await page.locator('[data-action=start-scene]').click();}
    else await page.locator('[data-action=start-solo]').click();
    await page.waitForFunction(()=>location.hash==='#tokki-experience'||location.hash.startsWith('#character-experience:'));
    await page.locator('[data-first-reading=next],[data-first-reading=start],[data-character=begin],[data-conversation=next],[data-palace=opening-next]').first().waitFor();

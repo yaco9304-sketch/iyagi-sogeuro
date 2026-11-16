@@ -2,6 +2,7 @@ import { ensembleWorks } from '../../dist/ensemble-content.js';
 import { episodes } from '../../dist/episode-registry.js';
 import { rolePaths, perspectiveReadings } from '../../dist/role-paths.js';
 import { soloRoleBriefing } from '../../dist/solo-role-briefing.js';
+import { connectedEntry } from '../../dist/connected-entry.js';
 import { roleActivityInfo } from '../../dist/role-activity-info.js';
 import { workIntroductions } from '../../dist/work-introduction-data.js';
 import { workReadingRoutes } from '../../dist/work-reading-route.js';
@@ -25,7 +26,7 @@ function book(value: unknown) {
     id, title: text(e.title), presentation: text(e.presentation), binding: text(object(bindings)[id]), art: text(object(entryArt)[id]),
     roles: array(e.roles, value => {
       const r = object(value), roleId = text(r.id), situation = object(roleActivityInfo(id, roleId)).situation;
-      return { id: roleId, name: text(r.name), connected: array(object(object(ensembleWorks)[id]).roles, text).includes(text(r.name)), situation: text(situation ?? r.situation), activity: roleId === main || contrast.includes(roleId), reading: reading.includes(roleId), briefing: briefing(editorialData(soloRoleBriefing(id, roleId))), passages: perspective(editorialData(perspectiveReadings(id, roleId))) };
+      return { id: roleId, name: text(r.name), connected: array(object(object(ensembleWorks)[id]).roles, text).includes(text(r.name)), situation: text(situation ?? r.situation), activity: roleId === main || contrast.includes(roleId), reading: reading.includes(roleId), briefing: briefing(editorialData(soloRoleBriefing(id, roleId))), connectedBriefing: briefing(editorialData(connectedEntry(id, roleId)?.briefing)), passages: perspective(editorialData(perspectiveReadings(id, roleId))) };
     }),
     intro: { title: text(intro.title), art: text(intro.art), scope: text(intro.scope), source: text(intro.source), parts: array(intro.parts, value => { const p = object(value); return { title: text(p.title), text: text(p.text) }; }) },
     route: { next: text(route.next), book: text(route.book), bookNote: text(route.bookNote), sourceNote: text(route.sourceNote), url: text(route.url), sourceLabel: text(route.sourceLabel) },
