@@ -5,7 +5,7 @@ body:not(.teacher-dashboard) .stage-head { align-items: start; padding-block: 4p
 body:not(.teacher-dashboard) .stage-head .eyebrow { font-size: .875rem; color: #5d6d63; margin-block: 0 8px; }
 body:not(.teacher-dashboard) .stage-head h1 { font-size: calc(clamp(1.75rem, 1.1rem + 1.4vw, 2.25rem) * var(--read-scale,1)); line-height: 1.45; margin: 0; }
 body:not(.teacher-dashboard) .stage-head .progress { padding-block-start: 8px; font-size: .875rem; line-height: 1.65; }
-body:not(.teacher-dashboard) .stage { grid-template-columns: 144px minmax(0,1fr); gap: 28px; align-items: start; }
+body:not(.teacher-dashboard) .stage:where(:not(.scene-stage)) { grid-template-columns: 144px minmax(0,1fr); gap: 28px; align-items: start; }
 body:not(.teacher-dashboard) .portrait { margin: 0; }
 body:not(.teacher-dashboard) .portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
 body:not(.teacher-dashboard) .portrait p { font-size: calc(1rem * var(--read-scale,1)); font-weight: 600; margin: 12px 0 0; }

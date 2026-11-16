@@ -14,3 +14,19 @@ a{color:inherit;text-underline-offset:7px}button,a,input,select,textarea{touch-a
 .received.received-mine .prose { font-size: 1.15rem; }
 .received details { font-size: .85rem; margin-block: 0; }
 .received details summary { padding-block: 4px; }
+
+/* Scene artwork sits beside the decision, in the same paper-and-ink layout for all works. */
+.stage.scene-stage{grid-template-columns:minmax(0,.42fr) minmax(0,1fr)}
+.scene-aside{min-inline-size:0;align-self:start}
+.scene-figure{margin:0;min-inline-size:0}
+.scene-open{display:block;position:relative;inline-size:100%;padding:0;border:0;background:transparent;aspect-ratio:13/8;min-block-size:0}
+.scene-open img{display:block;inline-size:100%;block-size:100%;object-fit:contain}
+.scene-open img[hidden]{display:none}
+.scene-figure figcaption{margin-block-start:.75rem;font-size:1rem}
+.scene-expand{position:absolute;inset:auto .5rem .5rem auto;background:var(--paper);color:var(--ink);padding:.1rem .45rem;border-radius:2px;font-size:1.2rem;line-height:1.3}
+.scene-image-fallback{padding:1rem;font-size:1rem}
+.scene-large{display:block;inline-size:100%;block-size:auto;max-block-size:65dvh;object-fit:contain}
+.ending-art{max-inline-size:30rem;margin-block-end:1.25rem}
+@media(min-width:1000px){.scene-stage .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-stage .actions label:last-child:nth-of-type(odd){grid-column:1/-1}}
+@media(max-width:999px), (orientation:portrait){.stage.scene-stage{grid-template-columns:1fr}.scene-aside{max-inline-size:28rem}.scene-open{max-block-size:15rem}.scene-aside .scene-figure{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:end}.scene-figure figcaption{margin-block:0}}
+@media(max-width:600px){.scene-aside{max-inline-size:none}.scene-aside .scene-figure{display:block}.scene-open{max-block-size:12rem}.scene-figure figcaption{margin-block-start:.5rem}}
