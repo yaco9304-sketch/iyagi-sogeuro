@@ -16607,7 +16607,8 @@
             "output/development/teacher-modal-frame-2026-11-16/verification.json",
             "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
           ],
-          "limitations": "Chrome 모의 검사, 실제 패드·화면 낭독기·학생 관찰 없음"
+          "limitations": "Chrome 모의 검사, 실제 패드·화면 낭독기·학생 관찰 없음",
+          "application_status": "d45aa3e 구현·31조건 로컬 검증·production Ready"
         }
       ]
     },

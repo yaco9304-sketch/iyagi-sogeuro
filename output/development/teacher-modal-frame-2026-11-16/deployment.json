@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-16",
+  "source_commit": "d45aa3e",
+  "id": "dpl_AtSpPFi439futE2qVgv9NWi3m285",
+  "url": "https://iyagi-sogeuro-poe5mivjw-yaco9304-1355s-projects.vercel.app",
+  "alias": "https://iyagi-sogeuro.vercel.app",
+  "state": "Ready",
+  "verification": "Vercel CLI inspect confirmed Ready and production alias. Browser proof is local, no production HTTP verification."
+}
