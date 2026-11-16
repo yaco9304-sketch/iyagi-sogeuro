@@ -1,0 +1,18 @@
+{
+  "tool": "modern-web-guidance",
+  "guides": [
+    "forms",
+    "accessibility"
+  ],
+  "scope": "full CLI retrieval,1005lines,read in three ranges",
+  "applied": [
+    "secondary evidence controls type=button",
+    "visible label and persistent hint linked with aria-describedby",
+    "native dialog; restore current opener by id after root replacement"
+  ],
+  "quotes": [
+    "DO explicitly set type=\"button\" on secondary or helper buttons",
+    "Manage focus correctly to and from updated content"
+  ],
+  "external_ui_review": false
+}

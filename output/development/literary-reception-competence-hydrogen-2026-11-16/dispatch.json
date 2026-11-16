@@ -1,0 +1,13 @@
+{
+  "runId": "run_c1b1623eaabb",
+  "taskId": "task_1aac44343122",
+  "dispatchId": "ctx_97433cbce403",
+  "followUpOf": "ctx_2a36520f7388",
+  "terminal": "term_f74c64d7ace90e1f3a58195878f72dc2",
+  "agent": "antigravity",
+  "requestedModel": "gemini-4-hydrogen-high",
+  "delivery": "reopened",
+  "stateAtReceipt": "ready",
+  "modelVerification": "Prior Hydrogen session resumed; worker must record actual model in its report.",
+  "scope": "Research only; literary reception competence and coherent learning flow"
+}

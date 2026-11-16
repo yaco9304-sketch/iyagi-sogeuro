@@ -1,0 +1,28 @@
+{
+  "scope": "Main functional verification; no external review, student outcomes or physical-device verification",
+  "unit": {
+    "tests": 735,
+    "passed": 735,
+    "failed": 0
+  },
+  "multiplayerWorks": 5,
+  "soloRoles": 10,
+  "egoChecks": 10,
+  "layouts": 40,
+  "legacyUpgradeChecks": 5,
+  "legacyReflectionLayouts": 4,
+  "media": {
+    "P06": "blocked-before-submit: Flow credit warning",
+    "P07": "not started",
+    "fallback": "two private swallow observations use role portraits"
+  },
+  "sha256": {
+    "web/dist/ensemble-content-v3.js": "70a844a447b157b4d4fecc62d88c3836b5b98c9f6fe210a87aecaad505731070",
+    "web/dist/ensemble-learning.js": "46ed2032468fa1d81a4d3428e03c5d7f85f1904f363e719423bbc7d7076ef697",
+    "web/dist/ensemble-learning-view.js": "71c7c33870843e351bf103339ed59ed6d5714a601e0b14519cc362284a9969da",
+    "web/dist/ensemble-literary-data.js": "68c8bf0f7818e1e22b0ca66e709fd0f074bbad22afe4ea135b362db1a7ebb1a9",
+    "web/dist/ensemble-ui.js": "0bc6fa01e1514f1bf32b60407d167a5e5fc701fca30177fa1993f1ff8d9282fb",
+    "web/server/ensemble-flow.js": "0e12cb6e89962303602ebd39054f9e741b4c15317a907427743b70a407d102d8",
+    "evidence/literature/ensemble-v3/branch-grounding.json": "b41c0d4de18b2ca7df62e79825de156cb6b2b8ecad987ab4fa6f871bdcb545fa"
+  }
+}

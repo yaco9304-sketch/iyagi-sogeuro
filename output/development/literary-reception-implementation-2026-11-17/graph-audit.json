@@ -1,0 +1,37 @@
+[
+  {
+    "episode": "palace-draft-v4",
+    "configuredNodes": 18,
+    "configuredChoices": 52,
+    "maxRouteTurns": 19,
+    "reachableNodes": 18
+  },
+  {
+    "episode": "honggildong-v3",
+    "configuredNodes": 18,
+    "configuredChoices": 55,
+    "maxRouteTurns": 16,
+    "reachableNodes": 18
+  },
+  {
+    "episode": "happy-prince-v1",
+    "configuredNodes": 36,
+    "configuredChoices": 84,
+    "maxRouteTurns": 34,
+    "reachableNodes": 36
+  },
+  {
+    "episode": "everlasting-shirt-v1",
+    "configuredNodes": 23,
+    "configuredChoices": 66,
+    "maxRouteTurns": 18,
+    "reachableNodes": 23
+  },
+  {
+    "episode": "emperor-clothes-v1",
+    "configuredNodes": 22,
+    "configuredChoices": 58,
+    "maxRouteTurns": 18,
+    "reachableNodes": 22
+  }
+]

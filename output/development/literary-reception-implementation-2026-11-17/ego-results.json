@@ -1,0 +1,116 @@
+{
+  "scope": "Ego Lite browser; viewport emulation, not physical devices or student observation",
+  "checks": [
+    {
+      "id": "palace-draft-v4",
+      "seat": 0,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "seat": 1,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "honggildong-v3",
+      "seat": 0,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "honggildong-v3",
+      "seat": 1,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "seat": 0,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "seat": 1,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "seat": 0,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "seat": 1,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "seat": 0,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "seat": 1,
+      "actualExchange": true,
+      "relatedSource": true,
+      "sourceMark": true,
+      "draftAfterRotationAndReload": true,
+      "scale200NoHorizontalOverflow": true,
+      "submittedAndRestored": true,
+      "duplicateIds": false
+    }
+  ],
+  "passed": true
+}

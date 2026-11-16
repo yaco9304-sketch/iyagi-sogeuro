@@ -1,0 +1,449 @@
+{
+  "schema_version": "2026-11-16-hydrogen",
+  "recorded_at": "2026-11-16",
+  "agent": "antigravity",
+  "model": "Gemini 4 Hydrogen (High)",
+  "model_id": "gemini-4-hydrogen-high",
+  "note": "신규 직접 열람 문헌(newly_accessed_records)과 기존 중앙 원장 참조(existing_central_records_referenced) 및 실패/차단 기록(failed_or_blocked_checks)을 엄격히 구분한다. 초록만 열람한 항목을 전문 열람으로 기재하지 않으며, 이론/관찰/실험/설계연구 유형을 명시한다.",
+  "newly_accessed_records": [
+    {
+      "id": "HC-NCTE-2019",
+      "citekey": "NCTE2019ActOfReading",
+      "authors": ["National Council of Teachers of English"],
+      "year": 2019,
+      "title": "The Act of Reading: Instructional Foundations and Policy Guidelines",
+      "bibliography": "National Council of Teachers of English (NCTE) Position Statement, December 5, 2019",
+      "url": "https://ncte.org/statement/the-act-of-reading/",
+      "doi": null,
+      "accessed_on": "2026-11-16",
+      "read_scope": "공식 HTML 본문 전체(Overview, Foundations for Effective Reading Instruction, Recommendations for Teaching Reading, Guidelines for Policymakers, Research Cited) 직접 열람.",
+      "evidence_type": "official-policy-statement",
+      "evidence_strength": "학회 공식 입장문(다수 선행연구 종합; 본 앱 직접 검증 아님)",
+      "design_use": "읽기를 사회문화적 의미 구성 활동으로 규정하되, '작가 의도 무관한 임의적 의미 창조'를 배격하고 '책임 있는 읽기(responsible readings)'와 토론·글쓰기·연극·예술 등 다원적 응답을 권고하는 틀로 활용.",
+      "limitations": "미국 영어과 학회 입장문이며 특정 디지털 역할체험 앱이나 한국 초등 6학년 수업의 효과를 검증한 실험 연구가 아님.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/access-log.md"
+      ]
+    },
+    {
+      "id": "HC-ROSENBLATT-1988",
+      "citekey": "Rosenblatt1988Transactional",
+      "authors": ["Louise M. Rosenblatt"],
+      "year": 1988,
+      "title": "Writing and Reading: The Transactional Theory",
+      "bibliography": "Technical Report No. 416, Center for the Study of Reading, University of Illinois at Urbana-Champaign (ERIC ED292062), pp. 1–20 (PDF)",
+      "url": "https://eric.ed.gov/?id=ED292062",
+      "pdf_url": "https://files.eric.ed.gov/fulltext/ED292062.pdf",
+      "doi": null,
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 PDF 20쪽 전편 직접 열람(본문 1–17쪽, 참고문헌, Figure 1 포함).",
+      "evidence_type": "theoretical-framework",
+      "evidence_strength": "이론 논문(퍼스 기호학·듀이 탐구론 기반 문학 소통 이론; 실험 검증 아님)",
+      "design_use": "Q1·Q2 핵심 근거. 심미적/원심적(aesthetic/efferent) 태도 연속선, 선택적 주의, 작가 의도 단일 정답주의와 극단적 해체주의 상대주의의 동시 거부(warranted assertibility와 해석 타당성의 공유 기준), '작가가 된 독자(reader-turned-writer)'와 이중 저자 읽기 개념 도출.",
+      "limitations": "1988년 이론 보고서로서 초등 6학년 디지털 매체 실험 데이터가 아니며, 구체적인 차시 배분이나 분기 규칙을 검증하지 않음.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ED292062_Rosenblatt1988.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ED292062_Rosenblatt1988.txt"
+      ]
+    },
+    {
+      "id": "HC-LANGER-1991",
+      "citekey": "Langer1991NewLook",
+      "authors": ["Judith A. Langer"],
+      "year": 1991,
+      "title": "A New Look at Literature Instruction",
+      "bibliography": "ERIC Digest, ERIC Clearinghouse on Reading and Communication Skills, Bloomington, IN (ERIC ED334595), pp. 1–5",
+      "url": "https://eric.ed.gov/?id=ED334595",
+      "pdf_url": "https://files.eric.ed.gov/fulltext/ED334595.pdf",
+      "doi": null,
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 PDF 5쪽 전편 직접 열람.",
+      "evidence_type": "theoretical-synthesis-digest",
+      "evidence_strength": "이론·선행연구 요약문(Digest; 원 실험 통계 수록 안 됨)",
+      "design_use": "Q1·Q3 핵심 근거. 비선형적 4가지 입장(envisionment 안으로 들어가기 / 안에서 움직이기 / 물러나 기존 지식 재고하기 / 밖으로 나와 경험 대상화하기)과 '가능성의 지평(horizon of possibilities)' 대 '준거점 유지(point of reference)' 대비를 통해 몰입과 거리두기의 순환 설계에 활용.",
+      "limitations": "5쪽 요약문이며 주로 중등 맥락(Langer 1990)에서 도출된 개념이므로 초등 6학년 적용 시 언어적 비계 검증이 별도로 필요함.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ED334595_Langer1991.pdf"
+      ]
+    },
+    {
+      "id": "HC-AUKERMAN-2016",
+      "citekey": "Aukerman2016SHEP",
+      "authors": ["Maren Aukerman", "Paolo C. Martin", "John Gargani", "Richard D. McCallum"],
+      "year": 2016,
+      "title": "A Randomized Control Trial of Shared Evaluation Pedagogy: The Near-Term and Long-Term Impact of Dialogically Organized Reading Instruction",
+      "bibliography": "L1-Educational Studies in Language and Literature, Vol. 16, No. 2, pp. 1–26",
+      "url": "https://l1research.org/article/view/79",
+      "pdf_url": "https://l1research.org/article/download/79/77",
+      "doi": "10.17239/L1ESLL-2016.16.02.02",
+      "accessed_on": "2026-11-16",
+      "read_scope": "오픈액세스 PDF 26쪽 중 서론(SHEP 3원리)·연구방법(5학년 n=63)·결과(Table 3)·논의·한계(1–19쪽) 및 참고문헌(19–26쪽) 직접 열람.",
+      "evidence_type": "experimental-rct",
+      "evidence_strength": "무작위 대조 실험(RCT; 초등 5학년 처치 n=22, 통제 n=41; 단기 독해 ES 0.76~0.94 SD, 1년 뒤 CAT/6 철자 유의·독해 0.15~0.18 비유의)",
+      "design_use": "Q1·Q5 근거. 교사가 정답 판정을 유보(Do not evaluate)하고 다의적 텍스트로 가설을 촉발(Instigate)하며 학생 생각에 반응(Probe by following)할 때, 비표준·반론 해석도 텍스트 증거 검증을 촉진함을 참고.",
+      "limitations": "미국 캘리포니아 도시 초등 5학년(라티노 79%, 영어학습자 86%, 해독은 가능하나 독해 저조 집단) 대상의 소집단 대면 중재 결과이며, 담화 녹음이 부재하고 디지털 앱이 아님.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/Aukerman2016_L1ESLL.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/Aukerman2016_L1ESLL.txt"
+      ]
+    },
+    {
+      "id": "HC-MAGIRIUS-2023",
+      "citekey": "Magirius2023InstructiveDialogues",
+      "authors": ["Marco Magirius", "Daniel Scherf", "Michael Steinmetz"],
+      "year": 2023,
+      "title": "Instructive Dialogues on Literary Texts. A Framework for Dialogic Teaching Promoting High-Level Comprehension in the Literature Classroom",
+      "bibliography": "L1-Educational Studies in Language and Literature, Vol. 23, No. 2, pp. 1–27",
+      "url": "https://l1research.org/article/view/584/441",
+      "pdf_url": "https://l1research.org/article/download/584/441",
+      "doi": "10.21248/l1esll.2023.23.2.584",
+      "accessed_on": "2026-11-16",
+      "read_scope": "오픈액세스 PDF 27쪽 중 서론·이론 틀·질문 가치 3기준·건설적 지원 5유형·논의(1–21쪽) 및 참고문헌 직접 열람.",
+      "evidence_type": "conceptual-framework-with-transcript-cases",
+      "evidence_strength": "이론·개념 프레임워크(선행 질적·양적 교실 담화 사례 11–15세 데이터 인용; 저자들이 대규모 효과 실험은 향후 과제로 명시)",
+      "design_use": "Q1·Q2·Q4 핵심 근거. 명료화 가치 있는 질문 3기준(논쟁성·텍스트 검증성·긴박성), 약한 명시성과 에코식 반증(falsification)을 통한 임의적 해석 억제, 서술자 초점화('who speaks of what') 주목 지원 설계에 활용.",
+      "limitations": "독일 11–15세 교실 대화 전사 기반 개념 모형이며, 저자들도 이 프레임워크 자체의 대규모 처치 효과는 아직 미검증임을 밝힘.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/Magirius2023_L1ESLL.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/Magirius2023_L1ESLL.txt"
+      ]
+    },
+    {
+      "id": "HC-CHISHOLM-2016",
+      "citekey": "Chisholm2016InterpretiveAuthority",
+      "authors": ["James S. Chisholm", "Adam J. Loretto"],
+      "year": 2016,
+      "title": "Tensioning Interpretive Authority During Dialogic Discussions of Literature",
+      "bibliography": "L1-Educational Studies in Language and Literature, Vol. 16, No. 2, pp. 1–32",
+      "url": "https://l1research.org/article/view/81/79",
+      "pdf_url": "https://l1research.org/article/download/81/79",
+      "doi": "10.17239/L1ESLL-2016.16.02.04",
+      "accessed_on": "2026-11-16",
+      "read_scope": "오픈액세스 PDF 32쪽 중 서론·문헌검토·바흐친 구심/원심력 틀·연구방법·발견(Period 2·3 담화 분석)·논의(1–30쪽) 직접 열람.",
+      "evidence_type": "qualitative-discourse-analysis",
+      "evidence_strength": "질적 미시 담화 연구(미국 고교 17–18세 2개 학급 45분 토론 분석)",
+      "design_use": "Q2·Q3 핵심 근거. 해석 권위가 구심력(표준·텍스트 수렴)과 원심력(관점 전복·일상어·이견)의 긴장 속에서 공동 구성되는 메커니즘과, Beowulf vs Grendel 대비로 영웅 동일시를 흔드는 토론 사례 참고.",
+      "limitations": "17–18세 고등학생 대상의 단일 교사 2차시 사례이므로 초등 6학년에 그대로 일반화할 수 없음.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/Chisholm2016_L1ESLL.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/Chisholm2016_L1ESLL.txt"
+      ]
+    },
+    {
+      "id": "HC-SOIFERMAN-2016",
+      "citekey": "Soiferman2016ReaderResponse",
+      "authors": ["L. Karen Soiferman", "Stanley B. Straw"],
+      "year": 2016,
+      "title": "Reader Response to Literature in Early, Middle, and Senior High Classrooms",
+      "bibliography": "University of Manitoba Working/Research Report (ERIC ED569175), pp. 1–43+",
+      "url": "https://eric.ed.gov/?id=ED569175",
+      "pdf_url": "https://files.eric.ed.gov/fulltext/ED569175.pdf",
+      "doi": null,
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 PDF 중 서론(전달/상호교류 모델·Beach 5범주)·방법(교사 42명 면담)·결과·결론·한계(1–43쪽) 직접 열람.",
+      "evidence_type": "qualitative-interview-study",
+      "evidence_strength": "질적 면담 연구(캐나다 K–12 교사 42명 자기보고; 실제 교실 관찰·학생 성취 측정 없음)",
+      "design_use": "Q1·Q3·Q5 반례/주의 근거. 교사 42명 중 41명이 교사 주도 주제·질문 중심의 전달/원심적(efferent) 지도에 머무르고, 심미적 활동이나 역할극을 쓰면서도 실제로는 미리 정한 답을 찾게 만드는 현장 한계 확인.",
+      "limitations": "교사 자기보고 면담 자료이며 실제 수업 녹화나 학생 산출물을 검증하지 않음.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ED569175.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ED569175.txt"
+      ]
+    },
+    {
+      "id": "HC-COOPER-2012",
+      "citekey": "Cooper2012CriticalLiteracy",
+      "authors": ["Karyn Cooper", "Robert E. White"],
+      "year": 2012,
+      "title": "The Recursive Process In and Of Critical Literacy: Action Research in an Urban Elementary School",
+      "bibliography": "Canadian Journal of Education, Vol. 35, No. 2, pp. 41–57 (ERIC EJ975275)",
+      "url": "https://eric.ed.gov/?id=EJ975275",
+      "pdf_url": "https://files.eric.ed.gov/fulltext/EJ975275.pdf",
+      "doi": null,
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 PDF 전편(41–57쪽) 직접 열람.",
+      "evidence_type": "qualitative-action-research",
+      "evidence_strength": "초등학교 실행연구(캐나다 K–5 공립초 3학년 교사·학생 초기 실행 사례; 양적 효과 비교 없음)",
+      "design_use": "Q1·Q3·Q4 근거. 초등 교실에서 '비판적 사고(critical thinking: 비교·질문·추론·역할극)'와 '비판적 문식성(critical literacy: 언어·권력·누구의 목소리·형평성 질문)'을 구분하고, 3학년 수준에서 사회적 질문을 여는 실제 접근 참고.",
+      "limitations": "단일 학교의 초기 실행연구 보고서이며 6학년 문학 앱 환경의 효과 수치를 제시하지 않음.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/EJ975275.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/EJ975275.txt"
+      ]
+    },
+    {
+      "id": "HC-PUGH-1988",
+      "citekey": "Pugh1988AppreciateLiterature",
+      "authors": ["Sharon L. Pugh"],
+      "year": 1988,
+      "title": "Teaching Children To Appreciate Literature. ERIC Digest Number 1",
+      "bibliography": "ERIC Clearinghouse on Reading and Communication Skills, Bloomington, IN (ERIC ED292108), pp. 1–6",
+      "url": "https://eric.ed.gov/?id=ED292108",
+      "pdf_url": "https://files.eric.ed.gov/fulltext/ED292108.pdf",
+      "doi": null,
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 PDF 6쪽 전편 직접 열람.",
+      "evidence_type": "literature-review-digest",
+      "evidence_strength": "아동문학 교수 개관(ERIC Digest; Bosma 6학년 옛이야기 비판적 비교 선행연구 인용 포함)",
+      "design_use": "Q1·Q4 근거. 독자 반응 접근(놀이·드라마·반응 저널·사회적 읽기)과 구조적 접근(장르 형식·전래동화 비교를 통한 비판적 사고, Bosma 6학년 사례)의 상보성 확인.",
+      "limitations": "1988년 요약문으로 2차 인용된 개별 연구의 원데이터는 직접 열람하지 않음.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ED292108.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ED292108.txt"
+      ]
+    },
+    {
+      "id": "HC-KIM-2023",
+      "citekey": "Kim2023CollectiveIntelligence",
+      "authors": ["김금내"],
+      "year": 2023,
+      "title": "집단 지성 형성 주체로서의 독자 역할과 문학교육적 함의",
+      "bibliography": "국어교육학연구, 제58집 제2호, pp. 5–41",
+      "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002973253",
+      "doi": "10.20880/kler.2023.58.2.5",
+      "accessed_on": "2026-11-16",
+      "read_scope": "KCI/KOAJ 오픈액세스 PDF 전편(5–41쪽) 직접 열람.",
+      "evidence_type": "qualitative-case-study-and-domestic-review",
+      "evidence_strength": "질적 사례 연구(성인 독서모임 '트레바리' 참여자 면담) + 국내 문학교육 독자론 선행연구 개관",
+      "design_use": "Q1·Q4·Q5 국내 문학교육 근거. 한국 문학교육에서 내포독자 중심 수용의 한계, 개인적 공감 읽기에서 집단적 '질문 생성(불확정 지점 주목)'과 '이견·재평가·공동창작·소통의 장 기획'으로 확장되는 독자 역할 참고.",
+      "limitations": "유료 성인 독서모임(트레바리) 사례이므로 자율성·문해력·사회적 맥락이 다른 초등 6학년 수업에 그대로 이식할 수 없음.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/KCI_ART002973253_Kim2023.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/KCI_ART002973253_Kim2023.txt"
+      ]
+    },
+    {
+      "id": "HC-LEE-CHOI-2025",
+      "citekey": "LeeChoi2025TransactionalCloseReading",
+      "authors": ["이현아", "최인자"],
+      "year": 2025,
+      "title": "인문 고전 리터러시 함양을 위한 상호교류적 자세히 읽기 수업 모형 개발",
+      "bibliography": "교양교육연구, 제19권 제1호, pp. 37–56",
+      "url": "https://j-kagedu.or.kr/upload/pdf/kjge-2025-19-1-37.pdf",
+      "doi": "10.46392/kjge.2025.19.1.37",
+      "accessed_on": "2026-11-16",
+      "read_scope": "오픈액세스 PDF 전편(37–56쪽) 직접 열람.",
+      "evidence_type": "design-and-development-research",
+      "evidence_strength": "설계·개발 연구(전문가 4인 타당화 + 1차 중학생 10명 단일집단 사전·사후 t검정 및 질적 분석 + 2차 136명; 통제집단 없는 단일집단)",
+      "design_use": "Q1·Q2 국내 문학수업 모형 근거. 텍스트 중심 자세히 읽기(어휘·반복·모순)와 상호교류적 체험·자기 성찰(객관화를 통한 자기 단점·타인 인식 변화) 통합 틀 참고.",
+      "limitations": "대상은 중학생이며 통제집단이 없고 1차 양적 검증 표본이 10명으로 작아 초등 6학년 디지털 앱 효과의 증거가 아님.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/KJGE_2025_TransactionalCloseReading.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/KJGE_2025_TransactionalCloseReading.txt"
+      ]
+    },
+    {
+      "id": "HC-KANG-2020",
+      "citekey": "Kang2020ClassicDiscussion",
+      "authors": ["강옥경"],
+      "year": 2020,
+      "title": "교양교육으로서 고전독서토론 방법 연구－일반성인을 중심으로",
+      "bibliography": "교양교육연구, 제14권 제3호, pp. 175–187",
+      "url": "https://j-kagedu.or.kr/upload/pdf/kjge-14-3-175.pdf",
+      "doi": "10.46392/kjge.2020.14.3.175",
+      "accessed_on": "2026-11-16",
+      "read_scope": "오픈액세스 PDF 중 초록·서론·2–3절(Shared Inquiry의 사실/해석/평가 질문 구분, 175–179쪽) 직접 열람. 4–5절 미정독.",
+      "evidence_type": "action-research-adult",
+      "evidence_strength": "성인 대상 액션리서치(부분 열람)",
+      "design_use": "국내 고전독서토론에서 사실적·해석적·평가적 질문 구분(Great Books Shared Inquiry)이 적용되는 맥락 확인.",
+      "limitations": "일반 성인 대상이며 4–5절은 정독하지 않음.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/KJGE_2020_ClassicDiscussion.pdf",
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/KJGE_2020_ClassicDiscussion.txt"
+      ]
+    },
+    {
+      "id": "HC-PARK-2025-ABS",
+      "citekey": "Park2025CriticalReading",
+      "authors": ["박주형"],
+      "year": 2025,
+      "title": "문학 소통 관점에서 비판적 읽기 교육의 방향에 대한 고찰 - 전문 독자의 시집 좌담 사례 분석을 중심으로 -",
+      "bibliography": "국어교육, 제190호, pp. 347–380",
+      "url": "https://kiss.kstudy.com/Detail/Ar?key=4192422",
+      "doi": "10.29401/KLE.190.10",
+      "accessed_on": "2026-11-16",
+      "read_scope": "KISS 공개 상세페이지의 서지·국영문 초록·목차만 열람. PDF 전문은 회원/유료 장벽으로 미열람.",
+      "evidence_type": "qualitative-case-study-abstract-only",
+      "evidence_strength": "초록 열람만(전문 독자 시집 좌담 분석; 세부 데이터 미확인)",
+      "design_use": "문학 소통에서 '이견(異見)' 형식의 비판적 읽기가 평가 요소·평가 기준의 유연한 조정 및 비판 성찰과 연결된다는 가설적 방향 참고.",
+      "limitations": "전문 미열람이며 대상이 성인 전문 독자의 시집 좌담이므로 초등 6학년 서사 텍스트 적용에는 추가 검증 필요.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/access-log.md"
+      ]
+    },
+    {
+      "id": "HC-LEWIS-2000-ABS",
+      "citekey": "Lewis2000LimitsIdentification",
+      "authors": ["Cynthia Lewis"],
+      "year": 2000,
+      "title": "Limits of Identification: The Personal, Pleasurable, and Critical in Reader Response",
+      "bibliography": "Journal of Literacy Research, Vol. 32, No. 2, pp. 253–266 (ERIC EJ648615)",
+      "url": "https://eric.ed.gov/?id=EJ648615",
+      "doi": "10.1080/10862960009548076",
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 서지·초록만 열람. SAGE 원문 URL은 HTTP 403 Forbidden으로 차단되어 전문 미열람.",
+      "evidence_type": "theoretical-opinion-paper-abstract-only",
+      "evidence_strength": "초록 열람만(이론 비평 논문)",
+      "design_use": "Q1·Q3 핵심 문제의식 참고: 개인적 동일시(identification)에 치우친 독자반응 적용의 한계와, 삶·문화가 다른 인물 앞에서 동일시가 제한될 때 오히려 자기 의식·텍스트 의식이 높아질 수 있다는 논지.",
+      "limitations": "전문 미열람이므로 논문 내 구체 사례와 세부 논증은 확인하지 못함.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ERIC_EJ648615_Lewis2000.html"
+      ]
+    },
+    {
+      "id": "HC-SIPE-2000-ABS",
+      "citekey": "Sipe2000LiteraryUnderstanding",
+      "authors": ["Lawrence R. Sipe"],
+      "year": 2000,
+      "title": "The Construction of Literary Understanding by First and Second Graders in Oral Response to Picture Storybook Read-Alouds",
+      "bibliography": "Reading Research Quarterly, Vol. 35, No. 2, pp. 252–275 (ERIC EJ607874)",
+      "url": "https://eric.ed.gov/?id=EJ607874",
+      "doi": "10.1598/RRQ.35.2.4",
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 서지·초록만 열람. OpenAlex 비공개로 전문 미열람.",
+      "evidence_type": "qualitative-observational-abstract-only",
+      "evidence_strength": "초록 열람만(초등 1–2학년 구술 반응 관찰 연구)",
+      "design_use": "초등 저학년도 다층적 문학 비평·이해 반응을 보인다는 배경 참고. 단, 세부 5범주 명칭을 원문 확인 없이 인용하지 않고 초록 확인 범위만 사용.",
+      "limitations": "전문 미열람 및 1–2학년 그림책 읽어주기 맥락.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ERIC_EJ607874_Sipe2000.html"
+      ]
+    },
+    {
+      "id": "HC-CHINN-2001-ABS",
+      "citekey": "Chinn2001PatternsDiscourse",
+      "authors": ["Clark A. Chinn", "Richard C. Anderson", "Martha A. Waggoner"],
+      "year": 2001,
+      "title": "Patterns of Discourse in Two Kinds of Literature Discussion",
+      "bibliography": "Reading Research Quarterly, Vol. 36, No. 4, pp. 378–411 (ERIC EJ634593)",
+      "url": "https://eric.ed.gov/?id=EJ634593",
+      "doi": "10.1598/RRQ.36.4.3",
+      "accessed_on": "2026-11-16",
+      "read_scope": "ERIC 공식 서지·초록만 열람. OpenAlex 비공개로 전문 미열람(critical-analytic stance 구분은 Magirius et al., 2023에서 인용된 범위로 구분 명시).",
+      "evidence_type": "empirical-discourse-study-abstract-only",
+      "evidence_strength": "초록 열람만(초등 4학년 협력적 추론 수업 담화 연구)",
+      "design_use": "초등 4학년 교사·학생이 담화 통제권을 학생에게 넘기는 협력적 추론(Collaborative Reasoning) 문학 토론을 구현할 수 있었음을 확인.",
+      "limitations": "전문 미열람이며 4학년 대상 대면 토론 연구.",
+      "application_status": "research-proposal-only; no product change",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/ERIC_EJ634593_Chinn2001.html"
+      ]
+    },
+    {
+      "id": "HC-CHOI-2003-BIB",
+      "citekey": "Choi2003EmotionalDistance",
+      "authors": ["최지현"],
+      "year": 2003,
+      "title": "감상의 정서적 거리: 교육과정변인이 문학감상에 미치는 영향",
+      "bibliography": "문학교육학, 제12호, pp. 41–68",
+      "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART000900130",
+      "doi": null,
+      "accessed_on": "2026-11-16",
+      "read_scope": "KCI 서지 메타데이터만 확인(해당 KCI 페이지에 초록·원문 미수록으로 내용 미열람).",
+      "evidence_type": "bibliographic-record-only",
+      "evidence_strength": "서지 확인만(내용 검증 근거로 사용 불가)",
+      "design_use": "국내 문학교육학계에서 '정서적 거리'를 다룬 선행 서지 존재 확인만 남김. 내용 주장에는 인용하지 않음.",
+      "limitations": "초록과 전문 모두 미열람.",
+      "application_status": "not-used-as-content-evidence",
+      "evidence_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/evidence/KCI_ART000900130_Choi2003.html"
+      ]
+    }
+  ],
+  "existing_central_records_referenced": [
+    {
+      "id": "LIT-SELECTION-ROSENBLATT-1982-20261109",
+      "original_accessed_on": "2026-11-09",
+      "original_read_scope": "Publisher bibliographic record and official ERIC abstract only; article full text not read.",
+      "note": "기존 중앙 기록. 본 조사 신규 열람은 Rosenblatt (1988) ED292062 20쪽 PDF로 별도 수행."
+    },
+    {
+      "id": "LIT-SELECTION-LANGER-1990-20261109",
+      "original_accessed_on": "2026-11-09",
+      "original_read_scope": "Official ERIC bibliographic record and abstract describing four recursive stances; article full text not read.",
+      "note": "기존 중앙 기록. 본 조사 신규 열람은 Langer (1991) ED334595 5쪽 PDF 전편으로 별도 수행."
+    },
+    {
+      "id": "LIT-SELECTION-MIALL-KUIKEN-1994-20261109",
+      "original_accessed_on": "2026-11-09",
+      "original_read_scope": "Author-hosted PDF abstract and introduction, printed pp.389–391 (PDF pages 1–3); methods/results full text not read.",
+      "note": "기존 중앙 기록. 전경화·낯설게 하기 개념의 선행 맥락 참조."
+    },
+    {
+      "id": "CURSOR-SEL-VIPOND-HUNT-1984",
+      "original_accessed_on": "2026-11-09",
+      "original_read_scope": "인쇄 pp.261–273(서사 표면·point-driven 이해·가설 미검증 명시).",
+      "note": "기존 중앙 기록."
+    },
+    {
+      "id": "CURSOR-SEL-KOOPMAN-HAKEMULDER-2015",
+      "original_accessed_on": "2026-11-09",
+      "original_read_scope": "초록 및 pp.92–103 발췌(공감·역할 취하기·성찰·낯설게 하기).",
+      "note": "기존 중앙 기록."
+    },
+    {
+      "id": "BRANCH-NCTE-2020-20261111",
+      "original_accessed_on": "2026-11-11",
+      "original_read_scope": "공식 HTML Reading Texts·Interrogating Texts·교사 권고 관련 절 직접 열람.",
+      "note": "기존 중앙 기록."
+    },
+    {
+      "id": "E1-MOE2022Korean-internal-analysis",
+      "original_accessed_on": "2026-11-15",
+      "original_read_scope": "output/development/curriculum-literary-reception-2026-11-15/report.md (PDF 9–12·17·44–46·65–73쪽 분석 기록).",
+      "note": "기존 메인 분석 기록 참조. 본 조사자가 교육과정 PDF를 새로 정독한 것이 아님."
+    }
+  ],
+  "failed_or_blocked_checks": [
+    {
+      "target": "Lewis (2000) SAGE 원문",
+      "url": "https://journals.sagepub.com/doi/10.1080/10862960009548076",
+      "error": "HTTP 403 Forbidden"
+    },
+    {
+      "target": "Fialho (2019) Transformative reading",
+      "url": "https://doi.org/10.1080/23311983.2019.1692532",
+      "error": "HTTP 403 Forbidden"
+    },
+    {
+      "target": "Aukerman (2013) Dialogic Pedagogy Journal",
+      "url": "https://dpj.pitt.edu/ojs/index.php/dpj/article/download/9/9",
+      "error": "OJS register/login redirect (user/register)"
+    },
+    {
+      "target": "Chambers (1993) Tell Me",
+      "url": "https://eric.ed.gov/?id=ED369064",
+      "error": "Read operation timed out on follow-up fetch; PDF not downloaded"
+    },
+    {
+      "target": "Langer (1989) Report Series 2.1",
+      "url": "https://eric.ed.gov/?id=ED315755",
+      "error": "Connection reset by peer (Errno 54)"
+    },
+    {
+      "target": "SNU 디지털 매체 소설 교육 자료",
+      "url": "https://hdl.handle.net/10371/127823",
+      "error": "HTTP 500 Internal Server Error"
+    },
+    {
+      "target": "OpenAlex 4번째 연속 질의",
+      "url": "https://api.openalex.org/works?...",
+      "error": "HTTP 429 Too Many Requests"
+    }
+  ]
+}

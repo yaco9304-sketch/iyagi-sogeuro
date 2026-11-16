@@ -1,0 +1,266 @@
+{
+  "method": "Unicode code points including spaces; node situation prose only, excludes choices, waiting text, endings, authored speech and separate source readings. Route selects the first available action at each turn.",
+  "editions": {
+    "ensemble-v1": [
+      {
+        "id": "palace-draft-v4",
+        "title": "토끼전",
+        "scenes": 3,
+        "nodes": 10,
+        "nodeCharacters": 423,
+        "firstRoute": [
+          {
+            "turns": 4,
+            "characters": 170
+          },
+          {
+            "turns": 3,
+            "characters": 136
+          }
+        ]
+      },
+      {
+        "id": "honggildong-v3",
+        "title": "홍길동전",
+        "scenes": 4,
+        "nodes": 9,
+        "nodeCharacters": 449,
+        "firstRoute": [
+          {
+            "turns": 6,
+            "characters": 292
+          },
+          {
+            "turns": 3,
+            "characters": 157
+          }
+        ]
+      },
+      {
+        "id": "happy-prince-v1",
+        "title": "행복한 왕자",
+        "scenes": 4,
+        "nodes": 20,
+        "nodeCharacters": 741,
+        "firstRoute": [
+          {
+            "turns": 4,
+            "characters": 205
+          },
+          {
+            "turns": 8,
+            "characters": 288
+          }
+        ]
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "title": "만년 샤쓰",
+        "scenes": 3,
+        "nodes": 8,
+        "nodeCharacters": 400,
+        "firstRoute": [
+          {
+            "turns": 4,
+            "characters": 195
+          },
+          {
+            "turns": 4,
+            "characters": 215
+          }
+        ]
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "title": "벌거벗은 임금님",
+        "scenes": 3,
+        "nodes": 9,
+        "nodeCharacters": 451,
+        "firstRoute": [
+          {
+            "turns": 3,
+            "characters": 172
+          },
+          {
+            "turns": 3,
+            "characters": 154
+          }
+        ]
+      }
+    ],
+    "ensemble-v2": [
+      {
+        "id": "palace-draft-v4",
+        "title": "토끼전",
+        "scenes": 3,
+        "nodes": 10,
+        "nodeCharacters": 1765,
+        "firstRoute": [
+          {
+            "turns": 4,
+            "characters": 704
+          },
+          {
+            "turns": 3,
+            "characters": 535
+          }
+        ]
+      },
+      {
+        "id": "honggildong-v3",
+        "title": "홍길동전",
+        "scenes": 4,
+        "nodes": 9,
+        "nodeCharacters": 1697,
+        "firstRoute": [
+          {
+            "turns": 6,
+            "characters": 1124
+          },
+          {
+            "turns": 3,
+            "characters": 573
+          }
+        ]
+      },
+      {
+        "id": "happy-prince-v1",
+        "title": "행복한 왕자",
+        "scenes": 4,
+        "nodes": 20,
+        "nodeCharacters": 3696,
+        "firstRoute": [
+          {
+            "turns": 4,
+            "characters": 761
+          },
+          {
+            "turns": 8,
+            "characters": 1474
+          }
+        ]
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "title": "만년 샤쓰",
+        "scenes": 3,
+        "nodes": 8,
+        "nodeCharacters": 1553,
+        "firstRoute": [
+          {
+            "turns": 4,
+            "characters": 766
+          },
+          {
+            "turns": 4,
+            "characters": 790
+          }
+        ]
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "title": "벌거벗은 임금님",
+        "scenes": 3,
+        "nodes": 9,
+        "nodeCharacters": 1728,
+        "firstRoute": [
+          {
+            "turns": 3,
+            "characters": 570
+          },
+          {
+            "turns": 3,
+            "characters": 576
+          }
+        ]
+      }
+    ],
+    "ensemble-v3": [
+      {
+        "id": "palace-draft-v4",
+        "title": "토끼전",
+        "scenes": 3,
+        "nodes": 18,
+        "nodeCharacters": 2743,
+        "firstRoute": [
+          {
+            "turns": 6,
+            "characters": 906
+          },
+          {
+            "turns": 5,
+            "characters": 786
+          }
+        ]
+      },
+      {
+        "id": "honggildong-v3",
+        "title": "홍길동전",
+        "scenes": 4,
+        "nodes": 18,
+        "nodeCharacters": 2693,
+        "firstRoute": [
+          {
+            "turns": 9,
+            "characters": 1337
+          },
+          {
+            "turns": 5,
+            "characters": 784
+          }
+        ]
+      },
+      {
+        "id": "happy-prince-v1",
+        "title": "행복한 왕자",
+        "scenes": 4,
+        "nodes": 36,
+        "nodeCharacters": 5368,
+        "firstRoute": [
+          {
+            "turns": 6,
+            "characters": 973
+          },
+          {
+            "turns": 11,
+            "characters": 1820
+          }
+        ]
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "title": "만년 샤쓰",
+        "scenes": 3,
+        "nodes": 23,
+        "nodeCharacters": 3192,
+        "firstRoute": [
+          {
+            "turns": 6,
+            "characters": 989
+          },
+          {
+            "turns": 6,
+            "characters": 998
+          }
+        ]
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "title": "벌거벗은 임금님",
+        "scenes": 3,
+        "nodes": 22,
+        "nodeCharacters": 3138,
+        "firstRoute": [
+          {
+            "turns": 5,
+            "characters": 790
+          },
+          {
+            "turns": 5,
+            "characters": 790
+          }
+        ]
+      }
+    ]
+  }
+}

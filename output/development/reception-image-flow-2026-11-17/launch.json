@@ -1,0 +1,10 @@
+{
+  "dispatchId": "ctx_b3d60aee2eaa",
+  "taskId": "task_45600b1f18e3",
+  "runId": "run_c1b1623eaabb",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "terminal": "term_f418d9cc-2c45-4867-87bb-d0af8c87b6ca",
+  "stateAtReceipt": "ready"
+}

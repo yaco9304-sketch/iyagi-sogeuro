@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "width": 1024,
+      "height": 768,
+      "panelHeight": 438.828125,
+      "footerBottom": 740,
+      "screenHeight": 768,
+      "documentWidth": 1024,
+      "screenWidth": 1024,
+      "modalEscapeReturnsFocus": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "panelHeight": 570.828125,
+      "footerBottom": 872,
+      "screenHeight": 900,
+      "documentWidth": 1440,
+      "screenWidth": 1440,
+      "modalEscapeReturnsFocus": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "panelHeight": 438.828125,
+      "footerBottom": 740,
+      "screenHeight": 768,
+      "documentWidth": 1366,
+      "screenWidth": 1366,
+      "modalEscapeReturnsFocus": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "panelHeight": 397.234375,
+      "footerBottom": 740,
+      "screenHeight": 844,
+      "documentWidth": 390,
+      "screenWidth": 390,
+      "modalEscapeReturnsFocus": true
+    }
+  ],
+  "errors": []
+}

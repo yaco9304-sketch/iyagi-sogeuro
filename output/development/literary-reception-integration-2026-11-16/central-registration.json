@@ -1,0 +1,164 @@
+{
+  "registered_on": "2026-11-17",
+  "source_sha256": "61eb8008b77401eb7d8a9f686ea7bb7b5c021ac480535a8f2d426e5630f8cc11",
+  "source_bib_sha256": "d45e60d29e3ed21c9e118698c0f3dd27510b72230507052a22b86450e2756ba5",
+  "records": [
+    {
+      "source_id": "CURR-2022-KOR",
+      "library_id": "E1",
+      "citekey": "MOE2022Korean",
+      "operation": "reuse",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "FREDERKING-2012",
+      "library_id": "LIT-RECEPTION-FREDERKING-2012-20261116",
+      "citekey": "frederking2012ll",
+      "operation": "add",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "WITTE-2012",
+      "library_id": "LIT-RECEPTION-WITTE-2012-20261116",
+      "citekey": "witte2012literary",
+      "operation": "add",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "DODOU-2026",
+      "library_id": "LIT-RECEPTION-DODOU-2026-20261116",
+      "citekey": "dodou2026opportunities",
+      "operation": "add",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "DERA-2024",
+      "library_id": "LIT-RECEPTION-DERA-2024-20261116",
+      "citekey": "dera2024student",
+      "operation": "add",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "VANDERPOL-2012",
+      "library_id": "LIT-RECEPTION-VANDERPOL-2012-20261116",
+      "citekey": "vanderpol2012reading",
+      "operation": "add",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "IORDANAKI-2021",
+      "library_id": "LIT-RECEPTION-IORDANAKI-2021-20261116",
+      "citekey": "iordanaki2021older",
+      "operation": "add",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "LEWIS-2010",
+      "library_id": "LIT-RECEPTION-LEWIS-2010-20261116",
+      "citekey": "lewis2010diss",
+      "operation": "add",
+      "read_level": "relevant_fulltext_sections"
+    },
+    {
+      "source_id": "LEWIS-2014",
+      "library_id": "LIT-RECEPTION-LEWIS-2014-20261116",
+      "citekey": "lewis2014cocharacters",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "WOO-2009",
+      "library_id": "LIT-RECEPTION-WOO-2009-20261116",
+      "citekey": "woo2009ability",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "YEOM-2009",
+      "library_id": "LIT-RECEPTION-YEOM-2009-20261116",
+      "citekey": "yeom2009knowledge",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "YOO-2014",
+      "library_id": "LIT-RECEPTION-YOO-2014-20261116",
+      "citekey": "yoo2014knowledge",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "KIMSW-2009",
+      "library_id": "LIT-RECEPTION-KIMSW-2009-20261116",
+      "citekey": "kimsw2009discussion",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "KIMSW-2011",
+      "library_id": "LIT-RECEPTION-KIMSW-2011-20261116",
+      "citekey": "kimsw2011literacy",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "SHIN-2009",
+      "library_id": "LIT-RECEPTION-SHIN-2009-20261116",
+      "citekey": "shin2009narrative",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "KIMNH-2009",
+      "library_id": "LIT-RECEPTION-KIMNH-2009-20261116",
+      "citekey": "kimnh2009reading",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "SEON-2020",
+      "library_id": "LIT-RECEPTION-SEON-2020-20261116",
+      "citekey": "seon2020narrative",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "CHOI-2009",
+      "library_id": "LIT-RECEPTION-CHOI-2009-20261116",
+      "citekey": "choi2009model",
+      "operation": "add",
+      "read_level": "metadata"
+    },
+    {
+      "source_id": "KIMJW-2009",
+      "library_id": "LIT-RECEPTION-KIMJW-2009-20261116",
+      "citekey": "kimjw2009eval",
+      "operation": "add",
+      "read_level": "metadata"
+    },
+    {
+      "source_id": "YEOMCG-2009",
+      "library_id": "LIT-RECEPTION-YEOMCG-2009-20261116",
+      "citekey": "yeomcg2009elem",
+      "operation": "add",
+      "read_level": "metadata"
+    },
+    {
+      "source_id": "HOLLAND-1994",
+      "library_id": "LIT-RECEPTION-HOLLAND-1994-20261116",
+      "citekey": "holland1994assessing",
+      "operation": "add",
+      "read_level": "abstract"
+    },
+    {
+      "source_id": "HODGSON-2017",
+      "library_id": "LIT-RECEPTION-HODGSON-2017-20261116",
+      "citekey": "hodgson2017work",
+      "operation": "add",
+      "read_level": "abstract"
+    }
+  ],
+  "evidence_files_exist": true,
+  "unique_library_ids_and_bib_keys": true,
+  "product_code_changed_by_registration": false
+}

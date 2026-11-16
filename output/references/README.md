@@ -1,5 +1,9 @@
 # 논문·레퍼런스 기록
 
+2026-11-17 [5작품 문학 수용 연결 구현](../development/literary-reception-implementation-2026-11-17/README.md): 정정된 Hydrogen 조사와 기존 교육과정·원작 대조를 재사용했다. 실제 행동·응답→관련 원작→표현 표시·감상을 기존 마무리에 연결하고, 구판 해시·공개 범위·교사 제출을 검증했다. 논문 신규 전편 정독·학생 효과 검증은 아니다. library.json의 LITERARY-RECEPTION-CONNECTION-20261117과 원작 분기 근거 참조. Flow 추가 그림2개는 미완료다.
+
+2026-11-17 [AGY Hydrogen 문학 소통·문학 수용 능력 조사 수신과 메인 판단](../development/literary-reception-integration-2026-11-16/decision.md): 원조사자의 저자·제목·쪽수 정정본을 수신하고 수용 능력 조사 22건을 중앙 등록했다(신규21건·기존 교육과정 E1 재사용1건). [중앙 대응표](../development/literary-reception-integration-2026-11-16/central-registration.json). 인물의 처지 이해·표현과 원작 근거·다른 해석 대조·생각의 유지/수정을 기존 흐름에 연결하는 방향을 검토했다. 분량 축소·전체 줄거리 숨김 제안은 미채택이다. 조사자의 열람 범위와 메인의 부분 대조, 설계 가설과 학생 효과 검증을 구별한다. 새 판본 전체의 문학적 타당성이나 제품 구현 완료 판정은 아니다.
+
 2026-11-16 [이야기 확장·역할 분담형 멀티 상세 설계](../../docs/planning/이야기확장-역할분담멀티-상세설계-2026-11-16.md): Agency PDF1쪽, UT Austin Role on the Wall 공식 활동 안내, 오영민·이향근(2017) KCI 서지·초록을 직접 재열람했다. 기존 중앙 ID 3건에 추가 이력을 기록했다. [원전 대조·열람 범위](../development/story-expansion-design-2026-11-16/source-reading.md). 설계 초안이며 신규 기능 구현·학생 효과 검증·외부 검수 결과가 아니다.
 
 2026-11-16 [AGY Hydrogen 역할 안내 UX 조사](../development/role-briefing-ux-hydrogen-2026-11-16/report.md)와 [메인 적용·검증](../development/role-briefing-improvement-2026-11-16/README.md): 공식 웹 실행·스토어 캡처·논문 초록·UX 문서를 구분해 중앙 등록. 메인은 보고서를 검토했으며 외부 사례를 재실행하거나 논문 전문을 새로 읽은 것으로 기록하지 않는다. 학생 효과 미검증.

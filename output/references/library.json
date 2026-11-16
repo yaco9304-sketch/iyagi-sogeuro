@@ -481,6 +481,20 @@
             "docs/planning/대상학년-선정검토-2026-11-12.md"
           ],
           "limitations": "6학년 추천은 제공 지도서 활동과의 설계 적합성 판단. 학생 수행 비교 연구 아님."
+        },
+        {
+          "accessed_on": "2026-11-16",
+          "read_by": "Antigravity Gemini 4 Hydrogen High",
+          "read_level": "relevant_fulltext_sections",
+          "read_scope": "로컬 추출 원문 정독: PDF p.10-12, 17(인쇄 p.11), 33-34(인쇄 p.27-28, 3~4학년군), 44-46(인쇄 p.38-40, 5~6학년군), 69(인쇄 p.63), 73(인쇄 p.67)",
+          "design_use": "5~6학년군 '문학 수용⋅생산 능력', '주체적인 문학 수용 능력'([6국05-04]), 작가·독자 맥락 추가, 책 한 권 읽기(p.69), 과정 누적 평가(p.73) 기준 확인",
+          "limitations": "성취기준·해설 수준이며 디지털 상호작용 적정 글자 수·분기 수나 단일 공식 하위 점수표는 제시하지 않음",
+          "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#CURR-2022-KOR",
+          "evidence_paths": [
+            "output/development/curriculum-literary-reception-2026-11-15/source.txt",
+            "output/development/curriculum-literary-reception-2026-11-15/source-manifest.json"
+          ],
+          "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
         }
       ],
       "decision_history": [
@@ -12512,6 +12526,17 @@
             "web/dist/ensemble-ui.js"
           ]
         }
+      ],
+      "subsequent_reads": [
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "modern-web-guidance forms·accessibility 가이드 전체1005행을 CLI retrieve 후3구간으로 전부 열람했다. 브라우저 실사용·학생 효과와 구별한다.",
+          "design_use": "근거 표시 버튼의 명시적 type=button, 작성 도움말 aria-describedby, native dialog와 닫기 후 초점 복귀.",
+          "evidence_paths": [
+            "output/development/literary-reception-implementation-2026-11-17/technical-guidance.json"
+          ],
+          "limitations": "기술 가이드와 기능 검증이며 교육효과 근거가 아니다."
+        }
       ]
     },
     {
@@ -16808,6 +16833,741 @@
         "docs/planning/선택결과-장면이미지-설계-2026-11-16.md",
         "output/development/ensemble-scene-art-2026-11-16/README.md"
       ]
+    },
+    {
+      "id": "LIT-RECEPTION-FREDERKING-2012-20261116",
+      "category": "paper",
+      "citekey": "frederking2012ll",
+      "authors": [
+        "Frederking, Volker",
+        "Henschel, Sofie",
+        "Meier, Christel",
+        "Roick, Thorsten",
+        "Stanat, Petra",
+        "Dickhäuser, Oliver"
+      ],
+      "year": 2012,
+      "title": "Beyond functional aspects of reading literacy: Theoretical structure and empirical validity of literary literacy",
+      "journal": "L1-Educational Studies in Language and Literature",
+      "volume": "12",
+      "issue": null,
+      "pages": "1--24",
+      "doi": "10.17239/L1ESLL-2012.01.02",
+      "urls": [
+        "https://doi.org/10.17239/L1ESLL-2012.01.02"
+      ],
+      "bibliography": "Frederking, V., Henschel, S., Meier, C., Roick, T., Stanat, P., & Dickhäuser, O. (2012). Beyond functional aspects of reading literacy: Theoretical structure and empirical validity of literary literacy. L1-Educational Studies in Language and Literature, 12, 1-24.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "relevant_fulltext_sections",
+      "read_scope": "원문 PDF 정독 (첫쪽 서지, 초록, 이론 p.2-9, 결과·SEM·논의 p.14-22)",
+      "study_design": "대규모 실증·구인타당도 연구 (독일 9학년 N=1300, SEM N=1179/1327)",
+      "design_use": "일반 독해력(FRL)과 문학 문해력(LL, r=.64) 구별, 의미론적(SLL)·개인문체적(ILL) 차원, Eco(1990/1992) intentio operis 반증 기준 참조",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "독일 중등 9학년 지필 문항 검증이며 초등 6학년 디지털 활동에 직접 일반화 불가; 정서·공감 영역을 의도적으로 배제했음을 한계로 밝힘(p.21)",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Frederking2012_L1ESLL.pdf",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Frederking2012_L1ESLL.txt"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#FREDERKING-2012",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-WITTE-2012-20261116",
+      "category": "paper",
+      "citekey": "witte2012literary",
+      "authors": [
+        "Witte, Theo",
+        "Rijlaarsdam, Gert",
+        "Schram, Dick"
+      ],
+      "year": 2012,
+      "title": "An empirically grounded theory of literary development. Teachers' pedagogical content knowledge on literary development in upper secondary education",
+      "journal": "L1-Educational Studies in Language and Literature",
+      "volume": "12",
+      "issue": null,
+      "pages": "1--33",
+      "doi": "10.17239/L1ESLL-2012.01.01",
+      "urls": [
+        "https://doi.org/10.17239/L1ESLL-2012.01.01"
+      ],
+      "bibliography": "Witte, Th., Rijlaarsdam, G., & Schram, D. (2012). An empirically grounded theory of literary development. Teachers' pedagogical content knowledge on literary development in upper secondary education. L1-Educational Studies in Language and Literature, 12, 1-33.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "relevant_fulltext_sections",
+      "read_scope": "원문 PDF 발췌 정독 (첫쪽 서지, 이론·Coenen 정의 lines 1-240, Table 4 lines 568-650, Table 6·수준 1-3 lines 850-1035, 결론·논의 lines 1110-1210)",
+      "study_design": "교사 PCK 기반 근거이론·발달 모형 연구",
+      "design_use": "Coenen(1992) 정의('문학과 함께, 문학에 대해 소통하기'), 14개 지표(시간 투자·일반/문학 지식·어휘·문장·문체·행동·시간순서·서사선·시점/신뢰성·다층 의미·인물/관계), 경직된 Lexile식 적용 경계 및 휴리스틱 원칙",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "네덜란드 후기 중등 10~12학년 장편소설·소수 교사 패널 PCK 기반이므로 초등 6학년 단편·발췌 디지털 활동에 6수준 척도를 그대로 이식할 수 없음",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Witte2012_L1ESLL.pdf",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Witte2012_L1ESLL.txt"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#WITTE-2012",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-DODOU-2026-20261116",
+      "category": "paper",
+      "citekey": "dodou2026opportunities",
+      "authors": [
+        "Dodou, Katherina",
+        "Brevik, Lisbeth M.",
+        "Blikstad-Balas, Marte"
+      ],
+      "year": 2026,
+      "title": "Opportunities to develop literary competences: A decade of creative response approaches in L1 and L2 in lower secondary schools in Norway",
+      "journal": "L1-Educational Studies in Language and Literature",
+      "volume": "26",
+      "issue": null,
+      "pages": "1--29",
+      "doi": "10.21248/l1esll.2026.26.1.951",
+      "urls": [
+        "https://doi.org/10.21248/l1esll.2026.26.1.951"
+      ],
+      "bibliography": "Dodou, K., Brevik, L. M., & Blikstad-Balas, M. (2026). Opportunities to develop literary competences: A decade of creative response approaches in L1 and L2 in lower secondary schools in Norway. L1-Educational Studies in Language and Literature, 26, 1-29.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "relevant_fulltext_sections",
+      "read_scope": "원문 PDF 정독 (첫쪽 서지 재확인, p.2-8 이론틀·Diehr & Surkamp 2015 모형, p.18-24 노르웨이 301차시 결과·논의)",
+      "study_design": "교실 수업 영상 관찰 실증 연구 (73개 학급 301차시, 문학 수업 141차시)",
+      "design_use": "Diehr & Surkamp(2015) 비위계적 3차원 역량(동기·태도, 미적·인지, 언어·담화), 창의적 반응 활동이 절차 안내와 텍스트 근거 기반 분석적 성찰 없이 단순 칭찬에 머물면 본문 이해가 가려지고 부가·휴식 활동(add-on/repose)에 그칠 수 있음을 확인",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "노르웨이 중학교(lower secondary) L1/L2 수업 관찰 데이터로 한국 초6 디지털 웹앱의 직접 효과 검증이 아님",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Dodou2026_L1ESLL.pdf",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Dodou2026_L1ESLL.txt"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#DODOU-2026",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-DERA-2024-20261116",
+      "category": "paper",
+      "citekey": "dera2024student",
+      "authors": [
+        "Dera, Jeroen"
+      ],
+      "year": 2024,
+      "title": "“She doesn’t consider it to be real literature”: Student conceptions of the term ‘literature’ and the notion of literary competence",
+      "journal": "L1-Educational Studies in Language and Literature",
+      "volume": "24",
+      "issue": null,
+      "pages": "1--25",
+      "doi": "10.21248/l1esll.2024.24.1.611",
+      "urls": [
+        "https://doi.org/10.21248/l1esll.2024.24.1.611"
+      ],
+      "bibliography": "Dera, J. (2024). “She doesn’t consider it to be real literature”: Student conceptions of the term ‘literature’ and the notion of literary competence. L1-Educational Studies in Language and Literature, 24, 1-25.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "relevant_fulltext_sections",
+      "read_scope": "원문 PDF 정독 (첫쪽 서지 재확인, lines 1-240 문학능력 모델 비교, lines 805-965 Table 4·결론)",
+      "study_design": "이론 비판 및 소규모 교실 질적·수업 연구 (10학년)",
+      "design_use": "Culler·Blau·Alter & Ratheiser(2019: 공감적·미적·문화담화·해석적 역량)·Witte 비교, 학생이 서사학 용어 적용 가능성만으로 문학성을 기계적 판별하는 현상과 분류 역량(taxonomic competence) 논의",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "네덜란드 10학년 소규모 표본이며 '문학이란 무엇인가' 정의 과제 중심이므로 초등 6학년에 직접 이식 시 발달적 조정이 필요",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Dera2024_L1ESLL.pdf",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Dera2024_L1ESLL.txt"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#DERA-2024",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-VANDERPOL-2012-20261116",
+      "category": "paper",
+      "citekey": "vanderpol2012reading",
+      "authors": [
+        "van der Pol, Coosje"
+      ],
+      "year": 2012,
+      "title": "Reading Picturebooks as Literature: Four-to-Six-Year-Old Children and the Development of Literary Competence",
+      "journal": "Children's Literature in Education",
+      "volume": "43",
+      "issue": null,
+      "pages": "93--106",
+      "doi": "10.1007/s10583-011-9149-9",
+      "urls": [
+        "https://doi.org/10.1007/s10583-011-9149-9"
+      ],
+      "bibliography": "van der Pol, C. (2012). Reading Picturebooks as Literature: Four-to-Six-Year-Old Children and the Development of Literary Competence. Children's Literature in Education, 43, 93-106.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "relevant_fulltext_sections",
+      "read_scope": "원문 PDF 발췌 정독 (첫쪽 서지, lines 75-290 Sipe·Culler·문학적 대화 안내·인물, lines 494-585 결론)",
+      "study_design": "교육 설계 실험(design experiment) 및 상위 18학급 RCT 요약 보고",
+      "design_use": "Sipe(2000)의 5범주·3충동(해석·개인화·미적)과 Culler 문학능력 결합, 전문 용어 주입 없이 '독자와 인물 사이의 의도적 정보 분배(누가 무엇을 아는가)'와 아이러니를 일상 말로 묻는 대화 안내 원리",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "대상 연령이 4~6세 유아·그림책이므로 초등 6학년 문자 서사 디지털 체험에 적용할 때는 인지 수준·비계 방식을 조정해야 함",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/vanDerPol2012.pdf",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/vanDerPol2012.txt"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#VANDERPOL-2012",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-IORDANAKI-2021-20261116",
+      "category": "paper",
+      "citekey": "iordanaki2021older",
+      "authors": [
+        "Iordanaki, Lina"
+      ],
+      "year": 2021,
+      "title": "Older Children's Responses to Wordless Picturebooks: Making Connections",
+      "journal": "Children's Literature in Education",
+      "volume": "52",
+      "issue": null,
+      "pages": "493--510",
+      "doi": "10.1007/s10583-020-09424-7",
+      "urls": [
+        "https://doi.org/10.1007/s10583-020-09424-7"
+      ],
+      "bibliography": "Iordanaki, L. (2021). Older Children's Responses to Wordless Picturebooks: Making Connections. Children's Literature in Education, 52, 493-510.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "relevant_fulltext_sections",
+      "read_scope": "원문 PDF 발췌 정독 (첫쪽 서지, lines 57-155 서론·Iser/Rosenblatt, lines 200-290 일반지식, lines 520-725 결과·결론)",
+      "study_design": "다중 사례 질적 연구 (만 11세 초등 마지막 학년 16명, 4인 4모둠, 교사 미개입)",
+      "design_use": "11세(한국 초5~6 연령) 4인 모둠이 어른 개입 없이 동료를 통해 못 보던 단서를 포착하는 가능성과, 개입이 없을 때 성별 고정관념 재생산·피상적 연상·동료 개인 이야기 배제('completely irrelevant')가 나타난 사례를 근거로 교사/설계 비계의 필요성을 검토",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "그리스·영국 유창 독자 16명 대상 글 없는 그림책 읽기 사례로 문자 서사·디지털 수업에 인과적으로 일반화할 수 없음",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Iordanaki2020.pdf",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Iordanaki2020.txt"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#IORDANAKI-2021",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-LEWIS-2010-20261116",
+      "category": "dissertation",
+      "citekey": "lewis2010diss",
+      "authors": [
+        "Lewis, Mark A."
+      ],
+      "year": 2010,
+      "title": "Reading Immigration Stories: Emotion and Literary Imagination in School-Based Book Clubs",
+      "journal": null,
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": null,
+      "urls": [
+        "https://scholar.colorado.edu/downloads/3b591885p"
+      ],
+      "bibliography": "Lewis, M. A. (2010). Reading Immigration Stories: Emotion and Literary Imagination in School-Based Book Clubs. PhD dissertation, University of Colorado at Boulder. (168 pp.)",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "relevant_fulltext_sections",
+      "read_scope": "박사논문 원문 발췌 정독 (표지·인준·초록, lines 745-835 co-characters/co-authors, lines 5180-5275 문학능력 3대 전통·한계 p.148-150)",
+      "study_design": "질적 교실 민속지학·사례연구 (미국 6학년 북클럽)",
+      "design_use": "문학능력을 비평·책무성(표준화 시험) 전통만이 아니라 정서·상상·도덕 전통과 통합해야 함을 보이며, 관심 없는 주제에서 6학년 학생이 보인 침묵/저참여 한계 확인",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "특정 사회정의 지향 교사 맥락과 이민 주제 북클럽 사례이므로 교사 철학의 영향을 분리할 수 없음(p.148-149)",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Lewis2010_diss.pdf",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/Lewis2010_diss.txt"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#LEWIS-2010",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-LEWIS-2014-20261116",
+      "category": "paper",
+      "citekey": "lewis2014cocharacters",
+      "authors": [
+        "Lewis, Mark A."
+      ],
+      "year": 2014,
+      "title": "Co-Characters in an Immigration Story: Sixth-Grade Students' Narrative Interpretations of Literature and Life",
+      "journal": "Middle Grades Research Journal",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": null,
+      "urls": [
+        "https://eric.ed.gov/?id=EJ1144791"
+      ],
+      "bibliography": "Lewis, M. A. (2014). Co-Characters in an Immigration Story: Sixth-Grade Students' Narrative Interpretations of Literature and Life. Middle Grades Research Journal. (ERIC EJ1144791)",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "ERIC API 공식 서지 및 초록 전문 확인 (논문 전문 미열람)",
+      "study_design": "질적 사례연구 (미국 6학년 5명 북클럽, 초록만 열람)",
+      "design_use": "줄거리·인물·배경·갈등 같은 표층 텍스트 요소 위주 표준화 시험 관점을 비판하며, 6학년이 '공동 인물(co-character)'로서 행동을 촉발하는 기저 감정을 이해하는 다면적 문학능력을 개념화",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "전문 미열람이며 소규모 5명(이민자녀 4명) 북클럽 사례",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/eric_ids.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#LEWIS-2014",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-WOO-2009-20261116",
+      "category": "paper",
+      "citekey": "woo2009ability",
+      "authors": [
+        "우한용"
+      ],
+      "year": 2009,
+      "title": "문학교육과 문학능력 : 문학교육의 목표이자 내용으로서 문학능력의 개념, 교육 방향",
+      "journal": "문학교육학",
+      "volume": null,
+      "issue": "28",
+      "pages": "9--40",
+      "doi": null,
+      "urls": [
+        "https://kiss.kstudy.com/thesis/thesis-view.asp?key=2812557"
+      ],
+      "bibliography": "우한용 (2009). 문학교육과 문학능력 : 문학교육의 목표이자 내용으로서 문학능력의 개념, 교육 방향. 문학교육학, (28), 9-40.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "OpenAlex W2254513861 공식 서지 및 영문 초록 전문 확인 (논문 전문 미열람)",
+      "study_design": "이론 논문 (초록만 열람)",
+      "design_use": "literary ability를 Culler식 텍스트 해설 기술(literary competence)과 구별해 가치 체험·자아 형성 및 일원적 의미를 넘어선 대화적·다성적 상상력(dialogic/polylogic imagination)으로 정립한 국내 핵심 관점",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "전문 PDF 미열람으로 본문 세부 하위 범주는 추정하지 않음",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_munhak_neungryeok.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#WOO-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-YEOM-2009-20261116",
+      "category": "paper",
+      "citekey": "yeom2009knowledge",
+      "authors": [
+        "염은열"
+      ],
+      "year": 2009,
+      "title": "문학교육과 문학능력 : 문학능력의 신장을 위한 문학교육 지식론의 방향 탐색",
+      "journal": "문학교육학",
+      "volume": null,
+      "issue": "28",
+      "pages": "193--222",
+      "doi": null,
+      "urls": [],
+      "bibliography": "염은열 (2009). 문학교육과 문학능력 : 문학능력의 신장을 위한 문학교육 지식론의 방향 탐색. 문학교육학, (28), 193-222.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "OpenAlex W2530386418 공식 서지 및 영문 초록 전문 확인 (논문 전문 미열람)",
+      "study_design": "이론 논문 (초록만 열람)",
+      "design_use": "선언적 지식(know that)과 절차적 지식(know how)의 단순 이분법을 비판하고, 교실 지식을 학습자의 실제 문학능력으로 전환하는 방법론 필요성 참조",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "전문 미열람",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_munhak_neungryeok.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#YEOM-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-YOO-2014-20261116",
+      "category": "paper",
+      "citekey": "yoo2014knowledge",
+      "authors": [
+        "유진현"
+      ],
+      "year": 2014,
+      "title": "문학능력 신장을 위한 문학 지식 교육 방향 연구",
+      "journal": "문학교육학",
+      "volume": "45",
+      "issue": null,
+      "pages": "303--336",
+      "doi": null,
+      "urls": [
+        "http://kiss.kstudy.com/thesis/thesis-view.asp?key=3297018"
+      ],
+      "bibliography": "유진현 (2014). 문학능력 신장을 위한 문학 지식 교육 방향 연구. 문학교육학, 45, 303-336.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "OpenAlex W2807844650 공식 서지 및 국문 초록 전문 확인 (논문 전문 미열람)",
+      "study_design": "이론 논문 (초록만 열람)",
+      "design_use": "문학능력의 경험적·발달적·순환적 속성(개별 텍스트의 연쇄 경험 → 문학성·총체적 삶 이해) 참조",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "전문 미열람",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_munhak_neungryeok.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#YOO-2014",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-KIMSW-2009-20261116",
+      "category": "paper",
+      "citekey": "kimsw2009discussion",
+      "authors": [
+        "김상욱"
+      ],
+      "year": 2009,
+      "title": "문학능력 증진을 위한 문학토론의 방법",
+      "journal": "한국초등국어교육",
+      "volume": null,
+      "issue": "41",
+      "pages": "5--34",
+      "doi": "10.22818/jeke.2009..41.5",
+      "urls": [
+        "https://doi.org/10.22818/jeke.2009..41.5"
+      ],
+      "bibliography": "김상욱 (2009). 문학능력 증진을 위한 문학토론의 방법. 한국초등국어교육, (41), 5-34.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "KCI ART001399101 메타데이터·국/영문 초록 및 OpenAlex W2481819239 확인 (전문 PDF 미열람)",
+      "study_design": "초등 문학교육 이론 논문 (초록만 열람)",
+      "design_use": "독자반응이론과 Vygotsky 구성주의를 바탕으로 고정 텍스트 의미가 아니라 학습자 중심 대화에서 형성되는 문학토론 관점 참조",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "전문 미열람으로 구체적 토론 절차 세부는 추정하지 않음",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/dspace_kim_2009.html",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_kimsw_2009_exact.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#KIMSW-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-KIMSW-2011-20261116",
+      "category": "paper",
+      "citekey": "kimsw2011literacy",
+      "authors": [
+        "김상욱"
+      ],
+      "year": 2011,
+      "title": "문해력, 국어능력, 문학능력",
+      "journal": "한국초등국어교육",
+      "volume": null,
+      "issue": "46",
+      "pages": "41--69",
+      "doi": "10.22818/jeke.2011..46.41",
+      "urls": [
+        "https://doi.org/10.22818/jeke.2011..46.41"
+      ],
+      "bibliography": "김상욱 (2011). 문해력, 국어능력, 문학능력. 한국초등국어교육, (46), 41-69.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "KCI ART001582542 메타데이터·국/영문 초록 확인 (KCI 직접 내려받기 차단으로 전문 미열람)",
+      "study_design": "초등 국어교육 이론 논문 (초록만 열람)",
+      "design_use": "분절된 성취기준과 도구적 영역 구획을 넘어 읽기·쓰기·듣기·말하기가 어우러지는 대화적 문학교육 관점 참조",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "전문 미열람",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/dspace_kim_2011.html"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#KIMSW-2011",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-SHIN-2009-20261116",
+      "category": "paper",
+      "citekey": "shin2009narrative",
+      "authors": [
+        "신헌재",
+        "구경옥"
+      ],
+      "year": 2009,
+      "title": "이야기치료 방법을 활용한 문학반응 활성화 방안 연구",
+      "journal": "한국초등국어교육",
+      "volume": null,
+      "issue": "39",
+      "pages": "321--355",
+      "doi": "10.22818/jeke.2009..39.321",
+      "urls": [
+        "https://doi.org/10.22818/jeke.2009..39.321"
+      ],
+      "bibliography": "신헌재·구경옥 (2009). 이야기치료 방법을 활용한 문학반응 활성화 방안 연구. 한국초등국어교육, (39), 321-355.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "KCI ART001337451 메타데이터·국/영문 초록 및 OpenAlex W2522060000 확인 (직접 내려받기 차단으로 전문 미열람)",
+      "study_design": "초등 6학년 교실 실행 연구 (광주 초6 1학급 34명, 초록만 열람)",
+      "design_use": "초6에서 등장인물 되어 보기–상황 소개–질문하기–반응 수용 흐름이 말하기 반응과 작품 이해와 연결될 가능성을 참고 사례로만 참조",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "대조군·측정치·장기 효과가 초록에 없어 효과 검증으로 제시하지 않음",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/dspace_shin_2009.html"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#SHIN-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-KIMNH-2009-20261116",
+      "category": "paper",
+      "citekey": "kimnh2009reading",
+      "authors": [
+        "김남희"
+      ],
+      "year": 2009,
+      "title": "읽기 능력 평가의 현황과 과제 -문학 평가와의 유관성을 중심으로-",
+      "journal": "독서연구",
+      "volume": null,
+      "issue": "22",
+      "pages": "159--186",
+      "doi": null,
+      "urls": [
+        "http://www.dbpia.co.kr/Route/ArticleLink/arid=1311479"
+      ],
+      "bibliography": "김남희 (2009). 기획 주제 : 문학과 독서의 상생적 조망 ; 읽기 능력 평가의 현황과 과제 -문학 평가와의 유관성을 중심으로-. 독서연구, (22), 159-186.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "OpenAlex W1905661661 공식 서지 및 국문 초록 전문 확인 (전문 미열람)",
+      "study_design": "평가틀 비교 고찰 연구 (초록만 열람)",
+      "design_use": "대규모 읽기 평가가 문학 수용 능력을 포괄하면서도 문학능력과의 상관성·구인 타당도를 명시하지 못한 한계 및 서사적 사고·사회적 읽기 평가 과제 참조",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "대규모 평가 분석 중심이며 초6 과정 평가 도구는 미포함",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_munhak_suyong.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#KIMNH-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-SEON-2020-20261116",
+      "category": "paper",
+      "citekey": "seon2020narrative",
+      "authors": [
+        "선주원"
+      ],
+      "year": 2020,
+      "title": "서사적 지식에 초점을 둔 초등 서사교육의 학년(군)별 내용 요소",
+      "journal": "새국어교육",
+      "volume": null,
+      "issue": "123",
+      "pages": "41--69",
+      "doi": null,
+      "urls": [
+        "http://kiss.kstudy.com/thesis/thesis-view.asp?key=3802974"
+      ],
+      "bibliography": "선주원 (2020). 서사적 지식에 초점을 둔 초등 서사교육의 학년(군)별 내용 요소. 새국어교육, (123), 41-69.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "OpenAlex W3125502865 공식 서지 및 국문 초록 전문 확인 (전문 미열람)",
+      "study_design": "초등 서사교육 내용체계 연구 (초록만 열람)",
+      "design_use": "명시적 서사 지식 외에 활동적 지식·태도적 지식 및 지적 관여·반성적 성찰 강조점 확인",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "본문 학년군별 상세 내용 요소 표는 미열람",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_munhak_neungryeok.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#SEON-2020",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-CHOI-2009-20261116",
+      "category": "paper",
+      "citekey": "choi2009model",
+      "authors": [
+        "최지현"
+      ],
+      "year": 2009,
+      "title": "문학능력의 위계적 발달ㆍ평가 모형",
+      "journal": "문학교육학",
+      "volume": null,
+      "issue": "28",
+      "pages": "41--93",
+      "doi": null,
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001535294"
+      ],
+      "bibliography": "최지현 (2009). 문학교육과 문학능력 : 문학능력의 위계적 발달, 평가 모형. 문학교육학, (28), 41-93.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "metadata",
+      "read_scope": "KCI ART001535294 및 OpenAlex W2967250494 서지 메타데이터만 확인 (초록·전문 미열람)",
+      "study_design": "서지 존재 확인 (내용 미확인)",
+      "design_use": "국내 학계에서 위계적 발달·평가 모형이 제안되었음만 사실로 기록하고 세부 단계나 하위 항목은 미확인으로 보류",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "초록 및 전문 미확보",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/kci_ART001535294_choi.html",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_choi_exact.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#CHOI-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-KIMJW-2009-20261116",
+      "category": "paper",
+      "citekey": "kimjw2009eval",
+      "authors": [
+        "김정우"
+      ],
+      "year": 2009,
+      "title": "문학능력 평가의 방향－학습과 평가의 연계를 중심으로－",
+      "journal": "문학교육학",
+      "volume": null,
+      "issue": "28",
+      "pages": "259--288",
+      "doi": null,
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001535302"
+      ],
+      "bibliography": "김정우 (2009). 문학능력 평가의 방향－학습과 평가의 연계를 중심으로－. 문학교육학, (28), 259-288.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "metadata",
+      "read_scope": "KCI ART001535302 및 OpenAlex W2898086282 서지 메타데이터만 확인 (초록·전문 미열람)",
+      "study_design": "서지 존재 확인 (내용 미확인)",
+      "design_use": "국내 학계에 학습–평가 연계 문학능력 평가 논의가 존재함을 기록하되 구체 내용 추정 금지",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "초록 및 전문 미확보",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/kci_ART001535302_kimjw.html",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_kimjw_exact.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#KIMJW-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-YEOMCG-2009-20261116",
+      "category": "paper",
+      "citekey": "yeomcg2009elem",
+      "authors": [
+        "염창권"
+      ],
+      "year": 2009,
+      "title": "문학 수업을 통해 본 초등학생의 문학능력",
+      "journal": "문학교육학",
+      "volume": null,
+      "issue": "28",
+      "pages": "157--191",
+      "doi": null,
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001535297"
+      ],
+      "bibliography": "염창권 (2009). 문학 수업을 통해 본 초등학생의 문학능력. 문학교육학, (28), 157-191.",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "metadata",
+      "read_scope": "KCI ART001535297 및 OpenAlex W2993668065 서지 메타데이터만 확인 (초록·전문 미열람)",
+      "study_design": "서지 존재 확인 (내용 미확인)",
+      "design_use": "초등학생 문학능력 실태 연구가 존재함을 기록하되 세부 관찰 결과는 미확인으로 남김",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "초록 및 전문 미확보",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/kci_ART001535297_yeom.html",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/oa_yeom_exact.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#YEOMCG-2009",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-HOLLAND-1994-20261116",
+      "category": "book",
+      "citekey": "holland1994assessing",
+      "authors": [
+        "Holland, Kathleen",
+        "Bloome, David",
+        "Solsken, Judith (Eds.)"
+      ],
+      "year": 1994,
+      "title": "Alternative Perspectives in Assessing Children's Language and Literacy",
+      "journal": null,
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": null,
+      "urls": [
+        "https://eric.ed.gov/?id=ED386707"
+      ],
+      "bibliography": "Holland, K., Bloome, D., & Solsken, J. (Eds.) (1994). Alternative Perspectives in Assessing Children's Language and Literacy. Norwood, NJ: Ablex Publishing. (ERIC ED386707)",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "ERIC 공식 초록 및 수록 논문 목차 확인 (fulltext PDF 404로 원문 미열람)",
+      "study_design": "대안 평가 편저서 (초록만 열람)",
+      "design_use": "전통 독후감·문자적 문답을 넘어 구어 토론·독자 반응으로 아동 문학 이해를 살피는 대안 평가 맥락 확인",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "원문 미열람",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/eric_ids.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#HOLLAND-1994",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "LIT-RECEPTION-HODGSON-2017-20261116",
+      "category": "paper",
+      "citekey": "hodgson2017work",
+      "authors": [
+        "Hodgson, John (with Bill Greenwell)"
+      ],
+      "year": 2017,
+      "title": "The Work of the Course: Validity and Reliability in Assessing English Literature",
+      "journal": "Changing English",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": null,
+      "urls": [
+        "https://eric.ed.gov/?id=EJ1210273"
+      ],
+      "bibliography": "Hodgson, J. (2017). The Work of the Course: Validity and Reliability in Assessing English Literature. Changing English. (ERIC EJ1210273)",
+      "accessed_on": "2026-11-16",
+      "read_by": "Antigravity Gemini 4 Hydrogen High",
+      "read_level": "abstract",
+      "read_scope": "ERIC 공식 서지 및 초록 확인 (전문 비오픈)",
+      "study_design": "평가 사례 회고 논문 (초록만 열람)",
+      "design_use": "개인 반응 중심 평가에서도 교사 공동체의 합의 조율로 타당도·신뢰도를 추구한 영국 A-level 사례 맥락 확인",
+      "application_status": "조사·설계 참조. 제품 적용 여부는 메인 판단 기록을 따른다. 학생 효과 미검증.",
+      "limitations": "영국 후기 중등(A-level) 대상이며 전문 미열람",
+      "rights": "조사용 원문 보관. 공개 열람을 재배포 허락으로 해석하지 않으며 개별 권리 미확인.",
+      "evidence_paths": [
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/evidence/eric_ids.json"
+      ],
+      "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#HODGSON-2017",
+      "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
     }
   ],
   "archived_catalogs": [
@@ -16890,6 +17650,16 @@
       "label": "미디어·폰트 출처와 생성 이력",
       "path": "evidence/media/README.md",
       "status": "기존 원기록 연결. 이번 통합에서 재열람·라이선스 재검증한 목록 아님."
+    },
+    {
+      "label": "AGY Hydrogen 문학 소통·문학 수용 능력 조사 (2026-11-16)",
+      "path": "output/development/literary-reception-integration-2026-11-16/decision.md",
+      "status": "원조사자 정정본 수신. 수용 능력 조사 22건을 중앙 등록: 기존 교육과정 재사용1건·신규21건. 소통 조사 원기록 연결은 유지한다.",
+      "source_paths": [
+        "output/development/literary-communication-hydrogen-2026-11-16/report.md",
+        "output/development/literary-reception-competence-hydrogen-2026-11-16/report.md"
+      ],
+      "limits": "실제 조사자의 열람 범위를 메인 원문 정독으로 표시하지 않는다. 학생 효과·최적 분량 미검증."
     }
   ],
   "review_records": [
@@ -17354,7 +18124,7 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-11-16",
+  "updated_at": "2026-11-17",
   "implementation_records": [
     {
       "phase": 29,
@@ -17989,6 +18759,24 @@
       "evidence_paths": [
         "docs/development/입장-설정-도구-정리-2026-11-16.md"
       ]
+    },
+    {
+      "id": "LITERARY-RECEPTION-CONNECTION-20261117",
+      "date": "2026-11-17",
+      "reference_ids": [
+        "E1",
+        "LIT-RECEPTION-DODOU-2026-20261116",
+        "LIT-RECEPTION-IORDANAKI-2021-20261116",
+        "LIT-RECEPTION-LEWIS-2010-20261116"
+      ],
+      "implemented": "5작품의 실제 행동·상대 응답에서 관련 원작 대목으로 연결. 원작 표현 표시와 감상 작성·교사 수집을 기존 마무리에 통합. 구판 원고/읽기 해시 보존.",
+      "evidence_paths": [
+        "docs/planning/문학수용-연결설계-구현계획-2026-11-17.md",
+        "evidence/literature/ensemble-v3/branch-grounding.json",
+        "evidence/literature/ensemble-v3/reading-provenance.json",
+        "output/development/literary-reception-implementation-2026-11-17/"
+      ],
+      "limits": "정정된 Hydrogen 조사와 기존 열람 범위를 재사용한 설계 적용이다. 학생 효과·적정 분량 실증과 외부 검수는 수행하지 않았다. 두 추가 그림은 Flow 크레딧 부족으로 미완료."
     }
   ]
 }
