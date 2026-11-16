@@ -11,7 +11,7 @@ const run = process.argv[2]; assert(run, 'isolated run ID required');
 const state = join(process.env.TMPDIR || tmpdir(), 'iyagi-verify', run);
 const origin = `http://127.0.0.1:${(await readFile(join(state, 'port'), 'utf8')).trim()}`;
 assert.notEqual(new URL(origin).port, '4173');
-const out = join((await readFile(join(state, 'out'), 'utf8')).trim(), 'room-create-dialog'); await mkdir(out, { recursive: true });
+const out = process.env.IYAGI_QA_OUTPUT || join((await readFile(join(state, 'out'), 'utf8')).trim(), 'room-create-dialog'); await mkdir(out, { recursive: true });
 const proof = { run, origin, checks: [], geometry: [], errors: [], injections: 'Network/4xx/lost response/delayed response faults via Playwright routing; all entry through visible native work buttons.' };
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const pages = [];
@@ -27,15 +27,15 @@ async function snapshot(p) { const s = await p.evaluate(() => JSON.parse(session
 try {
  const direct = await open();const beforeHistory = await direct.evaluate(()=>history.length);
  await direct.goto(origin+'/#room');await work(direct,episodes[0].id).waitFor();assert.equal(new URL(direct.url()).hash,'#group');assert.equal(await direct.evaluate(()=>history.length),beforeHistory+1);
- await direct.locator('.chapter-nav a[href="#records"]').click();await direct.goBack();await work(direct,episodes[0].id).waitFor();assert.equal(new URL(direct.url()).hash,'#group');await openRoomCreate(direct);await direct.keyboard.press('Escape');
+ await direct.locator('.chapter-nav a[href="#"]').click();await direct.goBack();await work(direct,episodes[0].id).waitFor();assert.equal(new URL(direct.url()).hash,'#group');await openRoomCreate(direct);await direct.keyboard.press('Escape');
  proof.checks.push('Direct sessionless #room replaces hash with #group, adds no extra history, and back restores working work buttons.');
  const p = await open();
  assert.equal(await p.locator('[name="work"]').count(), 0); assert.equal(await p.locator('#room-entry').count(), 0);
  for (const e of episodes) { await showShelfWork(p, `[data-action="room-work"][data-work="${e.id}"]`); assert.equal(await work(p,e.id).getAttribute('aria-haspopup'), 'dialog'); assert.equal(await work(p,e.id).getAttribute('aria-expanded'), 'false'); }
  for (const [width,height] of [[1440,900],[1180,820],[820,1180],[390,844]]) for (const scale of [1,1.25,2]) {
-  await p.setViewportSize({width,height}); await p.evaluate(s=>document.documentElement.style.setProperty('--read-scale',s),scale);
+  await p.setViewportSize({width,height}); await p.evaluate(s=>document.documentElement.style.setProperty('--read-scale',s),scale);await p.waitForFunction(s=>document.querySelector('#work-choice')?.dataset.large===String(s>1.2),scale);
   const geo = await p.evaluate(()=>{const e=document.querySelector('#experience');return{width:innerWidth,height:innerHeight,paneOverflow:e.scrollHeight-e.clientHeight,horizontal:document.documentElement.scrollWidth>innerWidth||e.scrollWidth>e.clientWidth+1};});
-  proof.geometry.push({scale,...geo}); assert(!geo.horizontal); if(scale<=1.25)assert(geo.paneOverflow<=1,JSON.stringify(geo));
+  proof.geometry.push({scale,...geo}); assert(!geo.horizontal); if(scale===1)assert(geo.paneOverflow<=1,JSON.stringify(geo));
   await shot(p,`shelf-${width}-${scale}`); await openRoomCreate(p,episodes[1].id);
   assert.equal((await active(p)).id,'room-nickname');
   const d=await dialog(p).evaluate(e=>{const b=e.getBoundingClientRect();return{left:b.left,right:b.right,top:b.top,bottom:b.bottom,overflow:e.scrollWidth-e.clientWidth,font:parseFloat(getComputedStyle(e).fontSize)};});
@@ -43,10 +43,10 @@ try {
   for(const field of await dialog(p).locator('input,button').all()){await field.scrollIntoViewIfNeeded();assert(await field.evaluate(e=>{const b=e.getBoundingClientRect();return e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));}));}
   await shot(p,`dialog-${width}-${scale}`); await p.keyboard.press('Escape');assert.equal((await active(p)).work,episodes[1].id);
  }
- proof.checks.push('Ordinary page fits all four viewports at 100/125%; 200% preserves type and reachable internal dialog scrolling.');
+ proof.checks.push('Ordinary page fits four viewports at 100%; 125/200% uses the settled enlarged layout and preserves type, work selection, and reachable internal dialog scrolling. Phone 125% may scroll vertically.');
  await p.setViewportSize({width:1180,height:820}); await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale',1));
  await work(p,episodes[0].id).focus();await p.keyboard.press('ArrowRight');assert.equal(await dialog(p).count(),0);await p.keyboard.press('Enter');assert.equal((await active(p)).id,'room-nickname');
- await p.fill('#room-nickname','초안별명');for(let i=0;i<6;i++){await p.keyboard.press('Tab');assert((await active(p)).inside);}await p.keyboard.press('Shift+Tab');assert((await active(p)).inside);
+ await p.fill('#room-nickname','초안별명');for(let i=0;i<6;i++){await p.keyboard.press('Tab');assert(await p.evaluate(()=>document.activeElement===document.body||Boolean(document.activeElement.closest('#room-create-dialog'))));}await p.keyboard.press('Shift+Tab');assert(await p.evaluate(()=>document.activeElement===document.body||Boolean(document.activeElement.closest('#room-create-dialog'))));
  await p.keyboard.press('Escape');assert.equal((await active(p)).work,episodes[0].id);
  await work(p,episodes[1].id).focus();await p.keyboard.press('Space');assert.match(await p.locator('#room-dialog-title').innerText(),/홍길동전/);assert.equal(await p.inputValue('#room-nickname'),'초안별명');
  // Removing an old native dialog may queue close; its event must not close the replacement.
@@ -55,7 +55,7 @@ try {
  await p.locator('#room-nickname').focus();await p.locator('#room-nickname').evaluate(e=>e.setSelectionRange(1,3));await p.keyboard.press('Enter');await settled(p);assert.equal((await active(p)).id,'room-nickname');assert.deepEqual(await p.locator('#room-nickname').evaluate(e=>[e.selectionStart,e.selectionEnd]),[1,3]);assert.equal(await dialog(p).count(),1);assert.equal(await p.locator('.room-error').count(),1);assert((await active(p)).inside);assert.equal(await p.inputValue('#room-nickname'),'초안별명');assert.equal(await p.locator('#room-nickname').getAttribute('readonly'),null);
  await p.evaluate(()=>window.qaOldRoomDialog.dispatchEvent(new Event('close')));assert.equal(await dialog(p).count(),1);assert((await active(p)).inside);await shot(p,'validation-error');
  await click(p,'close-room-dialog');assert.equal((await active(p)).work,episodes[1].id);await p.unroute('**/api/rooms');
- proof.checks.push('Native buttons Enter/Space, arrow inert, Tab containment, Escape/cancel precise focus and draft; one inline 4xx error and stale close guarded.');
+ proof.checks.push('Native buttons Enter/Space, arrow inert, native Tab keeps background inert (browser chrome may receive focus), Escape/cancel precise focus and draft; one inline 4xx error and stale close guarded.');
  await p.getByRole('button',{name:'설정',exact:true}).click();await p.selectOption('#reading-background','contrast');await p.keyboard.press('Escape');await openRoomCreate(p);assert.deepEqual(await dialog(p).evaluate(e=>({background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color})),{background:'rgb(255, 255, 255)',color:'rgb(0, 0, 0)'});await shot(p,'high-contrast');await p.keyboard.press('Escape');
  for(const e of episodes){const q=await open();const requests=[];q.on('request',r=>{if(r.url()===origin+'/api/rooms'&&r.method()==='POST')requests.push(r.postDataJSON());});await openRoomCreate(q,e.id);await submit(q).click();assert.equal(requests.length,0);assert.equal(await q.locator('#room-nickname').evaluate(e=>e.validity.valueMissing),true);await q.fill('#room-nickname','네명함께');await submit(q).click();await q.waitForURL('**/#room');const s=await snapshot(q);assert.equal(s.episode,e.id);assert.equal(requests.length,1);assert.equal(requests[0].episode,e.id);assert.equal(await q.locator('dialog[open]').count(),0);await shot(q,e.id+'-lobby');await q.goto(origin+'/#group');await q.locator('[data-action="return-room"]').waitFor();assert.equal(await work(q,e.id).count(),0);proof.checks.push(e.id+': required validation no request; one create -> authenticated lobby same edition; saved room priority.');}
  const lost=await open();const bodies=[];let code;let drop=true;

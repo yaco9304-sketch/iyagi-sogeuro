@@ -32,7 +32,7 @@ import { ReadingRoom } from './reading-room.js';
 import { isReadingActivity } from './reading-activity.js';
 import { LiteraryReader } from './literary-reader.js';
 const literaryReader = new LiteraryReader();
-import { classEntry, handleClassSubmit, resetClassEntry } from './class-entry.js';
+import { createEntryStore, entryRoute, mountEntryWorkspace } from './react/entry-workspace.js';
 import { DiscussionRecords } from './discussion-records.js';
 import { discussionView, discussionLocation, discussionReadLimit, selectDiscussion, discussionSelection, turnDiscussion, toggleDiscussionReview } from './discussion-ui.js';
 import { personalRoomRecords } from './room-records.js';
@@ -51,7 +51,6 @@ const experienceOwner = id => classroomDialogue.store.get(id) ? classroomDialogu
 const experienceById = id => experienceOwner(id).get(id);
 import { applyPresentation, bookSpread } from './book-presentation.js';
 import { sceneArtAt, sceneArtFor } from './scene-art.js';
-import { shelfArtAttribute, bindingAttribute, bindingTitle, shelfNeighbours } from './book-selection.js';
 let bookWorkspace = null;
 let legacyScene = null;
 let recordWorkspace = null;
@@ -68,18 +67,38 @@ let storageBlocked = false;
 let preserveOriginal = false;
 let recoveryNotice = '';
 let selected = '';
-let ready = false;
 let pendingParent = null;
 let chosenRole = defaultEpisode.roles[0].id;
 let reviewIndex = 0;
 let showThought = false;
 let readingStep = 0;
 let readingEntry = '';
-const pendingHostRecovery = room.pending?.kind === 'entry' && room.pending.entry === 'host-recover' ? room.pending : null;
-let entryMode = pendingHostRecovery ? 'host-recover' : 'create';
-let roomDialogWork = null;
-let entryGeneration = 0;
-let entryDraft = { nickname: '', code: pendingHostRecovery?.code || '', recoveryCode: '', hostKey: pendingHostRecovery?.body.hostKey || '' };
+let entryWorkspace = null;
+const entryStore = createEntryStore({
+  read: () => room, hash: () => location.hash,
+  navigate(hash) { if (hash === '#room') { showThought = false; reviewIndex = 0; } go(hash); },
+  selectWork(id) { selectedEpisodeId = id; chosenRole = getEpisode(id).roles[0].id; pendingParent = null; episode = getEpisode(id); applyPresentation(document.body, episode.presentation); applyPresentation(container, episode.presentation); },
+  preview() { const value = getEpisode(selectedEpisodeId); return {title:value.title,subtitle:value.subtitle,roles:value.roles}; },
+  startPreview() { start('preview',getEpisode(selectedEpisodeId).roles[0].id); },
+  leave: leaveRoom, forget() { room.forget(); go('#group'); }, poll: () => room.poll(), hideRecovery() { room.recoveryCode = null; }, retry: () => room.retry(), request: path => room.request(path),
+  enter: (...args) => room.enter(...args), recover: (...args) => room.recover(...args), recoverHost: (...args) => room.recoverHost(...args),
+});
+function disposeEntry() { entryWorkspace?.dispose(); entryWorkspace = null; }
+function renderEntry() {
+  disposeBooks(); disposeLegacyScene(); disposeRecords();
+  container.classList.remove('preparation-page'); container.classList.toggle('group-entry-page', location.hash !== '#lobby'); container.classList.toggle('class-entry-page', location.hash.startsWith('#class'));
+  if (!entryWorkspace) { utilityNav.remove(); notice.remove(); container.replaceChildren(); entryWorkspace = mountEntryWorkspace(container, { store:entryStore, utility:utilityNav, notice, offline:location.protocol==='file:' }); }
+  else entryWorkspace.refresh();
+  refreshTools(); refreshOwnSaveStatus();
+}
+function leaveRoom() {
+  if (room.busy || (room.snapshot?.classroom && room.snapshot.phase === 'playing')) return;
+  if (hostAway()) { if (confirm('이 기기에서만 방 연결을 해제해요. 내 기록과 자리는 남아요. 다시 들어오려면 진행자에게 복구코드를 받아요.')) { room.forget(); go('#group'); } return; }
+  if (room.pending || (!room.snapshot && !room.unavailable)) return;
+  if (!confirm(room.snapshot?.host && !room.snapshot.classroom ? '방을 끝낼까요?' : '방을 나갈까요?')) return;
+  if (!room.snapshot || room.unavailable || room.snapshot.phase === 'closed' || room.snapshot.contentChanged) { room.forget(); go('#group'); return; }
+  room.command('leave').then(ok => { if (ok) { room.forget(); go('#group'); } });
+}
 let roomChoice = { key: '', value: '' };
 let lastRoomPageKey = '';
 let lastRoomRound = null;
@@ -91,7 +110,7 @@ const roomPageKey = () => room.snapshot ? `${room.snapshot.code}-${room.snapshot
 function captureFocus() {
   const element = document.activeElement;
   if (!container.contains(element)) return null;
-  return { id: element.id, reader: element.dataset.reader, question: element.dataset.question, readingRoom: element.dataset.readingRoom, action: element.dataset.action, work: element.dataset.work, inRoomDialog: Boolean(element.closest('#room-create-dialog')), command: element.dataset.command, role: element.dataset.role, player: element.dataset.player, page: element.dataset.page, selectionStart: element.selectionStart, selectionEnd: element.selectionEnd, dialog: element.dataset.dialog, name: element.name, value: element.value, href: element.getAttribute('href'), summary: element.tagName === 'SUMMARY' ? element.parentElement.id || element.parentElement.className || element.textContent.trim() : null };
+  return { id: element.id, reader: element.dataset.reader, question: element.dataset.question, readingRoom: element.dataset.readingRoom, action: element.dataset.action, work: element.dataset.work, command: element.dataset.command, role: element.dataset.role, player: element.dataset.player, page: element.dataset.page, selectionStart: element.selectionStart, selectionEnd: element.selectionEnd, dialog: element.dataset.dialog, name: element.name, value: element.value, href: element.getAttribute('href'), summary: element.tagName === 'SUMMARY' ? element.parentElement.id || element.parentElement.className || element.textContent.trim() : null };
 }
 function revealInPane(element, control = document.activeElement) {
   if (!element?.textContent) return;
@@ -254,11 +273,6 @@ function title(eyebrow, heading, description = '') {
   return `<header class="chapter-header"><p class="chapter-eyebrow">${eyebrow}</p><h1 id="chapter-title" tabindex="-1">${heading}</h1>${description ? `<p class="chapter-intro">${description}</p>` : ''}</header>`;
 }
 
-function workPicker() {
-  const pending = room.pending?.kind === 'entry' ? room.pending : null;
-  return `<fieldset id="work-choice" class="work-picker solo-book-stage group-book-stage" ${shelfArtAttribute()}><legend class="sr-only">작품</legend><div class="book-title-choices">${episodes.map(item => `<button type="button" class="story-button book-title-button work-cover" ${bindingAttribute(item)} data-action="room-work" data-work="${escape(item.id)}" aria-haspopup="dialog" aria-expanded="${roomDialogWork === item.id}" ${room.busy || (pending && (pending.entry !== 'create' || pending.body.episode !== item.id)) ? 'disabled' : ''}>${bindingTitle(item)}</button>`).join('')}</div>${shelfNeighbours()}<div class="book-pile" aria-hidden="true" inert></div></fieldset>`;
-}
-
 function bookConfiguration() {
   const current = active(), parent = library.attempts.find(item => item.id === pendingParent && item.episode === selectedEpisodeId);
   return { work: selectedEpisodeId, role: chosenRole, parent: parent ? { id: parent.id, name: roleById(parent.role, parent).name } : null,
@@ -313,50 +327,6 @@ function renderBooks() {
     bookWorkspace.store.subscribe(sync); sync();
   } else bookWorkspace.configure(bookConfiguration());
   refreshTools(); refreshOwnSaveStatus();
-}
-
-function groupEntry() {
-  if (room.session) {
-    const leaveBlocked = (room.snapshot?.classroom && room.snapshot.phase === 'playing') || room.busy || (!hostAway() && (room.pending || (!room.snapshot && !room.unavailable)));
-    return `${title('함께 하기', '참가한 방이 있어요')}<p class="room-code">${escape(room.session.code)}</p>${roomFeedback()}<div class="chapter-actions">${button('return-room', '방으로 돌아가기')}${button('leave-room', '방 나가기', 'quiet', leaveBlocked ? 'disabled' : '')}</div>${leaveBlocked ? `<p class="small-note">${room.snapshot?.classroom && room.snapshot.phase === 'playing' ? '수업이 끝나면 방에서 나갈 수 있어요.' : room.pending ? '선택을 다시 전한 뒤 나갈 수 있어요.' : '방에 연결한 뒤 나갈 수 있어요.'}</p>` : ''}`;
-  }
-  const pending = room.pending?.kind === 'entry' ? room.pending : null;
-  const dialogOpen = location.hash === '#group' && entryMode === 'create' && roomDialogWork;
-  const pendingWork = pending?.entry === 'create' ? getEpisode(pending.body.episode) : null;
-  const pendingSummary = pending ? `<p class="room-pending-summary">${pendingWork ? `${escape(pendingWork.title)} 방 만들기를` : '방 참가를'} 다시 전해 주세요.</p>` : '';
-  const nickname = pending?.entry === 'create' && dialogOpen ? pending.body.nickname : entryDraft.nickname;
-  const locked = room.busy || pending;
-  const nicknameField = `<label for="room-nickname">별명</label><input id="room-nickname" name="nickname" maxlength="12" required autocomplete="off" value="${escape(nickname)}" ${locked ? 'readonly' : ''}>`;
-  const form = `<form id="room-entry" class="room-form">${!['recover', 'host-recover'].includes(entryMode) ? nicknameField : ''}${entryMode !== 'create' ? `<label for="room-code">방 코드</label><input id="room-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${escape(entryDraft.code)}" ${entryMode === 'host-recover' && locked ? 'readonly' : ''}>` : ''}${entryMode === 'recover' ? `<label for="recovery-code">복구코드</label><input id="recovery-code" name="recoveryCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${escape(entryDraft.recoveryCode)}">` : ''}${entryMode === 'host-recover' ? `<label for="host-recovery-key">진행자 복구 열쇠</label><input id="host-recovery-key" name="hostKey" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKMN" required value="${escape(entryDraft.hostKey)}" ${locked ? 'readonly' : ''}><p class="small-note">방을 만들 때 적어 둔 열쇠예요. 다른 기기에 쓴 생각과 메모는 옮겨지지 않아요.</p>` : ''}<div class="room-entry-actions"><button type="submit" class="story-button primary" data-room-command ${locked ? 'disabled' : ''}>${entryMode === 'create' ? '방 만들기' : entryMode === 'host-recover' ? '진행자 자리로 돌아가기' : entryMode === 'recover' ? '자리로 돌아가기' : '참가'}</button>${dialogOpen ? button('close-room-dialog', '취소', 'quiet', `data-room-command ${room.busy ? 'disabled' : ''}`) : ''}</div></form>`;
-  return `<nav class="class-entry-links" aria-label="교실 수업"><a href="#class">수업 코드로 참가</a><a href="classroom.html">선생님 · 같은 인물 수업</a><a href="teacher.html">선생님 · 서로 다른 인물 수업</a></nav>${title('함께 읽기', entryMode === 'host-recover' ? '진행자 자리로 돌아가기' : '함께 읽을 책을 골라요')}${dialogOpen ? '' : pendingSummary + roomFeedback()}
-    <div class="entry-mode">${button('entry-create', '방 만들기', 'secondary', `aria-pressed="${entryMode === 'create'}"`)}${button('entry-join', '방 참가', 'secondary', `aria-pressed="${entryMode === 'join'}"`)}</div>
-    ${entryMode === 'create' ? `<p class="room-work-prompt">어떤 책으로 방을 만들까요?</p>${workPicker()}${dialogOpen ? `<dialog id="room-create-dialog" class="room-dialog" aria-labelledby="room-dialog-title"><h2 id="room-dialog-title"><span class="room-work-name">${escape(getEpisode(roomDialogWork).title)}</span>함께 읽을 준비</h2>${roomFeedback()}<p class="room-group-size"><span aria-hidden="true">○ ○ ○ ○</span> 네 명이 함께 읽어요.</p>${form}</dialog>` : ''}` : form}
-    ${entryMode !== 'recover' ? button('entry-recover', '복구코드로 돌아가기', 'quiet') : ''}${entryMode !== 'host-recover' ? button('entry-host-recover', '진행자 · 열쇠로 돌아가기', 'quiet') : ''}`;
-}
-
-function closeRoomDialog() {
-  if (room.busy || !roomDialogWork) return;
-  const work = roomDialogWork;
-  roomDialogWork = null;
-  container.querySelector('#room-create-dialog')?.close();
-  render({ focus: false });
-  container.querySelector(`[data-action="room-work"][data-work="${work}"]`)?.focus({ preventScroll: true });
-}
-
-function setEntryMode(mode) {
-  if (entryMode !== mode) entryGeneration++;
-  entryMode = mode;
-  roomDialogWork = null;
-  render();
-}
-
-function finishRoomEntry(entered, generation, mode) {
-  if (entered && entryGeneration === generation && entryMode === mode && (location.hash === '#group' || location.hash.startsWith('#class'))) {
-    roomDialogWork = null;
-    showThought = false;
-    reviewIndex = 0;
-    go('#room');
-  }
 }
 
 function refreshRoomFeedback() {
@@ -427,7 +397,6 @@ function roomView() {
   if (!room.session) return groupEntry();
   if (!state) return `${title('함께 하기', '방을 불러오고 있어요')}${roomFeedback()}${button('retry-room', '다시 연결', 'secondary')}`;
   if (state.contentChanged) return `${title('모둠 활동', '작품 자료가 바뀌었어요')}<p>진행자에게 알려 주세요.</p>${button('forget-room', '다른 방으로')}`;
-  if (isEnsemble(state)) { location.replace('./ensemble.html'); return '<p>서로 다른 인물의 이야기로 들어가요.</p>'; }
   if (isDialogueActivity(state)) return classroomDialogue.view(roomFeedback());
   if (isReadingActivity(state)) return readingRoom.view(roomFeedback());
   if (state.activityVersion) { const content = discussionView(state, { title, button, roomButton, escape, feedback: roomFeedback(), hostAway: hostAway(state) ? button('leave-room', '이 기기에서 방 나가기', 'quiet', room.busy ? 'disabled' : '') : '', wrap: () => { const attempt = roomAttempt(); return attempt ? attempt.stage === 'finish' ? finish(attempt, true) : comparison(attempt, true) : ''; } });
@@ -466,13 +435,6 @@ function roomView() {
     <section class="reading-card scene-reading">${badge('가상 장면')}<span class="turn-label">${actor.name} 차례</span>
     ${state.attempt.stage === 'response' ? `<p class="action-role-label">${actor.name}의 행동</p><p class="chosen-action">${last.choice.label}</p><p class="scene-text">${last.choice.response}</p>${state.host ? roomButton('advance', index === episodeFor(attempt).scenes.length - 1 ? '돌아보기' : '다음', 'primary', state.paused ? 'disabled' : '') : '<p class="small-note">진행자가 다음 장면을 펼쳐요.</p>'}` : `<p class="scene-text">${scene.text}</p>${index > 0 ? `<details class="previous-line"><summary>앞선 행동</summary><p>${connectionText(state.attempt, index)}</p></details>` : ''}${manual ? `<fieldset class="action-picker" ${disabled || state.paused ? 'disabled' : ''}><legend>${scene.prompt}</legend>${scene.choices.map(choice => `<label class="choice-card"><input type="radio" name="room-choice" value="${choice.id}" ${roomChoice.value === choice.id ? 'checked' : ''}><span>${choice.label}</span></label>`).join('')}</fieldset>${roomButton('action', '이 행동으로 진행', 'primary', !roomChoice.value || state.paused ? 'disabled' : '')}` : current?.npc && state.host ? roomButton('program', `${actor.name}의 반응 보기`, 'primary', state.paused ? 'disabled' : '') : `<p class="waiting-turn" role="status">${actor.name}의 대답을 기다려요.</p>`}`}</section>
     ${state.host ? `<div class="host-controls">${roomButton(state.paused ? 'resume' : 'pause', state.paused ? '계속하기' : '잠시 멈추기', 'quiet')}${recoveryButtons(state)}</div>` : ''}`;
-}
-
-function lobby() {
-  return `${title('한 기기 미리보기', '시작할 준비가 됐나요?')}
-    <p class="episode-line">${episode.title} · ${episode.subtitle} ${badge('가상 장면')}</p>
-    <div class="lobby-list">${episode.roles.map((role, i) => `<div class="lobby-row"><strong><span class="portrait-stamp" data-portrait="${role.id}" aria-hidden="true">${role.name[0]}</span><span class="choice-title">${role.name}</span></strong><span>${i === 0 ? '나' : '예시 친구'}</span><span>${i > 0 || ready ? '준비됨' : '준비 전'}</span></div>`).join('')}</div>
-    <div class="chapter-actions">${button('ready', ready ? '준비 취소' : '준비됐어요', ready ? 'secondary' : 'primary', `aria-pressed="${ready}"`)}${button('start-preview', '시작', ready ? 'primary' : 'secondary', ready ? '' : 'disabled')}</div><p class="small-note">이 기기에서 ${episode.roles.length}명 모두의 행동을 골라요.</p>`;
 }
 
 function sceneView(attempt) {
@@ -701,10 +663,9 @@ function placeOwnFinishFeedback() {
 
 function render({ focus = true } = {}) {
   if (location.hash === '#room' && !room.session) {
-    entryGeneration++;
-    roomDialogWork = null;
     history.replaceState(history.state, '', '#group');
   }
+  if (location.hash === '#room' && room.session && isEnsemble(room.snapshot)) { entryStore.configure(); disposeEntry(); location.replace('./ensemble.html'); return; }
   const writingEditors = !focus && location.hash === '#room' && !readingWriting.replaceFields && container.querySelector('[data-class-writing-context]')?.dataset.classWritingContext === readingWriting.context()?.id ? [...container.querySelectorAll('[data-class-writing-field]')] : [];
   readingWriting.replaceFields = false;
   const ownEditor = !focus && location.hash === '#room' && getEpisode(room.snapshot?.episode)?.readingSupport ? container.querySelector('#room-reflection') : null;
@@ -716,16 +677,14 @@ function render({ focus = true } = {}) {
   const finishVisible = finishBox && finishBox.bottom > Math.max(0, paneBox.top) && finishBox.top < Math.min(innerHeight, paneBox.bottom);
   discussionLog.retry();
   const previousFocus = captureFocus() || pendingRoomFocus;
-  const previousDialog = container.querySelector('#room-create-dialog');
-  const dialogScroll = previousDialog?.scrollTop || 0;
   const previousScroll = { x: window.scrollX, y: window.scrollY, top: container.scrollTop, left: container.scrollLeft };
   const openedDetails = new Set([...container.querySelectorAll('details[open]')].map(item => item.dataset.perspectiveDetail || item.className || item.querySelector('summary')?.textContent));
   selected = '';
   const wasStory = !container.hidden;
   const hash = location.hash;
   episode = viewEpisode();
-  if (hash !== '#group' || entryMode !== 'create' || room.session) roomDialogWork = null;
-  previousDialog?.close();
+  entryStore.configure();
+  if (!entryRoute(hash)) disposeEntry();
   const isLanding = !hash || hash === '#play-modes';
   const isReadingRoom = hash === '#room' && isReadingActivity(room.snapshot);
   const isDialogueClass = hash === '#room' && isDialogueActivity(room.snapshot);
@@ -765,6 +724,7 @@ function render({ focus = true } = {}) {
     refreshTools();
     return;
   }
+  if (entryRoute(hash)) { renderEntry(); return; }
   if (recordsRoute(hash)) { disposeLegacyScene(); renderRecords(); return; }
   disposeRecords();
   const legacyOwner = isPalaceExperience ? tokkiExperience : isCharacterExperience ? characterExperience : null;
@@ -777,9 +737,6 @@ function render({ focus = true } = {}) {
   else if (hash === '#reading-preview') content = literaryReader.view();
   else if (hash === '#reading-records') content = readingRoom.recordsView();
   else if (hash === '#solo') { content = ''; preparationPage = true; }
-  else if (hash.startsWith('#class')) content = room.session ? groupEntry() : classEntry({ title, feedback: roomFeedback(), escape, locked: room.busy || Boolean(room.pending) });
-  else if (hash === '#group') content = groupEntry();
-  else if (hash === '#lobby') content = lobby();
   else if (hash === '#room') { saveRoomRecords(); content = roomView(); lastRoomPageKey = roomPageKey(); lastRoomEditorContext = roomEditorContext(); }
  else if (hash === '#story' && active()) {
     const attempt = active();
@@ -817,20 +774,9 @@ function render({ focus = true } = {}) {
   if (saveWarning) notice.after(saveWarning);
   refreshTools();
   refreshOwnSaveStatus();
-  const dialog = container.querySelector('#room-create-dialog');
-  if (dialog) {
-    dialog.showModal();
-    const field = previousFocus?.inRoomDialog && [...dialog.querySelectorAll('input, button')].find(item => !item.disabled && (previousFocus.id ? item.id === previousFocus.id : previousFocus.action ? item.dataset.action === previousFocus.action : item.type === 'submit'));
-    const control = field || dialog.querySelector('#room-nickname');
-    control.focus({ preventScroll: true });
-    if (field && typeof previousFocus.selectionStart === 'number') field.setSelectionRange(previousFocus.selectionStart, previousFocus.selectionEnd);
-    dialog.scrollTop = dialogScroll;
-    window.scrollTo(previousScroll.x, previousScroll.y);
-    container.scrollTo(previousScroll.left, previousScroll.top);
-  }
-  else if (focus) { document.querySelector('#chapter-title').focus({ preventScroll: true }); window.scrollTo(0, 0); container.scrollTo(0, 0); }
+  if (focus) { document.querySelector('#chapter-title').focus({ preventScroll: true }); window.scrollTo(0, 0); container.scrollTo(0, 0); }
   else {
-    const movedToWaiting = !previousFocus?.inRoomDialog && !document.querySelector('dialog[open]:not(.solo-role-dialog)') && restoreFocus(previousFocus);
+    const movedToWaiting = !document.querySelector('dialog[open]:not(.solo-role-dialog)') && restoreFocus(previousFocus);
     window.scrollTo(previousScroll.x, previousScroll.y);
     container.scrollTo(previousScroll.left, previousScroll.top);
     if (movedToWaiting) revealInPane(container.querySelector('#discussion-waiting'));
@@ -877,7 +823,7 @@ container.addEventListener('toggle', event => {
 }, true);
 
 container.addEventListener('change', event => {
-  if (event.target.closest('[data-react-records]')) return;
+  if (event.target.closest('[data-react-records], [data-react-entry]')) return;
   if (event.target.name === 'shared-role') { room.command('set-role', { role: event.target.value }); return; }
   if (event.target.name === 'discussion-choice') { selectDiscussion(event.target.value); const confirm = container.querySelector('[data-command="first"], [data-command="final"]'); if (confirm) confirm.disabled = room.busy || !room.connected || Boolean(room.pending) || room.snapshot?.paused; return; }
   if (event.target.name === 'interpretation') {
@@ -913,7 +859,7 @@ container.addEventListener('click', event => {
   if (event.target.closest('.chapter-nav a[href="#"]') && performance.now() - bookBackAt < 600) event.preventDefault();
 });
 container.addEventListener('click', event => {
-  if (event.target.closest('[data-react-books], [data-react-legacy-nav], [data-react-records]')) return;
+  if (event.target.closest('[data-react-books], [data-react-legacy-nav], [data-react-records], [data-react-entry]')) return;
   const target = event.target.closest('[data-action]');
   if (!target || target.disabled) return;
   const action = target.dataset.action;
@@ -928,8 +874,6 @@ container.addEventListener('click', event => {
     if (retryFocused) (container.querySelector('[data-action="retry-discussion-save"]') || container.querySelector('#chapter-title'))?.focus({ preventScroll: true });
   }
   else if (action === 'hide-recovery') { room.recoveryCode = null; render({ focus: false }); }
-  else if (action === 'entry-recover') setEntryMode('recover');
-  else if (action === 'entry-host-recover') setEntryMode('host-recover');
   else if (action === 'copy-host-key') {
     const status = container.querySelector('[data-host-key-status]'), key = normalizeHostKey(room.session?.hostKey);
     if (key && status) {
@@ -961,36 +905,10 @@ container.addEventListener('click', event => {
   else if (action === 'cancel-retry') { pendingParent = null; go('#story'); }
   else if (action === 'reload') location.reload();
   else if (action === 'think') { showThought = !showThought; render(); if (showThought) document.querySelector(location.hash === '#room' ? '#room-reflection' : '#reflection').focus(); else container.querySelector('[data-action="think"]').focus(); }
-  else if (action === 'class-code-change') { resetClassEntry(); history.replaceState(null, '', '#class'); render(); }
-  else if (action === 'entry-create' || action === 'entry-join') setEntryMode(action === 'entry-create' ? 'create' : 'join');
-  else if (action === 'room-work') {
-    const id = target.dataset.work;
-    const pending = room.pending;
-    if (location.hash !== '#group' || entryMode !== 'create' || room.session || room.busy || !episodes.some(item => item.id === id) || (pending && (pending.entry !== 'create' || pending.body.episode !== id))) return;
-    selectedEpisodeId = id;
-    chosenRole = getEpisode(id).roles[0].id;
-    pendingParent = null;
-    roomDialogWork = id;
-    render({ focus: false });
-  }
-  else if (action === 'close-room-dialog') closeRoomDialog();
   else if (action === 'return-room') { showThought = false; reviewIndex = 0; go('#room'); room.poll(); }
-  else if (action === 'retry-room') {
-    const generation = entryGeneration, mode = entryMode;
-    room.retry().then(ok => finishRoomEntry(ok, generation, mode));
-  }
+  else if (action === 'retry-room') room.retry();
   else if (action === 'forget-room') { room.forget(); go('#group'); }
-  else if (action === 'leave-room') {
-    if (room.busy) return;
-    if (hostAway()) {
-      if (confirm('이 기기에서만 방 연결을 해제해요. 내 기록과 자리는 남아요. 다시 들어오려면 진행자에게 복구코드를 받아요.')) { room.forget(); go('#group'); }
-      return;
-    }
-    if (room.pending || (!room.snapshot && !room.unavailable)) return;
-    if (!confirm(room.snapshot?.host && !room.snapshot.classroom ? '방을 끝낼까요?' : '방을 나갈까요?')) return;
-    if (!room.snapshot || room.unavailable || room.snapshot.phase === 'closed' || room.snapshot.contentChanged) { room.forget(); go('#group'); return; }
-    room.command('leave').then(ok => { if (ok) { room.forget(); go('#group'); } });
-  }
+  else if (action === 'leave-room') leaveRoom();
   else if (action === 'room-command') {
     if (target.dataset.command === 'abort-round' && !confirm('이번 활동을 미완료로 남기고 대기실로 돌아갈까요?')) return;
     const fields = {};
@@ -1024,14 +942,12 @@ container.addEventListener('click', event => {
     const role = source?.roles.find(r=>r.id===target.dataset.role);
     if (role) openPerspectiveReading(source,role,target);
   }
-  else if (action === 'lobby') { ready = false; go('#lobby'); }
-  else if (action === 'ready') { ready = !ready; render(); document.querySelector('[data-action="ready"]').focus(); }
-  else if (action === 'start-preview' && ready) start('preview', getEpisode(selectedEpisodeId).roles[0].id);
+  else if (action === 'lobby') go('#lobby');
   else if (action === 'confirm' && selected && attempt?.stage === 'scene') { const next = submitAction(attempt, selected); if (next !== attempt) { updateAttempt(next); playEffect('confirm'); render(); } }
   else if (action === 'program' && attempt?.stage === 'scene') { updateAttempt(submitAction(attempt, programAction(attempt))); render(); }
   else if (action === 'next' && attempt) { updateAttempt(advance(attempt)); render(); }
   else if (action === 'finish' && attempt?.stage === 'compare') { updateAttempt({ ...attempt, stage: 'finish' }); render(); }
-  else if (action === 'retry' && attempt) { selectedEpisodeId = (episodes.find(item => item.id === attempt.episode) || episodes.find(item => item.title === episodeFor(attempt).title) || defaultEpisode).id; chosenRole = getEpisode(selectedEpisodeId).roles.find(role => role.id !== attempt.role)?.id || getEpisode(selectedEpisodeId).roles[0].id; pendingParent = attempt.episode === selectedEpisodeId ? attempt.id : null; ready = false; go(attempt.mode === 'preview' ? '#lobby' : '#solo'); }
+  else if (action === 'retry' && attempt) { selectedEpisodeId = (episodes.find(item => item.id === attempt.episode) || episodes.find(item => item.title === episodeFor(attempt).title) || defaultEpisode).id; chosenRole = getEpisode(selectedEpisodeId).roles.find(role => role.id !== attempt.role)?.id || getEpisode(selectedEpisodeId).roles[0].id; pendingParent = attempt.episode === selectedEpisodeId ? attempt.id : null; go(attempt.mode === 'preview' ? '#lobby' : '#solo'); }
   else if (action === 'read-record') { reviewIndex = 0; go(`#record:${target.dataset.id}`); }
   else if (action === 'resume') go('#story');
   else if (action === 'home') go('#');
@@ -1039,44 +955,10 @@ container.addEventListener('click', event => {
   else if (action === 'solo') { pendingParent = null; go('#solo'); }
 });
 
-container.addEventListener('keydown', event => {
-  const dialog = container.querySelector('#room-create-dialog[open]');
-  if (event.key !== 'Tab' || !dialog?.contains(event.target)) return;
-  const controls = [...dialog.querySelectorAll('input, button')].filter(control => !control.disabled);
-  const edge = event.shiftKey ? controls[0] : controls.at(-1);
-  if (event.target === edge) {
-    event.preventDefault();
-    (event.shiftKey ? controls.at(-1) : controls[0])?.focus();
-  }
-});
-
-container.addEventListener('cancel', event => {
-  if (event.target !== container.querySelector('#room-create-dialog')) return;
-  event.preventDefault();
-  closeRoomDialog();
-}, true);
-container.addEventListener('close', event => {
-  if (!event.target.isConnected || event.target !== container.querySelector('#room-create-dialog') || event.target.open) return;
-  closeRoomDialog();
-}, true);
-
 container.addEventListener('input', event => {
-  if (event.target.closest('[data-react-records]')) return;
-  if (['room-nickname', 'room-code', 'recovery-code', 'host-recovery-key'].includes(event.target.id)) entryDraft[event.target.name] = event.target.value;
+  if (event.target.closest('[data-react-records], [data-react-entry]')) return;
   if (event.target.id === 'reflection' && active()) { updateAttempt({ ...active(), reflection: event.target.value }); refreshOwnSaveStatus(); }
   if (event.target.id === 'room-reflection' && roomAttempt()) { const attempt = { ...roomAttempt(), reflection: event.target.value }; updateAttempt(attempt); readingWriting.short(attempt, true); }
-});
-container.addEventListener('submit', async event => {
-  if (event.target.closest('[data-react-records]')) return;
-  if (event.target.id.startsWith('class-')) { event.preventDefault(); await handleClassSubmit(event.target, room, () => render({ focus: false }), () => go('#room')); return; }
-  if (event.target.id !== 'room-entry') return;
-  event.preventDefault();
-  if (room.busy || room.pending || room.session || location.hash !== '#group' || (entryMode === 'create' && !roomDialogWork)) return;
-  const generation = entryGeneration, mode = entryMode;
-  const form = new FormData(event.target);
-  entryDraft = { nickname: String(form.get('nickname') || ''), code: String(form.get('code') || ''), recoveryCode: String(form.get('recoveryCode') || ''), hostKey: String(form.get('hostKey') || '') };
-  const entered = entryMode === 'host-recover' ? await room.recoverHost(entryDraft.code, entryDraft.hostKey) : entryMode === 'recover' ? await room.recover(entryDraft.code, entryDraft.recoveryCode) : await room.enter(entryMode, String(form.get('nickname') || ''), String(form.get('code') || ''), null, selectedEpisodeId);
-  finishRoomEntry(entered, generation, mode);
 });
 document.querySelector('.skip-link').addEventListener('click', event => {
   if (!container.hidden) {
@@ -1084,8 +966,8 @@ document.querySelector('.skip-link').addEventListener('click', event => {
     document.querySelector('#chapter-title').focus();
   }
 });
-container.addEventListener('click', event => { if (event.target.closest('[data-react-records]')) return; if (event.target.closest('[data-activity-tools]')) document.querySelector('#tools-dialog').showModal(); });
-window.addEventListener('hashchange', event => { disposeLegacyScene(); if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); entryGeneration++; roomDialogWork = null; disposeBooks(); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; render(); });
+container.addEventListener('click', event => { if (event.target.closest('[data-react-records], [data-react-entry]')) return; if (event.target.closest('[data-activity-tools]')) document.querySelector('#tools-dialog').showModal(); });
+window.addEventListener('hashchange', event => { disposeLegacyScene(); if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); disposeBooks(); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; render(); });
 room.subscribe(function onRoomEvent(reason) {
   if (location.hash === '#room' && readingWriting.enabled && readingWriting.composing) {
     readingWriting.deferredRoomSnapshot ||= reason === 'snapshot';
@@ -1100,6 +982,7 @@ room.subscribe(function onRoomEvent(reason) {
     if ((reason === 'snapshot' || reason === 'status') && (location.hash.startsWith('#record:') || location.hash.startsWith('#compare:')) && !document.querySelector('#comparison-reflection')) render({ focus: false });
     return;
   }
+  if (entryRoute(location.hash)) { entryStore.configure(); return; }
   if (isDialogueActivity(room.snapshot) && location.hash === '#room') {
     const s = room.snapshot;
     // Who takes part (roster edition) changes the screen too: a friend leaving, or this student being excluded.
@@ -1135,8 +1018,6 @@ room.subscribe(function onRoomEvent(reason) {
         else button.textContent = '전하고 있어요';
       }
     });
-    const nickname = container.querySelector('#room-create-dialog #room-nickname');
-    if (nickname) nickname.readOnly = true;
     container.querySelectorAll('[name="room-choice"], [name="discussion-choice"], [name="shared-role"]').forEach(input => { input.disabled = true; });
     return;
   }

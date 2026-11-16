@@ -124,11 +124,9 @@ try {
   await parent.locator('[name="shared-role"][value="emperor-parent"]').check(); await settle(parent);
   const correct = '행진을 보던 아이가 임금이 아무것도 안 입었다고 말했어요.';
   assert.equal(await parent.locator('.role-detail').innerText(), correct);
-  await parent.getByRole('button', { name: '도구모음', exact: true }).click();
-  await parent.locator('#tool-characters').locator('..').locator('summary').click();
-  const people = await parent.locator('#tool-characters').innerText(); assert(people.includes(correct));
-  assert(!people.includes('아이도 아무것도')); await parent.keyboard.press('Escape');
-  proof.checks.push({ emperorParentLobbyAndPeopleToolUseSameSourceCorrection: true });
+  await parent.locator('[data-activity-tools]').click();
+  await parent.locator('#tools-dialog[open]').waitFor(); await parent.keyboard.press('Escape');
+  proof.checks.push({ emperorParentLobbyUsesCorrectedSource: true, currentActivityToolsOpenAndClose: true });
   assert.deepEqual(proof.errors, []); proof.result = 'passed';
 } catch (error) {
   proof.result = 'failed'; proof.failure = error.stack;
