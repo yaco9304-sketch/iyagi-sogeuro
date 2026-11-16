@@ -28,3 +28,10 @@ html[data-contrast="contrast"] body:not(.teacher-dashboard) :is(.received,.actio
 .conversation-stage, .first-reading-stage, body:not(.teacher-dashboard) #ensemble .prose { font-family: 'Experience Reading', 'AppleMyungjo', serif; }
 .conversation-stage .palace-utterance p, .conversation-stage .palace-spoken { font-weight: 400; }
 .conversation-stage :is(button,legend,label), .first-reading-stage button { font-family: system-ui, sans-serif; }
+
+/* Work identity belongs to illustrations and paper, not changing controls or reading fonts. */
+body:not(.teacher-dashboard) #ensemble :is(h1,h2,h3,blockquote,.student-text), .reflection-stage, .reflection-dialog { font-family: 'Experience Reading', 'AppleMyungjo', serif; }
+body:not(.teacher-dashboard) #ensemble :is(button,input,select,textarea,label,legend,summary), .reflection-stage :is(button,summary), .reflection-dialog :is(button,label,summary) { font-family: system-ui,sans-serif; }
+
+body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
+@media(max-width: 600px) { body:not(.teacher-dashboard) #ensemble { padding-inline-start: 66px; } }

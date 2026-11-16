@@ -17644,6 +17644,18 @@
         "docs/planning/작품별-UIUX-통일-2026-11-16.md",
         "output/development/ui-unification-2026-11-16/browser/results.json"
       ]
+    },
+    {
+      "id": "WORK-UI-CONSISTENCY-FOLLOWUP-20261116",
+      "date": "2026-11-16",
+      "title": "작품 테마 글꼴·강조색 잔여 차이 수정",
+      "application": "대화창 밖의 줄거리·소개·감상 테마도 공통 글꼴/강조색으로 연결; 실제 7요소 스타일 비교",
+      "read_scope": "기존 UI 통일 기록 재참조. Modern Web Guidance brand-consistent-forms 확인; 새 API 적용 없음",
+      "limitations": "Chrome 패드 화면 모의 검사. 실제 학생·실기기 검증 아님.",
+      "evidence_paths": [
+        "docs/development/작품별-화면통일-후속-2026-11-16.md",
+        "output/development/work-theme-consistency-2026-11-16/results.json"
+      ]
     }
   ]
 }

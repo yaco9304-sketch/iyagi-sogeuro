@@ -2,8 +2,8 @@
 @font-face { font-family: 'Story Myeongjo'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Story Hahmlet'; src: url('assets/fonts/hahmlet/Hahmlet[wght].ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
 [data-book-theme] { --book-accent: #993f2c; --book-muted: #4e5853; --book-ink: #24352f; --book-line: #92988b; --book-wash: #e8ece3; --book-reading-font: 'Story Myeongjo', serif; --book-paper: #faf8f0; --book-texture: url('assets/paper/hanji.svg'); }
-:is([data-book-theme="world-tale"],[data-book-theme="world-literature"]) { --book-paper: #efeee5; --book-texture: url('assets/paper/parchment.svg'); --book-accent: #743b3b; --book-reading-font: 'Story Hahmlet', serif; }
-[data-book-theme="modern-literature"] { --book-paper: #fffefa; --book-texture: url('assets/paper/book-paper.svg'); --book-accent: #354b60; }
+:is([data-book-theme="world-tale"],[data-book-theme="world-literature"]) { --book-paper: #efeee5; --book-texture: url('assets/paper/parchment.svg'); }
+[data-book-theme="modern-literature"] { --book-paper: #fffefa; --book-texture: url('assets/paper/book-paper.svg'); }
 body.in-story[data-book-theme] { --surface: var(--book-paper); --surface-muted: #f0f1eb; --border: #b9bcb1; --border-strong: #738077; background: #e8ece6; min-height: 100svh; }
 body.in-story::before { content: ''; position: fixed; z-index: -1; inset: 0; background: linear-gradient(#ffffffd9, #ffffffd9), url('assets/shelf/study-room-v1.webp') center / cover no-repeat; pointer-events: none; }
 .in-story .experience { max-width: none; width: 100%; padding: 16px max(40px, calc((100% - 1240px) / 2)) 80px; }
