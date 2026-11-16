@@ -531494,5 +531494,405 @@
     "evidence": [
       "output/assets/branch-flow-2026-11-16/production.json"
     ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/settings-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/settings-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/settings-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/settings-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/settings-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/teacher-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/teacher-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/teacher-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/teacher-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/entry/teacher-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/class-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/class-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/class-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/class-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/class-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/return-character-experience-emperor-clothes-v1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/return-character-experience-everlasting-shirt-v1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/return-character-experience-happy-prince-v1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/return-character-experience-honggildong-v3.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/return-tokki-experience.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/welcome-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/welcome-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/welcome-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/welcome-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/panel/welcome-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-emperor-clothes-v1-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-emperor-clothes-v1-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-emperor-clothes-v1-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-everlasting-shirt-v1-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-everlasting-shirt-v1-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-everlasting-shirt-v1-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-happy-prince-v1-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-happy-prince-v1-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-happy-prince-v1-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-honggildong-v3-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-honggildong-v3-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-honggildong-v3-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-palace-draft-v4-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-palace-draft-v4-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-tools-only-2026-11-16/workspace/workspace-palace-draft-v4-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 기능 전용 화면과 학생 작성·설정 보존의 자체 검증 캡처. 새 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-tools-only-2026-11-16/verification.json"
+    ]
   }
 }

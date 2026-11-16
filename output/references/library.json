@@ -16617,6 +16617,60 @@
         "output/assets/branch-flow-2026-11-16/production.json",
         "evidence/media/README.md"
       ]
+    },
+    {
+      "id": "UI-TEACHER-NEARPOD-20261116",
+      "category": "product_reference",
+      "title": "Nearpod FAQ",
+      "publisher": "Nearpod",
+      "urls": [
+        "https://nearpod.com/frequently-asked-questions"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "공식 웹 문서 텍스트 열람: For Teachers와 Classroom Management & Workflow 관련 절",
+      "design_use": "참가 코드, 교사 진행 제어, 실시간 참여·응답 확인을 기존 교사 기능 분류에 적용",
+      "limitations": "로그인한 제품 실행·교사 관찰·효과 검증 아님. 다른 제품의 기능 소개를 현재 프로그램의 교육 효과 근거로 사용하지 않음.",
+      "application_status": "교사 기능 분류·내부 이동에 적용; 기존 서버 동작과 학생 기록 보존",
+      "evidence_paths": [
+        "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md",
+        "output/development/teacher-tools-only-2026-11-16/verification.json"
+      ]
+    },
+    {
+      "id": "UI-TEACHER-KAHOOT-20261116",
+      "category": "product_reference",
+      "title": "Kahoot! quiz reports",
+      "publisher": "Kahoot! Help & Resource Center",
+      "urls": [
+        "https://support.kahoot.com/hc/en-us/articles/360035063054-Kahoot-quiz-reports"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "공식 웹 문서 텍스트 열람: How to use a report, Summary, Participants 관련 절",
+      "design_use": "모둠 진행과 개인별 학생 글 확인을 구분하고 내려받기·삭제 유지. 점수·순위는 미적용",
+      "limitations": "로그인한 제품 실행·교사 관찰·효과 검증 아님. 다른 제품의 기능 소개를 현재 프로그램의 교육 효과 근거로 사용하지 않음.",
+      "application_status": "교사 기능 분류·내부 이동에 적용; 기존 서버 동작과 학생 기록 보존",
+      "evidence_paths": [
+        "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md",
+        "output/development/teacher-tools-only-2026-11-16/verification.json"
+      ]
+    },
+    {
+      "id": "UI-TEACHER-CLASSROOMSCREEN-20261116",
+      "category": "product_reference",
+      "title": "Your dashboard",
+      "publisher": "Classroomscreen",
+      "urls": [
+        "https://classroomscreen.com/helpcenter/your-classroomscreen-dashboard"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "공식 웹 문서 텍스트 열람: Your dashboard와 Meet your screen decks 관련 절",
+      "design_use": "새 작업과 저장된 작업 이어받기를 교사 입구에 배치. 폴더·미디어 관리·템플릿은 미적용",
+      "limitations": "로그인한 제품 실행·교사 관찰·효과 검증 아님. 다른 제품의 기능 소개를 현재 프로그램의 교육 효과 근거로 사용하지 않음.",
+      "application_status": "교사 기능 분류·내부 이동에 적용; 기존 서버 동작과 학생 기록 보존",
+      "evidence_paths": [
+        "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md",
+        "output/development/teacher-tools-only-2026-11-16/verification.json"
+      ]
     }
   ],
   "archived_catalogs": [

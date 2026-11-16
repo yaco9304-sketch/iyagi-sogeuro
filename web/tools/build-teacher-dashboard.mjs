@@ -23,7 +23,7 @@ for(const file of ['ensemble.css','teacher-dashboard.css','assets/book.svg','ass
 }
 const html=(await readFile(resolve(source,'teacher.html'),'utf8'))
  .replace('data-teacher>','data-teacher data-student-base="'+student+'">')
- .replace('href="index.html"','href="'+student+'"').replace('href="teacher-guide.html"','href="'+student+'teacher-guide.html"');
+ .replace('href="index.html"','href="'+student+'"');
 await writeFile(resolve(output,'index.html'),html);copied.add('index.html');
 await writeFile(resolve(output,'vercel.json'),JSON.stringify({framework:null,buildCommand:'',rewrites:[{source:'/api/:path*',destination:student+'api/:path*'}],headers:[{source:'/(.*)',headers:[{key:'X-Content-Type-Options',value:'nosniff'}]}]},null,2));copied.add('vercel.json');
 await writeFile(resolve(output,'.vercelignore'),'.git\n');

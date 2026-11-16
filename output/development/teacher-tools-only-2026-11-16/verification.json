@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-16",
+  "owner": "main session",
+  "scope": "teacher-only global entry, operational dashboard sections, student contextual history/settings retained",
+  "tests": [
+    {
+      "command": "npm test",
+      "passed": 697,
+      "failed": 0
+    },
+    {
+      "command": "node tests/teacher-panel-browser.mjs",
+      "cases": 20,
+      "passed": true,
+      "includes": [
+        "teacher creation for all five works",
+        "lost successful response retries same request",
+        "same-page navigation",
+        "polling stops on close",
+        "all five student work routes keep content and focus"
+      ]
+    },
+    {
+      "command": "node tests/entry-settings-cleanup-browser.mjs",
+      "cases": 5,
+      "passed": true,
+      "includes": [
+        "reading/display/sound settings",
+        "teacher-only direct entry",
+        "legacy student records remain reachable"
+      ]
+    },
+    {
+      "command": "node tests/workspace-tools-browser.mjs",
+      "cases": 15,
+      "passed": true,
+      "includes": [
+        "all five works at three viewports",
+        "student authored draft survives teacher and history dialogs",
+        "history/download",
+        "125% text and high contrast"
+      ]
+    }
+  ],
+  "limits": [
+    "Chrome viewport emulation; no physical device validation",
+    "No student or teacher observation",
+    "No external model review",
+    "No new role-allocation, grading, or feedback API"
+  ],
+  "sources": "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md",
+  "student_data": "no manuscript, storage key, room version or production record mutations"
+}

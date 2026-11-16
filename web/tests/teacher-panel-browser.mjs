@@ -32,13 +32,13 @@ try {
       if (i === 2) await page.locator('#reading-background').selectOption('contrast');
       await page.keyboard.press('Escape');
     }
-    await page.getByRole('button', { name: '도구모음', exact: true }).click();
-    const entry = page.locator('#tools-dialog [data-open-teacher]');
-    const position = await entry.boundingBox(), tabs = await page.locator('#tools-dialog .tools-nav').boundingBox();
-    assert(position.y + position.height <= tabs.y);
+    const entry = page.getByRole('button', { name: '교사 공간', exact: true });
     await entry.click(); const panel = page.locator('#teacher-dialog');
     assert(await panel.isVisible()); assert.equal(context.pages().length, 1); assert.equal(new URL(page.url()).hash, '#solo');
     assert.equal(await panel.locator('iframe').count(), 0);
+    assert.equal(await panel.getByText('내 기록', { exact: true }).count(), 0);
+    assert.equal(await panel.locator('a[href*="guide"]').count(), 0);
+    assert.equal(await panel.getByRole('heading', {name:'진행하던 수업 이어받기'}).count(), 1);
     assert.equal(await panel.locator('select[name=episode] option').count(), 5);
     const work = Object.keys(ensembleWorks)[i];
     await panel.locator('select[name=episode]').selectOption(work);
@@ -58,20 +58,44 @@ try {
     await panel.locator('.code').waitFor(); const code = await panel.locator('.code').innerText();
     assert.equal(await panel.locator('.teacher-session h1').innerText(), ensembleWorks[work].title);
     assert.equal(await panel.locator('.teacher-group').count(), 1);
-    await page.waitForFunction(() => document.querySelector('#teacher-dialog .teacher-group'));
+    await panel.locator('[data-teacher-section=teacher-writing]').click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'teacher-writing');
+    await panel.locator('[data-teacher-section=teacher-storage]').click();
+    assert(await panel.locator('#teacher-retention').evaluate(e => e.open));
+    assert.equal(new URL(page.url()).hash, '#solo');
+    await panel.locator('[data-teacher-section=teacher-groups]').click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'teacher-groups');
+    await panel.evaluate(e => e.scrollTop=0);
     await page.screenshot({ path: `${out}/class-${width}.png`, fullPage: true });
     const overflow = await panel.evaluate(e => ({ width: e.scrollWidth - e.clientWidth, right: e.getBoundingClientRect().right, bottom: e.getBoundingClientRect().bottom }));
     assert(overflow.width <= 1 && overflow.right <= width + 1 && overflow.bottom <= height + 1);
     await panel.locator('.teacher-return').click(); const stoppedAt = reads;
     await page.waitForTimeout(1800); assert.equal(reads, stoppedAt, 'closed dashboard stops polling');
     assert(await entry.evaluate(e => e === document.activeElement));
-    await page.keyboard.press('Escape');
     assert.equal(new URL(page.url()).hash, '#solo');
-    await page.reload(); await page.getByRole('button', { name: '도구모음', exact: true }).click();
-    await page.locator('#tools-dialog [data-open-teacher]').click();
+    await page.reload(); await page.getByRole('button', { name: '교사 공간', exact: true }).click();
     await panel.locator('.code').waitFor(); assert.equal(await panel.locator('.code').innerText(), code);
-    checks.push({ width, height, work, sameTab: true, nativeDialog: true, resumeAfterReload: true, closeStopsPolling: true, lostCreateResponse: i === 0 });
+    checks.push({ width, height, work, sameTab: true, teacherOnly: true, sectionNavigation: true, nativeDialog: true, resumeAfterReload: true, closeStopsPolling: true, lostCreateResponse: i === 0 });
     await context.close();
+  }
+  const routes = ['#tokki-experience', ...Object.keys(ensembleWorks).filter(id => id !== 'palace-draft-v4').map(id => `#character-experience:${id}`)];
+  for (const hash of routes) for (const [width,height] of [[1024,768],[768,1024],[390,844]]) {
+    const page = await browser.newPage({ viewport:{width,height}, reducedMotion:'reduce' });
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(base + '/' + hash);
+    await page.locator('#experience:not([hidden])').waitFor();
+    const content = await page.locator('#experience').innerText();
+    const entry = page.getByRole('button', {name:'교사 공간',exact:true});
+    assert(await entry.isVisible());
+    await entry.click(); await page.locator('#teacher-dialog').waitFor();
+    await page.locator('.teacher-return').click();
+    assert.equal(new URL(page.url()).hash, hash);
+    assert.equal(await page.locator('#experience').innerText(), content);
+    assert(await entry.evaluate(e => e === document.activeElement));
+    assert(await page.locator('#experience').evaluate(e => e.scrollWidth <= e.clientWidth + 1));
+    if (width === 1024) await page.screenshot({path:`${out}/return-${hash.slice(1).replace(':','-')}.png`});
+    checks.push({hash,width,height,studentStatePreserved:true,teacherAccessible:true});
+    await page.context().close();
   }
   assert.deepEqual(errors, []);
 } finally {

@@ -43,10 +43,3 @@ body:not(.teacher-dashboard) #reflection .primary { justify-self: end; margin-bl
 }
 @media(forced-colors: active) { body:not(.teacher-dashboard) #act label:has(:checked) { outline: 2px solid Highlight; } }
 body:not(.teacher-dashboard) #workspace-tools { display: grid; place-items: center; padding: 8px; border: 0; background: transparent; }
-#workspace-tools-dialog { width: min(460px,calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 22px; }
-#workspace-tools-dialog > header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
-#workspace-tools-dialog h2 { margin: 0; }
-#workspace-tools-dialog header form { margin: 0; }
-#workspace-tools-dialog section { display: grid; gap: 10px; }
-#workspace-tools-dialog h3 { font-size: 1rem; margin: 0; color: #52664f; }
-#workspace-tools-dialog > a { display: flex; align-items: center; min-height: 44px; margin-top: 16px; color: #52664f; font-size: .9rem; }

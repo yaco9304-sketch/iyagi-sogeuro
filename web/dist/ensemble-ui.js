@@ -77,7 +77,7 @@ function render(){
  if(!teacherMode){error.textContent=(soloId?'':room.error||room.storageWarning)||localWarning||'';let retry=document.querySelector('#retry-room');if(!soloId&&room.pending&&!room.busy&&!retry){retry=document.createElement('button');retry.id='retry-room';retry.textContent='같은 요청 다시 전하기';retry.onclick=()=>room.retry();error.after(retry);}else if(!room.pending)retry?.remove();}
  const v=sessionView(),message=teacherMode?'':v?`${v.title} · ${v.node==='end'?'체험 마침':v.myTurn?'내 차례':v.partnerRole+' 차례'}`:'';if(notice.textContent!==message)notice.textContent=message;
 }
-function showHistory(){document.querySelector('#reading-body').innerHTML=`<h2 id="reading-title">지금까지 오간 말</h2>${sessionView().events.map(x=>`<p><strong>${esc(x.role)}</strong> · ${esc(x.label)}${x.private?' · 내가 본 일':''}</p>${x.speech?`<p>${esc(x.speech)}</p>`:''}`).join('')||'<p>아직 전한 말이 없어요.</p>'}`;dialog.showModal();}
+function showHistory(){document.querySelector('#reading-body').innerHTML=`<h2 id="reading-title">지금까지 오간 말</h2>${sessionView().events.map(x=>`<p><strong>${esc(x.role)}</strong> · ${esc(x.label)}${x.private?' · 내가 본 일':''}</p>${x.speech?`<p>${esc(x.speech)}</p>`:''}`).join('')||'<p>아직 전한 말이 없어요.</p>'}<button type="button" data-history-download>내 기록 내려받기</button>`;dialog.showModal();}
 function showReading(){
  const id=solo?soloId:room.snapshot.episode,pages=ensembleReadings(id);page=Math.max(0,Math.min(page,pages.length-1));const p=pages[page];
  document.querySelector('#reading-body').innerHTML=`<p class="eyebrow">${esc(editorialText(p.label))} · ${page+1}/${pages.length}쪽</p><h2 id="reading-title">${esc(p.title)}</h2><p class="prose">${esc(editorialText(p.text))}</p><p class="small">${esc(editorialText(p.source))}</p><div class="footer-actions"><button data-page="-1" ${page===0?'disabled':''}>앞 대목</button><button data-page="1" ${page===pages.length-1?'disabled':''}>다음 대목</button></div>`;
@@ -122,14 +122,9 @@ root.addEventListener('click',async e=>{
   }
  }catch(err){error.textContent=err.message;}
 });
-dialog.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){page+=Number(b.dataset.page);saveDraft();showReading();dialog.scrollTop=0;(document.querySelector('[data-page="1"]:not(:disabled)')||dialog.querySelector('form button'))?.focus();}});
+dialog.addEventListener('click',e=>{if(e.target.closest('[data-history-download]')){downloadable(solo||sessionView(),`${ensembleWorks[solo?soloId:room.snapshot.episode].title}-내기록.json`);return;}const b=e.target.closest('[data-page]');if(b){page+=Number(b.dataset.page);saveDraft();showReading();dialog.scrollTop=0;(document.querySelector('[data-page="1"]:not(:disabled)')||dialog.querySelector('form button'))?.focus();}});
 dialog.addEventListener('close',()=>render());
-if(!teacherMode){
- mountExperienceSettings();
- const launch=document.querySelector('#workspace-tools'), tools=document.querySelector('#workspace-tools-dialog');
- launch?.addEventListener('click',()=>{tools.querySelectorAll('[data-workspace-tool]').forEach(b=>b.disabled=!sessionView());tools.showModal();});
- tools?.addEventListener('click',e=>{const b=e.target.closest('[data-workspace-tool]');if(!b||b.disabled)return;if(b.dataset.workspaceTool==='history'){tools.close();showHistory();}else downloadable(solo||sessionView(),`${ensembleWorks[solo?soloId:room.snapshot.episode].title}-내기록.json`);});
-}
+mountExperienceSettings();
 if(!soloId){room.subscribe(render);room.start();}
 render();
 

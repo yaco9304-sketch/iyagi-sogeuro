@@ -79,9 +79,9 @@
   <p id="story-save-status" class="story-save-status" role="status"></p>
   <p id="role-announcement" class="sr-only" role="status"></p>
 
-  <nav class="utility-nav" aria-label="설정과 도움 도구">
+  <nav class="utility-nav" aria-label="설정과 교사 공간">
     <button class="utility-button settings-launcher" type="button" data-dialog="settings-dialog" aria-controls="settings-dialog" aria-haspopup="dialog" aria-label="설정"><svg aria-hidden="true"><use href="#icon-settings"/></svg></button>
-    <button class="utility-button tools-launcher" type="button" data-dialog="tools-dialog" aria-label="도구모음" aria-controls="tools-dialog" aria-haspopup="dialog" title="도구모음"><svg aria-hidden="true"><use href="#icon-menu"/></svg></button>
+    <button class="utility-button tools-launcher" type="button" data-open-teacher aria-label="교사 공간" aria-controls="teacher-dialog" aria-haspopup="dialog" title="교사 공간"><svg aria-hidden="true"><use href="#icon-menu"/></svg></button>
   </nav>
 
   <dialog id="settings-dialog" aria-labelledby="settings-title">
@@ -118,9 +118,9 @@
   </dialog>
 
   <dialog id="tools-dialog" aria-labelledby="tools-title">
-    <div class="dialog-header"><h2 id="tools-title">도구모음</h2><button class="close-button" type="button" data-close aria-label="도구모음 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+    <div class="dialog-header"><h2 id="tools-title">활동 기록·도움</h2><button class="close-button" type="button" data-close aria-label="활동 기록·도움 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
     <div class="dialog-body">
-      <p class="small-note" data-room-turn-notice role="status" hidden></p><button class="tools-teacher-entry" type="button" data-open-teacher><span>선생님 수업 관리</span><span aria-hidden="true">열기</span></button><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="activity" aria-pressed="true" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
+      <p class="small-note" data-room-turn-notice role="status" hidden></p><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="activity" aria-pressed="true" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
       <section class="tools-group" id="tools-activity" aria-labelledby="tools-activity-title">
       <h3 id="tools-activity-title">내 활동</h3>
       <details><summary>사건 기록</summary><div id="tool-history"></div><a class="text-button" href="#records" data-tool-link>시도별 기록 보기</a></details>

@@ -774,7 +774,6 @@ function render({ focus = true } = {}) {
   container.classList.remove('conversation-experience');
   const isLiteraryPreview = hash === '#reading-preview' || isReadingRoom || hash === '#reading-records';
   container.classList.toggle('literary-preview', isLiteraryPreview);
-  utilityNav.querySelector('.tools-launcher').hidden = isLiteraryPreview || isDialogueExperience;
   landing.hidden = !isLanding;
   container.hidden = isLanding;
   document.body.classList.toggle('in-story', !isLanding);
@@ -853,6 +852,7 @@ function render({ focus = true } = {}) {
   lastComparisonDetailsHash = comparisonDetailsHash;
   lastDialogueDetailsPage = detailsPage;
   if (isDialogueExperience) container.querySelector('.chapter-nav').insertAdjacentHTML('beforeend', button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"'));
+  if (!isLiteraryPreview && !isDialogueExperience && !preparationPage) container.querySelector('.chapter-nav').insertAdjacentHTML('beforeend', '<button type="button" class="text-button" data-activity-tools aria-haspopup="dialog" aria-controls="tools-dialog">활동 기록·도움</button>');
   container.querySelector('.chapter-nav').append(utilityNav);
   container.querySelector('.chapter-nav').after(notice);
   if (saveWarning) notice.after(saveWarning);
@@ -1237,6 +1237,7 @@ document.querySelector('.skip-link').addEventListener('click', event => {
     document.querySelector('#chapter-title').focus();
   }
 });
+container.addEventListener('click', event => { if (event.target.closest('[data-activity-tools]')) document.querySelector('#tools-dialog').showModal(); });
 document.querySelectorAll('[data-tool-link]').forEach(link => link.addEventListener('click', () => document.querySelector('#tools-dialog').close()));
 document.querySelectorAll('[data-tool-panel]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('[data-tool-panel]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));

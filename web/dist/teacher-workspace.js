@@ -93,7 +93,15 @@ export function mountTeacherWorkspace(root, { errorElement, studentBase = '' } =
   });
   root.addEventListener('click', async event => {
     const button = event.target.closest('button');
-    if (!button || busy) return;
+    if (!button) return;
+    if (button.dataset.teacherSection) {
+      const section = root.querySelector(`#${button.dataset.teacherSection}`);
+      if (section?.id === 'teacher-storage') section.querySelector('details').open = true;
+      section?.focus();
+      section?.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (busy) return;
     try {
       if (button.dataset.command) {
         if (button.dataset.command === 'close' && !confirm('진행 중인 활동도 마칩니다. 수업을 마칠까요?')) return;
