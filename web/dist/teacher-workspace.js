@@ -1,4 +1,4 @@
-import { teacherDashboard } from './teacher-dashboard.js';
+import { teacherDashboard, teacherViewLabels } from './teacher-dashboard.js';
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion } from './ensemble-content.js';
 import { newHostKey } from './friend-host-key.js';
 
@@ -7,6 +7,8 @@ const roles = { 'palace-draft-v4': 'rabbit', 'honggildong-v3': 'gildong', 'happy
 
 export function mountTeacherWorkspace(root, { errorElement, studentBase = '' } = {}) {
   let teacher = {}, snapshot = null, writing = null, recovery = null;
+  let navigation = ['home'];
+  const fieldValues = new Map();
   let busy = false, polling = false, active = false, timer, previous = '';
   try { teacher = JSON.parse(sessionStorage.getItem(sessionKey)) || {}; } catch {}
 
@@ -16,14 +18,16 @@ export function mountTeacherWorkspace(root, { errorElement, studentBase = '' } =
     catch { message('교사 복구 열쇠를 적어 두세요. 이 탭에 수업 정보를 보관하지 못했어요.'); }
   }
   function render() {
-    const html = teacherDashboard({ works: ensembleWorks, teacher, snapshot, busy, writing, recovery, studentBase });
+    for (const field of root.querySelectorAll('input,select,textarea')) fieldValues.set(field.id, field.value);
+    const html = teacherDashboard({ works: ensembleWorks, teacher, snapshot, busy, writing, recovery, studentBase, navigation });
     if (html === previous) return;
     const focused = root.contains(document.activeElement) ? document.activeElement.id : null;
-    const fields = [...root.querySelectorAll('input,select,textarea')].map(e => [e.id, e.value]);
     const opened = [...root.querySelectorAll('details[open]')].map(e => e.id).filter(Boolean);
     root.innerHTML = html;
     previous = html;
-    for (const [id, value] of fields) {
+    const modal = root.closest('#teacher-dialog');
+    if (modal) modal.dataset.teacherView = navigation.at(-1);
+    for (const [id, value] of fieldValues) {
       const field = [...root.querySelectorAll('input,select,textarea')].find(e => e.id === id);
       if (field) field.value = value;
     }
@@ -70,6 +74,9 @@ export function mountTeacherWorkspace(root, { errorElement, studentBase = '' } =
       const pending = teacher.pending, result = await request(pending.path, pending.body);
       if (result.token) { teacher.code = result.snapshot.code; teacher.token = result.token; teacher.key = pending.body.teacherKey; }
       snapshot = result.snapshot || snapshot; recovery = result.recovery || null;
+      if (result.token) navigation = ['home','before','prepare'];
+      else if (pending.body.type === 'start') navigation = ['home','during','monitor'];
+      else if (pending.body.type === 'close') navigation = ['home','after','writing'];
       if (result.deleted) writing = { deleted: true, records: [] };
       teacher.pending = null; remember();
     } catch (error) {
@@ -94,10 +101,13 @@ export function mountTeacherWorkspace(root, { errorElement, studentBase = '' } =
   root.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.dataset.teacherSection) {
-      const section = root.querySelector(`#${button.dataset.teacherSection}`);
-      section?.focus();
-      section?.scrollIntoView({ block: 'start' });
+    if (button.hasAttribute('data-teacher-back') || button.dataset.teacherView) {
+      const leaving = navigation.at(-1);
+      if (button.hasAttribute('data-teacher-back')) navigation.pop();
+      else if (Object.hasOwn(teacherViewLabels, button.dataset.teacherView)) navigation.push(button.dataset.teacherView);
+      render(); (root.closest('dialog') ? root : document.scrollingElement).scrollTop = 0;
+      const target = button.hasAttribute('data-teacher-back') ? root.querySelector(`[data-teacher-view="${leaving}"]`) : null;
+      (target || root.querySelector('#teacher-view-title'))?.focus({ preventScroll: true });
       return;
     }
     if (busy) return;
@@ -111,7 +121,7 @@ export function mountTeacherWorkspace(root, { errorElement, studentBase = '' } =
       switch (button.dataset.do) {
         case 'teacher-retry': await send(); break;
         case 'teacher-refresh': await poll(); break;
-        case 'teacher-new': teacher = {}; snapshot = writing = recovery = null; remember(); render(); break;
+        case 'teacher-new': teacher = {}; snapshot = writing = recovery = null; navigation = ['home','before','create']; remember(); render(); break;
         case 'writing-load': writing = await request(`/api/classes/${teacher.code}/writing`); render(); break;
         case 'writing-download': download(writing, `수업-${teacher.code}-글.json`); break;
         case 'writing-text': { const file = await request(`/api/classes/${teacher.code}/writing/text`); download(file.text, file.filename); break; }

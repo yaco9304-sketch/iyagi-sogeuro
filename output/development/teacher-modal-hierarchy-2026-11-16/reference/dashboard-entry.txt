@@ -1,0 +1,18 @@
+[p1 "역사전쟁: 삼국시대" | space "역사전쟁 교사 모달 계층 참고"(10): 1 managed, 0 untracked — p1* "역사전쟁: 삼국시대"]
+root
+  button "소리·화면 설정 열기" [ref=1, loc=css:button[aria-label="소리·화면 설정 열기"]]
+    text "⚙️"
+  container
+    button [ref=33]
+      text "←"
+      text "메인으로"
+    container
+      heading
+        text "교사 대시보드"
+      paragraph
+        text "수업 방 코드를 입력하면 해당 대시보드로 연결됩니다."
+      container
+        textbox [ref=34, loc=css:input[placeholder="예: ABC123"]]
+          text "예: ABC123"
+        button [ref=35]
+          text "입장"

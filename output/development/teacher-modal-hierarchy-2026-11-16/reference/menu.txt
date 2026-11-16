@@ -1,0 +1,69 @@
+[p1 "역사전쟁: 삼국시대" | space "역사전쟁 교사 모달 계층 참고"(10): 1 managed, 0 untracked — p1* "역사전쟁: 삼국시대"]
+root
+  button "소리·화면 설정 열기" [ref=1, loc=css:button[aria-label="소리·화면 설정 열기"]]
+    text "⚙️"
+  container
+    video
+    button "메뉴 열기" [ref=2, loc=css:button[aria-label="메뉴 열기"]]
+      svg_root
+    dialog "메뉴"
+      container
+        heading
+          text "메뉴"
+        button "메뉴 닫기" [ref=8, loc=css:button[aria-label="메뉴 닫기"]]
+          svg_root
+      container
+        paragraph
+          text "교사용"
+        button [ref=9]
+          text "수업 관리"
+        button [ref=10]
+          text "학습 현황"
+      container
+        paragraph
+          text "도움말"
+        anchor [ref=11, loc=href:/manual.html, url=https://history-war.onrender.com/manual.html]
+          text "사용 설명서"
+    container
+      container
+        heading
+          text "역사전쟁:삼국시대"
+        paragraph
+          text "역사를 다시 쓰다"
+        paragraph
+          text "연구보고서: 추체험과 토론을 통한 역사적 사고력 신장 ― 「역사전쟁: 삼국시대」 개발 및 적용"
+        paragraph
+          text "대상 학년: 초등학교 5학년"
+      container
+        container
+          image
+          heading
+            text "고구려"
+          paragraph
+            text "군사 강국"
+        container
+          image
+          heading
+            text "백제"
+          paragraph
+            text "문화 왕국"
+        container
+          image
+          heading
+            text "신라"
+          paragraph
+            text "외교 통일"
+      container
+        button [ref=3]
+          text "수업 참가"
+        button [ref=4]
+          text "혼자 해보기 (개별 학습)"
+  container
+    anchor [ref=5, loc=href:/terms, url=https://history-war.onrender.com/terms]
+      text "이용약관"
+    text "·"
+    anchor [ref=6, loc=href:/privacy, url=https://history-war.onrender.com/privacy]
+      text "개인정보처리방침"
+    text "·"
+    anchor [ref=7, loc=href:/credits, url=https://history-war.onrender.com/credits]
+      text "출처·저작권"

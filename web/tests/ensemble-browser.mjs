@@ -4,6 +4,7 @@ import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
 import {ensembleWorks} from '../dist/ensemble-content.js';
+import {openTeacherTask} from './teacher-navigation.mjs';
 const out=process.env.IYAGI_QA_OUTPUT;assert(out);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base=`http://127.0.0.1:${server.address().port}`,browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
@@ -13,7 +14,7 @@ const snapshot=p=>p.evaluate(async()=>{window.qaRoom=(await import('./room-clien
 async function original(p){await p.locator('[data-do=reading]').click();await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.id),'open-reading');await p.locator('[data-do=reading]').click();while(await p.locator('[data-page="1"]').isEnabled())await p.locator('[data-page="1"]').click();await p.locator('#reading form button').click();await p.locator('[data-do=read]').click();}
 try{
  for(const [id,w]of Object.entries(ensembleWorks)){
-  const t=await pageFor({width:1366,height:768});await t.goto(`${base}/teacher.html`);await t.locator('select[name=episode]').selectOption(id);await t.locator('#create button').click();await t.locator('.code').waitFor();const code=(await t.locator('.code').innerText()).trim();
+  const t=await pageFor({width:1366,height:768});await t.goto(`${base}/teacher.html`);await openTeacherTask(t,'create');await t.locator('select[name=episode]').selectOption(id);await t.locator('#create button').click();await t.locator('.code').waitFor();const code=(await t.locator('.code').innerText()).trim();
   const ps=[];for(let i=0;i<4;i++){const p=await pageFor();ps.push(p);await p.goto(`${base}/ensemble.html?class=${code}`);await p.locator('#nickname').fill(`학생${i+1}`);await p.locator('#join button').click();await p.locator('[data-do=ready]').click();}
   await t.locator('[data-command=start]').click();await ps[0].locator('#stage-title').waitFor();
   let turns=0;for(let pair=0;pair<2;pair++){
@@ -29,9 +30,9 @@ try{
   for(const p of ps)await original(p);
   for(let i=0;i<4;i++){const p=ps[i];await p.locator('#reflection-text').fill(`내 해석 ${i}: 원작의 말과 내 행동을 견주었다.`);await p.locator('#source-scene').selectOption('1');await p.setViewportSize({width:390,height:844});assert.equal(await p.locator('#source-scene').inputValue(),'1');assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)));await p.locator('#reflection .primary').click();await p.getByText('선생님에게 제출했어요.',{exact:false}).waitFor();}
   for(const p of ps.slice(2))assert(!(await p.locator('body').innerText()).includes('첫째 쌍의 개인 대사'));
-  await t.locator('[data-do=writing-load]').click();await t.locator('details').last().waitFor();assert((await t.locator('body').innerText()).includes('학생4'));
+  await openTeacherTask(t,'writing');await t.locator('[data-do=writing-load]').click();await t.locator('details').last().waitFor();assert((await t.locator('body').innerText()).includes('학생4'));
   await ps[0].screenshot({path:`${out}/${id}-finish-mobile.png`,fullPage:true});
-  t.on('dialog',d=>d.accept());await t.locator('[data-command=close]').click();await t.locator('#teacher-retention > summary').click();await t.locator('[data-do=writing-delete]').click();await t.getByText('서버 수집 글을 지웠습니다.').waitFor();
+  t.on('dialog',d=>d.accept());await openTeacherTask(t,'monitor');await t.locator('[data-command=close]').click();await openTeacherTask(t,'storage');await t.locator('[data-do=writing-delete]').click();await t.getByText('서버 수집 글을 지웠습니다.').waitFor();
   report.works.push({id,turns,multiplayer:true,authoredDraftReload:true,privateReflection:true,deletion:true});for(const p of [...ps,t])await p.context().close();
  }
  for(const id of Object.keys(ensembleWorks))for(const seat of [0,1]){

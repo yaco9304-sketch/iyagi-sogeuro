@@ -532564,5 +532564,685 @@
     "evidence": [
       "output/development/teacher-modal-frame-2026-11-16/verification.json"
     ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ego/before.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "ego-browser",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ego/home.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "ego-browser",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ego/create.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "ego-browser",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/happy-prince-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/happy-prince-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/happy-prince-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/palace-draft-v4-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/everlasting-shirt-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/palace-draft-v4-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/honggildong-v3-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/palace-draft-v4-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/emperor-clothes-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/everlasting-shirt-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/everlasting-shirt-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/everlasting-shirt-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/emperor-clothes-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/palace-draft-v4-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/honggildong-v3-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/emperor-clothes-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/emperor-clothes-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/honggildong-v3-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/honggildong-v3-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/ensemble/happy-prince-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/home-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/home-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/monitor-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/create-846.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/create-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/before-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/monitor-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/before-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/before-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/monitor-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/monitor-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/before-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/home-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/home-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/create-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/create-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/home-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/before-846.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/monitor-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/create-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/before-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/create-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/panel/home-846.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/teacher-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/teacher-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/settings-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/teacher-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/teacher-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/settings-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/settings-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/settings-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/settings-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/entry/teacher-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "교사 모달 내부 메뉴·기능·앞뒤 이동의 검증 캡처. 생성 삽화가 아님.",
+    "license": "프로그램 화면 검증 자료. 기존 자산의 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/reference/new-class.png": {
+    "category": "reference-screenshot",
+    "source_page": "https://history-war.onrender.com/",
+    "tool": "ego-browser",
+    "description": "역사전쟁 공개 UI의 기능 선택 단계 참고. 제품 자산으로 복제하지 않음.",
+    "license": "참고용 화면 캡처. 외부 앱 자산의 재배포 허락은 미확인; 제품 미사용.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/reference/dashboard-entry.png": {
+    "category": "reference-screenshot",
+    "source_page": "https://history-war.onrender.com/",
+    "tool": "ego-browser",
+    "description": "역사전쟁 공개 UI의 기능 선택 단계 참고. 제품 자산으로 복제하지 않음.",
+    "license": "참고용 화면 캡처. 외부 앱 자산의 재배포 허락은 미확인; 제품 미사용.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/reference/classes.png": {
+    "category": "reference-screenshot",
+    "source_page": "https://history-war.onrender.com/",
+    "tool": "ego-browser",
+    "description": "역사전쟁 공개 UI의 기능 선택 단계 참고. 제품 자산으로 복제하지 않음.",
+    "license": "참고용 화면 캡처. 외부 앱 자산의 재배포 허락은 미확인; 제품 미사용.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/teacher-modal-hierarchy-2026-11-16/reference/menu.png": {
+    "category": "reference-screenshot",
+    "source_page": "https://history-war.onrender.com/",
+    "tool": "ego-browser",
+    "description": "역사전쟁 공개 UI의 기능 선택 단계 참고. 제품 자산으로 복제하지 않음.",
+    "license": "참고용 화면 캡처. 외부 앱 자산의 재배포 허락은 미확인; 제품 미사용.",
+    "evidence": [
+      "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
+      "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+    ]
+  },
+  "output/development/image-worker-handoff-2026-11-16/h04c-result.png": {
+    "category": "verification-screenshot",
+    "source_page": "Google Flow project UI",
+    "tool": "ego-browser / separate GPT image tab",
+    "description": "이미지 재개 요청의 실제 사용량 한도 실패 증거. 새 생성 원본이 아님.",
+    "license": "서비스 화면 검증 자료, 제품 미사용.",
+    "evidence": [
+      "output/development/image-worker-handoff-2026-11-16/status.md"
+    ]
+  },
+  "output/development/image-worker-handoff-2026-11-16/h04b-limit.png": {
+    "category": "verification-screenshot",
+    "source_page": "Google Flow project UI",
+    "tool": "ego-browser / separate GPT image tab",
+    "description": "이미지 재개 요청의 실제 사용량 한도 실패 증거. 새 생성 원본이 아님.",
+    "license": "서비스 화면 검증 자료, 제품 미사용.",
+    "evidence": [
+      "output/development/image-worker-handoff-2026-11-16/status.md"
+    ]
   }
 }

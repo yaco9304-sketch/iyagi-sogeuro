@@ -16048,7 +16048,29 @@
         "output/development/role-briefing-ux-hydrogen-2026-11-16/references.json"
       ],
       "investigator": "AGY Gemini 4 Hydrogen",
-      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+      "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md",
+      "subsequent_reads": [
+        {
+          "accessed_on": "2026-11-16",
+          "investigator": "메인 세션",
+          "urls": [
+            "https://history-war.onrender.com/",
+            "https://history-war.onrender.com/teacher/classes",
+            "https://history-war.onrender.com/teacher/dashboard"
+          ],
+          "read_scope": "ego lite 실제 공개 UI 조작: 메뉴 → 수업 관리 → 새 수업 만들기 입력 영역 열기/닫기, 메뉴 → 학습 현황의 방 코드 입력 입구. 수업 생성·참가·게임 실행 없음.",
+          "design_use": "기능 선택 뒤 필요한 입력을 여는 계층. 우리 프로그램에서는 교사 모달 내부 홈 → 전/중/후 → 기능 화면으로 적용.",
+          "limitations": "원작 수업 관리 경로는 별도 페이지다. 원작이 모두 모달이라고 일반화하지 않음. 자산/코드/금색 검정 스타일 복제·교육 효과 검증 아님.",
+          "application_status": "교사 모달 내부 계층 구현·로컬 검증",
+          "evidence_paths": [
+            "output/development/teacher-modal-hierarchy-2026-11-16/reference/menu.txt",
+            "output/development/teacher-modal-hierarchy-2026-11-16/reference/classes.txt",
+            "output/development/teacher-modal-hierarchy-2026-11-16/reference/new-class.txt",
+            "output/development/teacher-modal-hierarchy-2026-11-16/reference/dashboard-entry.txt",
+            "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+          ]
+        }
+      ]
     },
     {
       "id": "UX-REF-ABCD-20261116",
@@ -16703,6 +16725,21 @@
         "output/development/teacher-lifecycle-2026-11-16/accessibility-guide.md",
         "output/development/teacher-lifecycle-2026-11-16/verification.json",
         "output/development/teacher-lifecycle-2026-11-16/deployment.json"
+      ]
+    },
+    {
+      "id": "UI-TEACHER-MODAL-HIERARCHY-20261116",
+      "category": "technical_reference",
+      "title": "교사 모달 내부의 기능 선택과 한 단계 뒤로",
+      "publisher": "Modern Web Guidance / 사용자 확정",
+      "accessed_on": "2026-11-16",
+      "read_scope": "hierarchical modal navigation 검색 및 stack-drill-down 가이드 전체 734행. 역사전쟁 공개 화면과 현재 교사 UI 실행.",
+      "design_use": "현재 화면만 렌더링, 부모 메뉴로의 명시적 뒤로 버튼과 초점 복귀, 메뉴 이동 시 입력값 메모리 보존.",
+      "limitations": "가이드의 전체 화면 URL 스택·수평 스냅·스와이프는 미적용. 현재 작업은 학생 주소를 유지하는 모달 내부 기능 선택이다. 실기기·화면 낭독기·학생 관찰 아님.",
+      "application_status": "구현·메인 자체 브라우저 검사 통과",
+      "evidence_paths": [
+        "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md",
+        "output/development/teacher-modal-hierarchy-2026-11-16/verification.json"
       ]
     }
   ],

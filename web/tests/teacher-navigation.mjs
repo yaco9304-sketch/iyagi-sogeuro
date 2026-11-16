@@ -1,0 +1,8 @@
+const stages={create:'before',recover:'before',prepare:'before',key:'before',monitor:'during',writing:'after',storage:'after'};
+export async function openTeacherTask(page,task){
+ await page.locator('[data-teacher-screen]').waitFor();
+ for(let i=0;i<8 && await page.locator('[data-teacher-back]').count();i++)await page.locator('[data-teacher-back]').click();
+ if(task==='home')return;
+ await page.locator(`[data-teacher-view="${stages[task]||task}"]`).click();
+ if(stages[task])await page.locator(`[data-teacher-view="${task}"]`).click();
+}

@@ -368,3 +368,5 @@ ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다�
 2026-11-16 교사 전·중·후 분류: `output/development/teacher-lifecycle-2026-11-16/` PNG는 로컬 Chrome 화면 크기 모의 검증과 기존 프로그램 자산 표시 캡처다. 새 생성 삽화·외부 서비스 실행·실기기·학생 관찰 자료가 아니다. [검증 범위](../../output/development/teacher-lifecycle-2026-11-16/verification.json).
 
 2026-11-16 교사 중앙 모달: `output/development/teacher-modal-frame-2026-11-16/` PNG는 기존 프로그램의 로컬 Chrome 검증·실패 증거다. 생성 이미지·외부 제품 실행·학생 관찰이 아니다. [검증 범위](../../output/development/teacher-modal-frame-2026-11-16/verification.json).
+
+2026-11-16 교사 모달 계층: `output/development/teacher-modal-hierarchy-2026-11-16/` reference PNG는 ego lite로 직접 확인한 역사전쟁 공개 UI의 참고 캡처이며 자산·코드를 복제하지 않았다. panel/entry/ensemble/ego PNG는 로컬 프로그램 검증이다. 별도 이미지 GPT 탭의 한도 실패 PNG도 새 생성물과 구분하여 등록했다. [범위](../../output/development/teacher-modal-hierarchy-2026-11-16/verification.json).

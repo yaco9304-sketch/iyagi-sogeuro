@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-16",
+  "requested_model": "gpt-6.1-terra",
+  "requested_effort": "medium",
+  "launch_outcome": {
+    "kind": "terminal",
+    "handle": "term_e03013cf-17c3-4782-84a7-4446fb5261fb",
+    "paneKey": "01cf3d29-8d7b-41e4-852d-3c23a978b23b:b9e9c763-2824-49c1-9815-4c3d16c04475"
+  },
+  "prompt_outcome": "handed-to-terminal",
+  "tab_title": "이미지 제작 · GPT",
+  "operationId": "1794830392336-0ddba1fe9edb495d987c125551a76f94",
+  "ownership": "Images only delegated; main continues teacher UI. Image folder left outside the UI commit.",
+  "observed_terminal_model_label": "GPT-6.1-Sol high",
+  "model_note": "Launch requested Terra medium; a later terminal UI showed Sol high. Do not infer the image synthesizer model from the agent model. Flow UI displayed Nano Banana Pro."
+}

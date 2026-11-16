@@ -1,0 +1,62 @@
+[p1 "이야기 속으로" | space "역사전쟁 교사 모달 계층 참고"(10): 1 managed, 0 untracked — p1* "이야기 속으로"]
+root
+  image
+  video
+  svg_root
+  svg_root
+  container
+    container "이야기속으로"
+      paragraph
+        text "초등 6학년"
+      heading
+        text "이야기"
+        text "속"
+        text "으로"
+      svg_root
+      paragraph
+        text "인물이 되어 만나고,"
+        text "나의 선택으로 다시 읽는 이야기"
+    container "이야기 체험 방법"
+      button [ref=36]
+        text "혼자 하기"
+        text "혼자 인물이 되어 보기"
+      anchor [ref=37, loc=href:/#class, url=http://127.0.0.1:58757/#class]
+        text "함께 하기"
+        text "수업 코드로 친구들과 함께 읽기"
+    container "이용 안내"
+      button [ref=38]
+        text "개인정보처리방침"
+      button [ref=39]
+        text "이용약관"
+      button [ref=40]
+        text "저작권 및 출처"
+  container "설정과 교사 공간"
+    button "설정" [ref=41, loc=css:button[aria-label="설정"]]
+      svg_root
+    button "교사 공간" [ref=42, loc=css:button[aria-label="교사 공간"]]
+      svg_root
+  dialog_modal "교사 공간" [ref=43]
+    container
+      heading [ref=44]
+        text "교사 공간"
+      form
+        button "교사 공간 닫기" [ref=45, loc=css:button[aria-label="교사 공간 닫기"]]
+          text "닫기"
+          text "×"
+    container
+      button [ref=50]
+        text "← 수업 전"
+      heading [ref=51]
+        text "새 수업 열기"
+      form
+        text "함께 읽을 작품"
+        combobox [ref=52, loc=css:select[name="episode"]]
+          text "홍길동전"
+        text "모둠 수 · 모둠마다 4명"
+        spinbutton [ref=53, loc=css:input[name="groups"]]
+          text "2"
+        button [ref=54]
+          text "수업 열기"
+        paragraph
+          text "네 명이 두 명씩 인물을 맡습니다. 대사는 같은 쌍의 상대와 교사에게, 감상은 교사에게 보입니다. 제출한 글은 30일 보관합니다."
+[more content below the viewport: scrollY=0, viewport 766 / page 796 px; scroll or use snapshot({ scope: "full_page" })]

@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-16",
+  "owner": "main session",
+  "requirement": "modal home → before/during/after menu → selected operation screen; explicit one-level Back; no long section list",
+  "reference_execution": {
+    "site": "https://history-war.onrender.com/",
+    "observed": [
+      "menu teacher actions",
+      "teacher/classes listing",
+      "new-class input expansion",
+      "teacher/dashboard room-code entry"
+    ],
+    "not_done": [
+      "created a public class",
+      "joined/played the game"
+    ],
+    "adaptation": "Reference uses separate routes for some views; this project keeps its teacher hierarchy inside one modal and preserves student URL."
+  },
+  "tests": {
+    "unit_passed": 697,
+    "unit_failed": 0,
+    "panel_cases": 26,
+    "entry_settings_cases": 5,
+    "multiplayer_works": 5,
+    "solo_roles": 10,
+    "errors": []
+  },
+  "acceptance": [
+    "home exposes only three stage choices and no operation forms",
+    "only the selected operation is mounted",
+    "Back returns one level and restores the originating selection focus",
+    "form values survive Back and close/reopen",
+    "bounded translucent native dialog, fixed close header, no extra modal or browser tab",
+    "successful creation opens preparation; start opens monitor; close opens writing",
+    "class creation lost-response retry is idempotent and teacher recovery works",
+    "five student works and saved writing unchanged"
+  ],
+  "ego_check": {
+    "task_space": 10,
+    "observed_screen": "create",
+    "preserved_episode": "honggildong-v3",
+    "preserved_groups": "2",
+    "native_modal_count": 1,
+    "student_hash": ""
+  },
+  "limitations": [
+    "Chrome viewport emulation and one ego browser window, no physical tablet or screen reader/student/teacher observations",
+    "No external model review"
+  ],
+  "image_work": "Separate Orca GPT terminal tab; main stopped image operations after handoff."
+}
