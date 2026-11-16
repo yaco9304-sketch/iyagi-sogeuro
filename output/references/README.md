@@ -374,3 +374,5 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 기존 Role on the Wall·Conscience Alley 공식 안내의 일부 구조를 5작품·새 수업 10역할에 적용했다. 새 논문을 추가하거나 기존 열람 범위를 늘린 것은 아니다. `library.json`의 두 자료 `implementation_history`와 [구현·검증 기록](../development/role-learning-priorities-2026-11-15/report.md)을 연결했다. 서지정보·BibTeX는 그대로 보존한다. 실제 교육효과 관찰은 아직 없다.
 
 - 2026-11-16 연결 사건·역할 분담판 적용: [원고 근거·실제 열람 범위](../../docs/planning/역할분담-구현과-원고근거-2026-11-16.md). 기존 연구 3건·5작품 원전의 적용 이력을 추가했다. 새 논문 전문 열람·효과 검증을 의미하지 않는다. 접근성 도구 가이드 전체 열람은 `UI-REFLECTION-FORMS-20261113` 이력에 기록했다.
+
+- 2026-11-16 [줄거리 문단 간격 수정](../development/synopsis-spacing-2026-11-16/report.md): typography 가이드 전문 열람. 문단 자연 높이·기존 글자 크기 유지, 글자 배율에 연동하는 간격 적용. 새 논문·학습효과 검증 없음.

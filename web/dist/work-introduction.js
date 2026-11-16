@@ -48,7 +48,7 @@ export function mountIntroduction(container, id, onContinue) {
     pause.hidden = still;
     if (still) return;
     const last = track.lastElementChild.getBoundingClientRect().height;
-    const from = viewport.clientHeight * 0.8;
+    const from = Math.min(24, viewport.clientHeight * 0.05);
     const to = -track.scrollHeight + Math.min(viewport.clientHeight, (viewport.clientHeight + last) / 2);
     duration = Math.max(40000, (from - to) / 18 * 1000);
     animation = track.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${to}px)` }], { duration, fill: 'both', easing: 'linear' });

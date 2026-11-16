@@ -16382,6 +16382,20 @@
       ],
       "investigator": "AGY Gemini 4 Hydrogen",
       "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+    },
+    {
+      "id": "SYNOPSIS-SPACING-20261116",
+      "category": "technical_reference",
+      "title": "Modern Web Guidance — Typography",
+      "source": "npx modern-web-guidance@latest retrieve typography",
+      "accessed_on": "2026-11-16",
+      "read_scope": "Typography 가이드 전문: 기본 원칙·읽기·줄바꿈·반응형 글자. 별도 웹 원문 열람 없음.",
+      "design_use": "줄거리 글자 크기와 자연스러운 문단 높이를 유지하고 문단 사이를 글자 배율에 따라 늘어나는 2rem 간격으로 구성. 고정 높이로 내용을 잘라 맞추지 않음.",
+      "limitations": "기술 가이드이며 2rem 간격의 교육효과를 입증하는 연구가 아님.",
+      "application_status": "적용",
+      "evidence_paths": [
+        "output/development/synopsis-spacing-2026-11-16/report.md"
+      ]
     }
   ],
   "archived_catalogs": [
