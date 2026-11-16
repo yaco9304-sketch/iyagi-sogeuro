@@ -1,0 +1,6 @@
+{
+  "error": "locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[name=\"activityVersion\"][value=\"literary-class-v3\"]')\u001b[22m\n\n    at /Users/yaco/orca/projects/이야기속으로(가칭)/web/tests/class-reading-writing-deep-browser.mjs:34:80",
+  "checks": [],
+  "errors": [],
+  "debug": []
+}

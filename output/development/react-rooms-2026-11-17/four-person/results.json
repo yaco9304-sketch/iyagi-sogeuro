@@ -1,0 +1,57 @@
+[
+  {
+    "episode": "palace-draft-v4",
+    "independentBrowsers": 4,
+    "actors": [
+      "rabbit",
+      "turtle",
+      "king",
+      "minister"
+    ],
+    "completed": true
+  },
+  {
+    "episode": "honggildong-v3",
+    "independentBrowsers": 4,
+    "actors": [
+      "gildong",
+      "father",
+      "mother",
+      "brother"
+    ],
+    "completed": true
+  },
+  {
+    "episode": "happy-prince-v1",
+    "independentBrowsers": 4,
+    "actors": [
+      "prince-statue",
+      "prince-mother",
+      "prince-swallow",
+      "prince-mayor"
+    ],
+    "completed": true
+  },
+  {
+    "episode": "everlasting-shirt-v1",
+    "independentBrowsers": 4,
+    "actors": [
+      "shirt-changnam",
+      "shirt-friend",
+      "shirt-teacher",
+      "shirt-mother"
+    ],
+    "completed": true
+  },
+  {
+    "episode": "emperor-clothes-v1",
+    "independentBrowsers": 4,
+    "actors": [
+      "emperor-minister",
+      "emperor-king",
+      "emperor-child",
+      "emperor-parent"
+    ],
+    "completed": true
+  }
+]

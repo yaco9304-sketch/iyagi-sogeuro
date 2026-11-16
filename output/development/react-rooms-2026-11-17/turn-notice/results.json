@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "errors": [],
+  "checks": [
+    "actual shared turn arrives while tools remain open",
+    "dialog focus remains on close control",
+    "pause and network loss hide notice",
+    "settings also show current turn",
+    "closing returns to action choices",
+    "opening panels never advances actions",
+    "leaving room route clears notice"
+  ]
+}

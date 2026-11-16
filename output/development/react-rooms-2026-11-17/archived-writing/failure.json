@@ -1,0 +1,6 @@
+{
+  "error": "locator.click: Error: strict mode violation: locator('[data-class-command=pause]') resolved to 2 elements:\n    1) <button data-class-command=\"pause\">전체 잠시 멈추기</button> aka getByRole('button', { name: '전체 잠시 멈추기' })\n    2) <button data-group=\"1\" data-class-command=\"pause\">이 모둠 잠시 멈추기</button> aka getByRole('button', { name: '이 모둠 잠시 멈추기' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-class-command=pause]')\u001b[22m\n\n    at /Users/yaco/orca/projects/이야기속으로(가칭)/web/tests/class-reading-writing-browser.mjs:89:138",
+  "checks": [],
+  "errors": [],
+  "posts": []
+}

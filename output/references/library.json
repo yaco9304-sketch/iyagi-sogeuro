@@ -16648,7 +16648,7 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "일부 UI React/strict TypeScript 전환 및 자체 검증. 전체 기존 JS 타입 검사·전체 화면 전환·실기기·학생 연구·성능 개선·외부 검수 완료 아님. Vite는 비교안이며 미채택.",
-      "application_status": "교사·연결 사건·설정·책/인물·단독 장면·기록/비교/도구·친구/수업 진입 React·TypeScript 구현 및 자체 검증; 구형 수업 본문·심화 읽기·왕자 세 밤과 잔여 화면 진행 중",
+      "application_status": "교사 공간·연결 사건·설정·책/인물·단독 장면·기록/도구·참가·구판 공통 수업 React/strict TS 구현·자체 검증·운영 Ready. 같은 인물 대화·심화 읽기/기존 교사·왕자 세 밤·잔여 DOM 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json",
@@ -16745,6 +16745,17 @@
             "output/development/react-entry-2026-11-17/modern-web-guidance.md"
           ],
           "limitations": "메인 자체 검증/Chrome 에뮬레이션. 실기기·학생 효과·외부 검수·성능 증명·전체 React/TS 전환 완료 아님. 실제 구형 #room 수업 본문·심화 읽기와 왕자 세 밤은 후속."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "modern-web-guidance announce live updates 검색 후 accessibility 전문 588행 열람. 실제 구판 공통 수업/기록/제출 경계 소스와 Chrome·Ego 화면 확인. 새 논문/React 공식 문서 신규 열람 주장 없음.",
+          "design_use": "지속 RoomStore/JSX·native dialog portal과 입력/커서 유지, 마무리 버튼 옆 단일 status/오류 재전송 가시성, 실제 작품의 배경·BGM 맥락 복원. 기존 RoomClient·제출 소유자와 구판 판본 보존.",
+          "evidence_paths": [
+            "output/development/react-rooms-2026-11-17/README.md",
+            "output/development/react-rooms-2026-11-17/modern-web-accessibility.md",
+            "output/development/react-rooms-2026-11-17/verification.json"
+          ],
+          "limitations": "메인 자체 검증/Chrome 에뮬레이션. 실기기·학생 연구·성능·외부 검수 아님. 과거 fixture 수업과 현재 기본 개설 구분. 전체 전환 진행 중."
         }
       ],
       "implementation_history": [
@@ -16808,6 +16819,14 @@
           "validation": "output/development/react-records-tools-2026-11-17/verification.json",
           "deployment": "output/development/react-records-tools-2026-11-17/deployment.json",
           "limitations": "전체 전환 완료 아님. 친구·모둠 진입/구형 수업·심화 읽기 및 제품 잔여 화면/메서드 이관은 계속."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "5작품 구판 공통 #room의 대기실/역할·토의·결과 비교·원작/감상·마무리/제출 도구 JSX와 strict TS, 입력/커서·pending/원고/API·기존 보관 보존",
+          "code_commit": "ab145d7",
+          "validation": "output/development/react-rooms-2026-11-17/verification.json",
+          "deployment": "output/development/react-rooms-2026-11-17/deployment.json",
+          "limitations": "ClassroomDialogue·LiteraryReader/ReadingRoom와 기록·기존 classroom.html 교사·왕자 세 밤·잔여 DOM 후속. 전체 전환 완료 아님."
         }
       ]
     },
@@ -18283,7 +18302,7 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-11-17",
+  "updated_at": "2026-11-16T22:31:04.826977+00:00",
   "implementation_records": [
     {
       "phase": 29,

@@ -1,0 +1,113 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "result": "pass",
+      "shownSources": [
+        "tokki-claim",
+        "tokki-task",
+        "tokki-doubt"
+      ],
+      "submittedSource": "tokki-doubt",
+      "coverage": "teacher and one student actual UI, 2 synthetic HTTP peers"
+    }
+  ],
+  "errors": [],
+  "imeChecks": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "realKoreanComposition": true,
+      "stableEditorDuringRealPauseAndResume": true,
+      "localImportRequiresConsent": true,
+      "sourceRecordBytesPreserved": true,
+      "noWritingPost": true
+    }
+  ],
+  "geometry": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 768,
+      "height": 1024,
+      "scale": 1,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 768,
+      "height": 1024,
+      "scale": 2,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 1366,
+      "height": 620,
+      "scale": 1,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 1366,
+      "height": 620,
+      "scale": 2,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "horizontal": 0,
+      "text": "turtle_원작을_읽은_감상",
+      "same": true
+    }
+  ],
+  "writingPosts": 3,
+  "scope": "1 archived short roles, 3 participants; deep reading covered separately; no real students"
+}

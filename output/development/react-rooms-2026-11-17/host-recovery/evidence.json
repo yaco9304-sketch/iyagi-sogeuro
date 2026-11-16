@@ -1,0 +1,57 @@
+{
+  "origin": "http://127.0.0.1:51651",
+  "isolatedMemoryStore": true,
+  "checks": [
+    {
+      "recoveryAfterAcceptedReplyLost": true,
+      "sameRequestAfterReload": true,
+      "noSecondTokenRotation": true,
+      "sameHostAndAcceptedChoices": true,
+      "oldTokenStatus": 401,
+      "privateOldDeviceDataNotCopied": true
+    },
+    {
+      "resumedFourRealBrowserContextsAndFinished": true,
+      "acceptedParticipants": 4,
+      "mobile": {
+        "width": 390,
+        "document": 390
+      }
+    },
+    {
+      "emperorParentLobbyUsesCorrectedSource": true,
+      "currentActivityToolsOpenAndClose": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/host-recovery/host-key-desktop.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "d13d001a8e6efa3e6eac70189e0ead7959bc134fbbfe0ab2a56945dd3cf3191f"
+    },
+    {
+      "file": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/host-recovery/guest-host-away.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "82be83a7cc17b1e31ba60f3b2efe15ce203ad9df52b3f1704315f219e35d908e"
+    },
+    {
+      "file": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/host-recovery/new-device-recovery-form.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "76af9cc67f2c67e6d5ffd2ea5fcb2d364e4c4d98ffa9b162722a993b021e08b7"
+    },
+    {
+      "file": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/host-recovery/host-recovered-paused.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "a826efc2f722b8c053cefd554db5e35537d423ab65cb65c078af82711eaf8a75"
+    },
+    {
+      "file": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/host-recovery/new-host-finished-mobile.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "9aaeaf7cb91f8ce2c50f16d31ab793f5b517c85afd937e4362cf978c692178e2"
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-11-16T21:54:13.912Z",
+  "result": "passed",
+  "finishedAt": "2026-11-16T21:54:19.912Z"
+}

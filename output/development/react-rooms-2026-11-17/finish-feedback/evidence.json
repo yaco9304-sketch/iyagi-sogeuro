@@ -1,0 +1,4478 @@
+{
+  "run": "react-rooms-20261117",
+  "startedAt": "2026-11-16T22:13:32.468Z",
+  "checks": [
+    {
+      "episode": "palace-draft-v4",
+      "width": 360,
+      "height": 740,
+      "mode": "pause",
+      "finish": {
+        "top": 460.421875,
+        "bottom": 509.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 582.609375,
+        "bottom": 660.390625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 360,
+      "height": 740,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 470.421875,
+        "bottom": 519.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 592.609375,
+        "bottom": 641.5,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 360,
+      "height": 740,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 423.421875,
+        "bottom": 472.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 545.609375,
+        "bottom": 594.5,
+        "visible": true
+      },
+      "retry": {
+        "top": 611.5,
+        "bottom": 659.5,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 360,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1024,
+      "height": 768,
+      "mode": "pause",
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1024,
+      "height": 768,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1024,
+      "height": 768,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 507.90625,
+        "bottom": 557.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 574.09375,
+        "bottom": 622.984375,
+        "visible": true
+      },
+      "retry": {
+        "top": 639.984375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1024,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1366,
+      "height": 900,
+      "mode": "pause",
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1366,
+      "height": 900,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1366,
+      "height": 900,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 639.4375,
+        "bottom": 688.625,
+        "visible": true
+      },
+      "error": {
+        "top": 705.625,
+        "bottom": 754.515625,
+        "visible": true
+      },
+      "retry": {
+        "top": 771.515625,
+        "bottom": 819.515625,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "palace-draft-v4",
+      "width": 1366,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "independentStudents": 4,
+      "allDone": true,
+      "privateNeverPOSTOrSnapshot": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 360,
+      "height": 740,
+      "mode": "pause",
+      "finish": {
+        "top": 460.421875,
+        "bottom": 509.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 582.609375,
+        "bottom": 660.390625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 360,
+      "height": 740,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 470.421875,
+        "bottom": 519.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 592.609375,
+        "bottom": 641.5,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 360,
+      "height": 740,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 423.421875,
+        "bottom": 472.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 545.609375,
+        "bottom": 594.5,
+        "visible": true
+      },
+      "retry": {
+        "top": 611.5,
+        "bottom": 659.5,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 360,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "mode": "pause",
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 507.90625,
+        "bottom": 557.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 574.09375,
+        "bottom": 622.984375,
+        "visible": true
+      },
+      "retry": {
+        "top": 639.984375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1024,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1366,
+      "height": 900,
+      "mode": "pause",
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1366,
+      "height": 900,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1366,
+      "height": 900,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 639.4375,
+        "bottom": 688.625,
+        "visible": true
+      },
+      "error": {
+        "top": 705.625,
+        "bottom": 754.515625,
+        "visible": true
+      },
+      "retry": {
+        "top": 771.515625,
+        "bottom": 819.515625,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "width": 1366,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "independentStudents": 4,
+      "allDone": true,
+      "privateNeverPOSTOrSnapshot": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "pause",
+      "finish": {
+        "top": 460.421875,
+        "bottom": 509.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 582.609375,
+        "bottom": 660.390625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 470.421875,
+        "bottom": 519.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 592.609375,
+        "bottom": 641.5,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 423.421875,
+        "bottom": 472.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 545.609375,
+        "bottom": 594.5,
+        "visible": true
+      },
+      "retry": {
+        "top": 611.5,
+        "bottom": 659.5,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 360,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "pause",
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 507.90625,
+        "bottom": 557.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 574.09375,
+        "bottom": 622.984375,
+        "visible": true
+      },
+      "retry": {
+        "top": 639.984375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1024,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "pause",
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 639.4375,
+        "bottom": 688.625,
+        "visible": true
+      },
+      "error": {
+        "top": 705.625,
+        "bottom": 754.515625,
+        "visible": true
+      },
+      "retry": {
+        "top": 771.515625,
+        "bottom": 819.515625,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "happy-prince-v1",
+      "width": 1366,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "independentStudents": 4,
+      "allDone": true,
+      "privateNeverPOSTOrSnapshot": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "pause",
+      "finish": {
+        "top": 460.421875,
+        "bottom": 509.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 582.609375,
+        "bottom": 660.390625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 470.421875,
+        "bottom": 519.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 592.609375,
+        "bottom": 641.5,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 423.421875,
+        "bottom": 472.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 545.609375,
+        "bottom": 594.5,
+        "visible": true
+      },
+      "retry": {
+        "top": 611.5,
+        "bottom": 659.5,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 360,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "pause",
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 507.90625,
+        "bottom": 557.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 574.09375,
+        "bottom": 622.984375,
+        "visible": true
+      },
+      "retry": {
+        "top": 639.984375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1024,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "pause",
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 639.4375,
+        "bottom": 688.625,
+        "visible": true
+      },
+      "error": {
+        "top": 705.625,
+        "bottom": 754.515625,
+        "visible": true
+      },
+      "retry": {
+        "top": 771.515625,
+        "bottom": 819.515625,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "width": 1366,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "independentStudents": 4,
+      "allDone": true,
+      "privateNeverPOSTOrSnapshot": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "pause",
+      "finish": {
+        "top": 460.421875,
+        "bottom": 509.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 582.609375,
+        "bottom": 660.390625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 470.421875,
+        "bottom": 519.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 592.609375,
+        "bottom": 641.5,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 360,
+      "height": 740,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 423.421875,
+        "bottom": 472.609375,
+        "visible": true
+      },
+      "error": {
+        "top": 545.609375,
+        "bottom": 594.5,
+        "visible": true
+      },
+      "retry": {
+        "top": 611.5,
+        "bottom": 659.5,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 360,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "pause",
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 572.90625,
+        "bottom": 622.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 639.09375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 507.90625,
+        "bottom": 557.09375,
+        "visible": true
+      },
+      "error": {
+        "top": 574.09375,
+        "bottom": 622.984375,
+        "visible": true
+      },
+      "retry": {
+        "top": 639.984375,
+        "bottom": 687.984375,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1024,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "pause",
+      "finish": {
+        "top": 587.4375,
+        "bottom": 636.625,
+        "visible": true
+      },
+      "error": {
+        "top": 653.625,
+        "bottom": 702.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "잠시 멈췄어요. 진행자가 다시 열어요.",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "409",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 670.4375,
+        "bottom": 719.625,
+        "visible": true
+      },
+      "error": {
+        "top": 736.625,
+        "bottom": 785.515625,
+        "visible": true
+      },
+      "retry": null,
+      "ownStatus": "다시 마무리해 주세요.",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1366,
+      "height": 900,
+      "mode": "network",
+      "sameDOM": true,
+      "selection": [
+        3,
+        8
+      ],
+      "helpOpen": true,
+      "privateDraftRetained": true,
+      "incompleteBeforeAck": true,
+      "finish": {
+        "top": 639.4375,
+        "bottom": 688.625,
+        "visible": true
+      },
+      "error": {
+        "top": 705.625,
+        "bottom": 754.515625,
+        "visible": true
+      },
+      "retry": {
+        "top": 771.515625,
+        "bottom": 819.515625,
+        "visible": true
+      },
+      "ownStatus": "마무리를 다시 전해 주세요.다시 전하기",
+      "announcements": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "width": 1366,
+      "mode": "retry",
+      "realServerDone": true,
+      "localFinish": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "independentStudents": 4,
+      "allDone": true,
+      "privateNeverPOSTOrSnapshot": true
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-360-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "9a8fd072737d2d9431d51393a498a21b998ccf9933423a533d6a64aa474a9220"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-360-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "546eaaa7265c2c96236d18952f5b1f24a1a46b0e21901a7669bc6184a23bcd72"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-360-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "dd26f67bf43d73a6f62cca45834f22bd092b683219d0239b53a0dbf3b0c9d7ec"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-1024-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "798580655f32545802b30423d413cd3b25acc2792e48babd17ba2efc212cd631"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-1024-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "06dba67204f9d2bc55e1aea3ac4ed3407109c15af95ee984450a1c4b787c077c"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-1024-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "0ab6be23eae2e9a13fa9ac4d418c92c50439a70b70a429163f054ab414f0cb01"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-1366-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "d30ec0778c54f3a05d3f3a04cad70130612a286c7f2e0f960fd0ccf8f7f4de8d"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-1366-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "133f3bdea0f178b07dea73fdaf039fea4b2b7ae9a410bf2d594866ee107a7e84"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/palace-draft-v4-1366-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "6ffd3046b5fc5dd897ac9a0f7448eb8093392049408d8234bf5a4b3b036709ee"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-360-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "6ee4cc3c88ff4da9260625bb91a80daed16135f3679866b8ea201123032492d3"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-360-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "986223206586c24236e941e2dad01c7546c429912c9d1d36228e8d4867cfd666"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-360-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "cb425b216dc29f58057112cf67b0c3ba6ed075b0c94fea738779860b08f921b1"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-1024-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "798580655f32545802b30423d413cd3b25acc2792e48babd17ba2efc212cd631"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-1024-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "06dba67204f9d2bc55e1aea3ac4ed3407109c15af95ee984450a1c4b787c077c"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-1024-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "0ab6be23eae2e9a13fa9ac4d418c92c50439a70b70a429163f054ab414f0cb01"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-1366-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "3f2257b5ab5529827d993b530f6630bd39d51b90617f175c3e4e602e847e14e5"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-1366-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "1925b0ff5b035ac0eee60566fdd41d703b695048b72a89849e3a55b1bd960dd1"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/honggildong-v3-1366-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "29a2c3aa34f247d9a6ef99cd9609fcaab43c7fc40a40ada7066cb9db6a4075b5"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-360-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "e5920a0b336e695c2f56e408dfd6eaaa65a812f6c9f415a56b6af5e600f986fb"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-360-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "f2ad291cd1579987b22035b56f6cb6fc6fcea3c9e0857035aa609da15c5a56e4"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-360-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "0d8c4784db7bfe46dc8a214cc78d160436da5ec9a3fd512f2eb501895aa6dbf0"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-1024-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "bf9ea17e059584deaddb756aa014926801a130f3730910ea56f3b8483b472265"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-1024-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "36ec907d31f89470b65941b780a5f18115563a3c21955120a9d576ed4fa7a77e"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-1024-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "08b495f64d130bf85e536f092aa45ffb1ec0fc8eec5a452ad4d9646295ef582a"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-1366-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "f825182583368cedec9c3e1e47e25b5c9f9c3742facff5ae59862c5096e197b8"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-1366-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "6a32725910aafe8519307e26ca0f4ea93935ec2187ecdcb9b2d3bd36a45bb204"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/happy-prince-v1-1366-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "3af3a86c81521818b40bfd5e1780637fe909625f1da3c89a6b779896a29f56f6"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-360-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "4d71c3165ae1f90c45d54ff05543e220762a23234132f31a27e265bef768acf6"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-360-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "ced2e040f558eec5207eb48e9e9081cbb6e513820cf5452941f3684a6ea9e938"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-360-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "68fceb140ffc5251359580e34bb97b84a3766aa6a8671e751786a1afa7c545b8"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-1024-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "548e517f6d564e9e58dffcea5efa4e5d85ff93a18e12e1b1468509d6834c02e0"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-1024-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "0cebc38d74da955547cb22fc3310dbc89ee13061d80047eeb9ac4a09e1bc48a2"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-1024-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "ca9895374a774badb25a4b20506098cf95fe10996ec8e4a387063d24a98762dc"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-1366-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "1c51bac74c089f1e252015baf48fb1ce9cb2e5cd578b6aed8c2079171d380a2f"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-1366-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "c68eb74ac53e11146fc7490b1858850f25b2997005a4d67a61f399788583f1c8"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/everlasting-shirt-v1-1366-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "dda8a166a1942d5421d669051d30abff198ee6e869c367bbcc6748d80b9e0d98"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-360-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "a3ae99ea871967a01c6eacda05d342dddb7812854ba4ab85209a624b18c1d4b5"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-360-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "b419f13f739fed68caa378c3a70a278d778de327120ca270b62b996e7df5b184"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-360-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "6b99c5415dcbd4be63992127a09ca833ddcbdfa989c4fb9f3ea08b8e516c3410"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-1024-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "bf9ea17e059584deaddb756aa014926801a130f3730910ea56f3b8483b472265"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-1024-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "36ec907d31f89470b65941b780a5f18115563a3c21955120a9d576ed4fa7a77e"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-1024-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "08b495f64d130bf85e536f092aa45ffb1ec0fc8eec5a452ad4d9646295ef582a"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-1366-pause.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "89ea387ff2b1340165c56f12b174118373e709a7a202869b1ba1ef13f000a823"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-1366-409.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "090d931251f85b613eca650f0e439240bd79e2e7dff631a95446f59115bc3a2c"
+    },
+    {
+      "path": "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/react-rooms-2026-11-17/finish-feedback/emperor-clothes-v1-1366-network.png",
+      "tool": "Playwright system Chrome screenshot",
+      "sha256": "530f5b2dd31827168e701866f235cc4c5df89fa45e0d49bf035fbc3b3f7bb591"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "nickname": "학생0",
+      "protocol": 4,
+      "requestId": "66ac4f05-0b2f-4459-91a3-c321bd732c68",
+      "hostRecoveryVersion": "friend-host-recovery-v1",
+      "hostKey": "4UJM-YG4N-3KZC",
+      "episode": "palace-draft-v4"
+    },
+    {
+      "nickname": "학생1",
+      "protocol": 4,
+      "requestId": "5c1d8b17-48df-45f9-add7-030f809e0795"
+    },
+    {
+      "nickname": "학생2",
+      "protocol": 4,
+      "requestId": "7f347410-f2ae-4684-86f5-2fdf32d9ab7f"
+    },
+    {
+      "nickname": "학생3",
+      "protocol": 4,
+      "requestId": "d50186a8-900f-4b0d-9e45-bd9fd5835c18"
+    },
+    {
+      "requestId": "aad2259e-f532-45ca-ab3b-45efe74f7893",
+      "version": 4,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "9d4ee175-280d-4768-9f41-e657588ff3d6",
+      "version": 2,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "3dce3b75-9825-46e1-8707-035c5bf501de",
+      "version": 3,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "7bbdb103-626f-4e39-870e-3a588ae8e95c",
+      "version": 4,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "ca25a93a-0549-4e07-aaff-33e9c3020203",
+      "version": 8,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "start",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 0,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e71517a1-52a9-47ee-acef-d8cb5cb90741",
+      "version": 9,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "plead"
+    },
+    {
+      "requestId": "65db475b-0ede-438a-be86-a74851926b9d",
+      "version": 9,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "plead"
+    },
+    {
+      "requestId": "90cce87d-1a84-406d-9cb2-213c50001a65",
+      "version": 9,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "plead"
+    },
+    {
+      "requestId": "eea92639-259e-44e0-9c19-bedd85ab25e5",
+      "version": 9,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "plead"
+    },
+    {
+      "requestId": "18720c61-bcb3-480f-8c6a-b91baee7e76c",
+      "version": 13,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e768db9f-e80b-4080-8899-3140ae7e8e88",
+      "version": 14,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "62726ef2-7a98-43ac-a406-bb4e81ea96f4",
+      "version": 13,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "51db3fcf-f863-47b5-a4e8-96f967c9f316",
+      "version": 13,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "fe8a6b32-f051-410d-8743-e35f0e0b0542",
+      "version": 17,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "open-final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "db295059-8b99-43d1-a1bd-5c0d3ce82ee2",
+      "version": 18,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "plead"
+    },
+    {
+      "requestId": "477579a0-7a5e-429e-beed-6beb5432053a",
+      "version": 19,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "ask"
+    },
+    {
+      "requestId": "47a4fb8c-958e-4af0-be06-4d5c9e42f965",
+      "version": 20,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "plead"
+    },
+    {
+      "requestId": "553f5d8a-b665-4a1f-8ed5-b1652aac363b",
+      "version": 20,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "ask"
+    },
+    {
+      "requestId": "74241343-9367-4621-86eb-783e7478fa4d",
+      "version": 22,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "64307ce8-5411-4391-84be-c817c540014d",
+      "version": 22,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e8b7a43a-d7e7-4ab2-9caf-1fa8598dab04",
+      "version": 24,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "0262d98e-4616-4935-a52b-42975717c006",
+      "version": 22,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a29d5bbd-bb38-41a5-b34f-fd3071884e5e",
+      "version": 26,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 1
+    },
+    {
+      "requestId": "11b1f5a4-b07d-4440-88c9-ce0e6eaca959",
+      "version": 27,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 2
+    },
+    {
+      "requestId": "757f3a38-bdcd-4fce-8387-1e7d642bfbd3",
+      "version": 28,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 3
+    },
+    {
+      "requestId": "a3fe0240-ad35-4aff-a286-2a691f124a90",
+      "version": 29,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b4b1e4a8-b113-4ee3-bd87-d673c54869c1",
+      "version": 30,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "9a962229-1b4e-49a1-8075-34a0c3f2f029",
+      "version": 31,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "7a6b200e-27b1-4bb8-98ef-e533810067c3",
+      "version": 32,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a7d8583c-5b45-4ad4-a52f-4d0ff88c0ce6",
+      "version": 33,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "open-wrap",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "f0e7c581-7a41-4eff-bf7d-870ff810b7a7",
+      "version": 34,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a0195156-9bc7-4969-91f2-c00a9cc56107",
+      "version": 35,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "848e457b-ecc8-4a22-8e37-c1e8d40488f7",
+      "version": 36,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "141dd764-349a-4cc4-9c7b-ce8573127dbe",
+      "version": 36,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "141dd764-349a-4cc4-9c7b-ce8573127dbe",
+      "version": 36,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a9dde8e7-8752-434f-848c-b6f7ee8f1efd",
+      "version": 36,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "4fe913a0-1057-4aae-b636-5e265b745900",
+      "version": 38,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b1dc65a9-3a12-4485-9429-99de4fbe7751",
+      "version": 39,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "781918f3-41be-4669-9b94-7a54f10b5fdf",
+      "version": 39,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "781918f3-41be-4669-9b94-7a54f10b5fdf",
+      "version": 39,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a6b134e7-bb9b-4f39-aa05-4ff211ac06fe",
+      "version": 39,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "67af9610-a80b-4eea-b400-52d95c40a56a",
+      "version": 41,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "373b7e07-bfb5-4c80-8c83-1d32bd682d82",
+      "version": 42,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "17b69ef2-e96f-4e21-b6a1-4072a9c12328",
+      "version": 42,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "17b69ef2-e96f-4e21-b6a1-4072a9c12328",
+      "version": 42,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "08fc0476-6b5f-4121-8e5e-e01ff37e7dc4",
+      "version": 42,
+      "round": "68c659d5-e10a-4b98-91f8-b80203474f56",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "cc3ff8ab-1f34-45f9-b311-62417bf66af0",
+      "contentDigest": "53f07daf4a83710e7455a5ac7e53f99c6303dfd801addb5b423df2bd8f9e1c00",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "nickname": "학생0",
+      "protocol": 4,
+      "requestId": "3d32c78b-5958-466c-90bb-e83be2c62479",
+      "hostRecoveryVersion": "friend-host-recovery-v1",
+      "hostKey": "V28V-4MJK-8XUY",
+      "episode": "honggildong-v3"
+    },
+    {
+      "nickname": "학생1",
+      "protocol": 4,
+      "requestId": "aaa5ace9-2b68-4c02-b568-6dcab04f4888"
+    },
+    {
+      "nickname": "학생2",
+      "protocol": 4,
+      "requestId": "2cdc8302-42e6-45eb-817c-9d5a6802aff7"
+    },
+    {
+      "nickname": "학생3",
+      "protocol": 4,
+      "requestId": "a0ee64e8-314d-4e20-aa53-34c90d34bfcf"
+    },
+    {
+      "requestId": "6468a23d-f025-4441-8249-c2f4333765c3",
+      "version": 1,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "22bca5ef-8acb-4c37-be40-89da0191c131",
+      "version": 2,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "2525a985-97f8-4b63-a1fa-413c850dfa0f",
+      "version": 3,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "38a9b358-27b9-4b54-a71e-b5f52c7466d6",
+      "version": 4,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "bf0bb7bd-74ea-4f48-a911-299255a7a04e",
+      "version": 8,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "start",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 0,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b3856864-06ea-4d7d-bf50-7dc7625351e1",
+      "version": 9,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "recognize"
+    },
+    {
+      "requestId": "1d97a177-37eb-4c96-bcbd-1dbe9bfc092f",
+      "version": 9,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "recognize"
+    },
+    {
+      "requestId": "9c7db7c5-a4f3-4137-b7a9-a9f07e130d75",
+      "version": 9,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "recognize"
+    },
+    {
+      "requestId": "5d1f7cd6-1e38-40c4-8d1d-b97e81a427d4",
+      "version": 9,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "recognize"
+    },
+    {
+      "requestId": "ea0a229f-27fc-4f09-aa5f-14ae70deef23",
+      "version": 13,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "12f04aaa-0ada-42dd-90f4-5a6b4df76719",
+      "version": 13,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "3a9ddb91-611b-4417-a99c-1c316b60879d",
+      "version": 13,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "1147c743-9c54-4f5a-bbab-677d33020a8a",
+      "version": 13,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "7340e069-389e-4a07-a7ff-c557209ff150",
+      "version": 17,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "open-final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "298ab37b-9d97-4e44-ac66-0089ffd2caca",
+      "version": 18,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "recognize"
+    },
+    {
+      "requestId": "f1e7f735-d57a-49e4-bb5f-fb40f13e4290",
+      "version": 19,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "chance"
+    },
+    {
+      "requestId": "2ed403d3-8926-44e7-a740-5619a14d7787",
+      "version": 20,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "recognize"
+    },
+    {
+      "requestId": "e5f04fbc-e579-4cb5-8ccd-c50e3d5f18d6",
+      "version": 21,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "chance"
+    },
+    {
+      "requestId": "9f2ec5e0-bc41-4393-b452-e3076704d759",
+      "version": 22,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b333b747-7102-40bf-afd6-7251afe14ebf",
+      "version": 22,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "0db48c84-9288-46ac-931e-230932ae0b7e",
+      "version": 23,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "4a44ed8a-45c6-4d37-9b2b-facc3363eb45",
+      "version": 24,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "02dcb033-ab09-4cbd-8961-fde7f7282d33",
+      "version": 26,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 1
+    },
+    {
+      "requestId": "b917791b-b071-4269-bb48-295faaf04b6b",
+      "version": 27,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 2
+    },
+    {
+      "requestId": "3a1f6882-df90-467d-835c-ee81aa2457e9",
+      "version": 28,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 3
+    },
+    {
+      "requestId": "e2e8a0d9-faba-4c60-bc29-43e4104e2140",
+      "version": 29,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "04d638f6-c484-4579-a6ef-618d04984886",
+      "version": 30,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e35bb248-e685-49f9-b6c5-39035d3606ac",
+      "version": 31,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "634f6c1b-5a29-4fdf-bdfd-1e59f4ef04ff",
+      "version": 32,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "4af23870-f645-4f95-a724-3de3dc56f18b",
+      "version": 33,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "open-wrap",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "9e4aa184-8854-4556-a89a-9316b3ca6d11",
+      "version": 34,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "083268f5-090e-47c5-ae67-1a62822b93b8",
+      "version": 35,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "72735b5a-9cb5-4d1f-be1d-5ae633e319ff",
+      "version": 36,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b3e3fee6-1adc-4f50-a195-660b3796555d",
+      "version": 36,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b3e3fee6-1adc-4f50-a195-660b3796555d",
+      "version": 36,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "1b679403-987a-41e6-bdf7-cd7e85e922f3",
+      "version": 37,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "dc77f60f-73ea-4969-97bb-3091fbe7ce9c",
+      "version": 38,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "5118d5d9-c9a3-452c-bc82-a84316bbf1d1",
+      "version": 39,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "157f0900-80d9-4366-9c84-1a772ea7c4ee",
+      "version": 39,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "157f0900-80d9-4366-9c84-1a772ea7c4ee",
+      "version": 39,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "f21adb00-8bfb-4122-a397-83da8fe9cd70",
+      "version": 39,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "666d12b8-a60e-43d4-bd53-172809144e71",
+      "version": 41,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "8048901f-8603-46a2-bcb9-e7e24e786815",
+      "version": 42,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "cdf64881-e49e-4e7c-9a83-5853ebde1cc1",
+      "version": 42,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "cdf64881-e49e-4e7c-9a83-5853ebde1cc1",
+      "version": 42,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "c785e47d-732e-4281-b50d-532303d5835c",
+      "version": 42,
+      "round": "4e6ebb6a-7f3e-477c-b8a2-5824e1613d90",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "9034fc05-7ce9-4474-b854-70eefbbdac5c",
+      "contentDigest": "9cedf369cc12de49ecd47558e74fafe205f89b13178aa93ed8fab19cc6bdef67",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "nickname": "학생0",
+      "protocol": 4,
+      "requestId": "11f5622c-4662-4751-a173-b9bf9dc89aa9",
+      "hostRecoveryVersion": "friend-host-recovery-v1",
+      "hostKey": "RFJH-3D3U-JBS6",
+      "episode": "happy-prince-v1"
+    },
+    {
+      "nickname": "학생1",
+      "protocol": 4,
+      "requestId": "dc01f58c-837c-48f4-b03b-8b3b95005be7"
+    },
+    {
+      "nickname": "학생2",
+      "protocol": 4,
+      "requestId": "1e2a18f5-ad28-4202-a473-2a3cdeea71eb"
+    },
+    {
+      "nickname": "학생3",
+      "protocol": 4,
+      "requestId": "8967c801-efbb-4600-85f7-c6b8fe29fc23"
+    },
+    {
+      "requestId": "2cb12ac0-fcf6-426f-ad9b-86522b89dde1",
+      "version": 1,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "68a1d51f-e596-40ef-a6c3-41c56fc97b93",
+      "version": 2,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "4652459e-5b11-45b3-bfec-5d59962c2851",
+      "version": 3,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "72ff52b5-f54c-4366-8db9-52a15f18d384",
+      "version": 4,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "c1efcfc6-9110-4f3f-b8b7-3c9fc562a255",
+      "version": 8,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "start",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 0,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "1bf14db0-ae6d-429a-adbc-1346c16b724a",
+      "version": 9,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "bring-ruby"
+    },
+    {
+      "requestId": "e6bd286d-5235-4b7e-8197-832e99d486b9",
+      "version": 9,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "bring-ruby"
+    },
+    {
+      "requestId": "e6893fc2-0c10-4140-8ebb-43a04e97aa48",
+      "version": 9,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "bring-ruby"
+    },
+    {
+      "requestId": "51e4c07e-b086-4ee7-932a-076d336c705f",
+      "version": 9,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "bring-ruby"
+    },
+    {
+      "requestId": "35157a7b-69d0-4a88-ae93-5f22de8dd1ad",
+      "version": 13,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "980b9171-6585-4f99-acf1-a12fe9044b1f",
+      "version": 14,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "3192c790-9781-4b23-9d97-89f094794338",
+      "version": 14,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "f32c2d32-2d74-4056-87d4-ab455742dea3",
+      "version": 13,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "03653fbd-e060-4742-ad0d-a804eceace2e",
+      "version": 17,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "open-final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "9bf6fb5d-898c-4949-bcbb-7c0c932ce7c3",
+      "version": 18,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "bring-ruby"
+    },
+    {
+      "requestId": "4c5b61f3-86dc-4831-a103-9c0c589b28dd",
+      "version": 19,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "ask-needs"
+    },
+    {
+      "requestId": "cd5f673e-5ea2-4c25-940b-b76cc8d0cf7b",
+      "version": 19,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "bring-ruby"
+    },
+    {
+      "requestId": "836b6196-99f7-4a3e-ad50-aa95937ffc90",
+      "version": 19,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "ask-needs"
+    },
+    {
+      "requestId": "cad1462e-099a-4222-991e-8b5eb53dbef8",
+      "version": 22,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e85bf953-0c6a-4bd5-a6ff-54dfd2f93f21",
+      "version": 22,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "3ca4ccfe-0eb5-4645-ba4c-d2c1bff09e0a",
+      "version": 23,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "5acb8b7c-8a26-4abd-bf61-85fa0b702478",
+      "version": 25,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "bec8867f-eab6-4210-90e8-e80884b92190",
+      "version": 26,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 1
+    },
+    {
+      "requestId": "0b091044-cde0-4bdf-83b0-1722290d0638",
+      "version": 27,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 2
+    },
+    {
+      "requestId": "edf741da-2b93-4157-b441-c466888e8cce",
+      "version": 28,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 3
+    },
+    {
+      "requestId": "0821a34d-1391-4a83-830a-0b927b5f5cd5",
+      "version": 29,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "7286f319-acd9-4237-a1df-ad610c48bfea",
+      "version": 30,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "9e54ba9c-e820-4778-a692-b8098253fa31",
+      "version": 31,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "2a8acefa-3b09-4c88-a8ac-724435387ad5",
+      "version": 31,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a4827a87-ef97-4b00-8f47-621f3a1fc763",
+      "version": 33,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "open-wrap",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "d1666072-2248-433b-a125-db89a7fadb38",
+      "version": 34,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "c01e1b3a-b4c6-41d7-8d40-b6cc779bc7ff",
+      "version": 35,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e40dce60-c281-47d2-a3a7-c3f56cb3f4e6",
+      "version": 36,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "fca37ecd-e13e-4636-b6d8-dc6304866d99",
+      "version": 36,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "fca37ecd-e13e-4636-b6d8-dc6304866d99",
+      "version": 36,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "78795756-3b08-4370-b2bc-96bca63b4b16",
+      "version": 36,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "1e14c084-89a1-436b-88b5-69386c7a6e2e",
+      "version": 38,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "c8b46a83-d1c2-49bc-9111-245004a848d8",
+      "version": 39,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a39ae570-dfe2-4716-aea5-9412c65f0a4b",
+      "version": 39,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a39ae570-dfe2-4716-aea5-9412c65f0a4b",
+      "version": 39,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "183342f5-a33b-4a90-8d6d-ec43606b4844",
+      "version": 39,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "dc426e3d-7983-4ed5-ba36-e3d03233f57a",
+      "version": 41,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "433dddca-e2ed-45c9-987e-d6bc8c7900d5",
+      "version": 42,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "acddb094-50ea-4cd7-9987-627643e5e995",
+      "version": 42,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "acddb094-50ea-4cd7-9987-627643e5e995",
+      "version": 42,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "97d5fb45-4dbe-4d14-876a-acbd5c2281c3",
+      "version": 43,
+      "round": "eea33238-79f5-490c-b512-04127f8619eb",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "5577d32a-a014-4aef-bf12-ee28ec9d238b",
+      "contentDigest": "a6e86eb681f2f673300fcb1d56dc6301cfa3840cd7070148de9961dbe99a4d6b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "nickname": "학생0",
+      "protocol": 4,
+      "requestId": "4bd33dd2-dabb-47b9-a879-80515c01c77d",
+      "hostRecoveryVersion": "friend-host-recovery-v1",
+      "hostKey": "U3C8-FF3G-5YEJ",
+      "episode": "everlasting-shirt-v1"
+    },
+    {
+      "nickname": "학생1",
+      "protocol": 4,
+      "requestId": "ef39c310-f447-481c-8c44-8a673fe6a0c6"
+    },
+    {
+      "nickname": "학생2",
+      "protocol": 4,
+      "requestId": "c5560177-d1a5-4feb-8c3d-9578255dc9ee"
+    },
+    {
+      "nickname": "학생3",
+      "protocol": 4,
+      "requestId": "ef974b92-ad67-4b67-905a-0bee8c7cc2a8"
+    },
+    {
+      "requestId": "d983aa20-04da-453a-b3b3-11e0a0b6b751",
+      "version": 1,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "b88ecb3c-36c2-41ef-b43a-aa24b61d8857",
+      "version": 2,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "d538ef0e-dd2f-4c0f-8fab-7f4d5f465347",
+      "version": 3,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "b53ea7d8-abcd-4702-9f88-17f0fa4689ad",
+      "version": 4,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "339dadcf-0fff-430d-9b9b-7aea6e7bd84f",
+      "version": 8,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "start",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 0,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "ec199885-53a4-4486-9618-9bff79bf19d1",
+      "version": 9,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "say-now"
+    },
+    {
+      "requestId": "6cdbd780-5f13-4100-a6db-7587a885a0a7",
+      "version": 9,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "say-now"
+    },
+    {
+      "requestId": "708d9643-1dba-4eb3-92dd-ccb8b565d4ae",
+      "version": 9,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "say-now"
+    },
+    {
+      "requestId": "27540143-9085-449a-9e7e-d2b006da06af",
+      "version": 9,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "say-now"
+    },
+    {
+      "requestId": "713564ac-8b73-4808-a6dc-077144444cdd",
+      "version": 13,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "eeeee1cb-08aa-4ee7-9cf2-6cdd70e639f5",
+      "version": 14,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "39926fc5-8fa0-4411-9c7c-d7633000847f",
+      "version": 15,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "3b1acb9e-58bd-428a-925c-239eb8d9222d",
+      "version": 13,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "143ed973-b919-41a0-8d93-0e699bf464f1",
+      "version": 17,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "open-final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b3fab469-3bb8-434b-a804-9bf1052b3a25",
+      "version": 18,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "say-now"
+    },
+    {
+      "requestId": "db94bcc9-78c6-4b02-84e7-d85ffd93685b",
+      "version": 19,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "say-alone"
+    },
+    {
+      "requestId": "51b4a812-06a9-4698-84ca-0da4ba33e078",
+      "version": 20,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "say-now"
+    },
+    {
+      "requestId": "73118e70-3097-458c-9428-4024555426c2",
+      "version": 21,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "say-alone"
+    },
+    {
+      "requestId": "8777c824-8090-424f-b4ee-20ef64b5e16e",
+      "version": 22,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "6d15050f-9bb4-4d04-97b6-88e908385970",
+      "version": 23,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "10a077a0-4dda-4dc7-89ea-dbd09d554fba",
+      "version": 24,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "8f96060d-935e-45f2-8c4d-5e1b6e79bb3c",
+      "version": 25,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b992b005-737f-4ab7-b656-3138c27e75eb",
+      "version": 26,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 1
+    },
+    {
+      "requestId": "1dea6907-840e-46f6-9ebe-055d2f117396",
+      "version": 27,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 2
+    },
+    {
+      "requestId": "9d3c0480-85f3-4570-afb6-556c1802db7d",
+      "version": 28,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 3
+    },
+    {
+      "requestId": "f736a919-b4b0-429d-9cd5-de236eb73302",
+      "version": 29,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "1f8a0963-3fdf-40b1-8d09-d723188369df",
+      "version": 30,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "8da052ab-f8b6-46b3-9085-fa0fb6eb748a",
+      "version": 31,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "7f6e2700-c8b3-4667-aad0-a34b7a8aaf9d",
+      "version": 31,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "163239db-b5cf-40e4-bf45-891146e7cd32",
+      "version": 33,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "open-wrap",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "9cc627a3-77f4-4ffc-b910-457a31cb9b94",
+      "version": 34,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "be69a2ff-c055-4512-8e1c-00816953564f",
+      "version": 35,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "8bca03bc-df5c-4907-8150-6abaa902c3b4",
+      "version": 36,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "cc0e8136-f6a9-402e-8dea-32c20814d1a2",
+      "version": 36,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "cc0e8136-f6a9-402e-8dea-32c20814d1a2",
+      "version": 36,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "4c80c66e-e7cb-49e0-8d6a-9f53c6da1e81",
+      "version": 36,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "515fbd0d-87a3-4493-82e5-30a98957d9ae",
+      "version": 38,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "ffa9a658-b2f3-4293-9dcc-09bd285b6ca6",
+      "version": 39,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "58c0791d-9278-46d2-84f8-df689295722e",
+      "version": 39,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "58c0791d-9278-46d2-84f8-df689295722e",
+      "version": 39,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "61e08954-51df-4ff8-9707-0323645b47bf",
+      "version": 39,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "33236c10-3429-45af-ad44-8c0ea184c317",
+      "version": 41,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "4d0b6dad-d89f-4169-a38b-7c456cb2e4be",
+      "version": 42,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "9e62b72e-4f75-4c8c-90dc-6838760228dc",
+      "version": 42,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "9e62b72e-4f75-4c8c-90dc-6838760228dc",
+      "version": 42,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "ae24b5b7-556c-4c33-b1f9-d9e1b1b69f55",
+      "version": 42,
+      "round": "0e257ced-e393-4753-af19-0a8479ae43c4",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "09969f57-0b46-476a-bd30-190355f24e90",
+      "contentDigest": "fdc319e866d313c9b2396246276eec7d9b47f1e1b76fdd1d72dfb8e15fd49f4b",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "nickname": "학생0",
+      "protocol": 4,
+      "requestId": "abda4635-cfd3-4138-9620-3b2e63519a71",
+      "hostRecoveryVersion": "friend-host-recovery-v1",
+      "hostKey": "SKNF-M7PN-9RCW",
+      "episode": "emperor-clothes-v1"
+    },
+    {
+      "nickname": "학생1",
+      "protocol": 4,
+      "requestId": "fe9a4e02-bff5-4c42-9d2f-1f12201f477a"
+    },
+    {
+      "nickname": "학생2",
+      "protocol": 4,
+      "requestId": "751c0e8f-3138-4594-ae66-192a46eebd7f"
+    },
+    {
+      "nickname": "학생3",
+      "protocol": 4,
+      "requestId": "cc0cb87c-6c89-4879-9f02-7226c57547cd"
+    },
+    {
+      "requestId": "22bb0018-c7df-472f-a67a-173b1258099a",
+      "version": 1,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "85f295c4-cbe2-4ca8-b2e9-99144ba43725",
+      "version": 2,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "8b5f2445-701f-47ab-acaa-ed3673ea2590",
+      "version": 3,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "482c9341-c74e-4919-aa6a-44d24b970ff6",
+      "version": 4,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "ready",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 0,
+      "configEpoch": 1,
+      "ready": true
+    },
+    {
+      "requestId": "5668237e-2434-44e3-b54b-773f67947d09",
+      "version": 8,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "start",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 0,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "c97d4593-d43a-4a82-849d-5b1b1bcf470e",
+      "version": 9,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "report-seen"
+    },
+    {
+      "requestId": "da96a13d-4230-455e-9f7c-85dd481e4702",
+      "version": 9,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "report-seen"
+    },
+    {
+      "requestId": "e3564e27-2da3-4427-a14e-7b428171c60c",
+      "version": 9,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "report-seen"
+    },
+    {
+      "requestId": "1dfb2946-9456-45c5-81cc-58a790dab7f8",
+      "version": 9,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "first",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 1,
+      "configEpoch": 1,
+      "action": "report-seen"
+    },
+    {
+      "requestId": "1c082cef-72ef-49be-a0a2-af83431a23a9",
+      "version": 13,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "da57435b-7b03-488b-8e54-010dc58ec9a1",
+      "version": 14,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "2de5358b-d6d0-4f19-a50c-18a1d7a89e00",
+      "version": 13,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "8e1c6de5-bc09-4d60-a9e5-f98f9cea8dcb",
+      "version": 13,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "discussion-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "f4a79385-62a7-484f-9612-2c04ce9489a2",
+      "version": 17,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "open-final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 2,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "c72f8604-b17d-428d-afb7-cb92894396a9",
+      "version": 18,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "report-seen"
+    },
+    {
+      "requestId": "c7b9857b-7a4d-4de1-bb83-52cc442e818c",
+      "version": 19,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "report-words"
+    },
+    {
+      "requestId": "ecd6dc4e-98e2-41d7-abf8-b1ec670332d0",
+      "version": 19,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "report-seen"
+    },
+    {
+      "requestId": "ed3ffd91-89fd-44ba-ba5d-3f2719c19ba5",
+      "version": 19,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "final",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 3,
+      "configEpoch": 1,
+      "action": "report-words"
+    },
+    {
+      "requestId": "cf6217f9-69e5-4810-8a47-80d9727c04c0",
+      "version": 22,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "f995d9ca-f7f4-48a5-aa80-e35ba6d6f5ba",
+      "version": 22,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "91099fb4-fdda-4745-adfb-63d7c3c23028",
+      "version": 23,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "0e33818b-ea50-49b3-8cc2-2639994a8357",
+      "version": 25,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "read",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 4,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "b2737dee-ede8-4c93-88ca-6a7f6aaea92a",
+      "version": 26,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 1
+    },
+    {
+      "requestId": "7f531208-aaa4-4c99-b704-3ca18af0deec",
+      "version": 27,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 2
+    },
+    {
+      "requestId": "a3a493ec-7765-4698-aea5-8fe4fdd8ee3f",
+      "version": 28,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "compare-page",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1,
+      "page": 3
+    },
+    {
+      "requestId": "80980e6c-8bdb-495e-bea2-2af6484e1a30",
+      "version": 29,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "f25d7e3f-05f7-4257-9802-d8f2280b29d9",
+      "version": 30,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "10f8db89-8a45-4dc7-9e0e-ab58d1426282",
+      "version": 31,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "af7dedb1-d02e-4e91-87d4-d88d6ed4cc4b",
+      "version": 32,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "compare-done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "06c5091f-8dbe-464b-9f78-edcf786d51b2",
+      "version": 33,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "open-wrap",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 5,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "f8621d3e-1a58-4570-93d4-14384f1e7525",
+      "version": 34,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "5da7a97e-156a-40b2-ae8c-bef67fb0221d",
+      "version": 35,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "bafffd7a-1953-4ed2-afd5-d3d38d0373e8",
+      "version": 36,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "322816ef-d18b-4c6f-925c-868eaa57362f",
+      "version": 36,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "322816ef-d18b-4c6f-925c-868eaa57362f",
+      "version": 36,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "7312e13c-c189-4a86-b0d3-f7b1cbe8429b",
+      "version": 36,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e49141d0-3166-4668-aa8d-a6efb207df4d",
+      "version": 38,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "37a92467-f1c1-485f-bb47-79006e53df40",
+      "version": 39,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "22e40334-6615-4479-9162-25b0f182e46e",
+      "version": 39,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "22e40334-6615-4479-9162-25b0f182e46e",
+      "version": 39,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "e9b6f159-d360-4838-8d71-a463b918e0aa",
+      "version": 39,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "pause",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "7683b2bc-005d-4d6a-82d8-b0c7011aeabf",
+      "version": 41,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "resume",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "944ea2af-c4d4-4aa1-b055-960cedcb658e",
+      "version": 42,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "816741ec-7527-4bd9-adb5-476d651b2d68",
+      "version": 42,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "816741ec-7527-4bd9-adb5-476d651b2d68",
+      "version": 42,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    },
+    {
+      "requestId": "a8eb5321-0978-40ec-9a0b-490fc52e1df4",
+      "version": 42,
+      "round": "83739957-4283-4c3b-a29e-4b59620dc7ce",
+      "type": "done",
+      "protocol": 4,
+      "activityVersion": "same-character-v1",
+      "instanceId": "ac6dc8bc-9bbd-4149-83c3-37bcf8ab9c12",
+      "contentDigest": "e3867be8a2681b949631005fca820a104773f8cfb918aad38789934be7ece60d",
+      "beat": 6,
+      "configEpoch": 1
+    }
+  ],
+  "result": "pass",
+  "finishedAt": "2026-11-16T22:14:54.015Z"
+}

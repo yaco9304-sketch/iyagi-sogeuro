@@ -1,0 +1,103 @@
+{
+  "recordedAt": "2026-11-16T22:30:17.247778+00:00",
+  "productCommit": "ab145d7258055a68382a96d6ad0bd8f44013458f",
+  "method": "메인 자체 검증. 시스템 Chrome 자동화/에뮬레이션·Ego 실제 화면. 외부 검수·실기기·학생 연구·성능 측정 아님.",
+  "units": {
+    "passed": 919,
+    "failed": 0,
+    "newRoomStoreTests": 24,
+    "existingAssertionsMigratedToRealJSX": 20
+  },
+  "checks": {
+    "roleTurns": {
+      "path": "four-person/results.json",
+      "passed": true,
+      "cases": 5
+    },
+    "hostRecovery": {
+      "path": "host-recovery/evidence.json",
+      "passed": true,
+      "cases": 3
+    },
+    "turnNotice": {
+      "path": "turn-notice/results.json",
+      "passed": true,
+      "cases": 7
+    },
+    "finishFeedback": {
+      "path": "finish-feedback/evidence.json",
+      "passed": true,
+      "cases": 65
+    },
+    "bgm": {
+      "path": "discussion-bgm/evidence.json",
+      "passed": true,
+      "cases": 50
+    },
+    "defaultShort": {
+      "path": "short-writing/evidence.json",
+      "passed": true,
+      "cases": 2
+    },
+    "archivedShort": {
+      "path": "archived-writing/evidence.json",
+      "passed": true,
+      "cases": 8,
+      "geometry": 64,
+      "imeChecks": 8
+    },
+    "strictMode": {
+      "path": "strict-archived-writing/evidence.json",
+      "passed": true,
+      "cases": 8,
+      "geometry": 64,
+      "imeChecks": 8
+    },
+    "threeParticipants": {
+      "path": "three-student-writing/evidence.json",
+      "passed": true,
+      "cases": 1,
+      "geometry": 8,
+      "imeChecks": 1
+    },
+    "deepCompatibility": {
+      "path": "deep-regression/evidence.json",
+      "passed": true,
+      "cases": 15,
+      "layout": 160
+    },
+    "entryRegression": {
+      "path": "entry-regression/results.json",
+      "passed": true,
+      "cases": 21,
+      "layouts": 32
+    },
+    "recordsRegression": {
+      "path": "records-regression/results.json",
+      "passed": true,
+      "cases": 10,
+      "layouts": 40
+    },
+    "usb": {
+      "path": "usb/evidence.json",
+      "passed": true,
+      "cases": 26
+    }
+  },
+  "preservedBoundaries": "source-hashes.json",
+  "notes": [
+    "현재 교사 기본 짧은 수업은 2역할이며, 과거 8역할/심화 수업은 실제 서버 생성 뒤 기존 교사 세션 복구로 검사했다.",
+    "짧은 교사 수업은 교사+학생1 실제 UI 및 합성 HTTP 동료. 공통 토의·구판 역할 차례·심화 읽기는 4개의 실제 학생 브라우저를 사용했다.",
+    "StrictMode의 8역할/64배치/IME8과 작품별 새로고침 글·BGM/배경 복원 확인. 3명 검사도 IME1/8배치.",
+    "마무리 65검사는 일시정지/409/유실 재전송 안내를 버튼 옆 한 status로 유지하고 글/커서/열린 도움 보존을 확인했다.",
+    "deep-regression/failure.json과 archived-writing/failure.json은 수정 전 검사 지정자 실패 기록이며 최종 evidence.json과 구별한다.",
+    "이번 단계는 새 제품 미디어·활동·판본·API/저장 자료 변환을 추가하지 않았다. Flow 사용자 작업2파일 제외."
+  ],
+  "remaining": [
+    "ClassroomDialogue 같은 인물 본문",
+    "LiteraryReader/ReadingRoom와 심화 읽기 기록",
+    "classroom.html의 같은 인물·심화 읽기 교사 UI",
+    "왕자 세 밤 본편/기록과 전역 DOM 소유권",
+    "소비자 이관 뒤 잔여 생성기·위임/검사 제거. 전체 전환 진행 중."
+  ]
+}

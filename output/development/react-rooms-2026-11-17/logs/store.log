@@ -1,0 +1,32 @@
+✔ palace-draft-v4/rabbit: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (20.204ms)
+✔ palace-draft-v4/turtle: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (8.151041ms)
+✔ palace-draft-v4/king: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (7.146166ms)
+✔ palace-draft-v4/minister: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (6.107041ms)
+✔ honggildong-v3/gildong: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (8.546208ms)
+✔ honggildong-v3/father: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (7.180417ms)
+✔ honggildong-v3/mother: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (8.219625ms)
+✔ honggildong-v3/brother: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (6.094667ms)
+✔ happy-prince-v1/prince-statue: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (8.215916ms)
+✔ happy-prince-v1/prince-mother: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (7.633ms)
+✔ happy-prince-v1/prince-swallow: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (6.515625ms)
+✔ happy-prince-v1/prince-mayor: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (5.966167ms)
+✔ everlasting-shirt-v1/shirt-changnam: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (7.558333ms)
+✔ everlasting-shirt-v1/shirt-friend: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (6.71875ms)
+✔ everlasting-shirt-v1/shirt-teacher: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (6.282667ms)
+✔ everlasting-shirt-v1/shirt-mother: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (5.647334ms)
+✔ emperor-clothes-v1/emperor-minister: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (7.37875ms)
+✔ emperor-clothes-v1/emperor-king: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (6.958709ms)
+✔ emperor-clothes-v1/emperor-child: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (6.073584ms)
+✔ emperor-clothes-v1/emperor-parent: actual legacy room -> private decisions -> comparison -> source/reflection without changing editions (5.343334ms)
+✔ accepted first response lost: exact request body/ID retries once and no second server submission appears (1.283333ms)
+✔ role radio reflects the explicit pending choice immediately and returns to the server value after rejection (0.266916ms)
+✔ paused facilitator retains the explicit abort control and the server records the incomplete round (0.725ms)
+✔ a round ending while the thought dialog is open rejects import and preserves the original solo record (7.805416ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 258.288167

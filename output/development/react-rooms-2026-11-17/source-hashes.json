@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-11-16T22:28:01.327219+00:00",
+  "preservedBoundaries": [
+    {
+      "path": "web/dist/story-engine.js",
+      "sha256": "2779ec7e98f7551ceef3019668e8dbdcf3ea5a42ab9ceae7109be544b79ec257",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/dist/discussion-engine.js",
+      "sha256": "ab2d0802579543fbb78fb42e90a66ff8e75dfe8fa3d7e1b8c62040a18fde44a8",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/dist/discussion-records.js",
+      "sha256": "eb46e44256bce6c83b3ab8a924e4fd0c37327a7dc7fd29132c6c9c7f866a6f33",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/dist/room-client.js",
+      "sha256": "35bfdbdb6fd5375e8a271338d096c08e6d3a39cc94c4d53d40fc271081d4f31f",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/dist/class-writing-policy.js",
+      "sha256": "8a0ed159758e9e8ead4ffd337631ca462225c7900a788c5595c823e96ca7f2d1",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/dist/episode-registry.js",
+      "sha256": "6cd8a1dd777380f5f437a8d36e07598fa4c255fb58a87e4a8a9377be3e665067",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/dist/ensemble-content.js",
+      "sha256": "adb28f35946091fec55ec9f609ef85433b184ff51124b4bcecc6ca2181c50aef",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/server/room-store.js",
+      "sha256": "c32e65aa51a5cc72fbc18c1e7672595d8b80cdb9183de6cd7193b6fba9ac4335",
+      "unchangedFrom": "c53e61a"
+    },
+    {
+      "path": "web/server/class-writing-store.js",
+      "sha256": "b2cae469fa148715758d9ddef729c269b03c7e406f48254f283ccea452865d7b",
+      "unchangedFrom": "c53e61a"
+    }
+  ],
+  "productFiles": [
+    {
+      "path": "web/src/contracts/room.ts",
+      "sha256": "ef24d5236ffba5e23ebcc9ad7441a698e02d3d9fa2b88940aee2eac8cf6f9727"
+    },
+    {
+      "path": "web/src/services/room-store.ts",
+      "sha256": "d521a24d877d48cecce4ff730f130843bcf574177c3c497ba95bbd9c787927bb"
+    },
+    {
+      "path": "web/src/room/Room.tsx",
+      "sha256": "bc14bb034551251aa8febfdc6c8cd73d5f6be10596474261737a5310b0be7d8e"
+    },
+    {
+      "path": "web/src/room/mount.tsx",
+      "sha256": "276a1c4f1a29618e81286843bf8c9d5d2f8fd653e202f72bb25e1979b9247347"
+    },
+    {
+      "path": "web/dist/story-app.js",
+      "sha256": "6a7d085d6de0bfdc553e86dd6bd1a8208fab0e723aae628af8a30155c6334bb1"
+    },
+    {
+      "path": "web/dist/class-reading-writing.js",
+      "sha256": "0693ed5c6498a8d3d69996a8a8f66111222d3234e20c653e2a2ddc95f1a294c5"
+    },
+    {
+      "path": "web/dist/discussion-ui.js",
+      "sha256": "ee56b8532cf10f4b9ebca1a9555bfb7f62250a95485ca6143e7e70675b606d12"
+    },
+    {
+      "path": "web/tools/build-ui.mjs",
+      "sha256": "ee5ad74fc5b7634e34cd9c913d8e0a129d723e41ac7e9b2b89f40c00c38daa1a"
+    }
+  ]
+}

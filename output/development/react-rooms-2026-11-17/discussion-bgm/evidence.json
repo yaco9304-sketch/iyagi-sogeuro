@@ -1,0 +1,2978 @@
+{
+  "run": "react-rooms-20261117",
+  "origin": "http://127.0.0.1:52923",
+  "steps": [
+    {
+      "episode": "palace-draft-v4",
+      "entry": "discuss",
+      "hostStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "guestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": true
+      },
+      "guestDialogStayedOpen": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "stage": "discuss",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "palace-draft-v4",
+      "delayedMount": false,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.206873,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.012335,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.275532,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.288656,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.639868,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.653983,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 1.014334,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "delayedMount": true,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.213083,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.258338,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.272027,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.633986,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.634513,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.995539,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "discussReload": {
+        "count": 0,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "explicitReenableAfterReload": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.216152,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.412358,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      },
+      "peerSubmission": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 3.511327,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.707542,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      }
+    },
+    {
+      "episode": "palace-draft-v4",
+      "stage": "final",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 9.216402,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "palace-draft-v4",
+      "stage": "branch",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 11.213102,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "palace-draft-v4",
+      "stage": "compare",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "palace-draft-v4",
+      "stage": "wrap",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 8.479866,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "palace-draft-v4",
+      "fullJourney": true,
+      "contexts": 4,
+      "finalPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 9.219187,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 9.569181,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "branchPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 11.219006,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 11.56849,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "compareGuestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "compareExplicitReenable": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.205574,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.400299,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 3200
+      },
+      "wrapPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 8.4821,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 8.832275,
+          "source": "http://127.0.0.1:52923/assets/music/tokki-gugak-72.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "hostNeverReenabledAfterDiscuss": true,
+      "otherTwoAudioRequests": [
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "entry": "discuss",
+      "hostStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "guestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": true
+      },
+      "guestDialogStayedOpen": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "stage": "discuss",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "delayedMount": false,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.217827,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.277341,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.28607,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.636014,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.648471,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 1.012014,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "delayedMount": true,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.212653,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.009015,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.275879,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.289767,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.639731,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.64679,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 1.009865,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "discussReload": {
+        "count": 0,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "explicitReenableAfterReload": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.220651,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.417285,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      },
+      "peerSubmission": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 3.515139,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.709962,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      }
+    },
+    {
+      "episode": "honggildong-v3",
+      "stage": "final",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 9.229273,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "stage": "branch",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 11.218848,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "stage": "compare",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "stage": "wrap",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 6.975765,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "honggildong-v3",
+      "fullJourney": true,
+      "contexts": 4,
+      "finalPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 9.233711,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 9.580782,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "branchPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 11.221231,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 11.570175,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "compareGuestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "compareExplicitReenable": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.206625,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.404102,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 3200
+      },
+      "wrapPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 6.993423,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 7.341839,
+          "source": "http://127.0.0.1:52923/assets/music/gildong-sangryeongsan.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "hostNeverReenabledAfterDiscuss": true,
+      "otherTwoAudioRequests": [
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "entry": "discuss",
+      "hostStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "guestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": true
+      },
+      "guestDialogStayedOpen": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "stage": "discuss",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "delayedMount": false,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.206427,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.25467,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.262953,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.624847,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.636322,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.986258,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "delayedMount": true,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.208643,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.259063,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.274336,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.63517,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.637553,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.997549,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "discussReload": {
+        "count": 0,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "explicitReenableAfterReload": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.217751,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.413161,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      },
+      "peerSubmission": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 3.515739,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.71349,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      }
+    },
+    {
+      "episode": "happy-prince-v1",
+      "stage": "final",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 9.266832,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "stage": "branch",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 11.252524,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "stage": "compare",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "stage": "wrap",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 6.12605,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "happy-prince-v1",
+      "fullJourney": true,
+      "contexts": 4,
+      "finalPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 9.270888,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 9.620322,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "branchPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 11.255202,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 11.6052,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "compareGuestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "compareExplicitReenable": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.217046,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.412276,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 3200
+      },
+      "wrapPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 6.129075,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.477533,
+          "source": "http://127.0.0.1:52923/assets/music/prince-gymnopedie.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "hostNeverReenabledAfterDiscuss": true,
+      "otherTwoAudioRequests": [
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "entry": "discuss",
+      "hostStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "guestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": true
+      },
+      "guestDialogStayedOpen": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "stage": "discuss",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "delayedMount": false,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.212826,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.008845,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.272671,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.288722,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.640489,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.65512,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 1.015772,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "delayedMount": true,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.211638,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.274054,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.290038,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.643399,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.656675,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 1.01764,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "discussReload": {
+        "count": 0,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "explicitReenableAfterReload": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.220099,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.415059,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      },
+      "peerSubmission": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 3.515287,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.723322,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      }
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "stage": "final",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 9.170334,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "stage": "branch",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 11.198804,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "stage": "compare",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "stage": "wrap",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 6.536732,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "fullJourney": true,
+      "contexts": 4,
+      "finalPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 9.173477,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 9.534843,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "branchPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 11.202109,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 11.550573,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "compareGuestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "compareExplicitReenable": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.209045,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.40793,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 3200
+      },
+      "wrapPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 6.540578,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.889845,
+          "source": "http://127.0.0.1:52923/assets/music/shirt-gu-arirang.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "hostNeverReenabledAfterDiscuss": true,
+      "otherTwoAudioRequests": [
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "entry": "discuss",
+      "hostStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "guestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": true
+      },
+      "guestDialogStayedOpen": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "stage": "discuss",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "delayedMount": false,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.212021,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.008782,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.27526,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.289553,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.640936,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.656222,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 1.017722,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "delayedMount": true,
+      "unknown": {
+        "count": 1,
+        "paused": false,
+        "time": 0.20845,
+        "source": "http://127.0.0.1:52923/assets/music/growing-up.mp3",
+        "armed": true,
+        "discussion": "unknown",
+        "dialogOpen": true
+      },
+      "known": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.258313,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "failedPoll": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.273028,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 0.635615,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "sameStage": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.639957,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 1.002165,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 350
+      },
+      "firstSnapshotIsBaseline": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "discussReload": {
+        "count": 0,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "explicitReenableAfterReload": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.222541,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.419551,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      },
+      "peerSubmission": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 3.511527,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.707863,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        "waitMs": 3200
+      }
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "stage": "final",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 9.18575,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "stage": "branch",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 11.176816,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "stage": "compare",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "true",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "stage": "wrap",
+      "contexts": 4,
+      "observations": [
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": false,
+          "time": 6.124175,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        {
+          "count": 1,
+          "paused": true,
+          "time": 0,
+          "source": null,
+          "armed": false,
+          "discussion": "false",
+          "dialogOpen": false
+        }
+      ],
+      "mp3Requests": [
+        1,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "fullJourney": true,
+      "contexts": 4,
+      "finalPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 9.189661,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 9.549584,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "branchPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 11.18029,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 11.528315,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "compareGuestStopped": {
+        "count": 1,
+        "paused": true,
+        "time": 0,
+        "source": null,
+        "armed": false,
+        "discussion": "true",
+        "dialogOpen": false
+      },
+      "compareExplicitReenable": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 0.218044,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 3.414495,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "true",
+          "dialogOpen": true
+        },
+        "waitMs": 3200
+      },
+      "wrapPlayback": {
+        "before": {
+          "count": 1,
+          "paused": false,
+          "time": 6.127474,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "after": {
+          "count": 1,
+          "paused": false,
+          "time": 6.475592,
+          "source": "http://127.0.0.1:52923/assets/music/emperor-minuet.mp3",
+          "armed": true,
+          "discussion": "false",
+          "dialogOpen": false
+        },
+        "waitMs": 350
+      },
+      "hostNeverReenabledAfterDiscuss": true,
+      "otherTwoAudioRequests": [
+        0,
+        0
+      ]
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    {
+      "filename": "palace-draft-v4-compare-host-off.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "palace-draft-v4-compare-host-off.png",
+      "sha256": "abd42332a34504b25d3e4cb9c3aa04cf81d25fce78b3fb9e6a9c8f41e30ce657"
+    },
+    {
+      "filename": "palace-draft-v4-compare-guest-reenabled.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "palace-draft-v4-compare-guest-reenabled.png",
+      "sha256": "20d36b57ec971cbcbb1cdefae99ca3ccd16aaae90130f46a0991b5befb8461f8"
+    },
+    {
+      "filename": "honggildong-v3-compare-host-off.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "honggildong-v3-compare-host-off.png",
+      "sha256": "0582a2c76da7f5eae741302379fbdf1e353dd9c130782b9bffb4abb673e38eab"
+    },
+    {
+      "filename": "honggildong-v3-compare-guest-reenabled.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "honggildong-v3-compare-guest-reenabled.png",
+      "sha256": "063d4eddb45709ab58818081a934a67f0213d49e7df451eaa95ee5fad2efdae0"
+    },
+    {
+      "filename": "happy-prince-v1-compare-host-off.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "happy-prince-v1-compare-host-off.png",
+      "sha256": "36a8ed8898a744c231c5474dd5e69b9edc0cdf74904a4652cfc41f7acd192586"
+    },
+    {
+      "filename": "happy-prince-v1-compare-guest-reenabled.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "happy-prince-v1-compare-guest-reenabled.png",
+      "sha256": "5cef1a6d8689618f0fe291d212896bb312f45c95ccc9c42f3ca590035bab1454"
+    },
+    {
+      "filename": "everlasting-shirt-v1-compare-host-off.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "everlasting-shirt-v1-compare-host-off.png",
+      "sha256": "1d21de76d510b96842fc6981109e24fa9dd362b50f17c07d8720fef3f7d81de0"
+    },
+    {
+      "filename": "everlasting-shirt-v1-compare-guest-reenabled.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "everlasting-shirt-v1-compare-guest-reenabled.png",
+      "sha256": "6c4358cdbd711cfb39a1d20585b2816412ce93e7a735abf9ebaad4f36ee52e7b"
+    },
+    {
+      "filename": "emperor-clothes-v1-compare-host-off.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "emperor-clothes-v1-compare-host-off.png",
+      "sha256": "03baeaba062e4c6e4df77834e57250517a5eab222159070495882ebe43ef4818"
+    },
+    {
+      "filename": "emperor-clothes-v1-compare-guest-reenabled.png",
+      "url": "http://127.0.0.1:52923/#room",
+      "tool": "Playwright system Chrome screenshot",
+      "purpose": "emperor-clothes-v1-compare-guest-reenabled.png",
+      "sha256": "c9f0d3d8ff02852307555705ab1287dd4c6a3e987e32e4c990a3aa0e0377a9ba"
+    }
+  ],
+  "startedAt": "2026-11-16T22:13:33.406Z",
+  "scope": "Both works, four independent browser contexts, actual UI through wrap. Audio time is measured; no physical-device volume or listening verdict.",
+  "result": "pass",
+  "finishedAt": "2026-11-16T22:16:07.113Z"
+}

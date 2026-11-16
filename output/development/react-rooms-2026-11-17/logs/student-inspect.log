@@ -1,0 +1,25 @@
+Fetching deployment "iyagi-sogeuro-3om1d14of-yaco9304-1355s-projects.vercel.app" in yaco9304-1355s-projects
+> Fetched deployment "iyagi-sogeuro-3om1d14of-yaco9304-1355s-projects.vercel.app" in yaco9304-1355s-projects [351ms]
+
+  General
+
+    id		dpl_J2Bzbn2UceLk4CMVhE9Tnu5eYGUD
+    name	iyagi-sogeuro
+    target	production
+    status	● Ready
+    url		https://iyagi-sogeuro-3om1d14of-yaco9304-1355s-projects.vercel.app
+    created	Tue Nov 17 2026 07:28:17 GMT+0900 (Korean Standard Time) [28s ago]
+
+
+  Aliases
+
+    ╶ https://iyagi-sogeuro.vercel.app
+    ╶ https://iyagi-sogeuro-yaco9304-1355s-projects.vercel.app
+    
+
+  Builds
+
+    ┌ .        [0ms]
+    └── λ api/index (864.99KB) [sin1]
+    
+
