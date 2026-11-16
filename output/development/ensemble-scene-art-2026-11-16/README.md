@@ -30,4 +30,4 @@
 
 재현: `python3 tools/prepare_ensemble_art.py`, `node --test web/tests/ensemble-art.test.js`, `IYAGI_QA_OUTPUT=<폴더> node web/tests/ensemble-art-browser.mjs`.
 
-배포 정보는 `deployment.json`에 남긴다.
+[프로덕션 배포 Ready 확인](deployment.json): https://iyagi-sogeuro.vercel.app . 구현 `9f38d3f`, 생성·검증 기록 `0993f8b`를 구분해 main에 푸시했다. 배포 상태는 Vercel CLI로 확인했다.

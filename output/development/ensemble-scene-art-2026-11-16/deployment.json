@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-16",
+  "implementation_commit": "9f38d3f",
+  "source_commit": "0993f8b",
+  "git_push": "main pushed through 0993f8b before production deploy",
+  "deployment": {
+    "id": "dpl_3UmMFNXpTy7NZGEHHS8qQKSZPnSW",
+    "name": "iyagi-sogeuro",
+    "url": "iyagi-sogeuro-cnw6mwv1q-yaco9304-1355s-projects.vercel.app",
+    "target": "production",
+    "readyState": "READY",
+    "aliases": [
+      "iyagi-sogeuro.vercel.app",
+      "iyagi-sogeuro-yaco9304-1355s-projects.vercel.app"
+    ]
+  },
+  "verification": "Vercel CLI inspect only; deployed app URL not fetched",
+  "images": {
+    "newly_applied": 21,
+    "reused": 14,
+    "distinct": 35,
+    "additional_generated_adopted": 2
+  },
+  "preserved": "Manuscripts, branch transitions, content digests and in-progress rooms unchanged.",
+  "scope": "Main application production. Separate teacher compatibility origin has no relevant behavioral change and was not redeployed."
+}
