@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-11-16T17:42:24.231234+00:00",
+  "code_commit": "9ce71f2ea54aadf775ce296deed4434444658595",
+  "scope": "Five-work ensemble student React/TypeScript UI, all three manuscript editions. Legacy book entry/independent UI/settings internals remain.",
+  "unit": {
+    "passed": 772,
+    "failed": 0,
+    "new_wire_contract_cases": 30,
+    "removed_html_only_test": 1,
+    "evidence": "unit-tests.log"
+  },
+  "browser_reports": {
+    "ensemble": "ensemble-browser/browser.json",
+    "editions": "editions/edition-browser.json",
+    "teacher": "teacher-browser/results.json",
+    "usb": "usb-browser/evidence.json",
+    "strict": "strict-browser/results.json",
+    "images": "art-browser/art-browser.json"
+  },
+  "migration_browser": "migration-browser/results.json",
+  "ego": "ego.json",
+  "clean_source_build": "clean-build.log",
+  "cloud_build": "cloud-build.log",
+  "standalone_teacher": {
+    "files": 15,
+    "evidence": "teacher-build.log"
+  },
+  "usb_build": "usb-build.log",
+  "removed": [
+    "web/dist/ensemble-learning-view.js",
+    "Student HTML/render/event implementation from web/dist/ensemble-ui.js"
+  ],
+  "preserved": [
+    "Manuscripts and digests",
+    "RoomClient retry/pending protocol and student keys",
+    "Legacy worlds and archive metadata",
+    "Server-filtered raw current for JSON export"
+  ],
+  "limitations": [
+    "No physical tablet/student observations",
+    "No efficacy/speed claim",
+    "Main self verification, no external model review",
+    "Book/legacy/settings React conversion incomplete",
+    "Existing swallow prelude context alignment deferred to entry phase",
+    "Flow P06 credits blocked, P07 unstarted"
+  ],
+  "source_sha256": {
+    "web/README.md": "8e5b3529d8d6edf7e25e6fdf4716334bae6a0373d927bcaca83c6633e2af9e3c",
+    "web/dist/ensemble-ui.js": "e80a1c6fe56a49ef245daee822ce1e80f505c76c64854ac369ec30af4989b926",
+    "web/dist/room-client.js": "35bfdbdb6fd5375e8a271338d096c08e6d3a39cc94c4d53d40fc271081d4f31f",
+    "web/src/contracts/common.ts": "075af5de2067927965962cf0f4397c50a7e5efb138609a5be4e88bc866fc2613",
+    "web/src/contracts/ensemble.ts": "95ae327abed73a82b4bbd534d509b6681c40b54f26c250254e114e23064e9d73",
+    "web/src/contracts/teacher.ts": "58dfb76504e554df5bdebbdc50d1cf0c4bc9fd25f925e498e84ccee984d7985c",
+    "web/src/experience/Elements.tsx": "20a7d358d6cc786683653edc9a7cfd580d89387c359b0645f141ccd647e54a08",
+    "web/src/experience/Ending.tsx": "502dc19ba3559ae6be5f660c35e9e6f6c1212f6bef6ffafcd39d818fb911a93d",
+    "web/src/experience/FirstReading.tsx": "ad1375fa16cfcdd7b2d62043c54ef2c0a007c0302803eec89168ee347a315134",
+    "web/src/experience/Student.tsx": "8a29eb39fca1f82a0f1ca0cd697d188889b54ee5927bf5270a421d2acdbb2683",
+    "web/src/experience/mount.tsx": "10d3de7f8d740ee8aaba52ef44691cc4dd5e70afc1c23593b7690ae74c21b143",
+    "web/src/services/ensemble-store.ts": "949635353e77465ed11f8c713d1292ca77ed75189b9b30365f23c75ef58e765a",
+    "web/src/services/teacher-store.ts": "2b5bdf1bf5e1b6b5fece1daad3c359657b4cb9d34a597aac70ada25229f5a762",
+    "web/src/teacher/Dashboard.tsx": "661a1bd8e93eb22bbd592ec72d2ce97dd3dd96e2bc68e36dfed0bbc773a2d15a",
+    "web/tests/ensemble-art-browser.mjs": "811ad2a57b27150d98695e1953500a3edebc979050ce5d141d54f98ab7ecba0d",
+    "web/tests/ensemble-learning.test.js": "5342b66fbe85c59e79f736598ff64061969cce9233ca1977b1b388a3ab4cb8cf",
+    "web/tests/react-student-browser.mjs": "91fb5b6971fb2f44c30835a80dd58b2ab9c6488998782f4d21f1881295e460c9",
+    "web/tests/react-student-contract.test.js": "0012a9f211a9bb7d00c7263b358468a60a07cdcfb499b212841c3fbc63d55105",
+    "web/tests/react-teacher-contract.test.js": "57797e40f0d6f08294fb88260cd713068f16497ee3b69302e5ffde4ed7fd6652",
+    "web/tools/build-ui.mjs": "16414ea2c14b38da33d6c48079c340f95c651813f069634e362cc910eb27e8e5",
+    "web/tsconfig.json": "6ee9d5fb08ff8313da4fe380c4e218d87c81d4ebff4ac491fcce6cd4e6b06e70"
+  },
+  "deployment": "deployment.json"
+}

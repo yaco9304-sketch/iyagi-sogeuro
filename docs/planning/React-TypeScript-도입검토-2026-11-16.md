@@ -1,6 +1,6 @@
 # React + TypeScript 도입 검토
 
-2026-11-16 검토 기록. 2026-11-17 후속: 교사 공간의 실제 React·TypeScript 구현·로컬 검증을 마쳤다. 학생 화면 전환은 아직이며 최신 경로·범위는 [전환 실행 계획](React-TypeScript-전환실행-2026-11-17.md)과 [검증 기록](../../output/development/react-typescript-implementation-2026-11-17/README.md)을 따른다. 아래 미착수·미설치 표기는 검토 당시 상태다.
+2026-11-16 검토 기록. 2026-11-17 후속: 교사 공간과 5작품 연결 사건 학생 화면의 실제 React·TypeScript 구현·검증·운영 배포를 마쳤다. 책 선택·기존 체험·설정 전환은 남아 있으며 최신 경로·범위는 [전환 실행 계획](React-TypeScript-전환실행-2026-11-17.md)과 [검증 기록](../../output/development/react-typescript-implementation-2026-11-17/README.md)을 따른다. 아래 미착수·미설치 표기는 검토 당시 상태다.
 
 2026-11-17 사용자 후속 승인: “지금 하는거 끝내고 이 작업도 이어서 진행해.” 문학 수용 연결 설계의 5작품 구현·검증 뒤 실제 React + TypeScript 전환에 착수한다. 교사 화면 → 연결 사건 학생 공통 화면 → 기존 진입·체험·설정 순서를 따른다. 이는 전환 실행 승인이고 완료 기록은 아니다.
 

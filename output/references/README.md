@@ -414,3 +414,5 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 - 2026-11-16 본문 확장 후 장면 연결: UI-BRANCH-IMAGES-20261116 후속·UI-ENSEMBLE-SCENE-LAYOUT-20261116. [상태·시점 대조와 구현](../../docs/planning/선택결과-장면이미지-설계-2026-11-16.md#후속-구현--확장-본문과-함께-장면-표시), [생성·컷편집·채택](../assets/branch-scene-adoption-2026-11-16/provenance.json). 새 논문 열람·교육효과 검증 아님.
 
 2026-11-17: `TECH-REACT-TS-ADOPTION-20261116`에 교사 공간 실제 전환과 공식 문서 관련 절 재열람을 연결했다. [실행·검증](../development/react-typescript-implementation-2026-11-17/README.md). 학생 화면 전체 전환 완료가 아니다.
+
+2026-11-17 학생 전환 후속: `TECH-REACT-TS-ADOPTION-20261116`에 [다섯 작품 공통 React 화면·IME·원작 표시·구판/USB 검증](../development/react-student-2026-11-17/README.md)을 추가했다. 기존 책 선택·체험·설정의 전체 전환 완료는 아니다.

@@ -16641,13 +16641,14 @@
         "https://react.dev/reference/react/useSyncExternalStore",
         "https://react.dev/reference/react/StrictMode",
         "https://vite.dev/guide/backend-integration.html",
-        "https://www.typescriptlang.org/tsconfig/strict.html"
+        "https://www.typescriptlang.org/tsconfig/strict.html",
+        "https://react.dev/reference/react-dom/components/textarea"
       ],
       "accessed_on": "2026-11-16",
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "React 실행 시범·의존성 설치·전환 후 회귀 검사·교육효과·성능 측정 미실시. Vite는 비교안이며 미채택. ego 스킬과 실행 도구는 기존 설치가 확인되어 재설치하지 않음.",
-      "application_status": "교사 공간 React·TypeScript 구현·자체 검증·학생/교사 운영 Ready; 전체 학생 화면 전환 대기",
+      "application_status": "교사+5작품 연결 사건 React·TypeScript 구현·검증·운영 Ready; 책 선택/기존 체험/설정 전환 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json"
@@ -16662,6 +16663,16 @@
             "output/development/react-typescript-implementation-2026-11-17/verification.json"
           ],
           "limitations": "기존 학생 JS 전체의 타입 검사·React 전환·성능 개선·교육효과 입증 아님."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "React useSyncExternalStore의 참조 안정성·해제 및 textarea controlled value/onChange·커서 관련 절. Modern Web Guidance forms/accessibility 현재 전문 조회본이 이전 전편 열람본과 동일함을 비교하고 관련 폼·초점 절 재확인.",
+          "design_use": "5작품 학생 공통 JSX, 입력 유지, native dialog portal, 명시적인 사용자 명령과 캐시된 스냅샷",
+          "evidence_paths": [
+            "output/development/react-student-2026-11-17/README.md",
+            "output/development/react-student-2026-11-17/verification.json"
+          ],
+          "limitations": "실제 패드/학생 연구·성능 측정 아님. 기존 인물 안내의 시점 어긋남은 후속으로 구별."
         }
       ],
       "implementation_history": [
@@ -16671,6 +16682,13 @@
           "validation": "output/development/react-typescript-implementation-2026-11-17/verification.json",
           "limitations": "학생 화면 React 전환은 남아 있음. 자체 검증이며 실기기·학생 연구·외부 검수 아님.",
           "deployment": "output/development/react-typescript-implementation-2026-11-17/deployment.json"
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "5작품 연결 사건 학생 화면 React·TypeScript 전환. 구판 v1/v2/v3·초안·원고/digest·서버 API·아카이브 메타데이터 보존.",
+          "validation": "output/development/react-student-2026-11-17/verification.json",
+          "deployment": "output/development/react-student-2026-11-17/deployment.json",
+          "limitations": "구형 체험·책 선택·설정 내부 전환은 남음. 자체 검증이며 외부 검수·실기기·효과 입증 아님."
         }
       ]
     },

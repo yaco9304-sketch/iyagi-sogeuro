@@ -1,0 +1,38 @@
+✔ palace-draft-v4/ensemble-v1: typed student boundary accepts actual lobby, UUID round and both actor views (10.315209ms)
+✔ palace-draft-v4/ensemble-v1: restored solo transcript remains canonical and keeps archive metadata (0.46975ms)
+✔ palace-draft-v4/ensemble-v2: typed student boundary accepts actual lobby, UUID round and both actor views (2.188084ms)
+✔ palace-draft-v4/ensemble-v2: restored solo transcript remains canonical and keeps archive metadata (0.240917ms)
+✔ palace-draft-v4/ensemble-v3: typed student boundary accepts actual lobby, UUID round and both actor views (2.393417ms)
+✔ palace-draft-v4/ensemble-v3: restored solo transcript remains canonical and keeps archive metadata (0.34475ms)
+✔ honggildong-v3/ensemble-v1: typed student boundary accepts actual lobby, UUID round and both actor views (2.219792ms)
+✔ honggildong-v3/ensemble-v1: restored solo transcript remains canonical and keeps archive metadata (0.27175ms)
+✔ honggildong-v3/ensemble-v2: typed student boundary accepts actual lobby, UUID round and both actor views (2.058084ms)
+✔ honggildong-v3/ensemble-v2: restored solo transcript remains canonical and keeps archive metadata (0.305666ms)
+✔ honggildong-v3/ensemble-v3: typed student boundary accepts actual lobby, UUID round and both actor views (2.862917ms)
+✔ honggildong-v3/ensemble-v3: restored solo transcript remains canonical and keeps archive metadata (0.4125ms)
+✔ happy-prince-v1/ensemble-v1: typed student boundary accepts actual lobby, UUID round and both actor views (2.367458ms)
+✔ happy-prince-v1/ensemble-v1: restored solo transcript remains canonical and keeps archive metadata (0.329875ms)
+✔ happy-prince-v1/ensemble-v2: typed student boundary accepts actual lobby, UUID round and both actor views (2.863125ms)
+✔ happy-prince-v1/ensemble-v2: restored solo transcript remains canonical and keeps archive metadata (0.326584ms)
+✔ happy-prince-v1/ensemble-v3: typed student boundary accepts actual lobby, UUID round and both actor views (4.159458ms)
+✔ happy-prince-v1/ensemble-v3: restored solo transcript remains canonical and keeps archive metadata (0.515458ms)
+✔ everlasting-shirt-v1/ensemble-v1: typed student boundary accepts actual lobby, UUID round and both actor views (1.542458ms)
+✔ everlasting-shirt-v1/ensemble-v1: restored solo transcript remains canonical and keeps archive metadata (0.193042ms)
+✔ everlasting-shirt-v1/ensemble-v2: typed student boundary accepts actual lobby, UUID round and both actor views (1.785875ms)
+✔ everlasting-shirt-v1/ensemble-v2: restored solo transcript remains canonical and keeps archive metadata (0.221375ms)
+✔ everlasting-shirt-v1/ensemble-v3: typed student boundary accepts actual lobby, UUID round and both actor views (2.724292ms)
+✔ everlasting-shirt-v1/ensemble-v3: restored solo transcript remains canonical and keeps archive metadata (0.292417ms)
+✔ emperor-clothes-v1/ensemble-v1: typed student boundary accepts actual lobby, UUID round and both actor views (1.443625ms)
+✔ emperor-clothes-v1/ensemble-v1: restored solo transcript remains canonical and keeps archive metadata (0.144958ms)
+✔ emperor-clothes-v1/ensemble-v2: typed student boundary accepts actual lobby, UUID round and both actor views (1.673125ms)
+✔ emperor-clothes-v1/ensemble-v2: restored solo transcript remains canonical and keeps archive metadata (0.162167ms)
+✔ emperor-clothes-v1/ensemble-v3: typed student boundary accepts actual lobby, UUID round and both actor views (2.509459ms)
+✔ emperor-clothes-v1/ensemble-v3: restored solo transcript remains canonical and keeps archive metadata (0.24075ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.48175

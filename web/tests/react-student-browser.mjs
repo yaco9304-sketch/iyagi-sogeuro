@@ -58,8 +58,10 @@ try {
   await page.evaluate(() => { window.qaSpeechNode = document.querySelector('#speech'); });
   const cdp = await page.context().newCDPSession(page); await cdp.send('Input.imeSetComposition', { text: '한', selectionStart: 1, selectionEnd: 1 });
   const before = await page.locator('#speech').inputValue(); assert(before.includes('한'));
+  const caret = await page.locator('#speech').evaluate(input => [input.selectionStart, input.selectionEnd]);
   command('pause'); await page.evaluate(async () => (await import('./room-client.js')).roomClient.poll()); await page.getByText('선생님이 잠시 멈췄어요.', { exact: true }).waitFor();
   assert.equal(await page.locator('#speech').inputValue(), before); assert(await page.evaluate(() => window.qaSpeechNode === document.querySelector('#speech') && document.activeElement === window.qaSpeechNode));
+  assert.deepEqual(await page.locator('#speech').evaluate(input => [input.selectionStart, input.selectionEnd]), caret);
   await cdp.send('Input.insertText', { text: '한글 조합을 이어 썼다.' }); const composed = await page.locator('#speech').inputValue(); assert(composed.includes('한글 조합'));
   command('resume'); await page.evaluate(async () => (await import('./room-client.js')).roomClient.poll()); await page.locator('#act .primary:enabled').waitFor();
   assert.equal(await page.locator('#speech').inputValue(), composed);
