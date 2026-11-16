@@ -15784,11 +15784,12 @@
       ],
       "accessed_on": "2026-11-16",
       "read_scope": "공식 페이지 소개 문구 열람. 영상 재생·직접 시청 없음.",
-      "design_use": "사용자가 제시한 연속 줄거리 연출의 참고 위치. 방향은 사용자 요청대로 위에서 아래. 영상·음악·로고 복제 없음.",
+      "design_use": "사용자가 제시한 연속 줄거리 연출 참고. 최초 위→아래 구현 뒤 2026-11-16 후속 요청으로 아래→위 이동으로 변경. 영상·음악·로고 복제 없음.",
       "limitations": "교육 효과나 학생 관찰의 근거가 아닌 인터페이스 설계 참고.",
       "application_status": "applied",
       "evidence_paths": [
-        "output/development/book-opening-crawl-2026-11-16/README.md"
+        "output/development/book-opening-crawl-2026-11-16/README.md",
+        "output/development/synopsis-upward-2026-11-16/README.md"
       ]
     },
     {

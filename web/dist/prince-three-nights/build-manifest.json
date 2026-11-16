@@ -19,7 +19,7 @@
     "web/dist/work-reading-route.js": "c16f72fee81baf4afbe6d8072ab6ebbdddf744886d9755d26f358c791a4b8c92",
     "web/dist/work-synopsis.js": "f7412cd460b7844280d49d16956f929ebfb719adb4e1543a2cbe75a151788c9d",
     "web/dist/work-introduction-data.js": "f5f0bb462f609a7bc81e11475c33b71c32de787a9b82fcadb35b14303682a609",
-    "web/dist/work-introduction.css": "7289864d7412793a5037e9d7b50f159bf22d1a94b41684d58953b76563cf101c",
+    "web/dist/work-introduction.css": "f67ca0ee5a1277910b31e22afc3556efecbb224e11e3b64a8f215db0e59e3557",
     "web/dist/music-controller.js": "211a0862e8b01c503598ebe263f5da39a27009fd4ce482bd5f0c21a6c9bf7c5b",
     "web/dist/music-registry.js": "e74d28d4a77f6e010d5034bfdaffd152c1542dc5cad1a5ed36554afb5461fa2f",
     "web/tools/build-three-nights.mjs": "3093aeea4072358f67686e610718c375a084c9f82496111d9b986eee51f1e092",

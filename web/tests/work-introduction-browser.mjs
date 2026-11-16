@@ -34,8 +34,11 @@ try {
       const time = await intro.locator('.introduction-crawl').evaluate(el=>el.getAnimations()[0].currentTime);
       await page.waitForTimeout(100);
       assert.equal(await intro.locator('.introduction-crawl').evaluate(el=>el.getAnimations()[0].currentTime),time);
+      const top = await intro.locator('.introduction-part').first().evaluate(el=>el.getBoundingClientRect().top);
+      assert(await intro.locator('.introduction-crawl').evaluate(el=>[...el.children].every((part,i,parts)=>!i || part.getBoundingClientRect().top>parts[i-1].getBoundingClientRect().top)));
       await pause.click();
       await page.waitForTimeout(100);
+      assert(await intro.locator('.introduction-part').first().evaluate((el,y)=>el.getBoundingClientRect().top<y,top),'synopsis must move upward');
       assert(await intro.locator('.introduction-crawl').evaluate((el,t)=>el.getAnimations()[0].currentTime>t,time));
       await pause.click();
       await intro.locator('[data-introduction="synopsis"]').click();

@@ -18,7 +18,7 @@ body:has(.solo-book-details:not([hidden]) .work-introduction) .resume-card { vis
 .work-introduction .introduction-source { font-size: calc(16px * var(--read-scale,1)); margin: 0 0 8px; }
 .work-introduction .introduction-viewport { flex: 1; min-height: 0; overflow: hidden; width: min(100%,760px); margin-inline: auto; mask-image: linear-gradient(transparent,#000 5%,#000 94%,transparent); }
 .work-introduction .introduction-viewport:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.work-introduction .introduction-crawl { display: flex; flex-direction: column-reverse; gap: clamp(90px,20dvh,180px); padding: 12px 8px; }
+.work-introduction .introduction-crawl { display: flex; flex-direction: column; gap: clamp(90px,20dvh,180px); padding: 12px 8px; }
 .work-introduction .introduction-part { flex: none; }
 .experience .work-introduction h2 { color: inherit; font-size: calc(clamp(23px,2.4vw,30px) * var(--read-scale,1)); line-height: 1.5; margin: 0 0 16px; }
 .work-introduction .introduction-line { font-size: calc(clamp(21px,2.2vw,28px) * var(--read-scale,1)); line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; margin: 0; }

@@ -47,12 +47,10 @@ export function mountIntroduction(container, id, onContinue) {
     root.classList.toggle('introduction-still', still);
     pause.hidden = still;
     if (still) return;
-    // First paragraph is lowest in the moving column, so it enters first from above.
-    const first = track.firstElementChild.getBoundingClientRect().height;
     const last = track.lastElementChild.getBoundingClientRect().height;
-    const from = -track.scrollHeight + first;
-    const to = Math.max(0, viewport.clientHeight - last) / 2;
-    duration = Math.max(40000, (to - from) / 18 * 1000);
+    const from = viewport.clientHeight * 0.8;
+    const to = -track.scrollHeight + Math.min(viewport.clientHeight, (viewport.clientHeight + last) / 2);
+    duration = Math.max(40000, (from - to) / 18 * 1000);
     animation = track.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${to}px)` }], { duration, fill: 'both', easing: 'linear' });
     if (paused || document.hidden || progress >= 1) animation.pause();
     animation.currentTime = progress * duration;
