@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-16",
+  "source_commit": "111d49b",
+  "main": {
+    "id": "dpl_5Quv4J6D7WFxtsX9ntnL5jNGFERF",
+    "url": "https://iyagi-sogeuro-hq4lbogzv-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "state": "Ready"
+  },
+  "teacher_compatibility": {
+    "id": "dpl_EwKwaZPUkLJKUtS6DCdQzSzvcmD8",
+    "url": "https://iyagi-sogeuro-teacher-cb083bhq4-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "state": "Ready"
+  },
+  "verification": "Vercel CLI inspect confirmed Ready and production aliases. Local tests are separate from production browser verification; no HTTP fetch of deployment."
+}

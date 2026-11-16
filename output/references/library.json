@@ -16684,11 +16684,12 @@
       "read_scope": "navigate page sections 검색 후 accessibility 가이드 587행 전체 열람. 현재 교사 UI와 이전 공식 레퍼런스 기록 대조. 외부 제품의 새 실행 열람 없음.",
       "design_use": "단계별 기능을 semantic section과 h2/h3/h4로 묶고 기본 버튼으로 제목에 초점을 옮김. 고정 메뉴가 이동 제목을 가리지 않도록 여백 확보. 학생 주소 hash 불변.",
       "limitations": "Chrome 화면 크기 모의 검사이며 실제 패드·화면 낭독기·교사/학생 관찰이나 효과 검증 아님. 순서를 강제하는 학습 단계 추가 아님.",
-      "application_status": "수업 전·중·후 분류와 수업 중 학생 글 바로 확인 구현",
+      "application_status": "수업 전·중·후 분류와 수업 중 학생 글 바로 확인 구현; 메인 자체 검증·111d49b production Ready",
       "evidence_paths": [
         "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md",
         "output/development/teacher-lifecycle-2026-11-16/accessibility-guide.md",
-        "output/development/teacher-lifecycle-2026-11-16/verification.json"
+        "output/development/teacher-lifecycle-2026-11-16/verification.json",
+        "output/development/teacher-lifecycle-2026-11-16/deployment.json"
       ]
     }
   ],
