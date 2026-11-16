@@ -1,0 +1,17 @@
+{
+  "productCommit": "b767af7",
+  "verification": "verification.json",
+  "verificationMethod": "Vercel CLI inspect: both production Ready and aliases. Deployed URLs were not fetched.",
+  "student": {
+    "id": "dpl_56oUBUDKTmDwiGFwcch5JDWTkYEn",
+    "url": "https://iyagi-sogeuro-5cdtr0epo-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_EDGXreAvi9g7giBkH4WhJ86QCnkE",
+    "url": "https://iyagi-sogeuro-teacher-gvak288zw-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready"
+  }
+}

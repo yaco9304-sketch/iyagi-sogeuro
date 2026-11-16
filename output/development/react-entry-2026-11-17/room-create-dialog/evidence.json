@@ -1,0 +1,109 @@
+{
+  "run": "react-entry-20261117",
+  "origin": "http://127.0.0.1:64272",
+  "checks": [
+    "Direct sessionless #room replaces hash with #group, adds no extra history, and back restores working work buttons.",
+    "Ordinary page fits four viewports at 100%; 125/200% uses the settled enlarged layout and preserves type, work selection, and reachable internal dialog scrolling. Phone 125% may scroll vertically.",
+    "Native buttons Enter/Space, arrow inert, native Tab keeps background inert (browser chrome may receive focus), Escape/cancel precise focus and draft; one inline 4xx error and stale close guarded.",
+    "palace-draft-v4: required validation no request; one create -> authenticated lobby same edition; saved room priority.",
+    "honggildong-v3: required validation no request; one create -> authenticated lobby same edition; saved room priority.",
+    "happy-prince-v1: required validation no request; one create -> authenticated lobby same edition; saved room priority.",
+    "everlasting-shirt-v1: required validation no request; one create -> authenticated lobby same edition; saved room priority.",
+    "emperor-clothes-v1: required validation no request; one create -> authenticated lobby same edition; saved room priority.",
+    "Lost server response -> close summary -> same-work reopen -> locked new/join/recover -> reload closed -> identical body/requestId retry returns original room.",
+    "Busy nickname/submit/cancel/Escape locked; create late success away preserves route and session.",
+    "Busy nickname/submit/cancel/Escape locked; create late success away/back preserves route and session.",
+    "Busy nickname/submit/cancel/Escape locked; retry late success away preserves route and session.",
+    "Busy nickname/submit/cancel/Escape locked; retry late success away/back preserves route and session.",
+    "Changing entry mode during delayed join preserves successful session and saved-room return instead of navigating."
+  ],
+  "geometry": [
+    {
+      "scale": 1,
+      "width": 1440,
+      "height": 900,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 1.25,
+      "width": 1440,
+      "height": 900,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 2,
+      "width": 1440,
+      "height": 900,
+      "paneOverflow": 72,
+      "horizontal": false
+    },
+    {
+      "scale": 1,
+      "width": 1180,
+      "height": 820,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 1.25,
+      "width": 1180,
+      "height": 820,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 2,
+      "width": 1180,
+      "height": 820,
+      "paneOverflow": 140,
+      "horizontal": false
+    },
+    {
+      "scale": 1,
+      "width": 820,
+      "height": 1180,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 1.25,
+      "width": 820,
+      "height": 1180,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 2,
+      "width": 820,
+      "height": 1180,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 1,
+      "width": 390,
+      "height": 844,
+      "paneOverflow": 0,
+      "horizontal": false
+    },
+    {
+      "scale": 1.25,
+      "width": 390,
+      "height": 844,
+      "paneOverflow": 50,
+      "horizontal": false
+    },
+    {
+      "scale": 2,
+      "width": 390,
+      "height": 844,
+      "paneOverflow": 651,
+      "horizontal": false
+    }
+  ],
+  "errors": [],
+  "injections": "Network/4xx/lost response/delayed response faults via Playwright routing; all entry through visible native work buttons.",
+  "result": "pass"
+}

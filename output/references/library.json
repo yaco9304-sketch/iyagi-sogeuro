@@ -16648,10 +16648,11 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "일부 UI React/strict TypeScript 전환 및 자체 검증. 전체 기존 JS 타입 검사·전체 화면 전환·실기기·학생 연구·성능 개선·외부 검수 완료 아님. Vite는 비교안이며 미채택.",
-      "application_status": "교사·연결 사건·설정·책/인물 선택·단독 장면·기록/비교/도구모음 React·TypeScript 구현 및 자체 검증/배포; 친구·모둠 진입/구형 수업·심화 읽기와 잔여 화면 진행 중",
+      "application_status": "교사·연결 사건·설정·책/인물·단독 장면·기록/비교/도구·친구/수업 진입 React·TypeScript 구현 및 자체 검증; 구형 수업 본문·심화 읽기·왕자 세 밤과 잔여 화면 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
-        "output/development/react-typescript-review-2026-11-16/review.json"
+        "output/development/react-typescript-review-2026-11-16/review.json",
+        "output/development/react-entry-2026-11-17/verification.json"
       ],
       "subsequent_reads": [
         {
@@ -16733,6 +16734,17 @@
             "output/development/react-records-tools-2026-11-17/dialog-guide.md"
           ],
           "limitations": "자체 검사/Chrome 에뮬레이션. 실제 기기·학생 효과·성능·외부 검수 아님. 모둠·구형 수업/읽기와 잔여 화면 후속."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "modern-web-guidance CLI에서 validate form inputs 검색 후 forms/dialog 안내 639줄 열람. 기존 RoomClient·수업 info/join·공통 책장·native dialog 코드와 실제 서버/Chrome/Ego 동작 확인. 별도 웹 공식 문서를 새로 열었다고 표시하지 않음.",
+          "design_use": "친구 개설/참가/복구·교실 코드 조회/모둠 참가·미리보기의 지속 React root와 외부 store. RoomClient 요청 ID/본문/판본 유지, 경로 세대에 따른 지연 응답 처리. 6자리 코드는 text+numeric, native modal/portal과 조합 입력 중 제출 억제.",
+          "evidence_paths": [
+            "docs/planning/React-TypeScript-전환실행-2026-11-17.md",
+            "output/development/react-entry-2026-11-17/verification.json",
+            "output/development/react-entry-2026-11-17/modern-web-guidance.md"
+          ],
+          "limitations": "메인 자체 검증/Chrome 에뮬레이션. 실기기·학생 효과·외부 검수·성능 증명·전체 React/TS 전환 완료 아님. 실제 구형 #room 수업 본문·심화 읽기와 왕자 세 밤은 후속."
         }
       ],
       "implementation_history": [

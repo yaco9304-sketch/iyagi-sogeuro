@@ -1,0 +1,385 @@
+{
+  "cases": [
+    "friend controlled Korean IME, status/snapshot, rotation, leading zeros, no implicit POST",
+    "native Korean composition Enter never submits a valid create form",
+    {
+      "work": "palace-draft-v4",
+      "connected": false,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "connected": true,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "honggildong-v3",
+      "connected": false,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "honggildong-v3",
+      "connected": true,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "connected": false,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "connected": true,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "connected": false,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "connected": true,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "connected": false,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "connected": true,
+      "actualClassLookupAndJoin": true,
+      "stableIME": true,
+      "groupPreserved": true,
+      "lostSuccessRetry": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "dialogue": true,
+      "activity": "rabbit-role-learning-dialogue-v1",
+      "protocol": 7,
+      "writingAndRoster": true
+    },
+    {
+      "work": "honggildong-v3",
+      "dialogue": true,
+      "activity": "father-role-learning-dialogue-v1",
+      "protocol": 7,
+      "writingAndRoster": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "dialogue": true,
+      "activity": "prince-statue-role-learning-dialogue-v1",
+      "protocol": 7,
+      "writingAndRoster": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "dialogue": true,
+      "activity": "shirt-teacher-role-learning-dialogue-v1",
+      "protocol": 7,
+      "writingAndRoster": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "dialogue": true,
+      "activity": "emperor-minister-role-learning-dialogue-v1",
+      "protocol": 7,
+      "writingAndRoster": true
+    },
+    "reading class protocol 8 and editions preserved",
+    "recovery codes and layouts",
+    "late class lookup cannot replace a new code form",
+    "preview ready -> original preview engine"
+  ],
+  "layouts": [
+    {
+      "name": "friend-join",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "friend-join",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "friend-join",
+      "width": 768,
+      "height": 1024,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "friend-join",
+      "width": 768,
+      "height": 1024,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "friend-join",
+      "width": 1366,
+      "height": 620,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "friend-join",
+      "width": 1366,
+      "height": 620,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "friend-join",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "friend-join",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 768,
+      "height": 1024,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 768,
+      "height": 1024,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 1366,
+      "height": 620,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 1366,
+      "height": 620,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "old-class-join",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 768,
+      "height": 1024,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 768,
+      "height": 1024,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 1366,
+      "height": 620,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 1366,
+      "height": 620,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "connected-class-join",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 768,
+      "height": 1024,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 768,
+      "height": 1024,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 1366,
+      "height": 620,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 1366,
+      "height": 620,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "document": 0,
+      "pane": 0
+    },
+    {
+      "name": "class-recovery",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "document": 0,
+      "pane": 0
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

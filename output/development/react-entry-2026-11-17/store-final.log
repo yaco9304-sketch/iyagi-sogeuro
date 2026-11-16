@@ -1,0 +1,21 @@
+✔ typing and notifications do not submit, duplicate submits are gated, late responses never hijack a changed route (0.706125ms)
+✔ pending retry keeps original request even while friend modes and drafts change (0.3665ms)
+✔ late class lookup is discarded and a newly requested class keeps its own form (0.09575ms)
+✔ native class lookup boundary rejects malformed or unrelated info (0.242292ms)
+✔ preview readiness and active-class exit restrictions remain local and explicit (0.098875ms)
+✔ student and host recovery preserve leading-zero codes and never run on configure (0.0935ms)
+✔ real RoomClient lost-success retry uses identical payload and returns the original room (2.038625ms)
+✔ palace-draft-v4: real class info and join preserve existing activity/writing/roster editions (5.668375ms)
+✔ honggildong-v3: real class info and join preserve existing activity/writing/roster editions (0.16525ms)
+✔ happy-prince-v1: real class info and join preserve existing activity/writing/roster editions (0.233458ms)
+✔ everlasting-shirt-v1: real class info and join preserve existing activity/writing/roster editions (0.137166ms)
+✔ emperor-clothes-v1: real class info and join preserve existing activity/writing/roster editions (0.176416ms)
+✔ class lookup network errors are readable and allow a corrected code without a pending POST (0.106833ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.984542

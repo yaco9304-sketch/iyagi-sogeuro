@@ -1,0 +1,69 @@
+{
+  "recordedAt": "2026-11-16T21:31:06.025652+00:00",
+  "productCommit": "b767af721eaaa758b12702cbd5e78ac34cdce9b6",
+  "method": "메인 자체 검증. Chrome 자동화/에뮬레이션·Ego 실제 화면 확인. 외부 모델 검수·실기기·학생 효과 검증 아님.",
+  "units": {
+    "passed": 895,
+    "failed": 0,
+    "newEntryTests": 13
+  },
+  "checks": {
+    "entry": {
+      "path": "browser/results.json",
+      "passed": true,
+      "cases": 21,
+      "layouts": 32
+    },
+    "strictMode": {
+      "path": "development/results.json",
+      "passed": true,
+      "cases": 21,
+      "layouts": 32
+    },
+    "dialog": {
+      "path": "room-create-dialog/evidence.json",
+      "passed": true,
+      "cases": 14,
+      "layouts": 12
+    },
+    "hostRecovery": {
+      "path": "host-recovery/evidence.json",
+      "passed": true,
+      "cases": 3,
+      "layouts": 0
+    },
+    "teacher": {
+      "path": "teacher/results.json",
+      "passed": true,
+      "cases": 3,
+      "layouts": 0
+    },
+    "records": {
+      "path": "records-regression/results.json",
+      "passed": true,
+      "cases": 10,
+      "layouts": 40
+    },
+    "usb": {
+      "path": "usb/evidence.json",
+      "passed": true,
+      "cases": 26,
+      "layouts": 0
+    }
+  },
+  "notes": [
+    "개발 StrictMode의 21경로/32배치 실행 뒤 수업 조회의 네트워크 오류 안내를 한국어로 보완하고 전용 단위 검사를 추가했다. 최종 운영·USB 검사 통과.",
+    "방 개설의 14검사는 응답 유실·동일 본문/ID·4xx·지연 성공·화면 이탈/복귀·native dialog/Escape/초점을 포함한다.",
+    "휴대폰 390px/125% 책장은 50px 세로 스크롤을 허용한다. 100%는 네 화면 크기에서 맞으며 확대 시 글자를 줄이지 않고 선택/모달 조작과 가로 넘침을 검사했다.",
+    "과거 classroom-browser는 현 교사 기본 대화 판본에 과거 data-command 준비 버튼을 요구하여 중단했다. 진입 오류가 아니며 현재/구판/같은 인물/심화 읽기 참가를 새 실제 서버 검사로 확인했다. 과거 실패 캡처 보존.",
+    "진행자 복구 검사는 제거된 인물 도구가 아닌 현재 활동 기록·도움 동선에 맞춰 갱신했다.",
+    "원고·digest·API·RoomClient·저장 키/기록·pending 요청 본문은 변환하지 않는다.",
+    "Flow 작업 파일 2개는 이 제품 커밋에서 제외했다."
+  ],
+  "remaining": [
+    "실제 #room의 구형 수업 본문과 공통 읽기 어댑터 JSX 전환",
+    "LiteraryReader/ReadingRoom 및 #reading-records",
+    "왕자 세 밤 본편/기록과 전역 진입 잔여 DOM 소유권",
+    "소비자 이관 후 렌더러/테스트 정리. 전체 React/TS 전환 완료 아님."
+  ]
+}
