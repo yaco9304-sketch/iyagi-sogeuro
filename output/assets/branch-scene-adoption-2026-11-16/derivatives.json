@@ -1,0 +1,485 @@
+[
+  {
+    "id": "H01",
+    "work": "honggildong-v3",
+    "source": "output/assets/branch-flow-2026-11-16/originals/H01-father-listens-v1.jpg",
+    "output": "web/dist/assets/ensemble/h01.webp",
+    "small": "web/dist/assets/ensemble/h01-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "H02",
+    "work": "honggildong-v3",
+    "source": "output/assets/branch-flow-2026-11-16/originals/H02-father-rule-v1.jpg",
+    "output": "web/dist/assets/ensemble/h02.webp",
+    "small": "web/dist/assets/ensemble/h02-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "H03",
+    "work": "honggildong-v3",
+    "source": "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg",
+    "output": "web/dist/assets/ensemble/h03.webp",
+    "small": "web/dist/assets/ensemble/h03-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "T04",
+    "work": "palace-draft-v4",
+    "source": "output/assets/branch-flow-2026-11-16/originals/T04-v1.jpg",
+    "output": "web/dist/assets/ensemble/t04.webp",
+    "small": "web/dist/assets/ensemble/t04-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "P01",
+    "work": "happy-prince-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/P01-v1.jpg",
+    "output": "web/dist/assets/ensemble/p01.webp",
+    "small": "web/dist/assets/ensemble/p01-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "P02",
+    "work": "happy-prince-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/P02-v1.jpg",
+    "output": "web/dist/assets/ensemble/p02.webp",
+    "small": "web/dist/assets/ensemble/p02-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "P04",
+    "work": "happy-prince-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/P04-v1.jpg",
+    "output": "web/dist/assets/ensemble/p04.webp",
+    "small": "web/dist/assets/ensemble/p04-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "S01",
+    "work": "everlasting-shirt-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/S01-v1.jpg",
+    "output": "web/dist/assets/ensemble/s01.webp",
+    "small": "web/dist/assets/ensemble/s01-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "S02",
+    "work": "everlasting-shirt-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/S02-v1.jpg",
+    "output": "web/dist/assets/ensemble/s02.webp",
+    "small": "web/dist/assets/ensemble/s02-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "S03",
+    "work": "everlasting-shirt-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/S03-v1.jpg",
+    "output": "web/dist/assets/ensemble/s03.webp",
+    "small": "web/dist/assets/ensemble/s03-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "S04",
+    "work": "everlasting-shirt-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/S04-v1.jpg",
+    "output": "web/dist/assets/ensemble/s04.webp",
+    "small": "web/dist/assets/ensemble/s04-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "E01",
+    "work": "emperor-clothes-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/E01-v1.jpg",
+    "output": "web/dist/assets/ensemble/e01.webp",
+    "small": "web/dist/assets/ensemble/e01-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "E02",
+    "work": "emperor-clothes-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/E02-v1.jpg",
+    "output": "web/dist/assets/ensemble/e02.webp",
+    "small": "web/dist/assets/ensemble/e02-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "T01b",
+    "work": "palace-draft-v4",
+    "source": "output/assets/branch-flow-2026-11-16/originals/T01b-v1.jpg",
+    "output": "web/dist/assets/ensemble/t01b.webp",
+    "small": "web/dist/assets/ensemble/t01b-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "T02b",
+    "work": "palace-draft-v4",
+    "source": "output/assets/branch-flow-2026-11-16/originals/T02b-v1.jpg",
+    "output": "web/dist/assets/ensemble/t02b.webp",
+    "small": "web/dist/assets/ensemble/t02b-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      640
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      640
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "T03b",
+    "work": "palace-draft-v4",
+    "source": "output/assets/branch-flow-2026-11-16/originals/T03b-v1.jpg",
+    "output": "web/dist/assets/ensemble/t03b.webp",
+    "small": "web/dist/assets/ensemble/t03b-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      640
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      640
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "P03b",
+    "work": "happy-prince-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/P03b-v1.jpg",
+    "output": "web/dist/assets/ensemble/p03b.webp",
+    "small": "web/dist/assets/ensemble/p03b-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "E03b",
+    "work": "emperor-clothes-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/E03b-v1.jpg",
+    "output": "web/dist/assets/ensemble/e03b.webp",
+    "small": "web/dist/assets/ensemble/e03b-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "E04d",
+    "work": "emperor-clothes-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/E04d-v1.jpg",
+    "output": "web/dist/assets/ensemble/e04d.webp",
+    "small": "web/dist/assets/ensemble/e04d-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "P05",
+    "work": "happy-prince-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/P05-v1.jpg",
+    "output": "web/dist/assets/ensemble/p05.webp",
+    "small": "web/dist/assets/ensemble/p05-640.webp",
+    "crop": [
+      0,
+      0,
+      1248,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1248,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "candidate under main scene-matching check"
+  },
+  {
+    "id": "S05b",
+    "work": "everlasting-shirt-v1",
+    "source": "output/assets/branch-flow-2026-11-16/originals/S05b-v1.jpg",
+    "output": "web/dist/assets/ensemble/s05b.webp",
+    "small": "web/dist/assets/ensemble/s05b-640.webp",
+    "crop": [
+      0,
+      0,
+      1376,
+      768
+    ],
+    "original_size": [
+      1376,
+      768
+    ],
+    "size": [
+      1376,
+      768
+    ],
+    "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+    "adoption": "main viewed original and adopted for next-day trousers and sandals, not independently authenticated historical footwear construction"
+  }
+]

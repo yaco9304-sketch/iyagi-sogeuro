@@ -1,0 +1,224 @@
+{
+  "scope": "Chrome emulation; synthetic local attempts; not physical devices or students",
+  "cases": [
+    {
+      "id": "palace-draft-v4",
+      "node": "claim",
+      "seat": 0,
+      "src": "assets/pov/court-immersive-v4.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "refusal",
+      "seat": 1,
+      "src": "assets/ensemble/t01b.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "answer",
+      "seat": 0,
+      "src": "assets/ensemble/t02b.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "end",
+      "seat": 0,
+      "src": "assets/ensemble/t03b.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "last",
+      "seat": 0,
+      "src": "assets/ensemble/t04.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "reply",
+      "seat": 0,
+      "src": "assets/ensemble/h01.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "reply",
+      "seat": 0,
+      "src": "assets/ensemble/h02.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "reply",
+      "seat": 0,
+      "src": "assets/ensemble/h03.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "ruby-deliver",
+      "seat": 1,
+      "src": "assets/ensemble/p01.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "end",
+      "seat": 0,
+      "src": "assets/ensemble/p02.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "ruby-observe",
+      "seat": 0,
+      "src": "assets/scenes/prince-ruby-away-v5.png",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "ruby-observe",
+      "seat": 1,
+      "src": "assets/scenes/seamstress-table-pov-v6.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "eye-request",
+      "seat": 0,
+      "src": "assets/scenes/prince-ruby-returned-v5.png",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "last-request",
+      "seat": 0,
+      "src": "assets/ensemble/p03b.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "city",
+      "seat": 0,
+      "src": "assets/ensemble/p05.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "end",
+      "seat": 0,
+      "src": "assets/ensemble/p04.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "today",
+      "seat": 0,
+      "src": "assets/ensemble/s01.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "today",
+      "seat": 0,
+      "src": "assets/ensemble/s02.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "today",
+      "seat": 0,
+      "src": "assets/ensemble/s03.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "tomorrow",
+      "seat": 1,
+      "src": "assets/ensemble/s05b.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "king",
+      "seat": 1,
+      "src": "assets/ensemble/e01.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "question",
+      "seat": 0,
+      "src": "assets/ensemble/e02.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "end",
+      "seat": 0,
+      "src": "assets/ensemble/e03b.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "end",
+      "seat": 1,
+      "src": "assets/ensemble/e04d.webp",
+      "selectionDoesNotPreview": true,
+      "zoom": true,
+      "reload": true
+    }
+  ],
+  "errors": [],
+  "failedImageContinues": true,
+  "passed": true
+}

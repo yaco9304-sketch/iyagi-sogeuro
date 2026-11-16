@@ -1,0 +1,86 @@
+[
+  {
+    "key": "court",
+    "source": "web/dist/assets/pov/court-immersive-v4.webp",
+    "output": "web/dist/assets/ensemble/base-court-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "rabbit",
+    "source": "web/dist/assets/scenes/king-rabbit-pov-v1.webp",
+    "output": "web/dist/assets/ensemble/base-rabbit-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "shore",
+    "source": "web/dist/assets/reading/tokki-shore-v1.webp",
+    "output": "web/dist/assets/ensemble/base-shore-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "father",
+    "source": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+    "output": "web/dist/assets/ensemble/base-father-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "gildong",
+    "source": "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+    "output": "web/dist/assets/ensemble/base-gildong-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "mother",
+    "source": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+    "output": "web/dist/assets/ensemble/base-mother-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "gildong-mother",
+    "source": "web/dist/assets/scenes/mother-gildong-pov-v1.webp",
+    "output": "web/dist/assets/ensemble/base-gildong-mother-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "ruby-before",
+    "source": "web/dist/assets/scenes/prince-ruby-before-v5.png",
+    "output": "web/dist/assets/ensemble/base-ruby-before-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "ruby-away",
+    "source": "web/dist/assets/scenes/prince-ruby-away-v5.png",
+    "output": "web/dist/assets/ensemble/base-ruby-away-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "ruby-returned",
+    "source": "web/dist/assets/scenes/prince-ruby-returned-v5.png",
+    "output": "web/dist/assets/ensemble/base-ruby-returned-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "ruby-room",
+    "source": "web/dist/assets/scenes/seamstress-table-pov-v6.webp",
+    "output": "web/dist/assets/ensemble/base-ruby-room-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "statue",
+    "source": "web/dist/assets/scenes/prince-depart-v1.webp",
+    "output": "web/dist/assets/ensemble/base-statue-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "loom",
+    "source": "web/dist/assets/scenes/emperor-check-v1.webp",
+    "output": "web/dist/assets/ensemble/base-loom-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  },
+  {
+    "key": "procession",
+    "source": "web/dist/assets/scenes/child-procession-pov-v1.webp",
+    "output": "web/dist/assets/ensemble/base-procession-640.webp",
+    "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom"
+  }
+]

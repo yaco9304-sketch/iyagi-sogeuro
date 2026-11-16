@@ -1,0 +1,438 @@
+{
+  "date": "2026-11-16",
+  "captures": [
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/00-palace-draft-v4.png",
+      "sha256": "e6cccf74acd3e695c190c6f13a1f83cabed4247cf203c345ee64981b29c34fab",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:52.922269+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/01-palace-draft-v4.png",
+      "sha256": "5c78d80021b235bbad48a36f75fc25d84d6bde12671c948d2bf7c79af28ed98b",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:53.618873+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/02-palace-draft-v4.png",
+      "sha256": "637b6645245b909b8a152888dcaf8e22e2b4de1c721fa808cebc3868a792a378",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:54.355428+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/03-palace-draft-v4.png",
+      "sha256": "794a9a697bc6bedf4ababad05d0906a911ce6896107aa41df7a88bab7db13633",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:54.980757+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/04-palace-draft-v4.png",
+      "sha256": "3456e2471a75ce4007b3bf7b95e06acca834cf4ee0b270e7b9fdd899885ca45a",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:55.722280+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/05-honggildong-v3.png",
+      "sha256": "9e7c91a1b6fa82df0329e54f55a7e4047933fd702fadaad9c8fee5ff663cb3db",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:56.439003+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/06-honggildong-v3.png",
+      "sha256": "3a7171b271c7c253a801e81b53abd4821c37f72389c19626e1a8f54fc33e6af7",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:57.140130+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/07-honggildong-v3.png",
+      "sha256": "ae364b48b5847414406d4b594dc4d536660a310fdc2166f3a8f3c217a1643a7f",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:57.854255+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/08-happy-prince-v1.png",
+      "sha256": "82ccb09b16515588311457b2e9e404bb5c5bfbeb373c499c3fa65ad54355c6f5",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:58.572009+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/09-happy-prince-v1.png",
+      "sha256": "286f430bdbb92776a3f09e272ce9b623dd32e9cc8d239f368c66454b26fe8eba",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:59.167754+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/10-happy-prince-v1.png",
+      "sha256": "52745436eda66ab0d0bf3574e3b291f7ab90d40cc58816e7de6bc4a0b6921c44",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:29:59.815900+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/11-happy-prince-v1.png",
+      "sha256": "14c14e9bdced849dc9b33784053e492e13393bc1fa8a8a0f58fcb411a51e7de0",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:00.505266+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/12-happy-prince-v1.png",
+      "sha256": "47ade7725eed642a779c2aa26b4d8923dc34fa3f6b72ec506a70386732aacc75",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:01.218203+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/13-happy-prince-v1.png",
+      "sha256": "226c3b7ad07219c48fd2d7d04614628e7cef6e66c1db34137c47764315584169",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:01.925930+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/14-happy-prince-v1.png",
+      "sha256": "3a302873e34c9250585eca06d3dc4cfc968fb50456599807e0e7314e5ea7f9a2",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:02.531206+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/15-happy-prince-v1.png",
+      "sha256": "994f5390e0ad33c7c6b7a473ccb52986ea2246f9671cc4b862b8eea605424bb6",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:03.157912+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/16-everlasting-shirt-v1.png",
+      "sha256": "c2e47c6afbeb32ac28586bdc432f48eb2947f664c967f8d581a6790b533de2ca",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:03.858885+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/17-everlasting-shirt-v1.png",
+      "sha256": "56f5b8c6f1def1db1fae783fc9a54c457c118e37ec9ab41c3c24f1ef202fd87c",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:04.540767+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/18-everlasting-shirt-v1.png",
+      "sha256": "0f36eb0afa71c1d159a90b2b729331df7d2cb39efb9d7d069aadf0749e8a133c",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:05.240558+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/19-everlasting-shirt-v1.png",
+      "sha256": "fd7d4efa77669b0f0c33b145ade2607f146bcbabac28190a1af97a1ce92cc7ea",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:05.957761+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/20-emperor-clothes-v1.png",
+      "sha256": "18c47cec55f91801bcb80b1eb6bd9d5b74f6f1b20bf516a04edbb91aa03dc731",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:06.661343+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/21-emperor-clothes-v1.png",
+      "sha256": "e409b6e3d6ee6029b45ddb4bcc6e29719d1875a1cb3d9139ac0c7290e75d357f",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:07.373697+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/22-emperor-clothes-v1.png",
+      "sha256": "831025f0f3fd04616c85e5ae6475ccd3d9424ffc8d093659be0065eaaf0157fe",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:07.984790+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/23-emperor-clothes-v1.png",
+      "sha256": "05cdcd1264ad430dad4624a1f8991acd787f87b0e8fbf426cbdb6f596b7cacbf",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:08.617649+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/emperor-clothes-v1-initial-landscape.png",
+      "sha256": "aa993897e13dbdf9d27eb010a76c48bbaeddefa30507525c0ae96f82014d4e2a",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:11.287224+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/everlasting-shirt-v1-initial-landscape.png",
+      "sha256": "3200b7fd51c027b3428133bfb88bb3ec6b9a8f8284abb67eafbc8b41b7825067",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:10.754036+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/happy-prince-v1-initial-landscape.png",
+      "sha256": "b2b84d1bab03597edffda16d95a2cffaf6a1e21af685211779a470fe68c49035",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:10.236172+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/honggildong-v3-initial-landscape.png",
+      "sha256": "b74bb22ef8f045ebf90e9fe28205e9890e809083e9386cc4d6dc767c68be9ddf",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:09.719788+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/art-browser/palace-draft-v4-initial-landscape.png",
+      "sha256": "b0a718c01ab8a124650de567d6e35d58c0e94f946fe68933f7638f1ea1647261",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:30:09.219933+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/emperor-clothes-v1-active-tablet.png",
+      "sha256": "16d1fe7912d82090dc5ec5177340d9528a664eb58c6fff83ba55aff0fbf57f54",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:19.043769+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/emperor-clothes-v1-finish-mobile.png",
+      "sha256": "11edb896b147518796d9bacaf389ff8fd8a8f72a457fa32066f461b844fa4775",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:31.783460+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/emperor-clothes-v1-seat0.png",
+      "sha256": "d74eff66963a54433cd14ff793dfd519da17677cc122667a41053921d53c2d2e",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:46.091838+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/emperor-clothes-v1-seat1.png",
+      "sha256": "b32769e45677ab8771a8e5f04129a4648d26b3ff466c8e5c36d7dc7e9a2b1c88",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:47.356605+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/everlasting-shirt-v1-active-tablet.png",
+      "sha256": "d7633e42fcde4b38ee784a468cce2b9d192772ea2ae196570bc65ca2e82afd20",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:08:58.560080+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/everlasting-shirt-v1-finish-mobile.png",
+      "sha256": "8f4bf01dcbbdf3438fcea0e7bb734d573a462164cdceaf09e2efdf494d301c4c",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:13.102887+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/everlasting-shirt-v1-seat0.png",
+      "sha256": "9d9d17d4a43b9a3a81f77099d94cffe422d76026376771f1b0c3e0c5ac97f144",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:43.035090+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/everlasting-shirt-v1-seat1.png",
+      "sha256": "61a739fc23a586120819a8a5b89c5fd5f0182c6e1e7074a54e364f7c6a6d1959",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:44.489687+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/happy-prince-v1-active-tablet.png",
+      "sha256": "0cc1b90cf90058066b8cad973421f1821e842bf5d0c4668bd0886d0a98dee21e",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:08:26.190246+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/happy-prince-v1-finish-mobile.png",
+      "sha256": "63f074e990c442f310d62b0a4c0d43016fbb4a990756b8089dd14d0120fecd96",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:08:54.123823+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/happy-prince-v1-seat0.png",
+      "sha256": "409f6d68bfd1cab26753dee618a3abcfd122d00a7916de0f86238a57bf691257",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:39.155148+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/happy-prince-v1-seat1.png",
+      "sha256": "c5e287f8558aa6d993ead7ab1115737872280744cebfa11c1f7c379d4dc3511e",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:40.998148+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/honggildong-v3-active-tablet.png",
+      "sha256": "302ccafea024413689e0a356ffc1b9ec2ddc2a7a3e6fda14b4cf57e820befc8d",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:08:05.589661+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/honggildong-v3-finish-mobile.png",
+      "sha256": "8fd5a914fbfc477b74bdea30fcef91d416c7f363a2a63dab99c70828bc02086e",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:08:20.202924+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/honggildong-v3-seat0.png",
+      "sha256": "02022e24e515c64c86b48ac9376cffcb76e39f404236405ed433a8b6b47420a9",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:35.591896+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/honggildong-v3-seat1.png",
+      "sha256": "dcf1405c5be4498b55b0fc7c03f4488aefe0e3b09ae7207a87dc2912fd81c512",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:37.382252+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/palace-draft-v4-active-tablet.png",
+      "sha256": "d4aed674070b0d0b05b2168fd5a4feddc43ad81609d483e9238edc5a59f5e615",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:07:46.469328+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/palace-draft-v4-finish-mobile.png",
+      "sha256": "7dfb90045990ecc36e61da68a746e5789f197c2b30c98ae8b705a4865cb5bfbf",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:07:59.601492+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/palace-draft-v4-seat0.png",
+      "sha256": "7d7a70a2d1dfe42e75575515be1eab7e70e15832f6af181c01f8e8a6dc521104",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:32.880793+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/browser/palace-draft-v4-seat1.png",
+      "sha256": "9305125750fbe1feab53f0f1b3b29d82cc9e0294b87f1bf7d169d0d06148b3b9",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:34.259907+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/edition-browser/emperor-clothes-v1-long-situation-portrait.png",
+      "sha256": "64bcecb3769dcee944ac5ea425a4b5005f8ad5298116a9c3a14d89a87f1c455d",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:10:09.846350+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/edition-browser/everlasting-shirt-v1-long-situation-portrait.png",
+      "sha256": "77c281ee4ca8d522604da45c8be60fd8ab05d35e0dc79d0de1891aa998879eb4",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:10:07.402800+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/edition-browser/happy-prince-v1-long-situation-portrait.png",
+      "sha256": "d529effc9228d738a8092dff5ce764836ee84d4d99caade417cbaa1ddd52dd53",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:10:04.276536+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/edition-browser/honggildong-v3-long-situation-portrait.png",
+      "sha256": "b05202f35e3f075df4643819c1e0d9892546533ea3c733f304006ada3126b9b7",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:10:00.762654+00:00"
+    },
+    {
+      "path": "output/development/ensemble-scene-art-2026-11-16/edition-browser/palace-draft-v4-long-situation-portrait.png",
+      "sha256": "8ef22f60d4af7950e98d6b5589f7458371df6f4336986e9664dcc01eadbcfeb6",
+      "tool": "Playwright-core and installed Chrome headless",
+      "source": "ephemeral isolated local HTTP server for this project",
+      "use": "Synthetic UI verification evidence only; not product media",
+      "file_mtime_utc": "2026-11-16T13:09:54.002652+00:00"
+    }
+  ],
+  "product_media_history": "output/assets/branch-scene-adoption-2026-11-16/provenance.json"
+}

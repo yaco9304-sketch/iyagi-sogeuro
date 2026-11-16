@@ -406,3 +406,5 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 - 2026-11-16 교사 모달 계층: UX-REF-HISTWAR-20261116 메인 직접 실행 후속 / UI-TEACHER-MODAL-HIERARCHY-20261116. 역사전쟁 메뉴→기능 선택을 참고하고 우리 프로그램은 한 모달 내부 화면 교체로 적용. 실제 원작의 별도 경로와 우리 적용을 구별. [확인·구현](../../docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md#최종-재정정-모달-내부의-선택-단계).
 
 - 2026-11-16 체험 본문 확장: N3-TOSAENG-SCAN-20261107 / GS-NUM-GILDONG-20261112 / WE17~WE19의 관련 보관 대목을 다시 열람. [실제 범위·노드별 근거](../../evidence/literature/ensemble-v2/grounding.json), [반영 범위와 한계](../../docs/planning/체험본문-확장판-2026-11-16.md). 새 전편 정독·학생 효과 검증 아님.
+
+- 2026-11-16 본문 확장 후 장면 연결: UI-BRANCH-IMAGES-20261116 후속·UI-ENSEMBLE-SCENE-LAYOUT-20261116. [상태·시점 대조와 구현](../../docs/planning/선택결과-장면이미지-설계-2026-11-16.md#후속-구현--확장-본문과-함께-장면-표시), [생성·컷편집·채택](../assets/branch-scene-adoption-2026-11-16/provenance.json). 새 논문 열람·교육효과 검증 아님.

@@ -16644,6 +16644,15 @@
       "application_status": "설계 후보 기록",
       "evidence_paths": [
         "docs/planning/선택결과-장면이미지-설계-2026-11-16.md"
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-16",
+          "scope": "5작품에 filtered view.events 기반35장 연결, 확대, 응답 확정 뒤 전환, 비공개 관찰 구분",
+          "evidence": "docs/planning/선택결과-장면이미지-설계-2026-11-16.md",
+          "validation": "output/development/ensemble-scene-art-2026-11-16/README.md",
+          "limitations": "메인 자체 검증. 교육효과·실기기·외부 검수 미실시."
+        }
       ]
     },
     {
@@ -16783,6 +16792,21 @@
         "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md",
         "output/development/teacher-modal-hierarchy-2026-11-16/verification.json",
         "output/development/teacher-modal-hierarchy-2026-11-16/deployment.json"
+      ]
+    },
+    {
+      "id": "UI-ENSEMBLE-SCENE-LAYOUT-20261116",
+      "category": "technical_reference",
+      "title": "CSS Layouts and Responsive Design / Optimize image priority",
+      "publisher": "Modern Web Guidance",
+      "accessed_on": "2026-11-16",
+      "read_scope": "responsive image 검색, css-layout·optimize-image-priority 가이드397행 전체 열람. 별도 실행 서비스 방문 아님.",
+      "design_use": "이미지 영역 aspect-ratio 확보·object-fit contain·반응형 grid·현재 장면 fetchpriority high, 숨긴 미래 장면은 미요청.",
+      "application_status": "implemented; local browser and state checks",
+      "limitations": "새 웹 API 강제·출처 이미지 사실·문학 또는 교육효과의 검증 근거가 아님.",
+      "evidence_paths": [
+        "docs/planning/선택결과-장면이미지-설계-2026-11-16.md",
+        "output/development/ensemble-scene-art-2026-11-16/README.md"
       ]
     }
   ],

@@ -372,3 +372,5 @@ ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다�
 2026-11-16 교사 모달 계층: `output/development/teacher-modal-hierarchy-2026-11-16/` reference PNG는 ego lite로 직접 확인한 역사전쟁 공개 UI의 참고 캡처이며 자산·코드를 복제하지 않았다. panel/entry/ensemble/ego PNG는 로컬 프로그램 검증이다. 별도 이미지 GPT 탭의 한도 실패 PNG도 새 생성물과 구분하여 등록했다. [범위](../../output/development/teacher-modal-hierarchy-2026-11-16/verification.json).
 
 2026-11-16 체험 본문 확장판: [합성 QA 화면·도구·SHA256](../../output/development/story-prose-expansion-2026-11-16/media-registration.json). 원작 읽기·태블릿·판본 전환 검사 캡처이며 새 삽화·영상·음악 제작이나 앱 자산 교체가 아니다.
+
+2026-11-16 본문 확장 후 장면 연결: [원본·프롬프트·참조·채택21장·재사용14장·안전한 컷편집10장과 해시](../../output/assets/branch-scene-adoption-2026-11-16/provenance.json). 별도 GPT 탭의 실제 Google Flow 생성이며 내부 합성 모델ID와 권리 미확인을 구분했다. 원본31장·실패/제외 보존. [합성 QA 캡처 이력](../../output/development/ensemble-scene-art-2026-11-16/media-registration.json). 메인 자체 확인이며 외부 검수·학생 효과 검증 아님.

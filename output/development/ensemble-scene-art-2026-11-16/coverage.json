@@ -1,0 +1,382 @@
+{
+  "scope": "enumeration of reachable confirmed states and both filtered role views; no educational-effect measurement",
+  "works": [
+    {
+      "id": "palace-draft-v4",
+      "title": "토끼전",
+      "reachableStates": 1624,
+      "roleViews": 3248,
+      "originalBridgeViews": 0,
+      "images": [
+        {
+          "src": "assets/pov/court-immersive-v4.webp",
+          "alt": "용궁의 왕좌에 병든 용왕이 앉아 있고 자라가 곁에 있다.",
+          "nodes": [
+            "claim",
+            "relay",
+            "answer",
+            "escort",
+            "alone",
+            "end",
+            "refusal",
+            "clarify"
+          ]
+        },
+        {
+          "src": "assets/scenes/king-rabbit-pov-v1.webp",
+          "alt": "용궁에서 토끼가 용왕 앞에 서 있다.",
+          "nodes": [
+            "claim",
+            "relay",
+            "answer",
+            "escort",
+            "alone",
+            "end",
+            "refusal",
+            "clarify"
+          ]
+        },
+        {
+          "src": "assets/reading/tokki-shore-v1.webp",
+          "alt": "육지 물가에 닿은 토끼와 자라.",
+          "nodes": [
+            "shore",
+            "plea",
+            "last",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/t04.webp",
+          "alt": "육지에 닿은 자라가 토끼 쪽을 바라본다.",
+          "nodes": [
+            "last",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/t03b.webp",
+          "alt": "출발하지 않은 자라와 용왕이 용궁에 남아 있다.",
+          "nodes": [
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/t02b.webp",
+          "alt": "자라가 용왕 쪽으로 손을 펴며 말한다.",
+          "nodes": [
+            "answer",
+            "escort",
+            "alone",
+            "end",
+            "refusal"
+          ]
+        },
+        {
+          "src": "assets/ensemble/t01b.webp",
+          "alt": "용궁 안에서 토끼가 입을 열어 말한다.",
+          "nodes": [
+            "refusal",
+            "end",
+            "answer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honggildong-v3",
+      "title": "홍길동전",
+      "reachableStates": 16402,
+      "roleViews": 32804,
+      "originalBridgeViews": 26244,
+      "images": [
+        {
+          "src": "assets/scenes/gildong-father-pov-v2.webp",
+          "alt": "달밤의 한옥 마당에 길동의 아버지가 서 있다.",
+          "nodes": [
+            "moon",
+            "father",
+            "parting",
+            "permission",
+            "farewell"
+          ]
+        },
+        {
+          "src": "assets/scenes/father-gildong-pov-v1.webp",
+          "alt": "달밤 마당에서 길동이 아버지 앞에 서 있다.",
+          "nodes": [
+            "moon",
+            "father",
+            "reply",
+            "parting",
+            "permission",
+            "farewell"
+          ]
+        },
+        {
+          "src": "assets/ensemble/h01.webp",
+          "alt": "달밤 마당에서 아버지가 몸을 조금 기울여 듣는다.",
+          "nodes": [
+            "reply"
+          ]
+        },
+        {
+          "src": "assets/scenes/gildong-mother-pov-v1.webp",
+          "alt": "등잔불이 켜진 방에서 길동의 어머니가 마주 앉아 있다.",
+          "nodes": [
+            "mother",
+            "mother-reply"
+          ]
+        },
+        {
+          "src": "assets/scenes/mother-gildong-pov-v1.webp",
+          "alt": "어머니의 방에 길동이 앉아 있다.",
+          "nodes": [
+            "mother",
+            "mother-reply"
+          ]
+        },
+        {
+          "src": "assets/ensemble/h02.webp",
+          "alt": "달밤 마당에서 아버지가 손을 모으고 단호한 표정으로 답한다.",
+          "nodes": [
+            "reply"
+          ]
+        },
+        {
+          "src": "assets/ensemble/h03.webp",
+          "alt": "달밤 마당에서 아버지의 표정이 누그러진다.",
+          "nodes": [
+            "reply"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "happy-prince-v1",
+      "title": "행복한 왕자",
+      "reachableStates": 1111,
+      "roleViews": 2222,
+      "originalBridgeViews": 0,
+      "images": [
+        {
+          "src": "assets/scenes/prince-ruby-before-v5.png",
+          "alt": "왕자의 칼자루에 루비가 있고 제비가 곁에 있다.",
+          "nodes": [
+            "ruby-request",
+            "ruby-answer",
+            "ruby-explain",
+            "ruby-reanswer",
+            "end",
+            "travel",
+            "ruby-again"
+          ]
+        },
+        {
+          "src": "assets/scenes/prince-depart-v1.webp",
+          "alt": "두 눈의 사파이어가 남아 있는 왕자 동상.",
+          "nodes": [
+            "ruby-request",
+            "ruby-answer",
+            "eye-request",
+            "eye-answer",
+            "eye-reply",
+            "eye-final",
+            "end",
+            "ruby-explain",
+            "ruby-reanswer",
+            "travel",
+            "ruby-again"
+          ]
+        },
+        {
+          "src": "assets/ensemble/p01.webp",
+          "alt": "왕자 곁의 제비가 날개를 들어 올린다.",
+          "nodes": [
+            "ruby-deliver",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/scenes/prince-ruby-away-v5.png",
+          "alt": "왕자의 칼자루에 루비가 없고 제비도 곁을 떠나 있다.",
+          "nodes": [
+            "ruby-observe",
+            "ruby-report"
+          ]
+        },
+        {
+          "src": "assets/scenes/seamstress-table-pov-v6.webp",
+          "alt": "제비가 들어간 방에서 어머니가 잠들어 있고 아픈 아이가 누워 있다.",
+          "nodes": [
+            "ruby-observe",
+            "ruby-report"
+          ]
+        },
+        {
+          "src": "assets/scenes/prince-ruby-returned-v5.png",
+          "alt": "루비가 없는 칼자루 곁으로 제비가 돌아왔다.",
+          "nodes": [
+            "eye-request",
+            "eye-answer",
+            "eye-reply",
+            "eye-final",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/p03b.webp",
+          "alt": "왕자 동상의 눈에는 사파이어가 한쪽만 남아 있다.",
+          "nodes": [
+            "last-request",
+            "last-answer",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/p05.webp",
+          "alt": "금박은 남아 있지만 두 눈의 사파이어는 없는 왕자 동상.",
+          "nodes": [
+            "city",
+            "gold",
+            "gold-answer",
+            "end",
+            "capacity",
+            "gold-request"
+          ]
+        },
+        {
+          "src": "assets/ensemble/p04.webp",
+          "alt": "두 눈의 보석이 없고 금박을 나눈 왕자 동상.",
+          "nodes": [
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/p02.webp",
+          "alt": "왕자 곁의 제비가 먼 곳을 바라본다.",
+          "nodes": [
+            "end"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "title": "만년 샤쓰",
+      "reachableStates": 1139,
+      "roleViews": 2278,
+      "originalBridgeViews": 0,
+      "images": [
+        {
+          "src": "assets/ensemble/s03.webp",
+          "alt": "겨울 운동장에서 선생님이 창남을 마주 보고 있다.",
+          "nodes": [
+            "shoes",
+            "explain",
+            "jacket",
+            "teacher",
+            "today"
+          ]
+        },
+        {
+          "src": "assets/ensemble/s04.webp",
+          "alt": "겉옷을 여민 창남이 겨울 운동장에 서 있다.",
+          "nodes": [
+            "shoes",
+            "explain",
+            "jacket",
+            "teacher",
+            "today"
+          ]
+        },
+        {
+          "src": "assets/ensemble/s01.webp",
+          "alt": "겨울 운동장에서 선생님이 팔을 펴며 함께하라고 답한다.",
+          "nodes": [
+            "today"
+          ]
+        },
+        {
+          "src": "assets/ensemble/s05b.webp",
+          "alt": "해진 바지 아래 맨발에 짚신을 신은 창남의 두 발.",
+          "nodes": [
+            "tomorrow",
+            "next-explain",
+            "last",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/s02.webp",
+          "alt": "선생님이 몸을 돌려 따로 이야기할 쪽을 가리킨다.",
+          "nodes": [
+            "today"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "title": "벌거벗은 임금님",
+      "reachableStates": 211,
+      "roleViews": 422,
+      "originalBridgeViews": 0,
+      "images": [
+        {
+          "src": "assets/scenes/emperor-check-v1.webp",
+          "alt": "직공들이 아무 옷감도 없는 베틀을 가리킨다.",
+          "nodes": [
+            "loom",
+            "report",
+            "inspection",
+            "truth-response"
+          ]
+        },
+        {
+          "src": "assets/ensemble/e02.webp",
+          "alt": "궁전 안에서 옷을 입은 임금이 서 있다.",
+          "nodes": [
+            "loom",
+            "report",
+            "king",
+            "end",
+            "question",
+            "after-question"
+          ]
+        },
+        {
+          "src": "assets/ensemble/e01.webp",
+          "alt": "궁전 안에서 신하가 손을 펴며 보고한다.",
+          "nodes": [
+            "king",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/scenes/child-procession-pov-v1.webp",
+          "alt": "행진을 바라보는 길가의 사람들.",
+          "nodes": [
+            "public",
+            "last",
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/e04d.webp",
+          "alt": "행진 중 임금이 사람들 쪽으로 얼굴을 돌린다.",
+          "nodes": [
+            "end"
+          ]
+        },
+        {
+          "src": "assets/ensemble/e03b.webp",
+          "alt": "행진 전, 옷을 입은 임금이 궁전 안에 남아 있다.",
+          "nodes": [
+            "end"
+          ]
+        }
+      ]
+    }
+  ]
+}

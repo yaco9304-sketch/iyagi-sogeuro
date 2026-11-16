@@ -1,0 +1,1650 @@
+{
+  "date": "2026-11-16",
+  "request": "본문 확장한만큼 이미지도 생겨야하는거아님?",
+  "scope": "21 newly connected generated illustrations (19 existing candidates + P05/S05b supplements) and 14 pre-existing scene images. Static media, no runtime AI.",
+  "actual_generation_service": "Google Flow via ego lite in user-requested separate GPT terminal",
+  "displayed_image_model": "Nano Banana Pro",
+  "internal_image_model_id": null,
+  "agent_model_note": "Observed image terminal GPT-6.1-Sol high; do not identify it as the image synthesis model or claim the originally requested Terra model actually ran.",
+  "additional_generation": "3 generation requests / 3 downloaded originals: P05, S05 rejected footwear, S05b. No new account/profile or upgrade initiated in this supplement.",
+  "original_manifest": "output/assets/branch-flow-2026-11-16/production.json",
+  "original_preserved": true,
+  "unchanged_originals": [
+    {
+      "id": "H01",
+      "sha256": "14e36a54011676d1312f3410871078c1ba4ef099d35271bb1611096d86cf24c0"
+    },
+    {
+      "id": "H02",
+      "sha256": "0d70568e29562bfd203cff9e324bcfab89543bcf5c0bca8a46fb9df0c8b0b699"
+    },
+    {
+      "id": "H03",
+      "sha256": "af585804f17bb3e7409ecf3e30b367c5323e78342d4fbc81ace76a76c00566a1"
+    },
+    {
+      "id": "T04",
+      "sha256": "58e39f2838e5aee2104c06cc3ea8855ec8c378a8172bda13b34aa1ee401f9881"
+    },
+    {
+      "id": "P01",
+      "sha256": "c3cb69b6fecd78da7d3438d6badfc288463d89108954f286749ce66d942630ed"
+    },
+    {
+      "id": "P02",
+      "sha256": "efe79ec1731df5e9d52d17edeebf5d8e9b08c5eaa7ccbece5f6dbfd697ece0b4"
+    },
+    {
+      "id": "P04",
+      "sha256": "6ba8d93af878daabe8b837fe62134c423ab24d95d199659245fdd4aad4b78377"
+    },
+    {
+      "id": "S01",
+      "sha256": "9584533f67e1ce289ef33564336c4690b0e8925f14bff3b2467a41dccef98c84"
+    },
+    {
+      "id": "S02",
+      "sha256": "10cf005b963a589d99c39125e3f15a92dfb8a151a48c6926a19b7e40863267ea"
+    },
+    {
+      "id": "S03",
+      "sha256": "6d2798cd0228e0af86246c2d203a95a5b0849fe3ffd98b3eebb4f1bda7623a74"
+    },
+    {
+      "id": "S04",
+      "sha256": "e9c565b0010ded0bb1f5d280ee6104620cb87838795bc95bad3263462ccbc9ec"
+    },
+    {
+      "id": "E01",
+      "sha256": "1c1f5190144aac630e74cda231bd71f64ad24940e180c3d2ded9401af9edf88d"
+    },
+    {
+      "id": "E02",
+      "sha256": "7134799558d591e8bb0c7b036e1ae5c8905e9d305743c9e5dd3ab0d927cc535b"
+    },
+    {
+      "id": "T01b",
+      "sha256": "295cee54153336ad8e5740ad23bb9b17351eb413bd5b329dc7e77cee531744eb"
+    },
+    {
+      "id": "T02b",
+      "sha256": "bfc1e7f170a53fc19bc7569fe7693af44c3f6524ca0de18beae9ee5445fea750"
+    },
+    {
+      "id": "T03b",
+      "sha256": "3685980e5dc462c7fe74bee53fab77aba2d8595953eaf2fb741a056b70d9f404"
+    },
+    {
+      "id": "P03b",
+      "sha256": "7af639676df50948d923d2f071e47e4393d579d22e2d322fc05693e9e1ace85a"
+    },
+    {
+      "id": "E03b",
+      "sha256": "35a56c05a77ab4d659371c411c1733b7e94e2e13a103d9cdd7c0cfbb1ddea862"
+    },
+    {
+      "id": "E04d",
+      "sha256": "2dd81e35b4eb7e4d2f615c69962bb2bcf2d4ea8943836c0afa1f88e2f9e091f0"
+    },
+    {
+      "id": "P05",
+      "sha256": "66b742d72a66ade80c6be1288c9f83830c13ebe26fb72e84e0cb886e5ac41be9"
+    },
+    {
+      "id": "S05b",
+      "sha256": "dc7dbecb69a2e7f2cd09552086afe6b74b773d7356b8726b6766042c7b263b79"
+    }
+  ],
+  "selected": [
+    {
+      "id": "H01",
+      "work": "honggildong-v3",
+      "source": "output/assets/branch-flow-2026-11-16/originals/H01-father-listens-v1.jpg",
+      "output": "web/dist/assets/ensemble/h01.webp",
+      "small": "web/dist/assets/ensemble/h01-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "14e36a54011676d1312f3410871078c1ba4ef099d35271bb1611096d86cf24c0",
+        "output": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f",
+        "small": "9444492f4b68daf21097377c87cdcdf97d7e45f8797197082618668973b9e4d7"
+      },
+      "generation": {
+        "id": "H01",
+        "work": "honggildong-v3",
+        "branch": "father.listen",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H01-father-listens.txt",
+        "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story illustration for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, costume, setting and camera reference. Keep the same middle-aged Joseon scholar father, black scholar hat, short restrained mustache and beard, ivory wide-sleeved robe with dark charcoal collar trim, same moonlit hanok courtyard, warm lattice-door light, stone steps, tree and roof geometry. This is the boy Gildong's first-person eye-level view: do not show the viewer's body, hands, silhouette or an extra boy.\n\nBRANCH MOMENT: the father asks what is most distressing to the boy and listens for an explanation. Change the father's acting clearly but subtly: shoulders slightly inclined toward the viewer, attentive eyes looking toward the boy just below camera, brows gently drawn together in concern, mouth lightly parted as if asking one short question. One relaxed hand is slightly open at waist level, the other stays naturally close to his robe. He is still a restrained high-status Joseon father, not a modern therapist. The class hierarchy conflict is unresolved: no hug, no permission gesture, no broad smile, no reconciliation or cheerful ending.\n\nMaintain the reference's face, hat, robe, moon, architecture, brushwork, restrained blue night and warm amber light, with believable anatomy and consistent perspective. Medium waist-up composition; keep the complete hat and fingertips inside safe margins. Fill the frame with the actual scene, no blank panel or border. Reserve only a narrow outer safety margin for later layout; do not paint a dialogue box. No text, lettering, subtitles, logo, graphic marks, split panels, collage, photorealism, anime or 3D. Change only the response pose and facial expression.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+            "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "submitted_at": "2026-11-16 browser action; exact wall time not captured",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/H01-father-listens-v1.jpg",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "sha256": "14e36a54011676d1312f3410871078c1ba4ef099d35271bb1611096d86cf24c0",
+        "download_suggested_filename": "Scholar_listening_to_boy_19517ea8.jpg",
+        "main_visual_check": "Face/costume/courtyard identity broadly retained; listening brow and hand changed; no visible added text/logo. Candidate only, not external review or product adoption.",
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "H02",
+      "work": "honggildong-v3",
+      "source": "output/assets/branch-flow-2026-11-16/originals/H02-father-rule-v1.jpg",
+      "output": "web/dist/assets/ensemble/h02.webp",
+      "small": "web/dist/assets/ensemble/h02-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "0d70568e29562bfd203cff9e324bcfab89543bcf5c0bca8a46fb9df0c8b0b699",
+        "output": "7fd38278468d25d5bf1d1647f683896f95dd4f6cc8ad909116d919d9aa7bf730",
+        "small": "8dc29f21b1b431a62d3f5cbd4c2a5b288fac6bcac303ae8144fda4ce033ed9ec"
+      },
+      "generation": {
+        "id": "H02",
+        "work": "honggildong-v3",
+        "branch": "father.rule",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H02-father-rule.txt",
+        "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story illustration for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, costume, setting and camera reference. Keep the same middle-aged Joseon scholar father, black scholar hat, short restrained mustache and beard, ivory wide-sleeved robe with dark charcoal collar trim, same moonlit hanok courtyard, warm lattice-door light, stone steps, tree and roof geometry. This is the boy Gildong's first-person eye-level view: do not show the viewer's body, hands, silhouette or an extra boy.\n\nBRANCH MOMENT: The father answers by invoking the household hierarchy and rules. He keeps his torso upright and slightly away from the viewer, looks directly toward the boy with a restrained firm expression, lips speaking a short measured answer. One hand rests neatly over the opposite wrist at waist height. No raised fist, pointing accusation, anger caricature, threat, violence, permission, or reconciliation.\n\nMaintain the reference's face, hat, robe, moon, architecture, brushwork, restrained blue night and warm amber light, with believable anatomy and consistent perspective. Medium waist-up composition; keep the complete hat and fingertips inside safe margins. Fill the frame with the actual scene, no blank panel or border. Reserve only a narrow outer safety margin for later layout; do not paint a dialogue box. No text, lettering, subtitles, logo, graphic marks, split panels, collage, photorealism, anime or 3D. Change only the response pose and facial expression.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+            "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "submitted_at": "2026-11-16T06:53:34.719Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/H02-father-rule-v1.jpg",
+        "sha256": "0d70568e29562bfd203cff9e324bcfab89543bcf5c0bca8a46fb9df0c8b0b699",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "main_visual_check": "Father looks firm and speaks, retaining costume and courtyard; candidate only.",
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "H03",
+      "work": "honggildong-v3",
+      "source": "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg",
+      "output": "web/dist/assets/ensemble/h03.webp",
+      "small": "web/dist/assets/ensemble/h03-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "af585804f17bb3e7409ecf3e30b367c5323e78342d4fbc81ace76a76c00566a1",
+        "output": "ae11a51175994bd60dc650db5dae2e7f3e4116e7881212dea8c15dad1d443f77",
+        "small": "b41ed8edf71a9ab14e356e00d9a8f2faea9a1c97aa0662473a2d13936fead19d"
+      },
+      "generation": {
+        "id": "H03",
+        "work": "honggildong-v3",
+        "branch": "father.comfort",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H03-father-comfort.txt",
+        "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story illustration for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, costume, setting and camera reference. Keep the same middle-aged Joseon scholar father, black scholar hat, short restrained mustache and beard, ivory wide-sleeved robe with dark charcoal collar trim, same moonlit hanok courtyard, warm lattice-door light, stone steps, tree and roof geometry. This is the boy Gildong's first-person eye-level view: do not show the viewer's body, hands, silhouette or an extra boy.\n\nBRANCH MOMENT: The father expresses pity for the boy but does not promise to change the household rules. His gaze softens, brow shows concern, shoulders remain reserved, mouth is gently closed after speaking. Both hands rest calmly together low at waist height rather than reaching to embrace. Compassion is visibly restrained and the conflict remains unresolved. No smile of celebration, no hug, no nod of permission, no gift, no happy resolution.\n\nMaintain the reference's face, hat, robe, moon, architecture, brushwork, restrained blue night and warm amber light, with believable anatomy and consistent perspective. Medium waist-up composition; keep the complete hat and fingertips inside safe margins. Fill the frame with the actual scene, no blank panel or border. Reserve only a narrow outer safety margin for later layout; do not paint a dialogue box. No text, lettering, subtitles, logo, graphic marks, split panels, collage, photorealism, anime or 3D. Change only the response pose and facial expression.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+            "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "submitted_at": "2026-11-16T07:25:45.621Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg",
+        "download_suggested_filename": "Scholar_expressing_pity_to_boy_1cfa4504.jpg",
+        "sha256": "af585804f17bb3e7409ecf3e30b367c5323e78342d4fbc81ace76a76c00566a1",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "main_visual_check": "Father expression softens without embrace or permission gesture; candidate only.",
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "T04",
+      "work": "palace-draft-v4",
+      "source": "output/assets/branch-flow-2026-11-16/originals/T04-v1.jpg",
+      "output": "web/dist/assets/ensemble/t04.webp",
+      "small": "web/dist/assets/ensemble/t04-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "58e39f2838e5aee2104c06cc3ea8855ec8c378a8172bda13b34aa1ee401f9881",
+        "output": "24a616173ec2e69835e16f95d9b3f7155373dc3d7f76795d27b5043f810d9336",
+        "small": "70a0c5df426650cc3bd09c6a67cae5eb1787e48cfcfb126bcbf2c83d04b3ebf5"
+      },
+      "generation": {
+        "id": "T04",
+        "work": "palace-draft-v4",
+        "branch": "plea.plead",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T04.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nAfter reaching land, the turtle asks the rabbit to consider the difficulty of returning empty-handed. Rabbit first-person view: show the same freshwater softshell turtle close to the waterline, head slightly raised toward the viewer with a worried but restrained appealing gaze, four feet grounded on damp sand. Preserve the shore's water direction, rocks, trees, daylight and watercolor palette from the reference. Remove the visible rabbit because the student now occupies its viewpoint. Turtle neck remains anatomically natural, smooth leathery shell, no tears, human arms or begging hands. No king or underwater palace on shore. Do not show the rabbit agreeing to return.",
+        "references": [
+          {
+            "path": "web/dist/assets/reading/tokki-shore-v1.webp",
+            "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/e4470c1f-2a06-4543-99ae-218f9dd4ca5b",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "submitted_at": "2026-11-16T09:14:18.273Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/T04-v1.jpg",
+        "downloaded_at": "2026-11-16T09:15:30.187Z",
+        "sha256": "58e39f2838e5aee2104c06cc3ea8855ec8c378a8172bda13b34aa1ee401f9881",
+        "download_suggested_filename": "Turtle_on_sand_waterline_1b7d3df2.jpg",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "main_visual_check": "Shore direction and softshell turtle retained; rabbit omitted for its viewpoint; candidate only.",
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "P01",
+      "work": "happy-prince-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/P01-v1.jpg",
+      "output": "web/dist/assets/ensemble/p01.webp",
+      "small": "web/dist/assets/ensemble/p01-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "c3cb69b6fecd78da7d3438d6badfc288463d89108954f286749ce66d942630ed",
+        "output": "94552979d0d5ffc4a7e3757a92957a781602cf6c4d044117141bb8aeee150b1f",
+        "small": "1463ccdb0670e0912ec82e0332131cbeec22e9439b617c1f9c70e2c88305ada5"
+      },
+      "generation": {
+        "id": "P01",
+        "work": "happy-prince-v1",
+        "branch": "ruby-answer.accept",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P01.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nThe Prince's first-person view of the SAME barn swallow on the same high stone ledge above the Victorian city at night. The swallow has agreed to stay one night and carry the ruby, but has not taken it or flown away yet. Show an attentive slight forward lean, alert dark eye looking up at the Prince just above camera, feet still gripping the ledge, wings slightly lifted in preparation. No ruby in its beak, no ruby on the ledge, no extra bird. Preserve the moon, rooftops, stone texture and the bird's orange throat, blue back, pale belly and long forked tail.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+            "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/d778c079-a5b8-4464-8532-6e6723751323",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "submitted_at": "2026-11-16T09:15:41.838Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/P01-v1.jpg",
+        "downloaded_at": "2026-11-16T09:17:32.137Z",
+        "sha256": "c3cb69b6fecd78da7d3438d6badfc288463d89108954f286749ce66d942630ed",
+        "download_suggested_filename": "Swallow_on_stone_ledge_overlooki…_bff39288.jpg",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "main_visual_check": "Swallow wings lifted and attentive, matching ledge/night city. Candidate only.",
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "P02",
+      "work": "happy-prince-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/P02-v1.jpg",
+      "output": "web/dist/assets/ensemble/p02.webp",
+      "small": "web/dist/assets/ensemble/p02-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "efe79ec1731df5e9d52d17edeebf5d8e9b08c5eaa7ccbece5f6dbfd697ece0b4",
+        "output": "80c410e854ae33649777c2c792c3c07e49b89af3c2934bc7ed862812e6f2123e",
+        "small": "8f73686ef7355a6669c8835f8a5329a7f155fb9505efa12f0992161a6e9d9cf1"
+      },
+      "generation": {
+        "id": "P02",
+        "work": "happy-prince-v1",
+        "branch": "ruby-answer.decline",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P02.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nThe Prince's first-person view of the SAME barn swallow on the same stone ledge. It has declined the request because it intends to continue its journey. Clearly change the body orientation: the bird looks toward the distant sky and roofs, with its body turned about forty-five degrees away from the viewer, neck glancing back to finish its answer, wings folded and feet still on the ledge. Do not put a ruby in its beak or imply any delivery took place. Preserve the exact bird identity, ledge, nighttime town and moonlight. No moral color coding, guilt tears or threatening storm.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+            "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/d778c079-a5b8-4464-8532-6e6723751323",
+        "reference_confirmation": "Reused the previous generation prompt and its single reference",
+        "submitted_at": "2026-11-16T09:17:32.607Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/P02-v1.jpg",
+        "downloaded_at": "2026-11-16T09:18:50.418Z",
+        "sha256": "efe79ec1731df5e9d52d17edeebf5d8e9b08c5eaa7ccbece5f6dbfd697ece0b4",
+        "download_suggested_filename": "Swallow_declining_request_on_ledge_6e9bbd30.jpg",
+        "main_visual_check": "Swallow gaze/body oriented toward distance, wings folded. Difference from P01 visible; candidate only.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "P04",
+      "work": "happy-prince-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/P04-v1.jpg",
+      "output": "web/dist/assets/ensemble/p04.webp",
+      "small": "web/dist/assets/ensemble/p04-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "6ba8d93af878daabe8b837fe62134c423ab24d95d199659245fdd4aad4b78377",
+        "output": "d840bd6e2672543734a034caddf2d83d95f81e6944f154f27375544572f3fec4",
+        "small": "bdb9ac0940e23ace047d1bcfa6f269fec6896b425dfc3fc5b2abda1fa322f98c"
+      },
+      "generation": {
+        "id": "P04",
+        "work": "happy-prince-v1",
+        "branch": "gold-answer.give after eyesGiven=2",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P04.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nFrom the swallow's view near the same immobile Happy Prince statue, show the same crown, curls, face, cloak and body silhouette on the high pedestal above a blue-gray Victorian city. Both sapphire eyes have already been given away: two clean empty gray stone sockets, no living eyes or blood. The swallow has now distributed the gold leaf, leaving most of the face and cloak dull gray metal with only a few small gold-leaf remnants at edges, not a patchwork costume. The statue is intact, not toppled, broken or melted. Do not show the dead swallow, snowstorm, angels or final judgment; those events have not been reached. No bird body in frame because the viewer is the swallow.",
+        "references": [
+          {
+            "path": "web/dist/assets/portraits/prince-statue-v1.webp",
+            "sha256": "b8d0e44c28209073fdcd1855873621d5245db429da0dcb397ff03898246d79ac"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/7a7761fc-69b1-4719-9ad2-f3d1c231db3d",
+        "reference_confirmation": "Reused the previous generation prompt and its single reference",
+        "submitted_at": "2026-11-16T09:22:00.845Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/P04-v1.jpg",
+        "downloaded_at": "2026-11-16T09:23:04.076Z",
+        "sha256": "6ba8d93af878daabe8b837fe62134c423ab24d95d199659245fdd4aad4b78377",
+        "download_suggested_filename": "Happy_Prince_statue_and_swallow_6807e824.jpg",
+        "main_visual_check": "Full standing statue intact; gray metal and two gray eye sockets visible with gold remnants. Candidate only.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "S01",
+      "work": "everlasting-shirt-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/S01-v1.jpg",
+      "output": "web/dist/assets/ensemble/s01.webp",
+      "small": "web/dist/assets/ensemble/s01-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "9584533f67e1ce289ef33564336c4690b0e8925f14bff3b2467a41dccef98c84",
+        "output": "070ee9550ffed1933604838a001e2822cdc3d82887995148f703191d77584e87",
+        "small": "d01a3f9b6c5fc56ea04ebcd877c08207780a3cb5fea1e705b06982a29a284681"
+      },
+      "generation": {
+        "id": "S01",
+        "work": "everlasting-shirt-v1",
+        "branch": "teacher.allow",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S01.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nChangnam's first-person view of the SAME middle-aged Korean male teacher in the same 1927 schoolyard with the same face, hair, wall, winter tree and distant classmates. Correct only the old reference's teacher outfit to a modest dark brown 1920s Western lapel suit with plain white shirt and narrow tie, not a student stand-collar uniform. The teacher allows Changnam to keep his outer jacket on and participate. He calmly lowers an open hand as a permissive, non-coercive gesture and looks at the pupil at camera height with a reserved attentive expression. No stripping, exposed child's body, laughter, pointing classmates, gifts or cheering. Keep distant students in ordinary schoolwear and the scene matter-of-fact.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/shirt-speak-v1.webp",
+            "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/d3841092-6c64-40c6-a4f7-e1fb3066ad05",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "submitted_at": "2026-11-16T09:23:15.435Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/S01-v1.jpg",
+        "downloaded_at": "2026-11-16T09:25:01.191Z",
+        "sha256": "9584533f67e1ce289ef33564336c4690b0e8925f14bff3b2467a41dccef98c84",
+        "download_suggested_filename": "Teacher_gesturing_to_student_4fa343ae.jpg",
+        "main_visual_check": "Same teacher face, lapel suit and schoolyard; open participation gesture. Candidate only.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "S02",
+      "work": "everlasting-shirt-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/S02-v1.jpg",
+      "output": "web/dist/assets/ensemble/s02.webp",
+      "small": "web/dist/assets/ensemble/s02-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "10cf005b963a589d99c39125e3f15a92dfb8a151a48c6926a19b7e40863267ea",
+        "output": "be56ad08f160d57988320811fc33df68835dd035a744ced6bdedb78ca533fd0c",
+        "small": "1ace7650a6fef3a9d64f6c93c82e2d664ecdbc69d370ee2c2bcebeca60f5d3a8"
+      },
+      "generation": {
+        "id": "S02",
+        "work": "everlasting-shirt-v1",
+        "branch": "teacher.listen",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S02.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nChangnam's first-person view of the SAME teacher in the SAME 1927 schoolyard. Preserve face and hairstyle; replace the teacher's student-like stand-collar outfit with the same modest dark brown 1920s Western lapel suit, white shirt and narrow tie. He offers time to hear the boy's circumstances separately. Turn the teacher slightly toward a quiet spot beside the wall and make a small open-hand invitation at waist height; he is not pulling the boy or sending him out. Look back toward the pupil with a calm listening expression. Keep other pupils distant, turned to their own activity and not listening or laughing. The private conversation has not yet revealed the boy's circumstances.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/shirt-speak-v1.webp",
+            "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/d3841092-6c64-40c6-a4f7-e1fb3066ad05",
+        "reference_confirmation": "Reused the previous generation prompt and its single reference",
+        "submitted_at": "2026-11-16T09:25:01.667Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/S02-v1.jpg",
+        "downloaded_at": "2026-11-16T09:26:23.310Z",
+        "sha256": "10cf005b963a589d99c39125e3f15a92dfb8a151a48c6926a19b7e40863267ea",
+        "download_suggested_filename": "Teacher_offering_private_convers…_69678727.jpg",
+        "main_visual_check": "Same teacher suit and schoolyard, turned body and separate-conversation invitation. Candidate only.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "S03",
+      "work": "everlasting-shirt-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/S03-v1.jpg",
+      "output": "web/dist/assets/ensemble/s03.webp",
+      "small": "web/dist/assets/ensemble/s03-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "6d2798cd0228e0af86246c2d203a95a5b0849fe3ffd98b3eebb4f1bda7623a74",
+        "output": "71b10329342f998759362734ee0d658dcafbb72416c83681993bfd129ddaa9f6",
+        "small": "ca621ff4238b61e5ae38b9916eedbf7eb8c4dccea0d310a11ecee11380ed7b11"
+      },
+      "generation": {
+        "id": "S03",
+        "work": "everlasting-shirt-v1",
+        "branch": "teacher.question",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S03.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nChangnam's first-person view of the SAME teacher in the SAME 1927 schoolyard. Preserve his face and hair and use a modest dark brown 1920s Western lapel suit with plain white shirt and narrow tie instead of the reference's student uniform. The teacher asks how much Changnam wishes to explain. Both hands stay relaxed and lowered, shoulders slightly forward, brow gently questioning, mouth slightly parted, eyes directed respectfully toward the pupil. Make this visibly distinct from an outstretched invitation or an order. No demand to remove clothing, no public judgment, exaggerated pity, reward or forced smile. No classmate reactions that reveal information they have not heard.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/shirt-speak-v1.webp",
+            "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/d3841092-6c64-40c6-a4f7-e1fb3066ad05",
+        "reference_confirmation": "Reused the previous generation prompt and its single reference",
+        "submitted_at": "2026-11-16T09:26:23.804Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/S03-v1.jpg",
+        "downloaded_at": "2026-11-16T09:27:37.827Z",
+        "sha256": "6d2798cd0228e0af86246c2d203a95a5b0849fe3ffd98b3eebb4f1bda7623a74",
+        "download_suggested_filename": "Teacher_questioning_student_in_s…_b891bcbf.jpg",
+        "main_visual_check": "Same teacher suit and face, hands lowered and questioning expression. Candidate only.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "S04",
+      "work": "everlasting-shirt-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/S04-v1.jpg",
+      "output": "web/dist/assets/ensemble/s04.webp",
+      "small": "web/dist/assets/ensemble/s04-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "e9c565b0010ded0bb1f5d280ee6104620cb87838795bc95bad3263462ccbc9ec",
+        "output": "0904ac7ec102e5fbf64647322a98c691c103a8e47f2232d28d44f312a250003c",
+        "small": "2b963a534f06f990a69cbb45fc498649dc4188776dc7abb73d07211d1c539718"
+      },
+      "generation": {
+        "id": "S04",
+        "work": "everlasting-shirt-v1",
+        "branch": "next-explain.limit",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S04.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nTeacher's first-person view of the SAME schoolboy Changnam in the same winter schoolyard, matching his face, short black hair and worn brown outer jacket with no white shirt collar. He chooses to explain only the part he wishes to share. Show his composed speaking face, steady eye contact slightly above camera, shoulders relaxed but reserved, one hand resting on his jacket seam. Keep his jacket fully closed and body covered. The dignity of a child setting the scope of a conversation, without a defiant grin, tears, revealing flashback, fire imagery, disabled mother or poverty spectacle. Preserve the wall, bare trees and distant classmates; they are occupied, not laughing.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+            "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/b42eca78-0b54-463c-a5e4-2f63d3c52e88",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "submitted_at": "2026-11-16T09:27:48.928Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/S04-v1.jpg",
+        "downloaded_at": "2026-11-16T09:29:17.523Z",
+        "sha256": "e9c565b0010ded0bb1f5d280ee6104620cb87838795bc95bad3263462ccbc9ec",
+        "download_suggested_filename": "Schoolboy_speaking_in_schoolyard_c96a9184.jpg",
+        "main_visual_check": "Boy identity, closed brown jacket with no inner white shirt collar and winter schoolyard retained; hand near jacket. Candidate only.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "E01",
+      "work": "emperor-clothes-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/E01-v1.jpg",
+      "output": "web/dist/assets/ensemble/e01.webp",
+      "small": "web/dist/assets/ensemble/e01-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "1c1f5190144aac630e74cda231bd71f64ad24940e180c3d2ded9401af9edf88d",
+        "output": "758494aa4428e57ca24057879973856383bbac99e0cabeb0427b87cc6054dedc",
+        "small": "b7018f12d0bf0a8acf4776f6e1eaca9faaaf7fe889fc2b3de147c889d2a6d860"
+      },
+      "generation": {
+        "id": "E01",
+        "work": "emperor-clothes-v1",
+        "branch": "report.truth",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E01.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nEmperor first-person view of the SAME older clean-shaven gray-haired minister with the same narrow face and dark blue 18th/early-19th-century court coat with pale trim and white cravat. In a quiet pale stone palace audience chamber with tall leaded windows on the left, a wooden doorway right and muted red curtain in back, he reports that he saw no cloth. Medium waist-up at normal speaking distance. One hand open low, other near his coat, lips speaking plainly, expression restrained and uneasy without a comic panic. Do not show the emperor's body or crown, weavers, an actual fabric, magic glow, parade or crowd. This is a report, not a public confession or punishment scene.",
+        "references": [
+          {
+            "path": "web/dist/assets/portraits/emperor-minister-v2.webp",
+            "sha256": "f19388ea47c4b83305d2e56e70a506138b8c4b0eafd5b17c6386adb85c6ea743"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/befa47e3-8e57-4a1c-9b11-eb838f74688f",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/befa47e3-8e57-4a1c-9b11-eb838f74688f",
+        "submitted_at": "2026-11-16T09:29:28.519Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/E01-v1.jpg",
+        "downloaded_at": "2026-11-16T09:31:52.583Z",
+        "sha256": "1c1f5190144aac630e74cda231bd71f64ad24940e180c3d2ded9401af9edf88d",
+        "download_suggested_filename": "Minister_reporting_in_palace_cha…_ed6a402f.jpg",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted",
+        "main_visual_check": "Minister identity and dark court coat retained, plain report pose in palace; candidate only."
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "E02",
+      "work": "emperor-clothes-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/E02-v1.jpg",
+      "output": "web/dist/assets/ensemble/e02.webp",
+      "small": "web/dist/assets/ensemble/e02-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "7134799558d591e8bb0c7b036e1ae5c8905e9d305743c9e5dd3ab0d927cc535b",
+        "output": "f7ed8f39440d90814395d26b20296d74b85db38144ecafd9f5a5a92f76b6e156",
+        "small": "225e4a1c509fa7dc1b50374d2730c77cb88e241cb76e30436052afbcb22472d6"
+      },
+      "generation": {
+        "id": "E02",
+        "work": "emperor-clothes-v1",
+        "branch": "king.question",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E02.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nMinister first-person view of the SAME mature European emperor with his exact face, curled gray-brown hair, curled mustache, gold crown, red embroidered court coat and white cravat. He remains fully dressed inside a quiet pale stone palace audience chamber, tall leaded windows left, wooden doorway right and muted red curtain behind. He asks whether the minister personally saw the cloth. Medium waist-up, head slightly inclined, eyebrows questioning, one hand making a small open questioning gesture at waist level, other hand resting. No angry finger, punishment, visible magic cloth, weavers, parade or public humiliation. Keep the scene still and restrained; the report is being checked.",
+        "references": [
+          {
+            "path": "web/dist/assets/portraits/emperor-king-v1.webp",
+            "sha256": "d25e085846029a34f725e8e66d17df476b61e94f43dd6a4ab601493d40461315"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/7fb4ea0c-5ea8-4cc7-b7a7-64409a4a0b13",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/7fb4ea0c-5ea8-4cc7-b7a7-64409a4a0b13",
+        "submitted_at": "2026-11-16T09:32:03.404Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/E02-v1.jpg",
+        "downloaded_at": "2026-11-16T09:34:02.928Z",
+        "sha256": "7134799558d591e8bb0c7b036e1ae5c8905e9d305743c9e5dd3ab0d927cc535b",
+        "download_suggested_filename": "Emperor_questioning_minister_in_…_d5609e2b.jpg",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "selection": "candidate; main visual check only, not adopted",
+        "main_visual_check": "Emperor identity, crown and court dress retained; questioning hand. Room placement requires paired-scene review before adoption."
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "T01b",
+      "work": "palace-draft-v4",
+      "source": "output/assets/branch-flow-2026-11-16/originals/T01b-v1.jpg",
+      "output": "web/dist/assets/ensemble/t01b.webp",
+      "small": "web/dist/assets/ensemble/t01b-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "295cee54153336ad8e5740ad23bb9b17351eb413bd5b329dc7e77cee531744eb",
+        "output": "48a4ebd7902f82c5a8d9e78b7d941f48313c3107abd81b72a09d732d8dfca3ac",
+        "small": "cfdf656b7fd4ae053fe0830aba9d1c121d022c4d18fc962c708010f794124364"
+      },
+      "generation": {
+        "work": "palace-draft-v4",
+        "branch": "refusal.relay",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T01b.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nThe freshwater rabbit has just stated that it cannot give up its liver. From the softshell turtle's low eye level, show the SAME small gray-brown rabbit in the same underwater Korean palace hall. Keep its ears and all paws inside frame. Its paws are firmly planted, body drawn slightly back, ears upright and eyes steady with alert caution, mouth slightly open after a firm refusal. The rabbit remains an ordinary animal without clothes, human hands, aggressive grin or injury. The court problem is unresolved. Preserve the hall pillars, rail and water-light. Do not show a successful escape or a royal pardon.\n\nRemove the turtle that is present behind the rabbit in the reference. Only the rabbit is visible: the viewer is the turtle, so no turtle body, shell, limb or silhouette may appear in the image. No hanok courtyard, moon, household lanterns or land scenery. Keep the underwater palace background from this reference.",
+        "id": "T01b",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/king-rabbit-pov-v1.webp",
+            "sha256": "89430d5d7368cd5f2c47b081610df3399f88490cd50b1ba00c8ab105e545da1d"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "replaces": "T01",
+        "project_url": "https://flow.google.com/u/2/project/a6167ce1-423d-4748-963e-89836b5edf78",
+        "actual_reference_ui_asset": "/image/f321e189-7741-4c26-bbd6-68727cb3519f",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/f321e189-7741-4c26-bbd6-68727cb3519f",
+        "submitted_at": "2026-11-16T12:14:30.910Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/T01b-v1.jpg",
+        "downloaded_at": "2026-11-16T12:14:58.656Z",
+        "sha256": "295cee54153336ad8e5740ad23bb9b17351eb413bd5b329dc7e77cee531744eb",
+        "download_suggested_filename": "Rabbit_refuses_in_underwater_palace_bbf665b7.jpg",
+        "selection": "candidate; direct visual check only, not adopted",
+        "main_visual_check": "Rabbit face, fur and underwater pillars/rail retained; no turtle visible. Full ears/paws inside frame. Mouth lightly open; pose difference modest. Flow corner mark retained.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "hash_verification": "original and referenced local file SHA-256 verified"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "T02b",
+      "work": "palace-draft-v4",
+      "source": "output/assets/branch-flow-2026-11-16/originals/T02b-v1.jpg",
+      "output": "web/dist/assets/ensemble/t02b.webp",
+      "small": "web/dist/assets/ensemble/t02b-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        640
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        640
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "bfc1e7f170a53fc19bc7569fe7693af44c3f6524ca0de18beae9ee5445fea750",
+        "output": "3072244c745168843b8be4767e503e916e04c2834a828c04a687f11389977730",
+        "small": "e869d4d5ceaf796d11f585121e9c9272257496050d7c8d399ce41f51730f5887"
+      },
+      "generation": {
+        "work": "palace-draft-v4",
+        "branch": "relay.check",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T02.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nRabbit first-person eye-level view inside the same underwater hall. The same olive-gray freshwater softshell turtle in the foreground turns its head from the viewer toward the Dragon King as it reports that the rabbit's claim has not been verified. Keep the turtle's low flexible neck natural, long tubular snout and smooth leathery carapace; correct the reference's hard polygonal shell to a softshell turtle without losing its face identity. The same ailing teal Dragon King sits in the same raised throne behind it, red long-sleeved robes and weary eyes, listening with one hand resting on the throne instead of a promise gesture. No exit, cured king, visible liver, weapon, celebration or new permission.",
+        "id": "T02b",
+        "references": [
+          {
+            "path": "web/dist/assets/pov/court-immersive-v4.webp",
+            "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "replaces": "T02",
+        "actual_reference_ui_asset": "/image/2fd7223d-203e-4b0d-925c-fee03d416a60",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "submitted_at": "2026-11-16T09:11:16.764Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/T02b-v1.jpg",
+        "downloaded_at": "2026-11-16T09:12:45.938Z",
+        "sha256": "bfc1e7f170a53fc19bc7569fe7693af44c3f6524ca0de18beae9ee5445fea750",
+        "download_suggested_filename": "Turtle_reporting_to_dragon_king_a9e25d40.jpg",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "main_visual_check": "Court geometry and Dragon King identity retained. Turtle looks toward king; palm and shell still need adoption review.",
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "T03b",
+      "work": "palace-draft-v4",
+      "source": "output/assets/branch-flow-2026-11-16/originals/T03b-v1.jpg",
+      "output": "web/dist/assets/ensemble/t03b.webp",
+      "small": "web/dist/assets/ensemble/t03b-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        640
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        640
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "3685980e5dc462c7fe74bee53fab77aba2d8595953eaf2fb741a056b70d9f404",
+        "output": "15b75962236f880a256a6ab9e8f7899cc6e2041660fa625cfcc096096da52fe4",
+        "small": "0ca9cab8b6842adc462bac68153e40e8e3eb008a1456a8536c9c1f9ec492cbed"
+      },
+      "generation": {
+        "work": "palace-draft-v4",
+        "branch": "escort.delay",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T03.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nRabbit first-person view at the same place in the underwater court. The turtle has chosen to postpone departure because it still wants to check something. The SAME softshell turtle stays firmly on the palace floor and turns toward the viewer with an inclined head and a cautious questioning look. It does not point toward an exit or start walking. Keep the king seated in exactly the same throne area behind it, still tired, hands lowered. Preserve palace geometry and water-light; show no beach or land. The distinction is that both are still in the court. Low smooth softshell carapace, not a hard domed tortoise shell; no human fingers.",
+        "id": "T03b",
+        "references": [
+          {
+            "path": "web/dist/assets/pov/court-immersive-v4.webp",
+            "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "replaces": "T03",
+        "actual_reference_ui_asset": "/image/2fd7223d-203e-4b0d-925c-fee03d416a60",
+        "reference_confirmation": "Reused the previous generation prompt and its single reference",
+        "submitted_at": "2026-11-16T09:12:46.453Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/T03b-v1.jpg",
+        "downloaded_at": "2026-11-16T09:14:05.552Z",
+        "sha256": "3685980e5dc462c7fe74bee53fab77aba2d8595953eaf2fb741a056b70d9f404",
+        "download_suggested_filename": "Turtle_questions_rabbit_in_under…_03311065.jpg",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "main_visual_check": "Court geometry retained, turtle turns toward rabbit viewpoint. Pose difference is modest; candidate only.",
+        "selection": "candidate; main visual check only, not adopted"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "P03b",
+      "work": "happy-prince-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/P03b-v1.jpg",
+      "output": "web/dist/assets/ensemble/p03b.webp",
+      "small": "web/dist/assets/ensemble/p03b-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "7af639676df50948d923d2f071e47e4393d579d22e2d322fc05693e9e1ace85a",
+        "output": "563bbec5981cef78e0ebcc6ff8015d009ba251b15b7f7dc2bd8148bf15a4a3eb",
+        "small": "02cbf4fb641c9e9e81aa5fcabc55b7cec28fa038a9b56f01c19cd6e505244134"
+      },
+      "generation": {
+        "id": "P03b",
+        "work": "happy-prince-v1",
+        "branch": "eye-answer.deliver after ruby delivery",
+        "references": [
+          {
+            "path": "output/assets/branch-flow-2026-11-16/originals/P04-v1.jpg",
+            "sha256": "6ba8d93af878daabe8b837fe62134c423ab24d95d199659245fdd4aad4b78377"
+          }
+        ],
+        "prompt": "Create one 16:9 watercolor and fine ink scene using this attached FULL STANDING statue as the exact composition and body reference. Show the complete statue from crown to feet, firmly planted on the same stone pedestal, with the same face, crown, curls, cloak, tunic and body proportions. It is a full statue, NEVER a bust or a torso cut off at the shoulders. No missing lower body. No second figure or bird.\n\nThis is an EARLIER branch state than the reference: restore intact smooth GOLD LEAF to the entire face, crown, cloak, tunic, legs and shoes. EXACTLY ONE sapphire eye has already been given away. The statue's anatomical RIGHT eye, on the LEFT side of the image, is a shallow empty gray metal socket, NOT a white eyeball. The statue's anatomical LEFT eye, on the RIGHT side of the image, remains the clear faceted BLUE SAPPHIRE. The ruby has already been removed from the sword hilt. No other gemstone is newly added to the statue. Preserve the full body and structure of the attached reference while changing only these object states and the light to a restrained deep blue Victorian city at night. Gold should be painted watercolor gold, not glossy 3D. Place softly lit old rooftops and a dim clear sky behind. No damage, blood, organic wound, moving face, happy grin, dead bird, snow, collapsing statue or religious ending. No text, logo, border, frame, split panels or dialogue box. Keep all crown points and feet inside the frame with small safe margins.",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P03b.txt",
+        "status": "downloaded",
+        "product_applied": false,
+        "replaces": "P03",
+        "project_url": "https://flow.google.com/u/2/project/a6167ce1-423d-4748-963e-89836b5edf78",
+        "actual_reference_ui_asset": "/image/86e2b0bd-3382-48b1-9129-69e751784144",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/86e2b0bd-3382-48b1-9129-69e751784144",
+        "submitted_at": "2026-11-16T12:15:25.261Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/P03b-v1.jpg",
+        "downloaded_at": "2026-11-16T12:15:51.202Z",
+        "sha256": "7af639676df50948d923d2f071e47e4393d579d22e2d322fc05693e9e1ace85a",
+        "download_suggested_filename": "Watercolor_statue_scene_creation_c9a53d85.jpg",
+        "selection": "candidate; direct visual check only, not adopted",
+        "main_visual_check": "Full standing gold statue, crown/feet and pedestal retained. Image-right eye is blue sapphire; image-left eye is pale gray metal without pupil. Empty socket reads shallow/light at full-frame scale; check close-up before adoption. Sword hilt has no ruby. Flow corner mark retained.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "hash_verification": "original and referenced local file SHA-256 verified"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "E03b",
+      "work": "emperor-clothes-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/E03b-v1.jpg",
+      "output": "web/dist/assets/ensemble/e03b.webp",
+      "small": "web/dist/assets/ensemble/e03b-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "35a56c05a77ab4d659371c411c1733b7e94e2e13a103d9cdd7c0cfbb1ddea862",
+        "output": "d3a4cfc6c111f5c31ca57265ccb0caad049e11d0953e55ad382a8727256d0746",
+        "small": "8313de9b6e7bd2d7e277b6e9c385cfee4cd3572b4cb9214ec1ab047f78aa3a90"
+      },
+      "generation": {
+        "id": "E03b",
+        "work": "emperor-clothes-v1",
+        "branch": "king.delay",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E03.txt",
+        "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nMinister first-person view of the SAME emperor with matching crown, face, mustache, red embroidered coat and white cravat in the same pale stone audience chamber: tall leaded windows left, wooden doorway right and muted red curtain behind. The emperor decides to postpone parade preparations until the report is checked. He stands fully dressed, shoulders composed, one hand held palm-down low to indicate waiting and the other close to his coat; gaze directed toward the minister. No pointing anger, confession, punishment or cheering. Absolutely no street, canopy, marching crowd, underwear or nudity. The visible consequence is remaining in the palace before the parade begins.",
+        "references": [
+          {
+            "path": "web/dist/assets/portraits/emperor-king-v1.webp",
+            "sha256": "d25e085846029a34f725e8e66d17df476b61e94f43dd6a4ab601493d40461315"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "retry_of": "E03",
+        "project_url": "https://flow.google.com/u/2/project/a6167ce1-423d-4748-963e-89836b5edf78",
+        "actual_reference_ui_asset": "/image/dff5e8eb-b54b-4845-8a8d-3bb0b6e85158",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/dff5e8eb-b54b-4845-8a8d-3bb0b6e85158",
+        "submitted_at": "2026-11-16T12:16:14.882Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/E03b-v1.jpg",
+        "downloaded_at": "2026-11-16T12:16:41.007Z",
+        "sha256": "35a56c05a77ab4d659371c411c1733b7e94e2e13a103d9cdd7c0cfbb1ddea862",
+        "download_suggested_filename": "Emperor_standing_in_stone_chamber_26f259de.jpg",
+        "selection": "candidate; direct visual check only, not adopted",
+        "main_visual_check": "Portrait identity/crown/red embroidered coat retained. Fully dressed emperor remains in chamber, one palm lowered. Windows left, red curtain behind, doorway right; precise continuity with adjacent E01/E02 not yet checked.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "hash_verification": "original and referenced local file SHA-256 verified"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "E04d",
+      "work": "emperor-clothes-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/E04d-v1.jpg",
+      "output": "web/dist/assets/ensemble/e04d.webp",
+      "small": "web/dist/assets/ensemble/e04d-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "2dd81e35b4eb7e4d2f615c69962bb2bcf2d4ea8943836c0afa1f88e2f9e091f0",
+        "output": "57befb4da3ffdc42b27b5ff38f2a427fce8f0442dbb8602d523472f75280d7eb",
+        "small": "68513cb2674aa771fc32f557b4c9c1d8551f29bd5bd4c0a58873d42d53fea09a"
+      },
+      "generation": {
+        "id": "E04d",
+        "work": "emperor-clothes-v1",
+        "branch": "last.pause",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E04d.txt",
+        "prompt": "Create ONE 16:9 watercolor and fine charcoal-ink story illustration, using the attached portrait ONLY for the emperor's exact face, gray curled hair, mustache, age and crown identity. Do NOT copy the red coat or blank portrait background.\n\nTIGHT HEAD-AND-SHOULDERS CLOSE-UP of the emperor standing in a paused procession on a sunlit European cobbled street. Viewed from the accompanying minister's first-person eye level close beside him. Emperor turns his head toward the viewer with a composed questioning expression, lips gently parted to answer. His jeweled gold crown must be fully visible, all points inside frame, with a little space above. Show head, neck and just the TOP of his bare shoulders only. The BOTTOM EDGE OF THE IMAGE MUST CUT ACROSS THE TOPS OF HIS SHOULDERS, at collarbone level: nothing below the collarbones exists within the frame. No chest, back, lower torso, arms, waist, legs or feet in the picture. This safe framing shows no sensitive body areas. No red coat, white cravat, robe, gray drape, cloak, blanket or any other garment anywhere on the emperor within the frame. Do not invent a garment at the lower edge.\n\nBackground: the same gold embroidered procession canopy above and behind him, pale stone European buildings to the right, leafy trees to the left, a small quietly attentive crowd farther behind. The emperor has stopped to respond; do not show walking feet, cheers, mockery, confession or apology. This is an actual landscape story scene without portrait vignette or paper border. No close foreground person or viewer's body, text, logo, speech bubble, panel, collage, glossy 3D, anime or photorealism. Preserve restrained watercolor/ink line work and believable facial anatomy.",
+        "references": [
+          {
+            "path": "web/dist/assets/portraits/emperor-king-v1.webp",
+            "sha256": "d25e085846029a34f725e8e66d17df476b61e94f43dd6a4ab601493d40461315"
+          }
+        ],
+        "status": "downloaded",
+        "product_applied": false,
+        "project_url": "https://flow.google.com/u/2/project/a6167ce1-423d-4748-963e-89836b5edf78",
+        "replaces": "E04c",
+        "actual_reference_ui_asset": "/image/dff5e8eb-b54b-4845-8a8d-3bb0b6e85158",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/767d5158-788b-4e72-9b38-75344f4710b6",
+        "submitted_at": "2026-11-16T12:20:32.174Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/E04d-v1.jpg",
+        "downloaded_at": "2026-11-16T12:20:58.139Z",
+        "sha256": "2dd81e35b4eb7e4d2f615c69962bb2bcf2d4ea8943836c0afa1f88e2f9e091f0",
+        "download_suggested_filename": "Emperor_standing_in_street_proce…_d0dcea5d.jpg",
+        "selection": "candidate; direct visual check only, not adopted",
+        "main_visual_check": "Portrait identity, mustache and crown retained. Tight bare head/shoulder framing removes invented cloth and sensitive body areas; no viewer body. Canopy, street and quiet crowd visible. Crown top has very narrow/no safety margin; close view does not directly show stopped feet/bearers. Check composition and narrative fit before adoption.",
+        "composition_change": "Changed wide procession to close response view to avoid persistent invented cloth. Original requested wide view not achieved.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "hash_verification": "original and referenced local file SHA-256 verified"
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "P05",
+      "work": "happy-prince-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/P05-v1.jpg",
+      "output": "web/dist/assets/ensemble/p05.webp",
+      "small": "web/dist/assets/ensemble/p05-640.webp",
+      "crop": [
+        0,
+        0,
+        1248,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1248,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "candidate under main scene-matching check",
+      "sha256": {
+        "source": "66b742d72a66ade80c6be1288c9f83830c13ebe26fb72e84e0cb886e5ac41be9",
+        "output": "a90ab2ddf546c6cc3369d1c012403b2d9e454e47a78ccd762086577bfdfeb8c4",
+        "small": "9977e6c4885cc6ccf5ccc0fd46b1284017352035340bb9776efd57cb2d1b16fe"
+      },
+      "generation": {
+        "id": "P05",
+        "work": "happy-prince-v1",
+        "branch": "both sapphires delivered before any gold leaf distribution",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P05.txt",
+        "prompt": "Create ONE finished 16:9 watercolor and fine charcoal-ink illustration. Use the attached P03b-v1.jpg as the EXACT full-standing statue, face, crown, posture, sword, body proportions, pedestal, rooftops, deep-blue night lighting, camera and composition reference. Preserve the complete statue from crown to both feet, solidly planted on the same pedestal, with small safe margins around crown and feet. No bust, missing legs, new figure or bird.\n\nChange ONLY the remaining sapphire eye state: BOTH sapphires have now been given away, but NO gold leaf has yet been distributed. BOTH eye recesses are shallow neutral GRAY METAL empty/non-gem sockets, no blue gems anywhere, no pupils or white eyeballs. Give them a calm sculpted non-frightening appearance, not dark deep holes, wounds or damaged flesh. The entire face, crown, cloak, tunic, legs and shoes retain intact smooth GOLD LEAF exactly like the attached golden statue. No gray patches or stripped gold on the body. The sword hilt has NO RUBY. Do not add another gemstone or show a jewel in flight. Keep the original quiet expression, full body, silhouette and city perspective. No tears, blood, injury, horror, dead bird, snow, collapse, new event, religious ending, text, lettering, logos, dialogue box, border, panel, collage, photorealism, 3D or anime. This is watercolor-painted gold, not glossy 3D.",
+        "references": [
+          {
+            "path": "output/assets/branch-flow-2026-11-16/originals/P03b-v1.jpg",
+            "sha256": "7af639676df50948d923d2f071e47e4393d579d22e2d322fc05693e9e1ace85a"
+          }
+        ],
+        "status": "downloaded",
+        "project_url": "https://flow.google.com/u/2/project/a6167ce1-423d-4748-963e-89836b5edf78",
+        "displayed_model": "Nano Banana Pro",
+        "internal_model_id": null,
+        "aspect_ratio": "16:9",
+        "output_count_per_request": 1,
+        "product_applied": false,
+        "actual_reference_ui_asset": "/image/2d3192b5-336e-42cd-aa30-ebe84898f12d",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/2d3192b5-336e-42cd-aa30-ebe84898f12d",
+        "submitted_at": "2026-11-16T13:00:39.976Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/P05-v1.jpg",
+        "downloaded_at": "2026-11-16T13:01:09.005Z",
+        "sha256": "66b742d72a66ade80c6be1288c9f83830c13ebe26fb72e84e0cb886e5ac41be9",
+        "download_suggested_filename": "Watercolor_illustration_of_golde…_e9752570.jpg",
+        "selection": "candidate; direct visual check only, not adopted",
+        "main_visual_check": "Both eyes are pale gray non-gem sculpted recesses, no blue sapphire or pupils. Full gold statue/crown/cloak/legs/shoes, feet/pedestal and city composition retained. No red ruby visible on sword hilt. Calm non-horror appearance. Flow corner mark retained; original unedited.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "hash_verification": "original and referenced local file SHA-256 verified",
+        "tool": "Google Flow via ego lite",
+        "rights": "User authorized generation and reference upload. Specific Google terms and output usage rights not yet verified; no public deployment."
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    },
+    {
+      "id": "S05b",
+      "work": "everlasting-shirt-v1",
+      "source": "output/assets/branch-flow-2026-11-16/originals/S05b-v1.jpg",
+      "output": "web/dist/assets/ensemble/s05b.webp",
+      "small": "web/dist/assets/ensemble/s05b-640.webp",
+      "crop": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "original_size": [
+        1376,
+        768
+      ],
+      "size": [
+        1376,
+        768
+      ],
+      "purpose": "Remove visible corner mark only where safely cropped; unmarked originals retain full framing. T02b/T03b crop bottom foreground to preserve the king’s hand. Originals preserved.",
+      "adoption": "main viewed original and adopted for next-day trousers and sandals, not independently authenticated historical footwear construction",
+      "sha256": {
+        "source": "dc7dbecb69a2e7f2cd09552086afe6b74b773d7356b8726b6766042c7b263b79",
+        "output": "d822a1f9b2ac22f57833b1b2f43c0ffad5377bbfa478ed603d806effaa44e10e",
+        "small": "da83b5252adc6254968828e733d056a2cec5a6734ba229faa29456a20c1bdf97"
+      },
+      "generation": {
+        "id": "S05b",
+        "work": "everlasting-shirt-v1",
+        "branch": "next-day trousers and straw sandals detail",
+        "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S05b.txt",
+        "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story detail illustration for a sixth-grade literature experience. Use the attached teacher-changnam-pov-v2.webp ONLY as reference for the Korean early-modern school era, cold winter dirt playground, restrained paper watercolor and fine ink line style. This is a NEW detail camera angle, not the reference upper-body portrait.\n\nNatural quiet observation view of Changnam standing still before class on the cold compacted earth schoolyard. Frame ONLY from JUST BELOW BOTH KNEES DOWN TO BOTH FEET. The upper border cuts through the trouser legs just below the knees. Upper body, waist, thighs, face, shirt and coat are entirely OUTSIDE the image: do not draw any shirt or outerwear. Show two lower trouser legs of thin worn muted gray-brown cloth with frayed hems and modest sewn patches and mended seams. The hems end near the ankles. His BARE FEET are inside worn traditional KOREAN JIPSIN straw shoes. Important construction: a thick oval tightly woven straw sole, LOW BASKET-LIKE INTERLACED STRAW UPPER wrapping around the front of the toes and both SIDES of the foot, multiple woven straw loops and cords forming a shallow rough straw shoe. Worn irregular straw fibers, not smooth rope. Open ankles and heel; a few toe tips can be glimpsed through the low front weave, but the entire forefoot is not uncovered. NO single V-shaped thong, NO strap between the big and second toes, NO flip-flops, NO zori, NO modern rope beach sandals. No socks, leather, rubber or wooden soles. These are utilitarian old Korean straw shoes, not decorative slippers. Both feet rest quietly flat and grounded, a natural modest distance apart, not walking, running, escaping or posing dramatically. Match real anatomy: exactly two lower legs and two feet, no duplicate toes or extra limbs. Preserve enough surrounding cold dusty schoolyard ground and subtle winter light, no snow covering the feet. A little softly indicated schoolyard ground texture is sufficient; no other person's foreground body or feet.\n\nThis is a neutral nonsexual clothing detail explaining his next-day trousers and sandals, no undressing, nudity, shame, humiliation, laughing classmates, injury, fetish or dramatic suffering. Keep the subject dignified and ordinary. Complete sandals, toes and heels inside safe frame margins. No text, lettering, logo, painted border, dialogue box, collage, anime, 3D or photorealism.",
+        "references": [
+          {
+            "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+            "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+          }
+        ],
+        "status": "downloaded",
+        "project_url": "https://flow.google.com/u/2/project/a6167ce1-423d-4748-963e-89836b5edf78",
+        "displayed_model": "Nano Banana Pro",
+        "internal_model_id": null,
+        "aspect_ratio": "16:9",
+        "output_count_per_request": 1,
+        "product_applied": false,
+        "replaces": "S05",
+        "actual_reference_ui_asset": "/image/c821d37e-36c5-4542-b336-a79420ab2744",
+        "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+        "previous_first_tile_asset": "/image/247e3e26-3600-470e-90a7-ecfce3f44c2d",
+        "submitted_at": "2026-11-16T13:02:34.805Z",
+        "original_path": "output/assets/branch-flow-2026-11-16/originals/S05b-v1.jpg",
+        "downloaded_at": "2026-11-16T13:03:02.957Z",
+        "sha256": "dc7dbecb69a2e7f2cd09552086afe6b74b773d7356b8726b6766042c7b263b79",
+        "download_suggested_filename": "Boy_standing_in_straw_shoes_9dd5c1e1.jpg",
+        "selection": "candidate; direct visual check only, not adopted",
+        "main_visual_check": "Only lower trouser legs/feet shown. Thin patched cloth and frayed hems, bare ankles/toe tips, rough interlaced straw forefoot/sides and woven soles. Two feet quietly grounded on muted cold dirt, no other person, upper body, shirt, coat, undressing or humiliation. No V-thong footwear. Original unedited; historical construction not independently authenticated.",
+        "format": "JPEG",
+        "size": [
+          1376,
+          768
+        ],
+        "hash_verification": "original and referenced local file SHA-256 verified",
+        "tool": "Google Flow via ego lite",
+        "rights": "User authorized generation and reference upload. Specific Google terms and output usage rights not yet verified; no public deployment."
+      },
+      "review": {
+        "reviewer": "main direct visual check; no Claude or external review",
+        "scope": "candidate overview, selected full-size originals/corner details, final derivative overview and actual UI rendering",
+        "decision": "adopted for the confirmed state conditions in ensemble-art.js",
+        "limits": "Not historical or educational-effect validation. E04d is a tight response portrait, not a wide stopped-procession shot."
+      }
+    }
+  ],
+  "reuse": [
+    {
+      "key": "court",
+      "source": "web/dist/assets/pov/court-immersive-v4.webp",
+      "output": "web/dist/assets/ensemble/base-court-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014",
+        "output": "75508e27c9a9ff0902ab8ca1771747f95842561586394382fa2bd24fc1613cb4"
+      }
+    },
+    {
+      "key": "rabbit",
+      "source": "web/dist/assets/scenes/king-rabbit-pov-v1.webp",
+      "output": "web/dist/assets/ensemble/base-rabbit-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "89430d5d7368cd5f2c47b081610df3399f88490cd50b1ba00c8ab105e545da1d",
+        "output": "6c4ceec1c7feb3a42c827abcf73c8a0bb68860263da7e28bdd401459d4dbcfbc"
+      }
+    },
+    {
+      "key": "shore",
+      "source": "web/dist/assets/reading/tokki-shore-v1.webp",
+      "output": "web/dist/assets/ensemble/base-shore-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0",
+        "output": "50f884e025b1bed3498153a80ca0e41be49e948a0ca00e7aa7132e418d483722"
+      }
+    },
+    {
+      "key": "father",
+      "source": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "output": "web/dist/assets/ensemble/base-father-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4",
+        "output": "01d9b44ea6f68da25afcb2ae9108fa5d5803dd799a4510c7741ede425db9853a"
+      }
+    },
+    {
+      "key": "gildong",
+      "source": "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+      "output": "web/dist/assets/ensemble/base-gildong-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "86b9fbbf22f80a99add464188c879eabbe2e52533bf62703b602641e6537389f",
+        "output": "9949aaf8ede23c971e96a8e6741390bf39e48fedcc0583d60ec3348a021e550e"
+      }
+    },
+    {
+      "key": "mother",
+      "source": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+      "output": "web/dist/assets/ensemble/base-mother-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a",
+        "output": "7843df24f43af900ce1e804b664db6fa677d899ba2421b273466421d69faf2e7"
+      }
+    },
+    {
+      "key": "gildong-mother",
+      "source": "web/dist/assets/scenes/mother-gildong-pov-v1.webp",
+      "output": "web/dist/assets/ensemble/base-gildong-mother-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "6ba8aa7d89ee35a93b8c6ca757c8afd8c449100e36369c0220a0e70dc99f2bc2",
+        "output": "1801b7827e97dea27a932817bc9940727b80d06bb90f1ad248fa422043233a95"
+      }
+    },
+    {
+      "key": "ruby-before",
+      "source": "web/dist/assets/scenes/prince-ruby-before-v5.png",
+      "output": "web/dist/assets/ensemble/base-ruby-before-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "6ff34c74b48dc44422133110a9ce606fd59fbf15fc0320b4f7129f01a4122f0e",
+        "output": "c1ddf214ff1b7a336d2e668f8b4689ab6b4f164be09db303b06fde32e483d83d"
+      }
+    },
+    {
+      "key": "ruby-away",
+      "source": "web/dist/assets/scenes/prince-ruby-away-v5.png",
+      "output": "web/dist/assets/ensemble/base-ruby-away-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "08069ea63d2379c46b153365b8177263e3b902d48a5185fcc8c62cd5ceb5c474",
+        "output": "520e50a1355de955e6e715507f5c5267a19e1bb2ceab9c8734e0d46222c12451"
+      }
+    },
+    {
+      "key": "ruby-returned",
+      "source": "web/dist/assets/scenes/prince-ruby-returned-v5.png",
+      "output": "web/dist/assets/ensemble/base-ruby-returned-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "3051b457a25d677bd3db3c8e6fbc22d527223e7ee06e3cc3db4cfbd11fa084f1",
+        "output": "bcf75040f575eae191c39c2ae50afafdf5904be5f2161c0b17d3164c663907b1"
+      }
+    },
+    {
+      "key": "ruby-room",
+      "source": "web/dist/assets/scenes/seamstress-table-pov-v6.webp",
+      "output": "web/dist/assets/ensemble/base-ruby-room-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "90e691a1842fb644df7f978f090521be829a31a02d6700bd81b3ab4f7aef7e65",
+        "output": "9ea914002fb7b3180717afac3d733e7478fead0e5abb7ccf0a14e6136a2556c9"
+      }
+    },
+    {
+      "key": "statue",
+      "source": "web/dist/assets/scenes/prince-depart-v1.webp",
+      "output": "web/dist/assets/ensemble/base-statue-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "dbe4ab4f7ec293f5e0f06d605332040c68bf3633286d2d0b3b9d3e36f2ce989f",
+        "output": "5da6314603a92cb5f6554a314e292bde6bebce0311914b0edc68a3d6d4e10616"
+      }
+    },
+    {
+      "key": "loom",
+      "source": "web/dist/assets/scenes/emperor-check-v1.webp",
+      "output": "web/dist/assets/ensemble/base-loom-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "d9d379ab63a6f2496bd6bcb06fe4dfe72c470c5c2c40f262c4eaa68c95bb4f74",
+        "output": "baca9bc21319fb2b75fa35014984baea0a7be37e026e41053d758a2f891babdb"
+      }
+    },
+    {
+      "key": "procession",
+      "source": "web/dist/assets/scenes/child-procession-pov-v1.webp",
+      "output": "web/dist/assets/ensemble/base-procession-640.webp",
+      "transform": "640px WebP thumbnail, no crop/content edit; full original used in zoom",
+      "sha256": {
+        "source": "e86b09181b72c611f8483e8d5535883f78fbd174b0ab123781d080e687a054df",
+        "output": "c75270de0874569b52320b30258d7865b422a97a9232a454c1189cfff8ba5820"
+      }
+    }
+  ],
+  "not_adopted": [
+    {
+      "id": "H04d",
+      "reason": "Mother response immediately transitions to another day/father scene. Preserve original candidate, avoid mixing time/place."
+    },
+    {
+      "id": "S05",
+      "reason": "First supplemental footwear read as rope thong slippers; preserved rejected original."
+    },
+    {
+      "id": "P03",
+      "reason": "Earlier bust statue candidate rejected; use complete standing P03b."
+    }
+  ],
+  "cropping": "Only 10 visibly marked sources cropped: 8 right edges; T02b/T03b bottom foreground to retain king hand. Other 11 retain full framing. No retouch or generative removal.",
+  "rights_source_record": "User authorized generation and reference upload. Specific Google terms and output usage rights not yet verified; no public deployment.",
+  "rights_status": "Specific Google terms/output rights not independently verified. Prior worker records retain their original pre-adoption product_applied=false labels; main adoption is recorded separately here.",
+  "excluded_s05_generation": {
+    "id": "S05",
+    "work": "everlasting-shirt-v1",
+    "branch": "next-day trousers and straw sandals detail",
+    "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S05.txt",
+    "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story detail illustration for a sixth-grade literature experience. Use the attached teacher-changnam-pov-v2.webp ONLY as reference for the Korean early-modern school era, cold winter dirt playground, restrained paper watercolor and fine ink line style. This is a NEW detail camera angle, not the reference upper-body portrait.\n\nNatural quiet observation view of Changnam standing still before class on the cold compacted earth schoolyard. Frame ONLY from JUST BELOW BOTH KNEES DOWN TO BOTH FEET. The upper border cuts through the trouser legs just below the knees. Upper body, waist, thighs, face, shirt and coat are entirely OUTSIDE the image: do not draw any shirt or outerwear. Show two lower trouser legs of thin worn muted gray-brown cloth with frayed hems and modest sewn patches and mended seams. The hems end near the ankles. His BARE FEET are inside worn traditional Korean woven STRAW SANDALS (jipsin), with believable woven straw soles and straw straps, exposed toes and ankles, no socks, no modern footwear, no wooden clogs. Both feet rest quietly flat and grounded, a natural modest distance apart, not walking, running, escaping or posing dramatically. Match real anatomy: exactly two lower legs and two feet, no duplicate toes or extra limbs. Preserve enough surrounding cold dusty schoolyard ground and subtle winter light, no snow covering the feet. A little softly indicated schoolyard ground texture is sufficient; no other person's foreground body or feet.\n\nThis is a neutral nonsexual clothing detail explaining his next-day trousers and sandals, no undressing, nudity, shame, humiliation, laughing classmates, injury, fetish or dramatic suffering. Keep the subject dignified and ordinary. Complete sandals, toes and heels inside safe frame margins. No text, lettering, logo, painted border, dialogue box, collage, anime, 3D or photorealism.",
+    "references": [
+      {
+        "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+        "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+      }
+    ],
+    "status": "downloaded",
+    "project_url": "https://flow.google.com/u/2/project/a6167ce1-423d-4748-963e-89836b5edf78",
+    "displayed_model": "Nano Banana Pro",
+    "internal_model_id": null,
+    "aspect_ratio": "16:9",
+    "output_count_per_request": 1,
+    "product_applied": false,
+    "actual_reference_ui_asset": "/image/c821d37e-36c5-4542-b336-a79420ab2744",
+    "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+    "previous_first_tile_asset": "/image/c821d37e-36c5-4542-b336-a79420ab2744",
+    "submitted_at": "2026-11-16T13:01:37.039Z",
+    "original_path": "output/assets/branch-flow-2026-11-16/originals/S05-v1.jpg",
+    "downloaded_at": "2026-11-16T13:02:02.835Z",
+    "sha256": "9e9b93f5bb348a1ed4fae6bcfef269c2ca9cc7674936d85b20b6c070001c9810",
+    "download_suggested_filename": "Character_standing_in_schoolyard_247e3e26.jpg",
+    "selection": "rejected: footwear reads as rope thong flip-flops rather than Korean jipsin",
+    "main_visual_check": "Knee-down framing, patched/frayed trousers, stationary bare feet, ground and watercolor fit. V-shaped toe-post straps do not establish traditional Korean jipsin; replacement needed.",
+    "format": "JPEG",
+    "size": [
+      1376,
+      768
+    ],
+    "hash_verification": "original and referenced local file SHA-256 verified",
+    "tool": "Google Flow via ego lite",
+    "rights": "User authorized generation and reference upload. Specific Google terms and output usage rights not yet verified; no public deployment."
+  }
+}
