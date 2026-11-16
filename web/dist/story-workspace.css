@@ -1,0 +1,52 @@
+/* A single editorial rhythm for the five connected-story experiences. */
+body:not(.teacher-dashboard) #ensemble { max-inline-size: 1200px; padding-block: 20px 48px; }
+body:not(.teacher-dashboard) .top { border-block-end: 1px solid #dce1d7; padding-block: 12px; }
+body:not(.teacher-dashboard) .stage-head { align-items: start; padding-block: 4px 18px; margin-block-end: 24px; border-color: #cbd3c6; }
+body:not(.teacher-dashboard) .stage-head .eyebrow { font-size: .875rem; color: #5d6d63; margin-block: 0 8px; }
+body:not(.teacher-dashboard) .stage-head h1 { font-size: calc(clamp(1.75rem, 1.1rem + 1.4vw, 2.25rem) * var(--read-scale,1)); line-height: 1.45; margin: 0; }
+body:not(.teacher-dashboard) .stage-head .progress { padding-block-start: 8px; font-size: .875rem; line-height: 1.65; }
+body:not(.teacher-dashboard) .stage { grid-template-columns: 144px minmax(0,1fr); gap: 28px; align-items: start; }
+body:not(.teacher-dashboard) .portrait { margin: 0; }
+body:not(.teacher-dashboard) .portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+body:not(.teacher-dashboard) .portrait p { font-size: calc(1rem * var(--read-scale,1)); font-weight: 600; margin: 12px 0 0; }
+body:not(.teacher-dashboard) .stage > section { min-inline-size: 0; }
+body:not(.teacher-dashboard) #ensemble .stage > section > .prose { margin-block: 0 22px; max-inline-size: 38em; }
+body:not(.teacher-dashboard) .received { background: #ffffff80; border-inline-start: 2px solid #9faa96; padding: 12px 16px; margin-block-end: 22px; }
+body:not(.teacher-dashboard) #ensemble .received .prose { font-size: calc(1.1rem * var(--read-scale,1)); line-height: 1.75; }
+body:not(.teacher-dashboard) .received .speech-name { color: #415a4a; font-size: .875rem; margin-block-end: 5px; }
+body:not(.teacher-dashboard) .received.received-mine { background: #eaf0e7; border: 1px solid #c1cfbb; border-radius: 12px 12px 2px 12px; }
+body:not(.teacher-dashboard) #act .actions { gap: 8px; margin-block: 0 12px; }
+body:not(.teacher-dashboard) #act legend { font-size: calc(1rem * var(--read-scale,1)); color: #52664f; font-weight: 600; margin-block-end: 10px; }
+body:not(.teacher-dashboard) #act label { align-items: flex-start; padding: 12px 16px; border: 1px solid #a7b49f; border-radius: 5px; background: #ffffff70; line-height: 1.6; }
+body:not(.teacher-dashboard) #act label:has(:checked) { background: #eaf0e5; border-color: #29473c; box-shadow: inset 0 0 0 1px #29473c; }
+body:not(.teacher-dashboard) #act input[type=radio] { margin-top: 5px; accent-color: #29473c; }
+body:not(.teacher-dashboard) #act > .primary { display: block; margin-inline-start: auto; min-inline-size: 164px; padding: 12px 22px; border-radius: 5px; background: #29473c; border-color: #29473c; }
+body:not(.teacher-dashboard) #write-own { font-size: .95rem; margin-block: 8px 12px; }
+body:not(.teacher-dashboard) .stage .footer-actions { padding-block-start: 12px; margin-block-start: 20px; border-block-start: 1px solid #d5dccf; gap: 4px 20px; }
+body:not(.teacher-dashboard) .stage .footer-actions button { padding: 8px 0; background: transparent; border: 0; border-radius: 0; color: #52664f; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+body:not(.teacher-dashboard) .compare { margin-block: 20px 28px; }
+body:not(.teacher-dashboard) .compare:has(> :only-child) { grid-template-columns: minmax(0,1fr); }
+body:not(.teacher-dashboard) .compare section { padding: 20px; border: 1px solid #cbd3c6; background: #ffffff65; }
+body:not(.teacher-dashboard) .compare h3 { font-size: calc(1.15rem * var(--read-scale,1)); margin-block-end: 12px; }
+body:not(.teacher-dashboard) #reflection { max-inline-size: none; display: grid; gap: 10px; margin-block: 24px; }
+body:not(.teacher-dashboard) #reflection label { font-weight: 600; margin: 0; }
+body:not(.teacher-dashboard) #reflection select { inline-size: min(100%, 420px); min-height: 48px; border-radius: 5px; background: #fffefa; }
+body:not(.teacher-dashboard) #reflection textarea { min-height: 140px; padding: 14px; border-radius: 5px; }
+body:not(.teacher-dashboard) #reflection .primary { justify-self: end; margin-block-start: 4px; border-radius: 5px; }
+@media(max-width: 800px), (orientation: portrait) {
+ body:not(.teacher-dashboard) .stage { grid-template-columns: minmax(0,1fr); gap: 18px; }
+ body:not(.teacher-dashboard) .portrait { display: flex; align-items: center; gap: 12px; }
+ body:not(.teacher-dashboard) .portrait img { inline-size: 64px; }
+ body:not(.teacher-dashboard) .portrait p { margin: 0; }
+ body:not(.teacher-dashboard) .stage-head { gap: 10px; margin-block-end: 18px; }
+ body:not(.teacher-dashboard) #act > .primary { inline-size: 100%; }
+}
+@media(forced-colors: active) { body:not(.teacher-dashboard) #act label:has(:checked) { outline: 2px solid Highlight; } }
+body:not(.teacher-dashboard) #workspace-tools { display: grid; place-items: center; padding: 8px; border: 0; background: transparent; }
+#workspace-tools-dialog { width: min(460px,calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 22px; }
+#workspace-tools-dialog > header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+#workspace-tools-dialog h2 { margin: 0; }
+#workspace-tools-dialog header form { margin: 0; }
+#workspace-tools-dialog section { display: grid; gap: 10px; }
+#workspace-tools-dialog h3 { font-size: 1rem; margin: 0; color: #52664f; }
+#workspace-tools-dialog > a { display: flex; align-items: center; min-height: 44px; margin-top: 16px; color: #52664f; font-size: .9rem; }

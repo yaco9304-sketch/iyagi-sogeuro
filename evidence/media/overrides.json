@@ -529736,5 +529736,705 @@
       "output/development/book-opening-crawl-2026-11-16/audio-manifest.json",
       "output/development/landing-sound-design-2026-11-15/manifest.json"
     ]
+  },
+  "output/development/madia-ui-research-2026-11-16/reference-audio.m4a": {
+    "category": "download",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/reference.mp4": {
+    "category": "download",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/honggildong-v3-intro-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/everlasting-shirt-v1-reflection-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/palace-draft-v4-intro-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/happy-prince-v1-reflection-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/emperor-clothes-v1-reflection-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/honggildong-v3-reflection-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/emperor-clothes-v1-reflection-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/emperor-clothes-v1-intro-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/honggildong-v3-reflection-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/palace-draft-v4-reflection-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/everlasting-shirt-v1-reflection-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/happy-prince-v1-reflection-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/happy-prince-v1-intro-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/everlasting-shirt-v1-intro-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/emperor-clothes-v1-intro-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/honggildong-v3-intro-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/everlasting-shirt-v1-intro-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/happy-prince-v1-intro-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/palace-draft-v4-intro-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/theme-check/palace-draft-v4-reflection-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t1200.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t0900.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t0450.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/01.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/03.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t0750.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/02.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/06.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/12.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/07.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/11.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/05.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t0150.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t1500.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/04.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/10.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/09.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t0000.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/08.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t1650.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t0600.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t1050.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t0300.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t1750.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/frames/t1350.png": {
+    "category": "reference_frame",
+    "source_page": "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+    "copyright": "Madia Design; 세부 권리 미확인",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "yt-dlp/ffmpeg",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/tools-check/workspace-1024.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/tools-check/workspace-390.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/tools-check/workspace-768.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/happy-prince-v1-seat1.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/happy-prince-v1-seat0.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/happy-prince-v1-active-tablet.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/palace-draft-v4-seat0.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/everlasting-shirt-v1-finish-mobile.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/palace-draft-v4-seat1.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/honggildong-v3-finish-mobile.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/palace-draft-v4-finish-mobile.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/emperor-clothes-v1-active-tablet.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/everlasting-shirt-v1-seat1.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/everlasting-shirt-v1-seat0.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/everlasting-shirt-v1-active-tablet.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/emperor-clothes-v1-finish-mobile.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/palace-draft-v4-active-tablet.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/honggildong-v3-active-tablet.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/emperor-clothes-v1-seat1.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/emperor-clothes-v1-seat0.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/honggildong-v3-seat0.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/honggildong-v3-seat1.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
+  },
+  "output/development/madia-ui-research-2026-11-16/implementation-check/happy-prince-v1-finish-mobile.png": {
+    "category": "browser_capture",
+    "source_page": "로컬 개발 서버·Chrome 화면 모의 검사",
+    "copyright": "프로그램 자체 검증 캡처",
+    "license": "연구 참조·증거 전용; 본편 미배포",
+    "tool": "Playwright/Chrome",
+    "evidence": [
+      "output/development/madia-ui-research-2026-11-16/media-registration.json"
+    ]
   }
 }

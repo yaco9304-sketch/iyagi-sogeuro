@@ -356,3 +356,5 @@ StarNinjas 책장 녹음3개와 Kenney Interface 클릭1개(CC0)를 게인 조�
 
 ### 2026-11-16 책 펼침 효과음 보강
 StarNinjas CC0 책장 녹음 3개를 겹쳐 `book-riffle.mp3`로 편집했다. 표지 펼침 580ms 뒤 첫 종이, 내부 지면 660~790ms에 후속 종이 소리를 맞췄다. 기존 원본과 소리 설정을 보존했다. [가공 명령·입출력 해시·권리](../../output/development/book-opening-crawl-2026-11-16/audio-manifest.json). 실물 기기 청음은 하지 않았다.
+
+2026-11-16 마디아 지정 영상 연구: [출처·원본·프레임·로컬 전사·검증 캡처](../../output/development/madia-ui-research-2026-11-16/media-registration.json). 영상과 음성·프레임은 연구 참조 전용이며 본편 자산으로 배포하지 않았다. 공식 자막 요청429 실패와 로컬 자동 전사를 구분한다.

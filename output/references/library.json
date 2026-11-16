@@ -16486,6 +16486,27 @@
         "docs/development/교사대시보드-배포.md",
         "output/development/ui-renewal-2026-11-16/deployment.json"
       ]
+    },
+    {
+      "id": "UI-MADIA-CRITIQUE-20261116",
+      "category": "ui_reference",
+      "title": "시청자 UIUX 디자인, 왜 촌스러워 보일까? 직접 고쳐봤습니다",
+      "publisher": "Madia Design",
+      "published_on": "2026-07-13",
+      "urls": [
+        "https://www.youtube.com/watch?v=ng_XUF1UaDE",
+        "https://www.youtube.com/@UXUIDesign/videos"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "지정 영상13개 시점 정지 화면; 로컬 자동 전사 관련6구간/키워드 구간; 채널 최신24개 제목·길이 목록. 연속시청/전체 채널 시청 아님.",
+      "design_use": "상황/선택/보조 동작의 시각 위계, 이미지 비율·여백·정렬·주버튼 일관성",
+      "limitations": "패션 포트폴리오 시각 피드백. 문학 학습효과 근거 아님. 공식 자막429실패. 자동 전사오류/반복 가능. 원본 이미지를 제품에 복제하지 않음.",
+      "application_status": "다섯 작품 연결 사건 UI 첫 적용·메인 검증",
+      "evidence_paths": [
+        "docs/planning/마디아-레퍼런스-UI개선-2026-11-16.md",
+        "output/development/madia-ui-research-2026-11-16/media-registration.json",
+        "output/development/madia-ui-research-2026-11-16/local-transcription.json"
+      ]
     }
   ],
   "archived_catalogs": [
