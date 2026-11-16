@@ -1,0 +1,52 @@
+{
+  "code_commit": "067da0438afdb789676084666bbadc52bebef443",
+  "recorded_at": "2026-11-16T18:55:20.749245+00:00",
+  "status": "passed",
+  "typecheck": "Strict TypeScript + esbuild, local and Vercel production build",
+  "unit_tests": 772,
+  "book_journey_cases": 7,
+  "strict_mode_book_journey_cases": 7,
+  "introduction_work_viewport_cases": 15,
+  "compatibility_cases": 18,
+  "all_selectable_role_entries": 11,
+  "historic_parent_cases": 5,
+  "usb_roles": 20,
+  "usb_video_blob_captions": true,
+  "scope": "Real local system Chrome journeys and media; viewport emulation and diagnostic duplicate click; no physical iPad/student/learning-effect/performance/external-review claim",
+  "source_hashes": {
+    "web/dist/book-selection.css": "2178bc545558c2f8759adab5ad9bbc8b68e7ec46ba987dc10101c7cef8eab81f",
+    "web/dist/book-selection.js": "53674f3c4f3eefa8680e45ef21cc6c9a07eded051707c58954d10c94f909ca5d",
+    "web/dist/index.html": "ef15916136e03d5069962b4d59fc22abb70ab288d4f784cb1db6e272103dd386",
+    "web/dist/prince-three-nights/build-manifest.json": "9529444a0b31f08e2d2eb9759e570221ec64ed64128aa7fe3e79e7955ac95119",
+    "web/dist/story-app.js": "ab4045bd1cb21ab633cb4cde8919ec7711f6a4116adbb56c43929af0f2563167",
+    "web/dist/work-introduction.css": "700cac4e5730c3ffda490fa8f7da3973198ba1e64d2f316a13a8c9bb2e3fefb6",
+    "web/src/books/Books.tsx": "b7641a2ae2caa59140eed9d2b54263ad5a7741e9880df942e6f086ba3e4890d4",
+    "web/src/books/Introduction.tsx": "3dbd39c341a952060d1f156bb982ee1556f7475128c6bf3c69cb67df9953940e",
+    "web/src/books/Recap.tsx": "49f60afcbce5a5f986b85e73772663ecebde63f012fd04af661612ee4c11bab7",
+    "web/src/books/mount.tsx": "1e7030a3e061609dc0722c95ebd9249869727ab5da95d3aa91e5f9ff8c7dc12a",
+    "web/src/books/opening.ts": "2e459b7ef8020254b59d6dbe6068381b6a1b2f038f991d4b79b6e1403dc4daf3",
+    "web/src/contracts/books.ts": "97a236631f4c7dc35896a713d4cecece8f402646a09b5c9550eb834742914cd5",
+    "web/src/contracts/media.d.ts": "9143943fa004451031aa279ff0d9f85cff66329860a9f347f9fcd5743460d697",
+    "web/src/services/book-store.ts": "34bae792274bd42ae5c8ce74ab8f04d9728df9f53f4948b337d76ea9d3252639",
+    "web/tests/program-expression-improvements.test.js": "f96d8e116f78b832ce5ad70fca6ad7ca0d2ed0b222571cbe1436ea805811a3dc",
+    "web/tests/react-books-browser.mjs": "28d12df516f606d6278845491ecb958beca538060a375d2dc7cef574dea88046",
+    "web/tests/react-books-compatibility.mjs": "e6f28637ba8225607ddc51c83539b76cfd07a6927305078032bbd25b65ded3cf",
+    "web/tests/work-introduction-browser.mjs": "33a12238491c0adbf83349bb0275696673b0388efd6f4b0fb87fdedc338b0280",
+    "web/tools/build-ui.mjs": "7c5791634cf4aa9c89dfae1ca5c98c5dbda53b13158775f3149a8731c8f81493"
+  },
+  "evidence_hashes": {
+    "browser/results.json": "b7c61acf32c039a51f98b82595d2218d4ee2f0327d1478d07078410233773bbf",
+    "compatibility/results.json": "5fc71862fb2b5561a0d4ef039625b1c26fa8dd4b4b823d097fcd2411403d8a77",
+    "strict-mode/results.json": "b7c61acf32c039a51f98b82595d2218d4ee2f0327d1478d07078410233773bbf",
+    "introduction/results.json": "48f0de92c93cdcdbf35a6627d07ee1115ad928b0c575fab9fd2500e992192d4a",
+    "settings/results.json": "268c64311758f634b23dad09311fad4b834cc2b5f2ec94bf2fd8fe5569c4d953",
+    "usb/evidence.json": "e5bea64b01e58697c61300cb5a447cfb8b840392d6ac23bcfd2331ba1eec6cbd",
+    "unit.log": "cc34e178f686fd34152ee051739ccdb9fa9877ff5f3fd036be8b4446fded5098",
+    "guides.md": "4b26454b9f2038297882d992e100e64fdbfa4249cfd824074eaef660a0c812fe"
+  },
+  "remaining": [
+    "Role/first-reading entry chronology and saved context compatibility",
+    "Legacy single-scene/records/tools/group-entry UI React migration",
+    "Flow images remain separate credit-limited work"
+  ]
+}

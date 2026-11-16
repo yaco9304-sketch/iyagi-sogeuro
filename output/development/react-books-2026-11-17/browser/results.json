@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "work": "palace-draft-v4",
+      "allSelectableRoles": 3,
+      "summaryAndPerspectiveModals": true,
+      "nativeFocusReturn": true,
+      "oneStepEscape": true,
+      "selectionCreatesNoAttempt": true,
+      "correctConnectedEntry": true
+    },
+    {
+      "work": "honggildong-v3",
+      "allSelectableRoles": 2,
+      "summaryAndPerspectiveModals": true,
+      "nativeFocusReturn": true,
+      "oneStepEscape": true,
+      "selectionCreatesNoAttempt": true,
+      "correctConnectedEntry": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "allSelectableRoles": 2,
+      "summaryAndPerspectiveModals": true,
+      "nativeFocusReturn": true,
+      "oneStepEscape": true,
+      "selectionCreatesNoAttempt": true,
+      "correctConnectedEntry": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "allSelectableRoles": 2,
+      "summaryAndPerspectiveModals": true,
+      "nativeFocusReturn": true,
+      "oneStepEscape": true,
+      "selectionCreatesNoAttempt": true,
+      "correctConnectedEntry": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "allSelectableRoles": 2,
+      "summaryAndPerspectiveModals": true,
+      "nativeFocusReturn": true,
+      "oneStepEscape": true,
+      "selectionCreatesNoAttempt": true,
+      "correctConnectedEntry": true
+    },
+    {
+      "openingSettlesOnResize": true,
+      "settingsAndTeacherControlsWork": true,
+      "crawlPauseAndRotatePreservesProgress": true,
+      "synopsisPausesMotion": true,
+      "roleDomStable": true,
+      "tabletAndLowLaptop125": true
+    },
+    {
+      "recapActualPlaybackPauseSeekCaptionMute": true,
+      "noAutomaticRoleChoice": true
+    }
+  ],
+  "errors": [],
+  "scope": "System Chrome real book/role/media journeys; tablet/touch/keyboard emulation, no physical-device/learner study",
+  "passed": true
+}

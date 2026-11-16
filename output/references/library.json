@@ -16648,7 +16648,7 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "React 실행 시범·의존성 설치·전환 후 회귀 검사·교육효과·성능 측정 미실시. Vite는 비교안이며 미채택. ego 스킬과 실행 도구는 기존 설치가 확인되어 재설치하지 않음.",
-      "application_status": "교사+5작품 연결 사건+공통 읽기/소리 설정 React·TypeScript 구현·자체 검증·운영 Ready; 책 선택/기존 체험/도구 전환 진행 중",
+      "application_status": "교사·연결 사건·공통 설정·다섯 작품 책/인물 선택 React·TypeScript 구현·자체 검증·운영 Ready; 기존 체험/기록/도구/함께하기 진입과 맥락 보완 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json"
@@ -16683,6 +16683,16 @@
             "output/development/react-settings-2026-11-17/dialog-guide.md"
           ],
           "limitations": "실제 패드/학생/청취 연구·성능·외부 검수 아님. 기존 체험과 책 UI는 후속."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "Modern Web Guidance motion/dialog 전문 열람. 책/인덱스/줄거리/복습/역할/기존 저장 경로 소스와 Ego Lite 실제 책장/제비/선생님 화면 확인. 새 논문·React 문서 신규 열람 주장 없음.",
+          "design_use": "지속 React root·native modal portal·취소 가능한 WAAPI·동작 줄이기·줄거리 멈춤/회전·닫힌 dialog의 display·기존 슬롯/Fragment 배치",
+          "evidence_paths": [
+            "output/development/react-books-2026-11-17/README.md",
+            "output/development/react-books-2026-11-17/guides.md"
+          ],
+          "limitations": "자체 검증/Chrome 에뮬레이션. 일부 시작 안내 시점은 후속이며 실기기·효과·성능·외부 검수 아님."
         }
       ],
       "implementation_history": [
@@ -16706,6 +16716,13 @@
           "validation": "output/development/react-settings-2026-11-17/verification.json",
           "deployment": "output/development/react-settings-2026-11-17/deployment.json",
           "limitations": "전체 전환 완료가 아님. 자체 검증/Chrome 에뮬레이션."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "책/인물 선택·전체 줄거리·전문/관점 읽기 모달·토끼전 복습을 React/TS로 전환. 기존 구판 parentId/메타데이터·USB 유지.",
+          "validation": "output/development/react-books-2026-11-17/verification.json",
+          "deployment": "output/development/react-books-2026-11-17/deployment.json",
+          "limitations": "전체 전환 완료 아님. 단독 장면 안내와 연결 사건 시점 보완은 후속."
         }
       ]
     },

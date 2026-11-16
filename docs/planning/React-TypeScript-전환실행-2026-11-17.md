@@ -55,3 +55,15 @@
 설정 저장소는 Root CSS/속성과 보관을, React는 필드·탭·상태 메시지를, 오디오 세션은 Audio 노드와 미디어/문서 이벤트를 소유한다. 기본값은 읽기·음악·효과음에 한 번씩 적용하며 StrictMode/재마운트에서 리스너·Audio가 중복되지 않도록 한다. 구형 화면의 차례 알림과 React 설정 알림은 소유권을 분리한다. 책 선택/기존 체험 전체 전환은 이 단계 뒤 계속한다.
 
 2026-11-17 설정 단계(코드 `4633c3e`, 학생/교사 운영 Ready): 인덱스·5작품 연결 사건·왕자 세 밤을 공통 React 설정/비동기 오디오 세션으로 전환했다. 기존 저장/음원/판본을 보존하고 구형 DOM 어댑터와 소비자를 제거했다. 운영/개발 StrictMode 15조건, 단위 772, 음악 자동재생·범위·차례 알림·USB 20인물/세 밤을 자체 검증했다. [증빙](../../output/development/react-settings-2026-11-17/README.md). 책 선택·기존 체험·도구 내부 전환과 역할 안내 시점 보완은 남아 있다.
+
+## 책·인물 선택 단계
+
+현재 `story-app.js`는 책/인물 선택 때 준비 화면을 통째로 다시 만들고 `BookSelection`이 phase·숨김·제목·애니메이션을 DOM에 직접 반영한다. 줄거리는 별도 위치 Map, 복습 영상은 자체 DOM·리스너, 인물 설명은 HTML 문자열이다. 기존 저장자는 계속 원고 엔진·기록 저장소이며 책 선택은 새 시도를 만들지 않는다.
+
+선택안: 책 경로 동안 지속되는 React root + `BookStore`가 책 펼침/줄거리/영상/인물/상황의 상태를 소유한다. 매번 HTML host를 다시 만든 뒤 React를 끼우는 안은 입력·초점·모션 수명이 기존과 같이 끊겨 제외한다. 기존 엔진 진입은 `onStart(work,role,mode)`, 과거 기록은 `onResume(id)` 콜백으로 연결한다. 구판 재경험의 부모 ID와 시작 판본은 기존 저장자가 계속 관리한다. React는 JSX, native modal은 외부 shell+portal, WAAPI는 ref로 받은 그림의 transform/opacity만 맡는다.
+
+`Book`: 검증된 다섯 WorkId·역할·줄거리·인물 안내·관점 읽기 자료. `BookState`: pick/opening/details의 구별, details 안 intro/recap/roles/briefing. `BookStore`: subscribe/getSnapshot, open/pick/settle/role/entry/start/configure. 애니메이션과 영상·자막은 시작/정리가 쌍을 이루고 숨김/회전/움직임 설정 때 안전한 읽기 화면으로 끝낸다. 원작·판본·저장 키를 바꾸지 않는다. 전환 후 BookSelection HTML/DOM 렌더러와 인덱스의 중복 이벤트를 제거하고, 구형 원작/체험에 남은 소비자는 별도 후속으로 표시한다.
+
+검증은 5작품 전체의 책→줄거리→인물→상황→연결 사건, 토끼전 영상/자막/컨트롤/실패, 역할별 구형 한 장면과 구판 재경험, 전체 글/관점 읽기 모달, 중복 시작 방지, 줄거리 진행/멈춤과 회전/설정, 키보드·125%·태블릿/낮은 노트북, 운영/개발 StrictMode·USB를 대상으로 한다. 다음 시작 맥락 보완은 현재 렌더러 전환과 구별해 기록한다.
+
+책 단계 진행: 코드 `067da04`를 푸시하고 학생/교사 운영 Ready를 확인했다. 단위 772, 책 경로/StrictMode 7조건, 줄거리 15배치, 구형 진입/부모 기록/USB 영상 18조건, USB 20인물을 자체 검증했다. [증빙](../../output/development/react-books-2026-11-17/verification.json). 다음은 첫 읽기/인물 안내의 시점을 진입·구판 기록에 맞추는 보완과 나머지 구형 UI 전환이다.
