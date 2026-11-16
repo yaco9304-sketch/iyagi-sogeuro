@@ -96,7 +96,6 @@ export function mountTeacherWorkspace(root, { errorElement, studentBase = '' } =
     if (!button) return;
     if (button.dataset.teacherSection) {
       const section = root.querySelector(`#${button.dataset.teacherSection}`);
-      if (section?.id === 'teacher-storage') section.querySelector('details').open = true;
       section?.focus();
       section?.scrollIntoView({ block: 'start' });
       return;

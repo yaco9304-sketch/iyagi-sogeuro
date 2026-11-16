@@ -58,13 +58,22 @@ try {
     await panel.locator('.code').waitFor(); const code = await panel.locator('.code').innerText();
     assert.equal(await panel.locator('.teacher-session h1').innerText(), ensembleWorks[work].title);
     assert.equal(await panel.locator('.teacher-group').count(), 1);
-    await panel.locator('[data-teacher-section=teacher-writing]').click();
+    assert.deepEqual(await panel.locator('.teacher-section-nav button').allTextContents(), ['수업 전','수업 중','수업 후']);
+    await panel.locator('[data-teacher-section=teacher-before]').click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'teacher-before');
+    assert(await panel.locator('.teacher-invite').isVisible());
+    await panel.locator('[data-teacher-section=teacher-during]').focus(); await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'teacher-during');
+    const heading = await panel.locator('#teacher-during').boundingBox(), nav = await panel.locator('.teacher-section-nav').boundingBox();
+    assert(heading.y >= nav.y + nav.height - 1, 'sticky stage navigation does not cover heading');
+    await panel.locator('#teacher-live-writing').click();
     assert.equal(await page.evaluate(() => document.activeElement.id), 'teacher-writing');
-    await panel.locator('[data-teacher-section=teacher-storage]').click();
-    assert(await panel.locator('#teacher-retention').evaluate(e => e.open));
+    await panel.locator('[data-teacher-section=teacher-after]').focus(); await page.keyboard.press('Space');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'teacher-after');
     assert.equal(new URL(page.url()).hash, '#solo');
-    await panel.locator('[data-teacher-section=teacher-groups]').click();
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'teacher-groups');
+    await panel.locator('#teacher-retention summary').click();
+    assert(await panel.locator('#teacher-retention').evaluate(e => e.open));
+    assert.equal(await panel.locator('.teacher-phase').last().getByText('교사 복구 열쇠', {exact:true}).count(), 0);
     await panel.evaluate(e => e.scrollTop=0);
     await page.screenshot({ path: `${out}/class-${width}.png`, fullPage: true });
     const overflow = await panel.evaluate(e => ({ width: e.scrollWidth - e.clientWidth, right: e.getBoundingClientRect().right, bottom: e.getBoundingClientRect().bottom }));
@@ -75,7 +84,7 @@ try {
     assert.equal(new URL(page.url()).hash, '#solo');
     await page.reload(); await page.getByRole('button', { name: '교사 공간', exact: true }).click();
     await panel.locator('.code').waitFor(); assert.equal(await panel.locator('.code').innerText(), code);
-    checks.push({ width, height, work, sameTab: true, teacherOnly: true, sectionNavigation: true, nativeDialog: true, resumeAfterReload: true, closeStopsPolling: true, lostCreateResponse: i === 0 });
+    checks.push({ width, height, work, sameTab: true, teacherOnly: true, sectionNavigation: true, lifecycleSections: true, keyboardStageNavigation: true, liveWritingShortcut: true, nativeDialog: true, resumeAfterReload: true, closeStopsPolling: true, lostCreateResponse: i === 0 });
     await context.close();
   }
   const routes = ['#tokki-experience', ...Object.keys(ensembleWorks).filter(id => id !== 'palace-draft-v4').map(id => `#character-experience:${id}`)];

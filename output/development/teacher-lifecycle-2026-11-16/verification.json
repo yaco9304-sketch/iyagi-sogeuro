@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-16",
+  "owner": "main session",
+  "change": "teacher functions grouped before/during/after the lesson; no manuscript/API/storage version changes",
+  "unit_tests": {
+    "passed": 697,
+    "failed": 0
+  },
+  "browser": {
+    "panel_cases": 20,
+    "works_multiplayer": 5,
+    "solo_roles": 10,
+    "errors": [],
+    "checks": [
+      "stage heading navigation via Enter/Space",
+      "sticky navigation clears heading at 100–125%",
+      "student URL and content preserved",
+      "live student writing shortcut",
+      "create lost-response retry remains idempotent",
+      "closed panel stops polling",
+      "teacher starts/closes all five works",
+      "student draft survives reload",
+      "submitted writing readable and deleted after close"
+    ]
+  },
+  "limits": [
+    "Chrome viewport emulation, no physical device or screen reader validation",
+    "No student or teacher observation",
+    "No external model review"
+  ],
+  "read_scope": "accessibility guide 587 lines; earlier product reference records reused, no new external product execution"
+}
