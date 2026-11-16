@@ -1,0 +1,594 @@
+{
+  "date": "2026-11-16",
+  "edition": "ensemble-v2",
+  "unit": {
+    "command": "npm test (web)",
+    "passed": 703,
+    "failed": 0,
+    "log": "output/development/story-prose-expansion-2026-11-16/unit-tests.log"
+  },
+  "browser": {
+    "scope": "Chrome emulation; no physical devices or student observation",
+    "works": [
+      {
+        "id": "palace-draft-v4",
+        "turns": 14,
+        "multiplayer": true,
+        "authoredDraftReload": true,
+        "privateReflection": true,
+        "deletion": true
+      },
+      {
+        "id": "honggildong-v3",
+        "turns": 18,
+        "multiplayer": true,
+        "authoredDraftReload": true,
+        "privateReflection": true,
+        "deletion": true
+      },
+      {
+        "id": "happy-prince-v1",
+        "turns": 24,
+        "multiplayer": true,
+        "authoredDraftReload": true,
+        "privateReflection": true,
+        "deletion": true
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "turns": 16,
+        "multiplayer": true,
+        "authoredDraftReload": true,
+        "privateReflection": true,
+        "deletion": true
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "turns": 12,
+        "multiplayer": true,
+        "authoredDraftReload": true,
+        "privateReflection": true,
+        "deletion": true
+      }
+    ],
+    "errors": [],
+    "soloRoles": 10,
+    "passed": true
+  },
+  "editionBrowser": {
+    "scope": "Chrome emulation, not physical devices or observed students",
+    "legacyUpgrades": [
+      {
+        "id": "palace-draft-v4",
+        "continuedLegacy": true,
+        "archiveExact": true,
+        "newEdition": "ensemble-v2",
+        "reload": true
+      },
+      {
+        "id": "honggildong-v3",
+        "continuedLegacy": true,
+        "archiveExact": true,
+        "newEdition": "ensemble-v2",
+        "reload": true
+      },
+      {
+        "id": "happy-prince-v1",
+        "continuedLegacy": true,
+        "archiveExact": true,
+        "newEdition": "ensemble-v2",
+        "reload": true
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "continuedLegacy": true,
+        "archiveExact": true,
+        "newEdition": "ensemble-v2",
+        "reload": true
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "continuedLegacy": true,
+        "archiveExact": true,
+        "newEdition": "ensemble-v2",
+        "reload": true
+      }
+    ],
+    "layouts": [
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "palace-draft-v4",
+        "node": "plea",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "honggildong-v3",
+        "node": "outside",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "happy-prince-v1",
+        "node": "capacity",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "everlasting-shirt-v1",
+        "node": "last",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 1,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      },
+      {
+        "id": "emperor-clothes-v1",
+        "node": "truth-response",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scale": 2,
+        "fullText": true,
+        "actionReachable": true,
+        "horizontalOverflow": false
+      }
+    ],
+    "errors": [],
+    "passed": true
+  },
+  "legacyDigests": "web/tests/fixtures/ensemble-v1-digests.json",
+  "lengthAudit": "output/development/story-prose-expansion-2026-11-16/length-audit.json",
+  "harnessCorrections": [
+    "contentChanged is omitted for matching content; assert falsy rather than strict false",
+    "scrollIntoView yielded a 0.109375 CSS-pixel viewport difference; allow 1 CSS pixel rounding tolerance. No product layout change."
+  ],
+  "externalReview": false,
+  "limits": [
+    "Chrome emulation; no physical device test, browser page zoom test or observed student learning effect.",
+    "40 layout cases = 5 works × 4 viewport sizes × 2 reading font scales. All content remains accessible with scrolling.",
+    "56 node situations and one conditional variant expanded. No new event graph or choices."
+  ]
+}

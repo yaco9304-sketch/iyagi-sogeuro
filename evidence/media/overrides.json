@@ -533244,5 +533244,291 @@
     "evidence": [
       "output/development/image-worker-handoff-2026-11-16/status.md"
     ]
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-active-tablet.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-finish-mobile.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-seat0.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-seat1.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-active-tablet.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-finish-mobile.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-seat0.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-seat1.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-active-tablet.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-finish-mobile.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-seat0.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-seat1.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-active-tablet.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-finish-mobile.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-seat0.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-seat1.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-active-tablet.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-finish-mobile.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-seat0.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-seat1.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/edition-browser/emperor-clothes-v1-long-situation-portrait.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/edition-browser/everlasting-shirt-v1-long-situation-portrait.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/edition-browser/happy-prince-v1-long-situation-portrait.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/edition-browser/honggildong-v3-long-situation-portrait.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/edition-browser/layout-failure.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
+  },
+  "output/development/story-prose-expansion-2026-11-16/edition-browser/palace-draft-v4-long-situation-portrait.png": {
+    "category": "screenshot",
+    "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+    "tool": "Playwright-core / local installed Chrome headless",
+    "copyright": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation.",
+    "license": "기존 프로젝트 및 삽화 권리 이력 유지; 공개 재사용 허락을 새로 판정하지 않음",
+    "evidence": [
+      "output/development/story-prose-expansion-2026-11-16/media-registration.json"
+    ],
+    "use": "UI verification evidence only; synthetic QA identities; no product media import"
   }
 }

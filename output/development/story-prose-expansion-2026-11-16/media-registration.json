@@ -1,0 +1,266 @@
+{
+  "date": "2026-11-16",
+  "app_media_changed": false,
+  "records": [
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-active-tablet.png",
+      "sha256": "9b2903ffc7c97fd1513455bd51c66e4978cb742f370e4db28bbbc5b304857190",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:09.140293+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-finish-mobile.png",
+      "sha256": "fca78f48bf890dc6b1f3b8f44fae780f9e5443f6dbc10ef131a98c3b4685ba85",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:25.145795+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-seat0.png",
+      "sha256": "04f67b82fae1668cac766ff3fce3c0d2bec84d16b85442041b850920449f27fa",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:39.358333+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/emperor-clothes-v1-seat1.png",
+      "sha256": "63bddf025a308b9c18e1612fe3d436995b80875279439df042d706e92f849e0e",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:40.597640+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-active-tablet.png",
+      "sha256": "9f6c6d89ba519886296ba94b22f5ffb9fef4065f2caf1aafd9268fe76ef2c85b",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:41:50.474686+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-finish-mobile.png",
+      "sha256": "0156cfc21997a4a84cccbe6ff81ea929a0cae97de2b6647b5a39ce5db0e63109",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:05.001918+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-seat0.png",
+      "sha256": "9faae420f196b37827ea1c3bd8e41e0c6991fff744521dedbddfd6ec3e4bd93e",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:36.327445+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/everlasting-shirt-v1-seat1.png",
+      "sha256": "6ba2d5d328e2d04ee19fd90dfd60fdfe49bcc90ba79c26d21b9ea6d5c3d3fafa",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:37.806416+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-active-tablet.png",
+      "sha256": "f11efb63bd5ab9c803cba34a585468f4b4a773af8262c443d94f4013f8e93ac6",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:41:16.537752+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-finish-mobile.png",
+      "sha256": "17cccd7ffa7715db6342a3c4757ad7d09fce0c5497f7f533eb86e348dbfd6ca2",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:41:44.456109+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-seat0.png",
+      "sha256": "92c3f84898260f30db83b39ebd7411453b771720ebc3159b8bacdf3319e9696e",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:32.491336+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/happy-prince-v1-seat1.png",
+      "sha256": "458d1e221f58a32c4fe77ab43ef476226b56945bb5c3451066aae6c2d5d785d6",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:34.297063+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-active-tablet.png",
+      "sha256": "146d79378cb914af105ae176c28054f69e37a2f52bb02cc634f486eba3394056",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:40:55.877834+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-finish-mobile.png",
+      "sha256": "00714a48f5c26479c14c7869fb05753b8b6245ce08d71b0aefdee5fda7459a53",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:41:10.558251+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-seat0.png",
+      "sha256": "09741f6da65304d27e22b26fa2ff7fa36c1b92e39f92b34be0f71e755a40c611",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:29.065652+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/honggildong-v3-seat1.png",
+      "sha256": "a4aaa84c9f2d48ba9b87088ec28c667a5d182143821f192b1b151e97b6b61b32",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:30.789347+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-active-tablet.png",
+      "sha256": "31bd521277ab02d23111cab5ae0616e9fb0fdefb352b7f583c5bf12e4bd879fe",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:40:36.838101+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-finish-mobile.png",
+      "sha256": "7e5400fe70182f1c70826108d6560eda89d50575637f00a1dbcea42fed85af57",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:40:49.913473+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-seat0.png",
+      "sha256": "225588e924089eca92b0b65086f61afa2f9a99f8948085ccce59079a10fe7b93",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:26.255429+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/browser/palace-draft-v4-seat1.png",
+      "sha256": "d9f840995b6e2c3dacbd50e02e99d574053b4c5849309f9cfd79c7f3c642e4ef",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:42:27.705178+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/edition-browser/emperor-clothes-v1-long-situation-portrait.png",
+      "sha256": "79254fcba3e6fedaefdc076519354128d6f4444bfa8817bc4a6e73ab0ceb3039",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:47:16.902096+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/edition-browser/everlasting-shirt-v1-long-situation-portrait.png",
+      "sha256": "9694cc5817327c272b974eea7c18879b50acc25f3b2aa572d3d075854612785b",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:47:14.488867+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/edition-browser/happy-prince-v1-long-situation-portrait.png",
+      "sha256": "fa7739d0350f351290f3be1e6e822eaefeea4ec32c0ef415f1e6c88e0fdda8a1",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:47:12.109406+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/edition-browser/honggildong-v3-long-situation-portrait.png",
+      "sha256": "b05202f35e3f075df4643819c1e0d9892546533ea3c733f304006ada3126b9b7",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:47:09.705990+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/edition-browser/layout-failure.png",
+      "sha256": "c851746030de2d899e47dd1251380b3491f3b32bd60e598395381f1cd624e82e",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:45:53.334147+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    },
+    {
+      "path": "output/development/story-prose-expansion-2026-11-16/edition-browser/palace-draft-v4-long-situation-portrait.png",
+      "sha256": "26a6d3f058303eb35549b3696e1dcee7ea40b2494c739ec05f83a53186040d1b",
+      "tool": "Playwright-core / local installed Chrome headless",
+      "category": "screenshot",
+      "source_page": "isolated local Iyagi HTTP server (ephemeral loopback port)",
+      "captured_at_file_mtime": "2026-11-16T12:47:06.950751+00:00",
+      "use": "UI verification evidence only; synthetic QA identities; no product media import",
+      "rights": "Screenshots of this project; pre-existing embedded artwork retains its recorded rights/history. No new AI image generation."
+    }
+  ]
+}

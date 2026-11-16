@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-16",
+  "edition": "ensemble-v2",
+  "author": "main GPT session; exact model ID not returned by tool",
+  "runtime_ai": false,
+  "classification": "가상 체험 상황·내면 질문. 원작 인용 또는 저자 확정 심리 아님.",
+  "request": "작품 내용을 좀 늘리고 싶어 지금은 너무 짧아.",
+  "legacy": "원래 ensemble-content.js 전체를 ensemble-content-v1.js로 바이트 그대로 보존. tests/fixtures/ensemble-v1-digests.json에 변경 전 5개 해시.",
+  "hashes": [
+    {
+      "path": "web/dist/ensemble-content-v1.js",
+      "sha256": "e52c06a8d35d50042de118ab0fff1718760bcbefa61853b9e93100214cf95a5c"
+    },
+    {
+      "path": "web/dist/ensemble-content-v2.js",
+      "sha256": "e5835f4d954ccd41a5ccc689032a10466b1e0d76df6f72e024ae97088822c60f"
+    },
+    {
+      "path": "web/dist/ensemble-content.js",
+      "sha256": "30ec7377720c2cd34949e17fc224dc29a23e60b12eb1b6afa955ed9899dde950"
+    },
+    {
+      "path": "evidence/literature/ensemble-v2/grounding.json",
+      "sha256": "df213fbe2a1d5f7ac890a41b7b1e53c79dade220842dce08fe7ca66acecdfed9"
+    },
+    {
+      "path": "web/dist/tokki-source.js",
+      "sha256": "1ae580202a1bc416445264de272219603632eedb988dd6c07fc79dab9c231aa0"
+    },
+    {
+      "path": "web/dist/tokki-experience-data-v5r2.js",
+      "sha256": "4e5fc7c59f7a98fe8418cba8d11cbb35d69caa3675bac2ed3d12cd5741966027"
+    },
+    {
+      "path": "evidence/literature/honggildong.txt",
+      "sha256": "daae70ccee76a32fa38cf5eed8a9933fb20fcf13a293a3ac9231aea74a15d4ff"
+    },
+    {
+      "path": "evidence/literature/phase37/happy-prince.txt",
+      "sha256": "1029a63f6a04312a637ae2a5bc48af18555db21c4c04c163261e6df93f9e0113"
+    },
+    {
+      "path": "evidence/literature/phase37/shirt.txt",
+      "sha256": "6f9305d398e645ae5b202ebf883ba619ba5b1a07f2ad8d7cb61fbbb61d5d46dd"
+    },
+    {
+      "path": "evidence/literature/phase37/emperor-wikisource.txt",
+      "sha256": "0220a1068d99c6bfa9c97ddb3dcbd5bb231c4bf72534b758dbeb47d3d67ee476"
+    }
+  ]
+}

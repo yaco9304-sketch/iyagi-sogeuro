@@ -2347,6 +2347,14 @@
             "output/development/reading-route-2026-11-15/source-check.json"
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
+        },
+        {
+          "date": "2026-11-16",
+          "scope": "보관 전사598–689,716–906행 재열람. 원문 모음집 전체 신규 정독 아님.",
+          "use": "happy-prince-v1 가상 체험 본문 확장. 원작의 시점·정보·제약 유지",
+          "status": "implemented ensemble-v2; main self-verification, no external review or learning-effect evidence",
+          "evidence": "evidence/literature/ensemble-v2/grounding.json",
+          "design": "docs/planning/체험본문-확장판-2026-11-16.md"
         }
       ],
       "implementation_history": [
@@ -2411,6 +2419,14 @@
             "output/development/reading-route-2026-11-15/source-check.json"
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
+        },
+        {
+          "date": "2026-11-16",
+          "scope": "보관 전사940–1008,1060–1120,1165–1245행 재열람. 관련 대목 확인이며 새 전편 정독 아님.",
+          "use": "everlasting-shirt-v1 가상 체험 본문 확장. 원작의 시점·정보·제약 유지",
+          "status": "implemented ensemble-v2; main self-verification, no external review or learning-effect evidence",
+          "evidence": "evidence/literature/ensemble-v2/grounding.json",
+          "design": "docs/planning/체험본문-확장판-2026-11-16.md"
         }
       ],
       "subsequent_reads": [
@@ -2485,6 +2501,14 @@
             "output/development/reading-route-2026-11-15/source-check.json"
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
+        },
+        {
+          "date": "2026-11-16",
+          "scope": "보관 전사995–1070행 원문 재열람. 현대 출판 번역 미사용.",
+          "use": "emperor-clothes-v1 가상 체험 본문 확장. 원작의 시점·정보·제약 유지",
+          "status": "implemented ensemble-v2; main self-verification, no external review or learning-effect evidence",
+          "evidence": "evidence/literature/ensemble-v2/grounding.json",
+          "design": "docs/planning/체험본문-확장판-2026-11-16.md"
         }
       ],
       "implementation_history": [
@@ -8587,6 +8611,14 @@
             "output/development/reading-route-2026-11-15/source-check.json"
           ],
           "application": "5작품 이어 읽기 안내의 언어/형태/판본 구별. 새 한국어 전문 복제·번역 없음."
+        },
+        {
+          "date": "2026-11-16",
+          "scope": "기존 토끼의 간 주장·왕의 부탁·의심 발췌와 originalPages 육지 애원·반전 표시용 현대어 대목을 재열람. 원전 스캔을 새로 전편 읽지 않음.",
+          "use": "palace-draft-v4 가상 체험 본문 확장. 원작의 시점·정보·제약 유지",
+          "status": "implemented ensemble-v2; main self-verification, no external review or learning-effect evidence",
+          "evidence": "evidence/literature/ensemble-v2/grounding.json",
+          "design": "docs/planning/체험본문-확장판-2026-11-16.md"
         }
       ],
       "implementation_history": [
@@ -11915,7 +11947,17 @@
         "report": "output/development/numeric-game-review-2026-11-12/report.md",
         "errata": "output/development/literary-depth-reset-2026-11-11/cursor/game-systems/errata.md",
         "scope": "원작 부분/행 검증 및 설계 검수. 효과 연구 아님."
-      }
+      },
+      "access_history": [
+        {
+          "date": "2026-11-16",
+          "scope": "보관 전사1080–1135,1210–1280행 재열람. 집 밖 행동 전체의 기존 근거 기록도 참조. 전권 신규 정독 아님.",
+          "use": "honggildong-v3 가상 체험 본문 확장. 원작의 시점·정보·제약 유지",
+          "status": "implemented ensemble-v2; main self-verification, no external review or learning-effect evidence",
+          "evidence": "evidence/literature/ensemble-v2/grounding.json",
+          "design": "docs/planning/체험본문-확장판-2026-11-16.md"
+        }
+      ]
     },
     {
       "id": "GS-WILDE-CAIZERGUES-2020",
