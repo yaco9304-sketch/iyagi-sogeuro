@@ -1,9 +1,10 @@
+import { editorialData } from './editorial-copy.js';
 import { perspectiveReadings } from './role-paths.js';
 const escape = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const savedPages = new Map();
 
 export function openPerspectiveReading(episode, role, trigger) {
-  const readings = perspectiveReadings(episode.id, role.id);
+  const readings = editorialData(perspectiveReadings(episode.id, role.id));
   if (!readings.length) return;
   const pages = readings.flatMap(r => r.pages.map((blocks, page) => ({r,blocks,page})));
   const key = `${episode.id}:${role.id}`;

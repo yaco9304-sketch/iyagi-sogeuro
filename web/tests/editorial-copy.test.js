@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { editorialData, editorialText } from '../dist/editorial-copy.js';
+import { recordViewMarkup } from '../dist/experience-records.js';
+
+test('source labels simplify without changing edition data or student words', () => {
+ const source=Object.freeze({readingLabel:'제작진 현대어 옮김',context:'제작진의 상황 안내',pages:Object.freeze([Object.freeze({text:'[제작진 안내: 중간 생략]'})])});
+ const before=JSON.stringify(source),view=editorialData(source);
+ assert.equal(view.readingLabel,'현대어 옮김');assert.equal(view.context,'상황 안내');
+ assert.equal(JSON.stringify(source),before);assert.notEqual(view,source);
+ assert.equal(editorialText('원작 줄거리 · 제작진 요약'),'원작 요약');
+ const words='제작진이라는 말에 대해 내가 쓴 생각';
+ const record={id:'test',status:'finished',snapshot:{workTitle:'작품',roleName:'나',title:'장면',lines:[{kind:'mine',label:'나',text:words}],readings:[{title:'원작',label:'제작진 현대어 옮김',text:'원작의 문장',response:words}]}};
+ const html=recordViewMarkup(record,{restorable:true});
+ assert.equal(html.split(words).length-1,2);assert(!html.includes('제작진 현대어 옮김'));
+});

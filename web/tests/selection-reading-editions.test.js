@@ -87,7 +87,7 @@ test('a saved r1 solo activity resumes with its own summary, drafts and progress
   assert.equal(now.originalPages.length, 3); assert.equal(now.originalPages.at(-1).passage, null);
   now.persist();
   assert.equal(now.store.get(old.attempt.id).script, tokkiScriptR1, 'saving again does not move it to r2');
-  assert.equal(now.record('active').snapshot.readings.at(-1).text.includes('제작진 줄거리 요약'), true);
+  assert.equal(now.record('active').snapshot.readings.at(-1).text.includes('원작 요약'), true);
   const fresh = new TokkiExperience(new ExperienceRecords(storage)); fresh.enter();
   fresh.recordAction('start-new', () => {}, { querySelector: () => null });
   assert.equal(fresh.script, tokkiScript); assert.equal(fresh.originalPages.length, 4);

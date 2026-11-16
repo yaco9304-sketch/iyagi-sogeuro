@@ -36,7 +36,7 @@ try{
   if(!await p.locator('#reader-note-reflection-value').isVisible())await p.locator('.reader-personal-note-reflection-value summary').click();
   assert.deepEqual(await p.locator('.reader-personal-note-reflection-value [data-saved-block]').allTextContents(),texts);
   const labels=await p.locator('.reader-personal-note-reflection-value .reader-source-label').allTextContents();
-  const expected=kinds.map(k=>({'editorial-summary':'원작 줄거리 · 제작진 요약','new-translation':'원작 대목 · 새 번역'})[k]);assert.deepEqual(labels,expected);
+  const expected=kinds.map(k=>({'editorial-summary':'원작 요약','new-translation':'원작 대목 · 새 번역'})[k]);assert.deepEqual(labels,expected);
   await p.locator('.reader-personal-note-reflection-value summary').click();
  }
  checks.push('r01/o06/o07 at 320/1280px: exact visible paragraphs and source labels saved, without joined paragraphs');

@@ -67,7 +67,7 @@ test('comparison opens the relevant original scene and exports a separately mark
   for (const [ids, page] of [[['e-detail', 'e-check', 'e-report-seen', 'e-stand'], 3], [['e-detail', 'e-check', 'e-report-heard', 'e-admit', 'e-wait'], 3], [['e-detail', 'e-check', 'e-report-praise'], 2]]) {
     const ui = new CharacterExperience(); ui.configure(work); ui.attempt = follow(ids);
     assert.equal(ui.comparePage(), page);
-    assert.match(ui.record('active').snapshot.readings[0].text, /\[제작진 안내: 중간 생략/);
+    assert.match(ui.record('active').snapshot.readings[0].text, /\[안내: 중간 생략/);
   }
 });
 

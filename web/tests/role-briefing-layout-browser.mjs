@@ -37,26 +37,21 @@ try {
         assert(!bounds.horizontalOverflow);
         if (viewport.width >= 768) assert(bounds.startVisible, `${work}/${role}/${viewport.width}: start outside dialog ${JSON.stringify(bounds)}`);
         await page.screenshot({ path: `${out}/${role}-${viewport.width}.png` });
-        await page.locator('[data-action=role-context]').focus();
-        await page.keyboard.press('Enter');
-        const more = page.locator('#role-context');
-        assert(await more.evaluate(el => el.open));
+        const more = page.locator('.role-briefing-inline');
+        assert.equal(await page.locator('[data-action=role-context]').count(),0);
         for (const text of [expected.frame.unknown, ...expected.lines]) assert((await more.innerText()).includes(text));
         for (const other of paths.reading) {
-          await more.locator(`[data-context-role="${other}"]`).click();
+          const trigger=dialog.locator(`[data-action=perspective-reading][data-role="${other}"]`);
+          await trigger.focus(); await page.keyboard.press('Enter');
           assert(await page.locator('.perspective-reader').evaluate(el => el.open));
-          assert(await more.evaluate(el => el.open));
           assert(await dialog.evaluate(el => el.open));
           await page.keyboard.press('Escape');
           await page.locator('.perspective-reader').waitFor({ state: 'detached' });
-          assert.equal(await page.evaluate(() => document.activeElement.dataset.contextRole), other);
+          assert.equal(await page.evaluate(() => document.activeElement.dataset.role), other);
         }
         await page.setViewportSize({ width: viewport.height, height: viewport.width });
-        assert(await more.evaluate(el => el.open));
+        assert(await more.isVisible());
         await page.setViewportSize(viewport);
-        await page.keyboard.press('Escape');
-        await more.waitFor({ state: 'detached' });
-        assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'role-context');
         await page.keyboard.press('Escape');
         assert(await page.locator(`[name=role][value="${role}"]`).isChecked());
         assert.equal(await page.evaluate(() => document.activeElement.value), role);

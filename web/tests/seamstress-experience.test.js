@@ -35,7 +35,7 @@ test('the mother speaks twice in nine first-person paths; the first request affe
     const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt; ui.page = 'finish';
     const markup = ui.view();
     assert(markup.includes(attempt.state.history[1].response));
-    assert(markup.includes('잠들어 있어요') && markup.includes('제작진 현대어 옮김'));
+    assert(markup.includes('잠들어 있어요') && markup.includes('현대어 옮김'));
     assert(!markup.includes('undefined'));
   }
   const replies = ['pm-fruit', 'pm-fan', 'pm-ask'].map(id => speakAsCharacter(work, speakAsCharacter(work, createCharacterAttempt(work), id), 'pm-pause').state.last.text);

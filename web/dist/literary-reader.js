@@ -1,3 +1,4 @@
+import { editorialText } from './editorial-copy.js';
 import { playEffect } from './sound-effects.js';
 import { createReaderState, readerSequence, decideReader, readingParts } from './literary-reader-state.js';
 import { readingContent, readingVersions, readingActivity, legacyReadingActivity, manuscriptForReading, decisionRereads } from './reading-activity.js';
@@ -135,12 +136,12 @@ export class LiteraryReader {
     let content = '';
     const scene = !(this.improved && this.reviewReturn) && openingScenes[position];
     if (scene) {
-      content = heading(scene.label, scene.title) + `<div class="reader-scene" data-reader-page="${position}"><figure class="reader-scene-art${scene.detail ? ' has-detail' : ''}"><img class="reader-scene-view" src="assets/reading/${scene.image}.webp" width="1536" height="1024" alt="${safe(scene.alt)}">${scene.detail ? `<details class="reader-scene-detail"><summary>왕자가 들려준 집 안</summary><img src="assets/reading/${scene.detail.image}.webp" width="1376" height="768" alt="${safe(scene.detail.alt)}"></details>` : ''}</figure><div class="reader-scene-copy">${scene.lines.map(text => `<p data-reader-text data-kind="fiction">${safe(text)}</p>`).join('')}<details class="reader-background"><summary>앞이야기 자세히 읽기</summary>${scene.passages.map(id => { const passage = this.data.pages.find(p => p.id === id); return `<h2>${safe(passage.title)}</h2>${passage.blocks.map(block => `<p class="reader-source-label">${safe(this.data.labels[block.kind])}</p><p>${safe(block.text)}</p>`).join('')}`; }).join('')}</details></div></div>`;
+      content = heading(scene.label, scene.title) + `<div class="reader-scene" data-reader-page="${position}"><figure class="reader-scene-art${scene.detail ? ' has-detail' : ''}"><img class="reader-scene-view" src="assets/reading/${scene.image}.webp" width="1536" height="1024" alt="${safe(scene.alt)}">${scene.detail ? `<details class="reader-scene-detail"><summary>왕자가 들려준 집 안</summary><img src="assets/reading/${scene.detail.image}.webp" width="1376" height="768" alt="${safe(scene.detail.alt)}"></details>` : ''}</figure><div class="reader-scene-copy">${scene.lines.map(text => `<p data-reader-text data-kind="fiction">${safe(text)}</p>`).join('')}<details class="reader-background"><summary>앞이야기 자세히 읽기</summary>${scene.passages.map(id => { const passage = this.data.pages.find(p => p.id === id); return `<h2>${safe(passage.title)}</h2>${passage.blocks.map(block => `<p class="reader-source-label">${safe(editorialText(this.data.labels[block.kind]))}</p><p>${safe(block.text)}</p>`).join('')}`; }).join('')}</details></div></div>`;
     } else if (page) {
       const parts = this.parts(), index = this.partIndex(), part = parts[index];
       const types = [...new Set(part.blocks.map(block => block.kind))];
-      const label = types.length === 1 ? this.data.labels[types[0]] : '원작 읽기';
-      content = heading(label, safe(page.title)) + `<div class="reader-body reader-prose" data-reader-page="${page.id}" data-reader-part="${index}">${part.blocks.map((block, i) => `${types.length > 1 && (i === 0 || block.kind !== part.blocks[i-1].kind) ? `<p class="reader-source-label">${safe(this.data.labels[block.kind])}</p>` : ''}<p data-reader-text data-kind="${block.kind}">${safe(block.text)}</p>`).join('')}</div>`;
+      const label = types.length === 1 ? editorialText(this.data.labels[types[0]]) : '원작 읽기';
+      content = heading(label, safe(page.title)) + `<div class="reader-body reader-prose" data-reader-page="${page.id}" data-reader-part="${index}">${part.blocks.map((block, i) => `${types.length > 1 && (i === 0 || block.kind !== part.blocks[i-1].kind) ? `<p class="reader-source-label">${safe(editorialText(this.data.labels[block.kind]))}</p>` : ''}<p data-reader-text data-kind="${block.kind}">${safe(block.text)}</p>`).join('')}</div>`;
       controls.push(`<span class="reader-folio">${parts.length > 1 ? `${index + 1} / ${parts.length}` : ''}</span>`);
     } else if (position === 'cover') {
       content = `<div class="reader-title-page"><img src="assets/shelf/binding-prince-v1.webp" width="480" height="720" alt="" aria-hidden="true"><div>${heading('오스카 와일드', '행복한 왕자')}<p class="reader-subtitle">제비의 눈으로 읽기</p><p class="reader-intro">제비의 눈으로 왕자를 만나 봐.<br>부탁을 들은 뒤 네 행동을 골라 봐.</p><p class="reader-draft-note">${this.onAction ? '읽던 쪽과 내 선택은 이어서 볼 수 있어요.' : '책장으로 나가거나 새로고침하면 읽던 쪽·선택·메모가 사라져요.'}</p><a class="reader-source-link" href="#reading-records">이 기기에 남은 이전 메모 정리</a></div></div>`;
@@ -186,7 +187,7 @@ export class LiteraryReader {
       const page = this.page(), part = this.parts()[this.partIndex()];
       if (!this.reviewReturn || !page) return;
       const scene = !(this.improved && this.reviewReturn) && openingScenes[page.id];
-      const blocks = [...this.root.querySelectorAll('.reader-sheet [data-reader-text]')].map(node => ({ kind: node.dataset.kind, label: scene ? scene.label : this.data.labels[node.dataset.kind], text: node.textContent }));
+      const blocks = [...this.root.querySelectorAll('.reader-sheet [data-reader-text]')].map(node => ({ kind: node.dataset.kind, label: scene ? scene.label : editorialText(this.data.labels[node.dataset.kind]), text: node.textContent }));
       const passage = { page: page.id, title: scene ? scene.title : page.title, start: part?.start || 0, end: part?.end || blocks.reduce((n, b) => n + b.text.length, 0), text: blocks.map(b => b.text).join('\n\n'), blocks };
       const saved = this.notes.update(this.noteScope, this.noteSlot(), { passage });
       this.root.querySelector('[data-note-feedback]').textContent = saved ? '다시 볼 쪽을 표시했어요.' : this.notes.entry(this.noteScope, this.noteSlot()).warning;

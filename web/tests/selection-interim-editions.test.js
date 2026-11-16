@@ -134,7 +134,7 @@ test('the excerpt note is rendered text only: the prince manuscripts are unchang
   const note = 'data-source-note="excerpt"';
   const ui = new CharacterExperience(); ui.configure(princeConversationV3); ui.originalIndex = 2; ui.topic = 2; ui.sourcePage = 1;
   const rendered = ui.sourceText(ui.passage(2));
-  assert.equal(rendered.split(note).length, 2); assert(rendered.includes('제작진 안내 · 중간의 일부 내용은 생략했어요.'));
+  assert.equal(rendered.split(note).length, 2); assert(rendered.includes('안내 · 중간의 일부 내용은 생략했어요.'));
   assert(rendered.indexOf(note) > rendered.lastIndexOf('data-original-kind'), 'it follows the excerpt');
   assert(!JSON.stringify(princeConversationV3.readings).includes('중간의 일부 내용'));
   for (let i = 0; i < 2; i++) assert(!ui.sourceText({ ...ui.passage(i), pages: ui.passage(i).pages }).includes(note), 'other readings carry no note');

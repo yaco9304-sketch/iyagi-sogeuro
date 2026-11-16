@@ -163,7 +163,7 @@ test('comparison is visible beside its source and summary never masquerades as a
   ui.script = tokkiScriptR1; // the first reading of the shore is still a summary, labelled as one
   assert(!ui.view().includes('<blockquote>'));
   assert(ui.view().includes('palace-source-summary'));
-  assert(ui.view().includes('제작진 요약'));
+  assert(ui.view().includes('원작 요약'));
   assert(!ui.view().includes('달라진 말을 읽고'));
   const before = run(null, []), challenged = run('protest', ['claim']);
   assert.notEqual(observe(before), observe(challenged));

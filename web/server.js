@@ -34,7 +34,7 @@ export function requestHandler(store) {
       const host = request.headers.host;
       const url = new URL(request.url, `http://${host}`);
       if (url.pathname.startsWith('/api/')) {
-        if (request.headers.origin && ![`http://${host}`, `https://${host}`].includes(request.headers.origin)) throw new RoomError(403, '이 화면에서 다시 요청해 주세요.');
+        if (request.headers.origin && ![`http://${host}`, `https://${host}`, 'https://iyagi-sogeuro-teacher.vercel.app'].includes(request.headers.origin)) throw new RoomError(403, '이 화면에서 다시 요청해 주세요.');
         const token = request.headers.authorization?.replace(/^Bearer /, '') || '';
         if (request.method === 'POST' && url.pathname === '/api/classes') return send(response, 201, createClassroom(store, await body(request)));
         const feedbackPath = url.pathname.match(/^\/api\/classes\/(\d{6})\/feedback$/);

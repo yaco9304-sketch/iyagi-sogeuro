@@ -219,7 +219,7 @@ try {
     assert((await p.locator('[data-extra-reading-current]').innerText()).includes('왕자를 두고 한 말들'));
     assert.notEqual(await p.evaluate(() => document.activeElement?.tagName), 'BODY', 'choosing from the list keeps focus on the page');
     const gap = p.locator('[data-comparison-panel=source] [data-source-note=excerpt]');
-    assert.equal(await gap.count(), 1); assert.equal((await gap.innerText()), '제작진 안내 · 중간의 일부 내용은 생략했어요.');
+    assert.equal(await gap.count(), 1); assert.equal((await gap.innerText()), '안내 · 중간의 일부 내용은 생략했어요.');
     assert.equal(await p.locator('[data-original-kind] [data-source-note], [data-source-note][data-original-kind]').count(), 0, 'the note is not a source line');
     await assertOpensOnSpeech(p, 'prince-v3-compare');
     await p.setViewportSize(sizes[2]);
@@ -240,7 +240,7 @@ try {
     for (const [n, expected] of [[1, '금이 자기들을 행복하게'], [2, '거지나 다름없군'], [3, '네가 바르게 골랐다']]) {
       text = await p.locator('.palace-original').innerText();
       assert(text.includes(`${n} / 3쪽`)); assert(text.includes(expected)); assert(!banned.test(text));
-      assert(text.includes('제작진 안내 · 중간의 일부 내용은 생략했어요.'), 'the reading page says it is an excerpt');
+      assert(text.includes('안내 · 중간의 일부 내용은 생략했어요.'), 'the reading page says it is an excerpt');
       r.observations.push({ [`page${n}`]: text });
       await measure(p, `prince-v3-page${n}`, '.palace-turns button');
       if (n < 3) await character(p, 'next');

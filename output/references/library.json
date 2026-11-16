@@ -16396,6 +16396,78 @@
       "evidence_paths": [
         "output/development/synopsis-spacing-2026-11-16/report.md"
       ]
+    },
+    {
+      "id": "DIALOGUE-BLAMBOT-20261116",
+      "category": "ui_reference",
+      "title": "Comic Book Grammar & Tradition",
+      "publisher": "Nate Piekos / Blambot",
+      "urls": [
+        "https://blambot.com/en-gb/pages/comic-book-grammar-tradition"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "말풍선 화자·연결·화면 밖 대사의 관련 절 텍스트",
+      "design_use": "화자·대사 순서·읽기 속도 제어, 계획서 참조",
+      "limitations": "앱/게임 실행 및 교육효과 검증 아님",
+      "application_status": "구현·메인 브라우저 검증 완료; 실제 학생 효과 미측정",
+      "evidence_paths": [
+        "docs/planning/대사표현-레퍼런스와-적용안-2026-11-16.md",
+        "output/development/ui-renewal-2026-11-16/browser/results.json"
+      ]
+    },
+    {
+      "id": "DIALOGUE-WEBTOON-20261116",
+      "category": "ui_reference",
+      "title": "웹툰, iPad로 그려요",
+      "publisher": "Apple / 한경찰 인터뷰",
+      "urls": [
+        "https://apps.apple.com/kr/iphone/story/id1535745291"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "콘티·말풍선 및 대사 작업 절 텍스트",
+      "design_use": "화자·대사 순서·읽기 속도 제어, 계획서 참조",
+      "limitations": "앱/게임 실행 및 교육효과 검증 아님",
+      "application_status": "구현·메인 브라우저 검증 완료; 실제 학생 효과 미측정",
+      "evidence_paths": [
+        "docs/planning/대사표현-레퍼런스와-적용안-2026-11-16.md",
+        "output/development/ui-renewal-2026-11-16/browser/results.json"
+      ]
+    },
+    {
+      "id": "DIALOGUE-RENPY-20261116",
+      "category": "ui_reference",
+      "title": "Dialogue and Narration; Dialogue History",
+      "publisher": "Ren’Py",
+      "urls": [
+        "https://www.renpy.org/doc/html/dialogue.html"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "공식 문서의 대화창·화자 설명 및 history.html 소개 텍스트",
+      "design_use": "화자·대사 순서·읽기 속도 제어, 계획서 참조",
+      "limitations": "앱/게임 실행 및 교육효과 검증 아님",
+      "application_status": "구현·메인 브라우저 검증 완료; 실제 학생 효과 미측정",
+      "evidence_paths": [
+        "docs/planning/대사표현-레퍼런스와-적용안-2026-11-16.md",
+        "output/development/ui-renewal-2026-11-16/browser/results.json"
+      ]
+    },
+    {
+      "id": "DIALOGUE-PACE-20261116",
+      "category": "ui_reference",
+      "title": "Allow players to progress through text prompts at their own pace",
+      "publisher": "Game Accessibility Guidelines",
+      "urls": [
+        "https://gameaccessibilityguidelines.com/allow-players-to-progress-through-text-prompts-at-their-own-pace/"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "해당 지침 본문 전체",
+      "design_use": "화자·대사 순서·읽기 속도 제어, 계획서 참조",
+      "limitations": "앱/게임 실행 및 교육효과 검증 아님",
+      "application_status": "구현·메인 브라우저 검증 완료; 실제 학생 효과 미측정",
+      "evidence_paths": [
+        "docs/planning/대사표현-레퍼런스와-적용안-2026-11-16.md",
+        "output/development/ui-renewal-2026-11-16/browser/results.json"
+      ]
     }
   ],
   "archived_catalogs": [

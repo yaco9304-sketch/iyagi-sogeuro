@@ -220,3 +220,16 @@ dialog.solo-role-dialog::backdrop { background: #17171440; backdrop-filter: blur
 .solo-role-dialog .role-main-label { margin: 0 0 8px; text-align: center; font-size: calc(15px * var(--read-scale)); }
 .solo-role-dialog .role-alternatives > summary { position: static; width: auto; }
 .group-entry-page:has(.group-book-stage:not([data-large="true"])) [data-action="entry-host-recover"] { position: absolute; top: calc(100svh - 212px); left: 0; z-index: 4; font-size: calc(14px * var(--read-scale)); }
+
+.class-entry-page .book-copy { max-inline-size: 42rem; margin-inline: auto; }
+.class-entry-page .chapter-header h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.class-entry-page .class-entry-instruction { margin-block: 1rem 1.5rem; font-size: calc(1.1rem * var(--read-scale)); }
+.class-entry-page #class-code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: end; }
+.class-entry-page #class-code label { grid-column: 1 / -1; font-size: 1rem; }
+.class-entry-page #class-code input { min-inline-size: 0; inline-size: 100%; border: 2px solid #70877b; border-radius: 8px; background: #fffef9; padding: .7rem 1rem; font-size: calc(1.7rem * var(--read-scale)); letter-spacing: .22em; font-variant-numeric: tabular-nums; }
+.class-entry-page #class-code input::placeholder { color: #6b776f; opacity: .65; }
+.class-entry-page #class-code button { margin: 0; min-block-size: 64px; }
+.class-entry-page .class-entry-footer { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid #c8cec3; }
+.class-entry-teacher { margin-block-start: 1.5rem; font-size: 1rem; }
+.class-entry-teacher a { display: inline-flex; align-items: center; min-block-size: 44px; color: #52645b; }
+@media (max-width: 560px) { .class-entry-page #class-code { grid-template-columns: minmax(0, 1fr); } .class-entry-page #class-code button { inline-size: 100%; } }

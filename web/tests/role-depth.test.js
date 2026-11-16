@@ -96,12 +96,12 @@ test('the situation line is labelled as the production team’s note on the firs
   for (const w of roleDepthWorks) {
     const ui = new CharacterExperience(); ui.configure(w); const p = ui.passage();
     ui.sourcePage = 0; const first = ui.sourceText(p);
-    assert.match(first, /<p class="palace-source-lead"><small>이 대목의 상황 · 제작진 안내<\/small> /); assert(first.includes(p.context));
-    assert(!first.includes('palace-source-context')); assert.equal((first.match(/제작진 안내/g) || []).length, 1);
+    assert.match(first, /<p class="palace-source-lead"><small>이 대목의 상황 · 안내<\/small> /); assert(first.includes(p.context));
+    assert(!first.includes('palace-source-context')); assert.equal((first.match(/안내/g) || []).length, 1);
     // Translated lines stay outside the labelled note.
     assert(first.indexOf('palace-source-lead') < first.indexOf('data-original-kind'));
     ui.sourcePage = 1;
-    assert.match(ui.sourceText(p, { context: true }), /<p class="palace-source-context"><small>이 대목의 상황 · 제작진 안내<\/small> /);
-    assert(!ui.sourceText(p).includes('제작진 안내'));
+    assert.match(ui.sourceText(p, { context: true }), /<p class="palace-source-context"><small>이 대목의 상황 · 안내<\/small> /);
+    assert(!ui.sourceText(p).includes('안내'));
   }
 });

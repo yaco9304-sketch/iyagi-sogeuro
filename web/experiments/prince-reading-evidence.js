@@ -9,5 +9,5 @@ export function princeSourceQuotes(page) {
 export function princeEvidenceLine(mark) {
   if (!Number.isInteger(mark?.page) || !Number.isInteger(mark?.quote)) return null;
   const line = princeSourceQuotes(mark.page)[mark.quote];
-  return line ? { ...line, label: '원작 대사 · 제작진 한국어 옮김', title: reading.pages[mark.page].title } : null;
+  return line ? { ...line, label: '원작 대사 · 한국어 옮김', title: reading.pages[mark.page].title } : null;
 }

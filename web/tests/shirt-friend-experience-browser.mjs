@@ -47,7 +47,7 @@ try {
       assert((await page.locator('.palace-dialogue').innerText()).includes(done.state.last.text));
       const layout = [await geometry(page)]; if (!index) await page.screenshot({ path: `${out}/${width}-reply.png`, fullPage: true });
       await click(page, 'original'); assert((await page.locator('.palace-source-text').innerText()).includes('쾌활한 소년'));
-      assert((await page.locator('.palace-source-lead').innerText()).includes('제작진 안내'));
+      assert((await page.locator('.palace-source-lead').innerText()).includes('안내'));
       await click(page, 'next'); assert((await page.locator('.palace-source-text').innerText()).includes('웃음도 갑자기 사라졌다'));
       await click(page, 'next'); assert((await page.locator('.palace-source-text').innerText()).includes('그다음 날'));
       await click(page, 'next'); assert((await page.locator('.palace-source-text').innerText()).includes('훌쩍이는 소리'));

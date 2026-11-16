@@ -3,16 +3,52 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "dist",
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
   "functions": {
-    "api/index.js": { "maxDuration": 30, "excludeFiles": "dist/assets/**" }
+    "api/index.js": {
+      "maxDuration": 30,
+      "excludeFiles": "dist/assets/**"
+    }
   },
-  "crons": [{ "path": "/api/maintenance", "schedule": "0 18 * * *" }],
+  "crons": [
+    {
+      "path": "/api/maintenance",
+      "schedule": "0 18 * * *"
+    }
+  ],
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index?__iyagi_api_path=/api/:path*" }
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__iyagi_api_path=/api/:path*"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] },
-    { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/teacher.html",
+      "destination": "https://iyagi-sogeuro-teacher.vercel.app",
+      "permanent": false
+    }
   ]
 }

@@ -166,7 +166,7 @@ function render(){
  focusStage(speech);
 }
 function focusStage(el){el.tabIndex=-1;el.focus({preventScroll:true});(document.querySelector('.prince-page') || window).scrollTo(0,0);}
-function pageText(page){const article=node('article',null,'source');article.append(node('small','작품에서 · 제작진 '+page.kind),node('h2',page.title),node('p',page.text));return article;}
+function pageText(page){const article=node('article',null,'source');article.append(node('small','작품에서 · '+page.kind.replace(/제작진\s*/g,'')),node('h2',page.title),node('p',page.text));return article;}
 function entryPassage(page){
  const article=node('article',null,'source entry-passage');
  article.append(node('small',princeEntryReading.label),node('h2',page.title));
@@ -313,7 +313,7 @@ function showWriting(){
  const clear=control('짚은 말 지우기',()=>{if(changeUi({evidenceMark:null},false))updateEvidence();},'clear-evidence-mark');
  const updateEvidence=()=>{
   const ui=activeEntry(pending || store.snapshot()).ui,line=princeEvidenceLine(ui.evidenceMark);
-  selected.textContent=line?`${line.label} · ${line.title} · “${line.text}”`:ui.evidence!==null?`근거로 고른 대목: ${reading.pages[ui.evidence].title} · 제작진 ${reading.pages[ui.evidence].kind}`:'아직 짚은 말이 없어요. 표시하지 않고 말로 이야기해도 좋아요.';
+  selected.textContent=line?`${line.label} · ${line.title} · “${line.text}”`:ui.evidence!==null?`근거로 고른 대목: ${reading.pages[ui.evidence].title} · ${reading.pages[ui.evidence].kind}`:'아직 짚은 말이 없어요. 표시하지 않고 말로 이야기해도 좋아요.';
   clear.hidden=!line;check.checked=ui.evidence===entry.ui.page;
   for(const b of quoteControls)b.setAttribute('aria-pressed',String(line?.page===entry.ui.page && line?.quote===Number(b.dataset.quote)));
  };
@@ -345,11 +345,11 @@ function downloadRecords(bundle = pending || store.snapshot(), onlyId = null){
  const entries=onlyId?bundle.attempts.filter(e=>e.record.id===onlyId):bundle.attempts;
  const text=['행복한 왕자 · 세 밤 — 이 기기의 개인 기록', '작품에서 출발한 가상 체험입니다. 내가 쓴 말과 이야기에 전한 뜻을 구분해 읽어요.', ...entries.map((entry,index)=>{
   const lines=[`${index+1}번째 체험`,[...trace(entry).children].map(item=>item.textContent).join('\n')];
-  if(entry.ui.entryReading){const first=entry.ui.entryReading;lines.push(`체험 전 원작 대목: ${princeEntryReading.source} · 제작진 한국어 옮김`, `체험 전 생각: ${first.note || '글로 남기지 않음'}`);}
+  if(entry.ui.entryReading){const first=entry.ui.entryReading;lines.push(`체험 전 원작 대목: ${princeEntryReading.source} · 한국어 옮김`, `체험 전 생각: ${first.note || '글로 남기지 않음'}`);}
   if(entry.record.state.draft)lines.push('쓰던 말: '+entry.record.state.draft);
   if(entry.ui.evidence!==null){
    const page=reading.pages[entry.ui.evidence];
-   lines.push(`근거로 고른 대목: ${page.title} (제작진 ${page.kind})`,page.text);
+   lines.push(`근거로 고른 대목: ${page.title} (${page.kind.replace(/제작진\s*/g,'')})`,page.text);
   }
   const marked=princeEvidenceLine(entry.ui.evidenceMark);
   if(marked)lines.push(`${marked.label}에서 짚은 말: “${marked.text}”`);

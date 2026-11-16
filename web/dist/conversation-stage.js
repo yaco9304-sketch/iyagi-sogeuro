@@ -108,7 +108,11 @@ export function mountConversationStage(container, owner) {
   }
   const narration = element('section', 'conversation-narration'); narration.setAttribute('aria-label', '지금 내 앞의 상황');
   const mine = element('section', 'conversation-mine'); mine.setAttribute('aria-label', previousTurn?.kind === 'action' ? '내가 한 행동' : '내가 보낸 말');
-  if (own) mine.append(own);
+  if (own) {
+    const label = element('span', 'conversation-self-name', previousTurn?.kind === 'action' ? '내 행동' : `나 · ${role}`);
+    const speech = element('p', 'palace-spoken', previousTurn?.speech || own.querySelector('.palace-spoken')?.textContent || '');
+    mine.append(label, speech);
+  }
   const next = control('next', '계속 읽기 →');
   const previous = control('previous', '← 앞의 말');
   const navigation = element('nav', 'conversation-navigation');

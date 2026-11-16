@@ -25,20 +25,15 @@ try {
       const expected=soloRoleBriefing(work,role),facts=page.locator('[data-role-briefing]');
       assert(await facts.isVisible());
       for (const key of ['known','purpose','constraint']) assert((await facts.innerText()).includes(expected.frame[key]));
-      const more=page.locator('[data-action=role-context]');
-      await more.focus();await page.keyboard.press('Enter');
-      const detail=page.locator('#role-context');
+      const detail=page.locator('.role-briefing-inline');
       assert.equal(await detail.locator('[data-role-unknown]').innerText(),expected.frame.unknown);
       for(const line of expected.lines)assert((await detail.innerText()).includes(line));
-      await page.keyboard.press('Escape');
-      await detail.waitFor({state:'detached'});
-      assert.equal(await detail.count(),0);
-      assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'role-context');
+      assert.equal(await page.locator('[data-action=role-context]').count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       assert(await facts.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       if(width>=900 && role===paths.main)assert(await page.locator('[data-action=start-solo]').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight;}),'Primary start must fit the default landscape entry');
       if(role===paths.main)await page.screenshot({path:`${out}/${role}-${width}.png`,fullPage:true});
-      await page.locator('[data-action=start-solo]').click();
+      if(await page.locator('.short-experience').count()){await page.locator('.short-experience > summary').click();await page.locator('[data-action=start-scene]').click();}else await page.locator('[data-action=start-solo]').click();
       for(let i=0;i<16;i++) {
         if(await page.locator('.first-reading-stage, #stage[data-phase=entry_reading]').count())break;
         const next=page.locator('[data-conversation=next]:visible, [data-character=begin]:visible, [data-palace=opening-next]:visible').first();

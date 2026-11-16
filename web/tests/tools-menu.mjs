@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createServer } from '../server.js';
 
-const output = fileURLToPath(new URL('../../output/development/tools-menu-2026-11-12/proof/', import.meta.url));
+const output = process.env.IYAGI_QA_OUTPUT || fileURLToPath(new URL('../../output/development/ui-renewal-2026-11-16/tools/', import.meta.url));
 await mkdir(output, { recursive: true });
 const server = createServer();
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -24,11 +24,12 @@ try {
     await page.screenshot({ path: `${output}/menu-${width}.png` });
     for (const scale of [1, 2]) {
       await page.evaluate(scale => document.documentElement.style.setProperty('--read-scale', scale), scale);
-      for (const label of ['등장인물', '원작과 출처', '사건 기록', '내 메모', '사용 방법', '수업 도움']) {
-        const summary = dialog.locator('summary').filter({ hasText: new RegExp(`^${label}$`) });
+      for (const [panel,label] of [['reading','등장인물'], ['reading','원작과 출처'], ['activity','사건 기록'], ['help','사용 방법'], ['help','연결이 끊겼을 때'], ['help','내 글은 어디에 남나요?']]) {
+        await dialog.locator(`[data-tool-panel="${panel}"]`).click();
+        const summary = dialog.getByText(label, {exact:true});
         await summary.focus();
         await page.keyboard.press('Enter');
-        assert(await summary.evaluate(el => el.parentElement.open));
+        assert(await summary.evaluate(el => el.parentElement.open), `${width}/${scale}/${label} opens by keyboard`);
         const layout = await dialog.evaluate(el => {
           const box = el.getBoundingClientRect();
           const footer = el.querySelector('.tools-footer').getBoundingClientRect();

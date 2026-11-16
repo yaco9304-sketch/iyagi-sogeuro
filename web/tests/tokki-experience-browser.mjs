@@ -46,7 +46,7 @@ async function endAndRead(expected) {
   await page.locator('.palace-reference-tools > summary').click();
   await page.locator('.palace-source summary').click();
   const creditText = await page.locator('.palace-source').innerText();
-  for (const required of ['PDF 16', 'PDF 21', 'PDF 25', 'PDF 35', '제작진 현대어 풀이', '새로 만든 전개', 'GPT 내장']) assert(creditText.includes(required));
+  for (const required of ['PDF 16', 'PDF 21', 'PDF 25', 'PDF 35', '현대어 풀이', '새로 만든 전개', 'GPT 내장']) assert(creditText.includes(required));
   await page.locator('.palace-source summary').click();
   await page.locator('.palace-reference-tools > summary').click();
 }

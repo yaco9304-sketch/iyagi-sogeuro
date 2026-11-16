@@ -4,8 +4,8 @@ export const princeEntryReading = {
   source: 'Oscar Wilde, The Happy Prince · Project Gutenberg #902',
   url: 'https://www.gutenberg.org/files/902/902-h/902-h.htm',
   evidence: 'evidence/literature/phase37/happy-prince.txt',
-  label: '원작 대목 · 제작진 한국어 옮김',
-  omissions: '제비가 도시에 도착하기 전 이야기는 앞에 더 있어요. 두 번째와 세 번째 대목 사이에서는 제비가 동상의 재료를 혼잣말로 생각하는 부분을 생략했어요. 대목 제목은 제작진이 붙였어요.',
+  label: '원작 대목 · 한국어 옮김',
+  omissions: '제비가 도시에 도착하기 전 이야기는 앞에 더 있어요. 두 번째와 세 번째 대목 사이에서는 제비가 동상의 재료를 혼잣말로 생각하는 부분을 생략했어요. 대목 제목은 읽기 쉽게 붙였어요.',
   question: '왕자는 궁전에 있을 때와 지금, 무엇을 다르게 보고 있나요? 글에서 찾은 말을 함께 남겨도 좋아요.',
   pages: [
     { title: '행복한 왕자의 눈물', lines: [565,578], paragraphs: [

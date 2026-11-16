@@ -1,3 +1,4 @@
+import { editorialData, editorialText } from './editorial-copy.js';
 import { playEffect } from './sound-effects.js';
 import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot,mountFirstReading} from './first-reading.js';
 import { markedConversationLine, displayReadingText, rabbitReadingQuestion, thoughtChanges } from './reading-support.js';
@@ -46,7 +47,7 @@ export function replayTokkiAttempt(attempt) {
 
 export class TokkiExperience {
   constructor(store) { this.store = store; this.reset(); }
-  get originalPages() { return readingEditions.get(this.script).originalPages; }
+  get originalPages() { return editorialData(readingEditions.get(this.script).originalPages); }
   reset() {
     this.script = tokkiScript;
     this.firstReading = newFirstReading(this.firstReadingConfig());
@@ -155,7 +156,7 @@ export class TokkiExperience {
     return `<p class="palace-spoken">${escape(label || (item.authored ? '내가 쓴 말' : '나'))}: ${escape(item.speech)}</p>${item.authored ? `<p class="palace-meaning">이야기에 전한 뜻: ${escape(item.gist)}</p>` : ''}`;
   }
   originLabel(origin) { return origin?.kind === 'adapted' ? '원작을 바꾼 대사' : '새로 만든 대사'; }
-  originNote(origin) { return origin ? `<details class="character-origin"><summary>이 대답의 바탕</summary><p>${this.originLabel(origin)}</p><p>${escape(origin.note)}</p><p>${escape(origin.location || origin.scene)}</p></details>` : ''; }
+  originNote(origin) { return origin ? `<details class="character-origin"><summary>이 대답의 바탕</summary><p>${this.originLabel(origin)}</p><p>${escape(editorialText(origin.note))}</p><p>${escape(editorialText(origin.location || origin.scene))}</p></details>` : ''; }
   draftKey() { return `${this.attempt.state.place}:${this.attempt.state.revision}`; }
   hasOwnDraft() { return Boolean(this.draftEdits[this.draftKey()]); }
   chooseMeaning(id) {
@@ -238,7 +239,7 @@ export class TokkiExperience {
     return `<div class="palace-dialogue" role="status" data-new-reaction="${newReaction}">${beforeText.trim() ? `<p class="palace-observation"><span class="palace-line-label">${scene.beforeLabel}</span>${escape(beforeText)}</p>` : ''}${quote ? `<div class="palace-utterance" data-speaker="${scene.speaker}"><span class="palace-speaker">${names[scene.speaker]}</span><p>${escape(quote)}</p></div>` : ''}${after.trim() ? `<p class="palace-observation"><span class="palace-line-label">${scene.afterLabel}</span>${escape(after)}</p>` : ''}</div>`;
   }
   sources() {
-    return `<details class="palace-source"><summary>글과 그림 출처</summary><h2>원작과 현대어</h2><p>『${escape(provenance.title)}』, ${escape(provenance.edition)}. 원작 대사는 제작진이 현대어로 옮겼고, 앞뒤 줄거리는 요약했어요.</p><ul><li>작품 속 상황: ${escape(opening.location)}</li>${this.originalPages.map(p => `<li>${escape(p.title)}: ${escape(p.location)}${p.passage ? ` / 대사 PDF ${p.passage.scanPage}쪽, 제작진 현대어 풀이` : ' / 직접 인용이 아닌 요약'}</li>`).join('')}</ul><p>여기서 읽은 부분은 용궁을 벗어난 사건이에요. 작품에는 그 뒤의 이야기도 이어져요.</p><a href="${escape(provenance.url)}" target="_blank" rel="noopener noreferrer">원전 소장본 스캔 보기</a><h2>내가 바꾼 장면</h2><p>병풍 밖 대화, 다른 약을 찾는 길, 앞말의 충돌을 짚는 반응은 새로 만든 전개예요. 용왕이 증거를 묻고 육지로 보내는 대답은 원작에서 가져와 바꾸었어요. 각 대답의 바탕에서 구별할 수 있어요. 직접 쓴 말은 내가 만든 말이며, 이야기는 함께 고른 뜻에 따라 이어져요.</p><h2>삽화</h2><p>그림은 작품을 바탕으로 제작한 삽화이며 원전 그림이 아니에요. 원작 읽기의 용궁 그림은 Kling으로, 육지와 이동 장면은 GPT 내장 이미지 생성 도구로 제작했어요. 자라의 출발 그림은 AGY의 아르곤에게 제작을 맡겼고, 실제 이미지 생성 도구는 별도 이력에 기록했어요. 복습영상은 Kling으로 제작했어요. 체험의 병풍과 용궁 배경, 눈앞의 자라와 용왕은 GPT 내장 이미지 생성 도구로 새로 그렸어요. 인물이 된 내 눈높이에서 보는 가상 장면이에요. 도구 이름은 첫 화면의 ‘저작권 및 출처’에서 볼 수 있어요.</p></details>`;
+    return `<details class="palace-source"><summary>글과 그림 출처</summary><h2>원작과 현대어</h2><p>『${escape(provenance.title)}』, ${escape(provenance.edition)}. 원작 대사는 현대어로 옮겼고, 앞뒤 줄거리는 요약했어요.</p><ul><li>작품 속 상황: ${escape(opening.location)}</li>${this.originalPages.map(p => `<li>${escape(p.title)}: ${escape(p.location)}${p.passage ? ` / 대사 PDF ${p.passage.scanPage}쪽, 현대어 풀이` : ' / 직접 인용이 아닌 요약'}</li>`).join('')}</ul><p>여기서 읽은 부분은 용궁을 벗어난 사건이에요. 작품에는 그 뒤의 이야기도 이어져요.</p><a href="${escape(provenance.url)}" target="_blank" rel="noopener noreferrer">원전 소장본 스캔 보기</a><h2>내가 바꾼 장면</h2><p>병풍 밖 대화, 다른 약을 찾는 길, 앞말의 충돌을 짚는 반응은 새로 만든 전개예요. 용왕이 증거를 묻고 육지로 보내는 대답은 원작에서 가져와 바꾸었어요. 각 대답의 바탕에서 구별할 수 있어요. 직접 쓴 말은 내가 만든 말이며, 이야기는 함께 고른 뜻에 따라 이어져요.</p><h2>삽화</h2><p>그림은 작품을 바탕으로 제작한 삽화이며 원전 그림이 아니에요. 원작 읽기의 용궁 그림은 Kling으로, 육지와 이동 장면은 GPT 내장 이미지 생성 도구로 제작했어요. 자라의 출발 그림은 AGY의 아르곤에게 제작을 맡겼고, 실제 이미지 생성 도구는 별도 이력에 기록했어요. 복습영상은 Kling으로 제작했어요. 체험의 병풍과 용궁 배경, 눈앞의 자라와 용왕은 GPT 내장 이미지 생성 도구로 새로 그렸어요. 인물이 된 내 눈높이에서 보는 가상 장면이에요. 도구 이름은 첫 화면의 ‘저작권 및 출처’에서 볼 수 있어요.</p></details>`;
   }
   comparison() {
     const own = comparisonFor(this.attempt, this.topic);

@@ -167,7 +167,7 @@ export function teacherWritingText(store, code, token) {
  const rooms = new Map(c.groups.map(roomCode => [roomCode, store.rooms[roomCode]]).filter(([, room]) => room).map(([, room]) => [room.group, room]));
  const lines = [`${episode.title} · ${work.roleName} · 학생이 제출한 글`, `수업 코드 ${c.code} · 내려받은 때 ${when(store.clock())} · 서버 보관 종료 ${when(c.retentionUntil)}`,
   '이 문서는 학생이 직접 제출한 글을 읽기 위한 자료예요. 점수나 문학 성취 판정이 아니에요.',
-  `대목 글은 서버의 작품 판본(${definition.digest.split('#')[0]}) 자료에서 가져왔고, 원작 옮김인지 제작진 요약인지 대목마다 표시했어요. 출처: ${episode.source?.title || episode.title}${episode.source?.edition ? ` · ${episode.source.edition}` : ''}`,
+  `대목 글은 서버의 작품 판본(${definition.digest.split('#')[0]}) 자료에서 가져왔고, 원작 옮김인지 원작 요약인지 대목마다 표시했어요. 출처: ${episode.source?.title || episode.title}${episode.source?.edition ? ` · ${episode.source.edition}` : ''}`,
   '‘들은 대답’은 학생이 고른 뜻에 따라 프로그램이 정한 반응이에요. 학생이 쓴 문장을 해석해 바꾼 반응이 아니에요.'];
  const groups = groupParticipation(store, c);
  if (groups) {

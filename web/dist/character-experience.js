@@ -1,3 +1,4 @@
+import { editorialData, editorialText } from './editorial-copy.js';
 import { playEffect } from './sound-effects.js';
 import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot,mountFirstReading} from './first-reading.js';
 import { comparisonView, bindComparison, reflectionSelection, returnToReflection } from './comparison-view.js';
@@ -13,7 +14,7 @@ import { characterRetrySituation, retryContextMarkup, retryNextMarkup, retryScop
 import { chooseMarkup, doneMarkup, saveStatusMarkup, syncSaveStatus, downloadRecordText } from './experience-records.js';
 import { sourceRelationLabels } from './gildong-reading.js';
 import { branchBasisMarkup } from './branch-basis.js';
-const contextLabel = '이 대목의 상황 · 제작진 안내';
+const contextLabel = '이 대목의 상황 · 안내';
 // Only this excerpt's location names a gap in the middle of what it prints; the range itself stays in the sources.
 const excerptGap = passage => passage.passage === 'prince-useful' && passage.location?.includes('생략');
 
@@ -110,7 +111,7 @@ export class CharacterExperience {
   passage(index = this.topic) {
     const reading = this.work.readings[index];
     const p = getEpisode(this.work.episode).passages.find(p => p.id === reading.passage);
-    return { ...p, ...reading, title: reading.title || p?.title, context: reading.context || p?.context, time: reading.time };
+    return editorialData({ ...p, ...reading, title: reading.title || p?.title, context: reading.context || p?.context, time: reading.time });
   }
   // The situation line is the production team's explanation, not the translated text, so it is labelled as such
   // wherever it appears: leading the first page, or once on a later page the comparison opens on.
@@ -123,7 +124,7 @@ export class CharacterExperience {
     const text = paragraphs ? paragraphs.map((p, block) => p.kind === 'speech' ? `<blockquote data-original-kind="speech" data-source-block="${block}"><span class="palace-speaker">${escape(p.speaker)}</span>“${escape(p.text)}”</blockquote>` : p.kind === 'omission' ? `<p data-original-kind="omission" class="palace-write-note">${escape(p.text)}</p>` : `<p data-original-kind="narration" ${p.kind === 'narration' ? `data-source-block="${block}"` : ''}>${escape(p.text)}</p>`).join('') : `<blockquote>${escape(passage.reading)}</blockquote>`;
     const vocabText = paragraphs ? `${!this.sourcePage || context ? `${passage.context} ` : ''}${paragraphs.map(p => p.text).join(' ')}` : passage.reading;
     const vocab = passageVocabulary(vocabText).map(({ word, meaning }) => `<p class="palace-word-help palace-write-note" data-vocabulary-note="${escape(word)}">낱말 풀이 · <strong>${escape(word)}</strong>: ${escape(meaning)}</p>`).join('');
-    return `<div class="palace-source-text" ${paragraphs ? `data-source-page="${this.sourcePage + 1}" data-source-pages="${passage.pages.length}"` : ''}><p class="palace-kicker">${escape(passage.time)}${paragraphs ? ` · ${this.sourcePage + 1} / ${passage.pages.length}쪽` : ''}</p>${!paragraphs || !this.sourcePage ? note('palace-source-lead') : context ? note('palace-source-context') : ''}${text}${excerptGap(passage) ? '<p class="palace-write-note" data-source-note="excerpt">제작진 안내 · 중간의 일부 내용은 생략했어요.</p>' : ''}${vocab}</div>`;
+    return `<div class="palace-source-text" ${paragraphs ? `data-source-page="${this.sourcePage + 1}" data-source-pages="${passage.pages.length}"` : ''}><p class="palace-kicker">${escape(passage.time)}${paragraphs ? ` · ${this.sourcePage + 1} / ${passage.pages.length}쪽` : ''}</p>${!paragraphs || !this.sourcePage ? note('palace-source-lead') : context ? note('palace-source-context') : ''}${text}${excerptGap(passage) ? '<p class="palace-write-note" data-source-note="excerpt">안내 · 중간의 일부 내용은 생략했어요.</p>' : ''}${vocab}</div>`;
   }
   comparePage() {
     const passage = this.passage(), moment = characterMoment(this.work, this.attempt, passage.id);
@@ -141,7 +142,7 @@ export class CharacterExperience {
   spoken(item) {
     return `<p class="palace-spoken">${item.kind === 'action' ? '내가 한 행동' : item.authored ? '내가 쓴 말' : '나'}: ${escape(item.speech)}</p>${item.authored ? `<p class="palace-meaning">이야기에 전한 뜻: ${escape(item.gist)}</p>` : ''}`;
   }
-  originNote(origin) { return origin ? `<details class="character-origin"><summary>이 대답의 바탕</summary><p>${escape(sourceRelationLabels[origin.kind])}</p>${origin.note ? `<p>${escape(origin.note)}</p>` : ''}${origin.scene ? `<p>${escape(origin.scene)}</p>` : ''}</details>` : ''; }
+  originNote(origin) { return origin ? `<details class="character-origin"><summary>이 대답의 바탕</summary><p>${escape(sourceRelationLabels[origin.kind])}</p>${origin.note ? `<p>${escape(editorialText(origin.note))}</p>` : ''}${origin.scene ? `<p>${escape(editorialText(origin.scene))}</p>` : ''}</details>` : ''; }
   reaction(item) { return `<p class="character-reaction"><span class="palace-speaker">${escape(this.work.speakers[item.speaker])}</span>${escape(item.response)}</p>${this.originNote(item.origin)}`; }
   image(art, moment) {
     art = roleSceneArt(this.work, art, moment);
@@ -163,8 +164,8 @@ export class CharacterExperience {
   sources() {
     const episode = getEpisode(this.work.episode), source = episode.source;
     const heard = this.heardItems(), adapted = heard.some(item => item.origin?.kind === 'adapted'), mother = heard.some(item => item.speaker === 'mother');
-    const origins = this.work.textOrigins ? `<p>${this.work.sourceExplanation ? escape(this.work.sourceExplanation) : `처음 두 문장과 첫 질문은 원작의 상황을 바탕으로 바꾸었어요. ${adapted ? '내가 들은 대답 가운데 아래에 표시한 것도 원작을 바탕으로 바꾸었어요. 나머지 대답은' : '내가 들은 대답은 모두'} 체험을 위해 새로 만들었어요. 장면 안내와 마무리도 체험을 위해 쓴 글이에요.${mother ? ' 같은 밤 어머니와 나눈 대화는 원작에 없는 장면이에요.' : ''}`}</p><ul>${[this.work.nodes[this.work.start].line, ...heard].filter(item => item?.origin).map(item => `<li>${escape(item.text || item.response)} · ${escape(sourceRelationLabels[item.origin.kind])}${item.origin.scene ? ` · ${escape(item.origin.scene)}` : ''}</li>`).join('')}</ul>` : '<p>선택한 말과 상대의 대답은 체험을 위해 새로 만든 전개예요.</p>';
-    return `<details class="palace-source"><summary>글과 그림 출처</summary><h2>원작과 현대어</h2><p>${escape(source.title)} · ${escape(source.edition)}</p><p>${escape(this.work.sourceNote || source.rightsNote)}</p><ul>${this.work.readings.map((_, i) => `<li>${escape(this.passage(i).title)} · ${escape(this.passage(i).location)} · ${escape(this.passage(i).readingLabel)}</li>`).join('')}</ul><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">기준 원작 보기</a><h2>내가 바꾼 장면</h2>${origins}${branchBasisMarkup(this.work, this.attempt)}<p>내가 직접 쓴 문장도 이야기에 고른 뜻에 따라 이어져요.</p><p>삽화는 원작을 바탕으로 제작한 그림이며 원전 그림이 아니에요. 제작 도구와 이력은 첫 화면의 저작권 및 출처에서 볼 수 있어요.</p></details>`;
+    const origins = this.work.textOrigins ? `<p>${this.work.sourceExplanation ? escape(editorialText(this.work.sourceExplanation)) : `처음 두 문장과 첫 질문은 원작의 상황을 바탕으로 바꾸었어요. ${adapted ? '내가 들은 대답 가운데 아래에 표시한 것도 원작을 바탕으로 바꾸었어요. 나머지 대답은' : '내가 들은 대답은 모두'} 체험을 위해 새로 만들었어요. 장면 안내와 마무리도 체험을 위해 쓴 글이에요.${mother ? ' 같은 밤 어머니와 나눈 대화는 원작에 없는 장면이에요.' : ''}`}</p><ul>${[this.work.nodes[this.work.start].line, ...heard].filter(item => item?.origin).map(item => `<li>${escape(item.text || item.response)} · ${escape(sourceRelationLabels[item.origin.kind])}${item.origin.scene ? ` · ${escape(editorialText(item.origin.scene))}` : ''}</li>`).join('')}</ul>` : '<p>선택한 말과 상대의 대답은 체험을 위해 새로 만든 전개예요.</p>';
+    return `<details class="palace-source"><summary>글과 그림 출처</summary><h2>원작과 현대어</h2><p>${escape(source.title)} · ${escape(source.edition)}</p><p>${escape(editorialText(this.work.sourceNote || source.rightsNote))}</p><ul>${this.work.readings.map((_, i) => `<li>${escape(this.passage(i).title)} · ${escape(this.passage(i).location)} · ${escape(this.passage(i).readingLabel)}</li>`).join('')}</ul><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">기준 원작 보기</a><h2>내가 바꾼 장면</h2>${origins}${branchBasisMarkup(this.work, this.attempt)}<p>내가 직접 쓴 문장도 이야기에 고른 뜻에 따라 이어져요.</p><p>삽화는 원작을 바탕으로 제작한 그림이며 원전 그림이 아니에요. 제작 도구와 이력은 첫 화면의 저작권 및 출처에서 볼 수 있어요.</p></details>`;
   }
   comparison(friends = '') {
     const p = this.passage(), moment = characterMoment(this.work, this.attempt, p.id);

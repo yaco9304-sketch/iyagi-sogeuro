@@ -55,7 +55,7 @@ try{
    const downloadEvent=p.waitForEvent('download');await p.locator('[data-action=download-records]').click();
    const download=await downloadEvent,text=await readFile(await download.path(),'utf8');
    assert.match(text,/제비야, 내 눈의 보석을 전해 줄래/);assert.match(text,/부탁을 거두었을 때 제비의 말이 다르게 들렸다/);assert.match(text,/이야기에 전한 뜻/);
-   assert.match(text,/근거로 고른 대목: .+\(제작진 요약\+대사 현대어 옮김\)/);
+   assert.match(text,/근거로 고른 대목: .+\(요약\+대사 현대어 옮김\)/);
    await p.locator('a[href="../index.html#records"]').click();
    assert(!await p.getByText('아직 기록이 없어요.',{exact:true}).count());await p.locator('a[href*="prince-three-nights/index.html#records"]').click();
    await p.locator('#records-dialog[open]').waitFor();await p.locator('[data-action=record-0]').click();assert.match(await p.locator('.result').innerText(),/부탁을 거두었을 때/);
