@@ -1,6 +1,62 @@
-import {chromium} from 'playwright-core';import assert from 'node:assert/strict';import {mkdir,writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';import {openSoloBook} from './book-selection-journey.mjs';import {episodes} from '../dist/episode-registry.js';import {characterWorks,characterWorkFor} from '../dist/character-experience-data.js';
-const out=process.env.IYAGI_QA_OUTPUT;await mkdir(out,{recursive:true});const base=(process.env.IYAGI_USB_INDEX?pathToFileURL(process.env.IYAGI_USB_INDEX).href:new URL('../build/usb/index.html',import.meta.url).href);const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});const p=await browser.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'});const errors=[],checks=[],network=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});
-try{await p.goto(base);await p.locator('[data-mode="solo"]').click();for(const e of episodes){await p.goto(base+'#solo');await openSoloBook(p,e.id);await p.locator('[name="role"]').first().check();await p.locator('[data-action="start-solo"]').click();if(e.id==='palace-draft-v4'){await p.locator('[data-palace="opening-next"]').click();await p.locator('[name="palace-action"]').first().check();await p.locator('[data-palace="commit"]').click();}else{await p.locator('[data-character="begin"]').click();await p.locator('[name="character-action"]').first().check();await p.locator('[data-character="commit"]').click();}const img=p.locator('.palace-stage img').first();await img.evaluate(i=>i.decode());checks.push({episode:e.id,localFile:true,actualAction:true,imageLoaded:true});}
-const extraWorks=episodes.flatMap(e=>e.roles.map(r=>characterWorkFor(e.id,r.id)).filter(w=>w&&!characterWorks.includes(w)));
-for(const w of extraWorks){await p.goto(base+'#solo');await openSoloBook(p,w.episode);await p.locator(`[name=role][value=${w.role}]`).check();await p.locator('[data-action=start-solo]').click();await p.locator('[data-character=begin]').click();await p.locator('[name=character-action]').first().check();await p.locator('[data-character=commit]').click();await p.locator('.palace-stage img').first().evaluate(i=>i.decode());checks.push({role:w.role,newRoleLocalFile:true,actualAction:true,imageLoaded:true});}await p.goto(base+'#reading-preview');await p.locator('[data-reader="next"]').click();assert(await p.locator('[data-reader-position]').count());checks.push({embeddedReader:true});for(const route of ['#group','#class']){await p.goto(base+route);assert((await p.locator('#experience').innerText()).includes('서버 실행이 필요'));checks.push({route,serverNeededGuard:true});}await p.locator('a[href="#solo"]').click();await p.locator('.solo-book-stage').waitFor();assert.deepEqual(errors,[]);assert.deepEqual(network,[]);console.log('USB file: five works, current extra dialogue roles, local images, embedded reader, class/group guards: pass');
-}catch(error){process.exitCode=1;console.error(error);await p.screenshot({path:out+'/failure.png',fullPage:true});checks.push({error:error.stack});}finally{await writeFile(out+'/evidence.json',JSON.stringify({checks,errors,network},null,2));await browser.close();}
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { openSoloBook, selectSoloRole } from './book-selection-journey.mjs';
+import { episodes } from '../dist/episode-registry.js';
+import { rolePaths } from '../dist/role-paths.js';
+
+const out = process.env.IYAGI_QA_OUTPUT; assert(out); await mkdir(out, { recursive: true });
+const base = process.env.IYAGI_USB_INDEX ? pathToFileURL(process.env.IYAGI_USB_INDEX).href : new URL('../build/usb/index.html', import.meta.url).href;
+const browser = await chromium.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+const p = await browser.newPage({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' });
+const errors = [], checks = [], network = [];
+p.on('pageerror', error => errors.push(error.message));
+p.on('request', request => { if (/^https?:/.test(request.url())) network.push(request.url()); });
+async function readEntry() {
+  while (await p.locator('[data-first-reading=next]').count()) await p.locator('[data-first-reading=next]').click();
+  if (await p.locator('[data-first-reading=start]').count()) await p.locator('[data-first-reading=start]').click();
+  for (let n = 0; n < 15 && await p.locator('[data-conversation=next]:visible').count(); n++) await p.locator('[data-conversation=next]').click();
+}
+try {
+  for (const episode of episodes) for (const role of episode.roles) {
+    await p.goto(base + '#solo'); await openSoloBook(p, episode.id);
+    if (rolePaths[episode.id].reading.includes(role.id)) {
+      await selectSoloRole(p, rolePaths[episode.id].main);
+      await p.locator(`[data-action=perspective-reading][data-role="${role.id}"]`).click();
+      await p.locator('.perspective-reader:modal').waitFor(); assert((await p.locator('.perspective-reader:modal').innerText()).length > 50);
+      checks.push({ episode: episode.id, role: role.id, localFile: true, originalPerspectiveReading: true });
+      await p.locator('[data-perspective=close]').click(); continue;
+    }
+    await selectSoloRole(p, role.id);
+    const start = p.locator('[data-action=start-solo]'); await start.click();
+    await p.waitForFunction(() => location.pathname.endsWith('/ensemble.html') || location.hash.startsWith('#character-experience:') || location.hash === '#tokki-experience');
+    if (new URL(p.url()).pathname.endsWith('/ensemble.html')) {
+      await p.locator('[data-first-reading=next],[data-first-reading=start],#stage-title').first().waitFor(); await readEntry();
+      for (let n = 0; n < 8 && !await p.locator('#act').count(); n++) {
+        if (await p.locator('[data-do=confirm-role]').count()) await p.locator('[data-do=confirm-role]').click();
+        else await p.locator('[data-do=npc]').click();
+      }
+      await p.locator('[name=action]').first().check(); await p.locator('#act .primary').click();
+      await p.locator('.scene-figure img, .portrait img').first().evaluate(image => image.decode());
+      const text = await p.locator('#ensemble').innerText(); assert(text.length > 50);
+      await p.reload(); await p.locator('#stage-title').waitFor(); assert.equal(await p.locator('#ensemble').innerText(), text);
+      checks.push({ episode: episode.id, role: role.id, localFile: true, connectedExperience: true, actualAction: true, imageLoaded: true, reload: true });
+    } else {
+      await p.locator('[data-first-reading=next],[data-first-reading=start],[data-character=begin],[data-conversation=next]').first().waitFor();
+      await readEntry(); if (await p.locator('[data-character=begin]').count()) await p.locator('[data-character=begin]').click(); await readEntry();
+      await p.locator('[name=character-action]:visible').first().check(); await p.locator('[data-character=commit]').click();
+      await p.locator('.palace-stage img').first().evaluate(image => image.decode());
+      checks.push({ episode: episode.id, role: role.id, localFile: true, legacyExperience: true, actualAction: true, imageLoaded: true });
+    }
+  }
+  await p.goto(base + '#reading-preview'); await p.locator('[data-reader=next]').click(); assert(await p.locator('[data-reader-position]').count()); checks.push({ embeddedReader: true });
+  for (const route of ['#group', '#class']) { await p.goto(base + route); assert((await p.locator('#experience').innerText()).includes('서버 실행이 필요')); checks.push({ route, serverNeededGuard: true }); }
+  for (const name of ['ensemble.html?class=123456', 'ensemble.html?teacher=1', 'teacher.html']) {
+    await p.goto(new URL(name, base).href); await p.getByRole('heading', { name: /서버 실행이 필요/ }).waitFor(); checks.push({ route: name, serverNeededGuard: true });
+  }
+  assert.deepEqual(errors, []); assert.deepEqual(network, []);
+  console.log(JSON.stringify({ passed: true, roles: 20, connectedRoles: checks.filter(c => c.connectedExperience).length, legacyRoles: checks.filter(c => c.legacyExperience).length, readingRoles: checks.filter(c => c.originalPerspectiveReading).length, embeddedReader: true, serverGuards: 5, externalRequests: 0 }));
+} catch (error) {
+  process.exitCode = 1; console.error(error); await p.screenshot({ path: out + '/failure.png', fullPage: true }); checks.push({ error: error.stack });
+} finally { await writeFile(out + '/evidence.json', JSON.stringify({ checks, errors, network }, null, 2)); await browser.close(); }

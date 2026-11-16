@@ -1,7 +1,6 @@
 import { ensembleArt } from './ensemble-art.js';
 import { mountExperienceSettings } from './experience-settings.js';
 import { prepareConnectedReading, firstReadingView, mountFirstReading } from './ensemble-entry-reading.js';
-import { mountTeacherWorkspace } from './teacher-workspace.js';
 import { editorialText } from './editorial-copy.js';
 import { ensembleVersion, ensembleWritingVersion, ensembleWorks, ensembleWork, isEnsemble } from './ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleChoices, validEnsembleWorld } from './ensemble-engine.js';
@@ -14,7 +13,12 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const params=new URLSearchParams(location.search), teacherMode=params.has('teacher') || document.body.hasAttribute('data-teacher'), soloId=params.get('solo');
 if (teacherMode) {
  document.body.classList.add('teacher-dashboard');
- mountTeacherWorkspace(root,{errorElement:error,studentBase:document.body.dataset.studentBase||''}).start();
+ import('./react/teacher-workspace.js').then(({mountTeacherWorkspace})=>{
+  const workspace=mountTeacherWorkspace(root,{errorElement:error,studentBase:document.body.dataset.studentBase||''});
+  workspace.start();
+  window.addEventListener('pagehide',()=>workspace.stop());
+  window.addEventListener('pageshow',()=>workspace.start());
+ }).catch(()=>{error.textContent='교사 공간을 불러오지 못했어요. 새로고침해 주세요.';});
 } else {
 const portraits={'토끼':'rabbit.jpg','자라':'turtle.jpg','길동':'gildong.jpg','아버지':'father-scholar-v2.webp','어머니':'mother.jpg','왕자':'prince-statue-v1.webp','제비':'prince-swallow-v1.webp','창남':'shirt-changnam-v1.webp','선생님':'shirt-teacher-v1.webp','신하':'emperor-minister-v2.webp','임금':'emperor-king-v1.webp'};
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};

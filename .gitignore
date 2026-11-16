@@ -19,6 +19,8 @@ node_modules/
 /.playwright-mcp/
 /web/.openai/
 /web/build/
+/web/dist/react/
+/web/build-ui-meta.json
 
 # Large local research/capture archives. Selected reference records and test
 # fixtures are explicitly tracked; adding a new archive file requires review.

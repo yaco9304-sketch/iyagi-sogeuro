@@ -14,7 +14,7 @@ try{
  for(const [width,height] of [[1366,768],[1024,768],[768,1024],[846,1530],[390,844],[320,568]]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/');
   const url=page.url(),entry=page.getByRole('button',{name:'교사 공간',exact:true});await entry.click();const panel=page.locator('#teacher-dialog');
-  assert(await panel.evaluate(e=>e.matches(':modal')));await frameFits(panel,width,height);
+  assert(await panel.evaluate(e=>e.matches(':modal')));await panel.locator('.teacher-view').waitFor();await frameFits(panel,width,height);
   assert.equal(await panel.locator('.teacher-task').count(),3);assert.equal(await panel.locator('#create,#recover-teacher,.teacher-group,#teacher-writing').count(),0,'home contains choices only');
   assert.equal(await panel.locator('.teacher-view').count(),1);assert(/^rgba\(.+, 0\./.test(await panel.evaluate(e=>getComputedStyle(e,'::backdrop').backgroundColor)));
   await page.screenshot({path:`${out}/home-${width}.png`});

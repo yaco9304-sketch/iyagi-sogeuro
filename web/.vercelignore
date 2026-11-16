@@ -8,4 +8,9 @@
 !server.js
 !package.json
 !package-lock.json
+!src
+!src/**
+!tsconfig.json
+!tools
+!tools/build-ui.mjs
 !vercel.json

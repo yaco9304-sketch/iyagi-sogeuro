@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 const web = fileURLToPath(new URL('..', import.meta.url));
 const source = resolve(web, 'dist'), output = resolve(web, 'build/teacher-dashboard');
 const student = 'https://iyagi-sogeuro.vercel.app/';
+await import('./build-ui.mjs');
 // A disposable build directory; source, evidence and deployment credentials live elsewhere.
 await mkdir(output, {recursive:true});
 for (const entry of await readdir(output)) if(entry!=='.vercel') await rm(resolve(output,entry),{recursive:true,force:true});

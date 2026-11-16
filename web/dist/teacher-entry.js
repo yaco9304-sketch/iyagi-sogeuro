@@ -1,4 +1,4 @@
-import { mountTeacherWorkspace } from './teacher-workspace.js';
+import { mountTeacherWorkspace } from './react/teacher-workspace.js';
 
 const workspace = mountTeacherWorkspace(document.querySelector('#ensemble'), {
   errorElement: document.querySelector('#error'), studentBase: document.body.dataset.studentBase || '',
