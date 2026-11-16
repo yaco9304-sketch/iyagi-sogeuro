@@ -24,4 +24,4 @@ IYAGI_QA_OUTPUT=output/development/story-prose-expansion-2026-11-16/browser node
 IYAGI_QA_OUTPUT=output/development/story-prose-expansion-2026-11-16/edition-browser node web/tests/ensemble-edition-browser.mjs
 ```
 
-배포 결과는 `deployment.json`에 기록한다. 새 혼자 체험·교사 수업의 기본값은 ensemble-v2, 기존 방과 저장 시도는 ensemble-v1을 유지한다. 기존 혼자 체험에는 “확장판으로 새로 시작”이 있으며 기존 시도를 보관한 뒤 시작한다.
+[프로덕션 배포와 Ready 확인](deployment.json): 메인 `https://iyagi-sogeuro.vercel.app` 및 기존 교사 주소를 갱신했다. 구현 `f87cdb8`·근거/검증 `77559fb`를 나누어 커밋하고 main에 푸시했다. 새 혼자 체험·교사 수업의 기본값은 ensemble-v2, 기존 방과 저장 시도는 ensemble-v1을 유지한다. 기존 혼자 체험에는 “확장판으로 새로 시작”이 있으며 기존 시도를 보관한 뒤 시작한다.

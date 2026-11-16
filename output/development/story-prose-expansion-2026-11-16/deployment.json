@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-16",
+  "source_commit": "77559fb",
+  "implementation_commit": "f87cdb8",
+  "method": "authenticated Vercel CLI production deploy; existing project scope; inspected through CLI; no HTTP fetch of deployed app",
+  "deployments": [
+    {
+      "id": "dpl_3YrMugAqjQp1wsc6PPFmUQsEJ1gM",
+      "name": "iyagi-sogeuro",
+      "url": "iyagi-sogeuro-pqfyz35c6-yaco9304-1355s-projects.vercel.app",
+      "target": "production",
+      "readyState": "READY",
+      "aliases": [
+        "iyagi-sogeuro.vercel.app",
+        "iyagi-sogeuro-yaco9304-1355s-projects.vercel.app"
+      ]
+    },
+    {
+      "id": "dpl_FMuWdTVvgchZrmJDZzYqTL8BRM54",
+      "name": "iyagi-sogeuro-teacher",
+      "url": "iyagi-sogeuro-teacher-mzdrjq9us-yaco9304-1355s-projects.vercel.app",
+      "target": "production",
+      "readyState": "READY",
+      "aliases": [
+        "iyagi-sogeuro-teacher.vercel.app",
+        "iyagi-sogeuro-teacher-yaco9304-1355s-projects.vercel.app"
+      ]
+    }
+  ],
+  "git_push": "main pushed through 77559fb before deployment",
+  "preserved_legacy": "ensemble-v1 module bytes and five content digests unchanged. Existing v1 rooms/saved attempts keep their edition.",
+  "uncommitted_other_work": "Flow worker production.json/browser-steps.mjs left untouched and excluded from deploy payload."
+}

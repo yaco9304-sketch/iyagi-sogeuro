@@ -1,0 +1,56 @@
+{
+  "id": "dpl_FMuWdTVvgchZrmJDZzYqTL8BRM54",
+  "name": "iyagi-sogeuro-teacher",
+  "url": "iyagi-sogeuro-teacher-mzdrjq9us-yaco9304-1355s-projects.vercel.app",
+  "target": "production",
+  "readyState": "READY",
+  "createdAt": 1794833458308,
+  "aliases": [
+    "iyagi-sogeuro-teacher.vercel.app",
+    "iyagi-sogeuro-teacher-yaco9304-1355s-projects.vercel.app"
+  ],
+  "builds": [
+    {
+      "id": "bld_c3vhxnkha",
+      "deploymentId": "dpl_FMuWdTVvgchZrmJDZzYqTL8BRM54",
+      "entrypoint": ".",
+      "readyState": "READY",
+      "readyStateAt": 1794833458251,
+      "createdAt": 1794833458251,
+      "createdIn": "sfo1",
+      "use": "@vercel/vc-build",
+      "config": {
+        "buildCommand": "",
+        "nodeVersion": "26.x",
+        "projectCreatedAt": 1794802909658,
+        "vercelConfig": {
+          "framework": null,
+          "buildCommand": "",
+          "rewrites": [
+            {
+              "source": "/api/:path*",
+              "destination": "https://iyagi-sogeuro.vercel.app/api/:path*"
+            }
+          ],
+          "headers": [
+            {
+              "source": "/(.*)",
+              "headers": [
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ]
+            }
+          ],
+          "name": "iyagi-sogeuro-teacher",
+          "version": 2
+        }
+      },
+      "middleware": [],
+      "output": [],
+      "fingerprint": null
+    }
+  ],
+  "contextName": "yaco9304-1355s-projects"
+}

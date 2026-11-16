@@ -1,0 +1,105 @@
+{
+  "id": "dpl_3YrMugAqjQp1wsc6PPFmUQsEJ1gM",
+  "name": "iyagi-sogeuro",
+  "url": "iyagi-sogeuro-pqfyz35c6-yaco9304-1355s-projects.vercel.app",
+  "target": "production",
+  "readyState": "READY",
+  "createdAt": 1794833434768,
+  "aliases": [
+    "iyagi-sogeuro.vercel.app",
+    "iyagi-sogeuro-yaco9304-1355s-projects.vercel.app"
+  ],
+  "builds": [
+    {
+      "id": "bld_5uwtoykud",
+      "deploymentId": "dpl_3YrMugAqjQp1wsc6PPFmUQsEJ1gM",
+      "entrypoint": ".",
+      "readyState": "READY",
+      "readyStateAt": 1794833434473,
+      "createdAt": 1794833434473,
+      "createdIn": "sfo1",
+      "use": "@vercel/vc-build",
+      "config": {
+        "buildCommand": "",
+        "outputDirectory": "dist",
+        "nodeVersion": "24.x",
+        "projectCreatedAt": 1794292885210,
+        "vercelConfig": {
+          "$schema": "https://openapi.vercel.sh/vercel.json",
+          "framework": null,
+          "buildCommand": "",
+          "outputDirectory": "dist",
+          "regions": [
+            "sin1"
+          ],
+          "functions": {
+            "api/index.js": {
+              "maxDuration": 30,
+              "excludeFiles": "dist/assets/**"
+            }
+          },
+          "crons": [
+            {
+              "path": "/api/maintenance",
+              "schedule": "0 18 * * *"
+            }
+          ],
+          "rewrites": [
+            {
+              "source": "/api/:path*",
+              "destination": "/api/index?__iyagi_api_path=/api/:path*"
+            }
+          ],
+          "headers": [
+            {
+              "source": "/(.*)",
+              "headers": [
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ]
+            },
+            {
+              "source": "/api/(.*)",
+              "headers": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ]
+            }
+          ],
+          "name": "iyagi-sogeuro",
+          "version": 2
+        }
+      },
+      "middleware": [],
+      "output": [
+        {
+          "prerender": null,
+          "type": "lambda",
+          "path": "api/index",
+          "digest": "prj_vviSkJRWANUgIGSdBnv4YbeF88Nv/a501ab3abe6c8c4ec24291cdaa1083d017c0943544f49dbfc7b6bbd5defc6fd0",
+          "mode": 49590,
+          "size": 734736,
+          "lambda": {
+            "functionName": "team_zk4qOZVWdMTOAZNV4iB7MGJm-ae36fb38b92a6a499f6e6f15d39992c648",
+            "deployedTo": [
+              "sin1"
+            ],
+            "runtime": "nodejs24.x",
+            "memorySize": 2048,
+            "timeout": 30,
+            "layers": [
+              "arn:aws:lambda:AWS_REGION_PLACEHOLDER:977805900156:layer:vercel-rusty-runtime-nodejs-1_51_19-production-32900e414e-AWS_ARCH_PLACEHOLDER:1"
+            ]
+          },
+          "edge": null
+        }
+      ],
+      "fingerprint": null
+    }
+  ],
+  "contextName": "yaco9304-1355s-projects"
+}
