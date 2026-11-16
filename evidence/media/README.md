@@ -358,3 +358,7 @@ StarNinjas 책장 녹음3개와 Kenney Interface 클릭1개(CC0)를 게인 조�
 StarNinjas CC0 책장 녹음 3개를 겹쳐 `book-riffle.mp3`로 편집했다. 표지 펼침 580ms 뒤 첫 종이, 내부 지면 660~790ms에 후속 종이 소리를 맞췄다. 기존 원본과 소리 설정을 보존했다. [가공 명령·입출력 해시·권리](../../output/development/book-opening-crawl-2026-11-16/audio-manifest.json). 실물 기기 청음은 하지 않았다.
 
 2026-11-16 마디아 지정 영상 연구: [출처·원본·프레임·로컬 전사·검증 캡처](../../output/development/madia-ui-research-2026-11-16/media-registration.json). 영상과 음성·프레임은 연구 참조 전용이며 본편 자산으로 배포하지 않았다. 공식 자막 요청429 실패와 로컬 자동 전사를 구분한다.
+
+## 2026-11-16 선택 결과 Flow 이미지 후보
+
+ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다운로드했다. 참조 선택 오류·흉상 구도로 5장을 제외하고 15개 장면 후보를 남겼다. 목표 20개 장면 중 5개는 사용량 한도로 미완료다. 원본·프롬프트·의도한 참조와 확인된 실제 참조·재생성·한도 메시지는 [제작 기록](../../output/assets/branch-flow-2026-11-16/README.md)과 production.json에 보존한다. 일부 원본의 모서리 표시는 편집하지 않았고 제품에는 적용하지 않았다. 내부 모델 ID·세부 배포 권리·실청구는 미확인이다. 교사 내부 화면 검증 PNG도 검증 자료로 구분해 기록했다.

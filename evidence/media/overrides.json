@@ -530436,5 +530436,1063 @@
     "evidence": [
       "output/development/madia-ui-research-2026-11-16/media-registration.json"
     ]
+  },
+  "output/assets/branch-flow-2026-11-16/originals/H01-father-listens-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "홍길동전 H01 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/H01-father-listens.txt",
+    "derived_from": "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/H02-father-rule-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "홍길동전 H02 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/H02-father-rule.txt",
+    "derived_from": "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "홍길동전 H03 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/H03-father-comfort.txt",
+    "derived_from": "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/H04-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "홍길동전 H04 분기 장면 원본 후보; rejected: unconfirmed/wrong reference and visual continuity defects; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/H04.txt"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/T01-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "토끼전 T01 분기 장면 원본 후보; rejected: unconfirmed/wrong reference and visual continuity defects; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/T01.txt"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/T02-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "토끼전 T02 분기 장면 원본 후보; rejected: unconfirmed/wrong reference and visual continuity defects; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/T02.txt"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/T03-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "토끼전 T03 분기 장면 원본 후보; rejected: unconfirmed/wrong reference and visual continuity defects; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/T03.txt",
+    "derived_from": "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/T04-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "토끼전 T04 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/T04.txt",
+    "derived_from": "web/dist/assets/reading/tokki-shore-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/P01-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "행복한 왕자 P01 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/P01.txt",
+    "derived_from": "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/P02-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "행복한 왕자 P02 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/P02.txt",
+    "derived_from": "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/P03-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "행복한 왕자 P03 분기 장면 원본 후보; rejected: statue depicted as a bust; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/P03.txt",
+    "derived_from": "web/dist/assets/portraits/prince-statue-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/P04-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "행복한 왕자 P04 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/P04.txt",
+    "derived_from": "web/dist/assets/portraits/prince-statue-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/S01-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "만년 샤쓰 S01 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/S01.txt",
+    "derived_from": "web/dist/assets/scenes/shirt-speak-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/S02-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "만년 샤쓰 S02 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/S02.txt",
+    "derived_from": "web/dist/assets/scenes/shirt-speak-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/S03-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "만년 샤쓰 S03 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/S03.txt",
+    "derived_from": "web/dist/assets/scenes/shirt-speak-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/S04-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "만년 샤쓰 S04 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/S04.txt",
+    "derived_from": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/E01-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "벌거벗은 임금님 E01 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/E01.txt",
+    "derived_from": "web/dist/assets/portraits/emperor-minister-v2.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/E02-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "벌거벗은 임금님 E02 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/E02.txt",
+    "derived_from": "web/dist/assets/portraits/emperor-king-v1.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/T02b-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "토끼전 T02b 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/T02.txt",
+    "derived_from": "web/dist/assets/pov/court-immersive-v4.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/originals/T03b-v1.jpg": {
+    "category": "ai-generated",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow via ego lite UI",
+    "model": "Nano Banana Pro (UI display); internal model ID not returned",
+    "description": "토끼전 T03b 분기 장면 원본 후보; candidate; main visual check only, not adopted; 제품 미적용. 원본 무편집.",
+    "license": "Google Flow 약관과 출력 배포 권리 세부 미확인. 로컬 후보 보존.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json",
+      "output/assets/branch-flow-2026-11-16/README.md"
+    ],
+    "generation_prompt": "output/assets/branch-flow-2026-11-16/prompts/T03.txt",
+    "derived_from": "web/dist/assets/pov/court-immersive-v4.webp"
+  },
+  "output/assets/branch-flow-2026-11-16/reference-actually-attached-T03.jpg": {
+    "category": "derived-image",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "Google Flow existing attached image downloaded through browser",
+    "description": "T03 실제 첨부 참조를 회수한 증빙. H03을 가리키는 것을 시각 확인. 새 생성 아님.",
+    "license": "기존 Flow 후보 이력 유지; 제품 미적용",
+    "derived_from": "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/happy-prince-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/happy-prince-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/happy-prince-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/palace-draft-v4-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/everlasting-shirt-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/palace-draft-v4-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/honggildong-v3-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/palace-draft-v4-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/emperor-clothes-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/everlasting-shirt-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/everlasting-shirt-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/everlasting-shirt-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/emperor-clothes-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/palace-draft-v4-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/honggildong-v3-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/emperor-clothes-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/emperor-clothes-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/honggildong-v3-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/honggildong-v3-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble/happy-prince-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/class-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/welcome-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/welcome-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/welcome-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/welcome-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/class-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/class-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/class-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/welcome-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser-final/class-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/tools-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/settings-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/tools-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/tools-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/tools-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/settings-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/tools-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/settings-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/settings-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/entry-tools/settings-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/workspace-tools/workspace-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/workspace-tools/workspace-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/workspace-tools/workspace-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/class-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/welcome-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/welcome-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/welcome-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/welcome-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/class-320.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/class-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/class-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/welcome-1366.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/browser/class-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/happy-prince-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/happy-prince-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/happy-prince-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/palace-draft-v4-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/everlasting-shirt-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/palace-draft-v4-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/honggildong-v3-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/palace-draft-v4-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/emperor-clothes-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/everlasting-shirt-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/everlasting-shirt-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/everlasting-shirt-v1-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/emperor-clothes-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/palace-draft-v4-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/honggildong-v3-active-tablet.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/emperor-clothes-v1-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/emperor-clothes-v1-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/honggildong-v3-seat0.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/honggildong-v3-seat1.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/ensemble-final/happy-prince-v1-finish-mobile.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/workspace-final/workspace-1024.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/workspace-final/workspace-390.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/development/teacher-in-app-2026-11-16/workspace-final/workspace-768.png": {
+    "category": "verification-screenshot",
+    "source_page": "Local project Chrome verification",
+    "tool": "Playwright/Chrome emulation",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/development/teacher-in-app-2026-11-16/verification.json"
+    ]
+  },
+  "output/assets/branch-flow-2026-11-16/flow-usage-limit.png": {
+    "category": "verification-screenshot",
+    "source_page": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+    "tool": "ego lite screenshot",
+    "description": "검증·실패 증빙 전용. 생성된 제품 삽화 아님.",
+    "license": "프로그램·서비스 화면 검증 자료. 포함 자산의 기존 권리 이력 유지.",
+    "evidence": [
+      "output/assets/branch-flow-2026-11-16/production.json"
+    ]
   }
 }

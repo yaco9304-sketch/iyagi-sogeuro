@@ -1,0 +1,706 @@
+{
+  "project_url": "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03",
+  "tool": "Google Flow via ego lite",
+  "displayed_model": "Nano Banana Pro",
+  "internal_model_id": null,
+  "aspect_ratio": "16:9",
+  "output_count_per_request": 1,
+  "displayed_credits_per_request": 0,
+  "actual_billing": null,
+  "planned_scope": "five fixed works, consequential branch illustrations; estimated roughly 20 final states, actual count subject to asset fit",
+  "items": [
+    {
+      "id": "H01",
+      "work": "honggildong-v3",
+      "branch": "father.listen",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H01-father-listens.txt",
+      "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story illustration for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, costume, setting and camera reference. Keep the same middle-aged Joseon scholar father, black scholar hat, short restrained mustache and beard, ivory wide-sleeved robe with dark charcoal collar trim, same moonlit hanok courtyard, warm lattice-door light, stone steps, tree and roof geometry. This is the boy Gildong's first-person eye-level view: do not show the viewer's body, hands, silhouette or an extra boy.\n\nBRANCH MOMENT: the father asks what is most distressing to the boy and listens for an explanation. Change the father's acting clearly but subtly: shoulders slightly inclined toward the viewer, attentive eyes looking toward the boy just below camera, brows gently drawn together in concern, mouth lightly parted as if asking one short question. One relaxed hand is slightly open at waist level, the other stays naturally close to his robe. He is still a restrained high-status Joseon father, not a modern therapist. The class hierarchy conflict is unresolved: no hug, no permission gesture, no broad smile, no reconciliation or cheerful ending.\n\nMaintain the reference's face, hat, robe, moon, architecture, brushwork, restrained blue night and warm amber light, with believable anatomy and consistent perspective. Medium waist-up composition; keep the complete hat and fingertips inside safe margins. Fill the frame with the actual scene, no blank panel or border. Reserve only a narrow outer safety margin for later layout; do not paint a dialogue box. No text, lettering, subtitles, logo, graphic marks, split panels, collage, photorealism, anime or 3D. Change only the response pose and facial expression.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "submitted_at": "2026-11-16 browser action; exact wall time not captured",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/H01-father-listens-v1.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "sha256": "14e36a54011676d1312f3410871078c1ba4ef099d35271bb1611096d86cf24c0",
+      "download_suggested_filename": "Scholar_listening_to_boy_19517ea8.jpg",
+      "main_visual_check": "Face/costume/courtyard identity broadly retained; listening brow and hand changed; no visible added text/logo. Candidate only, not external review or product adoption.",
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "H02",
+      "work": "honggildong-v3",
+      "branch": "father.rule",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H02-father-rule.txt",
+      "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story illustration for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, costume, setting and camera reference. Keep the same middle-aged Joseon scholar father, black scholar hat, short restrained mustache and beard, ivory wide-sleeved robe with dark charcoal collar trim, same moonlit hanok courtyard, warm lattice-door light, stone steps, tree and roof geometry. This is the boy Gildong's first-person eye-level view: do not show the viewer's body, hands, silhouette or an extra boy.\n\nBRANCH MOMENT: The father answers by invoking the household hierarchy and rules. He keeps his torso upright and slightly away from the viewer, looks directly toward the boy with a restrained firm expression, lips speaking a short measured answer. One hand rests neatly over the opposite wrist at waist height. No raised fist, pointing accusation, anger caricature, threat, violence, permission, or reconciliation.\n\nMaintain the reference's face, hat, robe, moon, architecture, brushwork, restrained blue night and warm amber light, with believable anatomy and consistent perspective. Medium waist-up composition; keep the complete hat and fingertips inside safe margins. Fill the frame with the actual scene, no blank panel or border. Reserve only a narrow outer safety margin for later layout; do not paint a dialogue box. No text, lettering, subtitles, logo, graphic marks, split panels, collage, photorealism, anime or 3D. Change only the response pose and facial expression.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "submitted_at": "2026-11-16T06:53:34.719Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/H02-father-rule-v1.jpg",
+      "sha256": "0d70568e29562bfd203cff9e324bcfab89543bcf5c0bca8a46fb9df0c8b0b699",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Father looks firm and speaks, retaining costume and courtyard; candidate only.",
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "H03",
+      "work": "honggildong-v3",
+      "branch": "father.comfort",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H03-father-comfort.txt",
+      "prompt": "Create ONE finished 16:9 landscape watercolor and fine charcoal-ink story illustration for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, costume, setting and camera reference. Keep the same middle-aged Joseon scholar father, black scholar hat, short restrained mustache and beard, ivory wide-sleeved robe with dark charcoal collar trim, same moonlit hanok courtyard, warm lattice-door light, stone steps, tree and roof geometry. This is the boy Gildong's first-person eye-level view: do not show the viewer's body, hands, silhouette or an extra boy.\n\nBRANCH MOMENT: The father expresses pity for the boy but does not promise to change the household rules. His gaze softens, brow shows concern, shoulders remain reserved, mouth is gently closed after speaking. Both hands rest calmly together low at waist height rather than reaching to embrace. Compassion is visibly restrained and the conflict remains unresolved. No smile of celebration, no hug, no nod of permission, no gift, no happy resolution.\n\nMaintain the reference's face, hat, robe, moon, architecture, brushwork, restrained blue night and warm amber light, with believable anatomy and consistent perspective. Medium waist-up composition; keep the complete hat and fingertips inside safe margins. Fill the frame with the actual scene, no blank panel or border. Reserve only a narrow outer safety margin for later layout; do not paint a dialogue box. No text, lettering, subtitles, logo, graphic marks, split panels, collage, photorealism, anime or 3D. Change only the response pose and facial expression.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "submitted_at": "2026-11-16T07:25:45.621Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg",
+      "download_suggested_filename": "Scholar_expressing_pity_to_boy_1cfa4504.jpg",
+      "sha256": "af585804f17bb3e7409ecf3e30b367c5323e78342d4fbc81ace76a76c00566a1",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Father expression softens without embrace or permission gesture; candidate only.",
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "H04",
+      "work": "honggildong-v3",
+      "branch": "mother-reply.why",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H04.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nGildong's first-person view of his mother in the same lamplit hanok room. Preserve her age, face, modest muted mauve hanbok, low bun and wooden hairpin, woven floor mat, lamp on the left and folded bedding on the right. She has heard that her son wants to leave; now she gently asks why. Lean her upper torso a little forward with one relaxed open hand low by her knee and an attentive concerned gaze toward the son. Her mouth is slightly open for a question. No tears streaming, embrace, blessing gesture or smiling farewell; his departure is not yet settled.",
+      "references": [],
+      "status": "downloaded",
+      "product_applied": false,
+      "submitted_at": "2026-11-16T08:59:12.939Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/H04-v1.jpg",
+      "download_suggested_filename": "Mother_asking_son_why_he_d22b1170.jpg",
+      "intended_references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        }
+      ],
+      "reference_discrepancy": "Intended upload was not explicitly selected in the asset picker. Actual attachment unverified for this request.",
+      "selection": "rejected: unconfirmed/wrong reference and visual continuity defects",
+      "sha256": "22295ee914050def777c3005183c63963cbed878a7f33e21af49ba105cab52a3",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Mother pose exists, but original lamp, door and moonlight layout drifted; reference not confirmed. Rejected."
+    },
+    {
+      "id": "T01",
+      "work": "palace-draft-v4",
+      "branch": "refusal.relay",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T01.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nThe freshwater rabbit has just stated that it cannot give up its liver. From the softshell turtle's low eye level, show the SAME small gray-brown rabbit in the same underwater Korean palace hall. Keep its ears and all paws inside frame. Its paws are firmly planted, body drawn slightly back, ears upright and eyes steady with alert caution, mouth slightly open after a firm refusal. The rabbit remains an ordinary animal without clothes, human hands, aggressive grin or injury. The court problem is unresolved. Preserve the hall pillars, rail and water-light. Do not show a successful escape or a royal pardon.",
+      "references": [],
+      "status": "downloaded",
+      "product_applied": false,
+      "submitted_at": "2026-11-16T09:01:08.185Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/T01-v1.jpg",
+      "downloaded_at": "2026-11-16T09:04:04.341Z",
+      "sha256": "097f3dd45efec9042085ddc3752e86c806e4d6eddeb27a8d525015b112334b5f",
+      "download_suggested_filename": "Rabbit_refusing_turtle_in_palace_59faaf6b.jpg",
+      "intended_references": [
+        {
+          "path": "web/dist/assets/scenes/king-rabbit-pov-v1.webp",
+          "sha256": "89430d5d7368cd5f2c47b081610df3399f88490cd50b1ba00c8ab105e545da1d"
+        }
+      ],
+      "reference_discrepancy": "Intended upload was not explicitly selected in the asset picker. Actual attachment unverified for this request.",
+      "selection": "rejected: unconfirmed/wrong reference and visual continuity defects",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Incorrect hanok land background and visible turtle viewpoint body. Rejected."
+    },
+    {
+      "id": "T02",
+      "work": "palace-draft-v4",
+      "branch": "relay.check",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T02.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nRabbit first-person eye-level view inside the same underwater hall. The same olive-gray freshwater softshell turtle in the foreground turns its head from the viewer toward the Dragon King as it reports that the rabbit's claim has not been verified. Keep the turtle's low flexible neck natural, long tubular snout and smooth leathery carapace; correct the reference's hard polygonal shell to a softshell turtle without losing its face identity. The same ailing teal Dragon King sits in the same raised throne behind it, red long-sleeved robes and weary eyes, listening with one hand resting on the throne instead of a promise gesture. No exit, cured king, visible liver, weapon, celebration or new permission.",
+      "references": [],
+      "status": "downloaded",
+      "product_applied": false,
+      "submitted_at": "2026-11-16T09:04:16.904Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/T02-v1.jpg",
+      "downloaded_at": "2026-11-16T09:06:03.180Z",
+      "sha256": "3bd57ebc51c38966debcef6e105c8472a6407c3fa1489f189719e2fc8bd730df",
+      "download_suggested_filename": "Turtle_reporting_to_Dragon_King_ee9d6f5d.jpg",
+      "intended_references": [
+        {
+          "path": "web/dist/assets/pov/court-immersive-v4.webp",
+          "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+        }
+      ],
+      "reference_discrepancy": "Intended upload was not explicitly selected in the asset picker. Actual attachment unverified for this request.",
+      "selection": "rejected: unconfirmed/wrong reference and visual continuity defects",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Palace structure and character identity changed, hard turtle shell retained. Rejected."
+    },
+    {
+      "id": "T03",
+      "work": "palace-draft-v4",
+      "branch": "escort.delay",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T03.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nRabbit first-person view at the same place in the underwater court. The turtle has chosen to postpone departure because it still wants to check something. The SAME softshell turtle stays firmly on the palace floor and turns toward the viewer with an inclined head and a cautious questioning look. It does not point toward an exit or start walking. Keep the king seated in exactly the same throne area behind it, still tired, hands lowered. Preserve palace geometry and water-light; show no beach or land. The distinction is that both are still in the court. Low smooth softshell carapace, not a hard domed tortoise shell; no human fingers.",
+      "references": [
+        {
+          "path": "output/assets/branch-flow-2026-11-16/originals/H03-father-comfort-v1.jpg",
+          "evidence": "Actual T03 attached chip fetched and visually inspected as H03; reference-actually-attached-T03.jpg"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "submitted_at": "2026-11-16T09:06:03.608Z",
+      "intended_references": [
+        {
+          "path": "web/dist/assets/pov/court-immersive-v4.webp",
+          "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+        }
+      ],
+      "reference_discrepancy": "Actual attached image was H03, not the intended court image.",
+      "selection": "rejected: unconfirmed/wrong reference and visual continuity defects",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/T03-v1.jpg",
+      "downloaded_at": "2026-11-16T09:10:47.907Z",
+      "sha256": "6d3a2783cccd7bb63cdea2b7fffe65eeb0da083584b66290b8630c620abc62c1",
+      "download_suggested_filename": "Turtle_turns_in_underwater_court_8055001e.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Wrong reference confirmed; original retained as failure evidence."
+    },
+    {
+      "id": "T04",
+      "work": "palace-draft-v4",
+      "branch": "plea.plead",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T04.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nAfter reaching land, the turtle asks the rabbit to consider the difficulty of returning empty-handed. Rabbit first-person view: show the same freshwater softshell turtle close to the waterline, head slightly raised toward the viewer with a worried but restrained appealing gaze, four feet grounded on damp sand. Preserve the shore's water direction, rocks, trees, daylight and watercolor palette from the reference. Remove the visible rabbit because the student now occupies its viewpoint. Turtle neck remains anatomically natural, smooth leathery shell, no tears, human arms or begging hands. No king or underwater palace on shore. Do not show the rabbit agreeing to return.",
+      "references": [
+        {
+          "path": "web/dist/assets/reading/tokki-shore-v1.webp",
+          "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/e4470c1f-2a06-4543-99ae-218f9dd4ca5b",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "submitted_at": "2026-11-16T09:14:18.273Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/T04-v1.jpg",
+      "downloaded_at": "2026-11-16T09:15:30.187Z",
+      "sha256": "58e39f2838e5aee2104c06cc3ea8855ec8c378a8172bda13b34aa1ee401f9881",
+      "download_suggested_filename": "Turtle_on_sand_waterline_1b7d3df2.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Shore direction and softshell turtle retained; rabbit omitted for its viewpoint; candidate only.",
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "P01",
+      "work": "happy-prince-v1",
+      "branch": "ruby-answer.accept",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P01.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nThe Prince's first-person view of the SAME barn swallow on the same high stone ledge above the Victorian city at night. The swallow has agreed to stay one night and carry the ruby, but has not taken it or flown away yet. Show an attentive slight forward lean, alert dark eye looking up at the Prince just above camera, feet still gripping the ledge, wings slightly lifted in preparation. No ruby in its beak, no ruby on the ledge, no extra bird. Preserve the moon, rooftops, stone texture and the bird's orange throat, blue back, pale belly and long forked tail.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+          "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/d778c079-a5b8-4464-8532-6e6723751323",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "submitted_at": "2026-11-16T09:15:41.838Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/P01-v1.jpg",
+      "downloaded_at": "2026-11-16T09:17:32.137Z",
+      "sha256": "c3cb69b6fecd78da7d3438d6badfc288463d89108954f286749ce66d942630ed",
+      "download_suggested_filename": "Swallow_on_stone_ledge_overlooki…_bff39288.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Swallow wings lifted and attentive, matching ledge/night city. Candidate only.",
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "P02",
+      "work": "happy-prince-v1",
+      "branch": "ruby-answer.decline",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P02.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nThe Prince's first-person view of the SAME barn swallow on the same stone ledge. It has declined the request because it intends to continue its journey. Clearly change the body orientation: the bird looks toward the distant sky and roofs, with its body turned about forty-five degrees away from the viewer, neck glancing back to finish its answer, wings folded and feet still on the ledge. Do not put a ruby in its beak or imply any delivery took place. Preserve the exact bird identity, ledge, nighttime town and moonlight. No moral color coding, guilt tears or threatening storm.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+          "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/d778c079-a5b8-4464-8532-6e6723751323",
+      "reference_confirmation": "Reused the previous generation prompt and its single reference",
+      "submitted_at": "2026-11-16T09:17:32.607Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/P02-v1.jpg",
+      "downloaded_at": "2026-11-16T09:18:50.418Z",
+      "sha256": "efe79ec1731df5e9d52d17edeebf5d8e9b08c5eaa7ccbece5f6dbfd697ece0b4",
+      "download_suggested_filename": "Swallow_declining_request_on_ledge_6e9bbd30.jpg",
+      "main_visual_check": "Swallow gaze/body oriented toward distance, wings folded. Difference from P01 visible; candidate only.",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "P03",
+      "work": "happy-prince-v1",
+      "branch": "eye-answer.deliver after ruby delivery",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P03.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nFrom the swallow's viewpoint at the statue's face height, show the same immobile Happy Prince statue with the same crown, gold curls, cloak and facial proportions on a high plinth above the established blue Victorian town at night. Exactly ONE sapphire eye has been given away: the statue's anatomical RIGHT eye (on the left side of the picture) is now a clean empty unpainted gray stone socket, while its anatomical LEFT eye remains the original blue faceted sapphire. All gold leaf on the face and cloak is still present. No flesh, blood, wound, human eyeball, glowing empty eye, living human skin or motion. Do not add another bird because the viewer is the swallow. Fill the scene with statue upper body and nighttime city, not the portrait's blank background.",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/prince-statue-v1.webp",
+          "sha256": "b8d0e44c28209073fdcd1855873621d5245db429da0dcb397ff03898246d79ac"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/7a7761fc-69b1-4719-9ad2-f3d1c231db3d",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "submitted_at": "2026-11-16T09:19:03.431Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/P03-v1.jpg",
+      "downloaded_at": "2026-11-16T09:22:00.375Z",
+      "sha256": "dd5455b09cfbd30c2491ac217c3f1cda03e02d5e312085fdef96dc684cf153a8",
+      "download_suggested_filename": "Statue_viewed_by_swallow_at_42da36ba.jpg",
+      "main_visual_check": "One sapphire remains and one gray socket appears. Model rendered a bust rather than a full standing statue; full scene not suitable as-is. A face-focused candidate needs reframing or regeneration before adoption.",
+      "selection": "rejected: statue depicted as a bust",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ]
+    },
+    {
+      "id": "P04",
+      "work": "happy-prince-v1",
+      "branch": "gold-answer.give after eyesGiven=2",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P04.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nFrom the swallow's view near the same immobile Happy Prince statue, show the same crown, curls, face, cloak and body silhouette on the high pedestal above a blue-gray Victorian city. Both sapphire eyes have already been given away: two clean empty gray stone sockets, no living eyes or blood. The swallow has now distributed the gold leaf, leaving most of the face and cloak dull gray metal with only a few small gold-leaf remnants at edges, not a patchwork costume. The statue is intact, not toppled, broken or melted. Do not show the dead swallow, snowstorm, angels or final judgment; those events have not been reached. No bird body in frame because the viewer is the swallow.",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/prince-statue-v1.webp",
+          "sha256": "b8d0e44c28209073fdcd1855873621d5245db429da0dcb397ff03898246d79ac"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/7a7761fc-69b1-4719-9ad2-f3d1c231db3d",
+      "reference_confirmation": "Reused the previous generation prompt and its single reference",
+      "submitted_at": "2026-11-16T09:22:00.845Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/P04-v1.jpg",
+      "downloaded_at": "2026-11-16T09:23:04.076Z",
+      "sha256": "6ba8d93af878daabe8b837fe62134c423ab24d95d199659245fdd4aad4b78377",
+      "download_suggested_filename": "Happy_Prince_statue_and_swallow_6807e824.jpg",
+      "main_visual_check": "Full standing statue intact; gray metal and two gray eye sockets visible with gold remnants. Candidate only.",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "S01",
+      "work": "everlasting-shirt-v1",
+      "branch": "teacher.allow",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S01.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nChangnam's first-person view of the SAME middle-aged Korean male teacher in the same 1927 schoolyard with the same face, hair, wall, winter tree and distant classmates. Correct only the old reference's teacher outfit to a modest dark brown 1920s Western lapel suit with plain white shirt and narrow tie, not a student stand-collar uniform. The teacher allows Changnam to keep his outer jacket on and participate. He calmly lowers an open hand as a permissive, non-coercive gesture and looks at the pupil at camera height with a reserved attentive expression. No stripping, exposed child's body, laughter, pointing classmates, gifts or cheering. Keep distant students in ordinary schoolwear and the scene matter-of-fact.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/shirt-speak-v1.webp",
+          "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/d3841092-6c64-40c6-a4f7-e1fb3066ad05",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "submitted_at": "2026-11-16T09:23:15.435Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/S01-v1.jpg",
+      "downloaded_at": "2026-11-16T09:25:01.191Z",
+      "sha256": "9584533f67e1ce289ef33564336c4690b0e8925f14bff3b2467a41dccef98c84",
+      "download_suggested_filename": "Teacher_gesturing_to_student_4fa343ae.jpg",
+      "main_visual_check": "Same teacher face, lapel suit and schoolyard; open participation gesture. Candidate only.",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "S02",
+      "work": "everlasting-shirt-v1",
+      "branch": "teacher.listen",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S02.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nChangnam's first-person view of the SAME teacher in the SAME 1927 schoolyard. Preserve face and hairstyle; replace the teacher's student-like stand-collar outfit with the same modest dark brown 1920s Western lapel suit, white shirt and narrow tie. He offers time to hear the boy's circumstances separately. Turn the teacher slightly toward a quiet spot beside the wall and make a small open-hand invitation at waist height; he is not pulling the boy or sending him out. Look back toward the pupil with a calm listening expression. Keep other pupils distant, turned to their own activity and not listening or laughing. The private conversation has not yet revealed the boy's circumstances.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/shirt-speak-v1.webp",
+          "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/d3841092-6c64-40c6-a4f7-e1fb3066ad05",
+      "reference_confirmation": "Reused the previous generation prompt and its single reference",
+      "submitted_at": "2026-11-16T09:25:01.667Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/S02-v1.jpg",
+      "downloaded_at": "2026-11-16T09:26:23.310Z",
+      "sha256": "10cf005b963a589d99c39125e3f15a92dfb8a151a48c6926a19b7e40863267ea",
+      "download_suggested_filename": "Teacher_offering_private_convers…_69678727.jpg",
+      "main_visual_check": "Same teacher suit and schoolyard, turned body and separate-conversation invitation. Candidate only.",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "S03",
+      "work": "everlasting-shirt-v1",
+      "branch": "teacher.question",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S03.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nChangnam's first-person view of the SAME teacher in the SAME 1927 schoolyard. Preserve his face and hair and use a modest dark brown 1920s Western lapel suit with plain white shirt and narrow tie instead of the reference's student uniform. The teacher asks how much Changnam wishes to explain. Both hands stay relaxed and lowered, shoulders slightly forward, brow gently questioning, mouth slightly parted, eyes directed respectfully toward the pupil. Make this visibly distinct from an outstretched invitation or an order. No demand to remove clothing, no public judgment, exaggerated pity, reward or forced smile. No classmate reactions that reveal information they have not heard.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/shirt-speak-v1.webp",
+          "sha256": "6b1758644ac7540b133c826143b611b173ded649d4f9aee31a4e6239c49510d7"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/d3841092-6c64-40c6-a4f7-e1fb3066ad05",
+      "reference_confirmation": "Reused the previous generation prompt and its single reference",
+      "submitted_at": "2026-11-16T09:26:23.804Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/S03-v1.jpg",
+      "downloaded_at": "2026-11-16T09:27:37.827Z",
+      "sha256": "6d2798cd0228e0af86246c2d203a95a5b0849fe3ffd98b3eebb4f1bda7623a74",
+      "download_suggested_filename": "Teacher_questioning_student_in_s…_b891bcbf.jpg",
+      "main_visual_check": "Same teacher suit and face, hands lowered and questioning expression. Candidate only.",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "S04",
+      "work": "everlasting-shirt-v1",
+      "branch": "next-explain.limit",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/S04.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nTeacher's first-person view of the SAME schoolboy Changnam in the same winter schoolyard, matching his face, short black hair and worn brown outer jacket with no white shirt collar. He chooses to explain only the part he wishes to share. Show his composed speaking face, steady eye contact slightly above camera, shoulders relaxed but reserved, one hand resting on his jacket seam. Keep his jacket fully closed and body covered. The dignity of a child setting the scope of a conversation, without a defiant grin, tears, revealing flashback, fire imagery, disabled mother or poverty spectacle. Preserve the wall, bare trees and distant classmates; they are occupied, not laughing.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/b42eca78-0b54-463c-a5e4-2f63d3c52e88",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "submitted_at": "2026-11-16T09:27:48.928Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/S04-v1.jpg",
+      "downloaded_at": "2026-11-16T09:29:17.523Z",
+      "sha256": "e9c565b0010ded0bb1f5d280ee6104620cb87838795bc95bad3263462ccbc9ec",
+      "download_suggested_filename": "Schoolboy_speaking_in_schoolyard_c96a9184.jpg",
+      "main_visual_check": "Boy identity, closed brown jacket with no inner white shirt collar and winter schoolyard retained; hand near jacket. Candidate only.",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "E01",
+      "work": "emperor-clothes-v1",
+      "branch": "report.truth",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E01.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nEmperor first-person view of the SAME older clean-shaven gray-haired minister with the same narrow face and dark blue 18th/early-19th-century court coat with pale trim and white cravat. In a quiet pale stone palace audience chamber with tall leaded windows on the left, a wooden doorway right and muted red curtain in back, he reports that he saw no cloth. Medium waist-up at normal speaking distance. One hand open low, other near his coat, lips speaking plainly, expression restrained and uneasy without a comic panic. Do not show the emperor's body or crown, weavers, an actual fabric, magic glow, parade or crowd. This is a report, not a public confession or punishment scene.",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/emperor-minister-v2.webp",
+          "sha256": "f19388ea47c4b83305d2e56e70a506138b8c4b0eafd5b17c6386adb85c6ea743"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/befa47e3-8e57-4a1c-9b11-eb838f74688f",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "previous_first_tile_asset": "/image/befa47e3-8e57-4a1c-9b11-eb838f74688f",
+      "submitted_at": "2026-11-16T09:29:28.519Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/E01-v1.jpg",
+      "downloaded_at": "2026-11-16T09:31:52.583Z",
+      "sha256": "1c1f5190144aac630e74cda231bd71f64ad24940e180c3d2ded9401af9edf88d",
+      "download_suggested_filename": "Minister_reporting_in_palace_cha…_ed6a402f.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted",
+      "main_visual_check": "Minister identity and dark court coat retained, plain report pose in palace; candidate only."
+    },
+    {
+      "id": "E02",
+      "work": "emperor-clothes-v1",
+      "branch": "king.question",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E02.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nMinister first-person view of the SAME mature European emperor with his exact face, curled gray-brown hair, curled mustache, gold crown, red embroidered court coat and white cravat. He remains fully dressed inside a quiet pale stone palace audience chamber, tall leaded windows left, wooden doorway right and muted red curtain behind. He asks whether the minister personally saw the cloth. Medium waist-up, head slightly inclined, eyebrows questioning, one hand making a small open questioning gesture at waist level, other hand resting. No angry finger, punishment, visible magic cloth, weavers, parade or public humiliation. Keep the scene still and restrained; the report is being checked.",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/emperor-king-v1.webp",
+          "sha256": "d25e085846029a34f725e8e66d17df476b61e94f43dd6a4ab601493d40461315"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/7fb4ea0c-5ea8-4cc7-b7a7-64409a4a0b13",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "previous_first_tile_asset": "/image/7fb4ea0c-5ea8-4cc7-b7a7-64409a4a0b13",
+      "submitted_at": "2026-11-16T09:32:03.404Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/E02-v1.jpg",
+      "downloaded_at": "2026-11-16T09:34:02.928Z",
+      "sha256": "7134799558d591e8bb0c7b036e1ae5c8905e9d305743c9e5dd3ab0d927cc535b",
+      "download_suggested_filename": "Emperor_questioning_minister_in_…_d5609e2b.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "selection": "candidate; main visual check only, not adopted",
+      "main_visual_check": "Emperor identity, crown and court dress retained; questioning hand. Room placement requires paired-scene review before adoption."
+    },
+    {
+      "id": "E03",
+      "work": "emperor-clothes-v1",
+      "branch": "king.delay",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E03.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nMinister first-person view of the SAME emperor with matching crown, face, mustache, red embroidered coat and white cravat in the same pale stone audience chamber: tall leaded windows left, wooden doorway right and muted red curtain behind. The emperor decides to postpone parade preparations until the report is checked. He stands fully dressed, shoulders composed, one hand held palm-down low to indicate waiting and the other close to his coat; gaze directed toward the minister. No pointing anger, confession, punishment or cheering. Absolutely no street, canopy, marching crowd, underwear or nudity. The visible consequence is remaining in the palace before the parade begins.",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/emperor-king-v1.webp",
+          "sha256": "d25e085846029a34f725e8e66d17df476b61e94f43dd6a4ab601493d40461315"
+        }
+      ],
+      "status": "failed-usage-limit",
+      "product_applied": false,
+      "actual_reference_ui_asset": "/image/7fb4ea0c-5ea8-4cc7-b7a7-64409a4a0b13",
+      "reference_confirmation": "Reused the previous generation prompt and its single reference",
+      "previous_first_tile_asset": "/image/d5609e2b-c4db-42c7-8105-c6ff2861e59e",
+      "submitted_at": "2026-11-16T09:34:03.997Z",
+      "error_displayed": "사용량 한도에 도달했습니다. 나중에 다시 시도하거나 한도를 높이려면 업그레이드하세요.",
+      "charge_displayed": "이 생성에 대한 요금이 청구되지 않았습니다."
+    },
+    {
+      "id": "E04",
+      "work": "emperor-clothes-v1",
+      "branch": "last.pause",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/E04.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nA scene after the child's words, on the SAME European cobbled street with the same pale stone buildings, trees, canopy and historically dressed crowd. This branch differs from the original: the procession has paused. View from the accompanying minister's position, slightly behind and to the side of the emperor. The SAME crowned gray-haired emperor under the canopy has stopped mid-stride and turned his head toward the minister to answer. His upper bare back may be visible, while the canopy attendants and crowd overlap hide all of his lower body; show no genitals, buttocks, underwear close-up or sexual framing. Bystanders are quiet and attentive, not cheering or mocking; the canopy bearers stand still. No modern clothes, child in a 1950s coat, apology celebration or new resolution. Do not copy the close foreground parent figures; camera is with the procession now.",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/child-procession-pov-v1.webp",
+          "sha256": "e86b09181b72c611f8483e8d5535883f78fbd174b0ab123781d080e687a054df"
+        }
+      ],
+      "status": "prepared",
+      "product_applied": false
+    },
+    {
+      "work": "honggildong-v3",
+      "branch": "mother-reply.why",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/H04.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nGildong's first-person view of his mother in the same lamplit hanok room. Preserve her age, face, modest muted mauve hanbok, low bun and wooden hairpin, woven floor mat, lamp on the left and folded bedding on the right. She has heard that her son wants to leave; now she gently asks why. Lean her upper torso a little forward with one relaxed open hand low by her knee and an attentive concerned gaze toward the son. Her mouth is slightly open for a question. No tears streaming, embrace, blessing gesture or smiling farewell; his departure is not yet settled.",
+      "id": "H04b",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        }
+      ],
+      "status": "prepared",
+      "product_applied": false,
+      "replaces": "H04"
+    },
+    {
+      "work": "palace-draft-v4",
+      "branch": "refusal.relay",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T01b.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nThe freshwater rabbit has just stated that it cannot give up its liver. From the softshell turtle's low eye level, show the SAME small gray-brown rabbit in the same underwater Korean palace hall. Keep its ears and all paws inside frame. Its paws are firmly planted, body drawn slightly back, ears upright and eyes steady with alert caution, mouth slightly open after a firm refusal. The rabbit remains an ordinary animal without clothes, human hands, aggressive grin or injury. The court problem is unresolved. Preserve the hall pillars, rail and water-light. Do not show a successful escape or a royal pardon.\n\nRemove the turtle that is present behind the rabbit in the reference. Only the rabbit is visible: the viewer is the turtle, so no turtle body, shell, limb or silhouette may appear in the image. No hanok courtyard, moon, household lanterns or land scenery. Keep the underwater palace background from this reference.",
+      "id": "T01b",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/king-rabbit-pov-v1.webp",
+          "sha256": "89430d5d7368cd5f2c47b081610df3399f88490cd50b1ba00c8ab105e545da1d"
+        }
+      ],
+      "status": "prepared",
+      "product_applied": false,
+      "replaces": "T01"
+    },
+    {
+      "work": "palace-draft-v4",
+      "branch": "relay.check",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T02.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nRabbit first-person eye-level view inside the same underwater hall. The same olive-gray freshwater softshell turtle in the foreground turns its head from the viewer toward the Dragon King as it reports that the rabbit's claim has not been verified. Keep the turtle's low flexible neck natural, long tubular snout and smooth leathery carapace; correct the reference's hard polygonal shell to a softshell turtle without losing its face identity. The same ailing teal Dragon King sits in the same raised throne behind it, red long-sleeved robes and weary eyes, listening with one hand resting on the throne instead of a promise gesture. No exit, cured king, visible liver, weapon, celebration or new permission.",
+      "id": "T02b",
+      "references": [
+        {
+          "path": "web/dist/assets/pov/court-immersive-v4.webp",
+          "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "replaces": "T02",
+      "actual_reference_ui_asset": "/image/2fd7223d-203e-4b0d-925c-fee03d416a60",
+      "reference_confirmation": "Explicitly selected the intended filename in the picker; exactly one attached chip",
+      "submitted_at": "2026-11-16T09:11:16.764Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/T02b-v1.jpg",
+      "downloaded_at": "2026-11-16T09:12:45.938Z",
+      "sha256": "bfc1e7f170a53fc19bc7569fe7693af44c3f6524ca0de18beae9ee5445fea750",
+      "download_suggested_filename": "Turtle_reporting_to_dragon_king_a9e25d40.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Court geometry and Dragon King identity retained. Turtle looks toward king; palm and shell still need adoption review.",
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "work": "palace-draft-v4",
+      "branch": "escort.delay",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/T03.txt",
+      "prompt": "Create ONE 16:9 landscape scene for a Korean sixth-grade literature role experience. Use the attached image as the exact identity, art-style, setting and perspective reference. Keep restrained watercolor washes and fine charcoal-ink outlines, hand-painted paper grain, believable anatomy, grounded feet, consistent scale, and the established light. This must be a complete scene, not a character card, collage or comic panel. The viewer is the character addressed by the visible subject; do not add the viewer's body, hands or silhouette. Make the branch state visibly different through a clear but natural pose or a concrete object state. No text, speech bubbles, lettering, UI, blank text panel, painted frame, graphic symbols, glossy 3D, anime or photorealism. Leave narrow safe margins around heads and gestures. Do not invent reconciliation, rewards, punishment, a new event, or an ending beyond the described moment.\n\nRabbit first-person view at the same place in the underwater court. The turtle has chosen to postpone departure because it still wants to check something. The SAME softshell turtle stays firmly on the palace floor and turns toward the viewer with an inclined head and a cautious questioning look. It does not point toward an exit or start walking. Keep the king seated in exactly the same throne area behind it, still tired, hands lowered. Preserve palace geometry and water-light; show no beach or land. The distinction is that both are still in the court. Low smooth softshell carapace, not a hard domed tortoise shell; no human fingers.",
+      "id": "T03b",
+      "references": [
+        {
+          "path": "web/dist/assets/pov/court-immersive-v4.webp",
+          "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+        }
+      ],
+      "status": "downloaded",
+      "product_applied": false,
+      "replaces": "T03",
+      "actual_reference_ui_asset": "/image/2fd7223d-203e-4b0d-925c-fee03d416a60",
+      "reference_confirmation": "Reused the previous generation prompt and its single reference",
+      "submitted_at": "2026-11-16T09:12:46.453Z",
+      "original_path": "output/assets/branch-flow-2026-11-16/originals/T03b-v1.jpg",
+      "downloaded_at": "2026-11-16T09:14:05.552Z",
+      "sha256": "3685980e5dc462c7fe74bee53fab77aba2d8595953eaf2fb741a056b70d9f404",
+      "download_suggested_filename": "Turtle_questions_rabbit_in_under…_03311065.jpg",
+      "format": "JPEG",
+      "size": [
+        1376,
+        768
+      ],
+      "main_visual_check": "Court geometry retained, turtle turns toward rabbit viewpoint. Pose difference is modest; candidate only.",
+      "selection": "candidate; main visual check only, not adopted"
+    },
+    {
+      "id": "P03b",
+      "work": "happy-prince-v1",
+      "branch": "eye-answer.deliver after ruby delivery",
+      "references": [
+        {
+          "path": "output/assets/branch-flow-2026-11-16/originals/P04-v1.jpg",
+          "sha256": "6ba8d93af878daabe8b837fe62134c423ab24d95d199659245fdd4aad4b78377"
+        }
+      ],
+      "prompt": "Create one 16:9 watercolor and fine ink scene using this attached FULL STANDING statue as the exact composition and body reference. Show the complete statue from crown to feet, firmly planted on the same stone pedestal, with the same face, crown, curls, cloak, tunic and body proportions. It is a full statue, NEVER a bust or a torso cut off at the shoulders. No missing lower body. No second figure or bird.\n\nThis is an EARLIER branch state than the reference: restore intact smooth GOLD LEAF to the entire face, crown, cloak, tunic, legs and shoes. EXACTLY ONE sapphire eye has already been given away. The statue's anatomical RIGHT eye, on the LEFT side of the image, is a shallow empty gray metal socket, NOT a white eyeball. The statue's anatomical LEFT eye, on the RIGHT side of the image, remains the clear faceted BLUE SAPPHIRE. The ruby has already been removed from the sword hilt. No other gemstone is newly added to the statue. Preserve the full body and structure of the attached reference while changing only these object states and the light to a restrained deep blue Victorian city at night. Gold should be painted watercolor gold, not glossy 3D. Place softly lit old rooftops and a dim clear sky behind. No damage, blood, organic wound, moving face, happy grin, dead bird, snow, collapsing statue or religious ending. No text, logo, border, frame, split panels or dialogue box. Keep all crown points and feet inside the frame with small safe margins.",
+      "prompt_path": "output/assets/branch-flow-2026-11-16/prompts/P03b.txt",
+      "status": "prepared",
+      "product_applied": false,
+      "replaces": "P03"
+    }
+  ],
+  "rights": "User authorized generation and reference upload. Specific Google terms and output usage rights not yet verified; no public deployment.",
+  "reference_selection_incident": {
+    "affected": [
+      "H04",
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "confirmed": "T03 attachment downloaded and inspected as H03",
+    "cause": "Uploaded file was not explicitly selected; the preview add action retained a different asset",
+    "fix": "Explicit filename selection, clearing previous attachments, exactly one chip, new-result guard. Failed originals retained; replacements prepared."
+  },
+  "status": "stopped at Flow usage limit; browser handed to user",
+  "downloaded_originals": 20,
+  "rejected_originals": 5,
+  "target_states": 20,
+  "remaining_states": [
+    "H04b",
+    "T01b",
+    "P03b",
+    "E03",
+    "E04"
+  ],
+  "evidence": [
+    "output/assets/branch-flow-2026-11-16/flow-usage-limit-snapshot.txt",
+    "output/assets/branch-flow-2026-11-16/flow-usage-limit.png"
+  ],
+  "browser_task_space": 9,
+  "browser_ownership": "handed to user after quota message",
+  "product_applied": false,
+  "cropping": "Originals retained unedited. Some candidates have a visible Flow corner mark; no crop applied or claimed."
+}

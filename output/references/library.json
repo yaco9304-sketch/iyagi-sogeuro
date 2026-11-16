@@ -16591,11 +16591,31 @@
       "read_scope": "full screen dialog 검색과 dialog 가이드 220행 전체. 사용자 스크린샷과 기존 코드·CSS·검증 결과 확인.",
       "design_use": "도구 상단 독립 진입, 내부 native dialog, 브라우저 포커스 반환과 스크롤 전달 억제, 기존 종이·먹색·초록색 톤 통일",
       "limitations": "Chrome 모의 검사. 학술 효과·실제 패드·학생 관찰·외부 모델 검수 아님. React 전환 미실시.",
-      "application_status": "로컬 구현·메인 검증 완료",
+      "application_status": "구현·메인 검증·production 배포 완료; ca5e6ec, 운영 Ready 및 별칭 CLI 확인",
       "evidence_paths": [
         "docs/development/교사-대시보드-내부통합-2026-11-16.md",
         "output/development/teacher-in-app-2026-11-16/dialog-guide.md",
-        "output/development/teacher-in-app-2026-11-16/verification.json"
+        "output/development/teacher-in-app-2026-11-16/verification.json",
+        "output/development/teacher-in-app-2026-11-16/deployment.json"
+      ]
+    },
+    {
+      "id": "MEDIA-BRANCH-FLOW-20261116",
+      "category": "media_production",
+      "title": "선택 결과별 Flow 삽화 원본 20장과 장면 후보 15개",
+      "publisher": "Google Flow UI / 메인 제작·시각 확인",
+      "urls": [
+        "https://flow.google.com/project/3f5f1bf9-c20a-47e7-861a-bee7bed60d03"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "ego lite로 실제 Flow 이미지 생성·다운로드. Nano Banana Pro·16:9·1장 설정 확인. 원본 20장, 제외 5장, 남은 후보 15장 직접 시각 확인. 한도 오류 화면 확인.",
+      "design_use": "다섯 작품의 기존 분기 행동에 맞춘 정적 이미지 후보. 인물·복식·장소·전달 물건 상태를 구별.",
+      "limitations": "목표 20개 장면 중 5개는 미완료. E03은 사용량 한도 실패. 실제 내부 모델 ID·서비스별 배포 권리·실청구 미확인. 일부 원본 모서리 표시 미편집, 제품 미적용. 메인 시각 확인이며 문학 근거 검증·학생 효과·외부 검수 아님.",
+      "application_status": "로컬 후보 확보; 추가 생성은 서비스 한도로 중단",
+      "evidence_paths": [
+        "output/assets/branch-flow-2026-11-16/README.md",
+        "output/assets/branch-flow-2026-11-16/production.json",
+        "evidence/media/README.md"
       ]
     }
   ],
