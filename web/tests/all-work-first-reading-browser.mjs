@@ -39,26 +39,24 @@ try{
  for(const [width,height] of (focused?[[1024,768]]:[[1024,768],[1366,768],[390,844]]))for(const [work,roles] of Object.entries(rolePaths))for(const role of [roles.main,...roles.contrast]){
   if(focused&&role!==roles.main)continue;
   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});page=await context.newPage();page.setDefaultTimeout(9000);page.on('pageerror',e=>result.errors.push(e.message));
-  await page.goto(origin+'/#solo');await openSoloBook(page,work);await selectSoloRole(page,role);await page.locator('[data-action=start-solo]').click();await enterFirstReading();
-  const prince=role==='prince-statue';
+  await page.goto(origin+'/#solo');await openSoloBook(page,work);await selectSoloRole(page,role);if(await page.locator('.short-experience').count()){await page.locator('.short-experience > summary').click();await page.locator('[data-action=show-scene-situation]').click();await page.locator('[data-action=start-scene]').click();}else await page.locator('[data-action=start-solo]').click();await enterFirstReading();
   if(focused){
    await page.getByRole('button',{name:'설정',exact:true}).click();
-   await page.locator(prince?'[name=scale]':'#text-size').fill('125');await page.locator(prince?'[name=scale]':'#text-size').dispatchEvent('input');await page.keyboard.press('Escape');
+   await page.locator('#text-size').fill('125');await page.locator('#text-size').dispatchEvent('input');await page.keyboard.press('Escape');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await page.screenshot({path:fileURLToPath(new URL(`${role}-passage-125.png`,out)),fullPage:true});
   }
-  while(await page.locator(prince?'[data-action=entry-next]':'[data-first-reading=next]').count())await page.locator(prince?'[data-action=entry-next]':'[data-first-reading=next]').click();
-  const field=page.locator(prince?'#entry-note':'#first-reading-note'),note=`${role} 처음 눈에 들어온 말과 궁금한 점`;
-  await field.fill(note);await page.locator(prince?'[data-action=entry-previous]':'[data-first-reading=previous]').click();
-  await page.locator(prince?'[data-action=entry-next]':'[data-first-reading=next]').click();assert.equal(await field.inputValue(),note);
-  await page.reload();await page.locator(prince?'#entry-note':'[data-record-action=resume], #first-reading-note').first().waitFor();
-  if(!prince&&await page.locator('[data-record-action=resume]').count())await page.locator('[data-record-action=resume]').click();
+  while(await page.locator('[data-first-reading=next]').count())await page.locator('[data-first-reading=next]').click();
+  const field=page.locator('#first-reading-note'),note=`${role} 처음 눈에 들어온 말과 궁금한 점`;
+  await field.fill(note);await page.locator('[data-first-reading=previous]').click();
+  await page.locator('[data-first-reading=next]').click();assert.equal(await field.inputValue(),note);
+  await page.reload();await page.locator('[data-record-action=resume], #first-reading-note').first().waitFor();
+  if(await page.locator('[data-record-action=resume]').count())await page.locator('[data-record-action=resume]').click();
   assert.equal(await field.inputValue(),note);
   await page.setViewportSize({width:height,height:width});assert.equal(await field.inputValue(),note);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.setViewportSize({width,height});
   await page.screenshot({path:fileURLToPath(new URL(`${role}-${width}.png`,out)),fullPage:true});
-  const start=page.locator(prince?'[data-action=entry-start]':'[data-first-reading=start]');await start.focus();await page.keyboard.press('Enter');
-  if(prince){await page.locator('#stage[data-phase=n1_context]').waitFor();}
-  else{
+  const start=page.locator('[data-first-reading=start]');await start.focus();await page.keyboard.press('Enter');
+  {
    await finishCharacter();await page.locator('[data-reflection=resources]').click();
    const memory=page.locator('dialog:modal .first-reading-memory');await memory.locator('summary').first().click();assert((await memory.innerText()).includes(note));
    // Every role's existing same-start retry is exercised after its new first-reading step.
@@ -79,7 +77,7 @@ try{
    }
    const raw=await page.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-experience-records-v1')));assert(raw.records.some(r=>r.status==='retried'&&r.ui.firstReading?.note===note));
   }
-  result.checks.push({work,role,width,height,entry:true,noteBackReloadRotation:true,keyboardStart:true,reflection:!prince,retry:!prince});console.log(JSON.stringify(result.checks.at(-1)));await context.close();
+  result.checks.push({work,role,width,height,entry:true,noteBackReloadRotation:true,keyboardStart:true,reflection:true,retry:true});console.log(JSON.stringify(result.checks.at(-1)));await context.close();
  }
  assert.equal(result.checks.length,focused?5:33);assert.deepEqual(result.errors,[]);result.pass=true;
 }catch(error){result.failure=error.stack;process.exitCode=1;if(page)await page.screenshot({path:fileURLToPath(new URL('failure.png',out)),fullPage:true});}

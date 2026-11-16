@@ -13,6 +13,7 @@ import { ClassroomDialogue } from './classroom-dialogue.js';
 import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.js';
 import { openSynopsis } from './work-synopsis.js';
 import { mountBookWorkspace } from './react/book-workspace.js';
+import { mountLegacyScene, supportsLegacyScene } from './react/legacy-scene.js';
 import { TokkiExperience } from './tokki-experience.js';
 import { sharedExperienceRecords, recordViewMarkup, downloadRecordText, statusLabel, saveStatusMarkup, safeLocalStorage } from './experience-records.js';
 const experienceRecords = sharedExperienceRecords();
@@ -58,6 +59,7 @@ import { applyPresentation, bookSpread } from './book-presentation.js';
 import { sceneArtAt, sceneArtFor } from './scene-art.js';
 import { shelfArtAttribute, bindingAttribute, bindingTitle, shelfNeighbours } from './book-selection.js';
 let bookWorkspace = null;
+let legacyScene = null;
 let bookBackAt = -Infinity;
 
 const container = document.querySelector('#experience');
@@ -283,6 +285,19 @@ function bookConfiguration() {
     resume: current ? { id: current.id, title: episodeFor(current).title, kind: current.stage === 'finish' ? 'record' : 'resume' } : null };
 }
 function disposeBooks() { bookWorkspace?.dispose(); bookWorkspace = null; }
+function disposeLegacyScene() { legacyScene?.dispose(); legacyScene = null; }
+function renderLegacyScene(owner) {
+  disposeBooks();
+  container.classList.remove('preparation-page', 'group-entry-page', 'class-entry-page');
+  if (legacyScene?.owner !== owner) {
+    disposeLegacyScene(); utilityNav.remove(); notice.remove(); container.replaceChildren();
+    legacyScene = mountLegacyScene(container, { owner, utility: utilityNav, notice,
+      onBoundary() { queueMicrotask(() => render()); },
+      onSynopsis() { openSynopsis(episode.id, container.querySelector('[data-action="read-synopsis"]')); },
+    });
+  } else legacyScene.refresh();
+  refreshTools(); refreshOwnSaveStatus();
+}
 function startBook(work, role, mode) {
   selectedEpisodeId = work; chosenRole = role; episode = getEpisode(work);
   const seat = ensembleWorks[work]?.roles.indexOf(roleById(role).name) ?? -1;
@@ -790,6 +805,7 @@ function render({ focus = true } = {}) {
   document.querySelector('.skip-link').href = isLanding ? '#play-modes' : '#chapter-title';
   document.querySelector('.skip-link').textContent = isLanding ? '이야기 시작 메뉴로 이동' : '현재 이야기 본문으로 이동';
   if (isLanding) {
+    disposeLegacyScene();
     disposeBooks();
     delete document.body.dataset.bookTheme;
     document.body.insertBefore(notice, landing);
@@ -799,6 +815,9 @@ function render({ focus = true } = {}) {
     refreshTools();
     return;
   }
+  const legacyOwner = isPalaceExperience ? tokkiExperience : isCharacterExperience ? characterExperience : null;
+  if (supportsLegacyScene(legacyOwner)) { renderLegacyScene(legacyOwner); return; }
+  disposeLegacyScene();
   let content;
   let preparationPage = false;
   if (location.protocol === 'file:' && (['#group', '#room', '#lobby'].includes(hash) || hash.startsWith('#class'))) content = `${title('모둠 수업', '모둠 수업은 서버 실행이 필요해요')}<p><a href="#solo">혼자 하기</a></p>`;
@@ -964,7 +983,7 @@ container.addEventListener('click', event => {
   if (event.target.closest('.chapter-nav a[href="#"]') && performance.now() - bookBackAt < 600) event.preventDefault();
 });
 container.addEventListener('click', event => {
-  if (event.target.closest('[data-react-books]')) return;
+  if (event.target.closest('[data-react-books], [data-react-legacy-nav]')) return;
   const target = event.target.closest('[data-action]');
   if (!target || target.disabled) return;
   const action = target.dataset.action;
@@ -1198,7 +1217,7 @@ document.querySelectorAll('[data-tool-panel]').forEach(button => button.addEvent
   document.querySelectorAll('[data-tool-panel]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   document.querySelectorAll('#tools-dialog .tools-group').forEach(panel => { panel.hidden = panel.id !== `tools-${button.dataset.toolPanel}`; });
 }));
-window.addEventListener('hashchange', event => { if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); experienceConfirm = false; experienceDeleteFailed = false; entryGeneration++; roomDialogWork = null; disposeBooks(); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; comparisonIndex = 0; if (location.hash === '#records') recordIndex = 0; render(); });
+window.addEventListener('hashchange', event => { disposeLegacyScene(); if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); experienceConfirm = false; experienceDeleteFailed = false; entryGeneration++; roomDialogWork = null; disposeBooks(); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; comparisonIndex = 0; if (location.hash === '#records') recordIndex = 0; render(); });
 room.subscribe(function onRoomEvent(reason) {
   if (location.hash === '#room' && readingWriting.enabled && readingWriting.composing) {
     readingWriting.deferredRoomSnapshot ||= reason === 'snapshot';

@@ -131,7 +131,7 @@ export class ExperienceRecords {
   put(record, { active } = {}) {
     if (!this.validate(record)) throw Error('체험 기록 형식을 확인해 주세요.');
     const existing = this.get(record.id);
-    const value = { ...record, createdAt: existing?.createdAt ?? record.createdAt, updatedAt: Math.max(Date.now(), (existing?.updatedAt || 0) + 1) };
+    const value = { ...existing, ...record, ui: { ...existing?.ui, ...record.ui }, createdAt: existing?.createdAt ?? record.createdAt, updatedAt: Math.max(Date.now(), (existing?.updatedAt || 0) + 1) };
     this.records = [...this.records.filter(item => item.id !== value.id), value];
     this.touched.add(value.id); this.removed.delete(value.id);
     if (active === true) this.setActiveLocal(value.work, value.id);
