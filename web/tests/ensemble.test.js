@@ -1,14 +1,17 @@
+import {readFileSync} from 'node:fs';
+import {ensembleDigest} from '../server/ensemble-flow.js';
+import {ensembleReadings} from '../dist/ensemble-readings.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {RoomStore} from '../server/room-store.js';
 import {createClassroom,joinClassroom,classroomCommand} from '../server/classroom-store.js';
-import {ensembleWorks,ensembleVersion,ensembleWritingVersion} from '../dist/ensemble-content.js';
-import {ensembleChoices,createEnsembleWorld,ensembleStep,ensembleNode} from '../dist/ensemble-engine.js';
+import {ensembleWorks,ensembleVersion,ensembleWritingVersion,ensembleWork} from '../dist/ensemble-content.js';
+import {ensembleChoices,createEnsembleWorld,ensembleStep,ensembleNode,validEnsembleWorld,ensembleWorldView} from '../dist/ensemble-engine.js';
 import {getTeacherWriting,deleteTeacherWriting,teacherWritingText} from '../server/class-writing-store.js';
 const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince-v1':'prince-statue','everlasting-shirt-v1':'shirt-changnam','emperor-clothes-v1':'emperor-minister'};
-function fixture(episode){
- const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:ensembleVersion,writingVersion:ensembleWritingVersion,requestId:randomUUID()});
+function fixture(episode,edition=ensembleVersion){
+ const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:edition,writingVersion:ensembleWritingVersion,requestId:randomUUID()});
  const students=Array.from({length:4},(_,i)=>joinClassroom(store,t.snapshot.code,{group:1,nickname:`학생${i+1}`,protocol:9,requestId:randomUUID()}));
  const state=i=>store.get(students[i].snapshot.code,students[i].token,9);
  const body=(i,action,extra={})=>{const s=state(i);return {type:'ensemble-action',action,ensembleRevision:s.current?.revision,protocol:9,activityVersion:s.activityVersion,instanceId:s.instanceId,contentDigest:s.contentDigest,version:s.version,round:s.round,beat:s.beat,configEpoch:s.configEpoch,requestId:randomUUID(),...extra};};
@@ -114,4 +117,37 @@ test('a changed manuscript is held read-only and can still be closed by its teac
  assert.equal(f.state(0).contentChanged,true);
  assert.throws(()=>f.cmd(0,f.body(0,'request')));
  classroomCommand(f.store,f.t.snapshot.code,f.t.token,{type:'close',requestId:randomUUID()});assert.equal(f.store.rooms[room.code].phase,'closed');
+});
+
+const legacyDigests=JSON.parse(readFileSync(new URL('./fixtures/ensemble-v1-digests.json',import.meta.url)));
+for(const episode of Object.keys(ensembleWorks))test(`${episode}: expanded prose preserves the v1 manuscript, action graph and old room through restore`,()=>{
+ assert.equal(ensembleDigest(episode,'ensemble-v1'),legacyDigests[episode]);
+ assert.notEqual(ensembleDigest(episode),legacyDigests[episode]);
+ const old=ensembleWork(episode,'ensemble-v1'),current=ensembleWorks[episode];
+ const withoutProse=work=>JSON.parse(JSON.stringify(work,(key,value)=>key==='text'?undefined:value));
+ assert.deepEqual(withoutProse(current),withoutProse(old));
+ assert.deepEqual(ensembleReadings(episode),ensembleReadings(episode,'ensemble-v1'));
+ for(const [key,node]of Object.entries(old.nodes))assert(current.nodes[key].text.length>node.text.length*2,`${episode}/${key}: prose not expanded`);
+ const f=fixture(episode,'ensemble-v1'),newRoom=fixture(episode);
+ assert.equal(newRoom.state(0).activityVersion,'ensemble-v2');
+ assert.equal(newRoom.state(0).current.edition,'ensemble-v2');
+ let turns=0;
+ while(f.state(0).current.node!=='end'){
+  assert(++turns<65);const w=f.store.room(f.students[0].snapshot.code).worlds[0],node=ensembleNode(w),i=node.actor;
+  assert.equal(f.state(i).current.text,node.variants?.find(v=>Object.entries(v.when).every(([k,v])=>w.facts[k]===v))?.text||old.nodes[w.node].text);
+  f.cmd(i,f.body(i,f.state(i).current.choices[0].id));
+  const restored=new RoomStore({snapshot:{version:3,rooms:f.store.rooms,classrooms:f.store.classrooms},pauseOnRestore:false});
+  assert.deepEqual(restored.get(f.students[0].snapshot.code,f.students[0].token,9).current,f.state(0).current);
+  assert(!f.state(0).contentChanged);
+ }
+});
+test('unrecognized or absent world editions are rejected without dropping valid legacy progress',()=>{
+ for(const edition of ['ensemble-v1','ensemble-v2']){
+  const w=createEnsembleWorld('happy-prince-v1',['a','b'],edition);assert(validEnsembleWorld(w));
+  const n=ensembleNode(w);assert.equal(ensembleWorldView(w,'a').text,n.text);
+  for(const invalid of [undefined,'ensemble-v999']){
+   const bad={...w,edition:invalid};assert.equal(validEnsembleWorld(bad),false);
+   assert.throws(()=>ensembleStep(bad,0,'request'));
+  }
+ }
 });

@@ -1,13 +1,13 @@
 import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { createHash } from 'node:crypto';
-import { ensembleVersion, ensembleWorks, isEnsemble } from '../dist/ensemble-content.js';
+import { ensembleVersion, ensembleWork, isEnsemble } from '../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, validEnsembleWorld } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',status=409)=>{if(!ok)throw new RoomError(status,text);};
-export const ensembleDigest=episode=>ensembleWorks[episode]?createHash('sha256').update(JSON.stringify({version:ensembleVersion,work:ensembleWorks[episode],readings:ensembleReadings(episode)})).digest('hex'):null;
+export const ensembleDigest=(episode, edition=ensembleVersion)=>ensembleWork(episode,edition)?createHash('sha256').update(JSON.stringify({version:edition,work:ensembleWork(episode,edition),readings:ensembleReadings(episode,edition)})).digest('hex'):null;
 export function startEnsemble(room){
  need(room.roster.length===4,'역할 분담 활동은 네 명이 준비하면 시작해요.');
- room.worlds=[createEnsembleWorld(room.episode,room.roster.slice(0,2).map(p=>p.id)),createEnsembleWorld(room.episode,room.roster.slice(2,4).map(p=>p.id))];
+ room.worlds=[createEnsembleWorld(room.episode,room.roster.slice(0,2).map(p=>p.id),room.activityVersion),createEnsembleWorld(room.episode,room.roster.slice(2,4).map(p=>p.id),room.activityVersion)];
  room.stage='ensemble';
 }
 export function validEnsembleRoom(room){
@@ -16,14 +16,14 @@ export function validEnsembleRoom(room){
  if(room.phase==='closed' && !room.worlds)return true;
  if(!Array.isArray(room.worlds)||room.worlds.length!==2)return false;
  const ids=room.worlds.flatMap(w=>w.members||[]);
- return ids.length===4 && new Set(ids).size===4 && ids.every(id=>room.roster.some(p=>p.id===id)) && room.worlds.every(w=>w.episode===room.episode && validEnsembleWorld(w));
+ return ids.length===4 && new Set(ids).size===4 && ids.every(id=>room.roster.some(p=>p.id===id)) && room.worlds.every(w=>w.episode===room.episode && w.edition===room.activityVersion && validEnsembleWorld(w));
 }
 export function ensemblePublic(room, player){
  const world=room.worlds?.find(w=>w.members.includes(player.id));
  if(!world)return null;
  const view=ensembleWorldView(world,player.id), partner=world.members.find(id=>id!==player.id);
  const allRead=room.worlds.every(w=>w.members.every(id=>w.readers.includes(id)));
- return {...view,world:room.worlds.indexOf(world)+1,partner,scenes:ensembleSceneMap(room.episode),question:ensembleWorks[room.episode].question,
+ return {...view,world:room.worlds.indexOf(world)+1,partner,scenes:ensembleSceneMap(room.episode,room.activityVersion),question:ensembleWork(room.episode,room.activityVersion).question,
   comparisons:allRead?room.worlds.map((w,i)=>({pair:i+1,outcome:w.facts.outcome||'체험을 마쳤어요.',events:w.events.filter(e=>!e.private).map(({speech,...e})=>e)})):null};
 }
 export function ensembleCommand(room,player,input){
@@ -37,7 +37,7 @@ export function ensembleCommand(room,player,input){
  }else if(input.action==='reflect'){
   need(world.node==='end' && room.worlds.every(w=>w.members.every(id=>w.readers.includes(id))),'모두 원작을 읽고 두 쌍의 결과를 비교한 뒤 마무리해요.');
   need(typeof input.speech==='string'&&input.speech.trim().length>0&&[...input.speech].length<=2000,'근거와 내 생각을 2,000자 안으로 적어 주세요.',400);
-  need(Number.isInteger(input.sourceScene)&&input.sourceScene>=0&&input.sourceScene<ensembleWorks[room.episode].scenes.length,'함께 읽은 대목을 골라 주세요.',400);
+  need(Number.isInteger(input.sourceScene)&&input.sourceScene>=0&&input.sourceScene<ensembleWork(room.episode,room.activityVersion).scenes.length,'함께 읽은 대목을 골라 주세요.',400);
   need(!world.reflections[player.id],'이미 제출한 생각이에요. 내 기록에서 확인해 주세요.');
   world.reflections[player.id]={text:input.speech.trim(),scene:input.sourceScene,requestId:input.requestId};room.acks.done[player.id]=true;
  }else{
@@ -48,10 +48,10 @@ export function ensembleCommand(room,player,input){
  if(room.roster.every(p=>room.acks.done[p.id]))room.stage='wrap';
 }
 export function ensembleTeacherProgress(room){
- return {pairs:(room.worlds||[]).map((w,i)=>({number:i+1,title:ensembleWorks[room.episode].scenes[ensembleNode(w)?.scene??w.events.at(-1)?.scene??0].title,ended:w.node==='end',waitingFor:ensembleNode(w)?w.members[ensembleNode(w).actor]:null})),done:room.roster.filter(p=>room.acks.done[p.id]).length};
+ return {pairs:(room.worlds||[]).map((w,i)=>({number:i+1,title:ensembleWork(room.episode,room.activityVersion).scenes[ensembleNode(w)?.scene??w.events.at(-1)?.scene??0].title,ended:w.node==='end',waitingFor:ensembleNode(w)?w.members[ensembleNode(w).actor]:null})),done:room.roster.filter(p=>room.acks.done[p.id]).length};
 }
 export function ensembleWritingRecords(store,c){
- return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.map((id,seat)=>({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWorks[room.episode].roles[seat],episode:room.episode,round:room.round,revision:1,
+ return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.map((id,seat)=>({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWork(room.episode,room.activityVersion).roles[seat],episode:room.episode,round:room.round,revision:1,
  speeches:w.events.filter(e=>e.actor===seat&&e.speech).map(e=>({text:e.speech,meaning:e.label,speaker:e.role,response:(()=>{const reply=w.events.find(next=>next.id>e.id&&next.actor!==seat&&!next.private);return reply?[reply.label,reply.speech].filter(Boolean).join(' · '):'이후 상대의 응답 없음';})(),requestId:e.requestId})),
- reflections:w.reflections[id]?[{title:ensembleWorks[room.episode].scenes[w.reflections[id].scene].title,text:w.reflections[id].text,source:{label:'원작 요약',text:ensembleWorks[room.episode].scenes[w.reflections[id].scene].original}}]:[],history:[]})));});
+ reflections:w.reflections[id]?[{title:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].title,text:w.reflections[id].text,source:{label:'원작 요약',text:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].original}}]:[],history:[]})));});
 }

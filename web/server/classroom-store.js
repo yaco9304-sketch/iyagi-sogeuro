@@ -97,7 +97,7 @@ export function createClassroom(store, input) {
     for (let i = 1; i <= input.groups; i++) {
       const roomCode = availableCode(draft);
       const room = newDiscussion(draft, { episode, code: roomCode, key: randomUUID() });
-      if (isEnsemble(input)) { room.activityVersion=input.activityVersion; room.contentDigest=ensembleDigest(input.episode); }
+      if (isEnsemble(input)) { room.activityVersion=input.activityVersion; room.contentDigest=ensembleDigest(input.episode,input.activityVersion); }
       if (input.activityVersion === readingActivity) { room.activityVersion = readingActivity; room.contentDigest = readingDigest; }
       if (dialogueDefinitionFor(input)) { room.activityVersion = input.activityVersion; room.contentDigest = dialogueDefinitionFor(input).digest; }
       if(input.writingVersion){room.writingVersion=input.writingVersion;room.retentionUntil=value.retentionUntil;}

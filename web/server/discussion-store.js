@@ -20,7 +20,7 @@ export function digestFor(id) {
   if (!digests.has(id)) digests.set(id, hash(JSON.stringify(episode)));
   return digests.get(id);
 }
-export const discussionContentMatches = room => isEnsemble(room) ? Boolean(room.classroom && ensembleDigest(room.episode) === room.contentDigest) : isDialogueActivity(room) ? Boolean(room.classroom && dialogueDefinitionFor(room)?.digest === room.contentDigest) : isReadingActivity(room) ? room.episode === 'happy-prince-v1' && room.contentDigest === readingDigestFor(room.activityVersion) : room.activityVersion === activityVersion && Boolean(getEpisode(room.episode)) && room.contentDigest === digestFor(room.episode);
+export const discussionContentMatches = room => isEnsemble(room) ? Boolean(room.classroom && ensembleDigest(room.episode,room.activityVersion) === room.contentDigest) : isDialogueActivity(room) ? Boolean(room.classroom && dialogueDefinitionFor(room)?.digest === room.contentDigest) : isReadingActivity(room) ? room.episode === 'happy-prince-v1' && room.contentDigest === readingDigestFor(room.activityVersion) : room.activityVersion === activityVersion && Boolean(getEpisode(room.episode)) && room.contentDigest === digestFor(room.episode);
 export function guardDiscussion(room) { need(discussionContentMatches(room), '작품 자료가 바뀌었어요. 진행자에게 알려 주세요.'); }
 export const recoveryError = () => new RoomError(400, '방과 복구코드를 확인해 주세요.');
 const seat = (name, key) => ({ id: randomUUID(), nickname: name, token: randomBytes(32).toString('hex'), joinKey: key, ready: false, left: false });
