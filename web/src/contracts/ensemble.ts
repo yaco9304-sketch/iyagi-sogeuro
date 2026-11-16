@@ -1,0 +1,89 @@
+import { array, logical, numeric, object, text, workId } from './common.ts';
+import type { WorkId } from './common.js';
+import { validEnsembleWorld } from '../../dist/ensemble-engine.js';
+import { validFirstReading } from '../../dist/first-reading.js';
+
+export type Seat = 0 | 1;
+export function seat(value: unknown): Seat { if (value !== 0 && value !== 1) throw new Error('내 인물의 자리를 확인해 주세요.'); return value; }
+export function edition(value: unknown): 'ensemble-v1' | 'ensemble-v2' | 'ensemble-v3' { if (value !== 'ensemble-v1' && value !== 'ensemble-v2' && value !== 'ensemble-v3') throw new Error('이야기 판본을 확인해 주세요.'); return value; }
+export type Edition = ReturnType<typeof edition>;
+export function mark(value: unknown) { const m = object(value); return { page: numeric(m.page), block: numeric(m.block) }; }
+export type SourceMark = ReturnType<typeof mark>;
+export function event(value: unknown) {
+  const e = object(value);
+  return { id: numeric(e.id), node: text(e.node), scene: numeric(e.scene), actor: seat(e.actor), action: text(e.action), role: text(e.role), label: text(e.label), ...(e.speech === undefined ? {} : { speech: text(e.speech) }), private: logical(e.private), requestId: e.requestId == null ? null : text(e.requestId) };
+}
+export type StoryEvent = ReturnType<typeof event>;
+function reflection(value: unknown) {
+  const r = object(value);
+  return { ...r, text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }) };
+}
+export type Reflection = ReturnType<typeof reflection>;
+export function world(value: unknown) {
+  const w = object(value), members = array(w.members, text);
+  if (members.length !== 2 || members[0] === undefined || members[1] === undefined) throw new Error('인물 두 명을 확인해 주세요.');
+  const pair: [string, string] = [members[0], members[1]];
+  return { ...w, edition: edition(w.edition), episode: workId(w.episode), members: pair, node: text(w.node), revision: numeric(w.revision), facts: object(w.facts), events: array(w.events, event), readers: array(w.readers, text), reflections: Object.fromEntries(Object.entries(object(w.reflections)).map(([id, r]) => [id, reflection(r)])) };
+}
+export type World = ReturnType<typeof world>;
+export function firstReadingState(value: unknown) {
+  if (!validFirstReading(value)) throw new Error('체험 전 읽기 기록을 확인해 주세요.');
+  const s = object(value);
+  return { version: 'first-reading-v1', key: text(s.key), position: numeric(s.position), note: text(s.note), entered: logical(s.entered) } satisfies { version: 'first-reading-v1'; key: string; position: number; note: string; entered: boolean };
+}
+export type FirstReadingState = ReturnType<typeof firstReadingState>;
+export function solo(value: unknown) {
+  const s = object(value);
+  if (!validEnsembleWorld(s.world)) throw new Error('이전 체험 기록의 판본을 확인해 주세요.');
+  return { ...s, id: text(s.id), world: world(s.world), ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }) };
+}
+export type Solo = ReturnType<typeof solo>;
+export function current(value: unknown) {
+  const v = object(value);
+  return { edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private) }; }), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event) }; }) };
+}
+export type Current = ReturnType<typeof current>;
+export function roomSnapshot(value: unknown) {
+  const s = object(value);
+  if (!['ensemble-v1', 'ensemble-v2', 'ensemble-v3'].includes(String(s.activityVersion))) return { kind: 'other' } satisfies { kind: 'other' };
+  return { kind: 'ensemble', episode: workId(s.episode), edition: edition(s.activityVersion), code: text(s.code), group: numeric(s.group), round: text(s.round), me: text(s.me), phase: text(s.phase), paused: logical(s.paused), contentChanged: s.contentChanged === true, players: array(s.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: logical(p.ready), connected: p.connected !== false }; }), current: s.current == null ? null : current(s.current) } satisfies { kind: 'ensemble'; episode: WorkId; edition: Edition; code: string; group: number; round: string; me: string; phase: string; paused: boolean; contentChanged: boolean; players: { id: string; nickname: string; ready: boolean; connected: boolean }[]; current: Current | null };
+}
+export type RoomSnapshot = Extract<ReturnType<typeof roomSnapshot>, { kind: 'ensemble' }>;
+export function work(value: unknown) {
+  const w = object(value);
+  return { title: text(w.title), roles: array(w.roles, text), question: text(w.question), scenes: array(w.scenes, item => { const s = object(item); return { title: text(s.title) }; }) };
+}
+export type Work = ReturnType<typeof work>;
+export function reading(value: unknown) { const p = object(value); return { title: text(p.title), label: text(p.label), text: text(p.text), source: text(p.source) }; }
+export type Reading = ReturnType<typeof reading>;
+export function linkedPage(value: unknown) { const p = object(value); return { ...reading(p), index: numeric(p.index) }; }
+export type LinkedPage = ReturnType<typeof linkedPage>;
+export function evidence(value: unknown) { if (value == null) return null; const e = object(value); return { title: text(e.title), label: text(e.label), text: text(e.text), location: text(e.location), page: numeric(e.page), block: numeric(e.block) }; }
+export function learning(value: unknown) {
+  if (value == null) return null;
+  const l = object(value);
+  return { scene: numeric(l.scene), own: l.own == null ? null : event(l.own), reply: l.reply == null ? null : event(l.reply), received: l.received == null ? null : event(l.received), question: text(l.question) };
+}
+export type Learning = ReturnType<typeof learning>;
+export function art(value: unknown) { if (value == null) return null; const a = object(value); return { src: text(a.src), small: a.small == null ? null : text(a.small), width: numeric(a.width), height: numeric(a.height), alt: text(a.alt) }; }
+export type Art = NonNullable<ReturnType<typeof art>>;
+export function firstConfig(value: unknown) {
+  if (value == null) return null;
+  const c = object(value);
+  return { key: text(c.key), question: text(c.question), pages: array(c.pages, item => { const p = object(item); return { title: text(p.title), label: text(p.label), location: p.location == null ? '' : text(p.location), blocks: array(p.blocks, item => { const b = object(item); return { kind: b.kind == null ? 'narration' : text(b.kind), speaker: b.speaker == null ? null : text(b.speaker), text: text(b.text) }; }) }; }) };
+}
+export type FirstConfig = NonNullable<ReturnType<typeof firstConfig>>;
+export function briefing(value: unknown) {
+  if (value == null) return null;
+  const b = object(value), f = b.frame == null ? null : object(b.frame);
+  return { lines: array(b.lines, text), frame: f ? { known: text(f.known), purpose: text(f.purpose), constraint: text(f.constraint), unknown: text(f.unknown) } : null };
+}
+export type Briefing = ReturnType<typeof briefing>;
+export type Draft = { selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null };
+export function draft(value: unknown, defaults: Draft): Draft {
+  if (value == null) return defaults;
+  const d = object(value);
+  let sourceMark: SourceMark | null = null;
+  if (d.sourceMark != null) try { sourceMark = mark(d.sourceMark); } catch {}
+  return { selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };
+}

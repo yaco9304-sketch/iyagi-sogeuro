@@ -22,6 +22,7 @@ async function enter(p,id,actions,seat){
  let w=createEnsembleWorld(id,seat===0?['me','partner']:['partner','me'],'ensemble-v2');for(const a of actions)w=ensembleStep(w,ensembleNode(w).actor,a);
  await p.goto(base);await p.evaluate(({id,w,seat})=>{localStorage.clear();localStorage.setItem(`iyagi-ensemble-solo-v1:${id}:seat${seat}`,JSON.stringify({id:`art-${id}`,world:w}));},{id,w,seat});
  await p.goto(`${base}/ensemble.html?solo=${id}&seat=${seat}`);
+ await p.locator('[data-first-reading=next],[data-first-reading=start],#stage-title').first().waitFor();
  while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();
  if(await p.locator('[data-first-reading=start]').count())await p.locator('[data-first-reading=start]').click();
  await p.locator('[data-scene-image]').waitFor({state:'attached'});return w;

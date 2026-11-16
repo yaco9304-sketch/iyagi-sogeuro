@@ -6,7 +6,7 @@
 
 Node.js 24가 필요하다. 처음 받았다면 `npm ci`로 의존성을 설치한다. 이 문서와 `server.js`가 있는 폴더에서 실행한다. 저장소에서는 `web`, 배포 묶음에서는 `source` 폴더다.
 
-`npm start`는 새 TypeScript의 타입 검사와 React 화면 빌드 후 서버를 실행한다. 이미 빌드한 파일을 실행할 때는 `node server.js`도 사용할 수 있다. 기존 `dist`에는 직접 작성한 코드와 미디어가 있으므로 폴더 전체를 삭제하지 않는다. 새 생성물은 `dist/react`에 둔다. 현재 React 전환 대상은 교사 공간이며 학생 화면 전체의 전환 완료를 뜻하지 않는다.
+`npm start`는 새 TypeScript의 타입 검사와 React 화면 빌드 후 서버를 실행한다. 이미 빌드한 파일을 실행할 때는 `node server.js`도 사용할 수 있다. 기존 `dist`에는 직접 작성한 코드와 미디어가 있으므로 폴더 전체를 삭제하지 않는다. 새 생성물은 `dist/react`에 둔다. 교사 공간과 다섯 작품의 연결 사건 화면은 React·TypeScript를 사용한다. 책 선택·기존 단독 체험·설정 등 나머지 화면의 전환은 진행 중이다.
 
 ```sh
 npm start

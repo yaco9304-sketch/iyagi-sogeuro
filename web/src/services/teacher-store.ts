@@ -1,7 +1,9 @@
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion } from '../../dist/ensemble-content.js';
 import { newHostKey } from '../../dist/friend-host-key.js';
-import { classCode, object, parseResult, parseSession, parseWriting, storedSession, text, workId, workRoles } from '../contracts/teacher.js';
-import type { ClassroomSnapshot, Command, Pending, Recovery, Session, WorkId, Writing } from '../contracts/teacher.js';
+import { classCode, parseResult, parseSession, parseWriting, storedSession } from '../contracts/teacher.js';
+import { object, text, workId, workRoles } from '../contracts/common.js';
+import type { WorkId } from '../contracts/common.js';
+import type { ClassroomSnapshot, Command, Pending, Recovery, Session, Writing } from '../contracts/teacher.js';
 
 export const teacherViewLabels = {
   home: '교사 공간', before: '수업 전', during: '수업 중', after: '수업 후', create: '새 수업 열기', recover: '진행하던 수업 이어받기', prepare: '참가 준비', key: '교사 복구 열쇠', monitor: '모둠 진행·연결 복구', writing: '학생 글', storage: '기록 보관·삭제',

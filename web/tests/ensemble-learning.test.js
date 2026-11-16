@@ -7,7 +7,6 @@ import {ensembleLearning,ensembleSourcePages,ensembleEvidence} from '../dist/ens
 import {ensembleDigest} from '../server/ensemble-flow.js';
 import {ensembleArt} from '../dist/ensemble-art.js';
 import {ensembleArtCatalog} from '../dist/ensemble-art-catalog.js';
-import {connectedEnding} from '../dist/ensemble-learning-view.js';
 const play=(id,actions,edition='ensemble-v3')=>actions.reduce((world,action)=>ensembleStep(world,ensembleNode(world).actor,action),createEnsembleWorld(id,['a','b'],edition));
 const finish=id=>{let world=createEnsembleWorld(id,['a','b']);while(world.node!=='end'){assert(world.revision<65);world=ensembleStep(world,ensembleNode(world).actor,ensembleChoices(world)[0].id);}return world;};
 
@@ -102,11 +101,5 @@ test('new explanation and deferred-disclosure actions have artwork without chang
  assert.equal(ensembleArt(ensembleWorldView(king,'b')).src,ensembleArtCatalog.loom.src);
 });
 
-test('a recovered submitted reflection uses its saved source scene instead of another device draft',()=>{
- const world=finish('emperor-clothes-v1'),view=ensembleWorldView(world,'a');
- const sourceScene=0,pages=ensembleSourcePages(world.episode,world.edition,sourceScene),sourceMark={page:pages[0].index,block:0};
- view.reflection={text:'속생각과 칭찬이 달랐다.',scene:sourceScene,sourceMark};view.comparisons=[{outcome:world.facts.outcome,events:[]}];
- const html=connectedEnding(view,{work:ensembleWork(world.episode),solo:true,sourceScene:2,artMarkup:''});
- assert(html.includes(pages[0].title));assert(!html.includes('data-source-pick='));
- assert(html.includes('속생각과 칭찬이 달랐다.'));assert(!html.includes('<textarea'));
-});
+// Saved-source scene rendering is covered by the actual React browser journey
+// in react-student-browser.mjs, including a conflicting local draft after submit.

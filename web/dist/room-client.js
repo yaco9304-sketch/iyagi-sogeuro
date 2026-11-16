@@ -45,6 +45,13 @@ export class RoomClient {
     this.snapshot = snapshot; this.connected = true; this.unavailable = false;
     if (changed) this.emit('snapshot');
   }
+  /**
+   * @param {string | undefined} episode
+   * @param {number | undefined} group
+   * @param {string | undefined} activityVersion
+   * @param {string | undefined} writingVersion
+   * @param {string | undefined} rosterVersion
+   */
   async enter(kind, nickname, code = '', previous = null, episode = undefined, group = undefined, activityVersion = undefined, writingVersion = undefined, rosterVersion = undefined) {
     if (this.busy) return;
     const generation = this.generation;

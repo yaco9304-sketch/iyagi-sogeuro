@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { relative, resolve } from 'node:path';
 
@@ -8,7 +8,8 @@ const output = resolve(web, 'dist/react');
 const development = process.env.IYAGI_UI_DEV === '1';
 await mkdir(output, { recursive: true });
 const result = await build({
-  absWorkingDir: web, entryPoints: { 'teacher-workspace': 'src/teacher/mount.tsx' },
+  absWorkingDir: web, entryPoints: { 'teacher-workspace': 'src/teacher/mount.tsx', 'ensemble-workspace': 'src/experience/mount.tsx' },
+  splitting: true, chunkNames: 'shared-[hash]',
   outdir: output, bundle: true, format: 'esm', platform: 'browser',
   target: ['chrome110', 'edge110', 'safari16'], jsx: 'automatic', charset: 'utf8',
   minify: !development, sourcemap: false, metafile: true,
@@ -17,5 +18,7 @@ const result = await build({
     builder.onResolve({ filter: /dist\/.*\.js$/ }, args => ({ path: '../' + relative(resolve(web, 'dist'), resolve(args.resolveDir, args.path)).replaceAll('\\', '/'), external: true }));
   } }],
 });
+const generated = new Set(Object.keys(result.metafile.outputs).map(path => resolve(web, path)));
+for (const name of await readdir(output)) if (/^shared-[A-Z0-9]+\.js$/.test(name) && !generated.has(resolve(output, name))) await rm(resolve(output, name));
 await writeFile(resolve(web, 'build-ui-meta.json'), JSON.stringify(result.metafile, null, 2) + '\n');
 console.log(JSON.stringify({ mode: development ? 'development' : 'production', outputs: Object.keys(result.metafile.outputs) }));

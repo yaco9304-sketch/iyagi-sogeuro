@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { parseResult, parseSession, parseWriting, storedSession, workRoles } from '../src/contracts/teacher.ts';
+import { parseResult, parseSession, parseWriting, storedSession } from '../src/contracts/teacher.ts';
+import { workRoles } from '../src/contracts/common.ts';
 import { RoomStore } from '../server/room-store.js';
 import { createClassroom, joinClassroom, classroomCommand } from '../server/classroom-store.js';
 import { getTeacherWriting } from '../server/class-writing-store.js';

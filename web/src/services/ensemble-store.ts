@@ -1,0 +1,176 @@
+import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork } from '../../dist/ensemble-content.js';
+import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleChoices } from '../../dist/ensemble-engine.js';
+import { ensembleReadings } from '../../dist/ensemble-readings.js';
+import { ensembleArt } from '../../dist/ensemble-art.js';
+import { ensembleLearning, ensembleSourcePages, ensembleEvidence } from '../../dist/ensemble-learning.js';
+import { ensembleLiteraryLinks } from '../../dist/ensemble-literary-data.js';
+import { connectedReadingConfig } from '../../dist/ensemble-entry-reading.js';
+import { soloRoleBriefing } from '../../dist/solo-role-briefing.js';
+import { editorialData, editorialText } from '../../dist/editorial-copy.js';
+import { playEffect } from '../../dist/sound-effects.js';
+import { roomClient } from '../../dist/room-client.js';
+import { array, isWorkId, object, text } from '../contracts/common.ts';
+import type { WorkId } from '../contracts/common.js';
+import * as parse from '../contracts/ensemble.ts';
+import type { Art, Briefing, Current, Draft, FirstConfig, FirstReadingState, Learning, LinkedPage, Reading, RoomSnapshot, Seat, Solo, SourceMark, Work } from '../contracts/ensemble.js';
+
+export const works = Object.entries(ensembleWorks).map(([id, value]) => ({ id, ...parse.work(value) }));
+export type Scene = { view: Current; work: Work; art: Art | null; solo: boolean; closed: boolean; paused: boolean; group: number | null; upgrade: boolean; partner: RoomSnapshot['players'][number] | null };
+export type Screen =
+  | { kind: 'entry'; classCode: string }
+  | { kind: 'roles'; id: WorkId; work: Work }
+  | { kind: 'first-reading'; config: FirstConfig; reading: FirstReadingState; briefing: Briefing }
+  | { kind: 'connecting' }
+  | { kind: 'other' }
+  | { kind: 'changed' }
+  | { kind: 'finished' }
+  | { kind: 'lobby'; snapshot: RoomSnapshot; work: Work }
+  | { kind: 'role-change'; scene: Scene; roleKey: string }
+  | { kind: 'turn'; scene: Scene }
+  | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string };
+export type OpenDialog =
+  | { kind: 'reading'; view: Current; page: Reading; index: number; count: number; sourceScene: number; sceneCount: number }
+  | { kind: 'history'; view: Current }
+  | { kind: 'scene'; art: Art };
+export type State = { screen: Screen; draft: Draft; dialog: OpenDialog | null; error: string; notice: string; busy: boolean; blocked: boolean; retry: boolean; focus: { revision: number; selector: string; preventScroll: boolean } };
+const emptyDraft = (): Draft => ({ selected: '', text: '', page: 0, originalFinished: false, sourceScene: 0, sourceMark: null });
+function read(key: string): unknown { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : null; } catch { return null; } }
+function message(error: unknown) { return error instanceof Error ? error.message : '이야기 정보를 확인해 주세요.'; }
+export function download(value: unknown, filename: string) {
+  const url = URL.createObjectURL(new Blob([typeof value === 'string' ? value : JSON.stringify(value, null, 2)], { type: 'text/plain;charset=utf-8' }));
+  const link = document.createElement('a'); link.href = url; link.download = filename; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export function createEnsembleStore(search: string) {
+  const params = new URLSearchParams(search), requested = params.get('solo'), soloId = requested && isWorkId(requested) ? requested : null;
+  const requestedSeat = /^[01]$/.test(params.get('seat') ?? '') ? parse.seat(Number(params.get('seat'))) : null;
+  const oldSoloKey = `iyagi-ensemble-solo-v1:${soloId}`, soloKey = requestedSeat === null ? oldSoloKey : `${oldSoloKey}:seat${requestedSeat}`;
+  let localWarning = '', actionError = '', solo: Solo | null = null, config: FirstConfig | null = null;
+  let currentKey = '', draft = emptyDraft(), opened: OpenDialog | null = null, returnId = 'open-reading';
+  let focus = { revision: 0, selector: '', preventScroll: true }, active = false, unsubscribe: (() => void) | null = null;
+  const listeners = new Set<() => void>();
+  function keep(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { localWarning = '이 기기에 저장하지 못했어요. 이 탭을 열어 두고 글을 내려받아 주세요.'; return false; } }
+  function prepare() {
+    if (!solo || !soloId) { config = null; return; }
+    config = parse.firstConfig(editorialData(connectedReadingConfig(soloId, solo.world.members.indexOf('me'))));
+    if (config && (!solo.world.revision || solo.firstReading)) {
+      if (!solo.firstReading) solo = { ...solo, firstReading: { version: 'first-reading-v1', key: config.key, position: 0, note: '', entered: false } };
+      keep(soloKey, solo);
+    } else config = null;
+  }
+  if (soloId) {
+    const saved = read(soloKey);
+    if (saved) try { solo = parse.solo(saved); if (solo.world.episode !== soloId) throw Error(); }
+    catch { keep(`iyagi-ensemble-incompatible:${soloId}:${Date.now()}`, saved); localWarning = '이 기기의 이전 체험을 읽지 못했어요. 기록은 남겨 두고 새 체험을 시작할 수 있어요.'; solo = null; }
+    if (requestedSeat !== null && !solo) {
+      const previous = read(oldSoloKey); let candidate: Solo | null = null;
+      if (previous) try { candidate = parse.solo(previous); } catch {}
+      solo = candidate?.world.episode === soloId && candidate.world.members.indexOf('me') === requestedSeat ? candidate : { id: crypto.randomUUID(), world: parse.world(createEnsembleWorld(soloId, requestedSeat === 0 ? ['me', 'partner'] : ['partner', 'me'])) };
+      keep(soloKey, solo);
+    }
+    prepare();
+  }
+  function room() { return roomClient.snapshot == null ? null : parse.roomSnapshot(roomClient.snapshot); }
+  function view(): Current | null {
+    if (solo && soloId) return parse.current({ ...ensembleWorldView(solo.world, 'me'), question: parse.work(ensembleWork(soloId, solo.world.edition)).question, comparisons: solo.world.readers.includes('me') ? [{ pair: 1, outcome: solo.world.facts.outcome ?? '', events: solo.world.events.filter(event => !event.private) }] : null });
+    const snapshot = room(); return snapshot?.kind === 'ensemble' ? snapshot.current : null;
+  }
+  function saveDraft() { if (currentKey) keep(`ensemble-draft:${currentKey}`, { selected: draft.selected, text: draft.text, page: draft.page, originalFinished: draft.originalFinished, sourceScene: draft.sourceScene, ...(draft.sourceMark ? { sourceMark: draft.sourceMark } : {}) }); }
+  function loadDraft(v: Current, snapshot: RoomSnapshot | null) {
+    const key = solo ? `${solo.id}:${v.node}` : `${snapshot?.round}:${snapshot?.me}:${v.node}`;
+    if (key === currentKey) return;
+    currentKey = key; const learning = v.node === 'end' ? parse.learning(ensembleLearning(v)) : null;
+    const defaults = { ...emptyDraft(), page: array(ensembleSourcePages(v.episode, v.edition, learning?.scene ?? v.scene), parse.linkedPage)[0]?.index ?? 0, sourceScene: learning?.scene ?? 0 };
+    try { draft = parse.draft(read(`ensemble-draft:${key}`), defaults); } catch { draft = defaults; }
+    const count = parse.work(ensembleWork(v.episode, v.edition)).scenes.length;
+    if (!Number.isInteger(draft.sourceScene) || draft.sourceScene < 0 || draft.sourceScene >= count) draft = { ...draft, sourceScene: defaults.sourceScene };
+    if (!ensembleEvidence(v.episode, v.edition, draft.sourceScene, draft.sourceMark)) draft = { ...draft, sourceMark: null };
+  }
+  function screen(): Screen {
+    if (solo?.firstReading && config && !solo.firstReading.entered) {
+      const [id, role] = config.key.split('/');
+      return { kind: 'first-reading', config, reading: solo.firstReading, briefing: parse.briefing(soloRoleBriefing(id, role)) };
+    }
+    if (soloId && !solo) return { kind: 'roles', id: soloId, work: parse.work(ensembleWorks[soloId]) };
+    if (!solo && !roomClient.session) return { kind: 'entry', classCode: params.get('class') ?? '' };
+    const snapshot = room();
+    if (!solo && !snapshot) return { kind: 'connecting' };
+    if (!solo && snapshot?.kind === 'other') return { kind: 'other' };
+    const s = snapshot?.kind === 'ensemble' ? snapshot : null;
+    if (!solo && s?.phase === 'lobby') return { kind: 'lobby', snapshot: s, work: parse.work(ensembleWork(s.episode, s.edition)) };
+    if (!solo && s?.contentChanged) return { kind: 'changed' };
+    const v = view(); if (!v) return { kind: 'finished' };
+    loadDraft(v, s);
+    const work = parse.work(ensembleWork(v.episode, v.edition));
+    const scene: Scene = { view: v, work, art: parse.art(ensembleArt(v)), solo: Boolean(solo), closed: !solo && s?.phase === 'closed', paused: !solo && s?.paused === true, group: solo ? null : s?.group ?? null, upgrade: Boolean(solo && solo.world.edition !== ensembleVersion), partner: s?.players.find(p => p.id === v.partner) ?? null };
+    const roleKey = `ensemble-role:${solo ? solo.id : s?.round}:${v.seat}`, previousRole = read(roleKey);
+    if (!previousRole) keep(roleKey, v.role);
+    if (previousRole && previousRole !== v.role && v.node !== 'end') return { kind: 'role-change', scene, roleKey };
+    if (v.node !== 'end') return { kind: 'turn', scene };
+    const sourceScene = v.reflection?.scene ?? draft.sourceScene, learning = parse.learning(ensembleLearning(v));
+    const links = array(object(ensembleLiteraryLinks)[v.episode], object), question = links[sourceScene]?.question;
+    return { kind: 'ending', scene, learning, sourceScene, pages: array(ensembleSourcePages(v.episode, v.edition, sourceScene), parse.linkedPage), question: typeof question === 'string' ? question : learning?.question ?? work.question, evidence: parse.evidence(ensembleEvidence(v.episode, v.edition, sourceScene, v.reflection?.sourceMark ?? draft.sourceMark)), firstThought: solo?.firstReading?.note ?? '' };
+  }
+  let state: State = { screen: { kind: 'entry', classCode: '' }, draft, dialog: null, error: '', notice: '', busy: false, blocked: false, retry: false, focus };
+  function refresh() {
+    try {
+      const next = screen(), v = next.kind === 'turn' || next.kind === 'ending' || next.kind === 'role-change' ? next.scene.view : null;
+      state = { screen: next, draft, dialog: opened, error: actionError || (!soloId ? roomClient.error || roomClient.storageWarning : '') || localWarning, notice: v ? `${v.title} · ${v.node === 'end' ? '체험 마침' : v.myTurn ? '내 차례' : v.partnerRole + ' 차례'}` : '', busy: !soloId && roomClient.busy, blocked: !soloId && Boolean(next.kind === 'turn' || next.kind === 'ending' ? next.scene.closed || next.scene.paused || roomClient.busy || !roomClient.connected || roomClient.pending : roomClient.busy), retry: !soloId && Boolean(roomClient.pending && !roomClient.busy), focus };
+    } catch (error) { state = { ...state, error: message(error) }; }
+    for (const listener of listeners) listener();
+  }
+  function focusOn(selector: string, preventScroll = false) { focus = { revision: focus.revision + 1, selector, preventScroll }; }
+  async function run(action: () => unknown | Promise<unknown>) { actionError = ''; try { await action(); } catch (error) { actionError = message(error); } refresh(); }
+  function persistSolo() { if (solo) keep(soloKey, solo); }
+  function readingDialog() {
+    const v = view(); if (!v) return;
+    const pages = array(ensembleReadings(v.episode, v.edition), parse.reading), index = Math.max(0, Math.min(draft.page, pages.length - 1)), page = pages[index]; if (!page) return;
+    const connected = v.node === 'end' && v.edition === 'ensemble-v3';
+    const read = connected ? array(ensembleSourcePages(v.episode, v.edition, draft.sourceScene), parse.linkedPage).some(p => p.index === index) : index === pages.length - 1;
+    draft = { ...draft, page: index, originalFinished: draft.originalFinished || read }; saveDraft();
+    opened = { kind: 'reading', view: v, page, index, count: pages.length, sourceScene: draft.sourceScene, sceneCount: parse.work(ensembleWork(v.episode, v.edition)).scenes.length };
+  }
+  async function act(action: string, speech?: string, sourceScene?: number, sourceMark?: SourceMark) {
+    const v = view(); if (!v) return;
+    if (solo) {
+      if (action === 'read-original') solo = { ...solo, world: { ...solo.world, readers: ['me'] } };
+      else if (action === 'reflect') { if (sourceScene === undefined || speech === undefined) return; solo = { ...solo, world: { ...solo.world, reflections: { ...solo.world.reflections, me: { text: speech, scene: sourceScene, ...(sourceMark ? { sourceMark } : {}) } } } }; }
+      else solo = { ...solo, world: parse.world(ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, speech)) };
+      persistSolo();
+    } else await roomClient.command('ensemble-action', { action, ensembleRevision: v.revision, ...(speech === undefined ? {} : { speech }), ...(sourceScene === undefined ? {} : { sourceScene }), ...(sourceMark ? { sourceMark } : {}) });
+    focusOn(action === 'read-original' ? '#reflection-title' : action === 'reflect' ? '#submitted-thought' : '#stage-title');
+  }
+  refresh();
+  return {
+    getSnapshot: () => state,
+    subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
+    start() { if (active) return; active = true; if (!soloId) { unsubscribe = roomClient.subscribe(refresh); roomClient.start(); } else { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } refresh(); },
+    stop() { active = false; unsubscribe?.(); unsubscribe = null; if (!soloId) { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } },
+    setText(value: string) { draft = { ...draft, text: value }; if (value.trim()) actionError = ''; saveDraft(); refresh(); },
+    select(value: string) { draft = { ...draft, selected: value }; saveDraft(); refresh(); },
+    sourceScene(value: number) { const v = view(); if (!v) return; draft = { ...draft, sourceScene: value }; if (v.edition === 'ensemble-v3') { if (!ensembleEvidence(v.episode, v.edition, value, draft.sourceMark)) draft.sourceMark = null; draft.page = array(ensembleSourcePages(v.episode, v.edition, value), parse.linkedPage)[0]?.index ?? draft.page; } saveDraft(); refresh(); },
+    pickSource(scene: number, mark: SourceMark, selector: string) { const v = view(); if (!v || v.node !== 'end' || v.reflection || !ensembleEvidence(v.episode, v.edition, scene, mark)) return; draft = { ...draft, sourceScene: scene, sourceMark: mark }; saveDraft(); if (opened?.kind === 'reading') readingDialog(); focusOn(selector, true); refresh(); },
+    clearMark() { draft = { ...draft, sourceMark: null }; saveDraft(); focusOn('#reflection-text', true); refresh(); },
+    chooseSeat(seat: Seat) { if (!soloId) return; solo = { id: crypto.randomUUID(), world: parse.world(createEnsembleWorld(soloId, seat === 0 ? ['me', 'partner'] : ['partner', 'me'])) }; prepare(); persistSolo(); refresh(); },
+    firstNote(note: string) { if (!solo?.firstReading) return; solo = { ...solo, firstReading: { ...solo.firstReading, note } }; persistSolo(); refresh(); },
+    firstPage(delta: number) { if (!solo?.firstReading || !config) return; const position = Math.max(0, Math.min(config.pages.length, solo.firstReading.position + delta)); if (position !== solo.firstReading.position) playEffect('page'); solo = { ...solo, firstReading: { ...solo.firstReading, position } }; persistSolo(); focusOn('#chapter-title'); refresh(); },
+    begin() { if (!solo?.firstReading) return; solo = { ...solo, firstReading: { ...solo.firstReading, entered: true } }; persistSolo(); focusOn('#stage-title'); refresh(); },
+    confirmRole(key: string, role: string) { keep(key, role); focusOn('#stage-title'); refresh(); },
+    join(code: string, group: number, nickname: string) { return run(() => roomClient.enter('class', nickname, code, null, undefined, group, ensembleVersion, ensembleWritingVersion)); },
+    recover(code: string, recoveryCode: string) { return run(() => roomClient.recover(code, recoveryCode)); },
+    ready() { return run(() => { const s = room(); if (s?.kind === 'ensemble') return roomClient.command('ready', { ready: !s.players.find(p => p.id === s.me)?.ready }); }); },
+    leave() { return run(async () => { if (await roomClient.command('leave')) roomClient.forget(); }); },
+    forget() { roomClient.forget(); refresh(); },
+    retry() { return run(() => roomClient.retry()); },
+    submit() { return run(() => act(draft.selected, draft.text.trim() || undefined)); },
+    reflect() { return run(() => { if (!draft.text.trim()) throw new Error('작품과 함께 읽은 생각을 적어 주세요.'); return act('reflect', draft.text, draft.sourceScene, draft.sourceMark ?? undefined); }); },
+    readOriginal() { return run(() => act('read-original')); },
+    npc() { return run(() => { if (!solo) return; const choices: unknown[] = ensembleChoices(solo.world); const first = choices[0]; if (first) return act(text(object(first).id)); }); },
+    open(kind: OpenDialog['kind']) { const v = view(); if (!v) return; returnId = kind === 'history' ? 'open-history' : kind === 'scene' ? 'open-scene' : 'open-reading'; if (kind === 'reading') readingDialog(); else if (kind === 'history') opened = { kind, view: v }; else { const art = parse.art(ensembleArt(v)); if (art) opened = { kind, art }; } refresh(); },
+    closeDialog() { if (!opened) return; opened = null; focusOn('#' + returnId, true); refresh(); },
+    page(delta: number) { if (opened?.kind !== 'reading') return; draft = { ...draft, page: draft.page + delta }; readingDialog(); focusOn('#reading [data-page="1"]:not(:disabled), #reading form button'); refresh(); },
+    download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },
+    restart() { if (!solo || !soloId || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; } solo = { id: crypto.randomUUID(), world: parse.world(createEnsembleWorld(soloId, solo.world.members)) }; currentKey = ''; prepare(); persistSolo(); refresh(); },
+  };
+}
+export type EnsembleStore = ReturnType<typeof createEnsembleStore>;
+export { editorialText };

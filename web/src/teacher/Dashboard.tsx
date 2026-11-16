@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react';
-import { workId } from '../contracts/teacher.js';
-import type { Command, TeacherGroup, WorkId } from '../contracts/teacher.js';
+import { workId } from '../contracts/common.js';
+import type { WorkId } from '../contracts/common.js';
+import type { Command, TeacherGroup } from '../contracts/teacher.js';
 import { teacherViewLabels, works } from '../services/teacher-store.js';
 import type { TeacherStore, TeacherView } from '../services/teacher-store.js';
 

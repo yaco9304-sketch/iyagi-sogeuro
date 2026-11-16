@@ -1,0 +1,32 @@
+import { Fragment, useState } from 'react';
+import type { ReactNode } from 'react';
+import type { Art, Current, Reading, SourceMark } from '../contracts/ensemble.js';
+import { array } from '../contracts/common.ts';
+import { linkedPage } from '../contracts/ensemble.ts';
+import { ensembleSourcePages, ensembleEvidence } from '../../dist/ensemble-learning.js';
+import type { EnsembleStore, Scene } from '../services/ensemble-store.js';
+
+export type Action = 'ready' | 'leave' | 'forget' | 'reading' | 'history' | 'scene' | 'read' | 'npc' | 'download' | 'restart' | 'clear-source-mark';
+export function Button({ action, store, children, primary = false, disabled = false, id }: { action: Action; store: EnsembleStore; children: ReactNode; primary?: boolean; disabled?: boolean; id?: string }) {
+  const commands = { ready: store.ready, leave: store.leave, forget: store.forget, reading: () => store.open('reading'), history: () => store.open('history'), scene: () => store.open('scene'), read: store.readOriginal, npc: store.npc, download: store.download, restart: store.restart, 'clear-source-mark': store.clearMark };
+  const target = id ?? (action === 'reading' ? 'open-reading' : action === 'history' ? 'open-history' : undefined);
+  return <button id={target} type="button" className={primary ? 'primary' : undefined} data-do={action} aria-haspopup={['reading', 'history', 'scene'].includes(action) ? 'dialog' : undefined} aria-controls={['reading', 'history', 'scene'].includes(action) ? 'reading' : undefined} disabled={disabled} onClick={() => { void commands[action](); }}>{children}</button>;
+}
+export function SceneImage({ art, role = '', store }: { art: Art | null; role?: string; store: EnsembleStore }) {
+  const [failed, setFailed] = useState(false);
+  if (!art) return null;
+  return <figure className="scene-figure"><button id="open-scene" type="button" className="scene-open" data-do="scene" aria-label={`장면 크게 보기: ${art.alt}`} aria-haspopup="dialog" disabled={failed} onClick={() => store.open('scene')}><img data-scene-image src={art.small ?? art.src} srcSet={art.small ? `${art.small} 640w, ${art.src} ${art.width}w` : undefined} sizes={art.small ? '(min-width: 1000px) 32vw, (min-width: 720px) 42vw, 90vw' : undefined} width={art.width} height={art.height} alt={art.alt} fetchPriority="high" decoding="async" hidden={failed} onError={() => setFailed(true)} /><span className="scene-image-fallback" hidden={!failed}>장면 그림을 불러오지 못했어요.</span><span className="scene-expand" aria-hidden="true" hidden={failed}>⤢</span></button>{role ? <figcaption>나, {role}</figcaption> : null}</figure>;
+}
+export function Heading({ scene }: { scene: Scene }) {
+  const { view, work, solo, group, closed } = scene;
+  return <><div className="stage-head"><div><p className="eyebrow">{work.title} · {solo ? '혼자 연결 사건' : `${group}모둠 ${view.world}쌍`} · 가상 체험</p><h1 id="stage-title" tabIndex={-1}>{view.title}</h1></div><p className="progress">{view.node === 'end' ? '체험 마침' : `${view.scene + 1} / ${work.scenes.length} 사건`} · 나, {view.role}</p></div>{closed ? <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p> : null}</>;
+}
+export function SourceBlocks({ view, page, index, sourceScene, sourceMark, sceneCount, store, prefix = 'inline' }: { view: Current; page: Reading; index: number; sourceScene: number; sourceMark: SourceMark | null; sceneCount: number; store: EnsembleStore; prefix?: string }) {
+  const linked = (scene: number) => array(ensembleSourcePages(view.episode, view.edition, scene), linkedPage).some(p => p.index === index);
+  const linkedScene = linked(sourceScene) ? sourceScene : Array.from({ length: sceneCount }, (_, i) => i).find(linked);
+  return <>{page.text.split(/\n\s*\n/).filter(Boolean).map((text, block) => {
+    const mark = { page: index, block }, allowed = !view.reflection && linkedScene !== undefined && Boolean(ensembleEvidence(view.episode, view.edition, linkedScene, mark)), picked = sourceMark?.page === index && sourceMark.block === block;
+    const id = `${prefix}-pick-${index}-${block}`;
+    return <Fragment key={block}><p id={`${prefix}-source-${index}-${block}`} className="prose">{text}</p>{allowed && linkedScene !== undefined ? <button id={id} type="button" className="source-pick" data-source-pick={`${index}:${block}`} data-source-scene={linkedScene} aria-pressed={picked} aria-describedby={`${prefix}-source-${index}-${block}`} onClick={() => store.pickSource(linkedScene, mark, '#' + id)}>{picked ? '짚은 말' : '이 말 짚기'}</button> : null}</Fragment>;
+  })}</>;
+}
