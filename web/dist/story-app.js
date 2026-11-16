@@ -84,7 +84,6 @@ let comparisonIndex = 0;
 let showThought = false;
 let readingStep = 0;
 let readingEntry = '';
-let toolSourceIndex = 0;
 const pendingHostRecovery = room.pending?.kind === 'entry' && room.pending.entry === 'host-recover' ? room.pending : null;
 let entryMode = pendingHostRecovery ? 'host-recover' : 'create';
 let roomDialogWork = null;
@@ -678,11 +677,6 @@ function refreshTools() {
   let viewedId = location.hash.slice(8);
   if (viewingComparison) { try { viewedId = decodeURIComponent(location.hash.slice(9).split(':')[0]); } catch { viewedId = ''; } }
   const attempt = viewingRecord ? findAttempt(viewedId) : location.hash === '#room' ? roomAttempt() : active();
-  const toolEpisode = viewingRecord || ['#story', '#room'].includes(location.hash) ? attempt ? episodeFor(attempt) : episode : episode;
-  // The short story, its records and same-character rooms play the shared scenes; other pages lead to the current manuscripts.
-  const shared = viewingRecord || ['#story', '#group', '#lobby'].includes(location.hash) || (location.hash === '#room' && !isDialogueActivity(room.snapshot));
-  document.querySelector('#tool-characters').innerHTML = toolEpisode.roles.map(role => { const info = roleActivityInfo(toolEpisode.id, role.id, { shared }); return `<h3>${role.name}${attempt?.role === role.id && ['solo', 'group'].includes(attempt.mode) ? ' · 나의 인물' : ''}</h3><p>${escape(info.situation || role.situation)}</p><p>${escape(info.knowledge || role.knowledge)}</p>`; }).join('');
-  refreshSourceTool();
   document.querySelector('#tool-history').innerHTML = attempt ? timeline(attempt) : '<p>체험을 시작하면 확정한 행동이 여기에 남아요.</p>';
   const memo = document.querySelector('#private-memo');
   memo.disabled = !attempt || !['#story', '#room'].includes(location.hash) || (location.hash === '#room' && !roomAttempt());
@@ -692,15 +686,6 @@ function refreshTools() {
   document.querySelector('#memo-status').textContent = viewingRecord ? '지난 메모예요. 여기서는 바꿀 수 없어요.' : attempt && ['#story', '#room'].includes(location.hash) ? `${roleById(attempt.role, attempt).name} · 이 기기의 브라우저에만 남는 메모예요. 서버로 자동 전송하지 않아요.` : beforeFirst ? '첫 선택을 전하면 메모할 수 있어요.' : '이야기를 시작하면 메모할 수 있어요.';
   document.querySelector('[data-tool-memo]').hidden = !attempt;
   refreshDiscussionSaveStatus();
-}
-
-function refreshSourceTool() {
-  const literature = literatureFor(episode.id);
-  const target = document.querySelector('#tool-source');
-  if (!literature) { target.innerHTML = '<p>이전 시안에는 연결한 원문이 없어요.</p>'; return; }
-  toolSourceIndex = Math.min(toolSourceIndex, literature.passages.length - 1);
-  const passage = literature.passages[toolSourceIndex];
-  target.innerHTML = `<h3>${escape(passage.title)}</h3><blockquote>${escape(passage.reading)}</blockquote><p class="small-note">${passage.readingLabel ? `원작 대목 · ${escape(editorialText(passage.readingLabel))}` : '원작을 현대어로 옮긴 대목이에요.'}</p><p class="small-note">${episode.readingSupport ? '상황 안내 · ' : ''}${escape(editorialText(passage.context))}</p>${sourceDetails(literature, passage)}<nav class="page-turns" aria-label="원작 도구 대목 넘기기"><button class="story-button quiet" data-source-page="-1" ${toolSourceIndex ? '' : 'disabled'}>← 이전</button><span>${toolSourceIndex + 1} / ${literature.passages.length}</span><button class="story-button quiet" data-source-page="1" ${toolSourceIndex < literature.passages.length - 1 ? '' : 'disabled'}>다음 →</button></nav>`;
 }
 
 function viewEpisode() {
@@ -842,7 +827,7 @@ function render({ focus = true } = {}) {
   saveWarning?.remove();
   utilityNav.remove();
   notice.remove();
-  container.innerHTML = `<nav class="chapter-nav" aria-label="이야기 이동">${isDialogueClass ? `<span class="reader-nav-title">${escape(episode.title)} · 함께 읽는 수업</span>` : isDialogueExperience ? `<a href="#solo">← 책장으로</a><span class="reader-nav-title">${isPalaceExperience ? '토끼전 · 용궁에서' : escape(episode.title) + ' · 인물 체험'}</span>` : isLiteraryPreview ? '<a href="#solo">← 책장으로</a><span class="reader-nav-title">행복한 왕자 · 읽기</span>' : preparationPage && books.phase !== 'pick' ? `${button('pick-book', '← 책 고르기', 'quiet', 'data-book-back-nav')}<a href="#records">내 기록</a>` : '<a href="#">← 첫 화면</a><a href="#records">내 기록</a>'}</nav>${bookSpread(content, episode.presentation, { preparation: preparationPage, art: isLiteraryPreview ? null : art, illustrated: false })}`;
+  container.innerHTML = `<nav class="chapter-nav" aria-label="이야기 이동">${isDialogueClass ? `<span class="reader-nav-title">${escape(episode.title)} · 함께 읽는 수업</span>` : isDialogueExperience ? `<a href="#solo">← 책장으로</a><span class="reader-nav-title">${isPalaceExperience ? '토끼전 · 용궁에서' : escape(episode.title) + ' · 인물 체험'}</span>` : isLiteraryPreview ? '<a href="#solo">← 책장으로</a><span class="reader-nav-title">행복한 왕자 · 읽기</span>' : preparationPage && books.phase !== 'pick' ? `${button('pick-book', '← 책 고르기', 'quiet', 'data-book-back-nav')}` : '<a href="#">← 첫 화면</a>'}</nav>${bookSpread(content, episode.presentation, { preparation: preparationPage, art: isLiteraryPreview ? null : art, illustrated: false })}`;
   if (ownEditor) container.querySelector('#room-reflection')?.replaceWith(ownEditor);
   for (const field of writingEditors) container.querySelector(`[data-class-writing-field="${CSS.escape(field.dataset.classWritingField)}"]`)?.replaceWith(field);
   if (ownHelp) container.querySelector('.reading-help')?.replaceWith(ownHelp);
@@ -1252,7 +1237,6 @@ document.querySelector('.skip-link').addEventListener('click', event => {
     document.querySelector('#chapter-title').focus();
   }
 });
-document.querySelector('#tool-source').addEventListener('click', event => { const target = event.target.closest('[data-source-page]'); if (target && !target.disabled) { toolSourceIndex += Number(target.dataset.sourcePage); playEffect('page'); refreshSourceTool(); const next = document.querySelector(`#tool-source [data-source-page="${target.dataset.sourcePage}"]`); (next.disabled ? document.querySelector('#tool-source [data-source-page]:not(:disabled)') : next)?.focus(); } });
 document.querySelectorAll('[data-tool-link]').forEach(link => link.addEventListener('click', () => document.querySelector('#tools-dialog').close()));
 document.querySelectorAll('[data-tool-panel]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('[data-tool-panel]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));

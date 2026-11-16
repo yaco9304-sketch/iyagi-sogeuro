@@ -17656,6 +17656,17 @@
         "docs/development/작품별-화면통일-후속-2026-11-16.md",
         "output/development/work-theme-consistency-2026-11-16/results.json"
       ]
+    },
+    {
+      "id": "ENTRY-SETTINGS-TOOLS-CLEANUP-20261116",
+      "date": "2026-11-16",
+      "title": "사용자 스크린샷 기준 입장·설정·도구 정리",
+      "read_scope": "사용자 스크린샷 및 Modern Web Guidance browser-ui-theming 전문",
+      "application": "소개 복원, 중복 내 기록/작품 읽기 제거, 교사 링크 이동, 설정창 정리",
+      "limitations": "Chrome 모의 화면 검증. 실제 학생 관찰 아님.",
+      "evidence_paths": [
+        "docs/development/입장-설정-도구-정리-2026-11-16.md"
+      ]
     }
   ]
 }

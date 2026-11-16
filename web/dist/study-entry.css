@@ -230,6 +230,4 @@ dialog.solo-role-dialog::backdrop { background: #17171440; backdrop-filter: blur
 .class-entry-page #class-code input::placeholder { color: #6b776f; opacity: .65; }
 .class-entry-page #class-code button { margin: 0; min-block-size: 64px; }
 .class-entry-page .class-entry-footer { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid #c8cec3; }
-.class-entry-teacher { margin-block-start: 1.5rem; font-size: 1rem; }
-.class-entry-teacher a { display: inline-flex; align-items: center; min-block-size: 44px; color: #52645b; }
 @media (max-width: 560px) { .class-entry-page #class-code { grid-template-columns: minmax(0, 1fr); } .class-entry-page #class-code button { inline-size: 100%; } }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="내가 그 인물이라면, 어떤 말을 건넬까요? 이야기 속으로의 첫 장을 펼쳐 보세요.">
+  <meta name="description" content="인물이 되어 만나고, 나의 선택으로 다시 읽는 이야기. 이야기 속으로의 첫 장을 펼쳐 보세요.">
   <title>이야기 속으로</title>
   <link rel="icon" href="assets/book.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="conversation-stage.css">
   <link rel="stylesheet" href="reflection-stage.css">
   <link rel="stylesheet" href="tools-dialog.css">
-<link rel="stylesheet" href="experience-reading.css"></head>
+<link rel="stylesheet" href="experience-reading.css"><link rel="stylesheet" href="settings-dialog.css"></head>
 <body>
   <a class="skip-link" href="#play-modes">이야기 시작 메뉴로 이동</a>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -52,7 +52,7 @@
         <p class="audience">초등 6학년</p>
         <h1 id="page-title"><span>이야기</span><span><em>속</em>으로</span></h1>
         <svg class="flourish" viewBox="0 0 450 36" aria-hidden="true"><path d="M2 17C-3 5 11 6 12 15c0 15-16 5-7-2 22-13 43 25 145 15S347 18 418 10"/><path d="M417 10c8-11 15-8 12 0-2 5-7 7-12 0Zm3 3c10 0 15 7 9 10-6 1-10-4-9-10Z" fill="currentColor" stroke="none"/></svg>
-        <p class="subtitle">내가 그 인물이라면,<br class="mobile-break"> 어떤 말을 건넬까요?</p>
+        <p class="subtitle">인물이 되어 만나고,<br class="mobile-break"> 나의 선택으로 다시 읽는 이야기</p>
       </div>
     </section>
 
@@ -85,7 +85,7 @@
   <dialog id="settings-dialog" aria-labelledby="settings-title">
     <div class="dialog-header"><h2 id="settings-title">편안하게 읽기</h2><button class="close-button" type="button" data-close aria-label="설정 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
     <div class="dialog-body">
-      <p class="small-note" data-room-turn-notice role="status" hidden></p><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="reading" aria-pressed="true" aria-controls="tools-reading">작품 읽기</button><button type="button" data-tool-panel="activity" aria-pressed="false" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
+      <p class="small-note" data-room-turn-notice role="status" hidden></p>
       <nav class="settings-pages" aria-label="설정 종류"><button type="button" data-setting-page="reading" aria-pressed="true">읽기</button><button type="button" data-setting-page="screen" aria-pressed="false">화면</button><button type="button" data-setting-page="sound" aria-pressed="false">소리</button></nav>
       <section data-settings-section="reading">
         <label class="setting-label" for="text-size">글자 크기 <output id="text-size-output" for="text-size">100%</output></label>
@@ -118,13 +118,8 @@
   <dialog id="tools-dialog" aria-labelledby="tools-title">
     <div class="dialog-header"><h2 id="tools-title">도구모음</h2><button class="close-button" type="button" data-close aria-label="도구모음 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
     <div class="dialog-body">
-      <p class="small-note" data-room-turn-notice role="status" hidden></p><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="reading" aria-pressed="true" aria-controls="tools-reading">작품 읽기</button><button type="button" data-tool-panel="activity" aria-pressed="false" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
-      <section class="tools-group" id="tools-reading" aria-labelledby="tools-reading-title">
-      <h3 id="tools-reading-title">읽던 작품 살펴보기</h3>
-      <details><summary>등장인물</summary><div id="tool-characters"></div></details>
-      <details><summary>원작과 출처</summary><div id="tool-source"></div></details>
-      </section>
-      <section class="tools-group" id="tools-activity" aria-labelledby="tools-activity-title" hidden>
+      <p class="small-note" data-room-turn-notice role="status" hidden></p><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="activity" aria-pressed="true" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
+      <section class="tools-group" id="tools-activity" aria-labelledby="tools-activity-title">
       <h3 id="tools-activity-title">내 활동</h3>
       <details><summary>사건 기록</summary><div id="tool-history"></div><a class="text-button" href="#records" data-tool-link>시도별 기록 보기</a></details>
       <details data-tool-memo><summary>내 메모</summary><label for="private-memo">이 기기에 남기는 짧은 생각</label><textarea id="private-memo" rows="4" maxlength="2000" placeholder="체험을 시작하면 메모할 수 있어요."></textarea><p class="small-note" id="memo-status">이 기기의 브라우저에만 보관해요. 자동 공유하지 않아요.</p></details>
@@ -136,7 +131,7 @@
       <details><summary>내 글은 어디에 남나요?</summary><p>수업에서 제출한 대사와 감상은 선생님이 읽어요. 역할을 나누는 수업의 대사는 같은 쌍의 상대에게도 보여요. 쓰는 중인 글과 혼자 하기 기록은 이 기기에 남아요.</p></details>
       </section>
     </div>
-    <form method="dialog" class="tools-footer"><button class="story-button primary" type="submit">닫고 계속하기</button></form>
+    <form method="dialog" class="tools-footer"><a class="tools-teacher-link" href="teacher.html" target="_blank" rel="noopener">선생님 수업 관리 <span aria-hidden="true">↗</span></a><button class="story-button primary" type="submit">닫고 계속하기</button></form>
   </dialog>
 
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">

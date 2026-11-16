@@ -24,7 +24,7 @@ try {
     await page.screenshot({ path: `${output}/menu-${width}.png` });
     for (const scale of [1, 2]) {
       await page.evaluate(scale => document.documentElement.style.setProperty('--read-scale', scale), scale);
-      for (const [panel,label] of [['reading','등장인물'], ['reading','원작과 출처'], ['activity','사건 기록'], ['help','사용 방법'], ['help','연결이 끊겼을 때'], ['help','내 글은 어디에 남나요?']]) {
+      for (const [panel,label] of [['activity','사건 기록'], ['help','사용 방법'], ['help','연결이 끊겼을 때'], ['help','내 글은 어디에 남나요?']]) {
         await dialog.locator(`[data-tool-panel="${panel}"]`).click();
         const summary = dialog.getByText(label, {exact:true});
         await summary.focus();
@@ -53,5 +53,5 @@ try {
   }
   assert.deepEqual(errors, []);
   await writeFile(`${output}/results.json`, JSON.stringify({ results, errors, actualDevice: false }, null, 2));
-  console.log('Tools menu: five viewports, six sections, 1×/2× text, keyboard, close and focus passed.');
+  console.log('Tools menu: five viewports, four sections, 1×/2× text, keyboard, close and focus passed.');
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
