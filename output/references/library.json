@@ -16648,7 +16648,7 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "React 실행 시범·의존성 설치·전환 후 회귀 검사·교육효과·성능 측정 미실시. Vite는 비교안이며 미채택. ego 스킬과 실행 도구는 기존 설치가 확인되어 재설치하지 않음.",
-      "application_status": "교사·연결 사건·공통 설정·다섯 작품 책/인물 선택 React·TypeScript 구현·자체 검증·운영 Ready; 기존 체험/기록/도구/함께하기 진입과 맥락 보완 진행 중",
+      "application_status": "교사·연결 사건·공통 설정·다섯 작품 책/인물 선택 React·TypeScript 및 시작 시점/구판 첫 글 보존 보완 구현·자체 검증·운영 Ready; 기존 체험/기록/도구/함께하기 진입 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json"
@@ -16693,6 +16693,16 @@
             "output/development/react-books-2026-11-17/guides.md"
           ],
           "limitations": "자체 검증/Chrome 에뮬레이션. 일부 시작 안내 시점은 후속이며 실기기·효과·성능·외부 검수 아님."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "Modern Web Guidance content-first-noise-reduction 전문; 로컬 확보 원문 만년 셔츠 TXT 1025–1110/1140–1195행, 행복한 왕자 530–620행 및 첫 부탁 601–648행 위치, 덴마크어 임금님 1010–1040행 관련 부분; 실제 엔진의 시작/교대/정보 필터 소스. 새 논문·React 공식 문서 열람 주장 없음.",
+          "design_use": "연결 사건 시작과 단독 장면의 상황 구별, 접힌 보조 설명, 새 첫 읽기 스냅샷과 구판 메모 병존, 실제 필터된 저장 장면 미리보기",
+          "evidence_paths": [
+            "output/development/entry-context-2026-11-17/README.md",
+            "output/development/entry-context-2026-11-17/content-guide.md"
+          ],
+          "limitations": "원문 전편 신규 정독 아님. Chrome 에뮬레이션·자체 검증이며 실기기·외부 검수·효과 입증 아님."
         }
       ],
       "implementation_history": [
@@ -16723,6 +16733,13 @@
           "validation": "output/development/react-books-2026-11-17/verification.json",
           "deployment": "output/development/react-books-2026-11-17/deployment.json",
           "limitations": "전체 전환 완료 아님. 단독 장면 안내와 연결 사건 시점 보완은 후속."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "5작품 연결 사건의 시작 시점·새 첫 읽기 connected-reading-v1, 구 first-reading-v1 및 추가 메타데이터 보존, 실제 저장 장면 미리보기·명시적인 단독 장면 진입·역할 교대 정보 필터",
+          "validation": "output/development/entry-context-2026-11-17/verification.json",
+          "deployment": "output/development/entry-context-2026-11-17/deployment.json",
+          "limitations": "전체 React/TypeScript 전환 완료 아님. 자체 검사와 Chrome 에뮬레이션."
         }
       ]
     },

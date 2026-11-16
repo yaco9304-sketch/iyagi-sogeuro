@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-17",
+  "code_commit": "f0e64667c006d66ee8432264af2ed82faad6a706",
+  "self_verification": true,
+  "units": {
+    "passed": 803,
+    "log": "unit.log",
+    "new_entry_tests": 31
+  },
+  "browser": {
+    "passed": 18,
+    "evidence": "browser/results.json"
+  },
+  "compatibility": {
+    "passed": 18,
+    "evidence": "compatibility/results.json"
+  },
+  "intro": {
+    "passed": 15,
+    "evidence": "intro/results.json"
+  },
+  "student": {
+    "works": 5,
+    "ime_and_lost_response": {
+      "actualComposition": true,
+      "pausePollPreservesNodeCaretAndText": true,
+      "resumePreservesText": true,
+      "lostResponseSingleCommit": true,
+      "requestCount": 2
+    },
+    "evidence": "student/results.json"
+  },
+  "editions": {
+    "upgrades": 5,
+    "layouts": 40,
+    "evidence": "editions/edition-browser.json"
+  },
+  "usb": {
+    "roles": 26,
+    "external_requests": 0,
+    "evidence": "usb/evidence.json"
+  },
+  "manual": {
+    "tool": "ego-browser",
+    "task_space": 16,
+    "finished": true,
+    "screens": [
+      "teacher-entry-ego.png",
+      "teacher-original-ego.png"
+    ],
+    "final_paginated_source": "browser/teacher-source-first-page.png"
+  },
+  "artifact_hygiene": {
+    "redundant_intro_pngs_removed": 67,
+    "retained": "JSON results, changed-screen captures and original logs; no source media removed"
+  },
+  "limits": [
+    "Chrome emulation, not physical tablets",
+    "No student observation, external model review or effect study",
+    "No deployed URL fetched",
+    "Full React/TypeScript UI migration remains in progress"
+  ]
+}

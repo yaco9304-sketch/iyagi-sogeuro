@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "turtle",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "king",
+      "legacySceneRoute": true,
+      "optionalShortScene": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "historicParentAndMetadataIntact": true,
+      "allHistoricRolesAvailable": true,
+      "correctParentChild": true,
+      "duplicateStartSingleAttempt": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "father",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "honggildong-v3",
+      "historicParentAndMetadataIntact": true,
+      "allHistoricRolesAvailable": true,
+      "correctParentChild": true,
+      "duplicateStartSingleAttempt": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-swallow",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "historicParentAndMetadataIntact": true,
+      "allHistoricRolesAvailable": true,
+      "correctParentChild": true,
+      "duplicateStartSingleAttempt": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "historicParentAndMetadataIntact": true,
+      "allHistoricRolesAvailable": true,
+      "correctParentChild": true,
+      "duplicateStartSingleAttempt": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "legacySceneRoute": true,
+      "optionalShortScene": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "historicParentAndMetadataIntact": true,
+      "allHistoricRolesAvailable": true,
+      "correctParentChild": true,
+      "duplicateStartSingleAttempt": true
+    },
+    {
+      "videoFailureStillAllowsRoleSelection": true
+    },
+    {
+      "usbRecapVideoAndBlobCaptions": true,
+      "rotationPreservesTimeAndPause": true,
+      "endingWaitsForRoleContinue": true
+    }
+  ],
+  "errors": [],
+  "scope": "Actual legacy routes and engine-built historic attempts in isolated Chrome; USB native video and blob captions. Duplicate click is a diagnostic pair of queued clicks.",
+  "passed": true
+}
