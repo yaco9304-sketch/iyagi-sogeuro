@@ -8,13 +8,11 @@ import { ClassReadingWriting } from './class-reading-writing.js';
 import { mountConversationStage } from './conversation-stage.js';
 import { mountReflectionStage } from './reflection-stage.js';
 import { roleActivityInfo } from './role-activity-info.js';
-import { soloRoleBriefing } from './solo-role-briefing.js';
-import { roleBriefingFactsMarkup } from './role-briefing-view.js';
 import { friendHostRecoveryVersion, normalizeHostKey } from './friend-host-key.js';
 import { ClassroomDialogue } from './classroom-dialogue.js';
 import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.js';
-import { recapMarkup, mountRecap } from './tokki-recap.js';
-import { introductionMarkup, mountIntroduction, openSynopsis } from './work-introduction.js';
+import { openSynopsis } from './work-synopsis.js';
+import { mountBookWorkspace } from './react/book-workspace.js';
 import { TokkiExperience } from './tokki-experience.js';
 import { sharedExperienceRecords, recordViewMarkup, downloadRecordText, statusLabel, saveStatusMarkup, safeLocalStorage } from './experience-records.js';
 const experienceRecords = sharedExperienceRecords();
@@ -58,12 +56,9 @@ const experienceOwner = id => classroomDialogue.store.get(id) ? classroomDialogu
 const experienceById = id => experienceOwner(id).get(id);
 import { applyPresentation, bookSpread } from './book-presentation.js';
 import { sceneArtAt, sceneArtFor } from './scene-art.js';
-import { BookSelection, shelfArtAttribute, bindingAttribute, bindingTitle, shelfNeighbours } from './book-selection.js';
-const books = new BookSelection();
-let bookEntry = 'intro';
-let introductionCleanup = null;
+import { shelfArtAttribute, bindingAttribute, bindingTitle, shelfNeighbours } from './book-selection.js';
+let bookWorkspace = null;
 let bookBackAt = -Infinity;
-let shelfRecap = null;
 
 const container = document.querySelector('#experience');
 const landing = document.querySelector('.landing');
@@ -274,18 +269,6 @@ function workPicker() {
   return `<fieldset id="work-choice" class="work-picker solo-book-stage group-book-stage" ${shelfArtAttribute()}><legend class="sr-only">작품</legend><div class="book-title-choices">${episodes.map(item => `<button type="button" class="story-button book-title-button work-cover" ${bindingAttribute(item)} data-action="room-work" data-work="${escape(item.id)}" aria-haspopup="dialog" aria-expanded="${roomDialogWork === item.id}" ${room.busy || (pending && (pending.entry !== 'create' || pending.body.episode !== item.id)) ? 'disabled' : ''}>${bindingTitle(item)}</button>`).join('')}</div>${shelfNeighbours()}<div class="book-pile" aria-hidden="true" inert></div></fieldset>`;
 }
 
-function roleCards() {
-  const plan = !pendingParent && rolePaths[episode.id];
-  const available = plan ? episode.roles.filter(r => r.id === plan.main || plan.contrast.includes(r.id)) : episode.roles;
-  if (!available.some(r => r.id === chosenRole)) chosenRole = available[0].id;
-  const role = roleById(chosenRole);
-  const briefing = !pendingParent && soloRoleBriefing(episode.id, role.id);
-  const option = item => `<label class="role-option"><input type="radio" name="role" value="${item.id}" ${item.id === chosenRole ? 'checked' : ''}><span class="portrait-stamp" data-portrait="${item.id}" aria-hidden="true">${item.name[0]}</span><span class="choice-title">${item.name}</span></label>`;
-  const choices = `<div class="role-options role-selection-options">${available.map(option).join('')}</div>`;
-  if (bookEntry !== 'briefing') return `<fieldset class="role-picker"><legend class="sr-only">내 인물</legend>${choices}</fieldset>`;
-  return `<div class="role-briefing-layout"><div class="role-briefing-portrait" aria-hidden="true"><span class="portrait-stamp" data-portrait="${role.id}">${role.name[0]}</span><span>${escape(role.name)}</span></div><section class="role-detail" aria-label="인물의 처지">${briefing ? roleBriefingFactsMarkup(briefing) : `<p>${escape(roleActivityInfo(episode.id, role.id).situation || role.situation)}</p>`}${briefing ? `<section class="role-briefing-inline" aria-label="장면의 상황"><h2>지금 이 장면</h2>${briefing.lines.map(line=>`<p>${escape(line)}</p>`).join('')}${briefing.frame ? `<p class="role-briefing-unknown" data-role-unknown>${escape(briefing.frame.unknown)}</p>` : ''}</section>` : ''}${plan?.reading.length ? `<nav class="role-briefing-others" aria-label="다른 인물 원작 읽기"><span>다른 인물은 원작에서 읽기</span>${plan.reading.map(id=>button('perspective-reading',escape(roleById(id).name)+' 읽기 →','quiet',`data-role="${id}" data-episode="${episode.id}" aria-haspopup="dialog"`)).join('')}</nav>` : ''}</section></div>`;
-}
-
 function perspectiveAfter(episodeId, currentRole) {
   const plan = rolePaths[episodeId], book = getEpisode(episodeId);
   if (!plan) return '';
@@ -294,22 +277,46 @@ function perspectiveAfter(episodeId, currentRole) {
   return `<details class="perspective-after"><summary>다른 인물의 자리도 살펴보기</summary><nav aria-label="다른 인물 체험">${links}</nav><p>원작에서 다른 인물 읽기</p>${plan.reading.map(id=>button('perspective-reading',escape(name(id)),'quiet',`data-role="${id}" data-episode="${episodeId}" aria-haspopup="dialog"`)).join('')}</details>`;
 }
 
-function preparation() {
-  const current = active();
-  const parent = library.attempts.find(item => item.id === pendingParent && item.episode === selectedEpisodeId);
-  const parentName = parent && roleById(parent.role, parent).name;
-  const cards = roleCards();
-  const roleName = roleById(chosenRole).name;
-  const particle = (roleName.charCodeAt(roleName.length - 1) - 0xAC00) % 28 ? '이' : '가';
-  const introEntry = bookEntry === 'intro' && !parent;
-  const recapEntry = episode.id === defaultEpisode.id && bookEntry === 'recap' && !parent;
-  const readingLinks = `${button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"')}${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}`;
-  const connectedSeat = ensembleWorks[episode.id]?.roles.indexOf(roleName) ?? -1;
-  const shortEntry = !parent && connectedSeat >= 0 && bookEntry === 'briefing' ? `<details class="short-experience"><summary>한 장면만 체험하려면</summary>${button('start-scene', '이 장면만 시작하기', 'quiet')}</details>` : '';
-  const content = introEntry ? introductionMarkup(episode.id) : recapEntry ? recapMarkup(true) : `<p class="chapter-eyebrow">${episode.title}</p><header class="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabindex="-1">${bookEntry === 'briefing' ? `지금, 나 · ${escape(roleName)}` : parent ? `지난번에는 ${parentName}${(parentName.charCodeAt(parentName.length - 1) - 0xAC00) % 28 ? '이었어요' : '였어요'}` : '누가 되어 볼까요?'}</h1></header>
-    ${cards}${bookEntry === 'briefing' ? `<nav class="role-briefing-reading" aria-label="작품 다시 보기">${readingLinks}</nav>` : ''}<div class="chapter-actions" data-ui-layer="start">${bookEntry === 'briefing' ? button('choose-role', '← 인물 다시 고르기', 'quiet') + button('start-solo', `${roleName}${particle} 되어 시작`) : readingLinks + button('show-role-situation', `${roleName}의 상황 보기 →`)}${parent ? button('cancel-retry', '취소', 'quiet') : ''}</div>${shortEntry}`;
-  const resume = current ? `<aside class="resume-card">${current.stage === 'finish' ? button('read-record', `${episodeFor(current).title} · 지난 기록 보기`, 'quiet', `data-id="${escape(current.id)}"`) : button('resume', `${episodeFor(current).title} · 지난 이야기 이어하기`, 'quiet')}</aside>` : '';
-  return books.markup(episodes, content, resume, { roleDialog: !recapEntry && !introEntry });
+function bookConfiguration() {
+  const current = active(), parent = library.attempts.find(item => item.id === pendingParent && item.episode === selectedEpisodeId);
+  return { work: selectedEpisodeId, role: chosenRole, parent: parent ? { id: parent.id, name: roleById(parent.role, parent).name } : null,
+    resume: current ? { id: current.id, title: episodeFor(current).title, kind: current.stage === 'finish' ? 'record' : 'resume' } : null };
+}
+function disposeBooks() { bookWorkspace?.dispose(); bookWorkspace = null; }
+function startBook(work, role, mode) {
+  selectedEpisodeId = work; chosenRole = role; episode = getEpisode(work);
+  const seat = ensembleWorks[work]?.roles.indexOf(roleById(role).name) ?? -1;
+  if (mode === 'story' && !pendingParent && seat >= 0) {
+    location.assign(`ensemble.html?solo=${encodeURIComponent(work)}&seat=${seat}`); return;
+  }
+  if (work === defaultEpisode.id && role === 'rabbit' && !pendingParent) {
+    tokkiExperience.reset(); tokkiExperience.page = 'opening'; go('#tokki-experience');
+  } else if (!pendingParent && characterWorkFor(work, role)) {
+    characterExperience.configure(work, role); characterExperience.reset(); go(characterLink(work, role));
+  } else start('solo', role);
+}
+function renderBooks() {
+  container.classList.add('preparation-page'); container.classList.remove('group-entry-page', 'class-entry-page');
+  if (!bookWorkspace) {
+    utilityNav.remove(); notice.remove(); container.replaceChildren();
+    bookWorkspace = mountBookWorkspace(container, { config: bookConfiguration(), actions: {
+      select(work, role) { selectedEpisodeId = work; chosenRole = role; },
+      start: startBook,
+      resume(kind, id) { if (kind === 'record') { reviewIndex = 0; go(`#record:${id}`); } else go('#story'); },
+      cancelRetry() { pendingParent = null; go('#story'); },
+    }, utility: utilityNav, notice });
+    let previous = 'pick';
+    const sync = () => {
+      const state = bookWorkspace.store.getSnapshot();
+      selectedEpisodeId = state.work.id; chosenRole = state.role.id; pendingParent = state.parent?.id || null; episode = getEpisode(state.work.id);
+      if (previous !== 'pick' && state.phase.kind === 'pick') bookBackAt = performance.now();
+      previous = state.phase.kind;
+      applyPresentation(document.body, episode.presentation); applyPresentation(container, episode.presentation);
+      document.body.dataset.bgmContext = 'solo'; document.body.dataset.bgmWork = state.phase.kind === 'pick' ? '' : state.work.id;
+    };
+    bookWorkspace.store.subscribe(sync); sync();
+  } else bookWorkspace.configure(bookConfiguration());
+  refreshTools(); refreshOwnSaveStatus();
 }
 
 function groupEntry() {
@@ -743,9 +750,6 @@ function render({ focus = true } = {}) {
   const finishBox = finishControl?.getBoundingClientRect();
   const paneBox = container.getBoundingClientRect();
   const finishVisible = finishBox && finishBox.bottom > Math.max(0, paneBox.top) && finishBox.top < Math.min(innerHeight, paneBox.bottom);
-  books.beforeRender();
-  shelfRecap?.cleanup(); shelfRecap = null;
-  introductionCleanup?.(); introductionCleanup = null;
   discussionLog.retry();
   const previousFocus = captureFocus() || pendingRoomFocus;
   const previousDialog = container.querySelector('#room-create-dialog');
@@ -780,12 +784,13 @@ function render({ focus = true } = {}) {
   applyPresentation(document.body, episode.presentation);
   const musicContext = isLanding ? 'landing' : ['#group', '#room', '#lobby'].includes(hash) ? 'group' : 'solo';
   document.body.dataset.bgmDiscussion = hash === '#room' && room.session && !room.snapshot ? 'unknown' : String(hash === '#room' && ['discuss', 'compare'].includes(room.snapshot?.stage));
-  const musicWork = isLanding || ['#group', '#lobby', '#records', '#reading-records'].includes(hash) || (hash === '#solo' && books.phase === 'pick') || (hash === '#room' && !room.snapshot) ? '' : episode.id;
+  const musicWork = isLanding || ['#group', '#lobby', '#records', '#reading-records'].includes(hash) || (hash === '#solo' && (!bookWorkspace || bookWorkspace.store.getSnapshot().phase.kind === 'pick')) || (hash === '#room' && !room.snapshot) ? '' : episode.id;
   if (document.body.dataset.bgmWork !== musicWork) document.body.dataset.bgmWork = musicWork;
   if (document.body.dataset.bgmContext !== musicContext) document.body.dataset.bgmContext = musicContext;
   document.querySelector('.skip-link').href = isLanding ? '#play-modes' : '#chapter-title';
   document.querySelector('.skip-link').textContent = isLanding ? '이야기 시작 메뉴로 이동' : '현재 이야기 본문으로 이동';
   if (isLanding) {
+    disposeBooks();
     delete document.body.dataset.bookTheme;
     document.body.insertBefore(notice, landing);
     document.body.insertBefore(utilityNav, document.querySelector('#settings-dialog'));
@@ -801,7 +806,7 @@ function render({ focus = true } = {}) {
   else if (isCharacterExperience) content = characterExperience.view() + (characterExperience.page==='done' ? perspectiveAfter(characterExperience.work.episode,characterExperience.work.role) : '');
   else if (hash === '#reading-preview') content = literaryReader.view();
   else if (hash === '#reading-records') content = readingRoom.recordsView();
-  else if (hash === '#solo') { content = preparation(); preparationPage = true; }
+  else if (hash === '#solo') { content = ''; preparationPage = true; }
   else if (hash.startsWith('#class')) content = room.session ? groupEntry() : classEntry({ title, feedback: roomFeedback(), escape, locked: room.busy || Boolean(room.pending) });
   else if (hash === '#group') content = groupEntry();
   else if (hash === '#lobby') content = lobby();
@@ -819,14 +824,16 @@ function render({ focus = true } = {}) {
   } else if (hash === '#story' && active()) {
     const attempt = active();
     content = attempt.stage === 'compare' ? comparison(attempt) : attempt.stage === 'finish' ? finish(attempt) : sceneView(attempt);
-  } else { content = preparation(); preparationPage = true; }
+  } else { content = ''; preparationPage = true; }
+  if (preparationPage) { renderBooks(); return; }
+  disposeBooks();
   const illustratedAttempt = hash === '#story' ? active() : hash === '#room' && room.snapshot?.phase === 'playing' ? room.snapshot.attempt : null;
   const art = !isLiteraryPreview && !isDialogueClass && hash === '#room' && room.snapshot?.activityVersion ? sceneArtAt(episode.id, discussionLocation(room.snapshot).sceneIndex) : readingStep === 0 ? sceneArtFor(episode.id, illustratedAttempt) : null;
   const saveWarning = container.querySelector('.discussion-save-warning');
   saveWarning?.remove();
   utilityNav.remove();
   notice.remove();
-  container.innerHTML = `<nav class="chapter-nav" aria-label="이야기 이동">${isDialogueClass ? `<span class="reader-nav-title">${escape(episode.title)} · 함께 읽는 수업</span>` : isDialogueExperience ? `<a href="#solo">← 책장으로</a><span class="reader-nav-title">${isPalaceExperience ? '토끼전 · 용궁에서' : escape(episode.title) + ' · 인물 체험'}</span>` : isLiteraryPreview ? '<a href="#solo">← 책장으로</a><span class="reader-nav-title">행복한 왕자 · 읽기</span>' : preparationPage && books.phase !== 'pick' ? `${button('pick-book', '← 책 고르기', 'quiet', 'data-book-back-nav')}` : '<a href="#">← 첫 화면</a>'}</nav>${bookSpread(content, episode.presentation, { preparation: preparationPage, art: isLiteraryPreview ? null : art, illustrated: false })}`;
+  container.innerHTML = `<nav class="chapter-nav" aria-label="이야기 이동">${isDialogueClass ? `<span class="reader-nav-title">${escape(episode.title)} · 함께 읽는 수업</span>` : isDialogueExperience ? `<a href="#solo">← 책장으로</a><span class="reader-nav-title">${isPalaceExperience ? '토끼전 · 용궁에서' : escape(episode.title) + ' · 인물 체험'}</span>` : isLiteraryPreview ? '<a href="#solo">← 책장으로</a><span class="reader-nav-title">행복한 왕자 · 읽기</span>' : '<a href="#">← 첫 화면</a>'}</nav>${bookSpread(content, episode.presentation, { preparation: preparationPage, art: isLiteraryPreview ? null : art, illustrated: false })}`;
   if (ownEditor) container.querySelector('#room-reflection')?.replaceWith(ownEditor);
   for (const field of writingEditors) container.querySelector(`[data-class-writing-field="${CSS.escape(field.dataset.classWritingField)}"]`)?.replaceWith(field);
   if (ownHelp) container.querySelector('.reading-help')?.replaceWith(ownHelp);
@@ -836,15 +843,9 @@ function render({ focus = true } = {}) {
     if (ownStatus.innerHTML !== nextStatus.innerHTML) ownStatus.replaceChildren(...nextStatus.childNodes);
     nextStatus.replaceWith(ownStatus);
   }
-  const entryPage = preparationPage || hash === '#group';
   container.classList.toggle('preparation-page', preparationPage);
   container.classList.toggle('group-entry-page', hash === '#group' || hash.startsWith('#class'));
   container.classList.toggle('class-entry-page', hash.startsWith('#class'));
-  if (preparationPage) {
-    container.querySelector('.book-plate')?.remove();
-    const resume = container.querySelector('.resume-card');
-    if (resume) container.append(resume);
-  }
   // In the class, open details carry over only within the same stage and page, so a new page opens folded.
   const detailsPage = isDialogueClass ? `${room.snapshot.stage}:${classroomDialogue.page}` : '';
   const comparisonDetailsHash = hash.startsWith(experienceComparisonRoute) ? hash : '';
@@ -858,13 +859,6 @@ function render({ focus = true } = {}) {
   if (saveWarning) notice.after(saveWarning);
   refreshTools();
   refreshOwnSaveStatus();
-  if (preparationPage) {
-    shelfRecap = mountRecap(container, () => { bookEntry = 'roles'; render(); });
-    books.mount(container, () => {
-      shelfRecap?.open();
-      introductionCleanup = mountIntroduction(container, episode.id, () => { bookEntry = 'roles'; render(); });
-    });
-  }
   const dialog = container.querySelector('#room-create-dialog');
   if (dialog) {
     dialog.showModal();
@@ -958,7 +952,7 @@ container.addEventListener('change', event => {
     const confirm = container.querySelector('[data-command="action"]');
     if (confirm) confirm.disabled = room.busy || !room.connected || Boolean(room.pending) || room.snapshot?.paused;
   }
-  if (event.target.name === 'role') { playEffect('confirm'); chosenRole = event.target.value; render(); container.querySelector(`[name="role"][value="${chosenRole}"]`).focus(); document.querySelector('#role-announcement').textContent = `${roleById(chosenRole).name} 선택`; }
+
   if (event.target.name === 'choice') {
     selected = event.target.value;
     container.querySelector('[data-action="confirm"]').disabled = false;
@@ -970,11 +964,7 @@ container.addEventListener('click', event => {
   if (event.target.closest('.chapter-nav a[href="#"]') && performance.now() - bookBackAt < 600) event.preventDefault();
 });
 container.addEventListener('click', event => {
-  if (event.target.matches('#solo-role-dialog')) {
-    const box = event.target.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) event.target.querySelector(bookEntry === 'briefing' ? '[data-action="choose-role"]' : '[data-action="pick-book"]').click();
-    return;
-  }
+  if (event.target.closest('[data-react-books]')) return;
   const target = event.target.closest('[data-action]');
   if (!target || target.disabled) return;
   const action = target.dataset.action;
@@ -985,23 +975,7 @@ container.addEventListener('click', event => {
     return;
   }
   const attempt = active();
-  if (action === 'open-book') {
-    const id = target.dataset.book;
-    if (!getEpisode(id) || !books.choose(id)) return;
-    if (id !== selectedEpisodeId) { selectedEpisodeId = id; chosenRole = getEpisode(id).roles[0].id; pendingParent = null; }
-    bookEntry = 'intro';
-    render({ focus: false });
-  }
-  else if (action === 'show-role-situation') { bookEntry = 'briefing'; render(); }
-  else if (action === 'choose-role') { bookEntry = 'roles'; render(); container.querySelector(`[name="role"][value="${chosenRole}"]`)?.focus({ preventScroll: true }); }
-  else if (action === 'read-synopsis') { openSynopsis(episode.id, target); }
-  else if (action === 'watch-tokki-recap') { bookEntry = 'recap'; render(); }
-  else if (action === 'pick-book' || action === 'cancel-book') {
-    if (action === 'pick-book') bookBackAt = performance.now();
-    const work = books.selected;
-    books.reset(); render({ focus: false });
-    container.querySelector(`[data-book="${work}"]`)?.focus({ preventScroll: true });
-  }
+  if (action === 'read-synopsis') { openSynopsis(episode.id, target); }
   else if (action === 'discussion-next' || action === 'discussion-prev') { turnDiscussion(action === 'discussion-next' ? 1 : -1); render(); }
   else if (action === 'discussion-review') { toggleDiscussionReview(); render(); }
   else if (action === 'retry-discussion-save') {
@@ -1116,20 +1090,6 @@ container.addEventListener('click', event => {
     const role = source?.roles.find(r=>r.id===target.dataset.role);
     if (role) openPerspectiveReading(source,role,target);
   }
-  else if (['start-solo', 'start-scene'].includes(action) && books.claimStart()) {
-    target.disabled = true;
-    const role = chosenRole;
-    const seat = ensembleWorks[selectedEpisodeId]?.roles.indexOf(roleById(role).name) ?? -1;
-    if (action === 'start-solo' && !pendingParent && seat >= 0) {
-      location.assign(`ensemble.html?solo=${encodeURIComponent(selectedEpisodeId)}&seat=${seat}`); return;
-    }
-    if (selectedEpisodeId === defaultEpisode.id && role === 'rabbit' && !pendingParent) {
-      tokkiExperience.reset(); tokkiExperience.page = 'opening'; go('#tokki-experience');
-    } else if (!pendingParent && characterWorkFor(selectedEpisodeId, role)) {
-      characterExperience.configure(selectedEpisodeId, role); characterExperience.reset();
-      go(characterLink(selectedEpisodeId, role));
-    } else start('solo', role);
-  }
   else if (action === 'lobby') { ready = false; go('#lobby'); }
   else if (action === 'ready') { ready = !ready; render(); document.querySelector('[data-action="ready"]').focus(); }
   else if (action === 'start-preview' && ready) start('preview', getEpisode(selectedEpisodeId).roles[0].id);
@@ -1137,7 +1097,7 @@ container.addEventListener('click', event => {
   else if (action === 'program' && attempt?.stage === 'scene') { updateAttempt(submitAction(attempt, programAction(attempt))); render(); }
   else if (action === 'next' && attempt) { updateAttempt(advance(attempt)); render(); }
   else if (action === 'finish' && attempt?.stage === 'compare') { updateAttempt({ ...attempt, stage: 'finish' }); render(); }
-  else if (action === 'retry' && attempt) { selectedEpisodeId = (episodes.find(item => item.id === attempt.episode) || episodes.find(item => item.title === episodeFor(attempt).title) || defaultEpisode).id; chosenRole = getEpisode(selectedEpisodeId).roles.find(role => role.id !== attempt.role)?.id || getEpisode(selectedEpisodeId).roles[0].id; pendingParent = attempt.episode === selectedEpisodeId ? attempt.id : null; bookEntry = 'roles'; ready = false; go(attempt.mode === 'preview' ? '#lobby' : '#solo'); }
+  else if (action === 'retry' && attempt) { selectedEpisodeId = (episodes.find(item => item.id === attempt.episode) || episodes.find(item => item.title === episodeFor(attempt).title) || defaultEpisode).id; chosenRole = getEpisode(selectedEpisodeId).roles.find(role => role.id !== attempt.role)?.id || getEpisode(selectedEpisodeId).roles[0].id; pendingParent = attempt.episode === selectedEpisodeId ? attempt.id : null; ready = false; go(attempt.mode === 'preview' ? '#lobby' : '#solo'); }
   else if (action === 'read-record') { reviewIndex = 0; go(`#record:${target.dataset.id}`); }
   else if (action === 'read-experience-record') go(experienceRecordRoute + target.dataset.id);
   else if (action === 'resume') go('#story');
@@ -1183,11 +1143,6 @@ container.addEventListener('keydown', event => {
 });
 
 container.addEventListener('cancel', event => {
-  if (event.target.id === 'solo-role-dialog') {
-    event.preventDefault();
-    event.target.querySelector(bookEntry === 'briefing' ? '[data-action="choose-role"]' : '[data-action="pick-book"]').click();
-    return;
-  }
   if (event.target !== container.querySelector('#room-create-dialog')) return;
   event.preventDefault();
   closeRoomDialog();
@@ -1243,7 +1198,7 @@ document.querySelectorAll('[data-tool-panel]').forEach(button => button.addEvent
   document.querySelectorAll('[data-tool-panel]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   document.querySelectorAll('#tools-dialog .tools-group').forEach(panel => { panel.hidden = panel.id !== `tools-${button.dataset.toolPanel}`; });
 }));
-window.addEventListener('hashchange', event => { if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); experienceConfirm = false; experienceDeleteFailed = false; entryGeneration++; roomDialogWork = null; books.reset(location.hash === '#solo' && Boolean(pendingParent)); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; comparisonIndex = 0; if (location.hash === '#records') recordIndex = 0; render(); });
+window.addEventListener('hashchange', event => { if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); experienceConfirm = false; experienceDeleteFailed = false; entryGeneration++; roomDialogWork = null; disposeBooks(); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; comparisonIndex = 0; if (location.hash === '#records') recordIndex = 0; render(); });
 room.subscribe(function onRoomEvent(reason) {
   if (location.hash === '#room' && readingWriting.enabled && readingWriting.composing) {
     readingWriting.deferredRoomSnapshot ||= reason === 'snapshot';

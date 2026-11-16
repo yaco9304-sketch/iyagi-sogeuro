@@ -121,3 +121,7 @@ html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .wo
 
 .short-experience { margin-block: 8px; font-size: calc(.9rem * var(--read-scale)); color: var(--book-ink); }
 .short-experience summary { min-block-size: 44px; padding-block: 8px; cursor: pointer; }
+
+.work-introduction:has(.introduction-viewport:focus-visible) { outline: 3px solid currentColor; outline-offset: -8px; }
+.solo-role-dialog:modal, .work-synopsis:modal, .perspective-reader:modal { overscroll-behavior: contain; }
+:is(.solo-role-dialog,.work-synopsis,.perspective-reader)::backdrop { overflow: hidden; overscroll-behavior: contain; }

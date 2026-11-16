@@ -8,7 +8,8 @@ const output = resolve(web, 'dist/react');
 const development = process.env.IYAGI_UI_DEV === '1';
 await mkdir(output, { recursive: true });
 const result = await build({
-  absWorkingDir: web, entryPoints: { 'teacher-workspace': 'src/teacher/mount.tsx', 'ensemble-workspace': 'src/experience/mount.tsx', 'reading-settings': 'src/settings/mount.tsx' },
+  absWorkingDir: web, entryPoints: { 'teacher-workspace': 'src/teacher/mount.tsx', 'ensemble-workspace': 'src/experience/mount.tsx', 'reading-settings': 'src/settings/mount.tsx', 'book-workspace': 'src/books/mount.tsx' },
+  loader: { '.vtt': 'text' },
   splitting: true, chunkNames: 'shared-[hash]',
   outdir: output, bundle: true, format: 'esm', platform: 'browser',
   target: ['chrome110', 'edge110', 'safari16'], jsx: 'automatic', charset: 'utf8',

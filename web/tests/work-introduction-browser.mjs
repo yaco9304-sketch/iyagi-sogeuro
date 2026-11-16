@@ -54,7 +54,7 @@ try {
       }), `${id}: last synopsis section must be readable inside the dialog`);
       if (id === 'palace-draft-v4') await page.screenshot({path:`${out}/tokki-synopsis-ending-${viewport.width}.png`});
       await page.keyboard.press('Escape');
-      await page.locator('#work-synopsis').waitFor({state:'detached'});
+      await page.locator('#work-synopsis').waitFor({state:'hidden'});
       assert.equal(await page.evaluate(()=>document.activeElement?.dataset.introduction),'synopsis');
 
       await page.screenshot({path:`${out}/${id}-${viewport.width}.png`});
@@ -83,6 +83,7 @@ try {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       if (id === 'palace-draft-v4') {
         await page.locator('[data-action="watch-tokki-recap"]').click();
+        await page.locator('.recap-start').click();
         await page.waitForFunction(()=>document.querySelector('.palace-recap-entry video')?.readyState>=2);
         await page.locator('[data-palace="recap-continue"]').click();
         assert(await page.locator('#solo-role-dialog').evaluate(d=>d.open));

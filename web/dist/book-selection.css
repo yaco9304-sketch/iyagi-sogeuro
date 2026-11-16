@@ -72,7 +72,8 @@ html[data-contrast="contrast"] .group-book-stage .physical-book:is(:focus-visibl
 .book-flyleaf.p1 { z-index: 3; }.book-flyleaf.p2 { z-index: 2; }.book-flyleaf.p3 { z-index: 1; }
 .book-motion-actions { min-height: 48px; text-align: center; }
 .solo-book-stage .book-motion-actions .story-button { padding-inline: 14px; background: var(--book-paper); }
-.solo-book-details { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; padding: 20px 36px 26px; background: var(--book-paper); background-image: var(--book-texture); box-shadow: 0 6px 26px #24352f18; }
+.solo-book-details:not(dialog), dialog.solo-book-details[open] { display: grid; }
+.solo-book-details { grid-template-columns: minmax(0,1fr) auto; align-items: center; padding: 20px 36px 26px; background: var(--book-paper); background-image: var(--book-texture); box-shadow: 0 6px 26px #24352f18; }
 .solo-book-details > * { grid-column: 1 / -1; }
 .solo-book-details .book-back { grid-column: 2; grid-row: 1; justify-self: end; margin: 0; min-height: 40px; font-size: calc(14px * var(--read-scale)); font-weight: 400; }
 .solo-book-details > .chapter-eyebrow { grid-column: 1; grid-row: 1; margin: 0; color: #7b472f; font-family: var(--book-reading-font); }
@@ -129,3 +130,6 @@ html[data-contrast="contrast"] .solo-book-stage :is(.book-cover,.book-page-block
 .experience [data-portrait="emperor-king"] { --portrait: url('assets/portraits/emperor-king-v1.webp'); }
 .experience [data-portrait="emperor-child"] { --portrait: url('assets/portraits/emperor-child-v1.webp'); }
 .experience [data-portrait="emperor-parent"] { --portrait: url('assets/portraits/emperor-parent-v2.webp'); }
+
+.book-utilities, .book-status-slot { display: contents; }
+.book-status-slot .storage-notice { flex-shrink: 0; }
