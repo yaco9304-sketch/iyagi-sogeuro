@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-16",
+  "source_commit": "3939964",
+  "main": {
+    "id": "dpl_CYk48toAKg59LgzjQNCE5vs4REC1",
+    "url": "https://iyagi-sogeuro-nvzzip9xv-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "state": "Ready"
+  },
+  "teacher_compatibility": {
+    "id": "dpl_2jVoLYhccAMTe69cHAHpmAbkQ3RX",
+    "url": "https://iyagi-sogeuro-teacher-f73aloa0b-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "state": "Ready"
+  },
+  "verification": "Vercel CLI inspect confirmed Ready and production aliases. Local Chrome/ego verification kept separate; no production HTTP verification.",
+  "scope": "Teacher hierarchy only. Concurrent image worker files were not included."
+}
