@@ -33,7 +33,7 @@ try {
     p.on('pageerror',e=>report.errors.push(e.message));p.on('request',r=>{if(r.method()==='POST')report.writes.push(r.url());if(offline&&/^https?:/.test(r.url()))report.external.push(r.url());});
     await p.addInitScript(({key,raw})=>{if(!localStorage.getItem(key))localStorage.setItem(key,raw);},{key:experienceStorageKey,raw:initial.raw});
     const saved=()=>p.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key)).records.find(r=>r.id===id),{key:experienceStorageKey,id:initial.id});
-    await p.goto(`${base}#${rabbit?'tokki-experience':`character-experience:${work}/${role}`}`);await p.locator('[data-record-action=resume]').click();await p.locator('.palace-reflection').waitFor();
+    await p.goto(`${base}#${rabbit?'tokki-experience':`character-experience:${work}/${role}`}`);await p.locator('[data-record-action=resume]').click();await p.locator('.palace-reflection').waitFor();if(await p.locator('[data-reflection=next]:visible').count())await p.locator('[data-reflection=next]').click();
     for(const viewport of [{width:1024,height:768},{width:768,height:1024},{width:1366,height:768},{width:390,height:844}])for(const scale of [1,2]){
       await p.setViewportSize(viewport);await p.waitForFunction(wide=>document.querySelector('[data-comparison-wide]')?.dataset.comparisonWide===String(wide),viewport.width>=1080);await p.evaluate(scale=>document.documentElement.style.setProperty('--read-scale',String(scale)),scale);
       assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));
@@ -42,7 +42,7 @@ try {
       report.layouts.push({work,viewport,scale,horizontalOverflow:false,writingReachable:true});
     }
     await p.setViewportSize({width:1024,height:768});await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1'));
-    await p.locator('[data-reflection=write]').click();const dialog=p.locator('[data-reflection-writing]:modal'),field=dialog.locator('textarea[name=reflection]');await dialog.waitFor();
+    if(await p.locator('[data-reflection=next]:visible').count())await p.locator('[data-reflection=next]').click();await p.locator('[data-reflection=write]').click();const dialog=p.locator('[data-reflection-writing]:modal'),field=dialog.locator('textarea[name=reflection]');await dialog.waitFor();
     const sentence='私は <img src=x onerror=alert(1)> 원작을 보고 처음 생각을 다시 살폈다. ';
     await field.fill(sentence);await p.evaluate(()=>window.qaReflection=document.querySelector('textarea[name=reflection]'));
     const cdp=await context.newCDPSession(p);await cdp.send('Input.imeSetComposition',{text:'한',selectionStart:1,selectionEnd:1});
@@ -63,7 +63,7 @@ try {
     await p.locator('[data-reflection=resources]').click();const resources=p.locator('[data-reflection-resources]:modal');await resources.locator(`[data-${prefix}=reading-support]`).click();
     assert.equal(await p.locator('dialog:modal').count(),2);await p.keyboard.press('Escape');assert.equal(await p.locator('dialog:modal').count(),1);assert(await resources.locator(`[data-${prefix}=reading-support]`).evaluate(e=>e===document.activeElement));
     if(!rabbit){await resources.locator('[data-character=retry-picker]').click();assert.equal(await p.locator('dialog:modal').count(),2);await p.keyboard.press('Escape');assert(await resources.locator('[data-character=retry-picker]').evaluate(e=>e===document.activeElement));}
-    await p.keyboard.press('Escape');await p.reload();await p.locator('[data-record-action=resume]').click();await p.locator('[data-reflection=write]').click();assert.equal(await field.inputValue(),written);assert.equal(await dialog.locator('.reflection-selected-line').innerText(),mark);assert(await dialog.locator('[value=clearer]').isChecked());
+    await p.keyboard.press('Escape');await p.reload();await p.locator('[data-record-action=resume]').click();if(await p.locator('[data-reflection=next]:visible').count())await p.locator('[data-reflection=next]').click();await p.locator('[data-reflection=write]').click();assert.equal(await field.inputValue(),written);assert.equal(await dialog.locator('.reflection-selected-line').innerText(),mark);assert(await dialog.locator('[value=clearer]').isChecked());
     const record=await saved();assert(validExperienceRecord(record));assert.equal(record.script,initial.script);assert.deepEqual(record.attempt,initial.attempt);
     await dialog.locator('[data-record-action=finish-activity]').click();await p.locator('.experience-done').waitFor();assert.equal(await p.locator('dialog:modal').count(),0);
     const download=p.waitForEvent('download');await p.locator('[data-record-action=download-text]').click();await(await download).saveAs(`${out}/${role}-reflection.txt`);

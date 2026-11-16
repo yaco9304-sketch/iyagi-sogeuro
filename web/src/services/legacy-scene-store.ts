@@ -158,7 +158,7 @@ export function createLegacySceneStore(owner: LegacyOwner, onBoundary: () => voi
       if (owner instanceof CharacterExperience) { owner.topic = Number(id); owner.sourcePage = owner.comparePage(); } else { owner.topic = id; owner.reflectionPage = null; }
       owner.markNotice = ''; owner.comparisonPane = 'source'; focusOn('#chapter-title'); save();
     },
-    pane(value: 'source' | 'experience') { owner.comparisonPane = value; refresh(); },
+    pane(value: 'source' | 'experience') { owner.comparisonPane = value; focusOn(`[data-comparison-panel="${value}"]`); refresh(); },
     response(value: string) { owner.responses = { ...object(owner.responses), [readingData.topicKey(owner)]: value }; save(); },
     markSource(page: number, block: number) { if (owner.page !== 'finish' || !owner.markSourceLine({ page, block })) return; refresh(); },
     clearMark() { if (owner.page !== 'finish') return; owner.markSourceLine(null); refresh(); },
