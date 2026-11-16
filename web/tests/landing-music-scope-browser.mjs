@@ -20,7 +20,8 @@ async function open(viewport, storyApp) {
   return page;
 }
 const ready = page => page.waitForFunction(() => { const t = document.querySelector('#music-toggle'); return t && !t.disabled; });
-const enable = async page => { await page.evaluate(() => document.querySelector('#music-toggle').click()); await page.waitForFunction(() => window.__played); return page.evaluate(() => window.__played); };
+const playedPath = async page => new URL(await page.evaluate(() => window.__played), page.url()).pathname.slice(1);
+const enable = async page => { await page.evaluate(() => document.querySelector('#music-toggle').click()); await page.waitForFunction(() => window.__played); return playedPath(page); };
 try {
   for (const [name, viewport, shown, hidden] of [
     ['tablet-landscape', { width: 1180, height: 820 }, '/assets/landing-bg-poster.jpg', ['/assets/scene-portrait.png', '/assets/landing-worlds-wide-v1.webp', '/assets/landing-atmosphere-tablet-v1.webp']],
@@ -46,7 +47,7 @@ try {
     assert((await page.locator('#music-credit').textContent()).includes('Growing Up'), `${name}: credit names the track that would play`);
     assert.equal(await enable(page), growingUp, `${name}: an inner route never starts Helios`);
     if (later) await page.waitForFunction(value => document.body.dataset.bgmContext === value, later);
-    assert.equal(await page.evaluate(() => window.__played), growingUp, `${name}: still Growing Up afterwards`);
+    assert.equal(await playedPath(page), growingUp, `${name}: still Growing Up afterwards`);
     checks.push({ name, route: '#solo', track: growingUp });
     await page.context().close();
   }

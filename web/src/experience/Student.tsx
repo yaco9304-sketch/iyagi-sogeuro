@@ -57,6 +57,9 @@ export function Student({ store, dialog, dialogBody, notice, error }: { store: E
   useLayoutEffect(() => {
     const screen = state.screen;
     if (screen.kind === 'turn' || screen.kind === 'ending' || screen.kind === 'role-change') document.body.dataset.work = screen.scene.view.episode;
+    else if (screen.kind === 'roles') document.body.dataset.work = screen.id;
+    else if (screen.kind === 'lobby') document.body.dataset.work = screen.snapshot.episode;
+    else if (screen.kind === 'first-reading') document.body.dataset.work = screen.config.key.split('/')[0] || '';
   }, [state.screen]);
   useLayoutEffect(() => { if (state.dialog && !dialog.open) dialog.showModal(); else if (!state.dialog && dialog.open) dialog.close(); }, [dialog, state.dialog]);
   useLayoutEffect(() => { if (state.focus.revision) (document.querySelector<HTMLElement>(state.focus.selector) ?? document.querySelector<HTMLElement>('#stage-title'))?.focus({ preventScroll: state.focus.preventScroll }); }, [state.focus]);

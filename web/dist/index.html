@@ -84,38 +84,7 @@
     <button class="utility-button tools-launcher" type="button" data-open-teacher aria-label="교사 공간" aria-controls="teacher-dialog" aria-haspopup="dialog" title="교사 공간"><svg aria-hidden="true"><use href="#icon-menu"/></svg></button>
   </nav>
 
-  <dialog id="settings-dialog" aria-labelledby="settings-title">
-    <div class="dialog-header"><h2 id="settings-title">편안하게 읽기</h2><button class="close-button" type="button" data-close aria-label="설정 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div class="dialog-body">
-      <p class="small-note" data-room-turn-notice role="status" hidden></p>
-      <nav class="settings-pages" aria-label="설정 종류"><button type="button" data-setting-page="reading" aria-pressed="true">읽기</button><button type="button" data-setting-page="screen" aria-pressed="false">화면</button><button type="button" data-setting-page="sound" aria-pressed="false">소리</button></nav>
-      <section data-settings-section="reading">
-        <label class="setting-label" for="text-size">글자 크기 <output id="text-size-output" for="text-size">100%</output></label>
-        <input id="text-size" type="range" min="100" max="125" step="5" value="100">
-        <p class="reading-preview">토끼는 자라에게 물었어요.</p>
-        <label class="setting-label" for="line-spacing">줄 간격</label>
-        <select id="line-spacing"><option value="comfortable">보통</option><option value="wide">넓게</option></select>
-        <label class="setting-label" for="reading-background">읽기 배경</label>
-        <select id="reading-background"><option value="paper">작품별 종이</option><option value="contrast">선명한 대비</option></select>
-      </section>
-      <section data-settings-section="screen" hidden>
-        <label class="setting-label" for="motion-preference">화면 움직임</label>
-        <select id="motion-preference"><option value="system">기기 설정 따르기</option><option value="reduce">움직임 줄이기</option></select>
-      </section>
-      <section data-settings-section="sound" hidden aria-label="소리 설정">
-        <p class="setting-label">배경 음악</p>
-        <button id="music-toggle" class="solid-button" type="button" disabled>음악 켜기</button>
-        <p id="music-status" class="small-note" role="status">음악을 준비하고 있어요.</p>
-        <p class="small-note">모둠에서는 한 기기만 켜요.</p>
-        <label class="setting-label" for="music-volume">음량 <output id="music-volume-output" for="music-volume">30%</output></label>
-        <input id="music-volume" type="range" min="0" max="100" step="1" value="30" disabled>
-        <p id="music-save-notice" class="small-note" role="status"></p>
-        <details class="music-source"><summary>음악 출처</summary><p id="music-credit"></p><p class="small-note">국악 음원은 아직 준비되지 않았어요.</p></details>
-      </section>
-    </div>
-    <div class="dialog-footer"><button class="text-button" type="button" id="reset-settings">기본값으로</button><button class="solid-button" type="button" data-close>이대로 읽기</button></div>
-    <p class="save-notice" role="status" id="save-notice"></p>
-  </dialog>
+  <dialog id="settings-dialog" data-react-settings aria-labelledby="settings-title"></dialog>
 
   <dialog id="tools-dialog" aria-labelledby="tools-title">
     <div class="dialog-header"><h2 id="tools-title">활동 기록·도움</h2><button class="close-button" type="button" data-close aria-label="활동 기록·도움 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>

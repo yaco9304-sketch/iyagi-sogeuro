@@ -45,7 +45,7 @@ async function command(type) {
 try {
   await Promise.all(pages.map(page => page.goto(`${origin}/#room`)));
   await Promise.all(pages.map(page => page.locator('.scene-reading').waitFor()));
-  await student.locator('[data-dialog="tools-dialog"]').click();
+  await student.getByRole('button', { name: '활동 기록·도움', exact: true }).click();
   const notice = student.locator('#tools-dialog [data-room-turn-notice]');
   assert(await notice.isHidden());
   await student.locator('#tools-dialog [data-close]').focus();

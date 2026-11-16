@@ -28,7 +28,7 @@ await rm(source, { recursive: true, force: true });
 await mkdir(usb, { recursive: true });
 await mkdir(source, { recursive: true });
 // Build from the captured sources so the manifest describes exactly this build.
-for (const name of ['dist', 'src', 'tsconfig.json', 'server', 'server.js', 'package.json', 'package-lock.json', 'tools', 'assets-provenance.json', 'README.md']) {
+for (const name of ['dist', 'src', 'experiments', 'tsconfig.json', 'server', 'server.js', 'package.json', 'package-lock.json', 'tools', 'assets-provenance.json', 'README.md']) {
   await cp(join(web, name), join(source, name), { recursive: true });
 }
 await cp(join(source, 'dist'), usb, { recursive: true });
@@ -93,6 +93,12 @@ const { ensembleWorks } = await import('../dist/ensemble-content.js');
 const offlineNotice = '<main><h1>교사·모둠 수업은 서버 실행이 필요해요</h1><a href="index.html#solo">혼자 하기로</a></main>';
 await writeFile(join(usb, 'usb-ensemble.js'), `if(new URLSearchParams(location.search).has('teacher')||!${JSON.stringify(Object.keys(ensembleWorks))}.includes(new URLSearchParams(location.search).get('solo'))){document.body.innerHTML=${JSON.stringify(offlineNotice)};}else{\n${ensembleBundle.outputFiles[0].text}\n}\n`);
 await writeFile(join(usb, 'ensemble.html'), ensembleHtml.replace(/\s*<script\b[^>]*type="module"[^>]*>\s*<\/script>/g, '').replace('</head>', '<script src="usb-ensemble.js" defer></script></head>'));
+
+// The separate three-night edition shares the same settings UI. Bundle its
+// asynchronous import into its classic script too, so file:// needs no ESM fetch.
+await build({ entryPoints: [join(source, 'experiments/prince-preview.js')], bundle: true, format: 'iife', platform: 'browser', target: ['chrome110', 'edge110', 'safari16'], outfile: join(usb, 'prince-three-nights/prince-preview.js'), charset: 'utf8', plugins: [{ name: 'captured-prince-manuscript', setup(builder) {
+  builder.onResolve({ filter: /numeric-game-review-2026-11-12\/manuscript\/reading-pages\.json$/ }, () => ({ path: join(source, 'dist/prince-three-nights/reading-pages.json') }));
+} }] });
 
 // Font requests from a null origin are blocked in Chrome. Keep the same font bytes.
 for (const file of (await files(usb)).filter(file => file.endsWith('.css'))) {

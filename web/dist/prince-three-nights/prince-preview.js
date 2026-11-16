@@ -1,4 +1,34 @@
+"use strict";
 (() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
+    get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
+  }) : x)(function(x) {
+    if (typeof require !== "undefined") return require.apply(this, arguments);
+    throw Error('Dynamic require of "' + x + '" is not supported');
+  });
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
   // output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json
   var reading_pages_default = {
     status: "\uC6D0\uC791 \uC77D\uAE30 \uCD08\uC548 \uBBF8\uAC80\uC218; \uC804\uCCB4 \uC791\uD488 \uB300\uCCB4 \uC544\uB2D8",
@@ -278,116 +308,8 @@
   }
 
   // web/dist/sound-effects.js
-  var preferenceKey = "iyagi-sound-effects";
-  var defaults = { enabled: true, volume: 25 };
-  var files = { lift: "book-lift.mp3", open: "book-riffle.mp3", page: "page-turn.mp3", confirm: "confirm.mp3" };
   function playEffect(name) {
     globalThis.document?.dispatchEvent(new CustomEvent("iyagi-sound", { detail: name }));
-  }
-  function createSoundEffects({ createAudio, allowed = () => true, now = () => performance.now(), preferences = defaults, resolve = (file) => `assets/sounds/${file}` }) {
-    let enabled = preferences.enabled !== false;
-    let volume = Number.isInteger(preferences.volume) && preferences.volume >= 0 && preferences.volume <= 100 ? preferences.volume : defaults.volume;
-    let audio, last = -Infinity, lastName;
-    function stop() {
-      if (!audio) return;
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-    }
-    function play(name) {
-      if (!files[name] || !enabled || !volume || !allowed() || name === lastName && now() - last < 120) return;
-      last = now();
-      lastName = name;
-      try {
-        if (!audio) {
-          audio = createAudio();
-          audio.preload = "none";
-          audio.addEventListener("error", stop);
-        }
-        stop();
-        audio.volume = volume / 100;
-        audio.src = resolve(files[name]);
-        void audio.play().catch(() => {
-        });
-      } catch {
-      }
-    }
-    function configure(next) {
-      if (typeof next.enabled === "boolean") enabled = next.enabled;
-      if (Number.isInteger(next.volume) && next.volume >= 0 && next.volume <= 100) volume = next.volume;
-      if (!enabled || !volume) stop();
-      else if (audio) audio.volume = volume / 100;
-    }
-    return { play, stop, configure, state: () => ({ enabled, volume }) };
-  }
-  function mountSoundEffects({ assetBase } = {}) {
-    const section = document.createElement("section");
-    section.setAttribute("aria-label", "\uD6A8\uACFC\uC74C \uC124\uC815");
-    section.innerHTML = `<hr><h3>\uD6A8\uACFC\uC74C</h3><button id="effects-toggle" type="button" class="solid-button">\uD6A8\uACFC\uC74C \uB044\uAE30</button><p class="small-note">\uCC45\uC744 \uD3BC\uCE58\uAC70\uB098 \uB9D0\uC744 \uD655\uC815\uD560 \uB54C \uC9E7\uAC8C \uB4E4\uB824\uC694.</p><label class="setting-label" for="effects-volume">\uD6A8\uACFC\uC74C \uD06C\uAE30 <output id="effects-volume-output" for="effects-volume">25%</output></label><input id="effects-volume" type="range" min="0" max="100" step="1" value="25"><p id="effects-save-notice" class="small-note" role="status"></p><details><summary>\uD6A8\uACFC\uC74C \uCD9C\uCC98</summary><p><a href="https://opengameart.org/content/10-book-page-flips" target="_blank" rel="noopener noreferrer">\uCC45\uC7A5 \uB179\uC74C \u2014 StarNinjas</a> \xB7 <a href="https://kenney.nl/assets/interface-sounds" target="_blank" rel="noopener noreferrer">\uD074\uB9AD \u2014 Kenney</a> \xB7 CC0 \xB7 \uC74C\uB7C9 \uC870\uC815</p></details>`;
-    document.querySelector("#music-toggle").parentElement.append(section);
-    const toggle = section.querySelector("#effects-toggle"), input = section.querySelector("#effects-volume");
-    let preferences = defaults;
-    try {
-      preferences = JSON.parse(localStorage.getItem(preferenceKey)) || defaults;
-    } catch {
-    }
-    const audibleVideo = () => [...document.querySelectorAll("video")].some((video) => !video.paused && !video.ended && !video.muted && video.volume > 0);
-    const allowed = () => document.visibilityState === "visible" && !location.hash.startsWith("#class") && !["#group", "#room", "#lobby"].includes(location.hash) && document.body.dataset.bgmContext !== "group" && document.body.dataset.bgmDiscussion !== "true" && !audibleVideo();
-    const effects = createSoundEffects({
-      preferences,
-      allowed,
-      resolve: (file) => new URL(`assets/sounds/${file}`, assetBase || document.baseURI).href,
-      createAudio() {
-        const audio = document.createElement("audio");
-        audio.id = "interface-sound";
-        audio.hidden = true;
-        document.body.append(audio);
-        return audio;
-      }
-    });
-    function render2() {
-      const state = effects.state();
-      toggle.textContent = state.enabled ? "\uD6A8\uACFC\uC74C \uB044\uAE30" : "\uD6A8\uACFC\uC74C \uCF1C\uAE30";
-      toggle.setAttribute("aria-pressed", String(state.enabled));
-      input.value = state.volume;
-      section.querySelector("#effects-volume-output").value = `${state.volume}%`;
-    }
-    function save2() {
-      const notice2 = section.querySelector("#effects-save-notice");
-      try {
-        localStorage.setItem(preferenceKey, JSON.stringify(effects.state()));
-        notice2.textContent = "";
-      } catch {
-        notice2.textContent = "\uD6A8\uACFC\uC74C \uC124\uC815\uC740 \uC774 \uD654\uBA74\uC5D0\uC11C\uB9CC \uC720\uC9C0\uB3FC\uC694.";
-      }
-      render2();
-    }
-    toggle.addEventListener("click", () => {
-      effects.configure({ enabled: !effects.state().enabled });
-      save2();
-    });
-    input.addEventListener("input", () => {
-      effects.configure({ volume: Number(input.value) });
-      save2();
-    });
-    document.addEventListener("iyagi-sound", (event) => event.detail === "stop" ? effects.stop() : effects.play(event.detail));
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) effects.stop();
-    });
-    window.addEventListener("pagehide", effects.stop);
-    window.addEventListener("hashchange", effects.stop);
-    for (const type of ["play", "volumechange"]) document.addEventListener(type, () => {
-      if (audibleVideo()) effects.stop();
-    }, true);
-    const observer = new MutationObserver(() => {
-      if (!allowed()) effects.stop();
-    });
-    observer.observe(document.body, { attributes: true, attributeFilter: ["data-bgm-context", "data-bgm-discussion"] });
-    render2();
-    return { reset() {
-      effects.configure({ enabled: false, volume: defaults.volume });
-      save2();
-    } };
   }
 
   // web/dist/work-introduction-data.js
@@ -755,353 +677,14 @@
     return hasFirstThought ? "\uCC98\uC74C \uC0DD\uAC01\uACFC \uACAC\uC8FC\uC5B4, \uC9C0\uAE08 \uC0DD\uAC01\uC758 \uAE4C\uB2ED\uC774 \uB418\uB294 \uB9D0\uC744 \uC368 \uBCF4\uC138\uC694. \uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC5EC\uB3C4 \uAD1C\uCC2E\uC544\uC694." : "\uC791\uD488\uC5D0\uC11C \uC5B4\uB5A4 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC77D\uACE0 \uADF8\uB807\uAC8C \uC0DD\uAC01\uD588\uB294\uC9C0 \uD568\uAED8 \uC368 \uBCF4\uC138\uC694.";
   }
 
-  // web/dist/music-registry.js
-  var commonMusic = Object.freeze({
-    title: "Growing Up",
-    artist: "Scott Buckley",
-    src: "assets/music/growing-up.mp3",
-    sourcePage: "https://www.scottbuckley.com.au/library/growing-up/",
-    license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-    modification: "\uC6D0\uBCF8 \uBB34\uD3B8\uC9D1",
-    attribution: "'Growing Up' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
-  });
-  var landingMusic = Object.freeze({
-    title: "Helios",
-    artist: "Scott Buckley",
-    src: "assets/music/helios.mp3",
-    sourcePage: "https://www.scottbuckley.com.au/library/helios/",
-    license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-    modification: "\uC6D0\uBCF8 \uBB34\uD3B8\uC9D1",
-    attribution: "'Helios' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
-  });
-  var workMusic = Object.freeze({
-    "honggildong-v3": {
-      "title": "\uAD6D\uC545\uC5F0\uC8FC\uACE1_\uC911\uAD11\uC9C0\uACE1_\uC0C1\uB839\uC0B01-2",
-      "artist": "\uD55C\uAD6D\uC800\uC791\uAD8C\uC704\uC6D0\uD68C",
-      "src": "assets/music/gildong-sangryeongsan.mp3",
-      "sourcePage": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13263764",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ko",
-      "modification": "\uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529",
-      "attribution": "\uAD6D\uC545\uC5F0\uC8FC\uACE1_\uC911\uAD11\uC9C0\uACE1_\uC0C1\uB839\uC0B01-2 \u2014 \uD55C\uAD6D\uC800\uC791\uAD8C\uC704\uC6D0\uD68C \xB7 CC BY 4.0 \xB7 https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13263764 \xB7 \uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529"
-    },
-    "palace-draft-v4": {
-      "title": "\uAD6D\uC545 \uBC30\uACBD\uC74C\uC545 #72",
-      "artist": "\uACF5\uC720\uB9C8\uB2F9",
-      "src": "assets/music/tokki-gugak-72.mp3",
-      "sourcePage": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13379655",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ko",
-      "modification": "\uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529",
-      "attribution": "\uAD6D\uC545 \uBC30\uACBD\uC74C\uC545 #72 \u2014 \uACF5\uC720\uB9C8\uB2F9 \xB7 CC BY 4.0 \xB7 https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13379655 \xB7 \uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529"
-    },
-    "everlasting-shirt-v1": {
-      "title": "\uAD6D\uC545\uC5F0\uC8FC\uACE1_\uAD6C\uC544\uB9AC\uB791 \uD53C\uC544\uB178ver.",
-      "artist": "\uD55C\uAD6D\uC800\uC791\uAD8C\uC704\uC6D0\uD68C",
-      "src": "assets/music/shirt-gu-arirang.mp3",
-      "sourcePage": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200196&wrtSn=13263032",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ko",
-      "modification": "\uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529",
-      "attribution": "\uAD6D\uC545\uC5F0\uC8FC\uACE1_\uAD6C\uC544\uB9AC\uB791 \uD53C\uC544\uB178ver. \u2014 \uD55C\uAD6D\uC800\uC791\uAD8C\uC704\uC6D0\uD68C \xB7 CC BY 4.0 \xB7 https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200196&wrtSn=13263032 \xB7 \uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529"
-    },
-    "happy-prince-v1": {
-      "title": "Gymnopedie No. 1",
-      "artist": "Kevin MacLeod (recording/arrangement)",
-      "src": "assets/music/prince-gymnopedie.mp3",
-      "sourcePage": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modification": "\uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529",
-      "attribution": "Gymnopedie No. 1 \u2014 Kevin MacLeod (recording/arrangement) \xB7 CC BY 4.0 \xB7 https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787 \xB7 \uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529"
-    },
-    "emperor-clothes-v1": {
-      "title": "Minuet in D",
-      "artist": "Marcelo Fernandez (marcelofg55)",
-      "src": "assets/music/emperor-minuet.mp3",
-      "sourcePage": "https://opengameart.org/content/minuet-in-d",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "modification": "\uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529",
-      "attribution": "Minuet in D \u2014 Marcelo Fernandez (marcelofg55) \xB7 CC BY 3.0 \xB7 https://opengameart.org/content/minuet-in-d \xB7 \uC74C\uB7C9 \uC870\uC808\xB7\uC2DC\uC791 0.75\uCD08/\uB05D 1.5\uCD08 \uD398\uC774\uB4DC\xB7MP3 \uC7AC\uC778\uCF54\uB529"
-    }
-  });
-  var musicForContext = (context, work) => context === "landing" ? landingMusic : workMusic[work] || commonMusic;
-
-  // web/dist/music-controller.js
-  var defaultMusicVolume = 30;
-  var volumeKey = "iyagi-music-volume";
-  function parseMusicVolume(value) {
-    return Number.isInteger(value) && value >= 0 && value <= 100 ? value : defaultMusicVolume;
-  }
-  function createMusicController({ createAudio, volume = defaultMusicVolume, onChange = () => {
-  }, track = commonMusic }) {
-    let audio;
-    let armed = false;
-    let generation = 0;
-    let level = parseMusicVolume(volume);
-    let message = "\uC74C\uC545\uC774 \uAEBC\uC838 \uC788\uC5B4\uC694.";
-    const state = () => ({ armed, volume: level, message });
-    const emit = () => onChange(state());
-    function stop(nextMessage = "\uC74C\uC545\uC774 \uAEBC\uC838 \uC788\uC5B4\uC694.") {
-      armed = false;
-      generation++;
-      message = nextMessage;
-      if (audio) {
-        audio.pause();
-        audio.removeAttribute("src");
-        audio.load();
-      }
-      emit();
-    }
-    async function enable() {
-      if (armed) return;
-      armed = true;
-      const request = ++generation;
-      message = "\uC74C\uC545\uC744 \uCF1C\uACE0 \uC788\uC5B4\uC694.";
-      emit();
-      try {
-        if (!audio) {
-          audio = createAudio();
-          audio.preload = "none";
-          audio.loop = true;
-          audio.addEventListener("error", () => {
-            if (armed) stop("\uC74C\uC545 \uD30C\uC77C\uC744 \uC5F4\uC9C0 \uBABB\uD588\uC5B4\uC694. \uB2E4\uC2DC \uCF1C \uC8FC\uC138\uC694.");
-          });
-        }
-        audio.volume = level / 100;
-        audio.src = track.src;
-        await audio.play();
-        if (request === generation && armed) {
-          message = "\uC74C\uC545\uC774 \uCF1C\uC838 \uC788\uC5B4\uC694.";
-          emit();
-        } else if (!armed) audio.pause();
-      } catch (error) {
-        if (request === generation && armed) {
-          const blocked = error?.name === "NotAllowedError";
-          stop(blocked ? "\uBE0C\uB77C\uC6B0\uC800\uAC00 \uC74C\uC545 \uC7AC\uC0DD\uC744 \uB9C9\uC558\uC5B4\uC694. \uC74C\uC545 \uCF1C\uAE30\uB97C \uB20C\uB7EC \uC8FC\uC138\uC694." : "\uC74C\uC545\uC744 \uC7AC\uC0DD\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694. \uB2E4\uC2DC \uCF1C \uC8FC\uC138\uC694.");
-          if (blocked) return "blocked";
-        }
-      }
-    }
-    function setVolume(value) {
-      level = parseMusicVolume(value);
-      if (audio) audio.volume = level / 100;
-      emit();
-    }
-    function reset() {
-      stop();
-      setVolume(defaultMusicVolume);
-    }
-    function setTrack(nextTrack) {
-      if (nextTrack === track) return;
-      track = nextTrack;
-      if (!armed) return;
-      stop();
-      void enable();
-    }
-    return { state, enable, stop, setVolume, setTrack, reset };
-  }
-  function mountMusicSettings({ volume: initialVolume, assetBase, autoplay = false } = {}) {
-    const toggle = document.querySelector("#music-toggle");
-    const input = document.querySelector("#music-volume");
-    const output = document.querySelector("#music-volume-output");
-    const notice2 = document.querySelector("#music-status");
-    const storageNotice = document.querySelector("#music-save-notice");
-    let volume = initialVolume;
-    if (volume === void 0) {
-      volume = defaultMusicVolume;
-      try {
-        volume = parseMusicVolume(JSON.parse(localStorage.getItem(volumeKey)));
-      } catch {
-      }
-    }
-    function render2(state) {
-      toggle.textContent = state.armed ? "\uC74C\uC545 \uB044\uAE30" : "\uC74C\uC545 \uCF1C\uAE30";
-      input.value = state.volume;
-      output.value = `${state.volume}%`;
-      notice2.textContent = state.message;
-    }
-    const controller = createMusicController({
-      volume,
-      onChange: render2,
-      createAudio() {
-        const audio = document.createElement("audio");
-        audio.id = "background-music";
-        audio.hidden = true;
-        document.body.append(audio);
-        return audio;
-      }
-    });
-    render2(controller.state());
-    const credit = document.querySelector("#music-credit");
-    const trackLink = document.createElement("a");
-    trackLink.textContent = "\uACE1 \uD398\uC774\uC9C0";
-    trackLink.target = "_blank";
-    trackLink.rel = "noopener noreferrer";
-    const licenseLink = document.createElement("a");
-    licenseLink.textContent = "\uB77C\uC774\uC120\uC2A4";
-    licenseLink.target = "_blank";
-    licenseLink.rel = "noopener noreferrer";
-    let currentTrack;
-    function selectTrack(track) {
-      if (currentTrack === track) return;
-      currentTrack = track;
-      controller.setTrack(assetBase ? { ...track, src: new URL(track.src, assetBase).href } : track);
-      trackLink.href = track.sourcePage;
-      licenseLink.href = track.licenseUrl;
-      credit.replaceChildren(track.attribution, document.createElement("br"), trackLink, " \xB7 ", licenseLink, ` \xB7 ${track.modification}`);
-    }
-    function saveVolume() {
-      try {
-        localStorage.setItem(volumeKey, JSON.stringify(controller.state().volume));
-        storageNotice.textContent = "";
-      } catch {
-        storageNotice.textContent = "\uC74C\uB7C9\uC740 \uC774 \uD654\uBA74\uC744 \uC774\uC6A9\uD558\uB294 \uB3D9\uC548 \uC801\uC6A9\uB3FC\uC694.";
-      }
-    }
-    let previousContext;
-    let previousDiscussion;
-    let previousHash;
-    let startupPending = autoplay;
-    function stopMusic(message) {
-      startupPending = false;
-      controller.stop(message);
-    }
-    function syncContext() {
-      const hash = location.hash;
-      const groupRoute = hash.startsWith("#class") || ["#group", "#room", "#lobby"].includes(hash);
-      const context = groupRoute ? "group" : document.body.dataset.bgmContext || (!hash || hash === "#play-modes" ? "landing" : "solo");
-      const signal = document.body.dataset.bgmDiscussion;
-      const discussion = signal === "true";
-      if (context === "group" && previousContext !== "group" || groupRoute && previousHash !== hash || discussion && previousDiscussion === false) stopMusic();
-      selectTrack(musicForContext(context, document.body.dataset.bgmWork));
-      previousContext = context;
-      previousDiscussion = ["true", "false"].includes(signal) ? discussion : null;
-      previousHash = hash;
-    }
-    syncContext();
-    const observer = new MutationObserver(syncContext);
-    const listeners = new AbortController();
-    const options = { signal: listeners.signal };
-    const videoMessage = "\uC601\uC0C1 \uC18C\uB9AC\uC640 \uACB9\uCE58\uC9C0 \uC54A\uB3C4\uB85D \uC74C\uC545\uC744 \uAED0\uC5B4\uC694.";
-    const hasVideoSound = (video) => video?.tagName === "VIDEO" && !video.paused && !video.ended && !video.muted && video.volume > 0;
-    function stopForVideo(event) {
-      if (hasVideoSound(event.target)) stopMusic(videoMessage);
-    }
-    async function startMusic() {
-      if (!startupPending || controller.state().armed) return;
-      syncContext();
-      if (!startupPending || document.visibilityState !== "visible") return;
-      if ([...document.querySelectorAll("video")].some(hasVideoSound)) return stopMusic(videoMessage);
-      if (await controller.enable() !== "blocked") startupPending = false;
-    }
-    try {
-      observer.observe(document.body, {
-        attributes: true,
-        attributeFilter: ["data-bgm-context", "data-bgm-discussion", "data-bgm-work"]
-      });
-      window.addEventListener("hashchange", syncContext, options);
-      window.addEventListener("pagehide", () => stopMusic(), options);
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState !== "visible") stopMusic();
-      }, options);
-      for (const type of ["click", "keydown", "touchend"]) {
-        document.addEventListener(type, (event) => {
-          if (event.isTrusted && !event.target.closest?.("#music-toggle, #reset-settings, #prince-reset-settings")) void startMusic();
-        }, options);
-      }
-      for (const type of ["play", "volumechange"]) {
-        document.addEventListener(type, stopForVideo, { ...options, capture: true });
-      }
-      toggle.addEventListener("click", () => {
-        startupPending = false;
-        syncContext();
-        if (document.visibilityState !== "visible" || controller.state().armed) controller.stop();
-        else if ([...document.querySelectorAll("video")].some(hasVideoSound)) controller.stop(videoMessage);
-        else void controller.enable();
-      }, options);
-      input.addEventListener("input", () => {
-        controller.setVolume(Number(input.value));
-        saveVolume();
-      }, options);
-      toggle.disabled = false;
-      input.disabled = false;
-      void startMusic();
-    } catch (error) {
-      listeners.abort();
-      observer.disconnect();
-      throw error;
-    }
-    const effects = mountSoundEffects({ assetBase });
-    return {
-      reset() {
-        startupPending = false;
-        effects.reset();
-        controller.reset();
-        saveVolume();
-      }
-    };
-  }
-
   // web/experiments/prince-reading-settings.js
-  function mountPrinceReadingSettings() {
+  async function mountPrinceReadingSettings() {
     if (document.body.dataset.production !== "true") return;
-    const key = "iyagi-reading-settings", root = document.documentElement;
-    const defaults2 = { scale: 100, motion: "system", spacing: "comfortable", contrast: "paper" };
-    let settings = { ...defaults2 }, stored = {};
-    try {
-      stored = JSON.parse(localStorage.getItem(key)) || {};
-    } catch {
-    }
-    if (!stored || typeof stored !== "object" || Array.isArray(stored)) stored = {};
-    if (Number.isInteger(stored.scale) && stored.scale >= 100 && stored.scale <= 125 && stored.scale % 5 === 0) settings.scale = stored.scale;
-    for (const [name, values] of Object.entries({ motion: ["system", "reduce"], spacing: ["comfortable", "wide"], contrast: ["paper", "contrast"] })) if (values.includes(stored[name])) settings[name] = stored[name];
-    const launcher = document.createElement("button");
-    launcher.type = "button";
-    launcher.className = "reading-settings";
-    launcher.setAttribute("aria-label", "\uC124\uC815");
-    launcher.setAttribute("aria-haspopup", "dialog");
-    launcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.8 2.7-2 .9-2.6-.6-1.5 2.6L4 10.7v2.5l-1.9 2.1 1.5 2.6 2.6-.6 2 .9L9 21h3l.8-2.8 2-.9 2.6.6 1.5-2.6-1.9-2.1v-2.5l1.9-2.1-1.5-2.6-2.6.6-2-.9L12 3Z" transform="translate(1 0)"/><circle cx="12" cy="12" r="3"/></svg>';
-    const dialog = document.createElement("dialog");
-    dialog.id = "prince-reading-settings";
-    dialog.setAttribute("aria-labelledby", "prince-settings-title");
-    launcher.setAttribute("aria-controls", dialog.id);
-    dialog.innerHTML = '<header><h2 id="prince-settings-title">\uD3B8\uC548\uD558\uAC8C \uC77D\uAE30</h2><form method="dialog"><button>\uB2EB\uAE30</button></form></header><label>\uAE00\uC790 \uD06C\uAE30 <output id="prince-scale"></output><input name="scale" type="range" autofocus min="100" max="125" step="5"></label><label>\uC904 \uAC04\uACA9 <select name="spacing"><option value="comfortable">\uAE30\uBCF8</option><option value="wide">\uB113\uAC8C</option></select></label><label>\uD654\uBA74 \uBC14\uD0D5 <select name="contrast"><option value="paper">\uC885\uC774</option><option value="contrast">\uB192\uC740 \uB300\uBE44</option></select></label><label>\uC6C0\uC9C1\uC784 <select name="motion"><option value="system">\uAE30\uAE30 \uC124\uC815\uC5D0 \uB530\uB974\uAE30</option><option value="reduce">\uC904\uC774\uAE30</option></select></label><p role="status" data-reading-status></p><section aria-labelledby="prince-sound-title"><h3 id="prince-sound-title">\uBC30\uACBD \uC74C\uC545</h3><button id="music-toggle" type="button" disabled>\uC74C\uC545 \uCF1C\uAE30</button><p id="music-status" role="status"></p><label for="music-volume">\uC74C\uB7C9 <output id="music-volume-output" for="music-volume">30%</output></label><input id="music-volume" type="range" min="0" max="100" step="1" disabled><p id="music-save-notice" role="status"></p><details><summary>\uC74C\uC545 \uCD9C\uCC98</summary><p id="music-credit"></p></details></section><button type="button" id="prince-reset-settings">\uAE30\uBCF8\uAC12\uC73C\uB85C</button>';
-    document.body.append(launcher, dialog);
-    launcher.onclick = () => dialog.showModal();
     document.body.dataset.bgmContext = "solo";
     document.body.dataset.bgmWork = "happy-prince-v1";
-    const music = mountMusicSettings({ assetBase: new URL("../", location.href) });
-    function apply() {
-      root.style.setProperty("--read-scale", settings.scale / 100);
-      for (const name of ["motion", "spacing", "contrast"]) root.dataset[name] = settings[name];
-      for (const [name, value] of Object.entries(settings)) dialog.querySelector(`[name=${name}]`).value = value;
-      dialog.querySelector("#prince-scale").textContent = settings.scale + "%";
-    }
-    function persist() {
-      try {
-        localStorage.setItem(key, JSON.stringify({ ...stored, ...settings }));
-        dialog.querySelector("[data-reading-status]").textContent = "";
-      } catch {
-        dialog.querySelector("[data-reading-status]").textContent = "\uC9C0\uAE08 \uC120\uD0DD\uD55C \uC124\uC815\uC740 \uC774 \uD654\uBA74\uC744 \uC774\uC6A9\uD558\uB294 \uB3D9\uC548 \uC801\uC6A9\uB3FC\uC694.";
-      }
-    }
-    dialog.querySelector("#prince-reset-settings").onclick = () => {
-      settings = { ...defaults2 };
-      apply();
-      persist();
-      music.reset();
-    };
-    dialog.addEventListener("input", (event) => {
-      if (!Object.hasOwn(settings, event.target.name)) return;
-      settings[event.target.name] = event.target.name === "scale" ? Number(event.target.value) : event.target.value;
-      apply();
-      persist();
-    });
-    apply();
+    const assetBase = new URL("../", location.href);
+    const { mountReadingSettings } = await import("../react/reading-settings.js");
+    return mountReadingSettings({ variant: "prince", assetBase });
   }
 
   // web/experiments/prince-three-nights.js
