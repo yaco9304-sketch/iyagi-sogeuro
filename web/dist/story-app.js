@@ -2,11 +2,9 @@ import { ensembleWorks, isEnsemble } from './ensemble-content.js';
 import { editorialText } from './editorial-copy.js';
 import { playEffect } from './sound-effects.js';
 import { experienceComparisonRoute, experienceComparisonIds, experienceComparisonHref, experienceComparisonMarkup, perspectiveComparisonEntry } from './experience-comparison.js';
-import { rolePaths } from './role-paths.js';
 import { openPerspectiveReading } from './perspective-reading.js';
 import { ClassReadingWriting } from './class-reading-writing.js';
 import { mountConversationStage } from './conversation-stage.js';
-import { mountReflectionStage } from './reflection-stage.js';
 import { roleActivityInfo } from './role-activity-info.js';
 import { friendHostRecoveryVersion, normalizeHostKey } from './friend-host-key.js';
 import { ClassroomDialogue } from './classroom-dialogue.js';
@@ -271,14 +269,6 @@ function workPicker() {
   return `<fieldset id="work-choice" class="work-picker solo-book-stage group-book-stage" ${shelfArtAttribute()}><legend class="sr-only">작품</legend><div class="book-title-choices">${episodes.map(item => `<button type="button" class="story-button book-title-button work-cover" ${bindingAttribute(item)} data-action="room-work" data-work="${escape(item.id)}" aria-haspopup="dialog" aria-expanded="${roomDialogWork === item.id}" ${room.busy || (pending && (pending.entry !== 'create' || pending.body.episode !== item.id)) ? 'disabled' : ''}>${bindingTitle(item)}</button>`).join('')}</div>${shelfNeighbours()}<div class="book-pile" aria-hidden="true" inert></div></fieldset>`;
 }
 
-function perspectiveAfter(episodeId, currentRole) {
-  const plan = rolePaths[episodeId], book = getEpisode(episodeId);
-  if (!plan) return '';
-  const name = id => book.roles.find(r=>r.id===id).name;
-  const links = [plan.main,...plan.contrast].filter(id=>id!==currentRole).map(id=>`<a class="reader-preview-link" href="${id==='rabbit'?'#tokki-experience':characterLink(episodeId,id)}">${escape(name(id))}의 자리에서 체험하기</a>`).join('');
-  return `<details class="perspective-after"><summary>다른 인물의 자리도 살펴보기</summary><nav aria-label="다른 인물 체험">${links}</nav><p>원작에서 다른 인물 읽기</p>${plan.reading.map(id=>button('perspective-reading',escape(name(id)),'quiet',`data-role="${id}" data-episode="${episodeId}" aria-haspopup="dialog"`)).join('')}</details>`;
-}
-
 function bookConfiguration() {
   const current = active(), parent = library.attempts.find(item => item.id === pendingParent && item.episode === selectedEpisodeId);
   return { work: selectedEpisodeId, role: chosenRole, parent: parent ? { id: parent.id, name: roleById(parent.role, parent).name } : null,
@@ -294,6 +284,7 @@ function renderLegacyScene(owner) {
     legacyScene = mountLegacyScene(container, { owner, utility: utilityNav, notice,
       onBoundary() { queueMicrotask(() => render()); },
       onSynopsis() { openSynopsis(episode.id, container.querySelector('[data-action="read-synopsis"]')); },
+      onPerspective(work, role, button) { openPerspectiveReading(work, role, button); },
     });
   } else legacyScene.refresh();
   refreshTools(); refreshOwnSaveStatus();
@@ -749,8 +740,6 @@ function placeOwnFinishFeedback() {
 }
 
 function render({ focus = true } = {}) {
-  tokkiExperience.cleanupReflection?.();
-  characterExperience.cleanupReflection?.();
   if (location.hash === '#room' && !room.session) {
     entryGeneration++;
     roomDialogWork = null;
@@ -821,8 +810,7 @@ function render({ focus = true } = {}) {
   let content;
   let preparationPage = false;
   if (location.protocol === 'file:' && (['#group', '#room', '#lobby'].includes(hash) || hash.startsWith('#class'))) content = `${title('모둠 수업', '모둠 수업은 서버 실행이 필요해요')}<p><a href="#solo">혼자 하기</a></p>`;
-  else if (isPalaceExperience) content = tokkiExperience.view() + (tokkiExperience.page==='done' ? perspectiveAfter(defaultEpisode.id,'rabbit') : '');
-  else if (isCharacterExperience) content = characterExperience.view() + (characterExperience.page==='done' ? perspectiveAfter(characterExperience.work.episode,characterExperience.work.role) : '');
+  else if (isPalaceExperience || isCharacterExperience) content = `${title('인물 체험', '책장에서 다시 골라 주세요.')}<a href="#solo">책장으로</a>`;
   else if (hash === '#reading-preview') content = literaryReader.view();
   else if (hash === '#reading-records') content = readingRoom.recordsView();
   else if (hash === '#solo') { content = ''; preparationPage = true; }
@@ -898,11 +886,7 @@ function render({ focus = true } = {}) {
     if (finishVisible) revealInPane(container.querySelector('.own-finish-status'), container.querySelector('[data-action="group-finish"]'));
   }
   if (hash === '#room' && readingWriting.enabled) readingWriting.mount(container, { redraw: () => { if (location.hash === '#room') render({ focus: false }); }, noteFor: id => isReadingActivity(room.snapshot) ? readingRoom.reader.notes.entry(readingRoom.reader.noteScope, id).note : null, skip: () => { if (isReadingActivity(room.snapshot)) readingRoom.act('next', {}, { skipWriting: true }); else if (room.snapshot?.stage === 'wrap' && room.snapshot.participation?.me !== 'excluded') room.command('done'); } });
-  if (isPalaceExperience) tokkiExperience.mount(container, () => render());
   if (isDialogueClass) classroomDialogue.mount(container, () => render({ focus: false }));
-  if (isCharacterExperience) characterExperience.mount(container, () => render());
-  if (isPalaceExperience || isCharacterExperience) mountConversationStage(container, isPalaceExperience ? tokkiExperience : characterExperience);
-  if (isPalaceExperience || isCharacterExperience) mountReflectionStage(container, isPalaceExperience ? tokkiExperience : characterExperience);
   if (isDialogueClass && classroomDialogue.readingSupportEnabled()) mountConversationStage(container, classroomDialogue);
   if (isReadingRoom || hash === '#reading-records') readingRoom.mount(container, (focus = true) => render({ focus }));
   if (hash === '#reading-preview') literaryReader.mount(container, (focus = true) => {

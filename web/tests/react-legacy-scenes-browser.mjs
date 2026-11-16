@@ -10,7 +10,7 @@ import { ensembleWorks } from '../dist/ensemble-content.js';
 const out = process.env.IYAGI_QA_OUTPUT; assert(out); await mkdir(out, { recursive: true });
 const server = createServer({ store: new RoomStore() }); await new Promise(r => server.listen(0, '127.0.0.1', r));
 const offline = process.env.IYAGI_LEGACY_USB === '1', base = offline ? new URL('../build/usb/index.html', import.meta.url).href : `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
-const report = { scope: 'Chrome emulation; real JSX, current and historic routes, old reading/reflection boundary; no student observation or physical devices', journeys: [], bookRoutes: [], errors: [], writes: [], externalRequests: [], offline };
+const report = { scope: 'Chrome emulation; real JSX, current and historic routes, React reading/reflection; no student observation or physical devices', journeys: [], bookRoutes: [], errors: [], writes: [], externalRequests: [], offline };
 async function fresh() { const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' }), p = await context.newPage(); p.setDefaultTimeout(10000); p.on('pageerror', e => report.errors.push(e.message)); p.on('request', r => { if (r.method() === 'POST') report.writes.push(r.url()); if (offline && /^https?:/.test(r.url())) report.externalRequests.push(r.url()); }); return p; }
 async function read(p) { for (let n = 0; n < 12 && await p.locator('[data-conversation=next]:visible').count(); n++) await p.locator('[data-conversation=next]').click(); }
 async function entry(p) {
@@ -51,13 +51,13 @@ try {
       else throw Error(`${role.id}: no next action`);
     }
     const result = await record(p); assert(validExperienceRecord(result));
-    await p.locator(`[data-${prefix}=original]`).click(); await p.locator('.palace-original').waitFor(); assert.equal(await p.locator('[data-react-legacy-scene]').count(), 0);
+    await p.locator(`[data-${prefix}=original]`).click(); await p.locator('.palace-original').waitFor(); assert.equal(await p.locator('[data-react-legacy-scene]').count(), 1);
     for (let i = 0; i < 15 && !await p.locator('.palace-reflection').count(); i++) await p.locator(`[data-${prefix}=${rabbit ? 'original-next' : 'next'}]`).click();
     await p.locator('[data-reflection=resources]').click();
     const memory = p.locator('dialog:modal .first-reading-memory'); if (await memory.count()) { await memory.locator('summary').first().click(); assert((await memory.innerText()).includes('체험 전 원작에서 눈에 들어온 말')); }
     await p.keyboard.press('Escape');
     if (role.id === 'father') await p.screenshot({ path: `${out}/father-reflection-boundary.png`, fullPage: true });
-    report.journeys.push({ work: work.id, role: role.id, authored, stableNodeAndRotation: authored, draftEscapeAndReload: authored, singleCommit: true, fullJourney: true, originalAndReflectionBoundary: true }); await p.context().close();
+    report.journeys.push({ work: work.id, role: role.id, authored, stableNodeAndRotation: authored, draftEscapeAndReload: authored, singleCommit: true, fullJourney: true, originalAndReflectionReact: true }); await p.context().close();
   }
   for (const work of episodes) for (const name of ensembleWorks[work.id].roles) {
     const role = work.roles.find(r => r.name === name), p = await fresh(); await p.goto(base + '#solo'); await openSoloBook(p, work.id); await selectSoloRole(p, role.id);

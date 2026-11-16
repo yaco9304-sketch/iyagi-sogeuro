@@ -47,7 +47,7 @@ for (const script of [tokkiScript, tokkiScriptR1, tokkiScriptInterim]) test(`rab
   for (let i = 0; i < 40 && !store.getSnapshot().screen.ending; i++) { const s = store.getSnapshot().screen; store.select(s.choices[0].id); store.commit(s.revision); }
   assert(store.getSnapshot().screen.ending); assert.equal(owner.store.get(owner.attempt.id).script, script);
   const restored = new TokkiExperience(owner.store); restored.restore(owner.store.get(owner.attempt.id)); assert.equal(restored.script, script); assert.deepEqual(restored.attempt, owner.attempt);
-  store.original(); assert.equal(exited, 1); assert.equal(owner.page, 'original');
+  store.original(); assert.equal(exited, 0); assert.equal(owner.page, 'original'); assert.equal(store.getSnapshot().screen.kind, 'original');
 });
 
 test('no selection and overlong authored speech never change the attempt', () => {

@@ -100,7 +100,7 @@ test('E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발�
   const guideHtml = await readFile(new URL('../dist/teacher-guide.html', import.meta.url), 'utf8');
   assert.doesNotMatch(guideHtml, /멀티플레이/);
 
-  const reflectionJs = await readFile(new URL('../dist/reflection-stage.js', import.meta.url), 'utf8');
+  const reflectionJs = await readFile(new URL('../src/legacy/ReadingCycle.tsx', import.meta.url), 'utf8');
   assert.match(reflectionJs, /내 말과 비교하기/);
   assert.doesNotMatch(reflectionJs, /내 말과 견주기/);
 

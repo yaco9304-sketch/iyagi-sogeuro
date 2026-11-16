@@ -1,7 +1,7 @@
 import { CharacterExperience } from '../../dist/character-experience.js';
 import { TokkiExperience } from '../../dist/tokki-experience.js';
-import { characterChoices, characterResult, retryExchangeRead, validAuthoredSpeech, speechLimit } from '../../dist/character-experience-engine.js';
-import { applyAction, availableActions, enterCourt, outcome, turnPrompt, observe } from '../../dist/tokki-experience-engine.js';
+import { characterChoices, characterResult, retryExchangeRead, retryCharacter, validAuthoredSpeech, speechLimit } from '../../dist/character-experience-engine.js';
+import { applyAction, availableActions, enterCourt, outcome, turnPrompt, observe, retryExperience } from '../../dist/tokki-experience-engine.js';
 import { actions, opening, sceneArt } from '../../dist/tokki-experience-data-v5.js';
 import { stageFor, splitLine } from '../../dist/tokki-stage.js';
 import { roleSceneArt } from '../../dist/role-scene-art.js';
@@ -15,10 +15,11 @@ import { array, object, text, numeric } from '../contracts/common.ts';
 import { briefing, firstConfig, firstReadingState } from '../contracts/ensemble.ts';
 import { art, choice, heard, presentation } from '../contracts/legacy.ts';
 import type { Frame, SceneArt } from '../contracts/legacy.ts';
+import * as readingData from './legacy-reading.ts';
 
 export type LegacyOwner = CharacterExperience | TokkiExperience;
 export function supportsLegacyScene(owner: unknown): owner is LegacyOwner {
-  return (owner instanceof TokkiExperience || owner instanceof CharacterExperience && Boolean(owner.work)) && !owner.entry && ['first-reading', 'opening', 'play', 'ending'].includes(owner.page);
+  return (owner instanceof TokkiExperience || owner instanceof CharacterExperience && Boolean(owner.work)) && ['cover', 'first-reading', 'opening', 'play', 'ending', 'original', 'finish', 'done'].includes(owner.page);
 }
 const narration = (value: string, label = ''): Extract<Frame, { kind: 'narration' }> => ({ kind: 'narration', text: value, label, transition: false });
 function characterScene(owner: CharacterExperience) {
@@ -79,24 +80,41 @@ function screen(owner: LegacyOwner) {
   const config = firstConfig(editorialData(owner.firstReadingConfig())), reading = owner.firstReading ? firstReadingState(owner.firstReading) : null;
   const b = owner instanceof CharacterExperience ? soloRoleBriefing(owner.work.episode, owner.work.role) : soloRoleBriefing('palace-draft-v4', 'rabbit');
   if (owner.page === 'first-reading' && config && reading) return { kind: 'first-reading', config, reading, briefing: briefing(editorialData(b)) } satisfies { kind: 'first-reading'; config: NonNullable<typeof config>; reading: typeof reading; briefing: ReturnType<typeof briefing> };
+  if (owner.entry) { const record = owner.store?.get(owner.entry); return { kind: 'choose', restorable: owner.restorable(record) } satisfies { kind: 'choose'; restorable: boolean }; }
+  if (owner.page === 'cover') return readingData.cover();
+  if (owner.page === 'original') return readingData.original(owner);
+  if (owner.page === 'finish') return { ...readingData.reflection(owner), config, reading };
+  if (owner.page === 'done') return { kind: 'done', deleted: Boolean(owner.deleted), confirm: Boolean(owner.confirm), deleteFailed: Boolean(owner.deleteFailed), stored: Boolean(owner.store?.get(owner.attempt.id)) && !owner.deleted, said: array(owner.attempt.state.history, object).length, thoughts: Object.values(object(owner.responses)).filter(v => typeof v === 'string' && v.trim()).length, attempts: owner.chainIds().length, after: readingData.afterRoles(owner) } satisfies { kind: 'done' } & Record<string, unknown>;
   const scene = owner instanceof CharacterExperience ? characterScene(owner) : rabbitScene(owner), selected = scene.choices.find(c => c.id === owner.selected);
   const draft = owner instanceof CharacterExperience ? text(owner.draft) : text(object(owner.drafts ?? {})[owner.draftKey()] ?? '');
   return { kind: 'conversation', ...scene, config, reading, opening: owner.page === 'opening', page: text(owner.page), revision: numeric(owner.attempt.state.revision), selected: text(owner.selected), editing: Boolean(owner.editing), draft, hasOwn: owner.hasOwnDraft(), commitLabel: owner instanceof CharacterExperience ? text(owner.commitLabel(owner.selectedChoice())) : owner.editing && selected ? `‘${selected.label}’ 뜻으로 말하기` : owner.hasOwnDraft() ? '예시 문장으로 말하기' : '이렇게 말하기' } satisfies { kind: 'conversation' } & typeof scene & { config: typeof config; reading: typeof reading; opening: boolean; page: string; revision: number; selected: string; editing: boolean; draft: string; hasOwn: boolean; commitLabel: string };
 }
+export type LegacyDialog = 'tools' | 'own' | 'write' | 'resources' | 'support' | 'retry' | 'compare' | 'recap';
 export function createLegacySceneStore(owner: LegacyOwner, onBoundary: () => void) {
-  let index = 0, key = '', dialog: 'tools' | 'own' | null = null, error = '', focus = { revision: 0, selector: '' };
+  let index = 0, key = '', dialogs: LegacyDialog[] = [], error = '', focus = { revision: 0, selector: '' };
   const listeners = new Set<() => void>();
+  let pendingDialogs: LegacyDialog[] | null = null, writingReturn = false, selection = { start: 0, end: 0 };
   function snapshot() {
-    const s = screen(owner), nextKey = `${owner.attempt.id}:${owner.attempt.state.revision}:${owner.page}`;
-    if (nextKey !== key) { key = nextKey; index = 0; dialog = null; error = ''; }
+    const s = screen(owner), nextKey = `${owner.attempt.id}:${owner.attempt.state.revision}:${owner.page}:${owner.page === 'finish' ? owner.topic : ''}`;
+    if (nextKey !== key) { key = nextKey; index = 0; dialogs = []; error = ''; }
     if (s.kind === 'conversation') { if (s.selected || s.editing) index = Math.max(0, s.frames.length - 1); index = Math.min(index, Math.max(0, s.frames.length - 1)); }
-    return { screen: s, index, key, dialog, error, focus, rabbit: owner instanceof TokkiExperience, work: owner instanceof CharacterExperience ? text(owner.work.episode) : 'palace-draft-v4', version: owner instanceof CharacterExperience ? text(owner.work.version) : text(owner.attempt.version), saved: Boolean(owner.store?.saved), warning: statusText(owner.store) };
+    if (pendingDialogs) { dialogs = pendingDialogs; pendingDialogs = null; }
+    return { screen: s, index, key, dialogs, dialog: dialogs.at(-1) ?? null, pane: owner.comparisonPane === 'experience' ? 'experience' : 'source', selection, error, focus, role: owner instanceof CharacterExperience ? text(owner.work.roleName) : '토끼', workTitle: owner instanceof CharacterExperience ? text(object(getEpisode(owner.work.episode)).title) : '토끼전', rabbit: owner instanceof TokkiExperience, work: owner instanceof CharacterExperience ? text(owner.work.episode) : 'palace-draft-v4', version: owner instanceof CharacterExperience ? text(owner.work.version) : text(owner.attempt.version), saved: Boolean(owner.store?.saved), warning: statusText(owner.store) };
   }
   let state = snapshot();
   function refresh() { if (!supportsLegacyScene(owner)) { onBoundary(); return; } state = snapshot(); listeners.forEach(l => l()); }
   function focusOn(selector: string) { focus = { revision: focus.revision + 1, selector }; }
   function save() { owner.persist(); refresh(); }
   const editSelector = () => owner instanceof CharacterExperience ? '#character-authored' : '#palace-authored';
+  function sourceTurn(delta: number, original = false) {
+      const old = owner instanceof CharacterExperience ? owner.sourcePage : original ? owner.originalIndex : owner.sourcePage;
+      if (owner instanceof CharacterExperience) { const p = object(owner.passage(original ? owner.originalIndex : owner.topic)), count = Array.isArray(p.pages) ? p.pages.length : 1; owner.sourcePage = Math.max(0, Math.min(count - 1, old + delta)); if (original && owner.sourcePage === count - 1) owner.readThrough?.add(text(p.id)); }
+      else if (original) owner.originalIndex = Math.max(0, Math.min(owner.originalPages.length - 1, old + delta));
+      else { const pages = array(owner.originalPages, object).flatMap((p,i) => readingData.topicOf(p) === owner.topic ? [i] : []), position = pages.indexOf(old) + delta; if (pages[position] !== undefined) owner.reflectionPage = pages[position]; }
+      const current = owner instanceof CharacterExperience ? owner.sourcePage : original ? owner.originalIndex : owner.sourcePage;
+      if (old !== current) playEffect('page');
+      focusOn(dialogs.includes('write') ? `[data-reflection="${delta < 0 ? 'source-prev' : 'source-next'}"]` : '#chapter-title'); save();
+    }
   return {
     getSnapshot: () => state,
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
@@ -125,9 +143,65 @@ export function createLegacySceneStore(owner: LegacyOwner, onBoundary: () => voi
     firstNote(value: string) { if (owner.firstReading) { owner.firstReading.note = value; save(); } },
     firstPage(delta: number) { const c = firstConfig(owner.firstReadingConfig()); if (!owner.firstReading || !c) return; const previous = owner.firstReading.position; owner.firstReading.position = Math.max(0, Math.min(c.pages.length, previous + delta)); if (previous !== owner.firstReading.position) playEffect('page'); focusOn('#chapter-title'); save(); },
     firstBegin() { if (!owner.firstReading) return; owner.firstReading.entered = true; owner.page = 'play'; focusOn('#chapter-title'); save(); },
-    original() { owner.page = 'original'; owner.originalIndex = 0; owner.readReturn = null; if (owner instanceof CharacterExperience) owner.sourcePage = 0; save(); },
-    open(value: 'tools' | 'own') { dialog = value; refresh(); },
-    close() { const previous = dialog; dialog = null; focusOn(previous === 'own' ? '[data-conversation="own-line"]' : '[data-conversation="tools"]'); refresh(); },
+    original() { owner.page = 'original'; owner.originalIndex = 0; owner.readReturn = null; if (owner instanceof CharacterExperience) { owner.sourcePage = 0; const p = object(owner.passage(0)); if (!Array.isArray(p.pages) || p.pages.length === 1) owner.readThrough?.add(text(p.id)); } focusOn('#chapter-title'); save(); },
+    coverBegin() { owner.page = 'opening'; owner.readReturn = null; focusOn('#chapter-title'); save(); },
+    sourceTurn,
+    originalNext() {
+      const s = readingData.original(owner); if (!s.last) { sourceTurn(1, true); return; }
+      owner.page = 'finish'; owner.readReturn = null;
+      if (owner instanceof CharacterExperience) { owner.topic = owner.originalIndex; owner.readThrough?.add(text(object(owner.passage()).id)); owner.sourcePage = owner.comparePage(); }
+      focusOn('#chapter-title'); save();
+    },
+    markTopic() { if (!(owner instanceof TokkiExperience)) return; owner.topic = readingData.topicOf(owner.originalPages[owner.originalIndex]); owner.marked = owner.topic; save(); },
+    topic(id: string) {
+      const s = state.screen; if (s.kind !== 'reflection' || !s.topics.some(t => t.id === id)) return;
+      if (owner instanceof CharacterExperience) { owner.topic = Number(id); owner.sourcePage = owner.comparePage(); } else { owner.topic = id; owner.reflectionPage = null; }
+      owner.markNotice = ''; owner.comparisonPane = 'source'; focusOn('#chapter-title'); save();
+    },
+    pane(value: 'source' | 'experience') { owner.comparisonPane = value; refresh(); },
+    response(value: string) { owner.responses = { ...object(owner.responses), [readingData.topicKey(owner)]: value }; save(); },
+    markSource(page: number, block: number) { if (owner.page !== 'finish' || !owner.markSourceLine({ page, block })) return; refresh(); },
+    clearMark() { if (owner.page !== 'finish') return; owner.markSourceLine(null); refresh(); },
+    markConversation(turn: number, part: string) {
+      const s = state.screen; if (s.kind !== 'reflection' || !s.supportLines.some(m => m.turn === turn && m.part === part)) return;
+      const key = readingData.topicKey(owner); owner.annotations = { ...object(owner.annotations), [key]: { ...object(object(owner.annotations)[key] ?? {}), mark: { turn, part } } }; owner.markNotice = ''; save();
+    },
+    thought(value: string) { if (!['same', 'clearer', 'changed', ''].includes(value)) return; const key = readingData.topicKey(owner), annotation = object(object(owner.annotations)[key] ?? {}); if (value) annotation.change = value; else delete annotation.change; owner.annotations = { ...object(owner.annotations), [key]: annotation }; save(); },
+    reread(caret?: { start: number; end: number }) {
+      writingReturn = dialogs.includes('write'); if (caret) selection = caret;
+      owner.readReturn = 'finish';
+      if (owner instanceof CharacterExperience) { owner.comparedPage = owner.sourcePage; owner.originalIndex = owner.topic; owner.sourcePage = 0; const p = object(owner.passage()); if (!Array.isArray(p.pages) || p.pages.length === 1) owner.readThrough?.add(text(p.id)); }
+      else owner.originalIndex = array(owner.originalPages, object).findIndex(p => readingData.topicOf(p) === owner.topic);
+      owner.page = 'original'; focusOn('#chapter-title'); save();
+    },
+    returnReading() {
+      owner.page = 'finish'; owner.readReturn = null;
+      if (owner instanceof CharacterExperience) { owner.sourcePage = owner.comparedPage ?? owner.comparePage(); owner.comparedPage = null; }
+      if (writingReturn) { pendingDialogs = ['write']; focusOn('[data-reflection-editor]'); } else focusOn('#chapter-title'); writingReturn = false; save();
+    },
+    retry(index = 0) {
+      if (owner.page !== 'finish') return;
+      if (owner instanceof CharacterExperience) {
+        const next = retryCharacter(owner.work, owner.attempt, index); if (next === owner.attempt) return;
+        owner.store?.put(owner.record('retried'), { active: false }); owner.completed = [...owner.completed ?? [], { attempt: owner.attempt, responses: structuredClone(owner.responses), annotations: structuredClone(owner.annotations) }];
+        owner.attempt = next; owner.responses = {}; owner.annotations = {}; owner.topic = 0; owner.sourcePage = 0; owner.draft = ''; owner.draftEdited = false;
+      } else {
+        const next = retryExperience(owner.attempt); if (next === owner.attempt) return;
+        owner.store?.put(owner.record('retried'), { active: false }); owner.completed = [...owner.completed ?? [], { attempt: owner.attempt, responses: structuredClone(owner.responses), annotations: structuredClone(owner.annotations), marked: owner.marked }];
+        owner.attempt = next; owner.responses = {}; owner.annotations = {}; owner.marked = null; owner.topic = 'claim'; owner.drafts = {}; owner.draftEdits = {};
+      }
+      owner.page = 'play'; owner.selected = ''; owner.editing = false; focusOn('#chapter-title'); save();
+    },
+    restart() { if (!(owner instanceof TokkiExperience)) return; owner.store?.setActive('tokki-palace', null); owner.reset(); owner.entered = true; owner.freshPage = 'cover'; focusOn('#chapter-title'); refresh(); },
+    resume() { if (!owner.entry) return; const saved = owner.store?.get(owner.entry); if (!owner.restorable(saved)) return; owner.restore(saved); focusOn('#chapter-title'); refresh(); },
+    startNew() { const freshPage = owner instanceof TokkiExperience ? owner.freshPage ?? 'cover' : 'opening'; owner.store?.setActive(owner instanceof CharacterExperience ? owner.work.episode : 'tokki-palace', null); owner.reset(); owner.entered = true; owner.page = freshPage; focusOn('#chapter-title'); refresh(); },
+    record() { location.hash = `#experience-record:${owner.entry || owner.attempt.id}`; },
+    finish() { if (owner.page !== 'finish') return; owner.page = 'done'; owner.confirm = false; owner.store?.put(owner.record('finished'), { active: false }); focusOn('#chapter-title'); refresh(); },
+    askDelete() { if (owner.page !== 'done') return; owner.confirm = true; owner.deleteFailed = false; focusOn('[data-record-action="delete-cancel"]'); refresh(); },
+    cancelDelete() { owner.confirm = false; owner.deleteFailed = false; focusOn('[data-record-action="delete-ask"]'); refresh(); },
+    delete() { if (owner.page !== 'done' || !(owner.confirm || owner.deleteFailed)) return; if (owner.store?.remove(owner.chainIds())) { owner.reset(); owner.entered = true; owner.page = 'done'; owner.deleted = true; focusOn('#chapter-title'); } else { owner.confirm = false; owner.deleteFailed = true; focusOn('[data-record-action="delete-confirm"]'); } refresh(); },
+    open(value: LegacyDialog) { if (!dialogs.includes(value)) dialogs = [...dialogs, value]; refresh(); },
+    close(value?: LegacyDialog) { const previous = dialogs.at(-1); if (value && previous !== value) return; dialogs = dialogs.slice(0, -1); if (previous === 'tools' || previous === 'own') focusOn(previous === 'own' ? '[data-conversation="own-line"]' : '[data-conversation="tools"]'); else if (!dialogs.length && owner.page === 'finish' && ['write', 'resources', 'compare'].includes(previous ?? '')) focusOn(`[data-reflection="${previous === 'compare' ? 'retry-comparison' : previous}"]`); refresh(); },
     download() { owner.downloadCurrent(); },
   };
 }

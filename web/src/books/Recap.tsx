@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import captions from '../../dist/assets/video/tokki-recap-v2.ko.vtt';
 const clock = (value: number) => `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, '0')}`;
 const initial = { paused: true, ended: false, time: 0, duration: 0, muted: false, captions: true, caption: '', nativeFullscreen: false };
-export function Recap({ onContinue }: { onContinue(): void }) {
+export function Recap({ onContinue, titleId = 'chapter-title' }: { onContinue(): void; titleId?: string }) {
   const video = useRef<HTMLVideoElement>(null), canvas = useRef<HTMLCanvasElement>(null), [state, setState] = useState(initial), [error, setError] = useState('');
   const captionEnabled = useRef(true), nativeFullscreen = useRef(false);
   useEffect(() => {
@@ -34,8 +34,8 @@ export function Recap({ onContinue }: { onContinue(): void }) {
   const toggleCaptions = () => { const track = video.current?.textTracks[0]; if (!track) return; captionEnabled.current = !captionEnabled.current; track.mode = captionEnabled.current ? nativeFullscreen.current ? 'showing' : 'hidden' : 'disabled'; setState(s => ({ ...s, captions: captionEnabled.current })); };
   const label = state.paused ? state.ended ? '다시 재생' : '재생' : '일시정지', time = `${clock(state.time)}${state.duration ? ` / ${clock(state.duration)}` : ''}`;
   const poster = 'assets/reading/tokki-king-ill-v1.webp', style: CSSProperties & { '--recap-poster': string } = { '--recap-poster': `url("${poster}")` };
-  return <section id="palace-recap" className="palace-recap palace-recap-entry" aria-labelledby="chapter-title" data-playing={!state.paused && !state.ended}>
-    <header className="dialog-header"><h1 id="chapter-title" tabIndex={-1}>토끼전 이야기 돌아보기</h1></header><div className="dialog-body"><div className="palace-recap-player" style={style}>
+  return <section id="palace-recap" className="palace-recap palace-recap-entry" aria-labelledby={titleId} data-playing={!state.paused && !state.ended}>
+    <header className="dialog-header"><h1 id={titleId} tabIndex={-1}>토끼전 이야기 돌아보기</h1></header><div className="dialog-body"><div className="palace-recap-player" style={style}>
       <canvas ref={canvas} className="recap-ambience" width={48} height={27} aria-hidden="true" />
       <video ref={video} playsInline preload="none" src="assets/video/tokki-recap-seek-v4.mp4" data-recap-source="assets/video/tokki-recap-seek-v4.mp4" poster={poster} aria-label="토끼전 주요 사건 복습 영상" onClick={toggle}><track kind="captions" srcLang="ko" label="한국어" default /></video>
       <p className="palace-recap-caption" hidden={!state.captions || state.nativeFullscreen || !state.caption}>{state.caption}</p>
