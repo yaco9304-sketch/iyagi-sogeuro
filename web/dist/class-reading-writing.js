@@ -11,6 +11,8 @@ export class ClassReadingWriting {
   constructor(room, storage = () => localStorage) {
     this.room = room; this.storage = storage; this.entries = new Map();
   }
+  detach() { this.composing=false; this.deferredRender=null; this.deferredRoomSnapshot=false; this.mountAbort?.abort(); this.mountAbort = null; this.root = null; this.redraw = null; }
+  connectReact(redraw) { this.detach(); this.redraw = redraw; return () => { if (this.redraw === redraw) this.redraw = null; }; }
   get enabled() { const s = this.room.snapshot; return s?.writingVersion === readingWritingVersion && !s.contentChanged && s.classroom && this.room.session?.code === s.code; }
   context() {
     if (!this.enabled) return null;
@@ -133,13 +135,14 @@ export class ClassReadingWriting {
         allowed:()=>this.context()?.id===context && this.room.snapshot?.phase==='playing' && !this.entry()?.busy,storage:()=>this.storage()});
     }
     if (this.root === root) return;
+    this.mountAbort?.abort(); this.mountAbort = new AbortController(); const signal = this.mountAbort.signal;
     this.root = root;
     root.addEventListener('input', event => {
       const id = event.target.dataset.classWritingField; if (!id || !this.enabled) return;
       this.change(id, { ...this.entry().drafts[id], text: event.target.value });
-    });
-    root.addEventListener('compositionstart', () => { if (this.enabled) this.composing = true; });
-    root.addEventListener('compositionend', () => { this.composing = false; const run = this.deferredRender; this.deferredRender = null; run?.(); });
+    }, {signal});
+    root.addEventListener('compositionstart', () => { if (this.enabled) this.composing = true; }, {signal});
+    root.addEventListener('compositionend', () => { this.composing = false; const run = this.deferredRender; this.deferredRender = null; run?.(); }, {signal});
     root.addEventListener('click', event => {
       const target = event.target.closest('button'); if (!target || target.disabled || !this.enabled) return;
       if (target.hasAttribute('data-class-writing-send')) this.submit();
@@ -155,6 +158,6 @@ export class ClassReadingWriting {
         if (old?.text && !window.confirm('제출 칸에 쓰던 글을 이 메모로 바꿀까요?')) return;
         this.replaceFields = true; this.change(id, { text: note.memo, ...(note.passage ? { anchor: { page: note.passage.page, start: note.passage.start, end: note.passage.end } } : {}) }); this.refresh(); this.root.querySelector('[data-class-writing-field]')?.focus();
       }
-    });
+    }, {signal});
   }
 }

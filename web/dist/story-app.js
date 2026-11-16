@@ -12,6 +12,7 @@ import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.j
 import { openSynopsis } from './work-synopsis.js';
 import { mountBookWorkspace } from './react/book-workspace.js';
 import { mountRecordWorkspace, recordsRoute, mountActivityTools } from './react/record-workspace.js';
+import { mountRoomWorkspace, supportsRoom } from './react/room-workspace.js';
 import { mountLegacyScene, supportsLegacyScene } from './react/legacy-scene.js';
 import { TokkiExperience } from './tokki-experience.js';
 import { sharedExperienceRecords, downloadRecordText, statusText, safeLocalStorage } from './experience-records.js';
@@ -34,7 +35,7 @@ import { LiteraryReader } from './literary-reader.js';
 const literaryReader = new LiteraryReader();
 import { createEntryStore, entryRoute, mountEntryWorkspace } from './react/entry-workspace.js';
 import { DiscussionRecords } from './discussion-records.js';
-import { discussionView, discussionLocation, discussionReadLimit, selectDiscussion, discussionSelection, turnDiscussion, toggleDiscussionReview } from './discussion-ui.js';
+import { discussionLocation, discussionReadLimit, selectDiscussion, discussionSelection, turnDiscussion, toggleDiscussionReview } from './discussion-ui.js';
 import { personalRoomRecords } from './room-records.js';
 import { literatureFor, recordText } from './literature.js';
 import { comparisonCandidates, roleComparisonParent } from './attempt-comparison.js';
@@ -54,6 +55,7 @@ import { sceneArtAt, sceneArtFor } from './scene-art.js';
 let bookWorkspace = null;
 let legacyScene = null;
 let recordWorkspace = null;
+let roomWorkspace = null;
 let activityTools = null;
 let bookBackAt = -Infinity;
 
@@ -90,6 +92,35 @@ function renderEntry() {
   if (!entryWorkspace) { utilityNav.remove(); notice.remove(); container.replaceChildren(); entryWorkspace = mountEntryWorkspace(container, { store:entryStore, utility:utilityNav, notice, offline:location.protocol==='file:' }); }
   else entryWorkspace.refresh();
   refreshTools(); refreshOwnSaveStatus();
+}
+function disposeRoom() { roomWorkspace?.dispose(); roomWorkspace = null; }
+function syncRoomContext() {
+  const current=getEpisode(room.snapshot?.episode);if(current){episode=current;if(document.body.dataset.bookTheme!==current.presentation)applyPresentation(document.body,current.presentation);if(container.dataset.bookTheme!==current.presentation)applyPresentation(container,current.presentation);}
+  const values={bgmContext:'group',bgmWork:room.snapshot?.episode||'',bgmDiscussion:room.snapshot?String(['discuss','compare'].includes(room.snapshot.stage)):'unknown'};
+  for(const [key,value] of Object.entries(values))if(document.body.dataset[key]!==value)document.body.dataset[key]=value;
+}
+function renderRooms() {
+  syncRoomContext(); saveRoomRecords(); disposeBooks(); disposeLegacyScene(); disposeRecords(); disposeEntry();
+  container.classList.remove('preparation-page','group-entry-page','class-entry-page');
+  if (!roomWorkspace) {
+    utilityNav.remove(); notice.remove(); container.replaceChildren();
+    roomWorkspace = mountRoomWorkspace(container, { writer:readingWriting, utility:utilityNav, notice, bridge:{
+      read() { const attempt=roomAttempt(); return {room,attempt,warning:room.snapshot?.activityVersion?discussionLog.warning||'':storageBlocked?'기록을 보관하지 못했어요. 새로고침 전에 글을 따로 옮겨 주세요.':'',canRetrySave:room.snapshot?.activityVersion?discussionLog.dirty&&!discussionLog.preserve:storageBlocked,canCompare:Boolean(attempt&&!unreadBranch(attempt)&&comparisonCandidates(attempt,peers(attempt)).length),compareLabel:attempt&&roleComparisonParent(attempt,peers(attempt))?'역할 전후 비교':'다른 시도와 비교'}; },
+      navigate:go,command:(type,fields)=>room.command(type,fields),retry:()=>room.retry(),leave:leaveRoom,forget(){room.forget();go('#group');},reload:()=>location.reload(),hideRecovery(){room.recoveryCode=null;},confirm:message=>confirm(message),
+      update(values){const attempt=roomAttempt();if(attempt)updateAttempt({...attempt,...values});},finish:finishRoom,syncShort(touched){readingWriting.short(roomAttempt(),touched);},storage:()=>safeLocalStorage(),refreshTools(){activityTools?.refresh();},retrySave(){if(room.snapshot?.activityVersion)discussionLog.retry();else save();},
+    }});
+  } else roomWorkspace.refresh();
+  activityTools?.refresh();
+}
+function finishRoom() {
+  if (room.snapshot?.activityVersion) {
+    if (readingWriting.enabled) { readingWriting.short(roomAttempt()); const context=readingWriting.context().id;readingWriting.submit().then(ok=>{if(ok&&readingWriting.context()?.id===context)room.command('done');}); }
+    else room.command('done');
+    return;
+  }
+  const current=roomAttempt(),state=room.snapshot,me=state?.players.find(p=>p.id===state.me),route=location.hash;
+  if(me?.done&&current){library.activeId=current.id;save();go('#story');return;}
+  room.command('done').then(ok=>{const latest=library.attempts.find(item=>item.id===current?.id);if(ok&&latest){updateAttempt({...latest,stage:'finish'});library.activeId=latest.id;save();if(location.hash!==route)return;if(state.host)render();else go('#story');}});
 }
 function leaveRoom() {
   if (room.busy || (room.snapshot?.classroom && room.snapshot.phase === 'playing')) return;
@@ -215,6 +246,7 @@ function updateAttempt(value) {
 function refreshDiscussionSaveStatus() {
   activityTools?.refresh();
   if (recordWorkspace) { recordWorkspace.refresh(); return; }
+  if (roomWorkspace) { roomWorkspace.refresh(); return; }
   const editor = document.activeElement;
   const editing = container.contains(editor) && (['room-reflection', 'comparison-reflection'].includes(editor.id) || ['comparison-stance', 'interpretation'].includes(editor.name));
   const editorTop = editing ? editor.getBoundingClientRect().top : null;
@@ -393,48 +425,9 @@ function saveRoomRecords() {
 }
 
 function roomView() {
-  const state = room.snapshot;
-  if (!room.session) return groupEntry();
-  if (!state) return `${title('함께 하기', '방을 불러오고 있어요')}${roomFeedback()}${button('retry-room', '다시 연결', 'secondary')}`;
-  if (state.contentChanged) return `${title('모둠 활동', '작품 자료가 바뀌었어요')}<p>진행자에게 알려 주세요.</p>${button('forget-room', '다른 방으로')}`;
-  if (isDialogueActivity(state)) return classroomDialogue.view(roomFeedback());
-  if (isReadingActivity(state)) return readingRoom.view(roomFeedback());
-  if (state.activityVersion) { const content = discussionView(state, { title, button, roomButton, escape, feedback: roomFeedback(), hostAway: hostAway(state) ? button('leave-room', '이 기기에서 방 나가기', 'quiet', room.busy ? 'disabled' : '') : '', wrap: () => { const attempt = roomAttempt(); return attempt ? attempt.stage === 'finish' ? finish(attempt, true) : comparison(attempt, true) : ''; } });
-    const writing = readingWriting.enabled;
-    const show = state.phase === 'closed' || state.participation?.me === 'excluded' || (state.stage === 'wrap' && (readingStep >= 2 || roomAttempt()?.stage === 'finish'));
-    return content + (writing && show ? readingWriting.tools({ mirrored: true, blank: !roomAttempt()?.reflection.trim(), finishable: state.phase === 'playing' && state.stage === 'wrap' && state.participation?.me !== 'excluded' && !state.current?.acknowledged.done }) : writing && state.phase === 'lobby' ? '<p class="small-note">마칠 때 제출한 감상은 선생님만 읽어요. 쓰는 중인 글과 개인 메모는 보내지 않아요. 수업을 연 날부터 30일 보관해요.</p>' : '');
-  }
-  if (!getEpisode(state.episode)) return `${title('작품을 불러오지 못했어요', '새로고침해 주세요')}<p>이 방의 작품 자료가 새 버전이에요.</p>${button('reload', '새로고침')}`;
-  const me = state.players.find(player => player.id === state.me);
-  const disabled = room.busy || !room.connected || room.pending;
-  const feedback = roomFeedback();
-  if (state.phase === 'closed') return `${title('함께 하기', '방이 끝났어요')}<p>내 기록은 이 기기에 남아요.</p>${button('forget-room', '방 선택')}`;
-  if (state.phase === 'lobby') {
-    return `${title(`방 코드 <strong class="room-code-inline">${state.code}</strong>`, state.rounds?.length ? '다시 준비해요' : '인물을 골라요')}${feedback}${state.rounds?.at(-1)?.roles[state.me] && me?.role ? `<p class="role-transition">${state.rounds.at(-1).roles[state.me] === me.role ? `이번에도 ${roleById(me.role).name}` : `지난번 ${roleById(state.rounds.at(-1).roles[state.me]).name} → 이번 ${roleById(me.role).name}`}</p>` : ''}
-      <div class="lobby-list">${episode.roles.map(role => {
-        const owner = state.players.find(player => player.role === role.id);
-        const own = owner?.id === state.me;
-        return `<div class="lobby-row"><strong><span class="portrait-stamp" data-portrait="${role.id}" aria-hidden="true">${role.name[0]}</span><span class="choice-title">${role.name}</span></strong><span>${owner ? `${escape(owner.nickname)}${own ? ' · 나' : ''}` : '빈자리'}</span>${owner?.npc && state.host ? roomButton('release-npc', '자리 비우기', 'secondary', `data-role="${role.id}"`) : owner ? `<span>${!owner.connected ? '연결 끊김' : owner.ready ? '준비됨' : '준비 전'}</span>` : roomButton('role', '고르기', 'secondary', `data-role="${role.id}"`)}</div>`;
-      }).join('')}</div>
-      ${me?.role ? `<p class="small-note">${roleById(me.role).situation}</p><div class="chapter-actions">${roomButton('ready', me.ready ? '준비 취소' : '준비됐어요', me.ready ? 'secondary' : 'primary', `data-ready="${!me.ready}"`)}${state.host ? roomButton('start', '시작', me.ready ? 'primary' : 'secondary', episode.roles.every(role => state.players.some(player => player.role === role.id && player.ready && player.connected)) ? '' : 'disabled') : ''}</div>` : '<p class="small-note">빈자리의 인물을 골라요.</p>'}
-      ${state.host ? `<details class="host-tools"><summary>진행 도움</summary>${episode.roles.filter(role => { const owner = state.players.find(player => player.role === role.id); return !owner || (!owner.connected && !owner.npc && owner.id !== state.me); }).map(role => roomButton('npc', `${role.name} 역할을 프로그램에 맡기기`, 'secondary', `data-role="${role.id}"`)).join('')}</details>` : ''}`;
-  }
-  const attempt = roomAttempt(state) || { ...state.attempt, role: me?.role || episode.roles[0].id };
-  if (state.attempt.stage === 'compare') {
-    return `${me?.done && attempt.stage === 'finish' ? finish(attempt, true) : comparison(attempt, true)}${feedback}${state.host ? `<details class="host-tools"><summary>진행 도움 · 마무리 ${state.players.filter(player => player.done).length} / ${state.players.length}</summary>${roomButton('restart', '새 라운드', 'secondary', state.players.every(player => player.done) ? '' : 'disabled')}<div class="host-controls">${recoveryButtons(state)}</div></details>` : ''}`;
-  }
-  const index = state.attempt.stage === 'response' ? state.attempt.actions.length - 1 : state.attempt.actions.length;
-  const scene = episode.scenes[index], actor = roleById(scene.actor);
-  const current = state.players.find(player => player.role === actor.id);
-  const choiceKey = `${state.round}-${index}-${state.attempt.stage}`;
-  if (roomChoice.key !== choiceKey) roomChoice = { key: choiceKey, value: '' };
-  const manual = me?.role === actor.id;
-  const last = historyOf(state.attempt).at(-1);
-  return `${title(`나는 ${roleById(me?.role)?.name || '참가자'} · ${index + 1} / ${episodeFor(attempt).scenes.length}`, scene.title)}${feedback}
-    ${state.paused ? `<p class="room-error" role="status">${state.pauseReason === 'host-offline' ? '진행자가 돌아오기를 기다려요.' : '잠시 멈췄어요.'}</p>` : ''}
-    <section class="reading-card scene-reading">${badge('가상 장면')}<span class="turn-label">${actor.name} 차례</span>
-    ${state.attempt.stage === 'response' ? `<p class="action-role-label">${actor.name}의 행동</p><p class="chosen-action">${last.choice.label}</p><p class="scene-text">${last.choice.response}</p>${state.host ? roomButton('advance', index === episodeFor(attempt).scenes.length - 1 ? '돌아보기' : '다음', 'primary', state.paused ? 'disabled' : '') : '<p class="small-note">진행자가 다음 장면을 펼쳐요.</p>'}` : `<p class="scene-text">${scene.text}</p>${index > 0 ? `<details class="previous-line"><summary>앞선 행동</summary><p>${connectionText(state.attempt, index)}</p></details>` : ''}${manual ? `<fieldset class="action-picker" ${disabled || state.paused ? 'disabled' : ''}><legend>${scene.prompt}</legend>${scene.choices.map(choice => `<label class="choice-card"><input type="radio" name="room-choice" value="${choice.id}" ${roomChoice.value === choice.id ? 'checked' : ''}><span>${choice.label}</span></label>`).join('')}</fieldset>${roomButton('action', '이 행동으로 진행', 'primary', !roomChoice.value || state.paused ? 'disabled' : '')}` : current?.npc && state.host ? roomButton('program', `${actor.name}의 반응 보기`, 'primary', state.paused ? 'disabled' : '') : `<p class="waiting-turn" role="status">${actor.name}의 대답을 기다려요.</p>`}`}</section>
-    ${state.host ? `<div class="host-controls">${roomButton(state.paused ? 'resume' : 'pause', state.paused ? '계속하기' : '잠시 멈추기', 'quiet')}${recoveryButtons(state)}</div>` : ''}`;
+  if (isDialogueActivity(room.snapshot)) return classroomDialogue.view(roomFeedback());
+  if (isReadingActivity(room.snapshot)) return readingRoom.view(roomFeedback());
+  return '';
 }
 
 function sceneView(attempt) {
@@ -665,7 +658,7 @@ function render({ focus = true } = {}) {
   if (location.hash === '#room' && !room.session) {
     history.replaceState(history.state, '', '#group');
   }
-  if (location.hash === '#room' && room.session && isEnsemble(room.snapshot)) { entryStore.configure(); disposeEntry(); location.replace('./ensemble.html'); return; }
+  if (location.hash === '#room' && room.session && isEnsemble(room.snapshot)) { entryStore.configure(); disposeEntry(); disposeRoom(); location.replace('./ensemble.html'); return; }
   const writingEditors = !focus && location.hash === '#room' && !readingWriting.replaceFields && container.querySelector('[data-class-writing-context]')?.dataset.classWritingContext === readingWriting.context()?.id ? [...container.querySelectorAll('[data-class-writing-field]')] : [];
   readingWriting.replaceFields = false;
   const ownEditor = !focus && location.hash === '#room' && getEpisode(room.snapshot?.episode)?.readingSupport ? container.querySelector('#room-reflection') : null;
@@ -685,6 +678,7 @@ function render({ focus = true } = {}) {
   episode = viewEpisode();
   entryStore.configure();
   if (!entryRoute(hash)) disposeEntry();
+  if (hash!=='#room'||!supportsRoom(room.snapshot)) disposeRoom();
   const isLanding = !hash || hash === '#play-modes';
   const isReadingRoom = hash === '#room' && isReadingActivity(room.snapshot);
   const isDialogueClass = hash === '#room' && isDialogueActivity(room.snapshot);
@@ -725,6 +719,7 @@ function render({ focus = true } = {}) {
     return;
   }
   if (entryRoute(hash)) { renderEntry(); return; }
+  if (hash==='#room'&&location.protocol!=='file:'&&supportsRoom(room.snapshot)) { renderRooms(); return; }
   if (recordsRoute(hash)) { disposeLegacyScene(); renderRecords(); return; }
   disposeRecords();
   const legacyOwner = isPalaceExperience ? tokkiExperience : isCharacterExperience ? characterExperience : null;
@@ -809,7 +804,7 @@ document.querySelectorAll('[data-mode]').forEach(element => element.addEventList
 
 container.addEventListener('toggle', event => {
   const details = event.target;
-  if (!details.matches('details')) return;
+  if (details.closest('[data-react-room]')||!details.matches('details')) return;
   if (details.matches('.reading-examples')) {
     const body = details.querySelector('.reading-example-body');
     if (!body) return;
@@ -823,7 +818,7 @@ container.addEventListener('toggle', event => {
 }, true);
 
 container.addEventListener('change', event => {
-  if (event.target.closest('[data-react-records], [data-react-entry]')) return;
+  if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room]')) return;
   if (event.target.name === 'shared-role') { room.command('set-role', { role: event.target.value }); return; }
   if (event.target.name === 'discussion-choice') { selectDiscussion(event.target.value); const confirm = container.querySelector('[data-command="first"], [data-command="final"]'); if (confirm) confirm.disabled = room.busy || !room.connected || Boolean(room.pending) || room.snapshot?.paused; return; }
   if (event.target.name === 'interpretation') {
@@ -859,7 +854,7 @@ container.addEventListener('click', event => {
   if (event.target.closest('.chapter-nav a[href="#"]') && performance.now() - bookBackAt < 600) event.preventDefault();
 });
 container.addEventListener('click', event => {
-  if (event.target.closest('[data-react-books], [data-react-legacy-nav], [data-react-records], [data-react-entry]')) return;
+  if (event.target.closest('[data-react-books], [data-react-legacy-nav], [data-react-records], [data-react-entry], [data-react-room]')) return;
   const target = event.target.closest('[data-action]');
   if (!target || target.disabled) return;
   const action = target.dataset.action;
@@ -920,20 +915,7 @@ container.addEventListener('click', event => {
     if (target.dataset.command === 'action') fields.action = roomChoice.value;
     room.command(target.dataset.command, fields);
   }
-  else if (action === 'group-finish') {
-    if (room.snapshot?.activityVersion) {
-      if (readingWriting.enabled) { readingWriting.short(roomAttempt()); const context = readingWriting.context().id; readingWriting.submit().then(ok => { if (ok && readingWriting.context()?.id === context) room.command('done'); }); }
-      else room.command('done');
-      return;
-    }
-    const current = roomAttempt();
-    const state = room.snapshot, me = state?.players.find(player => player.id === state.me);
-    if (me?.done && current) { library.activeId = current.id; save(); go('#story'); return; }
-    room.command('done').then(ok => {
-      const latest = library.attempts.find(item => item.id === current?.id);
-      if (ok && latest) { updateAttempt({ ...latest, stage: 'finish' }); library.activeId = latest.id; save(); if (state.host) render(); else go('#story'); }
-    });
-  }
+  else if (action === 'group-finish') finishRoom();
   else if (action === 'compare-record') { go(`#compare:${encodeURIComponent(target.dataset.id)}`); }
   else if (action === 'previous-event') { reviewIndex--; renderPager('previous-event', 'next-event'); }
   else if (action === 'next-event') { reviewIndex++; renderPager('next-event', 'previous-event'); }
@@ -956,7 +938,7 @@ container.addEventListener('click', event => {
 });
 
 container.addEventListener('input', event => {
-  if (event.target.closest('[data-react-records], [data-react-entry]')) return;
+  if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room]')) return;
   if (event.target.id === 'reflection' && active()) { updateAttempt({ ...active(), reflection: event.target.value }); refreshOwnSaveStatus(); }
   if (event.target.id === 'room-reflection' && roomAttempt()) { const attempt = { ...roomAttempt(), reflection: event.target.value }; updateAttempt(attempt); readingWriting.short(attempt, true); }
 });
@@ -966,7 +948,7 @@ document.querySelector('.skip-link').addEventListener('click', event => {
     document.querySelector('#chapter-title').focus();
   }
 });
-container.addEventListener('click', event => { if (event.target.closest('[data-react-records], [data-react-entry]')) return; if (event.target.closest('[data-activity-tools]')) document.querySelector('#tools-dialog').showModal(); });
+container.addEventListener('click', event => { if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room]')) return; if (event.target.closest('[data-activity-tools]')) document.querySelector('#tools-dialog').showModal(); });
 window.addEventListener('hashchange', event => { disposeLegacyScene(); if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); disposeBooks(); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; render(); });
 room.subscribe(function onRoomEvent(reason) {
   if (location.hash === '#room' && readingWriting.enabled && readingWriting.composing) {
@@ -983,6 +965,7 @@ room.subscribe(function onRoomEvent(reason) {
     return;
   }
   if (entryRoute(location.hash)) { entryStore.configure(); return; }
+  if (location.hash==='#room'&&(roomWorkspace||supportsRoom(room.snapshot))) { if(roomWorkspace&&supportsRoom(room.snapshot)) { syncRoomContext(); roomWorkspace.refresh(); activityTools?.refresh(); } else render({focus:false}); return; }
   if (isDialogueActivity(room.snapshot) && location.hash === '#room') {
     const s = room.snapshot;
     // Who takes part (roster edition) changes the screen too: a friend leaving, or this student being excluded.

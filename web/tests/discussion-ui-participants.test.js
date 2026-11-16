@@ -2,9 +2,10 @@
 // three at a teacher's three-start or after an exclusion). Rooms without the edition still need four.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { discussionView } from './render-room-content.mjs';
 import { episodes } from '../dist/episode-registry.js';
 import { discussionPrelude } from '../dist/discussion-engine.js';
-import { discussionView, turnDiscussion } from '../dist/discussion-ui.js';
+import { turnDiscussion } from '../dist/discussion-ui.js';
 
 const helpers = { title: (a, b) => `<h1>${a}${b}</h1>`, button: (a, b) => `<button data-action="${a}">${b}</button>`, roomButton: (a, b) => `<button data-command="${a}">${b}</button>`, escape: String, feedback: '', wrap: () => '<div>wrap</div>' };
 const episode = episodes[0], role = episode.roles[0], action = episode.scenes.find(s => s.actor === role.id).choices[0].id;

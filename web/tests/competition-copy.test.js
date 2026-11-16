@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { episodes } from '../dist/episode-registry.js';
-import { discussionView } from '../dist/discussion-ui.js';
+import { discussionView } from './render-room-content.mjs';
 
 const helpers = { title: (a, b) => `<h1>${a}${b}</h1>`, button: (a, b) => `<button>${b}</button>`, roomButton: (a, b) => `<button>${b}</button>`, escape: String, feedback: '', wrap: () => '' };
 for (const episode of episodes) {

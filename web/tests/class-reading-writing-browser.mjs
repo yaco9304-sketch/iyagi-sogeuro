@@ -9,13 +9,16 @@ import { dialogueForRole } from '../dist/dialogue-activity.js';
 import { choiceScene } from '../dist/discussion-engine.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
 import { getTeacherWriting } from '../server/class-writing-store.js';
+import {experienceFixture} from './record-fixtures.mjs';
+import {experienceStorageKey} from '../dist/experience-records.js';
 import { legacyShortCases } from './legacy-short-cases.mjs';
 
 const out = process.env.IYAGI_QA_OUTPUT; assert(out); await mkdir(out, { recursive: true });
 const store = new RoomStore(), server = createServer({ store }); await new Promise(r => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
-const errors = [], checks = [], pages = [], stops = [], posts = [];
+const errors = [], checks = [], pages = [], stops = [], posts = [], imeChecks=[], geometry=[];
+const archived=process.env.IYAGI_QA_ARCHIVED_SHORT==='1';
 const participants = Number(process.env.IYAGI_QA_PARTICIPANTS || 4), limit = Number(process.env.IYAGI_QA_CASE_LIMIT || 8);
 assert([3,4].includes(participants)); assert(Number.isInteger(limit) && limit >= 1 && limit <= 8);
 async function page(width = 1366, height = 900) {
@@ -34,10 +37,12 @@ const stage = (p, value) => waitForAsyncCondition(p, async v => { const r = (awa
 async function command(p, type) { await p.locator(`[data-command="${type}"]:not(:disabled)`).last().click(); await idle(p); }
 const shot = (p, name) => p.screenshot({ path: `${out}/${name}.png`, fullPage: true });
 async function create(episode, role, deep = false) {
-  const teacher = await page(); await teacher.goto(origin + '/classroom.html');
+  const teacher = await page();
+  if(archived&&!deep){const created=await api('/api/classes',{body:{episode,role,groups:1,writingVersion:readingWritingVersion,rosterVersion:'class-roster-v1',requestId:crypto.randomUUID()}});await teacher.addInitScript(value=>sessionStorage.setItem('iyagi-teacher-class-v1',JSON.stringify({session:{code:value.snapshot.code,token:value.token},pending:null})),created);await teacher.goto(origin+'/classroom.html');await teacher.locator('.join-code').waitFor();}
+  else{await teacher.goto(origin + '/classroom.html');
   await teacher.locator(`[name=episode][value="${episode}"]`).check(); await teacher.locator(`[name=role][value="${role}"]`).check();
   if (deep) await teacher.locator('[name=activityVersion][value="literary-class-v3"]').check();
-  await teacher.fill('#teacher-groups', '1'); await teacher.locator('#teacher-create button[type=submit]').click();
+  await teacher.fill('#teacher-groups', '1'); await teacher.locator('#teacher-create button[type=submit]').click();}
   const code = (await teacher.locator('.join-code').innerText()).trim(); assert.equal(store.classrooms[code].writingVersion, readingWritingVersion);
   const student = await page(390, 844); await student.goto(origin); await student.locator('[data-class-entry]').click();
   await student.fill('#class-code-input', code); await student.locator('#class-code button').click(); await student.fill('#class-name', '검증학생'); await student.selectOption('#class-group', '1'); await student.locator('#class-join button').click();
@@ -50,7 +55,7 @@ async function create(episode, role, deep = false) {
 }
 
 try {
-  const cases = legacyShortCases.filter(([e, r]) => !dialogueForRole(e.id, r.id));
+  const cases = archived?legacyShortCases:legacyShortCases.filter(([e, r]) => !dialogueForRole(e.id, r.id));
   for (const [index, [e, role]] of cases.slice(0, limit).entries()) {
     const f = await create(e.id, role.id), { teacher: t, student: p, peers, code } = f;
     await stage(p, 'first');
@@ -79,7 +84,17 @@ try {
     const thought = `${role.id}_원작을_읽은_감상`, count = posts.length;
     await p.fill('#room-reflection', thought);
     await p.waitForTimeout(1800); assert.equal(posts.length, count, 'typing sends no writing');
+    if(archived){
+      await p.locator('#room-reflection').focus();await p.evaluate(()=>{window.reactRoomEditor=document.querySelector('#room-reflection');});const cdp=await p.context().newCDPSession(p);
+      await cdp.send('Input.imeSetComposition',{text:'함',selectionStart:1,selectionEnd:1});await t.locator('[data-class-command=pause][data-group="1"]').click();await p.evaluate(async()=>{const r=(await import('/room-client.js')).roomClient;await r.poll();r.emit('status');});assert(await p.evaluate(()=>window.reactRoomEditor===document.querySelector('#room-reflection')&&document.activeElement===window.reactRoomEditor));
+      await cdp.send('Input.insertText',{text:'함'});await t.locator('[data-class-command=resume][data-group="1"]').click();await p.evaluate(async()=>{await(await import('/room-client.js')).roomClient.poll();});assert(await p.evaluate(()=>window.reactRoomEditor===document.querySelector('#room-reflection')));await p.fill('#room-reflection',thought);await cdp.detach();
+      const original=experienceFixture(e.id,e.roles[0].id),raw=JSON.stringify({version:1,records:[original],active:{}});await p.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:experienceStorageKey,raw});await p.locator('[data-solo-thought-for="room-reflection"]').click();await p.locator('.solo-thought-dialog[open]').waitFor();await p.selectOption('#solo-thought-select','0');await p.fill('#solo-thought-text','혼자 할 때 쓴 생각 일부');
+      await p.locator('.solo-thought-dialog button[type=submit]').click();assert.equal(await p.inputValue('#room-reflection'),thought);await p.locator('.solo-thought-dialog [name=myWriting]').check();await p.locator('.solo-thought-dialog button[type=submit]').click();await p.locator('.solo-thought-dialog[open]').waitFor({state:'hidden'});assert.match(await p.inputValue('#room-reflection'),/혼자 할 때 쓴 생각 일부/);assert.equal(await p.evaluate(key=>localStorage.getItem(key),experienceStorageKey),raw);assert.equal(await p.locator('img[src=x]').count(),0);await p.fill('#room-reflection',thought);assert.equal(posts.length,count,'IME, pause and confirmed local import do not submit writing');
+      imeChecks.push({episode:e.id,role:role.id,realKoreanComposition:true,stableEditorDuringRealPauseAndResume:true,localImportRequiresConsent:true,sourceRecordBytesPreserved:true,noWritingPost:true});
+    }
     await p.locator('[data-action=reading-reason]').click();
+    if(archived){for(const [width,height]of [[1024,768],[768,1024],[1366,620],[390,844]])for(const scale of [1,2]){await p.setViewportSize({width,height});await p.evaluate(n=>document.documentElement.style.setProperty('--read-scale',n),scale);for(const control of [p.locator('#room-reflection'),p.locator('[data-action=group-finish]')]){await control.scrollIntoViewIfNeeded();assert(await control.evaluate(n=>{const b=n.getBoundingClientRect();return n.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));}));}const values=await p.evaluate(()=>({horizontal:document.documentElement.scrollWidth-innerWidth,text:document.querySelector('#room-reflection').value,same:window.reactRoomEditor===document.querySelector('#room-reflection')}));assert(values.horizontal<=1);assert.equal(values.text,thought);assert(values.same);geometry.push({episode:e.id,role:role.id,width,height,scale,...values});}await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale',1));await p.setViewportSize({width:390,height:844});}
+    if(archived){await p.reload();await p.locator('#room-reflection').waitFor();assert.equal(await p.inputValue('#room-reflection'),thought);await p.waitForFunction(({work,skin})=>document.body.dataset.bgmWork===work&&document.body.dataset.bookTheme===skin,{work:e.id,skin:e.presentation});if(await p.locator('[data-action=reading-reason]').count())await p.locator('[data-action=reading-reason]').click();}
     if (index === 0) {
       for (const [width, height] of [[320, 740], [390, 844], [820, 1180], [1366, 768]]) {
         await p.setViewportSize({ width, height });
@@ -117,7 +132,7 @@ try {
     await f.close();
   }
   assert.deepEqual(errors, []);
-  await writeFile(`${out}/evidence.json`, JSON.stringify({ result: 'pass', checks, errors, writingPosts: posts.length, scope: `${checks.length} default short roles, ${participants} participants; deep reading covered separately; no real students` }, null, 2));
+  await writeFile(`${out}/evidence.json`, JSON.stringify({ result: 'pass', checks, errors, imeChecks, geometry, writingPosts: posts.length, scope: `${checks.length} ${archived?'archived':'default'} short roles, ${participants} participants; deep reading covered separately; no real students` }, null, 2));
 } catch (error) {
   for (const [i, p] of pages.entries()) if (!p.isClosed()) await shot(p, `failure-${i}`);
   await writeFile(`${out}/failure.json`, JSON.stringify({ error: error.stack, checks, errors, posts }, null, 2)); throw error;

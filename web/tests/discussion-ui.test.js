@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { discussionView } from './render-room-content.mjs';
 import { episodes } from '../dist/episode-registry.js';
 import { discussionPrelude, replayDiscussion } from '../dist/discussion-engine.js';
-import { discussionView, discussionLocation, turnDiscussion, toggleDiscussionReview } from '../dist/discussion-ui.js';
+import { discussionLocation, turnDiscussion, toggleDiscussionReview } from '../dist/discussion-ui.js';
 import { sceneArtAt } from '../dist/scene-art.js';
 const helpers={title:(a,b)=>`<h1>${a}${b}</h1>`,button:(a,b)=>`<button data-action="${a}">${b}</button>`,roomButton:(a,b)=>`<button data-command="${a}">${b}</button>`,escape:String,feedback:'',wrap:()=>'<div>wrap</div>'};
 test('display metadata splits prelude and branch event/response pages, keeps final art and never mutates snapshots',()=>{

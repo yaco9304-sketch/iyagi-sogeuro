@@ -142,13 +142,13 @@ test('the client keeps the exact create key and recovery request across lost rep
 });
 
 test('after recovery the paused facilitator is told how to continue, and friends are told who will', async () => {
-  const { discussionView } = await import('../dist/discussion-ui.js');
+  const { discussionView } = await import('./render-room-content.mjs');
   const helpers = { title: (a, b) => `<h1>${a}${b}</h1>`, button: (a, b) => `<button data-action="${a}">${b}</button>`, roomButton: (a, b) => `<button data-command="${a}">${b}</button>`, escape: String, feedback: '', wrap: () => '' };
   const f = fixture(); f.start();
   const recovered = f.store.recoverHost(f.code, recovery());
   const host = discussionView(f.store.get(f.code, recovered.token, 4), helpers), friend = discussionView(f.get(1), helpers);
   assert.match(host, /새 기기로 돌아와 잠시 멈춰 두었어요\. .*‘진행 도움’에서 ‘계속하기’/); assert(!host.includes('진행자가 다시 열어요'));
-  assert.match(host, /<summary>진행 도움<\/summary><button data-command="resume">계속하기<\/button>/);
+  assert.match(host, /<summary>진행 도움<\/summary><button[^>]*data-command="resume"[^>]*>계속하기<\/button>/);
   assert.match(friend, /진행자가 다른 기기로 돌아왔어요\. 진행자가 다시 열어요\./); assert(!friend.includes('진행 도움'));
   f.store.command(f.code, recovered.token, { type: 'resume', protocol: 4, ...(s => ({ activityVersion: s.activityVersion, instanceId: s.instanceId, contentDigest: s.contentDigest, round: s.round, beat: s.beat, configEpoch: s.configEpoch, version: s.version }))(f.store.get(f.code, recovered.token, 4)), requestId: randomUUID() });
   f.store.command(f.code, recovered.token, { type: 'pause', protocol: 4, ...(s => ({ activityVersion: s.activityVersion, instanceId: s.instanceId, contentDigest: s.contentDigest, round: s.round, beat: s.beat, configEpoch: s.configEpoch, version: s.version }))(f.store.get(f.code, recovered.token, 4)), requestId: randomUUID() });

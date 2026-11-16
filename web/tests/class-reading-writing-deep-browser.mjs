@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
+import {createClassroom} from '../server/classroom-store.js';
 import { getTeacherWriting } from '../server/class-writing-store.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
 const out = process.env.IYAGI_QA_OUTPUT || '../output/development/phase-45/proof/browser';
@@ -28,18 +29,15 @@ async function choose(p, value) { await p.locator(`[name="reader-choice"][value=
 async function settled(p, stage) { await waitForAsyncCondition(p, async value => (await import('/room-client.js')).roomClient.snapshot?.stage === value, stage); }
 try {
   let failReaderLoad = true;
-  const teacher = await page(); await teacher.goto(`${origin}/classroom.html`);
-  await teacher.locator('[name="episode"][value="happy-prince-v1"]').check();
-  await teacher.locator('[name="role"][value="prince-swallow"]').check();
-  await teacher.locator('[name="activityVersion"][value="literary-class-v3"]').check();
-  await teacher.locator('#teacher-groups').fill('1'); await teacher.locator('#teacher-groups').press('Tab');
-  await teacher.getByRole('button', { name: '수업 열기' }).click();
-  const code = await teacher.locator('.join-code').innerText();
+  // Resume a real historical class; the current teacher defaults have since changed.
+  const seeded=createClassroom(store,{episode:'happy-prince-v1',role:'prince-swallow',groups:1,activityVersion:'literary-class-v3',writingVersion:readingWritingVersion,rosterVersion:'class-roster-v1',requestId:crypto.randomUUID()});
+  const teacher = await page();await teacher.addInitScript(value=>sessionStorage.setItem('iyagi-teacher-class-v1',JSON.stringify({session:{code:value.snapshot.code,token:value.token},pending:null})),seeded);await teacher.goto(`${origin}/classroom.html`);await teacher.locator('.join-code').waitFor();
+  const code=seeded.snapshot.code;
   assert.equal(store.classrooms[code].writingVersion, readingWritingVersion);
   for (let i = 0; i < 4; i++) {
     const p = await page(i === 0 ? 390 : i === 1 ? 320 : i === 2 ? 820 : 1280); students.push(p);
     if (i === 1) await p.route('**/literary-reader-data.json', route => failReaderLoad ? route.fulfill({ status: 503, body: 'unavailable' }) : route.continue());
-    await p.goto(`${origin}/#class:${code}`); await p.getByRole('button', { name: '수업 찾기', exact: true }).click();
+    await p.goto(`${origin}/#class:${code}`); await p.locator('#class-code button').click();
     await p.locator('#class-name').fill(`학생${i}`); await p.locator('#class-group').selectOption('1');
     await p.getByRole('button', { name: '참가', exact: true }).click();
     await p.locator('[data-reading-room="ready"]').click(); await idle(p);
@@ -48,7 +46,7 @@ try {
   await students[1].locator('[data-reader="retry"]:not(:disabled)').waitFor(); failReaderLoad = false; await students[1].locator('[data-reader="retry"]').click();
   checks.push('reader fetch failure remains retryable');
   for (const p of students) { await settled(p, 'reading'); await p.locator('[data-reader="next"]').waitFor(); }
-  checks.push('teacher UI creates new edition; four independent students join and ready');
+  checks.push('historical deep-reading class resumes in teacher UI; four independent students join and ready');
   for (let i = 0; i < 4; i++) {
     const p = students[i]; await at(p, 'd1');
     if (i === 0) {
