@@ -16507,6 +16507,96 @@
         "output/development/madia-ui-research-2026-11-16/media-registration.json",
         "output/development/madia-ui-research-2026-11-16/local-transcription.json"
       ]
+    },
+    {
+      "id": "TECH-RUST-FEASIBILITY-20261116",
+      "category": "technical_reference",
+      "title": "Vercel Rust runtime 및 wasm-bindgen 브라우저 지원",
+      "publisher": "Vercel / wasm-bindgen project",
+      "urls": [
+        "https://vercel.com/docs/functions/runtimes/rust",
+        "https://github.com/vercel-community/rust",
+        "https://rustwasm.github.io/docs/wasm-bindgen/reference/browser-support.html"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "Vercel 공식 Rust Beta·설정·배포 절, 구 community runtime 폐기 안내, wasm-bindgen 브라우저 지원 문서. 로컬 server.js/cloud-store.js/package.json/vercel.json 확인.",
+      "design_use": "브라우저 UI 유지·서버 우선 점진 전환의 가능성 판단",
+      "limitations": "전환 승인/구현/벤치마크 아님. Rust 도입만으로 DB 잠금·기록 호환·UI 품질이 개선된다는 주장 없음.",
+      "application_status": "사용자 결정으로 Rust 전환 제외(2026-11-16); 제품 코드 미변경"
+    },
+    {
+      "id": "TECH-REACT-NEXT-STRUCTURE-20261116",
+      "category": "technical_reference",
+      "title": "React 점진 도입 및 Next.js 기능 범위 검토",
+      "publisher": "React / Next.js",
+      "urls": [
+        "https://react.dev/learn/add-react-to-an-existing-project",
+        "https://nextjs.org/docs/app/getting-started"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "React 기존 프로젝트 도입 문서의 부분 화면·하위 경로 도입 절, Next.js Getting Started 기능 개요. 로컬 초기 기획 미정 항목·UIUX 12.1·첫 Git 기록 f749b1d의 package.json 확인.",
+      "design_use": "현재 vanilla JavaScript 구조의 경위와 공통 UI·상태 관리 개선 가능성 설명",
+      "limitations": "React/Next.js를 배제한 명시적 의사결정 기록은 검색 범위에서 발견하지 못함. 작게 시작해 확대되었다는 설명은 추론. 마이그레이션·벤치마크·전체 문서 정독 아님.",
+      "application_status": "설명·검토만; 프레임워크 전환 미승인·제품 코드 미변경"
+    },
+    {
+      "id": "TECH-REACT-TS-ADOPTION-20261116",
+      "category": "technical_reference",
+      "title": "React + TypeScript 점진 도입과 기존 빌드·상태 보존 검토",
+      "publisher": "React / Microsoft TypeScript / esbuild / Vite",
+      "urls": [
+        "https://react.dev/learn/add-react-to-an-existing-project",
+        "https://react.dev/learn/typescript",
+        "https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html",
+        "https://esbuild.github.io/content-types/#typescript",
+        "https://react.dev/reference/react/useSyncExternalStore",
+        "https://react.dev/reference/react/StrictMode",
+        "https://vite.dev/guide/backend-integration.html"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
+      "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
+      "limitations": "React 실행 시범·의존성 설치·전환 후 회귀 검사·교육효과·성능 측정 미실시. Vite는 비교안이며 미채택. ego 스킬과 실행 도구는 기존 설치가 확인되어 재설치하지 않음.",
+      "application_status": "검토·계획 작성; 제품 전환 미착수",
+      "evidence_paths": [
+        "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
+        "output/development/react-typescript-review-2026-11-16/review.json"
+      ]
+    },
+    {
+      "id": "UI-BRANCH-IMAGES-20261116",
+      "category": "ui_reference",
+      "title": "선택 결과에 따른 장면 이미지와 인물별 정보 표시",
+      "publisher": "Ren'Py / W3C WAI",
+      "urls": [
+        "https://www.renpy.org/doc/html/displaying_images.html",
+        "https://www.renpy.org/doc/html/quickstart.html",
+        "https://www.w3.org/WAI/tutorials/images/informative/"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "RenPy 이미지 레이어·속성·show/scene/hide와 Quickstart 선택 관련 절, WAI 정보성 이미지의 텍스트 대안 안내. 실제 게임 실행 없음. 로컬 다섯 작품 분기 구조와 초상 연결 확인. 왕자 루비 그림 3장은 실제 시각 열람.",
+      "design_use": "원고 밖의 이미지 연결 자료, 확정된 행동·공개 사건에 맞춘 장면, 다섯 작품 공통 UI 후보. 왕자의 루비/제비 상태 그림은 재사용 후보로 구별.",
+      "limitations": "학생 몰입·교육효과 실증 논문 아님. 새 이미지 생성·채택·React나 제품 구현 없음. 다른 자산은 목록 확인에 그쳐 적합성 확정 아님. 로컬 UX 검색은 제출 상태 피드백 일반 원칙만 참고.",
+      "application_status": "설계 후보 기록",
+      "evidence_paths": [
+        "docs/planning/선택결과-장면이미지-설계-2026-11-16.md"
+      ]
+    },
+    {
+      "id": "UI-TEACHER-IN-APP-20261116",
+      "category": "technical_reference",
+      "title": "프로그램 내부 교사 관리와 native dialog",
+      "publisher": "Modern Web Guidance",
+      "accessed_on": "2026-11-16",
+      "read_scope": "full screen dialog 검색과 dialog 가이드 220행 전체. 사용자 스크린샷과 기존 코드·CSS·검증 결과 확인.",
+      "design_use": "도구 상단 독립 진입, 내부 native dialog, 브라우저 포커스 반환과 스크롤 전달 억제, 기존 종이·먹색·초록색 톤 통일",
+      "limitations": "Chrome 모의 검사. 학술 효과·실제 패드·학생 관찰·외부 모델 검수 아님. React 전환 미실시.",
+      "application_status": "로컬 구현·메인 검증 완료",
+      "evidence_paths": [
+        "docs/development/교사-대시보드-내부통합-2026-11-16.md",
+        "output/development/teacher-in-app-2026-11-16/dialog-guide.md",
+        "output/development/teacher-in-app-2026-11-16/verification.json"
+      ]
     }
   ],
   "archived_catalogs": [

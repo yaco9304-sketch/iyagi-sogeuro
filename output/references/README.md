@@ -384,3 +384,13 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 - 2026-11-16: 작품별 UI 통일은 WORK-UI-CONSISTENCY-20261116 적용 기록 참조. 기존 대사 조사 재사용·responsive-design 가이드 열람 범위 구분.
 
 - 2026-11-16: 사용자 지정 마디아 영상·채널 → UI-MADIA-CRITIQUE-20261116. 정지 화면·로컬 전사 관련 구간·채널 목록의 열람 범위를 구분하고 다섯 작품 첫 적용 기록 연결.
+
+- 2026-11-16: Rust 전환 가능성 검토 → TECH-RUST-FEASIBILITY-20261116. 공식 Vercel Rust Beta/구 커뮤니티 런타임 폐기 및 브라우저 Wasm 자료. 구현·전환 승인 아님.
+
+- 2026-11-16: React/Next.js 구조 설명 → TECH-REACT-NEXT-STRUCTURE-20261116. 기존 프로젝트 점진 도입·기능 개요 열람, 초기 배제 이유는 미확인. 사용자 결정으로 Rust 전환 제외.
+
+- 2026-11-16: React + TypeScript 점진 도입 검토 → TECH-REACT-TS-ADOPTION-20261116. [도입 검토서](../../docs/planning/React-TypeScript-도입검토-2026-11-16.md). 기존 esbuild 재사용·별도 타입 검사·교사 화면 우선안. 제품 전환 미착수.
+
+- 2026-11-16: 선택 결과별 장면 이미지 → UI-BRANCH-IMAGES-20261116. [다섯 작품 설계 후보](../../docs/planning/선택결과-장면이미지-설계-2026-11-16.md). RenPy·WAI 관련 절, 왕자 기존 이미지 3장 시각 확인. 제품·미디어 미변경.
+
+- 2026-11-16: 프로그램 내부 교사 관리 → UI-TEACHER-IN-APP-20261116. 도구 상단 진입·native dialog·기존 톤 적용. [구현과 검증](../../docs/development/교사-대시보드-내부통합-2026-11-16.md).
