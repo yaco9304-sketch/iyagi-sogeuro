@@ -1,0 +1,451 @@
+{
+  "cases": [
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "tokki-experience",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:honggildong-v3/gildong",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:happy-prince-v1/prince-statue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:everlasting-shirt-v1/shirt-changnam",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    },
+    {
+      "route": "character-experience:emperor-clothes-v1/emperor-minister",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "actionReachable": true,
+      "nativeRadioVisible": true
+    }
+  ],
+  "errors": [],
+  "scope": "Chrome emulated tablet/laptop/phone compatibility and actual image request failure",
+  "failedImageThenNewScene": {
+    "fallbackKeepsText": true,
+    "nextImageVisible": true
+  },
+  "passed": true
+}

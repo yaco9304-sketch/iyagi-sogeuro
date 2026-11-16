@@ -1,0 +1,84 @@
+{
+  "version": "ensemble-writing-v1",
+  "expiresAt": 1797449891700,
+  "deleted": false,
+  "records": [
+    {
+      "participant": "394b9e8f-69b1-4d18-8831-206f8e4288d0",
+      "nickname": "검사학생1",
+      "group": 1,
+      "pair": 1,
+      "role": "길동",
+      "episode": "honggildong-v3",
+      "round": "acd4beb4-3617-485f-94bc-5775e8fd07f2",
+      "revision": 1,
+      "speeches": [
+        {
+          "text": "교사 전환 검사 대사",
+          "meaning": "부르고 싶은 호칭을 말하기",
+          "speaker": "길동",
+          "response": "무엇이 가장 서러운지 더 묻기",
+          "requestId": "ff2eb25b-8e5c-4738-a743-8c907aa43fb1"
+        }
+      ],
+      "reflections": [
+        {
+          "title": "달밤의 부자",
+          "text": "원작을 읽고 유지한 나의 생각",
+          "source": {
+            "label": "원작 요약",
+            "text": "길동은 아버지와 형을 제대로 부르지 못하는 서러움을 말한다. 아버지는 가엾게 여기면서도 크게 꾸짖는다."
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "participant": "8d0fd342-4c68-4847-a7c4-3200721fcb93",
+      "nickname": "검사학생2",
+      "group": 1,
+      "pair": 1,
+      "role": "아버지",
+      "episode": "honggildong-v3",
+      "round": "acd4beb4-3617-485f-94bc-5775e8fd07f2",
+      "revision": 1,
+      "speeches": [],
+      "reflections": [],
+      "history": []
+    },
+    {
+      "participant": "58dedf1a-9820-4fe5-a8df-7d84a6ea92f2",
+      "nickname": "검사학생3",
+      "group": 1,
+      "pair": 2,
+      "role": "길동",
+      "episode": "honggildong-v3",
+      "round": "acd4beb4-3617-485f-94bc-5775e8fd07f2",
+      "revision": 1,
+      "speeches": [
+        {
+          "text": "교사 전환 검사 대사",
+          "meaning": "부르고 싶은 호칭을 말하기",
+          "speaker": "길동",
+          "response": "무엇이 가장 서러운지 더 묻기",
+          "requestId": "575d681b-bc03-4d0a-8b47-16e60990c484"
+        }
+      ],
+      "reflections": [],
+      "history": []
+    },
+    {
+      "participant": "e22d4eb3-83f0-41c6-8e79-993e78be7ecd",
+      "nickname": "검사학생4",
+      "group": 1,
+      "pair": 2,
+      "role": "아버지",
+      "episode": "honggildong-v3",
+      "round": "acd4beb4-3617-485f-94bc-5775e8fd07f2",
+      "revision": 1,
+      "speeches": [],
+      "reflections": [],
+      "history": []
+    }
+  ]
+}

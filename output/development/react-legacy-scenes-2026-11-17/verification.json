@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-17",
+  "code_commit": "d7dbd3582a0032a255e5be57d7ee72cae8cbc414",
+  "self_verification": true,
+  "phase": "legacy solo entry/dialogue; original/reflection/finish migration remains",
+  "units": {
+    "passed": 836,
+    "new_tests": 33,
+    "evidence": "unit.log"
+  },
+  "production": {
+    "historic_direct_routes": 20,
+    "book_routes": 10,
+    "evidence": "browser/results.json"
+  },
+  "input": {
+    "cases": 2,
+    "actual_korean_cdp_composition": true,
+    "evidence": "input/results.json"
+  },
+  "layouts": {
+    "conditions": 40,
+    "failed_image_then_new_art": {
+      "fallbackKeepsText": true,
+      "nextImageVisible": true
+    },
+    "evidence": "layout/results.json"
+  },
+  "first_reading_retry": {
+    "works": 5,
+    "evidence": "first-reading/results.json"
+  },
+  "development_strictmode": {
+    "direct_routes": 20,
+    "book_routes": 10,
+    "input_conditions": 2,
+    "build": "development-build.log",
+    "evidence": [
+      "strict-scenes/results.json",
+      "strict-input/results.json"
+    ]
+  },
+  "production_restored": "production-build.log",
+  "usb": {
+    "direct_routes": 20,
+    "book_routes": 10,
+    "external_requests": [],
+    "evidence": "usb-scenes/results.json",
+    "current_book_sweep": "usb/evidence.json"
+  },
+  "regression": {
+    "connected_entry_conditions": 18,
+    "book_compatibility_conditions": 18,
+    "teacher": "teacher-browser.log"
+  },
+  "manual_ego": {
+    "space": 17,
+    "finished": true,
+    "screens": [
+      "ego-writing.png",
+      "ego-response.png"
+    ]
+  },
+  "limits": [
+    "Chrome emulation, not physical devices or student observation",
+    "No external model review, education effect or performance claim",
+    "No deployed URL fetch",
+    "Core legacy migration only; original/reflection/finish/record/room migration remains"
+  ]
+}

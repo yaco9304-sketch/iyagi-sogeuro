@@ -1,0 +1,260 @@
+{
+  "scope": "Chrome emulation; real JSX, current and historic routes, old reading/reflection boundary; no student observation or physical devices",
+  "journeys": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "turtle",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "king",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "minister",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "father",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "mother",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "brother",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-mother",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-swallow",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-mayor",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-friend",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "authored": true,
+      "stableNodeAndRotation": true,
+      "draftEscapeAndReload": true,
+      "singleCommit": true,
+      "fullJourney": true,
+      "originalAndReflectionBoundary": true
+    }
+  ],
+  "bookRoutes": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "turtle",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "father",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-swallow",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "actualBookRouteToReactScene": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "actualBookRouteToReactScene": true
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "passed": true
+}

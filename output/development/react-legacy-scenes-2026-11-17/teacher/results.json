@@ -1,0 +1,25 @@
+{
+  "scope": "Chrome emulation; real memory API; no physical device/student observation",
+  "checks": [
+    {
+      "lazyTeacherBundle": true,
+      "closeDuringImport": true,
+      "reopenLegacySession": true
+    },
+    {
+      "recoverySuccessResponseLost": true,
+      "pendingAcrossReload": true,
+      "sameRequestIdAndBody": true
+    },
+    {
+      "legacyTeacherQueryEntry": true,
+      "realFourStudentWriting": true,
+      "jsonMetadataPreserved": true,
+      "textExport": true,
+      "pauseResume": true,
+      "delayedSnapshotCannotUndoCommand": true,
+      "closeDelete": true
+    }
+  ],
+  "errors": []
+}
