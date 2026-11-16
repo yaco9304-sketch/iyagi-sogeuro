@@ -42,4 +42,9 @@ body:not(.teacher-dashboard) #reflection .primary { justify-self: end; margin-bl
  body:not(.teacher-dashboard) #act > .primary { inline-size: 100%; }
 }
 @media(forced-colors: active) { body:not(.teacher-dashboard) #act label:has(:checked) { outline: 2px solid Highlight; } }
+@media(min-width:1000px) and (max-height:820px) {
+ body:not(.teacher-dashboard) #ensemble { padding-block-start:12px; }
+ body:not(.teacher-dashboard) .stage-head { padding-block-end:12px; margin-block-end:16px; }
+ body:not(.teacher-dashboard) #ensemble .stage > section > .prose { margin-block-end:14px; }
+}
 body:not(.teacher-dashboard) #workspace-tools { display: grid; place-items: center; padding: 8px; border: 0; background: transparent; }

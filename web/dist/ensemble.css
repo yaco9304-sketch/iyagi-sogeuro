@@ -27,6 +27,23 @@ a{color:inherit;text-underline-offset:7px}button,a,input,select,textarea{touch-a
 .scene-image-fallback{padding:1rem;font-size:1rem}
 .scene-large{display:block;inline-size:100%;block-size:auto;max-block-size:65dvh;object-fit:contain}
 .ending-art{max-inline-size:30rem;margin-block-end:1.25rem}
+.ending-overview{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.ending-overview .ending-art{margin:0}
+.learning-bridge{border-block:1px solid var(--line);padding-block:1.25rem;margin-block:1.25rem}
+.learning-exchange{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-block:1rem}
+.learning-exchange dt{font-size:1rem;font-weight:650;color:var(--accent)}
+.learning-exchange dd{margin:0;padding-block:.5rem}
+.learning-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-block:1.5rem}
+.learning-workspace>*{min-inline-size:0}
+.learning-workspace form{align-self:start;max-inline-size:none}
+.learning-source{border-inline-end:1px solid var(--line);padding-inline-end:1.5rem}
+.learning-source .prose{font-size:max(1.15rem,1em);line-height:1.8}
+.source-pick{min-block-size:48px;padding:.45rem .8rem;font-size:1rem;margin-block:-.4rem 1.25rem}
+.source-pick[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.source-selection blockquote{margin-inline:0;border-inline-start:3px solid var(--accent);padding-inline-start:1rem;white-space:pre-line}
+.learning-comparisons{margin-block:1.5rem}
+.student-text{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){.ending-overview,.learning-exchange,.learning-workspace{grid-template-columns:1fr}.ending-overview .ending-art{max-inline-size:22rem}.learning-source{border-inline-end:0;border-block-end:1px solid var(--line);padding-inline-end:0;padding-block-end:1rem}.learning-source details{margin-block:.5rem}.learning-workspace{gap:1.5rem}}
 @media(min-width:1000px){.scene-stage .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-stage .actions label:last-child:nth-of-type(odd){grid-column:1/-1}}
 @media(max-width:999px), (orientation:portrait){.stage.scene-stage{grid-template-columns:1fr}.scene-aside{max-inline-size:28rem}.scene-open{max-block-size:15rem}.scene-aside .scene-figure{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:end}.scene-figure figcaption{margin-block:0}}
 @media(max-width:600px){.scene-aside{max-inline-size:none}.scene-aside .scene-figure{display:block}.scene-open{max-block-size:12rem}.scene-figure figcaption{margin-block-start:.5rem}}

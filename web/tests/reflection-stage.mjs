@@ -10,7 +10,7 @@ const server=createServer({store:new RoomStore()});await new Promise(r=>server.l
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const errors=[],checks=[];
 const context=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'}),p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));
-async function read(){for(let n=0;n<15&&await p.locator('[data-conversation=next]:visible').count();n++)await p.locator('[data-conversation=next]').click();}
+async function read(){while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();if(await p.locator('[data-first-reading=start]').count())await p.locator('[data-first-reading=start]').click();for(let n=0;n<15&&await p.locator('[data-conversation=next]:visible').count();n++)await p.locator('[data-conversation=next]').click();}
 async function writing(){const next=p.locator('[data-reflection=next]:visible');if(await next.count())await next.click();await p.locator('[data-reflection=write]').click();await p.locator('[data-reflection-writing]:modal').waitFor();}
 async function shot(name){await p.screenshot({path:fileURLToPath(new URL(name+'.png',out))});}
 try{
@@ -35,10 +35,11 @@ try{
   assert.notEqual(await p.locator('.reflection-heading').textContent(), '작품과 내 말');
   const sourceText = await p.locator('[data-comparison-panel=source] .palace-source-text').textContent();
   await shot(`read-${width}`);await writing();
-  assert.equal(await p.locator('.reflection-reference-text .palace-source-text').textContent(), sourceText);
-  assert.equal(await p.locator('.reflection-references [id], .reflection-reference-text button, .reflection-references [data-comparison-panel]').count(), 0);
+  assert.equal(await p.locator('.reflection-reference-text .palace-source-text').evaluate(e=>{const copy=e.cloneNode(true);copy.querySelectorAll('button').forEach(e=>e.remove());return copy.textContent;}), sourceText);
+  assert.equal(await p.locator('.reflection-reference-text [data-character], .reflection-reference-text [data-palace], .reflection-references [data-comparison-panel]').count(), 0);
+  assert.deepEqual(await p.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.filter((id,i)=>ids.indexOf(id)!==i);}),[]);
   assert(await p.locator('.reflection-editor').evaluate(e => {
-    const support=e.querySelector('.palace-reading-support'), finish=e.querySelector('.experience-finish');
+    const support=e.querySelector('.reflection-evidence-prompt'), finish=e.querySelector('.experience-finish');
     return Boolean(support.compareDocumentPosition(finish) & Node.DOCUMENT_POSITION_FOLLOWING);
   }));
   await shot(`write-${width}`);
@@ -63,13 +64,14 @@ try{
  await p.locator('[data-record-action=finish-activity]').scrollIntoViewIfNeeded();await shot('write-200-percent');
  assert(await p.locator('[data-reflection-writing]').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'200% text fits modal width');
  await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1'));await p.setViewportSize({width:1024,height:768});
- await p.locator('[data-character=reading-support]').click();await p.locator('[data-reading-support]:modal').waitFor();await p.keyboard.press('Escape');assert(await p.locator('[data-character=reading-support]').evaluate(e=>e===document.activeElement));
- await p.locator('[data-character=reading-support]').click();await p.locator('[data-character=mark-line]').first().click();
+ const source=p.locator('.reflection-references .reflection-reference').first();
+ if((await source.getAttribute('open'))===null)await source.locator('summary').click();
+ await p.locator('[data-source-mark]').first().click();
  assert(await p.locator('[data-reflection-writing]:modal').isVisible());assert.equal(await p.locator('.experience-finish textarea').inputValue(),text);await shot('write-marked');
  await p.keyboard.press('Escape');await p.locator('[data-reflection=resources]').click();await shot('resources');await p.keyboard.press('Escape');assert(await p.locator('[data-reflection=resources]').evaluate(e=>e===document.activeElement));
  await p.locator('[data-comparison-pane=source]').click();await p.locator('[data-character=reread]').first().click();await p.locator('[data-character=return]').click();
  assert(await p.locator('[data-reflection-writing]:modal').isVisible());assert.equal(await p.locator('.experience-finish textarea').inputValue(),text);
  await p.reload();await p.locator('[data-record-action=resume]').click();await writing();assert.equal(await p.locator('.experience-finish textarea').inputValue(),text);
- assert(await p.locator('[data-marked-line]').isVisible());await p.locator('[data-record-action=finish-activity]').click();assert(await p.locator('.experience-done').isVisible());
+ assert(await p.locator('.reflection-selected-line').isVisible());await p.locator('[data-record-action=finish-activity]').click();assert(await p.locator('.experience-done').isVisible());
  assert.deepEqual(errors,[]);console.log('Reflection: 4 responsive layouts, modal focus, nested marking, draft/reload and finish passed.');
 }finally{await writeFile(new URL('reflection-results.json',out),JSON.stringify({checks,errors},null,2));await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

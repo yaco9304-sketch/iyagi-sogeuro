@@ -5,7 +5,8 @@ import {ensembleArt} from '../dist/ensemble-art.js';
 import {ensembleArtCatalog} from '../dist/ensemble-art-catalog.js';
 import {ensembleWorks} from '../dist/ensemble-content.js';
 import {createEnsembleWorld,ensembleNode,ensembleChoices,ensembleStep,ensembleWorldView} from '../dist/ensemble-engine.js';
-const world=(episode,actions)=>actions.reduce((w,a)=>ensembleStep(w,ensembleNode(w).actor,a),createEnsembleWorld(episode,['a','b']));
+import {ensembleStateKey} from './ensemble-state-key.js';
+const world=(episode,actions)=>actions.reduce((w,a)=>ensembleStep(w,ensembleNode(w).actor,a),createEnsembleWorld(episode,['a','b'],'ensemble-v2'));
 const src=(w,seat=0)=>ensembleArt(ensembleWorldView(w,w.members[seat]))?.src;
 test('art follows confirmed ruby movement and refusal; acceptance alone never removes the ruby',()=>{
  const id='happy-prince-v1',accepted=world(id,['request','accept']);
@@ -43,17 +44,19 @@ test('teacher responses change the picture without exposing undisclosed fire or 
   assert.equal(w.facts.fireKnown,undefined);assert.equal(w.facts.motherKnown,undefined);
  }
 });
-test('every reachable role view selects an existing image or the explicit original-reading bridge',()=>{
+test('reachable nodes use existing art, the reading bridge, or declared portrait fallbacks',()=>{
  const used=new Set();
  for(const id of Object.keys(ensembleWorks)){
-  const seen=new Set();function walk(w){
-   const key=JSON.stringify([w.node,w.facts]);if(seen.has(key))return;seen.add(key);
+  const seen=new Set(),stateKey=ensembleStateKey(ensembleWorks[id]);function walk(w){
+   const key=stateKey(w);
    for(const member of w.members){const v=ensembleWorldView(w,member),art=ensembleArt(v);
     if(id==='honggildong-v3'&&v.scene===3){assert.equal(art,null);continue;}
+    if(v.edition==='ensemble-v3'&&id==='happy-prince-v1'&&v.seat===1&&['writer-look','gold-observe'].includes(v.node)){assert.equal(art,null);continue;}
     assert(art,`${id}/${w.node}: missing artwork`);assert(art.alt.trim());assert(art.width>0&&art.height>0);
     assert(existsSync(new URL('../dist/'+art.src,import.meta.url)),art.src);if(art.small)assert(existsSync(new URL('../dist/'+art.small,import.meta.url)));
     used.add(art.src);
    }
+   if(seen.has(key))return;seen.add(key);
    if(w.node!=='end')for(const c of ensembleChoices(w))walk(ensembleStep(w,ensembleNode(w).actor,c.id));
   }walk(createEnsembleWorld(id,['a','b']));
  }

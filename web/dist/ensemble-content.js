@@ -1,9 +1,10 @@
 import { ensembleWorks as originalWorks } from './ensemble-content-v1.js';
 import { expandedWorks } from './ensemble-content-v2.js';
-export const ensembleVersion = 'ensemble-v2';
+import { actionWorks } from './ensemble-content-v3.js';
+export const ensembleVersion = 'ensemble-v3';
 export const ensembleWritingVersion = 'ensemble-writing-v1';
-export const ensembleEditions = { 'ensemble-v1': originalWorks, 'ensemble-v2': expandedWorks };
-export const ensembleWorks = expandedWorks;
+export const ensembleEditions = { 'ensemble-v1': originalWorks, 'ensemble-v2': expandedWorks, 'ensemble-v3': actionWorks };
+export const ensembleWorks = actionWorks;
 export const ensembleWork = (episode, edition = ensembleVersion) => ensembleEditions[edition]?.[episode];
 export const isEnsemble = value => Object.hasOwn(ensembleEditions, value?.activityVersion);
 export const ensembleFor = value => isEnsemble(value) ? ensembleWork(value.episode, value.activityVersion) : null;

@@ -3,16 +3,17 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
-import {ensembleWorks} from '../dist/ensemble-content.js';
+import {ensembleWorks,ensembleVersion} from '../dist/ensemble-content.js';
+import {ensembleStateKey} from './ensemble-state-key.js';
 import {createEnsembleWorld,ensembleChoices,ensembleStep,ensembleNode,ensembleWorldView} from '../dist/ensemble-engine.js';
 const out=process.env.IYAGI_QA_OUTPUT;assert(out);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true}),base=`http://127.0.0.1:${server.address().port}`;
 const report={scope:'Chrome emulation, not physical devices or observed students',legacyUpgrades:[],layouts:[],errors:[]};
 function longestSituation(id){
- const seen=new Set();let longest=null;
+ const seen=new Set(),stateKey=ensembleStateKey(ensembleWorks[id]);let longest=null;
  function walk(w){
-  const k=JSON.stringify([w.node,w.facts]);if(seen.has(k)||w.node==='end')return;seen.add(k);
+  const k=stateKey(w);if(seen.has(k)||w.node==='end')return;seen.add(k);
   const n=ensembleNode(w),text=ensembleWorldView(w,w.members[n.actor]).text;
   if(w.revision>0&&(!longest||text.length>longest.text.length))longest={world:w,text,seat:n.actor};
   for(const c of ensembleChoices(w))walk(ensembleStep(w,n.actor,c.id));
@@ -33,9 +34,9 @@ try{
   assert.equal(await p.evaluate(key=>JSON.parse(localStorage.getItem(key)).world.edition,key),'ensemble-v1');
   await p.getByRole('button',{name:'확장판으로 새로 시작'}).click();
   const storage=await p.evaluate(({key,id})=>({current:JSON.parse(localStorage.getItem(key)),archive:JSON.parse(localStorage.getItem(`iyagi-ensemble-archive:legacy-${id}`))}),{key,id});
-  assert.deepEqual(storage.archive,saved);assert.equal(storage.current.world.edition,'ensemble-v2');assert.notEqual(storage.current.id,saved.id);
+  assert.deepEqual(storage.archive,saved);assert.equal(storage.current.world.edition,ensembleVersion);assert.notEqual(storage.current.id,saved.id);
   await skipEntry(p);await p.reload();await p.locator('#stage-title').waitFor();assert.equal(await p.getByRole('button',{name:'확장판으로 새로 시작'}).count(),0);
-  report.legacyUpgrades.push({id,continuedLegacy:true,archiveExact:true,newEdition:'ensemble-v2',reload:true});await context.close();
+  report.legacyUpgrades.push({id,continuedLegacy:true,archiveExact:true,newEdition:ensembleVersion,reload:true});await context.close();
   const {world:sample,text,seat}=longestSituation(id);sample.members=seat===0?['me','partner']:['partner','me'];
   for(const viewport of [{width:1024,height:768},{width:768,height:1024},{width:1366,height:768},{width:390,height:844}]){
    const c=await browser.newContext({viewport}),p=await c.newPage();p.on('pageerror',e=>report.errors.push(e.message));

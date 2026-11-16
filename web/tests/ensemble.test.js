@@ -9,6 +9,8 @@ import {createClassroom,joinClassroom,classroomCommand} from '../server/classroo
 import {ensembleWorks,ensembleVersion,ensembleWritingVersion,ensembleWork} from '../dist/ensemble-content.js';
 import {ensembleChoices,createEnsembleWorld,ensembleStep,ensembleNode,validEnsembleWorld,ensembleWorldView} from '../dist/ensemble-engine.js';
 import {getTeacherWriting,deleteTeacherWriting,teacherWritingText} from '../server/class-writing-store.js';
+import {ensembleStateKey} from './ensemble-state-key.js';
+import {ensembleLearning,ensembleEvidence} from '../dist/ensemble-learning.js';
 const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince-v1':'prince-statue','everlasting-shirt-v1':'shirt-changnam','emperor-clothes-v1':'emperor-minister'};
 function fixture(episode,edition=ensembleVersion){
  const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:edition,writingVersion:ensembleWritingVersion,requestId:randomUUID()});
@@ -51,7 +53,7 @@ for(const episode of Object.keys(ensembleWorks))test(`${episode}: four students 
  assert(!JSON.stringify(f.store.rooms).includes('우리 쌍만 읽을 말'));assert(!teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text.includes('내 생각'));
 });
 test('Prince refusal does not deliver ruby; out-of-turn actions and stale revisions cannot act for partner',()=>{
- const f=fixture('happy-prince-v1');
+ const f=fixture('happy-prince-v1','ensemble-v2');
  assert.throws(()=>f.cmd(1,f.body(1,'request')));
  f.cmd(0,f.body(0,'request'));
  const old=f.body(1,'accept');f.cmd(1,f.body(1,'decline'));
@@ -65,16 +67,16 @@ test('private observation stays with swallow until an explicit report',()=>{
  f.cmd(1,f.body(1,'report'));assert(f.state(0).current.events.some(e=>e.label.includes('잠들어')));
 });
 test('first-day disclosure changes the teacher next-day context',()=>{
- let w=createEnsembleWorld('everlasting-shirt-v1',['a','b']);
+ let w=createEnsembleWorld('everlasting-shirt-v1',['a','b'],'ensemble-v2');
  for(const [actor,id] of [[1,'ask'],[0,'fire'],[0,'ask'],[1,'allow'],[0,'wait']])w=ensembleStep(w,actor,id);
  assert.equal(w.facts.fireKnown,true);assert.equal(w.node,'tomorrow');
 });
 
 test('all reachable choices lead to a finite, valid world with scene evidence; every role acts',()=>{
  for(const [id,work]of Object.entries(ensembleWorks)){
-  const seen=new Set(),nodes=new Set(),actors=new Set();
+  const seen=new Set(),nodes=new Set(),actors=new Set(),stateKey=ensembleStateKey(work);
   function walk(w,path=new Set()){
-   const key=JSON.stringify([w.node,w.facts]);assert(!path.has(key),`${id}: non-progressing cycle at ${w.node}`);
+   const key=stateKey(w);assert(!path.has(key),`${id}: non-progressing cycle at ${w.node}`);
    assert(w.revision<65,`${id}: excessive path`);if(seen.has(key))return;seen.add(key);
    if(w.node==='end'){assert(w.facts.outcome);return;}
    const n=ensembleNode(w);nodes.add(w.node);actors.add(n.actor);assert(work.scenes[n.scene].source);assert(ensembleChoices(w).length);
@@ -123,14 +125,14 @@ const legacyDigests=JSON.parse(readFileSync(new URL('./fixtures/ensemble-v1-dige
 for(const episode of Object.keys(ensembleWorks))test(`${episode}: expanded prose preserves the v1 manuscript, action graph and old room through restore`,()=>{
  assert.equal(ensembleDigest(episode,'ensemble-v1'),legacyDigests[episode]);
  assert.notEqual(ensembleDigest(episode),legacyDigests[episode]);
- const old=ensembleWork(episode,'ensemble-v1'),current=ensembleWorks[episode];
+ const old=ensembleWork(episode,'ensemble-v1'),current=ensembleWork(episode,'ensemble-v2');
  const withoutProse=work=>JSON.parse(JSON.stringify(work,(key,value)=>key==='text'?undefined:value));
  assert.deepEqual(withoutProse(current),withoutProse(old));
- assert.deepEqual(ensembleReadings(episode),ensembleReadings(episode,'ensemble-v1'));
+ assert.deepEqual(ensembleReadings(episode,'ensemble-v2'),ensembleReadings(episode,'ensemble-v1'));
  for(const [key,node]of Object.entries(old.nodes))assert(current.nodes[key].text.length>node.text.length*2,`${episode}/${key}: prose not expanded`);
  const f=fixture(episode,'ensemble-v1'),newRoom=fixture(episode);
- assert.equal(newRoom.state(0).activityVersion,'ensemble-v2');
- assert.equal(newRoom.state(0).current.edition,'ensemble-v2');
+ assert.equal(newRoom.state(0).activityVersion,ensembleVersion);
+ assert.equal(newRoom.state(0).current.edition,ensembleVersion);
  let turns=0;
  while(f.state(0).current.node!=='end'){
   assert(++turns<65);const w=f.store.room(f.students[0].snapshot.code).worlds[0],node=ensembleNode(w),i=node.actor;
@@ -142,7 +144,7 @@ for(const episode of Object.keys(ensembleWorks))test(`${episode}: expanded prose
  }
 });
 test('unrecognized or absent world editions are rejected without dropping valid legacy progress',()=>{
- for(const edition of ['ensemble-v1','ensemble-v2']){
+ for(const edition of ['ensemble-v1','ensemble-v2','ensemble-v3']){
   const w=createEnsembleWorld('happy-prince-v1',['a','b'],edition);assert(validEnsembleWorld(w));
   const n=ensembleNode(w);assert.equal(ensembleWorldView(w,'a').text,n.text);
   for(const invalid of [undefined,'ensemble-v999']){
@@ -150,4 +152,28 @@ test('unrecognized or absent world editions are rejected without dropping valid 
    assert.throws(()=>ensembleStep(bad,0,'request'));
   }
  }
+});
+
+for(const episode of Object.keys(ensembleWorks))test(`${episode}: selected source reaches only teacher writing and survives room restore`,()=>{
+ const f=fixture(episode);
+ for(let pair=0;pair<2;pair++)while(f.state(pair*2).current.node!=='end'){
+  const actor=pair*2+f.state(pair*2).current.actor;
+  f.cmd(actor,f.body(actor,f.state(actor).current.choices[0].id));
+ }
+ for(let i=0;i<4;i++)f.cmd(i,f.body(i,'read-original'));
+ const view=f.state(0).current,learning=ensembleLearning(view),sourceScene=learning.scene,sourceMark={page:learning.pages[0].index,block:0};
+ const before=f.state(0).version;
+ for(const invalid of [{...sourceMark,page:0},{...sourceMark,block:999},{...sourceMark,text:'가짜 인용'}]){
+  assert.throws(()=>f.cmd(0,f.body(0,'reflect',{speech:'내 해석',sourceScene,sourceMark:invalid})),error=>error.status===400);
+  assert.equal(f.state(0).version,before);
+ }
+ const request=f.body(0,'reflect',{speech:'내 선택을 유지하지만 작품의 표현을 읽고 까닭이 더 분명해졌다.',sourceScene,sourceMark});
+ f.cmd(0,request);f.cmd(0,request);
+ const evidence=ensembleEvidence(episode,ensembleVersion,sourceScene,sourceMark);
+ const writing=getTeacherWriting(f.store,f.t.snapshot.code,f.t.token),record=writing.records.find(record=>record.participant===f.state(0).me);
+ assert.equal(record.reflections[0].source.text,evidence.text);assert.equal(record.reflections[0].source.location,evidence.location);
+ assert(!JSON.stringify(f.state(1)).includes('까닭이 더 분명해졌다'));assert(!JSON.stringify(f.state(2)).includes('까닭이 더 분명해졌다'));
+ const restored=new RoomStore({snapshot:{version:3,rooms:f.store.rooms,classrooms:f.store.classrooms},pauseOnRestore:false});
+ assert.deepEqual(restored.get(f.students[0].snapshot.code,f.students[0].token,9).current.reflection.sourceMark,sourceMark);
+ assert(teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text.includes(evidence.text));
 });

@@ -1,4 +1,5 @@
 import { ensembleWork, ensembleVersion, isEnsemble } from './ensemble-content.js';
+import { ensembleEvidence } from './ensemble-learning.js';
 export function createEnsembleWorld(episode, members, edition = ensembleVersion) {
  const work=ensembleWork(episode, edition); if(!work || members.length!==2 || new Set(members).size!==2) throw Error('인물 두 명을 확인해 주세요.');
  return {edition,episode,members:[...members],node:work.start,revision:0,facts:{liverClaim:false,returnAsked:false},events:[],readers:[],reflections:{}};
@@ -43,6 +44,6 @@ export function validEnsembleWorld(world) {
   if (replay.node !== world.node || JSON.stringify(replay.facts) !== JSON.stringify(world.facts)) return false;
   if (!Array.isArray(world.readers) || new Set(world.readers).size!==world.readers.length || world.readers.some(id=>!world.members.includes(id)) || (world.readers.length && world.node!=='end')) return false;
   if (!world.reflections || typeof world.reflections!=='object' || Array.isArray(world.reflections)) return false;
-  return Object.entries(world.reflections).every(([id,r])=>world.readers.includes(id) && r && typeof r.text==='string' && r.text.trim() && [...r.text].length<=2000 && Number.isInteger(r.scene) && r.scene>=0 && r.scene<ensembleWork(world.episode, world.edition).scenes.length);
+  return Object.entries(world.reflections).every(([id,r])=>world.readers.includes(id) && r && typeof r.text==='string' && r.text.trim() && [...r.text].length<=2000 && Number.isInteger(r.scene) && r.scene>=0 && r.scene<ensembleWork(world.episode, world.edition).scenes.length && (r.sourceMark===undefined || Boolean(ensembleEvidence(world.episode,world.edition,r.scene,r.sourceMark))));
  } catch { return false; }
 }

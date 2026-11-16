@@ -19,7 +19,7 @@ const cases=[
  ['emperor-clothes-v1',['look','truth'],1],['emperor-clothes-v1',['look','praise','question'],0],['emperor-clothes-v1',['look','truth','delay'],0],['emperor-clothes-v1',['look','praise','inspect','praise','tell','pause'],1]
 ];
 async function enter(p,id,actions,seat){
- let w=createEnsembleWorld(id,seat===0?['me','partner']:['partner','me']);for(const a of actions)w=ensembleStep(w,ensembleNode(w).actor,a);
+ let w=createEnsembleWorld(id,seat===0?['me','partner']:['partner','me'],'ensemble-v2');for(const a of actions)w=ensembleStep(w,ensembleNode(w).actor,a);
  await p.goto(base);await p.evaluate(({id,w,seat})=>{localStorage.clear();localStorage.setItem(`iyagi-ensemble-solo-v1:${id}:seat${seat}`,JSON.stringify({id:`art-${id}`,world:w}));},{id,w,seat});
  await p.goto(`${base}/ensemble.html?solo=${id}&seat=${seat}`);
  while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();

@@ -1,4 +1,5 @@
 import { ensembleReadings } from '../dist/ensemble-readings.js';
+import { ensembleEvidence } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
 import { ensembleVersion, ensembleWork, isEnsemble } from '../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, validEnsembleWorld } from '../dist/ensemble-engine.js';
@@ -32,16 +33,17 @@ export function ensembleCommand(room,player,input){
  const world=room.worlds[index];
  need(input.ensembleRevision===world.revision,'상대의 응답이 도착했어요. 현재 상황을 확인해 주세요.');
  if(input.action==='read-original'){
-  need(input.speech===undefined&&input.sourceScene===undefined,'요청 형식을 확인해 주세요.',400);
+  need(input.speech===undefined&&input.sourceScene===undefined&&input.sourceMark===undefined,'요청 형식을 확인해 주세요.',400);
   need(world.node==='end');if(!world.readers.includes(player.id))world.readers.push(player.id);
  }else if(input.action==='reflect'){
   need(world.node==='end' && room.worlds.every(w=>w.members.every(id=>w.readers.includes(id))),'모두 원작을 읽고 두 쌍의 결과를 비교한 뒤 마무리해요.');
   need(typeof input.speech==='string'&&input.speech.trim().length>0&&[...input.speech].length<=2000,'근거와 내 생각을 2,000자 안으로 적어 주세요.',400);
   need(Number.isInteger(input.sourceScene)&&input.sourceScene>=0&&input.sourceScene<ensembleWork(room.episode,room.activityVersion).scenes.length,'함께 읽은 대목을 골라 주세요.',400);
+  need(input.sourceMark===undefined || ensembleEvidence(room.episode,room.activityVersion,input.sourceScene,input.sourceMark),'작품에서 짚은 말을 다시 확인해 주세요.',400);
   need(!world.reflections[player.id],'이미 제출한 생각이에요. 내 기록에서 확인해 주세요.');
-  world.reflections[player.id]={text:input.speech.trim(),scene:input.sourceScene,requestId:input.requestId};room.acks.done[player.id]=true;
+  world.reflections[player.id]={text:input.speech.trim(),scene:input.sourceScene,...(input.sourceMark===undefined?{}:{sourceMark:structuredClone(input.sourceMark)}),requestId:input.requestId};room.acks.done[player.id]=true;
  }else{
-  need(input.sourceScene===undefined,'요청 형식을 확인해 주세요.',400);
+  need(input.sourceScene===undefined&&input.sourceMark===undefined,'요청 형식을 확인해 주세요.',400);
   try{room.worlds[index]=ensembleStep(world,world.members.indexOf(player.id),input.action,input.speech,input.ensembleRevision,input.requestId);}catch(e){throw new RoomError(409,e.message);}
  }
  if(room.worlds.every(w=>w.node==='end'))room.stage='compare';
@@ -53,5 +55,5 @@ export function ensembleTeacherProgress(room){
 export function ensembleWritingRecords(store,c){
  return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.map((id,seat)=>({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWork(room.episode,room.activityVersion).roles[seat],episode:room.episode,round:room.round,revision:1,
  speeches:w.events.filter(e=>e.actor===seat&&e.speech).map(e=>({text:e.speech,meaning:e.label,speaker:e.role,response:(()=>{const reply=w.events.find(next=>next.id>e.id&&next.actor!==seat&&!next.private);return reply?[reply.label,reply.speech].filter(Boolean).join(' · '):'이후 상대의 응답 없음';})(),requestId:e.requestId})),
- reflections:w.reflections[id]?[{title:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].title,text:w.reflections[id].text,source:{label:'원작 요약',text:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].original}}]:[],history:[]})));});
+ reflections:w.reflections[id]?[{title:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].title,text:w.reflections[id].text,source:ensembleEvidence(room.episode,room.activityVersion,w.reflections[id].scene,w.reflections[id].sourceMark)||{label:'원작 요약',text:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].original}}]:[],history:[]})));});
 }

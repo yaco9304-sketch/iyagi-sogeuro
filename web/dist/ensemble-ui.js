@@ -6,6 +6,8 @@ import { editorialText } from './editorial-copy.js';
 import { ensembleVersion, ensembleWritingVersion, ensembleWorks, ensembleWork, isEnsemble } from './ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleChoices, validEnsembleWorld } from './ensemble-engine.js';
 import { ensembleReadings } from './ensemble-readings.js';
+import { ensembleLearning, ensembleSourcePages, ensembleEvidence } from './ensemble-learning.js';
+import { connectedEnding, connectedSourceBlocks } from './ensemble-learning-view.js';
 import { roomClient as room } from './room-client.js';
 const root=document.querySelector('#ensemble'), notice=document.querySelector('#notice'), error=document.querySelector('#error'), dialog=document.querySelector('#reading');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,7 +33,7 @@ if (ensembleWorks[soloId] && requestedSeat !== null && !solo) {
 }
 let entryReading = solo && (!solo.world.revision || solo.firstReading) ? prepareConnectedReading(solo,soloId,solo.world.members.indexOf('me')) : null;
 if(entryReading)keep(soloKey,solo);
-let selected='',draft='',currentKey='',page=0,priorRender='',originalFinished=false,sourceScene=0;
+let selected='',draft='',currentKey='',page=0,priorRender='',originalFinished=false,sourceScene=0,sourceMark,dialogReturnId='open-reading';
 function sessionView(){
  if(solo)return {...ensembleWorldView(solo.world,'me'),scenes:ensembleWork(soloId,solo.world.edition).scenes,question:ensembleWork(soloId,solo.world.edition).question,comparisons:solo.world.readers.includes('me')?[{pair:1,outcome:solo.world.facts.outcome,events:solo.world.events.filter(e=>!e.private)}]:null};
  return room.snapshot?.current;
@@ -39,9 +41,10 @@ function sessionView(){
 function setDraftKey(v){
  const key=solo?`${solo.id}:${v.node}`:`${room.snapshot?.round}:${room.snapshot?.me}:${v?.node}`;
  if(key===currentKey)return;
- currentKey=key;const saved=read(`ensemble-draft:${key}`,{});selected=saved.selected||'';draft=saved.text||'';page=saved.page||0;originalFinished=Boolean(saved.originalFinished);sourceScene=saved.sourceScene||0;
+ currentKey=key;const saved=read(`ensemble-draft:${key}`,{}),learning=v.node==='end'?ensembleLearning(v):null;selected=saved.selected||'';draft=saved.text||'';page=saved.page??learning?.pages[0]?.index??0;originalFinished=Boolean(saved.originalFinished);sourceScene=saved.sourceScene??learning?.scene??0;
+ sourceMark=ensembleEvidence(v.episode,v.edition,sourceScene,saved.sourceMark)?saved.sourceMark:undefined;
 }
-function saveDraft(){keep(`ensemble-draft:${currentKey}`,{selected,text:draft,page,originalFinished,sourceScene});}
+function saveDraft(){keep(`ensemble-draft:${currentKey}`,{selected,text:draft,page,originalFinished,sourceScene,sourceMark});}
 function downloadable(value,filename){const blob=new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function formField(id,label,type='text',extra=''){return `<label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" ${extra}>`;}
 function entryView(){
@@ -54,6 +57,7 @@ function sceneMarkup(art, role=''){
 }
 function showScene(){
  const art=ensembleArt(sessionView());if(!art)return;
+ dialogReturnId='open-scene';
  document.querySelector('#reading-body').innerHTML=`<h2 id="reading-title">지금의 장면</h2><img class="scene-large" src="${esc(art.src)}" width="${art.width}" height="${art.height}" alt="${esc(art.alt)}"><p>${esc(art.alt)}</p>`;dialog.showModal();
 }
 function studentView(){
@@ -75,6 +79,7 @@ function studentView(){
  if(!previousRole)keep(roleKey,v.role);
  if(previousRole&&previousRole!==v.role&&v.node!=='end')return head+`<p class="eyebrow">시간과 인물이 달라졌어요</p><h2>지금부터 ${esc(v.role)}가 되어 만나요</h2><p class="prose">${v.role==='어머니'?'길동이 내 방을 찾아왔다. 나는 아이가 내 곁에 있기를 바란다.':'길동이 집을 떠나며 내게 하직하려 한다.'}</p><p>앞의 인물이 했던 행동은 그대로 남아요. 지금 맡은 인물이 들은 말에서 이어 가요.</p><button class="primary" data-do="confirm-role" data-key="${esc(roleKey)}" data-role="${esc(v.role)}">이 인물로 이어가기</button>`;
 
+ if(v.node==='end'&&v.edition==='ensemble-v3')return head+connectedEnding(v,{work,solo:Boolean(solo),sourceScene,sourceMark,draft,originalFinished,blocked,firstThought:solo?.firstReading?.note,closed:s?.phase==='closed',artMarkup:sceneMarkup(art)});
  if(v.node==='end')return head+`<div class="ending-art">${sceneMarkup(art)}</div><p class="prose">${esc(v.text)}</p>${solo?.firstReading?.note?`<details id="initial-thought"><summary>체험 전 내 생각</summary><p class="student-text">${esc(solo.firstReading.note)}</p></details>`:''}<div class="footer-actions"><button id="open-reading" data-do="reading" class="primary">원작 이어 읽기</button>${originalFinished&&!v.read?`<button data-do="read" ${blocked?'disabled':''}>원작을 읽었어요</button>`:''}<button id="open-history" data-do="history">우리의 말 돌아보기</button></div>${v.read&&!v.comparisons?'<p class="waiting">다른 쌍도 원작을 읽으면 결과를 함께 비교해요.</p>':''}${v.comparisons?`<h2>${solo?'내 선택과 남은 일':'두 쌍의 선택과 결과'}</h2><div class="compare">${v.comparisons.map(p=>`<section><h3>${solo?'내 선택의 결과':p.pair+'쌍의 결과'}</h3><p>${esc(p.outcome)}</p><details><summary>선택한 행동 보기</summary>${p.events.map(e=>`<p>${esc(e.role)} · ${esc(e.label)}</p>`).join('')}</details></section>`).join('')}</div><p class="prose">${esc(v.question)}</p>${v.reflection?`<p>내가 제출한 생각</p><blockquote>${esc(v.reflection.text)}</blockquote><p class="small">${solo?'이 기기에 보관했어요.':'선생님에게 제출했어요. 상대에게는 보이지 않아요.'}</p>`:`<form id="reflection"><label for="source-scene">근거로 삼을 대목</label><select id="source-scene" name="sourceScene">${work.scenes.map((x,i)=>`<option value="${i}" ${sourceScene===i?'selected':''}>${x.title}</option>`).join('')}</select><label for="reflection-text">내 생각과 작품 속 근거</label><textarea id="reflection-text" maxlength="2000" required>${esc(draft)}</textarea><button class="primary" ${blocked?'disabled':''}>${solo?'내 생각 보관하기':'선생님에게 제출하기'}</button></form>`}`:''}<div class="footer-actions"><button data-do="download">내 기록 내려받기</button>${solo?'<button data-do="restart">새 시도로 다시 해 보기</button>':s.phase==='closed'?'<button data-do="forget">다른 수업으로</button>':''}</div>`;
  const last=[...v.events].reverse().find(e=>!e.private),image=portraits[v.role];
  const privateAction=v.choices.find(c=>c.id===selected)?.private || (!selected&&v.choices.some(c=>c.private));
@@ -90,37 +95,48 @@ function render(){
  if(!teacherMode){error.textContent=(soloId?'':room.error||room.storageWarning)||localWarning||'';let retry=document.querySelector('#retry-room');if(!soloId&&room.pending&&!room.busy&&!retry){retry=document.createElement('button');retry.id='retry-room';retry.textContent='같은 요청 다시 전하기';retry.onclick=()=>room.retry();error.after(retry);}else if(!room.pending)retry?.remove();}
  const v=sessionView(),message=teacherMode?'':v?`${v.title} · ${v.node==='end'?'체험 마침':v.myTurn?'내 차례':v.partnerRole+' 차례'}`:'';if(notice.textContent!==message)notice.textContent=message;
 }
-function showHistory(){document.querySelector('#reading-body').innerHTML=`<h2 id="reading-title">지금까지 오간 말</h2>${sessionView().events.map(x=>`<p><strong>${esc(x.role)}</strong> · ${esc(x.label)}${x.private?' · 내가 본 일':''}</p>${x.speech?`<p>${esc(x.speech)}</p>`:''}`).join('')||'<p>아직 전한 말이 없어요.</p>'}<button type="button" data-history-download>내 기록 내려받기</button>`;dialog.showModal();}
+function showHistory(){dialogReturnId='open-history';document.querySelector('#reading-body').innerHTML=`<h2 id="reading-title">지금까지 오간 말</h2>${sessionView().events.map(x=>`<p><strong>${esc(x.role)}</strong> · ${esc(x.label)}${x.private?' · 내가 본 일':''}</p>${x.speech?`<p>${esc(x.speech)}</p>`:''}`).join('')||'<p>아직 전한 말이 없어요.</p>'}<button type="button" data-history-download>내 기록 내려받기</button>`;dialog.showModal();}
 function showReading(){
  const id=solo?soloId:room.snapshot.episode,pages=ensembleReadings(id,solo?solo.world.edition:room.snapshot.activityVersion);page=Math.max(0,Math.min(page,pages.length-1));const p=pages[page];
- document.querySelector('#reading-body').innerHTML=`<p class="eyebrow">${esc(editorialText(p.label))} · ${page+1}/${pages.length}쪽</p><h2 id="reading-title">${esc(p.title)}</h2><p class="prose">${esc(editorialText(p.text))}</p><p class="small">${esc(editorialText(p.source))}</p><div class="footer-actions"><button data-page="-1" ${page===0?'disabled':''}>앞 대목</button><button data-page="1" ${page===pages.length-1?'disabled':''}>다음 대목</button></div>`;
- if(page===pages.length-1){originalFinished=true;saveDraft();}
- if(!dialog.open)dialog.showModal();
+ const v=sessionView(),connected=v.edition==='ensemble-v3'&&v.node==='end';
+ document.querySelector('#reading-body').innerHTML=`<p class="eyebrow">${esc(editorialText(p.label))} · ${page+1}/${pages.length}쪽</p><h2 id="reading-title">${esc(p.title)}</h2>${connected?connectedSourceBlocks(v,p,page,{sourceScene,sourceMark,prefix:'dialog'}):`<p class="prose">${esc(editorialText(p.text))}</p>`}<p class="small">${esc(editorialText(p.source))}</p><div class="footer-actions"><button data-page="-1" ${page===0?'disabled':''}>앞 대목</button><button data-page="1" ${page===pages.length-1?'disabled':''}>다음 대목</button></div>`;
+ if(connected?ensembleSourcePages(id,v.edition,sourceScene).some(p=>p.index===page):page===pages.length-1)originalFinished=true;
+ saveDraft();
+ if(!dialog.open){dialogReturnId='open-reading';dialog.showModal();}
 }
-async function act(action,speech,sourceScene){
+function pickSource(control){
+ const v=sessionView();if(v.node!=='end'||v.edition!=='ensemble-v3')return;
+ const [pageIndex,block]=control.dataset.sourcePick.split(':').map(Number),scene=Number(control.dataset.sourceScene),mark={page:pageIndex,block};
+ if(!ensembleEvidence(v.episode,v.edition,scene,mark))return;
+ sourceScene=scene;sourceMark=mark;saveDraft();render();
+ if(dialog.open){showReading();document.getElementById(`dialog-pick-${pageIndex}-${block}`)?.focus({preventScroll:true});}
+}
+async function act(action,speech,sourceScene,mark){
  const v=sessionView();
  if(solo){
   if(action==='read-original')solo.world.readers=['me'];
-  else if(action==='reflect')solo.world.reflections.me={text:speech,scene:sourceScene};
+  else if(action==='reflect')solo.world.reflections.me={text:speech,scene:sourceScene,...(mark===undefined?{}:{sourceMark:mark})};
   else solo.world=ensembleStep(solo.world,v.myTurn?v.seat:1-v.seat,action,speech);
   keep(soloKey,solo);render();
- }else await room.command('ensemble-action',{action,ensembleRevision:v.revision,...(speech===undefined?{}:{speech}),...(sourceScene===undefined?{}:{sourceScene})});
- document.querySelector('#stage-title')?.focus({preventScroll:false});
+ }else await room.command('ensemble-action',{action,ensembleRevision:v.revision,...(speech===undefined?{}:{speech}),...(sourceScene===undefined?{}:{sourceScene}),...(mark===undefined?{}:{sourceMark:mark})});
+ const destination=action==='read-original'?'#reflection-title':action==='reflect'?'#submitted-thought':'#stage-title';
+ (document.querySelector(destination)||document.querySelector('#stage-title'))?.focus({preventScroll:false});
 }
 root.addEventListener('error',e=>{if(e.target.matches('[data-scene-image]')){e.target.hidden=true;const button=e.target.closest('.scene-open');button.disabled=true;button.querySelector('.scene-image-fallback').hidden=false;button.querySelector('.scene-expand').hidden=true;}},true);
-root.addEventListener('input',e=>{if(['speech','reflection-text'].includes(e.target.id)){draft=e.target.value;saveDraft();}if(e.target.id==='source-scene'){sourceScene=Number(e.target.value);saveDraft();}if(e.target.name==='action'){selected=e.target.value;saveDraft();render();}});
+root.addEventListener('input',e=>{if(['speech','reflection-text'].includes(e.target.id)){draft=e.target.value;saveDraft();}if(e.target.id==='source-scene'){sourceScene=Number(e.target.value);const v=sessionView();if(v.edition==='ensemble-v3'){if(!ensembleEvidence(v.episode,v.edition,sourceScene,sourceMark))sourceMark=undefined;page=ensembleSourcePages(v.episode,v.edition,sourceScene)[0]?.index??page;}saveDraft();render();}if(e.target.name==='action'){selected=e.target.value;saveDraft();render();}});
 root.addEventListener('submit',async e=>{
  e.preventDefault();const data=new FormData(e.target);error.textContent='';
  try{
   if(e.target.id==='join'){await room.enter('class',data.get('nickname'),data.get('code'),null,undefined,Number(data.get('group')),ensembleVersion,ensembleWritingVersion);}
   else if(e.target.id==='recover')await room.recover(data.get('room-code'),data.get('recovery-code'));
   else if(e.target.id==='act')await act(data.get('action'),draft.trim()||undefined);
-  else if(e.target.id==='reflection')await act('reflect',draft,Number(data.get('sourceScene')));
+  else if(e.target.id==='reflection')await act('reflect',draft,Number(data.get('sourceScene')),sourceMark);
  }catch(err){error.textContent=err.message;}
 });
 root.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  try{
+  if(b.dataset.sourcePick){pickSource(b);return;}
   if(b.dataset.seat!==undefined){const seat=Number(b.dataset.seat);solo={id:crypto.randomUUID(),world:createEnsembleWorld(soloId,seat===0?['me','partner']:['partner','me'])};entryReading=prepareConnectedReading(solo,soloId,seat);keep(soloKey,solo);render();return;}
   switch(b.dataset.do){
    case 'confirm-role':keep(b.dataset.key,b.dataset.role);render();document.querySelector('#stage-title')?.focus();break;
@@ -130,6 +146,7 @@ root.addEventListener('click',async e=>{
    case 'reading':showReading();break;
    case 'scene':showScene();break;
    case 'read':await act('read-original');break;
+   case 'clear-source-mark':sourceMark=undefined;saveDraft();render();document.querySelector('#reflection-text')?.focus({preventScroll:true});break;
    case 'npc':await act(ensembleChoices(solo.world)[0].id);break;
    case 'download':downloadable(solo||sessionView(),`${ensembleWorks[solo?soloId:room.snapshot.episode].title}-내기록.json`);break;
    case 'restart':{if(!keep(`iyagi-ensemble-archive:${solo.id}`,solo))break;const members=solo.world.members;solo={id:crypto.randomUUID(),world:createEnsembleWorld(soloId,members)};entryReading=prepareConnectedReading(solo,soloId,members.indexOf('me'));keep(soloKey,solo);currentKey='';render();break;}
@@ -137,8 +154,8 @@ root.addEventListener('click',async e=>{
   }
  }catch(err){error.textContent=err.message;}
 });
-dialog.addEventListener('click',e=>{if(e.target.closest('[data-history-download]')){downloadable(solo||sessionView(),`${ensembleWorks[solo?soloId:room.snapshot.episode].title}-내기록.json`);return;}const b=e.target.closest('[data-page]');if(b){page+=Number(b.dataset.page);saveDraft();showReading();dialog.scrollTop=0;(document.querySelector('[data-page="1"]:not(:disabled)')||dialog.querySelector('form button'))?.focus();}});
-dialog.addEventListener('close',()=>render());
+dialog.addEventListener('click',e=>{const pick=e.target.closest('[data-source-pick]');if(pick){pickSource(pick);return;}if(e.target.closest('[data-history-download]')){downloadable(solo||sessionView(),`${ensembleWorks[solo?soloId:room.snapshot.episode].title}-내기록.json`);return;}const b=e.target.closest('[data-page]');if(b){page+=Number(b.dataset.page);saveDraft();showReading();dialog.scrollTop=0;(document.querySelector('[data-page="1"]:not(:disabled)')||dialog.querySelector('form button'))?.focus();}});
+dialog.addEventListener('close',()=>{render();document.getElementById(dialogReturnId)?.focus({preventScroll:true});});
 mountExperienceSettings();
 if(!soloId){room.subscribe(render);room.start();}
 render();

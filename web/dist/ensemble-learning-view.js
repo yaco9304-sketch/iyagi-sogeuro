@@ -1,0 +1,27 @@
+import { ensembleLearning, ensembleSourcePages, ensembleEvidence } from './ensemble-learning.js';
+import { ensembleLiteraryLinks } from './ensemble-literary-data.js';
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+export function connectedSourceBlocks(view,page,index,{sourceScene,sourceMark,prefix='inline'}){
+ const linkedScene=ensembleSourcePages(view.episode,view.edition,sourceScene).some(item=>item.index===index)
+  ? sourceScene : ensembleLiteraryLinks[view.episode]?.findIndex((_,scene)=>ensembleSourcePages(view.episode,view.edition,scene).some(item=>item.index===index));
+ return page.text.split(/\n\s*\n/).filter(Boolean).map((text,block)=>{
+  const mark={page:index,block},allowed=!view.reflection&&ensembleEvidence(view.episode,view.edition,linkedScene,mark),picked=sourceMark?.page===index&&sourceMark?.block===block;
+  return `<p id="${prefix}-source-${index}-${block}" class="prose">${esc(text)}</p>${allowed?`<button id="${prefix}-pick-${index}-${block}" type="button" class="source-pick" data-source-pick="${index}:${block}" data-source-scene="${linkedScene}" aria-pressed="${picked}" aria-describedby="${prefix}-source-${index}-${block}">${picked?'짚은 말':'이 말 짚기'}</button>`:''}`;
+ }).join('');
+}
+
+export function connectedEnding(view,context){
+ const {work,solo,sourceMark,draft,originalFinished,blocked,firstThought,closed,artMarkup}=context;
+ const sourceScene=view.reflection?.scene??context.sourceScene;
+ const learning=ensembleLearning(view),focus=learning.own||learning.received;
+ const pages=ensembleSourcePages(view.episode,view.edition,sourceScene);
+ const evidence=ensembleEvidence(view.episode,view.edition,sourceScene,view.reflection?.sourceMark||sourceMark);
+ const question=ensembleLiteraryLinks[view.episode]?.[sourceScene]?.question||learning.question;
+ const eventMarkup=(title,event)=>event?`<div><dt>${title} · ${esc(event.role)}</dt><dd>${esc(event.label)}${event.speech?`<details><summary>그때 쓴 말</summary><p class="student-text">${esc(event.speech)}</p></details>`:''}</dd></div>`:'';
+ const experience=focus?`<dl class="learning-exchange">${eventMarkup(learning.own?'내가 한 행동':'상대가 한 행동',focus)}${eventMarkup('그 뒤 상대의 행동',learning.reply)}</dl>`:'';
+ const comparisons=view.comparisons?`<details class="learning-comparisons"><summary>${solo?'내 선택과 남은 일':'두 쌍의 선택과 결과'}</summary><div class="compare">${view.comparisons.map(pair=>`<section><h3>${solo?'내 선택의 결과':pair.pair+'쌍의 결과'}</h3><p>${esc(pair.outcome)}</p>${pair.events.map(event=>`<p>${esc(event.role)} · ${esc(event.label)}</p>`).join('')}</section>`).join('')}</div></details>`:'';
+ const writing=view.reflection?`<h2 id="submitted-thought" tabindex="-1">내가 제출한 생각</h2><blockquote class="student-text">${esc(view.reflection.text)}</blockquote>${evidence?`<p class="small">함께 짚은 말 · ${esc(evidence.title)}</p><blockquote>${esc(evidence.text)}</blockquote>`:''}<p class="small">${solo?'이 기기에 보관했어요.':'선생님에게 제출했어요. 상대에게는 보이지 않아요.'}</p>`:
+ `<div class="learning-workspace"><section class="learning-source"><h2>작품에서 살펴볼 말</h2>${pages.map(page=>`<details id="source-page-${page.index}"><summary>${esc(page.title)}</summary><p class="small">${esc(page.label)}</p>${connectedSourceBlocks(view,page,page.index,{sourceScene,sourceMark})}<p class="small">${esc(page.source)}</p></details>`).join('')}</section><form id="reflection" aria-labelledby="reflection-title"><h2 id="reflection-title" tabindex="-1">작품을 보며 내 생각 쓰기</h2><label for="source-scene">함께 읽을 장면</label><select id="source-scene" name="sourceScene">${work.scenes.map((scene,index)=>`<option value="${index}" ${sourceScene===index?'selected':''}>${esc(scene.title)}</option>`).join('')}</select><p id="reflection-question">${esc(question)}</p><p id="reflection-hint" class="small">체험에서 한 행동과 작품의 말을 함께 보며 써 보세요. 생각이 그대로여도 괜찮아요.</p><div class="source-selection" role="status">${evidence?`<p class="small">내가 짚은 말 · ${esc(evidence.title)}</p><blockquote>${esc(evidence.text)}</blockquote><button type="button" data-do="clear-source-mark">표시 지우기</button>`:''}</div><label for="reflection-text">내 생각과 작품 속 근거 · 필수</label><textarea id="reflection-text" name="reflection" maxlength="2000" required aria-describedby="reflection-question reflection-hint">${esc(draft)}</textarea><p class="small">${solo?'이 기기에 보관해요.':'제출하면 선생님에게만 보여요.'}</p><button type="submit" class="primary" ${blocked?'disabled':''}>${solo?'내 생각 보관하기':'선생님에게 제출하기'}</button></form></div>`;
+ return `<div class="ending-overview"><div class="ending-art">${artMarkup}</div><p class="prose">${esc(view.text)}</p></div><section class="learning-bridge"><h2>이 장면을 원작과 함께 읽기</h2>${experience}<p class="prose">${esc(learning.question)}</p>${firstThought?`<details id="initial-thought"><summary>체험 전 내 생각</summary><p class="student-text">${esc(firstThought)}</p></details>`:''}<div class="footer-actions"><button id="open-reading" data-do="reading" class="primary">관련 원작 대목 읽기</button>${originalFinished&&!view.read?`<button data-do="read" ${blocked?'disabled':''}>이 대목을 읽었어요</button>`:''}<button id="open-history" data-do="history">우리의 말 돌아보기</button></div></section>${view.read&&!view.comparisons?'<p class="waiting">다른 쌍도 원작을 읽으면 결과를 함께 비교해요.</p>':''}${comparisons}${view.comparisons?writing:''}<div class="footer-actions"><button data-do="download">내 기록 내려받기</button>${solo?'<button data-do="restart">새 시도로 다시 해 보기</button>':closed?'<button data-do="forget">다른 수업으로</button>':''}</div>`;
+}
