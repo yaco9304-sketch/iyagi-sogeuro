@@ -16468,6 +16468,24 @@
         "docs/planning/대사표현-레퍼런스와-적용안-2026-11-16.md",
         "output/development/ui-renewal-2026-11-16/browser/results.json"
       ]
+    },
+    {
+      "id": "TECH-VERCEL-TEACHER-PROXY-20261116",
+      "category": "technical_reference",
+      "title": "Rewrites on Vercel",
+      "publisher": "Vercel",
+      "urls": [
+        "https://vercel.com/docs/routing/rewrites"
+      ],
+      "accessed_on": "2026-11-16",
+      "read_scope": "External origins, forwarded headers, upstream cache-control 및 disabling caching 관련 절 웹 본문",
+      "design_use": "별도 교사 정적 배포에서 기존 API로 프록시. 상위 API no-store와 교사 토큰 검증 유지.",
+      "limitations": "문서 열람은 운영 사용자 수업의 실행 검증이 아님. 실제 검증 범위는 배포 문서에 구분.",
+      "application_status": "적용·로컬 권한/기능 검사·운영 Ready 확인",
+      "evidence_paths": [
+        "docs/development/교사대시보드-배포.md",
+        "output/development/ui-renewal-2026-11-16/deployment.json"
+      ]
     }
   ],
   "archived_catalogs": [
