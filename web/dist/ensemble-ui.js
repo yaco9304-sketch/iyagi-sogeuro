@@ -1,16 +1,18 @@
 import { mountExperienceSettings } from './experience-settings.js';
 import { prepareConnectedReading, firstReadingView, mountFirstReading } from './ensemble-entry-reading.js';
-import { teacherDashboard } from './teacher-dashboard.js';
+import { mountTeacherWorkspace } from './teacher-workspace.js';
 import { editorialText } from './editorial-copy.js';
 import { ensembleVersion, ensembleWritingVersion, ensembleWorks, isEnsemble } from './ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleChoices, validEnsembleWorld } from './ensemble-engine.js';
 import { ensembleReadings } from './ensemble-readings.js';
 import { roomClient as room } from './room-client.js';
-import { newHostKey } from './friend-host-key.js';
 const root=document.querySelector('#ensemble'), notice=document.querySelector('#notice'), error=document.querySelector('#error'), dialog=document.querySelector('#reading');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const params=new URLSearchParams(location.search), teacherMode=params.has('teacher') || document.body.hasAttribute('data-teacher'), soloId=params.get('solo');
-const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince-v1':'prince-statue','everlasting-shirt-v1':'shirt-changnam','emperor-clothes-v1':'emperor-minister'};
+if (teacherMode) {
+ document.body.classList.add('teacher-dashboard');
+ mountTeacherWorkspace(root,{errorElement:error,studentBase:document.body.dataset.studentBase||''}).start();
+} else {
 const portraits={'토끼':'rabbit.jpg','자라':'turtle.jpg','길동':'gildong.jpg','아버지':'father-scholar-v2.webp','어머니':'mother.jpg','왕자':'prince-statue-v1.webp','제비':'prince-swallow-v1.webp','창남':'shirt-changnam-v1.webp','선생님':'shirt-teacher-v1.webp','신하':'emperor-minister-v2.webp','임금':'emperor-king-v1.webp'};
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const keep=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{localWarning='이 기기에 저장하지 못했어요. 이 탭을 열어 두고 글을 내려받아 주세요.';error.textContent=localWarning;return false;}};
@@ -28,10 +30,7 @@ if (ensembleWorks[soloId] && requestedSeat !== null && !solo) {
 }
 let entryReading = solo && (!solo.world.revision || solo.firstReading) ? prepareConnectedReading(solo,soloId,solo.world.members.indexOf('me')) : null;
 if(entryReading)keep(soloKey,solo);
-let teacher;try{teacher=JSON.parse(sessionStorage.getItem('iyagi-ensemble-teacher-v1'))||{};}catch{teacher={};}
-let teacherState=null,teacherBusy=false,teacherWriting=null, teacherPoll=false, recovery=null;
 let selected='',draft='',currentKey='',page=0,priorRender='',originalFinished=false,sourceScene=0;
-const teacherSave=()=>{try{sessionStorage.setItem('iyagi-ensemble-teacher-v1',JSON.stringify(teacher));}catch{error.textContent='교사 복구 열쇠를 적어 두세요. 이 탭에서 정보를 보관하지 못했어요.';}};
 function sessionView(){
  if(solo)return {...ensembleWorldView(solo.world,'me'),scenes:ensembleWorks[soloId].scenes,question:ensembleWorks[soloId].question,comparisons:solo.world.readers.includes('me')?[{pair:1,outcome:solo.world.facts.outcome,events:solo.world.events.filter(e=>!e.private)}]:null};
  return room.snapshot?.current;
@@ -43,30 +42,7 @@ function setDraftKey(v){
 }
 function saveDraft(){keep(`ensemble-draft:${currentKey}`,{selected,text:draft,page,originalFinished,sourceScene});}
 function downloadable(value,filename){const blob=new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function api(path,body,token=teacher.token){
- return room.request(path,{method:body?'POST':'GET',body,token});
-}
-async function teacherSend(path,body){
- if(teacherBusy)return;teacherBusy=true;error.textContent='';
- if(!teacher.pending)teacher.pending={path,body:{...body,requestId:crypto.randomUUID()}};
- teacherSave();render();
- try{const pending=teacher.pending,result=await api(pending.path,pending.body);
-  if(result.token){teacher.code=result.snapshot.code;teacher.token=result.token;teacher.key=pending.body.teacherKey;}
-  teacherState=result.snapshot||teacherState;recovery=result.recovery||null;
-  if(result.deleted)teacherWriting={deleted:true,records:[]};
-  teacher.pending=null;teacherSave();
- }catch(e){error.textContent=e.message;if([400,403,404,409].includes(e.status)){teacher.pending=null;teacherSave();}}finally{teacherBusy=false;render();}
-}
-async function pollTeacher(){
- if(!teacher.code||teacherPoll)return;teacherPoll=true;
- try{const data=await api(`/api/classes/${teacher.code}`);const changed=JSON.stringify(teacherState)!==JSON.stringify(data.snapshot);teacherState=data.snapshot;if(changed)render();}
- catch(e){error.textContent=e.message;}finally{teacherPoll=false;}
-}
 function formField(id,label,type='text',extra=''){return `<label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" ${extra}>`;}
-function teacherView(){
- return teacherDashboard({works:ensembleWorks,teacher,snapshot:teacherState,busy:teacherBusy,writing:teacherWriting,recovery,studentBase:document.body.dataset.studentBase||''});
-}
-
 function entryView(){
  return `<p class="eyebrow">이야기를 함께 움직이기</p><h1>서로 다른 인물로 만나기</h1><form id="join" class="form-grid">${formField('code','수업 코드','text',`pattern="[0-9]{6}" inputmode="numeric" value="${esc(params.get('class')||'')}" required`)}${formField('group','모둠 번호','number','min="1" max="10" value="1" required')}${formField('nickname','별명','text','maxlength="12" autocomplete="nickname" required')}<button class="primary">참가하기</button></form><details><summary>복구코드로 이어하기</summary><form id="recover">${formField('room-code','모둠 방 코드','text','pattern="[0-9]{6}" required')}${formField('recovery-code','복구코드','text','required')}<button>이어하기</button></form></details><h2>혼자 연결 사건 체험하기</h2><div class="books">${Object.entries(ensembleWorks).map(([id,w])=>`<a href="ensemble.html?solo=${id}">${w.title}</a>`).join('')}</div>`;
 }
@@ -94,7 +70,7 @@ function studentView(){
 }
 function render(){
  const active=document.activeElement,focus=active?.id,selection=active?.tagName==='TEXTAREA'?[active.selectionStart,active.selectionEnd]:null,open=[...root.querySelectorAll('details[open]')].map(e=>e.id).filter(Boolean);
- const html=teacherMode?teacherView():studentView();
+ const html=studentView();
  const changed=html!==priorRender;
  if(changed){root.innerHTML=html;priorRender=html;open.forEach(id=>{const e=document.getElementById(id);if(e)e.open=true;});if(focus){const element=document.getElementById(focus);element?.focus({preventScroll:true});if(selection&&element?.setSelectionRange)element.setSelectionRange(...selection);}}
  if(changed && entryReading && solo && !solo.firstReading.entered)mountFirstReading(root,{firstReading:solo.firstReading,firstReadingConfig:()=>entryReading,persist:()=>keep(soloKey,solo)},render);
@@ -122,9 +98,7 @@ root.addEventListener('input',e=>{if(['speech','reflection-text'].includes(e.tar
 root.addEventListener('submit',async e=>{
  e.preventDefault();const data=new FormData(e.target);error.textContent='';
  try{
-  if(e.target.id==='create'){const episode=data.get('episode');await teacherSend('/api/classes',{episode,role:roles[episode],groups:Number(data.get('groups')),activityVersion:ensembleVersion,writingVersion:ensembleWritingVersion,teacherKey:newHostKey()});}
-  else if(e.target.id==='recover-teacher')await teacherSend(`/api/classes/${data.get('class-code')}/teacher`,{teacherKey:data.get('teacher-key')});
-  else if(e.target.id==='join'){await room.enter('class',data.get('nickname'),data.get('code'),null,undefined,Number(data.get('group')),ensembleVersion,ensembleWritingVersion);}
+  if(e.target.id==='join'){await room.enter('class',data.get('nickname'),data.get('code'),null,undefined,Number(data.get('group')),ensembleVersion,ensembleWritingVersion);}
   else if(e.target.id==='recover')await room.recover(data.get('room-code'),data.get('recovery-code'));
   else if(e.target.id==='act')await act(data.get('action'),draft.trim()||undefined);
   else if(e.target.id==='reflection')await act('reflect',draft,Number(data.get('sourceScene')));
@@ -134,15 +108,7 @@ root.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  try{
   if(b.dataset.seat!==undefined){const seat=Number(b.dataset.seat);solo={id:crypto.randomUUID(),world:createEnsembleWorld(soloId,seat===0?['me','partner']:['partner','me'])};entryReading=prepareConnectedReading(solo,soloId,seat);keep(soloKey,solo);render();return;}
-  if(b.dataset.command){if(b.dataset.command==='close'&&!confirm('진행 중인 활동도 마칩니다. 수업을 마칠까요?'))return;await teacherSend(`/api/classes/${teacher.code}/commands`,{type:b.dataset.command,...(b.dataset.group?{group:Number(b.dataset.group)}:{}),...(b.dataset.player?{player:b.dataset.player}:{})});return;}
   switch(b.dataset.do){
-   case 'teacher-retry': await teacherSend();break;
-   case 'teacher-refresh': await pollTeacher();break;
-   case 'teacher-new':teacher={};teacherState=null;teacherWriting=null;recovery=null;teacherSave();render();break;
-   case 'writing-load':teacherWriting=await api(`/api/classes/${teacher.code}/writing`);render();break;
-   case 'writing-text':{const file=await api(`/api/classes/${teacher.code}/writing/text`);downloadable(file.text,file.filename);break;}
-   case 'writing-download':downloadable(teacherWriting,`수업-${teacher.code}-글.json`);break;
-   case 'writing-delete':if(confirm('서버에 모은 대사와 감상을 삭제할까요? 학생 기기의 초안은 남아요.'))await teacherSend(`/api/classes/${teacher.code}/writing/delete`,{});break;
    case 'confirm-role':keep(b.dataset.key,b.dataset.role);render();document.querySelector('#stage-title')?.focus();break;
    case 'ready':await room.command('ready',{ready:!room.snapshot.players.find(p=>p.id===room.snapshot.me).ready});break;
    case 'leave':if(await room.command('leave'))room.forget();break;
@@ -164,5 +130,7 @@ if(!teacherMode){
  launch?.addEventListener('click',()=>{tools.querySelectorAll('[data-workspace-tool]').forEach(b=>b.disabled=!sessionView());tools.showModal();});
  tools?.addEventListener('click',e=>{const b=e.target.closest('[data-workspace-tool]');if(!b||b.disabled)return;if(b.dataset.workspaceTool==='history'){tools.close();showHistory();}else downloadable(solo||sessionView(),`${ensembleWorks[solo?soloId:room.snapshot.episode].title}-내기록.json`);});
 }
-if(teacherMode){document.body.classList.add('teacher-dashboard');pollTeacher();setInterval(pollTeacher,1500);}else if(!soloId){room.subscribe(render);room.start();}
+if(!soloId){room.subscribe(render);room.start();}
 render();
+
+}

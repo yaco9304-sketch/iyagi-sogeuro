@@ -61,6 +61,8 @@
 #tools-dialog [hidden] { display: none !important; }
 
 #tools-dialog .tools-footer { display: grid; gap: 10px; }
-#tools-dialog .tools-teacher-link { display: flex; align-items: center; justify-content: space-between; min-height: 44px; color: #52645b; font-size: calc(14px * var(--read-scale)); text-underline-offset: 4px; }
+
 
 #tools-dialog .tools-footer .primary { background: #27685b; color: #fff; }
+
+#tools-dialog .tools-teacher-entry { margin: 0 0 16px; font-size: calc(17px * var(--read-scale)); }

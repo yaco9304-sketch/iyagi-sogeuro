@@ -17,7 +17,7 @@ async function moduleFile(file) {
  const text=await readFile(full,'utf8');
  for(const match of text.matchAll(/\b(?:from|import)\s*['"](\.[^'"]+\.js)['"]/g))await moduleFile(relative(source,resolve(dirname(full),match[1])));
 }
-await moduleFile('ensemble-ui.js');
+await moduleFile('teacher-entry.js');
 for(const file of ['ensemble.css','teacher-dashboard.css','assets/book.svg','assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf','assets/fonts/nanummyeongjo/OFL.txt']) {
  await mkdir(dirname(resolve(output,file)),{recursive:true});await copyFile(resolve(source,file),resolve(output,file));copied.add(file);
 }

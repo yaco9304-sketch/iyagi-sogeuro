@@ -43,12 +43,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/teacher.html",
-      "destination": "https://iyagi-sogeuro-teacher.vercel.app",
-      "permanent": false
-    }
   ]
 }

@@ -13,7 +13,7 @@ const snapshot=p=>p.evaluate(async()=>{window.qaRoom=(await import('./room-clien
 async function original(p){await p.locator('[data-do=reading]').click();await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.id),'open-reading');await p.locator('[data-do=reading]').click();while(await p.locator('[data-page="1"]').isEnabled())await p.locator('[data-page="1"]').click();await p.locator('#reading form button').click();await p.locator('[data-do=read]').click();}
 try{
  for(const [id,w]of Object.entries(ensembleWorks)){
-  const t=await pageFor({width:1366,height:768});await t.goto(`${base}/teacher.html`);await t.locator('#episode').selectOption(id);await t.locator('#create button').click();await t.locator('.code').waitFor();const code=(await t.locator('.code').innerText()).trim();
+  const t=await pageFor({width:1366,height:768});await t.goto(`${base}/teacher.html`);await t.locator('select[name=episode]').selectOption(id);await t.locator('#create button').click();await t.locator('.code').waitFor();const code=(await t.locator('.code').innerText()).trim();
   const ps=[];for(let i=0;i<4;i++){const p=await pageFor();ps.push(p);await p.goto(`${base}/ensemble.html?class=${code}`);await p.locator('#nickname').fill(`학생${i+1}`);await p.locator('#join button').click();await p.locator('[data-do=ready]').click();}
   await t.locator('[data-command=start]').click();await ps[0].locator('#stage-title').waitFor();
   let turns=0;for(let pair=0;pair<2;pair++){

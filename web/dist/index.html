@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="conversation-stage.css">
   <link rel="stylesheet" href="reflection-stage.css">
   <link rel="stylesheet" href="tools-dialog.css">
+  <link rel="stylesheet" href="teacher-dashboard.css">
+  <script type="module" src="teacher-panel.js"></script>
 <link rel="stylesheet" href="experience-reading.css"><link rel="stylesheet" href="settings-dialog.css"></head>
 <body>
   <a class="skip-link" href="#play-modes">이야기 시작 메뉴로 이동</a>
@@ -118,7 +120,7 @@
   <dialog id="tools-dialog" aria-labelledby="tools-title">
     <div class="dialog-header"><h2 id="tools-title">도구모음</h2><button class="close-button" type="button" data-close aria-label="도구모음 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
     <div class="dialog-body">
-      <p class="small-note" data-room-turn-notice role="status" hidden></p><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="activity" aria-pressed="true" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
+      <p class="small-note" data-room-turn-notice role="status" hidden></p><button class="tools-teacher-entry" type="button" data-open-teacher><span>선생님 수업 관리</span><span aria-hidden="true">열기</span></button><nav class="tools-nav" aria-label="도구 선택"><button type="button" data-tool-panel="activity" aria-pressed="true" aria-controls="tools-activity">내 기록</button><button type="button" data-tool-panel="help" aria-pressed="false" aria-controls="tools-help">도움</button></nav>
       <section class="tools-group" id="tools-activity" aria-labelledby="tools-activity-title">
       <h3 id="tools-activity-title">내 활동</h3>
       <details><summary>사건 기록</summary><div id="tool-history"></div><a class="text-button" href="#records" data-tool-link>시도별 기록 보기</a></details>
@@ -131,7 +133,7 @@
       <details><summary>내 글은 어디에 남나요?</summary><p>수업에서 제출한 대사와 감상은 선생님이 읽어요. 역할을 나누는 수업의 대사는 같은 쌍의 상대에게도 보여요. 쓰는 중인 글과 혼자 하기 기록은 이 기기에 남아요.</p></details>
       </section>
     </div>
-    <form method="dialog" class="tools-footer"><a class="tools-teacher-link" href="teacher.html" target="_blank" rel="noopener">선생님 수업 관리 <span aria-hidden="true">↗</span></a><button class="story-button primary" type="submit">닫고 계속하기</button></form>
+    <form method="dialog" class="tools-footer"><button class="story-button primary" type="submit">닫고 계속하기</button></form>
   </dialog>
 
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">
