@@ -16648,7 +16648,7 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "일부 UI React/strict TypeScript 전환 및 자체 검증. 전체 기존 JS 타입 검사·전체 화면 전환·실기기·학생 연구·성능 개선·외부 검수 완료 아님. Vite는 비교안이며 미채택.",
-      "application_status": "교사·연결 사건·공통 설정·책/인물 선택·단독 장면 첫 읽기/대화/원작/감상/완료 React·TypeScript 구현 및 자체 검증; 기록/도구·친구/모둠·구형 수업 UI 진행 중",
+      "application_status": "교사·연결 사건·설정·책/인물 선택·단독 장면·기록/비교/도구모음 React·TypeScript 구현 및 자체 검증/배포; 친구·모둠 진입/구형 수업·심화 읽기와 잔여 화면 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json"
@@ -16723,6 +16723,16 @@
             "output/development/react-legacy-reading-2026-11-17/dialog-guide.md"
           ],
           "limitations": "기록/도구·친구/모둠/구형 수업 전환은 후속. Chrome 에뮬레이션과 자체 검증이며 실기기·학생 효과·성능·외부 검수 아님."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "Modern Web Guidance dialog 전문 221행 재열람. 기존 기록 목록/단독·수업 스냅샷/비교/개인 메모/차례 알림/저장 실패·삭제 sidecar 소스와 실제 Ego Lite 기록·인물 비교·메모/탭/닫기 확인. 새 논문·React 공식 문서 신규 열람 주장 없음.",
+          "design_use": "지속 React root의 기록/비교/메모와 native dialog, 저장된 텍스트와 공개 범위 보존, 과거 시도 비교의 history 교체·키보드 초점, 소스 생성기 테스트를 실제 React 렌더/브라우저로 이관",
+          "evidence_paths": [
+            "output/development/react-records-tools-2026-11-17/README.md",
+            "output/development/react-records-tools-2026-11-17/dialog-guide.md"
+          ],
+          "limitations": "자체 검사/Chrome 에뮬레이션. 실제 기기·학생 효과·성능·외부 검수 아님. 모둠·구형 수업/읽기와 잔여 화면 후속."
         }
       ],
       "implementation_history": [
@@ -16778,6 +16788,14 @@
           "validation": "output/development/react-legacy-reading-2026-11-17/verification.json",
           "deployment": "output/development/react-legacy-reading-2026-11-17/deployment.json",
           "limitations": "전체 프로젝트 전환 완료 아님. 기록/도구·친구/모둠·구형 수업 UI와 잔여 HTML 정리 남음. 자체 검증/Chrome 에뮬레이션."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "5작품 기록 목록/읽기 전용 단독·수업 기록/인물 비교/기존 시도 비교·감상과 도구/개인 메모/차례 알림 JSX. 기존 저장소·API·원고·판본 보존과 불필요 HTML 생성기/위임 이벤트 제거.",
+          "code_commit": "58be2a16733abde6326e0fbaff65acd17f9b0eb3",
+          "validation": "output/development/react-records-tools-2026-11-17/verification.json",
+          "deployment": "output/development/react-records-tools-2026-11-17/deployment.json",
+          "limitations": "전체 전환 완료 아님. 친구·모둠 진입/구형 수업·심화 읽기 및 제품 잔여 화면/메서드 이관은 계속."
         }
       ]
     },

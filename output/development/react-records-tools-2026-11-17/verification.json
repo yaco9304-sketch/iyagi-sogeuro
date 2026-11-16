@@ -1,0 +1,123 @@
+{
+  "code_commit": "58be2a16733abde6326e0fbaff65acd17f9b0eb3",
+  "checked_on": "2026-11-17",
+  "unit": {
+    "passed": 882,
+    "failed": 0,
+    "new_state_tests": 13,
+    "existing_tests_migrated_to_real_React": 23,
+    "evidence": "unit.log"
+  },
+  "build": {
+    "strict_typescript": true,
+    "production": "production-build.log",
+    "development": "development-build.log",
+    "teacher": "teacher-build.log",
+    "usb": "usb-build.log"
+  },
+  "browser": {
+    "records": {
+      "passed": true,
+      "cases": 10,
+      "layouts": 40,
+      "book_routes": 0,
+      "evidence": "records/results.json"
+    },
+    "strict-records": {
+      "passed": true,
+      "cases": 10,
+      "layouts": 40,
+      "book_routes": 0,
+      "evidence": "strict-records/results.json"
+    },
+    "usb-records": {
+      "passed": true,
+      "cases": 10,
+      "layouts": 40,
+      "book_routes": 0,
+      "evidence": "usb-records/results.json"
+    },
+    "controls-layout": {
+      "passed": true,
+      "cases": 20,
+      "layouts": 0,
+      "book_routes": 0,
+      "evidence": "controls-layout/results.json"
+    },
+    "old-comparison": {
+      "passed": true,
+      "cases": 0,
+      "layouts": 12,
+      "book_routes": 0,
+      "evidence": "old-comparison/results.json"
+    },
+    "turn-notice": {
+      "passed": true,
+      "cases": 7,
+      "layouts": 0,
+      "book_routes": 0,
+      "evidence": "turn-notice/results.json"
+    },
+    "class-delete": {
+      "passed": true,
+      "cases": 0,
+      "layouts": 0,
+      "book_routes": 0,
+      "evidence": "class-delete/results.json"
+    },
+    "legacy": {
+      "passed": true,
+      "cases": 20,
+      "layouts": 0,
+      "book_routes": 10,
+      "evidence": "legacy/results.json"
+    },
+    "connected": {
+      "passed": true,
+      "cases": 18,
+      "layouts": 0,
+      "book_routes": 0,
+      "evidence": "connected/results.json"
+    }
+  },
+  "teacher": {
+    "passed": true,
+    "scope": "real four-student writing, recover response loss, pending ID/body preservation, local reload, exports, pause/resume, stale response and close/delete",
+    "evidence": "teacher-browser.log"
+  },
+  "manual_ego": {
+    "space": 19,
+    "finished": true,
+    "server_stopped": true,
+    "screens": [
+      "ego-two-roles.png",
+      "ego-private-memo.png"
+    ],
+    "scope": "records/compare/memo tabs/close manually operated; both images opened, tools 200% portrait screenshot inspected"
+  },
+  "removed": [
+    "old recordViewMarkup, experienceComparisonMarkup and perspectiveComparisonEntry HTML generators",
+    "story-app record/comparison/list rendering and delegated handlers/state",
+    "index tools body and direct memo/history/tab DOM mutations"
+  ],
+  "preserved": [
+    "all five works and current/historic scripts/activity versions",
+    "existing local stores, frozen source/reply snapshots, unknown metadata and original actions",
+    "classroom forget sidecar and deletion failure rollback",
+    "private memo stays local; dedicated record checks saw no POST",
+    "unread branch restrictions and comparison candidate rules",
+    "native tools focus, live turn notice and pause/offline recovery"
+  ],
+  "remaining": [
+    "friend/group/class entry and historic classroom body UI",
+    "shared advanced reader and its reading-records UI",
+    "currently linked three-night main/record screens and remaining global DOM ownership audit",
+    "remove renderer methods only after their remaining consumers/tests migrate"
+  ],
+  "limits": [
+    "Own verification and Chrome emulation, not physical tablet or student observation",
+    "No external model review, performance or learning-effect claim",
+    "Vercel inspect/build logs only; deployed URLs not fetched",
+    "Full React/TypeScript UI migration remains active"
+  ]
+}

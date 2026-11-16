@@ -1,0 +1,207 @@
+{
+  "scope": "Chrome emulation; tools and comparison thought at tablet/laptop sizes and small-screen compatibility, not physical devices",
+  "cases": [
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "tools",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    },
+    {
+      "mode": "thought",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "controlReachable": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

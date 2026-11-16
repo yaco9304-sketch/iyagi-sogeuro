@@ -1,0 +1,1 @@
+{"scope":"Isolated Chrome, actual ClassroomDialogue.forget and storage sidecar, deliberate failed write","passed":true,"failedWritePreservesRecords":true,"retryForgetsOnlySelectedRecord":true,"soloBytesPreserved":true,"errors":[]}

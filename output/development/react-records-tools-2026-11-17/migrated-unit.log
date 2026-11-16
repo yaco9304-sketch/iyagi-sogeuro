@@ -1,0 +1,31 @@
+✔ source labels simplify without changing edition data or student words (13.853459ms)
+✔ only completed solo records of another role in the same work are eligible (0.98025ms)
+✔ malformed, deleted or unrelated requested partners do not silently select a replacement (14.763ms)
+✔ rabbit and palace roles compare across their actual work IDs without rewriting saved records (1.682458ms)
+✔ comparison preserves historical scene and source snapshots, is read-only and escapes student text (1.210625ms)
+✔ missing completed counterpart and empty thoughts are honest, not a forced replay task (2.279375ms)
+✔ gildong: original evidence and thought change survive restore/export without changing the edition (8.200583ms)
+✔ shirt-changnam: original evidence and thought change survive restore/export without changing the edition (2.013541ms)
+✔ emperor-minister: original evidence and thought change survive restore/export without changing the edition (2.133625ms)
+✔ prince-swallow: original evidence and thought change survive restore/export without changing the edition (1.536375ms)
+✔ five works opt into exactly ten new dialogue classes while earlier activity ids remain intact (0.679167ms)
+✔ gildong: four individual judgments, optional reason and source survive local restore, private submission and server restart (30.243416ms)
+✔ king: four individual judgments, optional reason and source survive local restore, private submission and server restart (7.009458ms)
+✔ emperor-king: four individual judgments, optional reason and source survive local restore, private submission and server restart (6.417834ms)
+✔ father: four individual judgments, optional reason and source survive local restore, private submission and server restart (6.051167ms)
+✔ prince-swallow: four individual judgments, optional reason and source survive local restore, private submission and server restart (14.698ms)
+✔ rabbit: four individual judgments, optional reason and source survive local restore, private submission and server restart (7.512209ms)
+✔ prince-statue: four individual judgments, optional reason and source survive local restore, private submission and server restart (9.167375ms)
+✔ emperor-minister: four individual judgments, optional reason and source survive local restore, private submission and server restart (15.763459ms)
+✔ shirt-changnam: four individual judgments, optional reason and source survive local restore, private submission and server restart (11.462792ms)
+✔ shirt-teacher: four individual judgments, optional reason and source survive local restore, private submission and server restart (13.628542ms)
+✔ a lost writing response resends the same reason without advancing revision twice or uploading newer draft (7.131209ms)
+✔ older learning-support classes reject the new reason field but still accept their original writing shape (11.078375ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304.484458
