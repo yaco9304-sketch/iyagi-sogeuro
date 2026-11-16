@@ -59,7 +59,7 @@ export function mountConversationStage(container, owner) {
   if (opening) {
     [...openingCopy.querySelectorAll('button')].forEach(node => actionArea.append(node));
   } else {
-    [...sheet.querySelector('.palace-reply').children].filter(node => node !== reply).forEach(node => actionArea.append(node));
+    [...sheet.querySelector('.palace-reply').children].filter(node => node !== reply && !(node.classList.contains('palace-write-note') && node.textContent.trim() === '고른 뜻에 따른 장면')).forEach(node => actionArea.append(node));
   }
   const form = actionArea.querySelector('form.palace-choices');
   const composer = actionArea.querySelector('.palace-composer');
@@ -157,7 +157,7 @@ export function mountConversationStage(container, owner) {
     const dialog = element('dialog', 'conversation-tools-dialog conversation-own-dialog');
     dialog.setAttribute('aria-label', ownLabel);
     const close = control('close-own', '닫기');
-    dialog.append(close, own.cloneNode(true));
+    dialog.append(close, ...[...mine.children].map(node => node.cloneNode(true)));
     sheet.append(dialog); footer.append(ownLaunch);
     ownLaunch.addEventListener('click', () => { dialog.showModal(); close.focus(); });
     close.addEventListener('click', () => dialog.close());

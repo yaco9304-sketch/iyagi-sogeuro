@@ -1,6 +1,5 @@
-import { ensembleWorks } from './ensemble-content.js';
+import { ensembleWorks, isEnsemble } from './ensemble-content.js';
 import { editorialText } from './editorial-copy.js';
-import { isEnsemble } from './ensemble-content.js';
 import { playEffect } from './sound-effects.js';
 import { experienceComparisonRoute, experienceComparisonIds, experienceComparisonHref, experienceComparisonMarkup, perspectiveComparisonEntry } from './experience-comparison.js';
 import { rolePaths } from './role-paths.js';

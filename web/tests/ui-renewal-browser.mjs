@@ -33,6 +33,7 @@ try {
   assert(!(await p.locator('.conversation-mine').innerText()).includes('내가 쓴 말:'));
   await p.screenshot({path:`${out}/dialogue-${width}.png`,fullPage:true});
   assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)));
+  await nextFrames(p);assert(!(await p.locator('.conversation-lower').innerText()).includes('고른 뜻에 따른 장면'));
   await p.close();results.push({width,height,entry:true,dashboard:true,authoredSpeechPreserved:true});
  }
  const p=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));
