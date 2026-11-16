@@ -16597,6 +16597,18 @@
         "output/development/teacher-in-app-2026-11-16/dialog-guide.md",
         "output/development/teacher-in-app-2026-11-16/verification.json",
         "output/development/teacher-in-app-2026-11-16/deployment.json"
+      ],
+      "subsequent_reads": [
+        {
+          "accessed_on": "2026-11-16",
+          "read_scope": "modal dialog layout 검색 및 dialog 가이드 220행 전체 재확인. 사용자 랜딩 캡처와 현재 전체 화면 CSS 대조.",
+          "design_use": "바깥 여백·반투명 backdrop·내부 스크롤·고정 닫기 헤더와 [open] 배치",
+          "evidence_paths": [
+            "output/development/teacher-modal-frame-2026-11-16/verification.json",
+            "docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md"
+          ],
+          "limitations": "Chrome 모의 검사, 실제 패드·화면 낭독기·학생 관찰 없음"
+        }
       ]
     },
     {

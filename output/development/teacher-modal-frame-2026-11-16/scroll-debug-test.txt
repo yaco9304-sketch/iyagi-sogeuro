@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"message":"sticky stage navigation does not cover heading","width":1024,"height":768,"heading":{"x":59.71875,"y":222.90625,"width":171.4375,"height":33.140625},"nav":{"x":59.71875,"y":155.140625,"width":904.546875,"height":72.5},"scroll":{"root":0,"inner":502,"body":0}}
+    at file:///Users/yaco/orca/projects/%EC%9D%B4%EC%95%BC%EA%B8%B0%EC%86%8D%EC%9C%BC%EB%A1%9C(%EA%B0%80%EC%B9%AD)/web/tests/teacher-panel-browser.mjs:71:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.11.1

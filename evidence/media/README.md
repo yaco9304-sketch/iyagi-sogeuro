@@ -366,3 +366,5 @@ ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다�
 2026-11-16 교사 공간 기능 정리: `output/development/teacher-tools-only-2026-11-16/`의 PNG는 로컬 Chrome 화면 크기 모의 검증 캡처다. 기존 자산을 표시한 검증 자료이며 새 이미지 생성·외부 제품 화면·학생 관찰이 아니다. [검증 범위](../../output/development/teacher-tools-only-2026-11-16/verification.json).
 
 2026-11-16 교사 전·중·후 분류: `output/development/teacher-lifecycle-2026-11-16/` PNG는 로컬 Chrome 화면 크기 모의 검증과 기존 프로그램 자산 표시 캡처다. 새 생성 삽화·외부 서비스 실행·실기기·학생 관찰 자료가 아니다. [검증 범위](../../output/development/teacher-lifecycle-2026-11-16/verification.json).
+
+2026-11-16 교사 중앙 모달: `output/development/teacher-modal-frame-2026-11-16/` PNG는 기존 프로그램의 로컬 Chrome 검증·실패 증거다. 생성 이미지·외부 제품 실행·학생 관찰이 아니다. [검증 범위](../../output/development/teacher-modal-frame-2026-11-16/verification.json).

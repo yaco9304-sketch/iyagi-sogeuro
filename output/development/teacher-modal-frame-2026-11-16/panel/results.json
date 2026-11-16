@@ -1,0 +1,246 @@
+{
+  "checks": [
+    {
+      "width": 1366,
+      "height": 768,
+      "landingModal": true,
+      "frameGap": true,
+      "translucentBackdrop": true,
+      "internalScroll": true,
+      "fixedClose": true,
+      "formPreserved": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "landingModal": true,
+      "frameGap": true,
+      "translucentBackdrop": true,
+      "internalScroll": true,
+      "fixedClose": true,
+      "formPreserved": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "landingModal": true,
+      "frameGap": true,
+      "translucentBackdrop": true,
+      "internalScroll": true,
+      "fixedClose": true,
+      "formPreserved": true
+    },
+    {
+      "width": 846,
+      "height": 1530,
+      "landingModal": true,
+      "frameGap": true,
+      "translucentBackdrop": true,
+      "internalScroll": true,
+      "fixedClose": true,
+      "formPreserved": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "landingModal": true,
+      "frameGap": true,
+      "translucentBackdrop": true,
+      "internalScroll": true,
+      "fixedClose": true,
+      "formPreserved": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "landingModal": true,
+      "frameGap": true,
+      "translucentBackdrop": true,
+      "internalScroll": true,
+      "fixedClose": true,
+      "formPreserved": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "work": "palace-draft-v4",
+      "sameTab": true,
+      "teacherOnly": true,
+      "sectionNavigation": true,
+      "lifecycleSections": true,
+      "keyboardStageNavigation": true,
+      "liveWritingShortcut": true,
+      "nativeDialog": true,
+      "resumeAfterReload": true,
+      "closeStopsPolling": true,
+      "lostCreateResponse": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "work": "honggildong-v3",
+      "sameTab": true,
+      "teacherOnly": true,
+      "sectionNavigation": true,
+      "lifecycleSections": true,
+      "keyboardStageNavigation": true,
+      "liveWritingShortcut": true,
+      "nativeDialog": true,
+      "resumeAfterReload": true,
+      "closeStopsPolling": true,
+      "lostCreateResponse": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "work": "happy-prince-v1",
+      "sameTab": true,
+      "teacherOnly": true,
+      "sectionNavigation": true,
+      "lifecycleSections": true,
+      "keyboardStageNavigation": true,
+      "liveWritingShortcut": true,
+      "nativeDialog": true,
+      "resumeAfterReload": true,
+      "closeStopsPolling": true,
+      "lostCreateResponse": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "work": "everlasting-shirt-v1",
+      "sameTab": true,
+      "teacherOnly": true,
+      "sectionNavigation": true,
+      "lifecycleSections": true,
+      "keyboardStageNavigation": true,
+      "liveWritingShortcut": true,
+      "nativeDialog": true,
+      "resumeAfterReload": true,
+      "closeStopsPolling": true,
+      "lostCreateResponse": false
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "work": "emperor-clothes-v1",
+      "sameTab": true,
+      "teacherOnly": true,
+      "sectionNavigation": true,
+      "lifecycleSections": true,
+      "keyboardStageNavigation": true,
+      "liveWritingShortcut": true,
+      "nativeDialog": true,
+      "resumeAfterReload": true,
+      "closeStopsPolling": true,
+      "lostCreateResponse": false
+    },
+    {
+      "hash": "#tokki-experience",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#tokki-experience",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#tokki-experience",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:honggildong-v3",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:honggildong-v3",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:happy-prince-v1",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:happy-prince-v1",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:everlasting-shirt-v1",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:everlasting-shirt-v1",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:emperor-clothes-v1",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    },
+    {
+      "hash": "#character-experience:emperor-clothes-v1",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true,
+      "teacherAccessible": true
+    }
+  ],
+  "errors": [],
+  "scope": "Chrome viewport emulation; no physical devices or student observation"
+}

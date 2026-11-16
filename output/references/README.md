@@ -400,3 +400,5 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 - 2026-11-16 교사 공간 기능 정리: UI-TEACHER-NEARPOD-20261116 / UI-TEACHER-KAHOOT-20261116 / UI-TEACHER-CLASSROOMSCREEN-20261116. 공식 문서 관련 절 열람, 교사 운영 기능에 적용. [범위·판단](../../docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md).
 
 - 2026-11-16 후속 UI-TEACHER-LIFECYCLE-20261116: 교사 기능을 수업 전·중·후로 구분. accessibility 전체 가이드와 내부 브라우저 동작 확인, 이전 공식 서비스 자료의 새 실행 열람은 아님. [결정·배치](../../docs/planning/교사공간-기능정리-레퍼런스-2026-11-16.md#후속-확정-수업-전중후).
+
+- 2026-11-16 UI-TEACHER-IN-APP-20261116 후속: 랜딩 위 중앙 모달로 크기·배경·스크롤 보정. `dialog` 가이드 전체 재확인과 실패→통과 증거는 `output/development/teacher-modal-frame-2026-11-16/verification.json`.

@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: teacher modal keeps the underlying page visible around its frame
+    at file:///Users/yaco/orca/projects/%EC%9D%B4%EC%95%BC%EA%B8%B0%EC%86%8D%EC%9C%BC%EB%A1%9C(%EA%B0%80%EC%B9%AD)/web/tests/teacher-panel-browser.mjs:39:5
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:472:9) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.11.1

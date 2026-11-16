@@ -66,8 +66,10 @@ body.teacher-dashboard{margin:0}
 .recovery-result{background:#f5ebd8;padding:16px 24px;border:1px solid #c8ab72;margin-top:20px}
 .teacher-error:empty,body.teacher-dashboard #notice:empty,body.teacher-dashboard #error:empty{display:none}
 .teacher-error:not(:empty),body.teacher-dashboard #error:not(:empty){margin:16px 28px 0;padding:12px;background:#fbebe4;color:#873c2d}
-#teacher-dialog{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain}
-#teacher-dialog::backdrop{background:#faf8f1;overflow:hidden;overscroll-behavior:contain}
+#teacher-dialog{--teacher-modal-gap:clamp(12px,3vw,40px);inset:0;width:calc(100% - 2 * var(--teacher-modal-gap));max-width:1120px;height:min(820px,calc(100dvh - 2 * var(--teacher-modal-gap)));max-height:calc(100dvh - 2 * var(--teacher-modal-gap));margin:auto;padding:0;border:1px solid var(--teacher-line);border-radius:12px;box-shadow:0 18px 70px #0b1b1a55;overflow:hidden;overscroll-behavior:contain}
+#teacher-dialog[open]{display:flex;flex-direction:column}
+#teacher-dialog .teacher-workspace{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-padding-top:32px}
+#teacher-dialog::backdrop{background:#13251f99;overflow:hidden;overscroll-behavior:contain}
 @media(max-width:800px){
 .teacher-welcome{grid-template-columns:1fr;gap:22px}
 .teacher-resume{border-left:0;border-top:1px solid var(--teacher-line);padding:22px 0 0}

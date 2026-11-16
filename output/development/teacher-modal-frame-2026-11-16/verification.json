@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-16",
+  "owner": "main session",
+  "root_cause": "#teacher-dialog filled 100% width and 100dvh with an opaque backdrop; native modal looked like a new page",
+  "fix": [
+    "centered bounded dialog with outer page visible",
+    "translucent backdrop",
+    "scrollable inner workspace and non-scrolling close header",
+    "inner scroll padding accounts for sticky stage navigation"
+  ],
+  "before": {
+    "command": "node tests/teacher-panel-browser.mjs",
+    "result": "failed",
+    "assertion": "teacher modal keeps the underlying page visible around its frame"
+  },
+  "after": {
+    "panel_cases": 26,
+    "entry_settings_cases": 5,
+    "errors": [],
+    "scope": "Chrome viewport emulation; no physical devices or screen reader verification"
+  },
+  "checked": [
+    "landing 1366x768,1024x768,768x1024,846x1530,390x844,320x568",
+    "native modal, same URL and one tab",
+    "page remains visible around bounded frame",
+    "background scroll position unchanged",
+    "close control stays within modal while content scrolls",
+    "form persists after close/reopen",
+    "five works and stage navigation remain usable",
+    "existing create retry, recovery, polling lifecycle checks"
+  ],
+  "regression_found_during_fix": "inner sticky navigation initially overlapped target heading by about 5px; fixed with scroll-padding-top on the inner scroller",
+  "code_scope": [
+    "web/dist/teacher-dashboard.css",
+    "web/dist/teacher-panel.js"
+  ],
+  "unit_tests": "Not rerun for this scoped CSS/close-label change; focused browser gates run instead."
+}
