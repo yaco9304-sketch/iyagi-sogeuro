@@ -1,0 +1,24 @@
+{
+  "code_commit": "17843452fbdbd0574cba549841d9ace02dfa5ed7",
+  "earlier_code_commit": "8b8bcf1643e1489f51d31c63e867ff339939f2d6",
+  "student": {
+    "id": "dpl_5hHQ4yFRyb91sTaJxkEs62zwbDwT",
+    "url": "https://iyagi-sogeuro-3pu070p5s-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready",
+    "evidence": "inspect-student.log"
+  },
+  "teacher": {
+    "id": "dpl_CEb6ujZqdM2SzCopndUTHNdoN6vX",
+    "url": "https://iyagi-sogeuro-teacher-3hzmaa0jb-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready",
+    "evidence": "inspect-teacher.log"
+  },
+  "verification": "Vercel CLI inspect/build logs only; deployed URLs not fetched; persistent user production authorization",
+  "superseded_in_this_phase": {
+    "student": "dpl_GpithAF7X88MiCyJKQaUeQuZbbQ7",
+    "teacher": "dpl_Qz5DG4A5FAk3GFuQfqrMQJDDXXhY",
+    "reason": "small-screen source/experience/writing order follow-up 1784345"
+  }
+}

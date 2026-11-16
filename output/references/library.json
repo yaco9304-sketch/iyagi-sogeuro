@@ -16647,8 +16647,8 @@
       "accessed_on": "2026-11-16",
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
-      "limitations": "React 실행 시범·의존성 설치·전환 후 회귀 검사·교육효과·성능 측정 미실시. Vite는 비교안이며 미채택. ego 스킬과 실행 도구는 기존 설치가 확인되어 재설치하지 않음.",
-      "application_status": "교사·연결 사건·공통 설정·책/인물 선택·구형 단독 장면 첫 읽기/대화 React·TypeScript 구현 및 자체 검증; 구형 원작/감상/완료·기록/도구·함께하기 진입 진행 중",
+      "limitations": "일부 UI React/strict TypeScript 전환 및 자체 검증. 전체 기존 JS 타입 검사·전체 화면 전환·실기기·학생 연구·성능 개선·외부 검수 완료 아님. Vite는 비교안이며 미채택.",
+      "application_status": "교사·연결 사건·공통 설정·책/인물 선택·단독 장면 첫 읽기/대화/원작/감상/완료 React·TypeScript 구현 및 자체 검증; 기록/도구·친구/모둠·구형 수업 UI 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json"
@@ -16713,6 +16713,16 @@
             "output/development/react-legacy-scenes-2026-11-17/forms-guide.md"
           ],
           "limitations": "단독 장면 전체 전환은 아직 아님. 자체 검증/Chrome 에뮬레이션이며 실기기·학생 효과·성능 측정·외부 검수 아님."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "Modern Web Guidance dialog 전문 221행. 기존 원작 블록·읽기 도움·근거 표시·갈림길 비교·완료/복구/보관 소스 대조와 Ego Lite 아버지 감상·근거·다시 읽기·두 층 native dialog 직접 조작. 새 논문·React 공식 문서 신규 열람·원작 전편 재정독 주장 없음.",
+          "design_use": "동일 React root에 원작/감상/완료 합류, 안정된 textarea와 커서 복원, native dialog 층/close/초점, 넓은 비교와 작은 화면 읽기 순서, 같은 갈림길 바로 뒤 비교, 구판/스냅샷 보존",
+          "evidence_paths": [
+            "output/development/react-legacy-reading-2026-11-17/README.md",
+            "output/development/react-legacy-reading-2026-11-17/dialog-guide.md"
+          ],
+          "limitations": "기록/도구·친구/모둠/구형 수업 전환은 후속. Chrome 에뮬레이션과 자체 검증이며 실기기·학생 효과·성능·외부 검수 아님."
         }
       ],
       "implementation_history": [
@@ -16757,6 +16767,17 @@
           "validation": "output/development/react-legacy-scenes-2026-11-17/verification.json",
           "deployment": "output/development/react-legacy-scenes-2026-11-17/deployment.json",
           "limitations": "원작/근거/감상/완료 및 구형 기록/도구/수업 전환은 계속 남음."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "5작품 단독 원작/감상/근거/같은 갈림길 비교/완료·삭제·이어 하기와 토끼전 표지/영상 공통 JSX. 기존 HTML DOM 변환기 및 solo 호출 제거.",
+          "code_commits": [
+            "8b8bcf1643e1489f51d31c63e867ff339939f2d6",
+            "17843452fbdbd0574cba549841d9ace02dfa5ed7"
+          ],
+          "validation": "output/development/react-legacy-reading-2026-11-17/verification.json",
+          "deployment": "output/development/react-legacy-reading-2026-11-17/deployment.json",
+          "limitations": "전체 프로젝트 전환 완료 아님. 기록/도구·친구/모둠·구형 수업 UI와 잔여 HTML 정리 남음. 자체 검증/Chrome 에뮬레이션."
         }
       ]
     },

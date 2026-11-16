@@ -1,0 +1,26 @@
+Retrieving project…
+Deploying yaco9304-1355s-projects/iyagi-sogeuro-teacher
+Inspect: https://vercel.com/yaco9304-1355s-projects/iyagi-sogeuro-teacher/CEb6ujZqdM2SzCopndUTHNdoN6vX [763ms]
+Production: https://iyagi-sogeuro-teacher-3hzmaa0jb-yaco9304-1355s-projects.vercel.app [763ms]
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_CEb6ujZqdM2SzCopndUTHNdoN6vX",
+    "url": "https://iyagi-sogeuro-teacher-3hzmaa0jb-yaco9304-1355s-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/yaco9304-1355s-projects/iyagi-sogeuro-teacher/CEb6ujZqdM2SzCopndUTHNdoN6vX",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_CEb6ujZqdM2SzCopndUTHNdoN6vX"
+  },
+  "message": "Deployment iyagi-sogeuro-teacher-3hzmaa0jb-yaco9304-1355s-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel inspect iyagi-sogeuro-teacher-3hzmaa0jb-yaco9304-1355s-projects.vercel.app --scope yaco9304-1355s-projects",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope yaco9304-1355s-projects",
+      "when": "Promote to production"
+    }
+  ]
+}

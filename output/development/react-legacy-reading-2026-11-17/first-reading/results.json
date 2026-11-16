@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "width": 1024,
+      "height": 768,
+      "entry": true,
+      "noteBackReloadRotation": true,
+      "keyboardStart": true,
+      "reflection": true,
+      "retry": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "width": 1024,
+      "height": 768,
+      "entry": true,
+      "noteBackReloadRotation": true,
+      "keyboardStart": true,
+      "reflection": true,
+      "retry": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "width": 1024,
+      "height": 768,
+      "entry": true,
+      "noteBackReloadRotation": true,
+      "keyboardStart": true,
+      "reflection": true,
+      "retry": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "width": 1024,
+      "height": 768,
+      "entry": true,
+      "noteBackReloadRotation": true,
+      "keyboardStart": true,
+      "reflection": true,
+      "retry": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "width": 1024,
+      "height": 768,
+      "entry": true,
+      "noteBackReloadRotation": true,
+      "keyboardStart": true,
+      "reflection": true,
+      "retry": true
+    }
+  ],
+  "errors": [],
+  "scope": "Chrome emulated screens; no physical-device or student observation",
+  "pass": true
+}

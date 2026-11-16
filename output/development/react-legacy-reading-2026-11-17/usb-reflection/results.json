@@ -1,0 +1,493 @@
+{
+  "scope": "Chrome emulation, actual CDP Korean IME and deliberately failed storage; no physical devices or student observation",
+  "offline": true,
+  "cases": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "stableIMENode": true,
+      "sourceMarkAndPages": true,
+      "rereadCaretAndPage": true,
+      "portrait200": true,
+      "nativeDialogStackAndFocus": true,
+      "reloadAndEdition": true,
+      "escapeSafeText": true,
+      "downloadAndDelete": true,
+      "deleteFailureRecovery": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "father",
+      "stableIMENode": true,
+      "sourceMarkAndPages": true,
+      "rereadCaretAndPage": true,
+      "portrait200": true,
+      "nativeDialogStackAndFocus": true,
+      "reloadAndEdition": true,
+      "escapeSafeText": true,
+      "downloadAndDelete": true,
+      "deleteFailureRecovery": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "stableIMENode": true,
+      "sourceMarkAndPages": true,
+      "rereadCaretAndPage": true,
+      "portrait200": true,
+      "nativeDialogStackAndFocus": true,
+      "reloadAndEdition": true,
+      "escapeSafeText": true,
+      "downloadAndDelete": true,
+      "deleteFailureRecovery": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "stableIMENode": true,
+      "sourceMarkAndPages": true,
+      "rereadCaretAndPage": true,
+      "portrait200": true,
+      "nativeDialogStackAndFocus": true,
+      "reloadAndEdition": true,
+      "escapeSafeText": true,
+      "downloadAndDelete": true,
+      "deleteFailureRecovery": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "stableIMENode": true,
+      "sourceMarkAndPages": true,
+      "rereadCaretAndPage": true,
+      "portrait200": true,
+      "nativeDialogStackAndFocus": true,
+      "reloadAndEdition": true,
+      "escapeSafeText": true,
+      "downloadAndDelete": true,
+      "deleteFailureRecovery": false
+    }
+  ],
+  "layouts": [
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "horizontalOverflow": false,
+      "writingReachable": true
+    }
+  ],
+  "archiveAndRecap": [
+    {
+      "work": "palace-draft-v4",
+      "unavailableEditionReadOnly": true,
+      "privateChoose": true,
+      "newStartKeepsArchive": true,
+      "recapNativeDialog": true
+    },
+    {
+      "work": "honggildong-v3",
+      "unavailableEditionReadOnly": true,
+      "privateChoose": true,
+      "newStartKeepsArchive": true,
+      "recapNativeDialog": false
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "external": [],
+  "passed": true
+}

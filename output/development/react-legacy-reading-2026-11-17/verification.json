@@ -1,0 +1,130 @@
+{
+  "code_commit": "17843452fbdbd0574cba549841d9ace02dfa5ed7",
+  "earlier_code_commit": "8b8bcf1643e1489f51d31c63e867ff339939f2d6",
+  "checked_on": "2026-11-17",
+  "unit": {
+    "passed": 869,
+    "failed": 0,
+    "new_reading_tests": 33,
+    "log": "unit.log"
+  },
+  "build": {
+    "strict_typescript": true,
+    "production": "production-build.log",
+    "development_strictmode": "development-build.log",
+    "teacher": "teacher-build.log",
+    "usb": "usb-build.log"
+  },
+  "browser": {
+    "journeys": {
+      "passed": true,
+      "cases": 20,
+      "book_routes": 10,
+      "layouts": 0,
+      "archive_and_recap": 0,
+      "evidence": "journeys/results.json"
+    },
+    "reflection": {
+      "passed": true,
+      "cases": 5,
+      "book_routes": 0,
+      "layouts": 40,
+      "archive_and_recap": 2,
+      "evidence": "reflection/results.json"
+    },
+    "strict-reflection": {
+      "passed": true,
+      "cases": 5,
+      "book_routes": 0,
+      "layouts": 40,
+      "archive_and_recap": 2,
+      "evidence": "strict-reflection/results.json"
+    },
+    "strict-input": {
+      "passed": true,
+      "cases": 2,
+      "book_routes": 0,
+      "layouts": 0,
+      "archive_and_recap": 0,
+      "evidence": "strict-input/results.json"
+    },
+    "usb-scenes": {
+      "passed": true,
+      "cases": 20,
+      "book_routes": 10,
+      "layouts": 0,
+      "archive_and_recap": 0,
+      "evidence": "usb-scenes/results.json"
+    },
+    "usb-reflection": {
+      "passed": true,
+      "cases": 5,
+      "book_routes": 0,
+      "layouts": 40,
+      "archive_and_recap": 2,
+      "evidence": "usb-reflection/results.json"
+    },
+    "connected": {
+      "passed": true,
+      "cases": 18,
+      "book_routes": 0,
+      "layouts": 0,
+      "archive_and_recap": 0,
+      "evidence": "connected/results.json"
+    },
+    "compatibility": {
+      "passed": true,
+      "cases": 18,
+      "book_routes": 0,
+      "layouts": 0,
+      "archive_and_recap": 0,
+      "evidence": "compatibility/results.json"
+    }
+  },
+  "teacher": {
+    "passed": true,
+    "evidence": "teacher-browser.log",
+    "scope": "lazy load/dispose, saved session/pending recovery with lost successful response, real isolated four-student writing/export, pause/resume, stale snapshot, close/delete"
+  },
+  "manual_ego": {
+    "space": 18,
+    "finished": true,
+    "scope": "father reflection writing/mark, reread/caret, actual two native dialog layers and return focus, wide comparison",
+    "screens": [
+      "ego-writing-marked.png",
+      "ego-writing-stable.png",
+      "ego-reflection-wide.png"
+    ]
+  },
+  "resolved_findings": [
+    "originalNext unbound this call replaced by a local function",
+    "retry comparison restored collapsed initial state in resources",
+    "reread return restores writer caret and closing writer focus",
+    "comparison viewport subscription restores the two-column layout and matching pressed state",
+    "small reflection screen keeps source/experience/writing in order",
+    "test synchronization waits for native close/media changes and hash works with file URLs"
+  ],
+  "preserved": [
+    "five works, story text/digests and existing activity editions",
+    "existing storage keys, old scripts, attempt replay and metadata",
+    "first-reading note, source marking, responses, retry ancestry",
+    "API and current classroom behavior",
+    "media assets and user Flow edits"
+  ],
+  "removed": [
+    "web/dist/reflection-stage.js: unused solo DOM transformer, 246 lines",
+    "story-app perspectiveAfter HTML generator",
+    "solo view/mount and transformation hooks"
+  ],
+  "remaining": [
+    "record list/read-only record and activity comparison UI",
+    "tools/help and friend/group entry and historic classroom UI",
+    "remove remaining HTML methods after migrating their consumers and tests"
+  ],
+  "limits": [
+    "Chrome emulation, not physical-device or student observation",
+    "No external model review, research-effect or performance claim",
+    "No deployed URL fetch; Vercel inspect/build logs only",
+    "Full React/TypeScript migration remains active"
+  ]
+}

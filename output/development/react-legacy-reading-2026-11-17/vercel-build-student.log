@@ -1,0 +1,40 @@
+Fetching deployment "iyagi-sogeuro-3pu070p5s-yaco9304-1355s-projects.vercel.app" in yaco9304-1355s-projects
+2026-11-16T20:29:25.974Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-16T20:29:25.975Z  Build machine configuration: 2 cores, 7 GB
+2026-11-16T20:29:25.990Z  Retrieving list of deployment files...
+2026-11-16T20:29:26.387Z  Downloading 405 deployment files...
+2026-11-16T20:29:27.838Z  Restored build cache from previous deployment (GpithAF7X88MiCyJKQaUeQuZbbQ7)
+2026-11-16T20:29:29.801Z  Running "vercel build"
+2026-11-16T20:29:29.815Z  Vercel CLI 65.15.0
+2026-11-16T20:29:30.796Z  Installing dependencies...
+2026-11-16T20:29:31.340Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-16T20:29:31.438Z  
+2026-11-16T20:29:31.438Z  up to date in 509ms
+2026-11-16T20:29:31.439Z  npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-11-16T20:29:31.439Z  npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-11-16T20:29:31.439Z  npm warn install-scripts
+2026-11-16T20:29:31.439Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-11-16T20:29:31.596Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-16T20:29:31.612Z  
+2026-11-16T20:29:31.612Z  > build
+2026-11-16T20:29:31.612Z  > npm run typecheck && npm run build:ui
+2026-11-16T20:29:31.612Z  
+2026-11-16T20:29:31.744Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-16T20:29:31.769Z  
+2026-11-16T20:29:31.769Z  > typecheck
+2026-11-16T20:29:31.769Z  > tsc --noEmit
+2026-11-16T20:29:31.769Z  
+2026-11-16T20:29:33.286Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-16T20:29:33.310Z  
+2026-11-16T20:29:33.310Z  > build:ui
+2026-11-16T20:29:33.310Z  > node tools/build-ui.mjs
+2026-11-16T20:29:33.310Z  
+2026-11-16T20:29:33.533Z  {"mode":"production","outputs":["dist/react/teacher-workspace.js","dist/react/ensemble-workspace.js","dist/react/reading-settings.js","dist/react/shared-RUMDBOEJ.js","dist/react/book-workspace.js","dist/react/legacy-scene.js","dist/react/shared-5GSWLXXU.js","dist/react/shared-37KUDUKL.js","dist/react/shared-FPCEYDXY.js","dist/react/shared-GG6V3VDR.js","dist/react/shared-6B7W2YSO.js","dist/react/shared-3JWHUNFI.js","dist/react/shared-6BQSIVVD.js"]}
+2026-11-16T20:29:36.122Z  Build Completed in /vercel/output [5s]
+2026-11-16T20:29:36.170Z  Deploying outputs...
+2026-11-16T20:29:43.764Z  Deployment completed
+2026-11-16T20:29:43.768Z  Creating build cache...
+2026-11-16T20:29:45.829Z  Created build cache: 2s
+2026-11-16T20:29:45.830Z  Uploading build cache [18.51 MB]
+2026-11-16T20:29:46.135Z  Build cache uploaded: 305.000ms
+status	● Ready
