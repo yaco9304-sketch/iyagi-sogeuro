@@ -1,0 +1,30 @@
+@font-face { font-family: 'Experience Reading'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+/* Shared reading and decision rules for every work and both solo entry lengths. */
+.first-reading-stage { font-size: calc(1.1rem * var(--read-scale, 1)); max-inline-size: 48rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
+.first-reading-stage h1 { font-size: clamp(1.6rem, 1rem + 2vw, 2.3rem); }
+.first-reading-passage { font-size: calc(1.2rem * var(--read-scale, 1)); line-height: 1.85; }
+.first-reading-passage blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
+.first-reading-passage h2 { font-size: 1.2em; }
+.first-reading-stage textarea { display: block; box-sizing: border-box; inline-size: 100%; min-block-size: 7rem; font: inherit; line-height: 1.7; resize: vertical; margin-block: .5rem 1rem; }
+.first-reading-stage .story-button { min-block-size: 48px; }
+.first-reading-stage .palace-turns { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-block-start: 20px; }
+.first-reading-memory { margin-block: 1rem; }
+.first-reading-memory .first-reading-passage { font-size: calc(1rem * var(--read-scale, 1)); }
+body:not(.teacher-dashboard) #ensemble { font-size: calc(1rem * var(--read-scale, 1)); }
+body:not(.teacher-dashboard) #ensemble .prose { font-size: calc(1.35rem * var(--read-scale, 1)); line-height: var(--reader-line-height, 1.7); }
+body:not(.teacher-dashboard) #ensemble :is(button,input,select,textarea) { font: inherit; }
+body:not(.teacher-dashboard) #ensemble .actions label { font-size: calc(1.1rem * var(--read-scale, 1)); }
+html[data-spacing="wide"] { --reader-line-height: 1.95; }
+html[data-contrast="contrast"] body:not(.teacher-dashboard) { --paper: #fff; --ink: #000; --accent: #000; --line: #000; background: #fff; color: #000; }
+html[data-contrast="contrast"] body:not(.teacher-dashboard) :is(.received,.actions label) { background: #fff; color: #000; border-color: #000; }
+.experience-settings-launcher { position: fixed; inset: auto auto 16px 16px; z-index: 5; width: 44px; height: 44px; padding: 8px; background: var(--paper); color: var(--ink); }
+.experience-settings-launcher svg { display: block; width: 24px; height: 24px; }
+.experience-settings form { display: grid; gap: 12px; }
+.experience-settings :is(input,select) { width: 100%; }
+.experience-settings:modal { overscroll-behavior: contain; }
+.experience-settings::backdrop { overscroll-behavior: contain; }
+@media(max-width: 600px) { body:not(.teacher-dashboard) #ensemble { padding-inline-start: 66px; } }
+
+.conversation-stage, .first-reading-stage, body:not(.teacher-dashboard) #ensemble .prose { font-family: 'Experience Reading', 'AppleMyungjo', serif; }
+.conversation-stage .palace-utterance p, .conversation-stage .palace-spoken { font-weight: 400; }
+.conversation-stage :is(button,legend,label), .first-reading-stage button { font-family: system-ui, sans-serif; }

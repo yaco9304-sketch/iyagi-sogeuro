@@ -17627,6 +17627,23 @@
         "output/development/lesson-feedback-2026-11-15/report.md",
         "output/development/digital-affordance-research-2026-11-15/main-decision.md"
       ]
+    },
+    {
+      "id": "WORK-UI-CONSISTENCY-20261116",
+      "date": "2026-11-16",
+      "title": "다섯 작품 공통 체험 진입·배치·읽기 설정",
+      "source_ids": [
+        "DIALOGUE-BLAMBOT-20261116",
+        "DIALOGUE-RENPY-20261116",
+        "DIALOGUE-PACE-20261116"
+      ],
+      "read_scope": "기존 대사 조사 재참조, Modern Web Guidance responsive-design 전문 열람",
+      "application": "왕자 전용 자동 이동·장면별 선택 모달 제거; 공통 레이아웃·글꼴·첫 읽기·저장 설정 적용",
+      "limitations": "서사 엔진과 구판 digest 유지. 실제 학생 학습효과·실기기 검증 아님.",
+      "evidence_paths": [
+        "docs/planning/작품별-UIUX-통일-2026-11-16.md",
+        "output/development/ui-unification-2026-11-16/browser/results.json"
+      ]
     }
   ]
 }

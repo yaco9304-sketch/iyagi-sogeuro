@@ -11,6 +11,7 @@ const selections = {
   'palace-draft-v4/king': {pages:[0,1], question:'용왕은 토끼의 말을 어떤 태도로 듣고 있나요?'},
   'honggildong-v3/gildong': {pages:[0], question:'길동이 서럽다고 한 까닭은 무엇인가요? 눈에 들어온 말을 남겨도 좋아요.'},
   'honggildong-v3/father': {pages:[0], question:'길동의 말에서 아버지가 귀 기울여야 할 부분은 어디일까요?'},
+  'happy-prince-v1/prince-statue': {pages:[0,1], question:'왕자는 왜 제비에게 하룻밤만 머물러 달라고 하나요?'},
   'happy-prince-v1/prince-swallow': {pages:[0,1], question:'이집트로 가려던 제비는 어떤 부탁 앞에서 망설이나요?'},
   'everlasting-shirt-v1/shirt-changnam': {pages:[0], question:'평소와 다른 창남이의 모습을 어떤 말에서 찾을 수 있나요?'},
   'everlasting-shirt-v1/shirt-teacher': {sourceRole:'shirt-changnam',pages:[0], question:'선생님이 지금 볼 수 있는 창남이의 모습은 어떤가요? 아직 모르는 사정도 생각해 보세요.'},

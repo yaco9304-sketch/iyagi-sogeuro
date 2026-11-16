@@ -1,12 +1,5 @@
 // Transient reading position never changes an attempt, edition, or saved student writing.
 const positions = new WeakMap();
-const sceneComposition = {
-  'assets/scenes/gildong-father-pov-v2.webp': 'portrait-dialogue',
-  'assets/scenes/gildong-mother-pov-v1.webp': 'portrait-dialogue',
-  'assets/scenes/prince-depart-v1.webp': 'left',
-  'assets/scenes/emperor-report-v1.webp': 'below-faces',
-  'assets/scenes/emperor-check-v1.webp': 'below-faces',
-};
 function element(tag, className, text) {
   const node = document.createElement(tag);
   node.className = className;
@@ -75,9 +68,6 @@ export function mountConversationStage(container, owner) {
     meaningChoices.before(details); details.append(meaningChoices);
   }
   const stage = element('div', 'conversation-stage');
-  stage.dataset.composition = sceneComposition[art.querySelector('img')?.getAttribute('src')] || 'right';
-  const separateChoices = art.querySelector('img')?.getAttribute('src') === 'assets/scenes/gildong-mother-pov-v1.webp';
-  if (separateChoices) stage.dataset.choicePresentation = 'dialog';
   const backdrop = element('div', 'conversation-art'); backdrop.append(art);
   const currentNode = owner.work?.nodes?.[owner.attempt.state.node];
   const previousTurn = owner.attempt.state.history.at(-1);
@@ -130,25 +120,6 @@ export function mountConversationStage(container, owner) {
   footer.setAttribute('aria-label', '대화 다시 보기');
   headingRow.insertBefore(footer, previous);
   footer.prepend(previous); footer.append(...extraTools);
-  let choiceLaunch, choiceDialog;
-  if (separateChoices && form && !composer) {
-    choiceLaunch = control('choose', '내 말 고르기');
-    choiceLaunch.setAttribute('aria-haspopup', 'dialog');
-    actionArea.before(choiceLaunch);
-    choiceDialog = element('dialog', 'conversation-choice-dialog');
-    choiceDialog.setAttribute('aria-label', '내 말 고르기');
-    const close = control('close-choices', '장면으로 돌아가기');
-    close.autofocus = true;
-    choiceDialog.append(close, actionArea); sheet.append(choiceDialog);
-    choiceLaunch.addEventListener('click', () => {
-      memory.choicesOpen = true;
-      choiceDialog.showModal();
-    });
-    close.addEventListener('click', () => choiceDialog.close());
-    choiceDialog.addEventListener('close', () => {
-      if (choiceDialog.isConnected) memory.choicesOpen = false;
-    });
-  }
   let ownLaunch;
   if (own) {
     const ownLabel = previousTurn?.kind === 'action' ? '방금 내가 한 행동' : '방금 내가 한 말';
@@ -192,7 +163,6 @@ export function mountConversationStage(container, owner) {
     if (previousArt) {
       const frameArt = spoken ? previousArt : art;
       backdrop.replaceChildren(frameArt);
-      stage.dataset.composition = sceneComposition[frameArt.querySelector('img')?.getAttribute('src')] || 'right';
     }
 
     other.replaceChildren(...(spoken ? [...(speakerPortrait ? [speakerPortrait] : []), spoken] : []));
@@ -202,7 +172,6 @@ export function mountConversationStage(container, owner) {
     mine.hidden = !own || (memory.index !== 0 && current !== spoken);
     if (ownLaunch) ownLaunch.hidden = !mine.hidden;
     actionArea.hidden = !choosing;
-    if (choiceLaunch) choiceLaunch.hidden = !choosing;
     next.hidden = choosing;
     previous.hidden = memory.index === 0;
     navigation.hidden = next.hidden;
@@ -226,6 +195,5 @@ export function mountConversationStage(container, owner) {
     draw();
   });
   draw(!composer);
-  if (choiceDialog && memory.choicesOpen && memory.index === lastIndex) choiceDialog.showModal();
   if (composer) composer.querySelector('textarea')?.focus();
 }

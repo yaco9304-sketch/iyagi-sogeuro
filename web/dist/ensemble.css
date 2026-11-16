@@ -9,13 +9,6 @@ a{color:inherit;text-underline-offset:7px}button,a,input,select,textarea{touch-a
 #notice:not(:empty){padding:0}.top{padding-block:10px}main{padding-top:10px}.stage-head{margin-bottom:16px}.stage-head .eyebrow{margin-bottom:6px}.stage-head h1{margin-block:8px 12px}.stage{grid-template-columns:140px minmax(0,1fr);gap:24px}.received{padding:10px 16px;margin-bottom:14px}.received p{margin-bottom:4px}.received p:last-child{margin:0}.actions{margin:14px 0;gap:8px}.actions label{margin:0;padding:10px 14px}.actions label:has(:checked){padding:9px 13px}.stage details{margin:10px 0}.stage .footer-actions{margin-top:16px}.prose{line-height:1.7}.stage-head .progress{white-space:normal}
 @media(max-width:720px){.stage{grid-template-columns:1fr}.portrait{margin-bottom:4px}.portrait img{width:64px}}
 
-.first-reading-stage { max-inline-size: 48rem; margin-inline: auto; }
-.first-reading-passage { font-family: Reading, serif; font-size: 1.25rem; line-height: 1.8; }
-.first-reading-passage blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--accent); }
-.first-reading-passage .palace-speaker { display: block; color: var(--accent); font: 600 1rem system-ui,sans-serif; }
-.first-reading-stage .palace-turns { display: flex; justify-content: space-between; gap: 12px; margin-block-start: 20px; }
-.first-reading-role-boundary dl { display: grid; gap: 12px; }
-.first-reading-role-boundary dd { margin: 0; }
 .received .speech-name { font-size: .9rem; font-weight: 700; color: var(--accent); }
 .received.received-mine { margin-inline-start: auto; max-inline-size: 90%; border: 1px solid #b2bfae; border-radius: 14px 14px 3px 14px; background: #e9eee7; }
 .received.received-mine .prose { font-size: 1.15rem; }

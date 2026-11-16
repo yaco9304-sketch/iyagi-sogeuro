@@ -35,7 +35,7 @@ try{
   report.works.push({id,turns,multiplayer:true,authoredDraftReload:true,privateReflection:true,deletion:true});for(const p of [...ps,t])await p.context().close();
  }
  for(const id of Object.keys(ensembleWorks))for(const seat of [0,1]){
-  const p=await pageFor();await p.goto(`${base}/ensemble.html?solo=${id}`);await p.locator(`[data-seat="${seat}"]`).click();let count=0;
+  const p=await pageFor();await p.goto(`${base}/ensemble.html?solo=${id}`);await p.locator(`[data-seat="${seat}"]`).click();while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();await p.locator('[data-first-reading=start]').click();let count=0;
   while(!await p.locator('[data-do=download]').count()){
    assert(++count<65);if(await p.locator('[data-do=confirm-role]').count()){await p.locator('[data-do=confirm-role]').click();continue;}if(await p.locator('#act').count()){await p.locator('[name=action]').first().check();await p.locator('#act .primary').click();}else await p.locator('[data-do=npc]').click();
    if(count===2){await p.screenshot({path:`${out}/${id}-seat${seat}.png`,fullPage:true});await p.reload();await p.locator('#stage-title').waitFor();}

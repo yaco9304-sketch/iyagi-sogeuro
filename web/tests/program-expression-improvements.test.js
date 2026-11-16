@@ -92,7 +92,6 @@ test('E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발�
 
   const storyApp = await readFile(new URL('../dist/story-app.js', import.meta.url), 'utf8');
   assert.doesNotMatch(storyApp, /제비로 길게 읽기 · 시안/);
-  assert.match(storyApp, /제비로 길게 읽기/);
   assert.doesNotMatch(storyApp, /나만 볼 수 있어요/);
   assert.match(storyApp, /인물 다시 고르기/);
   assert.doesNotMatch(storyApp, /같은 일을 다른 인물로 체험하기/);

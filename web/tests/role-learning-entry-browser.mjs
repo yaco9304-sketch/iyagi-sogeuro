@@ -40,9 +40,8 @@ try {
         await next.waitFor();await next.click();
       }
       await page.locator('.first-reading-stage, #stage[data-phase=entry_reading]').waitFor();
-      const prince=role==='prince-statue';
-      while(await page.locator(prince?'[data-action=entry-next]':'[data-first-reading=next]').count())await page.locator(prince?'[data-action=entry-next]':'[data-first-reading=next]').click();
-      const field=page.locator(prince?'#entry-note':'#first-reading-note');
+      while(await page.locator('[data-first-reading=next]').count())await page.locator('[data-first-reading=next]').click();
+      const field=page.locator('#first-reading-note');
       await field.fill('원작을 읽었지만 인물이 아직 모르는 일도 있다.');
       const boundary=page.locator('.first-reading-role-boundary');
       await boundary.locator(':scope > summary').focus();await page.keyboard.press('Enter');
@@ -54,7 +53,7 @@ try {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       await page.setViewportSize({width,height});
       await boundary.locator(':scope > summary').click();
-      await page.locator(prince?'[data-action=entry-start]':'[data-first-reading=start]').click();
+      await page.locator('[data-first-reading=start]').click();
       assert.equal(await page.locator('.first-reading-stage, #stage[data-phase=entry_reading]').count(),0);
       results.cases.push({work,role,width,height,briefing:true,keyboardDisclosure:true,firstReadingBoundary:true,draftSurvivesRotation:true,start:true});
       console.log(`${width}: ${work}/${role} PASS`);

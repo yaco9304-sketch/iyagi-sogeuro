@@ -1,3 +1,4 @@
+import { mountExperienceSettings } from './experience-settings.js';
 import { prepareConnectedReading, firstReadingView, mountFirstReading } from './ensemble-entry-reading.js';
 import { teacherDashboard } from './teacher-dashboard.js';
 import { editorialText } from './editorial-copy.js';
@@ -25,7 +26,7 @@ if (ensembleWorks[soloId] && requestedSeat !== null && !solo) {
   ? previous : {id:crypto.randomUUID(),world:createEnsembleWorld(soloId, requestedSeat===0?['me','partner']:['partner','me'])};
  keep(soloKey, solo);
 }
-let entryReading = solo && requestedSeat !== null && !solo.world.revision ? prepareConnectedReading(solo,soloId,requestedSeat) : null;
+let entryReading = solo && (!solo.world.revision || solo.firstReading) ? prepareConnectedReading(solo,soloId,solo.world.members.indexOf('me')) : null;
 if(entryReading)keep(soloKey,solo);
 let teacher;try{teacher=JSON.parse(sessionStorage.getItem('iyagi-ensemble-teacher-v1'))||{};}catch{teacher={};}
 let teacherState=null,teacherBusy=false,teacherWriting=null, teacherPoll=false, recovery=null;
@@ -131,7 +132,7 @@ root.addEventListener('submit',async e=>{
 root.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  try{
-  if(b.dataset.seat!==undefined){const seat=Number(b.dataset.seat);solo={id:crypto.randomUUID(),world:createEnsembleWorld(soloId,seat===0?['me','partner']:['partner','me'])};keep(soloKey,solo);render();return;}
+  if(b.dataset.seat!==undefined){const seat=Number(b.dataset.seat);solo={id:crypto.randomUUID(),world:createEnsembleWorld(soloId,seat===0?['me','partner']:['partner','me'])};entryReading=prepareConnectedReading(solo,soloId,seat);keep(soloKey,solo);render();return;}
   if(b.dataset.command){if(b.dataset.command==='close'&&!confirm('진행 중인 활동도 마칩니다. 수업을 마칠까요?'))return;await teacherSend(`/api/classes/${teacher.code}/commands`,{type:b.dataset.command,...(b.dataset.group?{group:Number(b.dataset.group)}:{}),...(b.dataset.player?{player:b.dataset.player}:{})});return;}
   switch(b.dataset.do){
    case 'teacher-retry': await teacherSend();break;
@@ -149,12 +150,13 @@ root.addEventListener('click',async e=>{
    case 'read':await act('read-original');break;
    case 'npc':await act(ensembleChoices(solo.world)[0].id);break;
    case 'download':downloadable(solo||sessionView(),`${ensembleWorks[solo?soloId:room.snapshot.episode].title}-내기록.json`);break;
-   case 'restart':{if(!keep(`iyagi-ensemble-archive:${solo.id}`,solo))break;const members=solo.world.members;solo={id:crypto.randomUUID(),world:createEnsembleWorld(soloId,members)};entryReading=requestedSeat===null?null:prepareConnectedReading(solo,soloId,requestedSeat);keep(soloKey,solo);currentKey='';render();break;}
+   case 'restart':{if(!keep(`iyagi-ensemble-archive:${solo.id}`,solo))break;const members=solo.world.members;solo={id:crypto.randomUUID(),world:createEnsembleWorld(soloId,members)};entryReading=prepareConnectedReading(solo,soloId,members.indexOf('me'));keep(soloKey,solo);currentKey='';render();break;}
    case 'history':document.querySelector('#reading-body').innerHTML=`<h2 id="reading-title">지금까지 오간 말</h2>${sessionView().events.map(x=>`<p><strong>${esc(x.role)}</strong> · ${esc(x.label)}${x.private?' · 내가 본 일':''}</p>${x.speech?`<p>${esc(x.speech)}</p>`:''}`).join('')||'<p>아직 전한 말이 없어요.</p>'}`;dialog.showModal();break;
   }
  }catch(err){error.textContent=err.message;}
 });
 dialog.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){page+=Number(b.dataset.page);saveDraft();showReading();dialog.scrollTop=0;(document.querySelector('[data-page="1"]:not(:disabled)')||dialog.querySelector('form button'))?.focus();}});
 dialog.addEventListener('close',()=>render());
+if(!teacherMode)mountExperienceSettings();
 if(teacherMode){document.body.classList.add('teacher-dashboard');pollTeacher();setInterval(pollTeacher,1500);}else if(!soloId){room.subscribe(render);room.start();}
 render();

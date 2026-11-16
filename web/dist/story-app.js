@@ -33,7 +33,6 @@ const experienceRestorable = record => record.kind === 'classroom-dialogue' ? di
 const characterRoute = '#character-experience:';
 const characterTarget = hash => hash.slice(characterRoute.length).split('/');
 const princeThreeNights = './prince-three-nights/index.html';
-const isPrince = (id, role) => id === 'happy-prince-v1' && role === 'prince-statue';
 import { princeRecordSummary } from './prince-three-nights/prince-records.js';
 const characterLink = (id, role) => characterRoute + id + (characterWorkFor(id)?.role === role ? '' : '/' + role);
 import { ReadingRoom } from './reading-room.js';
@@ -305,7 +304,7 @@ function preparation() {
   const particle = (roleName.charCodeAt(roleName.length - 1) - 0xAC00) % 28 ? '이' : '가';
   const introEntry = bookEntry === 'intro' && !parent;
   const recapEntry = episode.id === defaultEpisode.id && bookEntry === 'recap' && !parent;
-  const readingLinks = `${button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"')}${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}${episode.id === 'happy-prince-v1' ? '<a class="reader-preview-link" href="#reading-preview">제비로 길게 읽기</a>' : ''}`;
+  const readingLinks = `${button('read-synopsis', '줄거리 읽기', 'quiet', 'aria-haspopup="dialog"')}${episode.id === defaultEpisode.id ? '<button type="button" class="reader-preview-link" data-action="watch-tokki-recap">영상 다시 보기</button>' : ''}`;
   const connectedSeat = ensembleWorks[episode.id]?.roles.indexOf(roleName) ?? -1;
   const shortEntry = !parent && connectedSeat >= 0 && bookEntry === 'briefing' ? `<details class="short-experience"><summary>한 장면만 체험하려면</summary>${button('start-scene', '이 장면만 시작하기', 'quiet')}</details>` : '';
   const content = introEntry ? introductionMarkup(episode.id) : recapEntry ? recapMarkup(true) : `<p class="chapter-eyebrow">${episode.title}</p><header class="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabindex="-1">${bookEntry === 'briefing' ? `지금, 나 · ${escape(roleName)}` : parent ? `지난번에는 ${parentName}${(parentName.charCodeAt(parentName.length - 1) - 0xAC00) % 28 ? '이었어요' : '였어요'}` : '누가 되어 볼까요?'}</h1></header>
@@ -781,10 +780,7 @@ function render({ focus = true } = {}) {
   const isCharacterExperience = hash.startsWith(characterRoute);
   if (isCharacterExperience) characterExperience.configure(...characterTarget(hash));
   if (isCharacterExperience && !characterExperience.entered) {
-    const requestedResume = Boolean(characterExperience.resumeId);
-    if (isPrince(characterExperience.work?.episode, characterExperience.work?.role) && !characterExperience.resumeId && princeRecordSummary(safeLocalStorage())) { location.assign(princeThreeNights); return; }
     characterExperience.enter();
-    if (!requestedResume && isPrince(characterExperience.work?.episode, characterExperience.work?.role) && !characterExperience.entry) { location.assign(princeThreeNights); return; }
   }
   if (isPalaceExperience && !tokkiExperience.entered) tokkiExperience.enter();
   const isDialogueExperience = isPalaceExperience || isCharacterExperience || isDialogueClass;
@@ -1146,11 +1142,6 @@ container.addEventListener('click', event => {
       tokkiExperience.reset(); tokkiExperience.page = 'opening'; go('#tokki-experience');
     } else if (!pendingParent && characterWorkFor(selectedEpisodeId, role)) {
       characterExperience.configure(selectedEpisodeId, role); characterExperience.reset();
-      if (isPrince(selectedEpisodeId, role)) {
-        if (princeRecordSummary(safeLocalStorage())) { location.assign(princeThreeNights); return; }
-        characterExperience.enter();
-        if (!characterExperience.entry) { location.assign(princeThreeNights); return; }
-      }
       go(characterLink(selectedEpisodeId, role));
     } else start('solo', role);
   }
@@ -1169,15 +1160,6 @@ container.addEventListener('click', event => {
   else if (action === 'records') { recordIndex = 0; go('#records'); }
   else if (action === 'solo') { pendingParent = null; go('#solo'); }
 });
-
-container.addEventListener('click', event => {
-  if (!location.hash.startsWith(characterRoute) || !characterExperience.entry || !isPrince(characterExperience.work?.episode, characterExperience.work?.role)) return;
-  const target = event.target.closest('[data-record-action="start-new"]');
-  if (!target || target.disabled) return;
-  event.preventDefault(); event.stopImmediatePropagation();
-  if (!experienceRecords.setActive('happy-prince-v1', null)) { render({ focus: false }); return; }
-  location.assign(princeThreeNights+'?new=1');
-}, true);
 
 // N1 record controls on the read-only experience record page.
 container.addEventListener('click', event => {
