@@ -1,0 +1,5 @@
+
+> build:ui
+> node tools/build-ui.mjs
+
+{"mode":"development","outputs":["dist/react/teacher-workspace.js"]}

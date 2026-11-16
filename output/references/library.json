@@ -16640,16 +16640,38 @@
         "https://esbuild.github.io/content-types/#typescript",
         "https://react.dev/reference/react/useSyncExternalStore",
         "https://react.dev/reference/react/StrictMode",
-        "https://vite.dev/guide/backend-integration.html"
+        "https://vite.dev/guide/backend-integration.html",
+        "https://www.typescriptlang.org/tsconfig/strict.html"
       ],
       "accessed_on": "2026-11-16",
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "React 실행 시범·의존성 설치·전환 후 회귀 검사·교육효과·성능 측정 미실시. Vite는 비교안이며 미채택. ego 스킬과 실행 도구는 기존 설치가 확인되어 재설치하지 않음.",
-      "application_status": "검토·계획 작성; 제품 전환 미착수",
+      "application_status": "교사 공간 React·TypeScript 구현·자체 검증·학생/교사 운영 Ready; 전체 학생 화면 전환 대기",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json"
+      ],
+      "subsequent_reads": [
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "React 기존 프로젝트 부분 도입·외부 store의 구독/스냅샷 관련 절, TS strict 안내, esbuild TS 타입 검사 분리·isolatedModules 관련 절. npm registry의 실제 패키지 버전·lockfile 확인. 전체 문서 정독 아님.",
+          "design_use": "교사 React JSX, useSyncExternalStore와 불변 스냅샷, 이벤트에서 명령 전송, strict TS 경계 검사, esbuild 별도 타입 검사.",
+          "evidence_paths": [
+            "docs/planning/React-TypeScript-전환실행-2026-11-17.md",
+            "output/development/react-typescript-implementation-2026-11-17/verification.json"
+          ],
+          "limitations": "기존 학생 JS 전체의 타입 검사·React 전환·성능 개선·교육효과 입증 아님."
+        }
+      ],
+      "implementation_history": [
+        {
+          "date": "2026-11-17",
+          "scope": "교사 공간 React + TypeScript 전환. 구판 세션/pending과 서버·원고 보존, 늦은 조회 경합 방지, 별도 교사 빌드와 USB 연결 사건 실행 지원.",
+          "validation": "output/development/react-typescript-implementation-2026-11-17/verification.json",
+          "limitations": "학생 화면 React 전환은 남아 있음. 자체 검증이며 실기기·학생 연구·외부 검수 아님.",
+          "deployment": "output/development/react-typescript-implementation-2026-11-17/deployment.json"
+        }
       ]
     },
     {

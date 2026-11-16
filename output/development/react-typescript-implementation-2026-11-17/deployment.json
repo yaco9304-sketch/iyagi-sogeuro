@@ -1,0 +1,20 @@
+{
+  "code_commit": "04327961bb23e29c48ba890c2f77af23cd2d1c58",
+  "student": {
+    "id": "dpl_AP3VGkumsYpQnRmmFH7V3AB86fXE",
+    "url": "https://iyagi-sogeuro-lj8e0dv4b-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready",
+    "evidence": "inspect-student.log"
+  },
+  "teacher": {
+    "id": "dpl_B8e9j39A6atwSXFPi2GtSSq9SiMp",
+    "url": "https://iyagi-sogeuro-teacher-nq88h9pky-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready",
+    "evidence": "inspect-teacher.log"
+  },
+  "method": "Manual Vercel CLI deployment to existing linked projects; existing user production/push authorization; git integration previously did not auto-deploy",
+  "verification": "CLI inspect Ready/aliases; no deployed URL fetched",
+  "scope": "Teacher React migration, shared student shell entry and USB builder; student renderer not yet converted"
+}

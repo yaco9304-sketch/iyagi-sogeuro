@@ -1,0 +1,18 @@
+{
+  "protocol": "file:",
+  "route": "ensemble.html",
+  "hasStage": true,
+  "text": "토끼전 · 혼자 연결 사건 · 가상 체험\n\n용왕 앞에서\n\n1 / 3 사건 · 나, 토끼\n\n⤢\n나, 토끼\n\n나 · 토끼\n\n간을 육지에 두고 왔다고 말하기\n\n자라의 답을 기다려요. 방금 오간 말을 확인할 수 있어요.\n\n상대의 행동 보기\n지금까지 오간 말\n원작 찾아보기",
+  "images": [
+    {
+      "loaded": true
+    }
+  ],
+  "viewport": {
+    "width": 1470,
+    "height": 766
+  },
+  "actionSent": true,
+  "reloadPreserved": true,
+  "scope": "Ego Lite browser; local file, no server for student experience"
+}

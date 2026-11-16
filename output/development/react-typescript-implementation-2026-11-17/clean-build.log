@@ -1,0 +1,21 @@
+Commit: 0432796
+Generated files and node_modules absent at start.
+
+added 25 packages, and audited 26 packages in 735ms
+
+found 0 vulnerabilities
+
+> build
+> npm run typecheck && npm run build:ui
+
+
+> typecheck
+> tsc --noEmit
+
+
+> build:ui
+> node tools/build-ui.mjs
+
+{"mode":"production","outputs":["dist/react/teacher-workspace.js"]}
+Generated teacher bundle exists.
+Result: passed

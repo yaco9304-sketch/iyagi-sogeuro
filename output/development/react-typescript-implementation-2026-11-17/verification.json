@@ -1,0 +1,85 @@
+{
+  "recorded_at": "2026-11-16T16:46:22.461040+00:00",
+  "scope": "Teacher React + TypeScript migration; student renderer not yet converted; memory API, Chrome emulation and Ego Lite, no real students/physical tablets",
+  "unit_tests": {
+    "passed": 743,
+    "failed": 0,
+    "log": "unit-tests.log"
+  },
+  "teacher_browser": {
+    "passed": 26,
+    "evidence": "teacher-browser/results.json"
+  },
+  "all_five_work_regression": {
+    "four_students_per_work": true,
+    "solo_roles": 10,
+    "evidence": "ensemble-browser/browser.json"
+  },
+  "migration_browser": [
+    "migration-browser/results.json",
+    "strict-browser/results.json"
+  ],
+  "strict_mode": "Development bundle, React StrictMode, real API; lazy import/close, recovery response loss and reload, exports, pause/resume/close/delete, stale GET after command",
+  "usb": {
+    "connected_roles": 10,
+    "legacy_interactive_roles": 1,
+    "source_reading_roles": 9,
+    "server_needed_guards": 5,
+    "external_requests": 0,
+    "evidence": "usb-browser/evidence.json"
+  },
+  "ego": [
+    "ego-teacher.json",
+    "ego-usb.json"
+  ],
+  "builds": {
+    "typecheck": "tsc --noEmit (strict new TS/TSX; legacy allowJs/checkJs:false)",
+    "web": "esbuild production output dist/react/teacher-workspace.js",
+    "standalone_teacher_files": 14,
+    "usb": "Classic scripts for index.html and ensemble.html; source and hash manifest retained",
+    "fresh_tracked_source": "Commit 0432796; no generated bundle or node_modules at start; 130 tracked source files, npm ci --offline then npm run build passed; clean-build.log",
+    "cloud": "Vercel install, tsc --noEmit, esbuild production and deployment completed; cloud-build.log"
+  },
+  "removed": [
+    "web/dist/teacher-workspace.js",
+    "web/dist/teacher-dashboard.js"
+  ],
+  "preserved": [
+    "Server protocol and narrative content/digests",
+    "Session key and pending request JSON/ID",
+    "Raw student writing JSON metadata",
+    "Legacy classes without recovery key",
+    "User server on 4173 and classroom data"
+  ],
+  "limitations": [
+    "No full student React migration yet",
+    "Flow P06 credits blocked; P07 not started",
+    "No efficacy or speed claim",
+    "External model review not performed"
+  ],
+  "source_sha256": {
+    "web/.vercelignore": "c1e95e1c7f0830b4ac902017bed6891edaeb6595cc0a8eceb3d99cafb08e398a",
+    "web/src/contracts/teacher.ts": "bf0dd86a3be1d0948724df844a3c2d9192fdf9c102a091a5411ae6625badc56b",
+    "web/src/services/teacher-store.ts": "5d761235a45244690e87b932b97c1bd394122832c62bdf181dbc14116115c278",
+    "web/src/teacher/Dashboard.tsx": "57f9227e279235fdf720e714fee5171f7fad8fca430a794d59e5ff5002eb9e0a",
+    "web/src/teacher/mount.tsx": "c0eda0999268f1abe499b78588da6659196f7b64c3d9d46880becb09511c368d",
+    "web/tools/build-ui.mjs": "a41095423e8a32f7248c1fd4c7b77f7a75227758db38f4368b24ecc65ada6c52",
+    "web/tools/build-usb.mjs": "5e9d67e110d318e0acea5800145bc3e40fa51f6ea88cb8061082a39317b857ef",
+    "web/tsconfig.json": "80fcadf743fc4126529af56107914ee0c932270447c7a564594d6ada83fb137c",
+    ".gitignore": "bf3c3d5621e871bd4be694c4283ad1eeea560b8a7c5f9b38a7bd4e343b93670d",
+    "web/README.md": "2ac5282dce0360f12f1b34aec8bdda848bcd6ec385a6640f4c6c142cd3ee362d",
+    "web/dist/ensemble-ui.js": "18b3677b027766c1d8a59db2ba9d56219ea23b782a0427c024acde8890474b68",
+    "web/dist/teacher-entry.js": "327356a2f94d4106cb5272116fcdd28d8d206268d6585085f27c9b4996fc862b",
+    "web/dist/teacher-panel.js": "8df45ecd1f17d67989ea4b5a04a10aacb14344077be92605af0ada5c293acec5",
+    "web/package-lock.json": "834842187a6f735cd4a5b00ef1078bbbc221ef31b4434a79256dba9d895b7f9b",
+    "web/package.json": "bb6aa799410353e9e202cb914d2767ac54656f9f4a573bee71c86e20bd3fd7cc",
+    "web/tests/react-teacher-browser.mjs": "ececf3caf87350603ecab71af2c1bf6a5342cb8c945f9a59e17018c050e90bd3",
+    "web/tests/react-teacher-contract.test.js": "61d4dc54a317ddf47de97f22c680a72e12afb1aa24ce45886c8861ccffd9a1d5",
+    "web/tests/sweep-usb.mjs": "57bbdbbe83955eb3b15a508df53c44862a3e11aa39428e5534808f3fcf7a88eb",
+    "web/tests/teacher-panel-browser.mjs": "4ef94679972d7e5347f9e619338aaf8e2f256d8cc81b402d06545c3a80137aa2",
+    "web/tools/build-teacher-dashboard.mjs": "7a7383b89bb33597efce1172b2c94da6da3298e51758cf34c5739c6f3e81546a",
+    "web/vercel.json": "94b879e0af986ffb9b47b016274a5a78d61b28223650161615698b96374520f9"
+  },
+  "code_commit": "04327961bb23e29c48ba890c2f77af23cd2d1c58",
+  "deployment": "deployment.json"
+}

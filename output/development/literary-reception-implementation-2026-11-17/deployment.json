@@ -1,0 +1,20 @@
+{
+  "scope": "Literary reception feature before React migration",
+  "commits": [
+    "022bd74",
+    "984e7ec"
+  ],
+  "student": {
+    "id": "dpl_7kFYQXYzbSuZ3T4nUFZmJsQptpPX",
+    "url": "https://iyagi-sogeuro-ggfvrn97c-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_FDNw2MeoAK93ZotG9XAX5PPQFiqf",
+    "url": "https://iyagi-sogeuro-teacher-78jz68m2r-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready"
+  },
+  "verification": "Vercel CLI inspect only; no deployed URL fetched"
+}

@@ -1,0 +1,9 @@
+
+> build:usb
+> node tools/build-usb.mjs
+
+Built reading-guide.html
+{"mode":"production","outputs":["dist/react/teacher-workspace.js"]}
+USB: /Users/yaco/orca/projects/이야기속으로(가칭)/web/build/usb
+Source: /Users/yaco/orca/projects/이야기속으로(가칭)/web/build/source
+Manifest: /Users/yaco/orca/projects/이야기속으로(가칭)/web/build/manifest.json
