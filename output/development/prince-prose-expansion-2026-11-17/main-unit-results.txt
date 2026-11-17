@@ -1,0 +1,45 @@
+✔ published entry-v1 snapshots cannot silently change under existing notes (1.31025ms)
+✔ palace-draft-v4/rabbit: new start, note, full journey and exact restart archive (19.452625ms)
+✔ palace-draft-v4/rabbit: old and mixed UI records retain their own excerpts and metadata (1.897542ms)
+✔ palace-draft-v4/rabbit: invalid snapshot, work or seat cannot relabel a note (1.355458ms)
+✔ palace-draft-v4/turtle: new start, note, full journey and exact restart archive (4.316792ms)
+✔ palace-draft-v4/turtle: old and mixed UI records retain their own excerpts and metadata (1.373833ms)
+✔ palace-draft-v4/turtle: invalid snapshot, work or seat cannot relabel a note (0.86775ms)
+✔ honggildong-v3/gildong: new start, note, full journey and exact restart archive (6.881833ms)
+✔ honggildong-v3/gildong: old and mixed UI records retain their own excerpts and metadata (0.733875ms)
+✔ honggildong-v3/gildong: invalid snapshot, work or seat cannot relabel a note (0.727667ms)
+✔ honggildong-v3/father: new start, note, full journey and exact restart archive (5.994958ms)
+✔ honggildong-v3/father: old and mixed UI records retain their own excerpts and metadata (0.582ms)
+✔ honggildong-v3/father: invalid snapshot, work or seat cannot relabel a note (0.603916ms)
+✔ happy-prince-v1/prince-statue: new start, note, full journey and exact restart archive (5.183833ms)
+✔ happy-prince-v1/prince-statue: old and mixed UI records retain their own excerpts and metadata (0.584875ms)
+✔ happy-prince-v1/prince-statue: invalid snapshot, work or seat cannot relabel a note (0.612209ms)
+✔ happy-prince-v1/prince-swallow: new start, note, full journey and exact restart archive (5.402583ms)
+✔ happy-prince-v1/prince-swallow: old and mixed UI records retain their own excerpts and metadata (0.56025ms)
+✔ happy-prince-v1/prince-swallow: invalid snapshot, work or seat cannot relabel a note (0.577ms)
+✔ everlasting-shirt-v1/shirt-changnam: new start, note, full journey and exact restart archive (5.596791ms)
+✔ everlasting-shirt-v1/shirt-changnam: old and mixed UI records retain their own excerpts and metadata (0.556292ms)
+✔ everlasting-shirt-v1/shirt-changnam: invalid snapshot, work or seat cannot relabel a note (0.990833ms)
+✔ everlasting-shirt-v1/shirt-teacher: new start, note, full journey and exact restart archive (4.711125ms)
+✔ everlasting-shirt-v1/shirt-teacher: old and mixed UI records retain their own excerpts and metadata (0.548541ms)
+✔ everlasting-shirt-v1/shirt-teacher: invalid snapshot, work or seat cannot relabel a note (0.82875ms)
+✔ emperor-clothes-v1/emperor-minister: new start, note, full journey and exact restart archive (4.114833ms)
+✔ emperor-clothes-v1/emperor-minister: old and mixed UI records retain their own excerpts and metadata (0.556167ms)
+✔ emperor-clothes-v1/emperor-minister: invalid snapshot, work or seat cannot relabel a note (0.80875ms)
+✔ emperor-clothes-v1/emperor-king: new start, note, full journey and exact restart archive (2.980125ms)
+✔ emperor-clothes-v1/emperor-king: old and mixed UI records retain their own excerpts and metadata (0.54175ms)
+✔ emperor-clothes-v1/emperor-king: invalid snapshot, work or seat cannot relabel a note (0.603042ms)
+✔ Prince reading pages retain every manuscript character, in order, without inventing a summary (1.021208ms)
+✔ Prince reading pagination preserves spacing, punctuation and non-BMP text (0.337334ms)
+✔ new Prince attempts pin expanded prose, old progress stays unchanged, restart archives before upgrading (14.649417ms)
+✔ other works do not receive the Prince prose edition (0.760833ms)
+✔ every expanded passage retains all characters through pagination and never changes canonical worlds or choices (2.781583ms)
+✔ resume preview uses the manuscript pinned to the saved attempt (0.685375ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.907083

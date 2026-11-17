@@ -26,12 +26,14 @@
   "rights": "Existing project AI references; new output terms and rights not inferred from generation.",
   "actual_reference_chips": [
     {
-      "url": "https://flow-content.google/image/0509f58e-e324-41cc-a46d-b739f87e3a47?Expires=1794942862&KeyName=labs-flow-prod-cdn-key&Signature=yPAr1LSQ-pRBvZ9oEJOSFhPWHz4",
-      "width": 1248
+      "width": 1248,
+      "origin": "https://flow-content.google",
+      "asset_path": "/image/0509f58e-e324-41cc-a46d-b739f87e3a47"
     },
     {
-      "url": "https://flow-content.google/image/cf61f9b7-7cf6-4ef9-937e-c4e0f65a5350?Expires=1794943095&KeyName=labs-flow-prod-cdn-key&Signature=iE24xfGQ3X6eZJH3-K9VUHW9WKw",
-      "width": 1672
+      "width": 1672,
+      "origin": "https://flow-content.google",
+      "asset_path": "/image/cf61f9b7-7cf6-4ef9-937e-c4e0f65a5350"
     }
   ],
   "submitted_at": "2026-11-17T13:18:50.408Z",

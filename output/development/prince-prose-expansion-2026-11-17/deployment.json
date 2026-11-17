@@ -1,0 +1,9 @@
+{
+  "source_commit": "c199d8ccf7bdb8e1e5cb41dab1f9b1d78bec4b9f",
+  "deployment_id": "dpl_HoHG2VXMXW7GnHqHBViyqeWJursZ",
+  "status": "Ready",
+  "alias": "https://iyagi-sogeuro.vercel.app",
+  "deployment_url": "https://iyagi-sogeuro-erx9ut9ol-yaco9304-1355s-projects.vercel.app",
+  "verification": "vercel inspect",
+  "video_deployed": false
+}
