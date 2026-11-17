@@ -17910,6 +17910,25 @@
         "output/development/landing-tone-2026-11-17/web-color-guide.md",
         "evidence/media/interface-theme-reuse-20261117.json"
       ]
+    },
+    {
+      "id": "UI-TEACHER-MODAL-20261117",
+      "category": "ui_ux_reference",
+      "title": "Native dialog와 실제 교사 모달의 로딩·작은 화면 재현",
+      "publisher": "Modern Web Guidance / 프로젝트 실행 화면",
+      "urls": [
+        "https://github.com/GoogleChrome/modern-web-guidance"
+      ],
+      "accessed_on": "2026-11-17",
+      "read_scope": "CLI dialog 가이드 전문, 기존/수정 로컬 Chromium·WebKit 실행 및 Ego Lite 화면. 배포본 진단용 현재 상태 관찰. Safari 실기기 아님.",
+      "design_use": "native showModal/닫기/초점 복귀 유지, 뷰포트 내 명시 높이와 독립 본문 스크롤, 로딩 상태 및 실제 메뉴 접근성 확인.",
+      "limitations": "사용자 화면의 기기별 정확한 경로는 미확인. 확인된 응답 지연 경로와 CSS cascade 문제를 수정. 새 학습효과 주장 없음.",
+      "application_status": "구현 및 자체 검증",
+      "evidence_paths": [
+        "output/development/teacher-modal-fix-2026-11-17/README.md",
+        "output/development/teacher-modal-fix-2026-11-17/dialog-guide.md",
+        "output/development/teacher-modal-fix-2026-11-17/layout-results.json"
+      ]
     }
   ],
   "archived_catalogs": [

@@ -1,0 +1,6 @@
+{
+  "web/dist/teacher-dashboard.css": "eb5964a54e5f12cf0ca42c6fc800b1f111d37e836c945d62aaf1d9ad5f03cc54",
+  "web/dist/class-teacher.css": "7cd9130c544b434b97789e1521edbaf4af3415e60fb12ce1dc3afa81223df804",
+  "web/dist/teacher-panel.js": "a8fee8e9d6df7f1f28685fe89bec80d2eca70943c19f0cabdb549c4df697f865",
+  "web/src/overlays/TeacherPanel.tsx": "41c38d8d48a829129019b3dc28af2f46a428e76aae5e6990ffdb5f3c54f21eba"
+}

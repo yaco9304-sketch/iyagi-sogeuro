@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: usable body: {"height":157.421875,"body":56,"top":305.28125,"bottom":462.703125,"right":892,"left":132,"width":1024,"viewport":768,"overflow":0}
+    at bounds (file:///private/tmp/iyagi-teacher-fix-20261117/web/tests/teacher-modal-layout-browser.mjs:13:2)
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:472:9)
+    at async file:///private/tmp/iyagi-teacher-fix-20261117/web/tests/teacher-modal-layout-browser.mjs:28:18 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.11.1

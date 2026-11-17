@@ -1,0 +1,14 @@
+{
+  "source_commit": "1f6936ffc15a63a2b85f032926a738c0c9efdabb",
+  "confirmation": "vercel inspect reports Ready and production aliases; no deployed page fetch after deployment",
+  "student": {
+    "id": "dpl_3BU6rK1hSCWNxTwZufMUm36UkkjH",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_7hastUMKjYuj2hi61SDMAxesVqbb",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready"
+  }
+}

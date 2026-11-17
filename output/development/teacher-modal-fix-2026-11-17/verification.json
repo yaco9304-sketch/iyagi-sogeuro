@@ -1,0 +1,29 @@
+{
+  "source_commit": "1f6936ffc15a63a2b85f032926a738c0c9efdabb",
+  "typecheck": "passed",
+  "unit_tests": {
+    "passed": 1055,
+    "failed": 0
+  },
+  "modal_layout": {
+    "passed": 42,
+    "engines": [
+      "Chromium",
+      "Playwright WebKit"
+    ],
+    "read_scale": [
+      1,
+      2
+    ],
+    "delayed_import": true,
+    "actual_safari_or_ipad": false
+  },
+  "teacher_operations": {
+    "passed": 26
+  },
+  "classroom": "five works / four synthetic students per class / navigation and IME passed",
+  "react_overlays": "network failure retry / close during import / reopen passed",
+  "usb_overlays": "offline teacher guidance / no HTTP passed",
+  "baseline": "f6798d3 cold import held: dialog 157.421875 px / workspace 56 px; new test fails",
+  "limitations": "Exact user browser path not independently reproduced. No physical device or learner testing."
+}
