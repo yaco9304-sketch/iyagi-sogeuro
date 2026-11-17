@@ -17948,6 +17948,25 @@
         "output/development/student-information-scene-ui-2026-11-17/verification.json",
         "output/development/student-information-scene-ui-2026-11-17/dialog-guide.md"
       ]
+    },
+    {
+      "id": "UI-PRINCE-PILOT-20261117",
+      "category": "ui_ux_reference",
+      "title": "한 작품에서 검토하는 장면 읽기/행동 고르기와 실제 overflow 검증",
+      "publisher": "Modern Web Guidance / 프로젝트 실행 화면",
+      "urls": [
+        "https://github.com/GoogleChrome/modern-web-guidance"
+      ],
+      "accessed_on": "2026-11-17",
+      "read_scope": "css-layout·form-factor-adaptation CLI 가이드 전문과 사용자 제공 화면, Ego Lite 시안, Chromium/WebKit 실제 로컬 실행.",
+      "design_use": "크기를 줄이거나 내용을 숨겨 스크롤을 가리는 대신 읽기/선택을 나누고 전체 본문과 주요 버튼을 가용 영역에 배치한다.",
+      "limitations": "행복한 왕자 혼자 연결 사건 시범, 다른 네 작품/공동 수업의 새 디자인 아님. 사용자 시각 확인 전 공통 확대 보류.",
+      "application_status": "시범 구현 및 자체 검증; 사용자 시각 확인 대기",
+      "evidence_paths": [
+        "output/development/prince-layout-pilot-2026-11-17/README.md",
+        "output/development/prince-layout-pilot-2026-11-17/browser-results.json",
+        "output/development/prince-layout-pilot-2026-11-17/layout-guides.md"
+      ]
     }
   ],
   "archived_catalogs": [

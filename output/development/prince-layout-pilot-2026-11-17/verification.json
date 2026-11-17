@@ -1,0 +1,10 @@
+{
+  "source_commit": "010aeaa11ff8835e23a7a20a267dc335f5026c59",
+  "scope": "happy-prince-v1 solo only",
+  "browser_cases": 64,
+  "unit_tests": 2,
+  "package_hash_test": 1,
+  "typecheck": "isolated + merged main passed",
+  "broad_five_work_tests": "not rerun; explicit pilot scope",
+  "next_gate": "user visual review before adapting other four works"
+}
