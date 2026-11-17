@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-17",
+  "kind": "existing_asset_reuse",
+  "scope": "Landing-tone shared teacher/settings/legal shell; source asset bytes unchanged. No image/font generated, edited, downloaded or replaced.",
+  "assets": [
+    {
+      "source": "web/dist/assets/fonts/title.woff2",
+      "sha256": "091b0bcf6bc89a3e905b20d25fa701a96bd0d7bc8fd32e4117094e141142e1a2",
+      "usage": [
+        "web/dist/interface-theme.css",
+        "web/build/teacher-dashboard/assets/fonts/title.woff2"
+      ],
+      "source_history": "Existing evidence/media downloads, AI and font records remain authoritative; this record adds a usage/copy relationship, not a new rights determination.",
+      "recorded_copyright": "Copyright 2021 The Gowun Batang Project Authors",
+      "recorded_license": "SIL Open Font License 1.1",
+      "original_license": "web/dist/assets/fonts/OFL.txt",
+      "copied_license": "web/build/teacher-dashboard/assets/fonts/OFL.txt"
+    },
+    {
+      "source": "web/dist/assets/paper/book-paper.svg",
+      "sha256": "52a26a1dcdd95f8d3f666c03ee0ff90a4e4ebed1957486d55bdd54a7d16a7c37",
+      "usage": [
+        "web/dist/interface-theme.css",
+        "web/build/teacher-dashboard/assets/paper/book-paper.svg"
+      ],
+      "source_history": "Existing evidence/media downloads, AI and font records remain authoritative; this record adds a usage/copy relationship, not a new rights determination."
+    },
+    {
+      "source": "web/dist/assets/landing-bg-poster.jpg",
+      "sha256": "14504309907f088571edea3e795a284a1920fcf36784c7b1a73e98618811997a",
+      "usage": [
+        "web/dist/interface-theme.css",
+        "web/build/teacher-dashboard/assets/landing-bg-poster.jpg"
+      ],
+      "source_history": "Existing evidence/media downloads, AI and font records remain authoritative; this record adds a usage/copy relationship, not a new rights determination."
+    }
+  ]
+}

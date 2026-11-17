@@ -1,0 +1,386 @@
+@font-face {
+  font-family: "Story Interface";
+  src: url("assets/fonts/title.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --shell-paper: #fcf9ef;
+  --shell-paper-raised: #fffdf7;
+  --shell-wash: #eee7d7;
+  --shell-ink: #252a26;
+  --shell-muted: #625f52;
+  --shell-accent: #9d4934;
+  --shell-border: #8b806a;
+  --shell-rule: #cfc2a9;
+  --shell-display: "Story Interface", "Batang", serif;
+  --shell-body:
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
+  --shell-texture: url("assets/paper/book-paper.svg");
+  --shell-landscape: url("assets/landing-bg-poster.jpg");
+  --shell-scrim: rgb(37 42 38 / 52%);
+  --shell-shadow: 0 18px 70px #28251b33;
+}
+
+:is(
+  #teacher-dialog,
+  #settings-dialog,
+  #prince-reading-settings,
+  #privacy-dialog,
+  #terms-dialog,
+  #sources-dialog,
+  #tools-dialog
+) {
+  color-scheme: light;
+  color: var(--shell-ink);
+  background-color: var(--shell-paper);
+  background-image: var(--shell-texture);
+  border: 1px solid var(--shell-border);
+  border-radius: 5px;
+  box-shadow: var(--shell-shadow);
+}
+
+:is(
+  #teacher-dialog,
+  #settings-dialog,
+  #prince-reading-settings,
+  #privacy-dialog,
+  #terms-dialog,
+  #sources-dialog,
+  #tools-dialog
+)::backdrop {
+  background: var(--shell-scrim);
+  backdrop-filter: blur(5px);
+}
+
+:is(#privacy-dialog, #terms-dialog, #sources-dialog) {
+  width: min(660px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+}
+
+:is(#privacy-dialog, #terms-dialog, #sources-dialog)[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:is(
+    #settings-dialog,
+    #prince-reading-settings,
+    #privacy-dialog,
+    #terms-dialog,
+    #sources-dialog,
+    #tools-dialog
+  )
+  > .dialog-header,
+#teacher-dialog > .teacher-shell-header {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--shell-rule);
+  background: var(--shell-paper);
+}
+
+:is(
+    #settings-dialog,
+    #prince-reading-settings,
+    #privacy-dialog,
+    #terms-dialog,
+    #sources-dialog,
+    #tools-dialog
+  )
+  > .dialog-header::before,
+#teacher-dialog > .teacher-shell-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(44%, 240px);
+  background: var(--shell-landscape) right 42% / cover;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+:is(
+    #settings-dialog,
+    #prince-reading-settings,
+    #privacy-dialog,
+    #terms-dialog,
+    #sources-dialog,
+    #tools-dialog
+  )
+  > .dialog-header
+  h2,
+#teacher-dialog #teacher-panel-title {
+  margin: 0;
+  color: var(--shell-ink);
+  font: 700 calc(clamp(24px, 2.3vw, 30px) * var(--read-scale, 1)) / 1.4
+    var(--shell-display);
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(
+    #settings-dialog,
+    #prince-reading-settings,
+    #privacy-dialog,
+    #terms-dialog,
+    #sources-dialog,
+    #tools-dialog
+  )
+  .close-button {
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--shell-ink);
+  min-width: 48px;
+  min-height: 48px;
+}
+
+:is(
+    #settings-dialog,
+    #prince-reading-settings,
+    #privacy-dialog,
+    #terms-dialog,
+    #sources-dialog,
+    #tools-dialog
+  )
+  .close-button:hover,
+#teacher-dialog .teacher-return:hover {
+  border-color: var(--shell-border);
+  background: var(--shell-wash);
+}
+
+:is(#privacy-dialog, #terms-dialog, #sources-dialog) > .dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding: 24px 28px 30px;
+  color: var(--shell-ink);
+  font: calc(17px * var(--read-scale, 1)) / 1.85 var(--shell-body);
+}
+
+:is(#privacy-dialog, #terms-dialog, #sources-dialog) :is(h3, summary) {
+  color: var(--shell-ink);
+  font-weight: 650;
+}
+
+:is(#privacy-dialog, #terms-dialog, #sources-dialog) h3 {
+  margin: 26px 0 10px;
+  font-size: 1.08em;
+}
+
+:is(#privacy-dialog, #terms-dialog, #sources-dialog) p:first-child {
+  margin-top: 0;
+}
+:is(#privacy-dialog, #terms-dialog, #sources-dialog) a {
+  color: var(--shell-accent);
+}
+
+:is(#settings-dialog, #prince-reading-settings) .settings-pages,
+#tools-dialog .tools-nav {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--shell-rule);
+  border-radius: 0;
+  background: transparent;
+}
+:is(#settings-dialog, #prince-reading-settings) .settings-pages button,
+#tools-dialog .tools-nav button {
+  flex: 1;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--shell-muted);
+  font: inherit;
+  font-weight: 600;
+}
+:is(#settings-dialog, #prince-reading-settings)
+  .settings-pages
+  [aria-pressed="true"],
+#tools-dialog .tools-nav [aria-pressed="true"] {
+  color: var(--shell-accent);
+  border-bottom-color: var(--shell-accent);
+  background: transparent;
+  box-shadow: none;
+}
+
+body.teacher-dashboard,
+body.story-guide {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  color: var(--shell-ink);
+  background: #e9e3d5;
+  font-family: var(--shell-body);
+}
+
+body.teacher-dashboard::before,
+body.story-guide::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(#f1eadbcc, #f1eadbe6),
+    var(--shell-landscape) center / cover;
+  pointer-events: none;
+}
+
+body.teacher-dashboard > .top {
+  max-width: 1180px;
+  margin: auto;
+  padding: 20px 30px;
+  border: 0;
+  background: transparent;
+}
+
+body.teacher-dashboard > .top a:first-child {
+  color: var(--shell-ink);
+  font-family: var(--shell-display);
+  font-weight: 700;
+  font-size: 1.15em;
+  text-decoration: none;
+}
+
+body.teacher-dashboard > main,
+body.story-guide > main {
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 0 auto 32px;
+  padding: 30px 38px 40px;
+  border: 1px solid var(--shell-border);
+  border-radius: 4px;
+  color: var(--shell-ink);
+  background-color: var(--shell-paper);
+  background-image: var(--shell-texture);
+  box-shadow: 0 12px 40px #28251b1a;
+}
+
+body.story-guide > main {
+  max-width: 54rem;
+  margin-top: 24px;
+}
+body.story-guide :is(h1, h2) {
+  font-family: var(--shell-display);
+  font-weight: 700;
+}
+body.story-guide a {
+  color: var(--shell-accent);
+}
+body.story-guide nav {
+  border-bottom: 1px solid var(--shell-rule);
+  padding-bottom: 14px;
+}
+
+:root[data-contrast="contrast"] {
+  --shell-paper: #fff;
+  --shell-paper-raised: #fff;
+  --shell-wash: #fff;
+  --shell-ink: #111;
+  --shell-muted: #333;
+  --shell-accent: #111;
+  --shell-border: #555;
+  --shell-rule: #555;
+  --shell-texture: none;
+  --shell-landscape: none;
+  --shell-shadow: none;
+}
+
+:root[data-contrast="contrast"] :is(body.teacher-dashboard, body.story-guide) {
+  background: var(--shell-paper);
+}
+
+@media (max-width: 600px) {
+  :is(
+      #settings-dialog,
+      #prince-reading-settings,
+      #privacy-dialog,
+      #terms-dialog,
+      #sources-dialog,
+      #tools-dialog
+    )
+    > .dialog-header,
+  #teacher-dialog > .teacher-shell-header {
+    padding: 16px 20px;
+  }
+  :is(#privacy-dialog, #terms-dialog, #sources-dialog) > .dialog-body {
+    padding: 20px;
+  }
+  body.teacher-dashboard > .top {
+    padding: 12px 20px;
+  }
+  body.teacher-dashboard > main,
+  body.story-guide > main {
+    width: calc(100% - 24px);
+    padding: 24px 20px 30px;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  :root[data-contrast="contrast"] {
+    --shell-paper: Canvas;
+    --shell-paper-raised: Canvas;
+    --shell-wash: Canvas;
+    --shell-ink: CanvasText;
+    --shell-muted: CanvasText;
+    --shell-accent: LinkText;
+    --shell-border: ButtonText;
+    --shell-rule: CanvasText;
+    --shell-texture: none;
+    --shell-landscape: none;
+    --shell-shadow: none;
+  }
+  :root :is(#settings-dialog, #prince-reading-settings) .solid-button,
+  :root #tools-dialog .tools-footer .primary,
+  :root .teacher-dashboard button.primary {
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+  body.teacher-dashboard,
+  body.story-guide {
+    background: Canvas;
+  }
+  body.teacher-dashboard::before,
+  body.story-guide::before {
+    display: none;
+  }
+}
+
+@media print {
+  body.teacher-dashboard,
+  body.story-guide {
+    background: white;
+  }
+  body.teacher-dashboard::before,
+  body.story-guide::before {
+    display: none;
+  }
+  body.teacher-dashboard > main,
+  body.story-guide > main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: white;
+  }
+}

@@ -1,3 +1,4 @@
+@import url("interface-theme.css");
 @font-face {
   font-family: "Story Batang";
   src: url("assets/fonts/title.woff2") format("woff2");

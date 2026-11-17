@@ -1,24 +1,22 @@
-:is(#settings-dialog,#prince-reading-settings) { width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border: 1px solid #c7d0cb; border-radius: 14px; background: #fcfdfb; color: #263c33; overflow: hidden; }
+@import url("interface-theme.css");
+:is(#settings-dialog,#prince-reading-settings) { width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border: 1px solid var(--shell-border); border-radius: 5px; background-color: var(--shell-paper); color: var(--shell-ink); overflow: hidden; }
 :is(#settings-dialog,#prince-reading-settings)[open] { display: flex; flex-direction: column; }
 :is(#settings-dialog,#prince-reading-settings):modal, :is(#settings-dialog,#prince-reading-settings) .dialog-body { overscroll-behavior: contain; }
 :is(#settings-dialog,#prince-reading-settings)::backdrop { overflow: hidden; overscroll-behavior: contain; }
-:is(#settings-dialog,#prince-reading-settings) .dialog-header { flex-shrink: 0; padding: 18px 24px; border-bottom: 1px solid #e1e7e1; }
-:is(#settings-dialog,#prince-reading-settings) .dialog-header h2 { font: 700 calc(22px * var(--read-scale))/1.4 system-ui,sans-serif; letter-spacing: -.03em; }
-:is(#settings-dialog,#prince-reading-settings) .close-button { background: #edf1ec; }
-:is(#settings-dialog,#prince-reading-settings) .dialog-body { min-height: 0; overflow: auto; padding: 20px 24px; scrollbar-gutter: stable; font: calc(16px * var(--read-scale))/1.6 system-ui,sans-serif; }
-:is(#settings-dialog,#prince-reading-settings) .settings-pages { display: flex; flex-wrap: nowrap; gap: 4px; padding: 4px; margin-bottom: 22px; border-radius: 10px; background: #eaf0e9; }
-:is(#settings-dialog,#prince-reading-settings) .settings-pages button { flex: 1; min-height: 44px; margin: 0; padding: 8px; border: 0; border-radius: 7px; background: transparent; color: #53645a; font: inherit; font-weight: 600; }
-:is(#settings-dialog,#prince-reading-settings) .settings-pages [aria-pressed="true"] { color: #204f40; background: #fff; box-shadow: 0 1px 4px #243d2c20; }
+:is(#settings-dialog,#prince-reading-settings) .dialog-header { flex-shrink: 0; padding: 18px 24px; border-bottom: 1px solid var(--shell-rule); }
+:is(#settings-dialog,#prince-reading-settings) .dialog-header h2 { font: 700 calc(28px * var(--read-scale,1))/1.4 var(--shell-display); letter-spacing: -.03em; }
+:is(#settings-dialog,#prince-reading-settings) .close-button { background: transparent; }
+:is(#settings-dialog,#prince-reading-settings) .dialog-body { min-height: 0; overflow: auto; padding: 20px 24px; scrollbar-gutter: stable; font: calc(16px * var(--read-scale,1))/1.6 var(--shell-body); }
 :is(#settings-dialog,#prince-reading-settings) [hidden] { display: none !important; }
 :is(#settings-dialog,#prince-reading-settings) .setting-label { margin: 18px 0 8px; font-size: calc(15px * var(--read-scale)); }
 :is(#settings-dialog,#prince-reading-settings) section > .setting-label:first-child { margin-top: 0; }
-:is(#settings-dialog,#prince-reading-settings) output { font-weight: 700; padding: 3px 9px; border-radius: 6px; background: #eaf0e9; color: #204f40; }
-:is(#settings-dialog,#prince-reading-settings) .reading-preview { margin: 12px 0 20px; padding: 16px; border: 1px solid #d9e1d7; border-radius: 8px; background: #f1f5ed; font-size: calc(20px * var(--read-scale)); line-height: 1.75; }
-:is(#settings-dialog,#prince-reading-settings) select { appearance: none; width: 100%; min-height: 48px; border: 1px solid #9baa9e; border-radius: 7px; padding: 10px 40px 10px 12px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23344c3e' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center; color: #263c33; font: inherit; }
-:is(#settings-dialog,#prince-reading-settings) input[type="range"] { min-height: 44px; margin: 0; accent-color: #27685b; }
-:is(#settings-dialog,#prince-reading-settings) .dialog-footer { flex-shrink: 0; padding: 14px 24px; border-top: 1px solid #e1e7e1; background: #f5f8f2; }
-:is(#settings-dialog,#prince-reading-settings) .dialog-footer .solid-button { border-radius: 7px; }
-:is(#settings-dialog,#prince-reading-settings) :is(button,select,input):focus-visible { outline: 3px solid #a45531; outline-offset: 3px; }
+:is(#settings-dialog,#prince-reading-settings) output { font-weight: 700; padding: 0 6px; border-radius: 2px; background: var(--shell-wash); color: var(--shell-ink); }
+:is(#settings-dialog,#prince-reading-settings) .reading-preview { margin: 12px 0 20px; padding: 16px; border: 0; border-left: 2px solid var(--shell-border); border-radius: 3px; background: var(--shell-paper-raised); font-size: calc(20px * var(--read-scale)); line-height: 1.75; }
+:is(#settings-dialog,#prince-reading-settings) select { appearance: none; width: 100%; min-height: 48px; border: 1px solid var(--shell-border); border-radius: 3px; padding: 10px 40px 10px 12px; background: var(--shell-paper-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23344c3e' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--shell-ink); font: inherit; }
+:is(#settings-dialog,#prince-reading-settings) input[type="range"] { min-height: 44px; margin: 0; accent-color: var(--shell-ink); }
+:is(#settings-dialog,#prince-reading-settings) .dialog-footer { flex-shrink: 0; padding: 14px 24px; border-top: 1px solid var(--shell-rule); background-color: var(--shell-paper); }
+:is(#settings-dialog,#prince-reading-settings) .dialog-footer .solid-button { border-radius: 3px; }
+:is(#settings-dialog,#prince-reading-settings) :is(button,select,input):focus-visible { outline: 3px solid var(--shell-accent); outline-offset: 3px; }
 :is(#settings-dialog,#prince-reading-settings) .save-notice:not(:empty) { padding: 8px 24px; margin: 0; }
 @media(max-width: 400px) { :is(#settings-dialog,#prince-reading-settings) .dialog-header, :is(#settings-dialog,#prince-reading-settings) .dialog-body, :is(#settings-dialog,#prince-reading-settings) .dialog-footer { padding-inline: 16px; } }
 @media(forced-colors: active) { :is(#settings-dialog,#prince-reading-settings) select { appearance: auto; background-image: none; } :is(#settings-dialog,#prince-reading-settings) .settings-pages [aria-pressed="true"] { outline: 2px solid Highlight; } }
@@ -26,17 +24,17 @@
 :is(#settings-dialog,#prince-reading-settings) { padding: 0; }
 :is(#settings-dialog,#prince-reading-settings) .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 :is(#settings-dialog,#prince-reading-settings) .dialog-header h2 { margin: 0; }
-:is(#settings-dialog,#prince-reading-settings) .close-button { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; padding: 12px; border: 0; border-radius: 50%; color: inherit; }
+:is(#settings-dialog,#prince-reading-settings) .close-button { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; padding: 12px; border: 0; border-radius: 3px; color: inherit; }
 :is(#settings-dialog,#prince-reading-settings) .close-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
 :is(#settings-dialog,#prince-reading-settings) .setting-label { display: block; }
 :is(#settings-dialog,#prince-reading-settings) input[type=range] { display: block; width: 100%; }
 :is(#settings-dialog,#prince-reading-settings) .dialog-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 :is(#settings-dialog,#prince-reading-settings) button { font: inherit; cursor: pointer; }
-:is(#settings-dialog,#prince-reading-settings) .solid-button { min-height: 48px; padding: 10px 20px; border: 0; border-radius: 7px; background: #27685b; color: white; }
+:is(#settings-dialog,#prince-reading-settings) .solid-button { min-height: 48px; padding: 10px 20px; border: 0; border-radius: 3px; background: var(--shell-ink); color: white; }
 :is(#settings-dialog,#prince-reading-settings) .text-button { min-height: 48px; border: 0; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
 :is(#settings-dialog,#prince-reading-settings) :disabled { cursor: default; opacity: .55; }
 :is(#settings-dialog,#prince-reading-settings) .small-note { font-size: .875em; line-height: 1.6; }
-:is(#settings-dialog,#prince-reading-settings) h3 { font: 700 1em/1.5 system-ui,sans-serif; }
-:is(#settings-dialog,#prince-reading-settings) a { color: #27685b; }
+:is(#settings-dialog,#prince-reading-settings) h3 { font: 650 1em/1.5 var(--shell-body); }
+:is(#settings-dialog,#prince-reading-settings) a { color: var(--shell-ink); }
 :root[data-contrast=contrast] :is(#settings-dialog,#prince-reading-settings) { background: white; color: #111; }
 :root[data-contrast=contrast] :is(#settings-dialog,#prince-reading-settings) :is(.dialog-footer,.reading-preview) { background: white; color: #111; }

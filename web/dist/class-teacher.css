@@ -1,11 +1,11 @@
 .class-teacher{color:var(--teacher-ink,#253831);min-width:0;text-align:start}
 .teacher-dashboard .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.class-teacher h2,.class-teacher h3{font-family:TeacherReading,serif}
+.class-teacher h2,.class-teacher h3{font-family:var(--shell-display)}
 .class-teacher fieldset{min-width:0;margin:0 0 22px;padding:0;border:0}
 .class-teacher legend{padding:0 0 12px;font-weight:600}
 .class-teacher .work-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
 .class-teacher .work-index-row,.class-teacher .teacher-role-list label{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px;border:1px solid var(--teacher-line,#ced0c2);border-radius:4px;cursor:pointer}
-.class-teacher label:has(input:checked){border-color:var(--teacher-action,#27685b);background:#eaf0e9}
+.class-teacher label:has(input:checked){border-color:var(--teacher-action,#27685b);background:var(--shell-wash)}
 .class-teacher input[type=radio]{width:20px;height:20px;min-height:0;flex:0 0 auto;accent-color:var(--teacher-action,#27685b)}
 .class-teacher .teacher-role-list{display:flex;flex-wrap:wrap;gap:8px}
 .class-teacher .lesson-options h2{margin-bottom:16px}
@@ -14,7 +14,7 @@
 .class-teacher .group-count-controls,.class-teacher .setup-actions,.class-teacher .class-section-links,.class-teacher .class-actions,.class-teacher .group-actions,.class-teacher .class-writing-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:14px}
 .class-teacher #teacher-groups{width:5em;text-align:center}
 .class-teacher button,.class-teacher input,.class-teacher textarea{font:inherit;min-height:48px;max-width:100%;box-sizing:border-box}
-.class-teacher input:not([type=radio]),.class-teacher textarea{border:1px solid #77867a;border-radius:4px;color:inherit;background:#fffdf8;padding:10px}
+.class-teacher input:not([type=radio]),.class-teacher textarea{border:1px solid var(--shell-border);border-radius:4px;color:inherit;background:var(--shell-paper-raised);padding:10px}
 .class-teacher .reclaim-fields{display:grid;gap:12px;max-width:40rem}
 .class-teacher .reclaim-fields button{justify-self:start;margin-top:8px}
 .class-teacher .class-banner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--teacher-line,#ced0c2);padding-bottom:18px;margin-block:16px}
@@ -43,7 +43,7 @@
 .teacher-dashboard .teacher-mode{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .teacher-dashboard .teacher-mode label{display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:48px;border:1px solid var(--teacher-line);border-radius:4px;cursor:pointer}
 .teacher-dashboard .teacher-mode input{width:18px;height:18px;accent-color:var(--teacher-action)}
-.teacher-dashboard .teacher-mode label:has(:checked){border-color:var(--teacher-action);background:#eaf0e9}
+.teacher-dashboard .teacher-mode label:has(:checked){border-color:var(--teacher-action);background:var(--shell-wash)}
 @media(max-width:780px){.class-teacher .class-groups{grid-template-columns:1fr}.class-teacher .work-index{grid-template-columns:1fr 1fr}.class-teacher .class-banner{gap:12px}.class-teacher .class-actions button{flex:1 1 9em}}
 @media(max-width:400px){.class-teacher .work-index{grid-template-columns:1fr}.class-teacher .group-count-controls{gap:6px}.class-teacher .group-count-controls button{padding-inline:12px}}
 
@@ -62,3 +62,6 @@
 
 .teacher-dashboard .teacher-nav{flex-wrap:wrap}
 .teacher-dashboard .teacher-nav a{display:inline-flex;align-items:center;min-height:48px}
+
+.teacher-dashboard .teacher-mode label{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:10px 4px;margin-right:16px}
+.teacher-dashboard .teacher-mode label:has(:checked){border-bottom-color:var(--shell-accent);background:transparent;color:var(--shell-accent)}

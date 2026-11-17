@@ -1,8 +1,9 @@
+@import url("interface-theme.css");
 #tools-dialog {
   width: min(460px, calc(100% - 32px));
   max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px));
   overflow: hidden;
-  background: #fbfaf6;
+  background-color: var(--shell-paper);
 }
 
 #tools-dialog[open] { display: flex; flex-direction: column; }
@@ -24,9 +25,9 @@
   font-family: inherit;
   font-size: calc(14px * var(--read-scale));
   font-weight: 600;
-  color: #62695f;
+  color: var(--shell-muted);
 }
-#tools-dialog .tools-group > details { padding: 0; border-bottom: 1px solid #deded4; }
+#tools-dialog .tools-group > details { padding: 0; border-bottom: 1px solid var(--shell-rule); }
 #tools-dialog .tools-group > details:last-child { border-bottom: 0; }
 #tools-dialog .tools-group > details > summary {
   min-height: 48px;
@@ -37,30 +38,27 @@
   line-height: 1.5;
 }
 #tools-dialog .tools-group > details[open] { padding-bottom: 14px; }
-#tools-dialog .tools-group > details[open] > summary { color: #984329; }
+#tools-dialog .tools-group > details[open] > summary { color: var(--shell-accent); }
 #tools-dialog .tools-group > details > :not(summary) { overflow-wrap: anywhere; }
 #tools-dialog .tools-help ol { margin: 8px 0; padding-left: 1.5em; }
 #tools-dialog .tools-help li + li { margin-top: 8px; }
 #tools-dialog .tools-footer {
   margin: 0;
   padding: 12px 24px 16px;
-  border-top: 1px solid #deded4;
+  border-top: 1px solid var(--shell-rule);
   flex-shrink: 0;
 }
 #tools-dialog .tools-footer button { width: 100%; min-height: 48px; margin: 0; }
-#tools-dialog :is(button, a, summary, textarea):focus-visible { outline: 2px solid #984329; outline-offset: 3px; }
+#tools-dialog :is(button, a, summary, textarea):focus-visible { outline: 2px solid var(--shell-accent); outline-offset: 3px; }
 @media (forced-colors: active) {
   #tools-dialog .tools-group > details[open] > summary { color: LinkText; }
   #tools-dialog :is(button, a, summary, textarea):focus-visible { outline-color: Highlight; }
 }
 
-#tools-dialog .tools-nav { display: flex; gap: 4px; padding: 4px; margin-block-end: 20px; background: #ecefe8; border-radius: 10px; }
-#tools-dialog .tools-nav button { flex: 1; min-block-size: 48px; padding: 8px; border: 0; border-radius: 7px; background: transparent; color: #344a40; font: inherit; font-weight: 600; }
-#tools-dialog .tools-nav [aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px #23362b20; color: #1e4236; }
 #tools-dialog .tools-group { margin-top: 0; }
 #tools-dialog [hidden] { display: none !important; }
 
 #tools-dialog .tools-footer { display: grid; gap: 10px; }
 
 
-#tools-dialog .tools-footer .primary { background: #27685b; color: #fff; }
+#tools-dialog .tools-footer .primary { background: var(--shell-ink); color: #fff; }
