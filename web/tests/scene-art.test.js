@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { episodes, getEpisode } from '../dist/episode-registry.js';
 import { advance, createAttempt, submitAction } from '../dist/story-engine.js';
-import { bookSpread } from '../dist/book-presentation.js';
 import { sceneArtFor } from '../dist/scene-art.js';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
@@ -57,26 +56,6 @@ test('archived editions, unknown works and absent scenes never use a current ill
   for (const episodeId of ['missing', undefined, 'toString', '__proto__']) assert.equal(sceneArtFor(episodeId, { stage: 'scene', actions: [] }), null);
   for (const attempt of [undefined, null, {}, { stage: 'scene' }, { stage: 'response', actions: [] }, { stage: 'scene', actions: Array(4) }]) {
     assert.equal(sceneArtFor('palace-draft-v4', attempt), null);
-  }
-});
-
-test('bookSpread replaces the decorative plate with a hidden, caption-free scene image', () => {
-  const art = sceneArtFor('palace-draft-v4', { stage: 'scene', actions: [] });
-  const html = bookSpread('<p>선택할 장면</p>', 'korean-tale', { art, illustrated: false });
-  assert.match(html, /class="book-spread book-illustrated"/);
-  assert.match(html, /<div class="book-copy"><p>선택할 장면<\/p><\/div>/);
-  assert.match(html, /<figure class="scene-illustration" aria-hidden="true"><img src="assets\/scenes\/S01.webp" width="1168" height="880" alt="" decoding="async"><\/figure>/);
-  assert.doesNotMatch(html, /book-plate|figcaption|<svg/);
-});
-
-test('bookSpread preserves plain, preparation and theme plate fallbacks without art', () => {
-  assert.equal(bookSpread('본문', 'korean-tale', { illustrated: false, art: null }), '<div class="book-spread book-plain"><div class="book-copy">본문</div></div>');
-  for (const key of ['korean-tale', 'world-tale', 'modern-literature']) {
-    const html = bookSpread('본문', key, { preparation: true });
-    assert.match(html, /book-spread book-preparation/);
-    assert.match(html, /class="book-plate" aria-hidden="true"/);
-    assert.match(html, /<svg/);
-    assert.doesNotMatch(html, /scene-illustration|book-illustrated/);
   }
 });
 

@@ -15,16 +15,6 @@ body.in-story::before { content: ''; position: fixed; z-index: -1; inset: 0; bac
 .book-copy .reading-card { border: 0; background: transparent; padding: 0; }
 .book-copy .chapter-eyebrow { color: var(--book-accent); }
 .book-copy .role-detail { min-height: 0; }
-.book-plate { position: relative; order: -1; min-width: 0; height: 76px; margin: -8px 0 18px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--book-ink); overflow: hidden; }
-.plate-heading { font-size: 12px; color: var(--book-muted); }
-.book-plate figcaption { font-family: var(--book-reading-font); font-size: 16px; margin-top: 8px; }
-.book-plate svg { position: absolute; width: auto; height: 100%; right: 0; top: 0; }
-.plate-rule { display: none; }
-.plate-wash, .plate-water { fill: var(--book-wash); stroke: none; }
-.plate-fine { fill: none; stroke: #718478; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.plate-building { fill: var(--book-paper); stroke: var(--book-ink); stroke-width: 1.5; stroke-linejoin: round; }
-.plate-roof, .plate-kelp { fill: var(--book-ink); stroke: var(--book-ink); }
-.plate-leaves { fill: var(--book-wash); stroke: var(--book-ink); stroke-width: 1.4; }
 body.in-story dialog { background-color: var(--book-paper); background-image: var(--book-texture); }
 .in-story .dialog-header h2, .in-story .reading-preview { font-family: var(--book-reading-font); }
 html[data-contrast="contrast"] [data-book-theme] { --book-paper: #fff; --book-texture: none; --book-accent: #24352f; --book-ink: #15251d; --book-muted: #33443a; --border: #657468; }
@@ -36,8 +26,6 @@ html[data-contrast="contrast"] .experience > .book-spread::before { display: non
  .in-story .experience { padding: 10px 18px 80px; }
  .book-spread { padding: 20px 24px 24px; }
  .book-copy .chapter-header { margin-bottom: 14px; }
- .book-plate { height: 56px; margin-block: -4px 12px; padding-top: 4px; }
- .book-plate figcaption { font-size: 14px; margin-top: 4px; }
 }
 @media (max-width: 390px) {
  .in-story .experience { padding-inline: 12px; }

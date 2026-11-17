@@ -26,7 +26,8 @@
     "build:ui": "node tools/build-ui.mjs",
     "typecheck": "tsc --noEmit",
     "prestart": "npm run build",
-    "pretest": "npm run build"
+    "pretest": "npm run build",
+    "check:ownership": "node tools/audit-ui-ownership.mjs"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

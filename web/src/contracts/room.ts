@@ -26,7 +26,7 @@ export function attemptReading(value:unknown){
  return{record:oldAttempt(value,[value],[]),roleId:text(a.role),reading:reading?{id:text(reading.passageId),interpretation:text(reading.interpretation)}:null,
   support:support&&help?{reasonQuestion:display(support.reasonQuestion),thoughtLabel:display(support.thoughtLabel),help:{expression:display(help.expression),reason:display(help.reason)}}:null,
   source:lit?(()=>{const s=object(lit.source);return{title:text(s.title),edition:text(s.edition),license:display(s.license),url:text(s.url)};})():null,
-  passages:lit?array(lit.passages,v=>{const p=object(v);return{id:text(p.id),sceneId:text(p.sceneId),title:display(p.title),reading:display(p.reading),label:display(p.readingLabel||'현대어로 옮김'),location:display(p.location),context:display(p.context),question:display(p.question),readingOnly:p.readingOnly===true,preceding:optional(p.precedingPassageId),interpretations:array(p.interpretations??[],display),examples:array(p.examples??[],display)};}):[],
+  passages:lit?array(lit.passages,v=>{const p=object(v);return{id:text(p.id),sceneId:text(p.sceneId),title:display(p.title),reading:display(p.reading),label:display(p.readingLabel||'현대어로 옮김'),location:display(p.location),context:display(p.context),wordHelp:display(p.wordHelp),question:display(p.question),readingOnly:p.readingOnly===true,preceding:optional(p.precedingPassageId),interpretations:array(p.interpretations??[],display),examples:array(p.examples??[],display)};}):[],
   experienced:history(value),
  };
 }
