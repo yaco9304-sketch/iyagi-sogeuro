@@ -1,0 +1,89 @@
+{
+  "base": "42ba2cd72e8bd91ba90bd0db8fd366e4010a015c",
+  "deleted_files": [
+    {
+      "path": "web/dist/comparison-view.js",
+      "sha256": "ce5aba8de5b04c5289bbf1e18ebe2a5b235ca37b100ceb41063dab813005cdf8",
+      "recover_from_commit": "42ba2cd72e8bd91ba90bd0db8fd366e4010a015c"
+    },
+    {
+      "path": "web/dist/tokki-recap.js",
+      "sha256": "74d43a748337a836feef868557e27adc096ea650347388746fb9f354f7187460",
+      "recover_from_commit": "42ba2cd72e8bd91ba90bd0db8fd366e4010a015c"
+    }
+  ],
+  "removed_exports": [
+    {
+      "path": "web/dist/branch-basis.js",
+      "removed_exports": [
+        "branchBasisMarkup"
+      ],
+      "before_sha256": "bad066b247ad1e1ea45033ec48f6b878d7bac89ccf7d3b2dc100e9cb1234eded"
+    },
+    {
+      "path": "web/dist/comparison-view.js",
+      "removed_exports": [
+        "comparisonView"
+      ],
+      "before_sha256": "ce5aba8de5b04c5289bbf1e18ebe2a5b235ca37b100ceb41063dab813005cdf8"
+    },
+    {
+      "path": "web/dist/experience-records.js",
+      "removed_exports": [
+        "chooseMarkup",
+        "confirmMarkup",
+        "deleteFailedMarkup",
+        "doneMarkup",
+        "saveStatusMarkup"
+      ],
+      "before_sha256": "e43c66f2b612ae7fb385053cdbc70eb4f82cdd02cd9425e31d8e34c09a13af4d"
+    },
+    {
+      "path": "web/dist/first-reading.js",
+      "removed_exports": [
+        "firstReadingMemory",
+        "firstReadingView"
+      ],
+      "before_sha256": "000157959ad0db5f223d3287583b10dc5057762425cae18e69767c0908c7ffb8"
+    },
+    {
+      "path": "web/dist/retry-situation.js",
+      "removed_exports": [
+        "retryContextMarkup",
+        "retryNextMarkup",
+        "retryScopeMarkup"
+      ],
+      "before_sha256": "7bb85a4b203625a22c599907dfd291bb786caa7831d8b329d159f42c1af5a10f"
+    },
+    {
+      "path": "web/dist/role-briefing-view.js",
+      "removed_exports": [
+        "roleBriefingContextMarkup",
+        "roleBriefingFactsMarkup",
+        "roleBriefingMarkup"
+      ],
+      "before_sha256": "cf026dd4ceb835a54a6cc68b04a216db6a45c682b46f15bb0ee7796ee288be4d"
+    },
+    {
+      "path": "web/dist/tokki-recap.js",
+      "removed_exports": [
+        "recapMarkup"
+      ],
+      "before_sha256": "74d43a748337a836feef868557e27adc096ea650347388746fb9f354f7187460"
+    },
+    {
+      "path": "web/dist/work-reading-route.js",
+      "removed_exports": [
+        "readingRoute"
+      ],
+      "before_sha256": "c16f72fee81baf4afbe6d8072ab6ebbdddf744886d9755d26f358c791a4b8c92"
+    }
+  ],
+  "reason": "Source/test consumers migrated to actual JSX/data contracts. Unused string generators deleted; the live static guide formatter moved to its build owner. Manuscripts/media/reference history preserved.",
+  "moved_live_export": {
+    "path": "web/dist/work-reading-route.js",
+    "export": "readingRoute",
+    "destination": "web/tools/build-reading-guide.mjs",
+    "proof": "static-guide-preservation.json"
+  }
+}

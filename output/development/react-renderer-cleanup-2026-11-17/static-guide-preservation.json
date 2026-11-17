@@ -1,0 +1,6 @@
+{
+  "static_reading_guide_sha256": "0c63aea2439e41c9934cfd87e1ea8e8f44b535060070f3fcdce30fdd8876c0eb",
+  "generator_moved_to": "web/tools/build-reading-guide.mjs",
+  "output_identical": true,
+  "reason": "This route formatter is still used by the USB guide builder; move to the build tool instead of deleting a live consumer."
+}

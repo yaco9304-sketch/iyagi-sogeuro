@@ -47,6 +47,8 @@ npm test
 
 `web/experiments/prince-three-nights.js`는 왕자 세 밤 본편과 내부 미리보기가 공유하는 엔진입니다. 본편의 직접 주소는 `prince-three-nights/index.html`이며 전체 기록에서도 이어갈 수 있습니다. 책장에서 새로 시작하는 기본 경로는 연결 사건입니다.
 
+학생·교사 인터랙션 화면의 JSX/strict TypeScript 이관과 옛 HTML 생성기 정리를 마쳤습니다. 이야기·저장·서버 규칙은 기존 JavaScript를 사용합니다. [범위와 자체 검증](output/development/react-renderer-cleanup-2026-11-17/README.md)을 남겼습니다.
+
 UI 전환 범위는 [전환 계획](docs/planning/React-TypeScript-전환실행-2026-11-17.md)을 따릅니다. `cd web` 뒤 `npm run check:ownership`을 실행하면 실제 HTML 진입점의 모듈 연결과 남은 HTML 갱신 코드를 확인할 수 있습니다. 사용처 후보만으로 파일을 자동 삭제하지 않습니다.
 
 미디어별 권리 조건은 [미디어 이력](evidence/media/README.md)을 따릅니다. 이 저장소에 포함되었다는 사실만으로 제3자 자료의 재배포 허락을 뜻하지 않습니다.

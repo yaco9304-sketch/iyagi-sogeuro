@@ -1,0 +1,88 @@
+{
+  "committed": [
+    "README.md",
+    "artifact-manifest.json",
+    "business-preservation.json",
+    "deployment.json",
+    "integration.json",
+    "layout/results.json",
+    "legacy/results.json",
+    "logs/iyagi-renderer-all-tests-final.log",
+    "logs/iyagi-renderer-deploy-student.log",
+    "logs/iyagi-renderer-deploy-teacher.log",
+    "logs/iyagi-renderer-focused.log",
+    "logs/iyagi-renderer-inspect-student.log",
+    "logs/iyagi-renderer-inspect-teacher.log",
+    "logs/iyagi-renderer-manifest-package.log",
+    "logs/iyagi-renderer-package-contracts.log",
+    "logs/iyagi-renderer-prod-build-final.log",
+    "logs/iyagi-renderer-teacher-build.log",
+    "logs/iyagi-renderer-usb-build.log",
+    "method-removal.json",
+    "module-deletions.json",
+    "overlays/evidence.json",
+    "ownership-audit.json",
+    "source-hashes.json",
+    "static-guide-preservation.json",
+    "strict/results.json",
+    "usb-overlays/evidence.json",
+    "usb/evidence.json",
+    "verification.json"
+  ],
+  "local_only": [
+    {
+      "path": "overlays/teacher-panel.png",
+      "bytes": 279019,
+      "sha256": "539db87f6b8a4fcd47af972701ac01a1383d93d522db375ce857e2e265856bc2",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "legacy/father-reflection-boundary.png",
+      "bytes": 375848,
+      "sha256": "b48d5912da3989dd7ccb9afd41965a6d7b254bfc1d134862c5ff986338fd94f6",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "logs/iyagi-renderer-overlays.log",
+      "bytes": 219,
+      "sha256": "272f3c99d32128c002f511b768075f59fa727774808bab7f9bd0c6d16616cde5",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "logs/iyagi-renderer-strict.log",
+      "bytes": 4979,
+      "sha256": "21087f9180e32ee1ed0724c518f26bb5a4a9aa4d551d54c4ab342d96693599b0",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "logs/iyagi-renderer-layout.log",
+      "bytes": 39,
+      "sha256": "846821fc2fcd0c69509075f7e03313cdc3c6057ab9c12e9a02e4840c38ca5478",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "logs/iyagi-renderer-legacy.log",
+      "bytes": 4979,
+      "sha256": "21087f9180e32ee1ed0724c518f26bb5a4a9aa4d551d54c4ab342d96693599b0",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "logs/iyagi-renderer-usb-overlays.log",
+      "bytes": 163,
+      "sha256": "4eb7a1d9abaf6504973d584d4d0ef0c1890eb3c315102dec9e1a26b7beb3505e",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "logs/iyagi-renderer-usb.log",
+      "bytes": 140,
+      "sha256": "dd9bc1a2243c25377a9b3688eebe86d6d4e5e0c2f812364a40a574fbee7ceeb0",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    },
+    {
+      "path": "strict/father-reflection-boundary.png",
+      "bytes": 375848,
+      "sha256": "b48d5912da3989dd7ccb9afd41965a6d7b254bfc1d134862c5ff986338fd94f6",
+      "reason": "Repeated browser logs or screenshots; final JSON selected separately. Existing source/research evidence is preserved."
+    }
+  ]
+}

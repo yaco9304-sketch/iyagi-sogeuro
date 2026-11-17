@@ -16647,8 +16647,8 @@
       "accessed_on": "2026-11-16",
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
-      "limitations": "일부 UI React/strict TypeScript 전환 및 자체 검증. 전체 기존 JS 타입 검사·전체 화면 전환·실기기·학생 연구·성능 개선·외부 검수 완료 아님. Vite는 비교안이며 미채택.",
-      "application_status": "제품의 체험·기록·수업·보조 팝업을 React/strict TS로 이관·자체 검증. 옛 문자열 렌더러 테스트 소비자 정리 진행 중",
+      "limitations": "학생·교사 인터랙션 UI의 JSX/strict TypeScript 이관을 자체 검증했다. 기존 JavaScript 엔진·저장·서버 전체의 TS 전환/타입 검사, 실기기·학생 연구·성능 개선·외부 검수 완료는 아니다. Vite는 비교안이며 미채택.",
+      "application_status": "학생·교사 인터랙션 UI의 React/strict TS 이관과 옛 HTML 테스트 소비자·미사용 UI 정리 반영. 기존 JavaScript 엔진·저장·서버 유지, 자체 검증 완료",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json",
@@ -16945,6 +16945,14 @@
           "validation": "output/development/react-overlays-cleanup-2026-11-17/verification.json",
           "deployment": "output/development/react-overlays-cleanup-2026-11-17/deployment.json",
           "limitations": "옛 문자열 렌더러를 호출하는 테스트 정리는 남음. 전체 JS strict TS 전환 아님."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "29테스트 파일을 실제 JSX/현재 제어기로 옮기고 옛 클래스39메서드·생성16함수·파일2개 제거. 살아 있는 USB 안내 포매터는 빌드로 이관하고 출력 보존. 클래스55메서드와37기존 엔진/서버 자료 바이트 보존.",
+          "code_commit": "77ab8956b6736f0d44c507189c1e44e1b18a493e",
+          "validation": "output/development/react-renderer-cleanup-2026-11-17/verification.json",
+          "deployment": "output/development/react-renderer-cleanup-2026-11-17/deployment.json",
+          "limitations": "기존 JS 엔진/서버는 전환 대상 아님. Chrome 에뮬레이션·자체 검증이며 실기기·학생 효과·성능 개선·외부 검수 아님."
         }
       ]
     },

@@ -1,0 +1,156 @@
+{
+  "baseline": "42ba2cd72e8bd91ba90bd0db8fd366e4010a015c",
+  "unchanged_files": [
+    {
+      "path": "web/server/teacher-recovery.js",
+      "sha256": "097a20a50077814f16ed06b9d07cf4669515637546801dd29e623420971c58d9"
+    },
+    {
+      "path": "web/server/ensemble-flow.js",
+      "sha256": "0e12cb6e89962303602ebd39054f9e741b4c15317a907427743b70a407d102d8"
+    },
+    {
+      "path": "web/server/cloud-store.js",
+      "sha256": "d3b5995a500268e013191b832a298f5c91de8bc73aa5c4f4092bc678d78fc08b"
+    },
+    {
+      "path": "web/server/reading-flow.js",
+      "sha256": "6db0dbfb9b25e396d0b6d0adbb4da923356b5015bec24d0fa81de20ce80f4e9c"
+    },
+    {
+      "path": "web/server/class-roster.js",
+      "sha256": "dfc5ca39b6417d97eb180bd9b68c2d4fa934458eaa4b539732fee30ce56a335d"
+    },
+    {
+      "path": "web/server/room-store.js",
+      "sha256": "c32e65aa51a5cc72fbc18c1e7672595d8b80cdb9183de6cd7193b6fba9ac4335"
+    },
+    {
+      "path": "web/server/friend-host-recovery.js",
+      "sha256": "8f657ae15b88e85590fe5acd05d256f21ca23470f1bc0a5105cddc84f3166202"
+    },
+    {
+      "path": "web/server/class-writing-store.js",
+      "sha256": "b2cae469fa148715758d9ddef729c269b03c7e406f48254f283ccea452865d7b"
+    },
+    {
+      "path": "web/server/dialogue-flow.js",
+      "sha256": "dec10f5fd9ecdd4afa38ad9ae0da27f584f8ea9ce678fa53d3199f5b0b6fe699"
+    },
+    {
+      "path": "web/server/class-reading-writing.js",
+      "sha256": "c5fc48555d546953487eb96f6808556b95e59da4407dbb60c65ffd66ee6d95b5"
+    },
+    {
+      "path": "web/server/classroom-store.js",
+      "sha256": "d9fcc057793e53df22a763b84a64c0687df84e176e8092ccc31e93b02b229b87"
+    },
+    {
+      "path": "web/server/cloud-handler.js",
+      "sha256": "0df860a3f7fafbdc7dbb6fca32b372554ebaf9c977a277b644a72d82943ae6ca"
+    },
+    {
+      "path": "web/server/discussion-store.js",
+      "sha256": "612f35068d031660fd5cf702dc8222e59d4163eeefd4a226f72b7414c175d5ba"
+    },
+    {
+      "path": "web/server.js",
+      "sha256": "3155468548c6a7de9e9995a0794715743e363db3c825d9320d946a07a6b46583"
+    },
+    {
+      "path": "web/dist/character-experience-engine.js",
+      "sha256": "7b4078ee408f94e36307b4d2e2621ad3dbcfbdd96eee86f9c59f8a867f273731"
+    },
+    {
+      "path": "web/dist/tokki-experience-engine.js",
+      "sha256": "7fbb09538dde4f77aa3cf598590a4d8bc6f424b4160891568864470ddd7edb60"
+    },
+    {
+      "path": "web/dist/character-experience-data.js",
+      "sha256": "2019d4e430d755819ed1fc5fcb94884004915355d53afa3ac46f782129bcf996"
+    },
+    {
+      "path": "web/dist/ensemble-engine.js",
+      "sha256": "1f8f0776bc84b07122220cfb5230eff9795f9255969c5dc6afd0c6d5d6e37914"
+    },
+    {
+      "path": "web/dist/ensemble-content.js",
+      "sha256": "adb28f35946091fec55ec9f609ef85433b184ff51124b4bcecc6ca2181c50aef"
+    },
+    {
+      "path": "web/dist/classroom-dialogue.js",
+      "sha256": "3bab6a3b009a3853cb34204414df44175255847b55e4edd10cedb228b8382348"
+    },
+    {
+      "path": "web/dist/episode-registry.js",
+      "sha256": "6cd8a1dd777380f5f437a8d36e07598fa4c255fb58a87e4a8a9377be3e665067"
+    },
+    {
+      "path": "web/dist/work-introduction-data.js",
+      "sha256": "f5f0bb462f609a7bc81e11475c33b71c32de787a9b82fcadb35b14303682a609"
+    },
+    {
+      "path": "web/dist/editorial-copy.js",
+      "sha256": "f3a747a5941978b650a8a1e6f396d9ce2e6d6748f44b544a58b1c58a1044b428"
+    },
+    {
+      "path": "web/dist/asset-credits-data.js",
+      "sha256": "8c208b8dfc94d562760a48e8ba4fe07b45f361863f110a9ff42bb7cf4a16cced"
+    },
+    {
+      "path": "web/dist/music-registry.js",
+      "sha256": "e74d28d4a77f6e010d5034bfdaffd152c1542dc5cad1a5ed36554afb5461fa2f"
+    },
+    {
+      "path": "web/dist/reading-support.js",
+      "sha256": "99ca302a83d705bf867f25de152d6a6c43a62ccde7c1ea5aa0f8d0dcb48ac8fb"
+    },
+    {
+      "path": "web/dist/character-script.js",
+      "sha256": "4e5b8b4577494f385d1135ebf170818e56bc61c99b31b997212a8f07f2aa5cdb"
+    },
+    {
+      "path": "web/experiments/prince-preview-state.js",
+      "sha256": "612261c3608b6d74f440719c3b4d18bc006913cd7619703c04a53ffd95a44dc5"
+    },
+    {
+      "path": "web/experiments/prince-reading-settings.js",
+      "sha256": "62555bb8e02916f25b2628e279e9d87b3c078a089f480fb6b377e3814770f362"
+    },
+    {
+      "path": "web/experiments/prince-reading-evidence.js",
+      "sha256": "d66429d8bcb377f846a3b61ff6ba19ea60ac795b48009b5b8bb3321d07bb0149"
+    },
+    {
+      "path": "web/experiments/prince-entry-reading.js",
+      "sha256": "8e27c5f442e8cadb63ef849b8033773b0b2f03580f5a619efc8b5d5d74e51971"
+    },
+    {
+      "path": "web/experiments/prince-preview.js",
+      "sha256": "81d2328dd29daf3714a464aba77f5b3244bd2039d124342cc07b67a4e9814220"
+    },
+    {
+      "path": "web/experiments/prince-first-request.js",
+      "sha256": "9e9410a3b89f70ccf9024bf4f99b02e8d9b332dd24ad1682e8ed385060ce2daa"
+    },
+    {
+      "path": "web/experiments/prince-preview-content.js",
+      "sha256": "c27dff6d78b63f585e841fc92673690c72a4a9fbca9ba03e922fb73b7b0dbe5b"
+    },
+    {
+      "path": "web/experiments/prince-records.js",
+      "sha256": "dab8aaf15f49819a0206c2be3af3078885283fe5da7c0cb5b4cea925694cbcc6"
+    },
+    {
+      "path": "web/experiments/prince-three-nights.js",
+      "sha256": "88e48573c8e0eadc5f733f4b2b280ac4c8c587df28b711ba9767870292f40e58"
+    },
+    {
+      "path": "web/experiments/prince-replay-comparison.js",
+      "sha256": "2dd796d57ceadcc97c3bb829443cf2c01befa121bfceda32154b784b1e3232e5"
+    }
+  ],
+  "retained_55_method_bodies": "method-removal.json",
+  "preserved_static_guide": "static-guide-preservation.json",
+  "no_migration": "No manuscript, media, source data, API, DB, storage key/schema or edition migration"
+}

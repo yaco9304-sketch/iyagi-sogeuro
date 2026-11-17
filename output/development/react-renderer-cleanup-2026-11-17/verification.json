@@ -1,0 +1,39 @@
+{
+  "code_commit": "77ab8956b6736f0d44c507189c1e44e1b18a493e",
+  "units": {
+    "total": 1055,
+    "passed": 1055,
+    "failed": 0,
+    "skipped": 0,
+    "log": "logs/iyagi-renderer-all-tests-final.log",
+    "note": "Full suite after renderer/export retirement; subsequent inter-method comment cleanup and moving the live guide formatter were additionally checked by package/USB proof."
+  },
+  "final_package_checks": {
+    "passed": 5,
+    "log": "logs/iyagi-renderer-package-contracts.log"
+  },
+  "migrated_test_files": 29,
+  "test_strategy": "Actual JSX via react-dom/server, parsed live view models and actual LegacySceneStore commands. No old HTML injection, copied renderer or JSON-string stand-in. Browser suites separately exercise interaction. Existing suite count1055 retained; no tests removed. SSR uses a fixed wide reading viewport; browser covers viewport changes.",
+  "removed_class_methods": 39,
+  "retained_method_bodies": 55,
+  "retired_export_functions": 16,
+  "moved_live_guide_formatter": 1,
+  "deleted_files": 2,
+  "browsers": {
+    "production_20_roles_10_books": "legacy/results.json",
+    "development_strict_20_roles_10_books": "strict/results.json",
+    "production_layout40": "layout/results.json",
+    "production_overlays_9roles_48layouts": "overlays/evidence.json",
+    "usb_20roles_5guards": "usb/evidence.json",
+    "usb_overlays_9roles_48layouts": "usb-overlays/evidence.json"
+  },
+  "usb_external_http_requests": 0,
+  "ownership": "ownership-audit.json",
+  "business": "business-preservation.json",
+  "static_guide_identical": "static-guide-preservation.json",
+  "limits": [
+    "Chrome emulation; not physical devices",
+    "No student research, performance improvement or external/Claude review claim",
+    "Canonical JavaScript engines/server remain JavaScript; strict TypeScript checks the new UI/contracts"
+  ]
+}

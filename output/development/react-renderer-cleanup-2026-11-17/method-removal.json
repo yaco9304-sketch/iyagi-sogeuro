@@ -1,0 +1,517 @@
+{
+  "baseline": "42ba2cd72e8bd91ba90bd0db8fd366e4010a015c",
+  "removed": [
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "heading",
+      "sha256": "837d0b2759f1e55b2588d354d2a7de4918580357241befb18531f3c1c7974fbd",
+      "bytes": 88
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "sourceText",
+      "sha256": "f9427ce93e66ea5c793dbebc4133bcbb290cdab05fc9159fe15a82cdd5c8d3da",
+      "bytes": 2017
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "sourceTurns",
+      "sha256": "0fbff168711260b10957edf9e8d9bd616a1d1a756d46bc39124cba02976a51b4",
+      "bytes": 393
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "endingControls",
+      "sha256": "193603b586ea47b3c389a7d466dc34f8cd675c18354d3f3e88a1b1e9b6612118",
+      "bytes": 125
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "readingConnection",
+      "sha256": "d0754966dcb3c5d325a1d268fd26d46ce584d178fa81107861ee46d852417863",
+      "bytes": 105
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "spoken",
+      "sha256": "e283ec2617b94a0575547bf484aa657866b517716e704a25a2cdcfee0a9da074",
+      "bytes": 280
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "originNote",
+      "sha256": "dd55c9cca3c7648ca4191d80f0f7b1c39fd79fef9e247e97e010a63915442418",
+      "bytes": 322
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "reaction",
+      "sha256": "8e6edd7d1082b0675dbac33d801db750eac4d7141891e5a7efcb15dcc873fe89",
+      "bytes": 200
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "image",
+      "sha256": "c56f85db78c104731d1acb4d6a69f989547b376ebefbb96958f8aac6df67f24c",
+      "bytes": 705
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "history",
+      "sha256": "d1502db0b64a83a450afe645e48a251c94f9ff2808ad841755efb65ef078217b",
+      "bytes": 327
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "pair",
+      "sha256": "7b052f2ab0c100d85af0fbb5d5884a2f14f344b630008cd1cd8e2c5db173c9ea",
+      "bytes": 1446
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "sources",
+      "sha256": "5f049bc7d4d340f41c9a61500e0b38adf272e3ca7d1e71b46614b9ba11c876e1",
+      "bytes": 2109
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "comparison",
+      "sha256": "c13a65f1bfe282413de869c69e06591ebefd0d357fa7f6f3ce2627b60f722c2b",
+      "bytes": 934
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "finishControl",
+      "sha256": "efe091f3c807aa35b4c8451de70d33d496fc3dd5dd48b0e09211c82b40ff7134",
+      "bytes": 138
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "retryTools",
+      "sha256": "ce18ec6781181cc2f955a3a89edc2eafde906c1ff6cd1a40431c9932082522c9",
+      "bytes": 703
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "readingTopics",
+      "sha256": "70c3d6396338ae5b1436df7e342d3d2584fc6f649f887ab582cb3d5dc9e18e65",
+      "bytes": 693
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "readingSupportTools",
+      "sha256": "9c186c39e7cd7571881a875810aa91325a8e469d15fdcf4e233c7bd28d71e840",
+      "bytes": 2888
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "finishView",
+      "sha256": "c8bbbaf218611df9a9933625d5ab8451e6dcc26d4059252adc584f38293b1860",
+      "bytes": 1401
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "controls",
+      "sha256": "1675aaba56062a36efae498d7149290ad6e5b5e8d52cbd8b0e4e2550c4c6cb37",
+      "bytes": 2047
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "dialogueLine",
+      "sha256": "a068f642fdf0681a61454f581940252c13f196093e0096b32dab6829e17ac66e",
+      "bytes": 993
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "view",
+      "sha256": "6c5883381e7477d07a46ed7d178ff1bb0825cc853bbed23cc45bba431f9d5b58",
+      "bytes": 5291
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "recordAction",
+      "sha256": "9c68ccf6d5b936360528e24e1b25d5e056649091e3ebe3a33dc402550cb3d932",
+      "bytes": 1705
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "recordAction",
+      "sha256": "6e966c63d13150e9abd18d41fdf48c63db2532f19ba9fc2ac45a503d76e01919",
+      "bytes": 1767
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "heading",
+      "sha256": "93ce3899f54cbff76cc1b6079e3f4506bd3afb6e0da681d2effa7ab2388757e9",
+      "bytes": 90
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "history",
+      "sha256": "4a9a12cb33bbb7606531a7aa027beba3f3f79bff8258c38fe8b28427e4f44378",
+      "bytes": 539
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "spoken",
+      "sha256": "a3f2f420f5f8e2840bf7d0288233e6c41371b9e0121a32794677dc034f402925",
+      "bytes": 259
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "originNote",
+      "sha256": "09c092a41ae31c08cf7ff8e6c0b74f8cd2c45a02ea9366dacbd8a002fb64de8a",
+      "bytes": 275
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "meaningChoices",
+      "sha256": "1d14287c8d25061b6f680bf65e87884b8e28da2cdab37eac33bd8d4779067f6b",
+      "bytes": 381
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "composer",
+      "sha256": "185141f80ff0e9dbf3581d44359a8298ec8fd132e5a4a6fa6b7508cdaeed99fd",
+      "bytes": 1016
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "sourceTurns",
+      "sha256": "168f45f3b36bf661ac272cdcf60d2d66dda4a5451952391f9fff54965669fd18",
+      "bytes": 431
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "sourceText",
+      "sha256": "ac5163923fcff198a594a04769d0e72d98825e38a766cd833cddd40358ad0997",
+      "bytes": 923
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "sceneFigure",
+      "sha256": "80ba78f76d04834d861c5c3783f34e730513f8006af701a1e5342e16211ecb50",
+      "bytes": 219
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "stage",
+      "sha256": "7d34c2b16e7965bbb2e42307b39f29f81492795cbea84158cb0e3324ad6f7aa3",
+      "bytes": 580
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "dialogue",
+      "sha256": "70f999464d5443d40a484c0fe2c1e80a90ecc24419b428f613b73046dfcbd8a0",
+      "bytes": 714
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "sources",
+      "sha256": "4cc317d9fa0df8427d5a095d7245a752ef052e9595e28c51c9f0467365367217",
+      "bytes": 1877
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "comparison",
+      "sha256": "d034522858914c05797c185a4acfa90f108bd35b658e1eaf5b4989eb162a8901",
+      "bytes": 538
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "readingSupport",
+      "sha256": "2ec3d2350266d770d791ccf5448ddece36a5aea3e55a5ab681b0eae7d9f6be00",
+      "bytes": 2156
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "retryComparison",
+      "sha256": "805ee3e57053d0538b4703987ea5b1369376028a996240bc537e6ac1c52bfdd3",
+      "bytes": 1671
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "view",
+      "sha256": "0761eada55145706b4dff0c912f3c5789302333dea9e30f32c974fe7daee41df",
+      "bytes": 8971
+    }
+  ],
+  "retained": [
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "constructor",
+      "sha256": "bf7172943f9c1f757a1613f0d3680f247c84ad9a859cc1e37f8db3cad1175de1"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "configure",
+      "sha256": "0156983095b51914309f045feba7257c1e5baeb64b3a0fa96ca72e7271fb6ad0"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "reset",
+      "sha256": "bb650213d389efcfac09634c80c7c817c2124a16857b8ca4394f4e433e4caaf9"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "firstReadingConfig",
+      "sha256": "56dd739f9e9a25bb9774aa16a5c958d835df5b7aec90529b88435d08d8c11e60"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "enter",
+      "sha256": "157c76fcfb5fbaaf31c1363fe79260740ffe7d90d14da84bfd68bd0683e7f9bf"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "restorable",
+      "sha256": "789f4190596ae5eaf90ac44afa7f7fc426f62aa9530d89a990ec5c221a8dd12e"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "restore",
+      "sha256": "b0660549d509089e36f18caa7f9c8589ab1cecbeebc4600489bfc8e0f197b5a9"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "snapshot",
+      "sha256": "2899472dd377831d838e1f599a5773c4247ab40842b1ab8113e6ed5ad5d78b95"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "record",
+      "sha256": "fdc36a1952adb3365a197a23bb574bd74bbb6dfe662949e392686bb1b52b77a7"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "persist",
+      "sha256": "2a3e5a3029cca7581063e2272f57079767ac07f1d9e048acc0e01096e39d143c"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "chainIds",
+      "sha256": "9226e9c15de8f25e5f3e6bdd68520ab5098ab45c7e0b948701e9c15e57f1cb3b"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "downloadCurrent",
+      "sha256": "66587add9a9ae36042d57dd3b63d59de62707bdb436f3d39a98a51a9cc8dca3c"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "passage",
+      "sha256": "900f755ec06eaf0340fd976389bc4296314e5a25d07a64b8e72c3e1d3539c375"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "comparePage",
+      "sha256": "f4b2297cada7b0390842cfc32addc95368f6fb1d9a8d1fa85705e34b26d052b0"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "speechLines",
+      "sha256": "2162f7dbdbdf7730987c7100bc56d811cf09048a0de589a25f431dd112b9d7fe"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "heardItems",
+      "sha256": "9ef717a4aec45f1f0a8ba6487b0d92ac5df3757471ba4218e2f8d1fb67004eb1"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "canCommit",
+      "sha256": "711bf8b882d733ecdc29fd805b07fdaa0f0793ffd4322648b3776e73d76499b4"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "rereadLabel",
+      "sha256": "54007f61e3b7e84d6f2feb001e6d9e8a9e0e6478981c6bd9cb5a1b9001f16dec"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "readingSupportEnabled",
+      "sha256": "cc7e5b411bc7a1004950230f5ac8eb8b440102411138da4c75f14c7e394467c2"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "selectedReadingMark",
+      "sha256": "edd488650eafdaddde018a25da50de751edddd77a898b617e7ba10b04288dcac"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "markSourceLine",
+      "sha256": "f5332a2f436c1d06c0b93ea8f09f0df3d80dc7e447656b3ff31116e86f7aece3"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "reflectionMeaning",
+      "sha256": "9a81cb990f200b1f8c385766a14a06c0edf2475805f2da9b0e0ce1553fb8b171"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "reflectionLegend",
+      "sha256": "f6dd68af3b9e12df34d0d4193d0c5298f5c578589f04519681f261155dc8073c"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "readingQuestion",
+      "sha256": "fd087db3b9d6f24d176f5d42881db80fa739a7c43b28ad7109ba1432a00f58ea"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "commitAction",
+      "sha256": "758d32f2faefbc590f0abf599a2166a45464ca70dab20c38984d6cd0d288374c"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "commitLabel",
+      "sha256": "f8858ef1ae35be32b024a6ea5b744ed597e87a9f28a91895bdd5b8066d54903b"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "selectedChoice",
+      "sha256": "27f69d819fc8f72794fe46d3d1325dc87aa05fa748771018b5568510fe7df586"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "hasOwnDraft",
+      "sha256": "77323e313822bee15851f7ff6d497660fde4d829b0cc81663452b535cca3e6dd"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "chooseMeaning",
+      "sha256": "3b02bb873054c9b07c5c2f77da75b242687d8538d84274583d4cf8ec8fbbca08"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "openComposer",
+      "sha256": "dbfd41e2a089fb2ced15a431d200b1d34c8128184609e7e58cb1641a24d5fff5"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "writeDraft",
+      "sha256": "84de06c4aba2eaaf0d93bc12db997f5da7e1ed19e083f121e5d15959ff6f7181"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "authoredSpeech",
+      "sha256": "705ec26b13673b570f43ff39748283bd785ee5a2b9c2b54cf17f1dce6fa91d17"
+    },
+    {
+      "path": "web/dist/character-experience.js",
+      "method": "draftError",
+      "sha256": "3ded391a7d2d5de19eec9f1a6987a13e991ee09391848fec0b75c09cbd3aa027"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "constructor",
+      "sha256": "3872b9be7a925ee50dde21ef2522ba61674f71578b29bedae65a144552331fa4"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "reset",
+      "sha256": "44d379bc18e63485ea6b031fa95e69175c1690d03a9a1f9e5b9ad37e55751a7d"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "firstReadingConfig",
+      "sha256": "7649fc8f56e44490093fcf9d4fbae6663fe75b90848a1477504d3b39bd8331f6"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "enter",
+      "sha256": "cd6946d50af7e402635f445267b971dfd92398593480e471da04ae1d05aac8b8"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "restorable",
+      "sha256": "a29939649fcb005ad4841636930380391f28a9f459d181e603f0569eae654c13"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "restore",
+      "sha256": "a697138b04bfbd603c733e356f8f27f895d7d1af8f9f887854f32a6103d803d3"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "snapshot",
+      "sha256": "ad94e65b1f1c7ae2b2a3ab669ef05b0ad59cc1dcb801380c82c6dfbca92013de"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "record",
+      "sha256": "ae3968ee874248c4565dd1ca3d13d804277e04fee305094881290d1c4e7a6942"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "persist",
+      "sha256": "e4412d3eab637a2adf3f56179484b3a3886b53447f027cdb9a22697e3b3c90f0"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "chainIds",
+      "sha256": "9226e9c15de8f25e5f3e6bdd68520ab5098ab45c7e0b948701e9c15e57f1cb3b"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "downloadCurrent",
+      "sha256": "66587add9a9ae36042d57dd3b63d59de62707bdb436f3d39a98a51a9cc8dca3c"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "originLabel",
+      "sha256": "6e207e016c554a59bcf39695ba1de5f554e3ccee3bcb2ba8ebc41eb5ed760868"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "draftKey",
+      "sha256": "86124ee2f5f671ec1e81531a8e695cd3ecede6939aa20b407dcb580825cee256"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "hasOwnDraft",
+      "sha256": "280163633a5750dbc790b8d15f68bca16d496e0428825b65cc7e8bd29457a24e"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "chooseMeaning",
+      "sha256": "da9cc26c619e1497610b7ff7c1ffe19374d69685ad6e5df6b6d7fe4ec42f405d"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "draftError",
+      "sha256": "311aba23cd82a83162aad0fe5fef7cf2f16db1b5da53933f84ab30df0e563df0"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "sourceBlocks",
+      "sha256": "da6f26f3d206a8842c9299bb0d5b177a0974965fcf42c30df7579308c3469dca"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "readingMarkFor",
+      "sha256": "80bb9187c6d5cbef37a9c0e74e09a08ba7fe0f56d0b446a7ca3172f846cd6d04"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "selectedReadingMark",
+      "sha256": "fcd531d915d4f1ac6048bb91606375394cf72d6422cac7d5ea24b88af2b4be05"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "markSourceLine",
+      "sha256": "b8db05883360047463af20359ed90020ed8318822826f30bd2e0a482b1d67263"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "reflectionLegend",
+      "sha256": "8668dd4b18dc07a101cf2159879a2995157d70915626332545f03d6012875cee"
+    },
+    {
+      "path": "web/dist/tokki-experience.js",
+      "method": "readingQuestion",
+      "sha256": "ebec498e97507cc53e87ea6861872b9c4aead8e1c2d07d8f89c8e63f7e3faee4"
+    }
+  ],
+  "scope": "Actual method text, excluding trailing inter-method comments; retained55 bodies unchanged."
+}
