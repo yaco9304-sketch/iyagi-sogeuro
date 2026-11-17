@@ -1,0 +1,17 @@
+{
+  "commit": "501c4021adb0744db7503f9ce9dd3e0410a22410",
+  "student": {
+    "id": "dpl_2yddmtfBwWXrb8JKxsxGteqmbDiN",
+    "url": "https://iyagi-sogeuro-1jhqa8lqr-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_5aVdxPbt3ZjnhPzr7tFPH4Y7ieX2",
+    "url": "https://iyagi-sogeuro-teacher-r4dvvwoor-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready"
+  },
+  "verification": "CLI inspect Ready + aliases; production page was not fetched",
+  "source": "Isolated committed web product files and locally built teacher package. Uncommitted phase docs and borrowed node_modules symlink were not uploaded. Main unrelated 28 modified file bytes preserved."
+}

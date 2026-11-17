@@ -1,0 +1,40 @@
+{
+  "deletedFiles": [
+    {
+      "path": "web/dist/work-synopsis.js",
+      "sha256": "f7412cd460b7844280d49d16956f929ebfb719adb4e1543a2cbe75a151788c9d",
+      "recoverFromCommit": "1a907e703de8bb79127cc62c7b43a463afc15197",
+      "reason": "React synopsis replaced the only product consumer"
+    },
+    {
+      "path": "web/dist/theme-preview.html",
+      "sha256": "7d28fcb510962cb747a2cc97f42ae8cb9a0ab6a194a760d70258489fa3bd0957",
+      "recoverFromCommit": "1a907e703de8bb79127cc62c7b43a463afc15197",
+      "reason": "Unlinked paper-theme mockup, with no product/build consumer; actual five-work browser layouts replace the obsolete sample"
+    },
+    {
+      "path": "web/dist/theme-preview.js",
+      "sha256": "f2b89278ad95a4dff8477e7c157169a63b0f1c6f859a79f2775e8e2be45d5a72",
+      "recoverFromCommit": "1a907e703de8bb79127cc62c7b43a463afc15197",
+      "reason": "Unlinked paper-theme mockup, with no product/build consumer; actual five-work browser layouts replace the obsolete sample"
+    },
+    {
+      "path": "web/dist/conversation-stage.js",
+      "sha256": "9bead58b2d6f09bd5ac8eb531e1e6aad2ac7a8522e25e6f7c63e3aad8e404867",
+      "recoverFromCommit": "1a907e703de8bb79127cc62c7b43a463afc15197",
+      "reason": "No product/test/build import remains; JSX LegacyScene owns the conversation stage and input DOM"
+    },
+    {
+      "path": "web/dist/lesson-sequence.js",
+      "sha256": "f458c30f37e96cedea084230516a428a39753b96f4216341e31fa05d414bb4c7",
+      "recoverFromCommit": "1a907e703de8bb79127cc62c7b43a463afc15197",
+      "reason": "Four-lesson teacher UI was explicitly removed; no remaining caller. Research/planning and reading guide evidence remain"
+    }
+  ],
+  "removedCode": [
+    "story-app HTML scene/comparison/finish and delegated DOM rebuilding",
+    "bookSpread/presentationFor decorative SVG generator, after sole development mockup removed",
+    "12 orphan book-plate/plate-* CSS rules, whose only decorative SVG generator was removed"
+  ],
+  "preserved": "Original manuscripts, business engines, media/rights/research/review records and historical versions; unrelated main working files"
+}

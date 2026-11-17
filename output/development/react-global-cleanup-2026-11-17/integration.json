@@ -1,0 +1,36 @@
+{
+  "base": "1a907e703de8bb79127cc62c7b43a463afc15197",
+  "commit": "501c4021adb0744db7503f9ce9dd3e0410a22410",
+  "owned": [
+    "web/dist/book-presentation.css",
+    "web/dist/book-presentation.js",
+    "web/dist/conversation-stage.js",
+    "web/dist/lesson-sequence.js",
+    "web/dist/prince-three-nights/build-manifest.json",
+    "web/dist/story-app.js",
+    "web/dist/theme-preview.html",
+    "web/dist/theme-preview.js",
+    "web/dist/work-synopsis.js",
+    "web/package.json",
+    "web/src/archive/Archive.tsx",
+    "web/src/archive/mount.tsx",
+    "web/src/archive/store.ts",
+    "web/src/archive/synopsis.tsx",
+    "web/src/books/Books.tsx",
+    "web/src/books/Synopsis.tsx",
+    "web/src/contracts/room.ts",
+    "web/tests/react-archive-browser.mjs",
+    "web/tests/react-archive.test.js",
+    "web/tests/scene-art.test.js",
+    "web/tools/audit-ui-ownership.mjs",
+    "web/tools/build-three-nights.mjs",
+    "web/tools/build-ui.mjs",
+    "web/tools/preview-prince.mjs"
+  ],
+  "preservedModifiedFiles": 28,
+  "skippedWorkingWrites": [
+    "web/dist/prince-three-nights/build-manifest.json",
+    "web/src/books/Books.tsx"
+  ],
+  "unchangedBytes": true
+}

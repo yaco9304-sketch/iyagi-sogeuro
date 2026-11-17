@@ -1,0 +1,32 @@
+{
+  "base": "1a907e703de8bb79127cc62c7b43a463afc15197",
+  "commit": "501c4021adb0744db7503f9ce9dd3e0410a22410",
+  "byteIdenticalFiles": {
+    "web/dist/story-engine.js": "2779ec7e98f7551ceef3019668e8dbdcf3ea5a42ab9ceae7109be544b79ec257",
+    "web/dist/episode-registry.js": "6cd8a1dd777380f5f437a8d36e07598fa4c255fb58a87e4a8a9377be3e665067",
+    "web/dist/room-client.js": "35bfdbdb6fd5375e8a271338d096c08e6d3a39cc94c4d53d40fc271081d4f31f",
+    "web/dist/literature.js": "9a3a45b304c2ccda212a063b085c20a14ef62a4aa1e3d3c06eab9f6fb2f275e9",
+    "web/dist/discussion-engine.js": "ab2d0802579543fbb78fb42e90a66ff8e75dfe8fa3d7e1b8c62040a18fde44a8",
+    "web/dist/character-experience.js": "3a985ea1e3beb5884086be149dc8bb74713fef5bc58c50801e4fd53fb57f14bc",
+    "web/dist/tokki-experience.js": "2f62182bbe5ee29cbfd42ea0f365657e999a47afda5fa53fe82e0cd534087f25",
+    "web/dist/experience-records.js": "2448dee51f597aca1f3c3f64ab0844713c20c94a48e959e22b2b25068cf08835",
+    "web/dist/classroom-dialogue.js": "3bab6a3b009a3853cb34204414df44175255847b55e4edd10cedb228b8382348",
+    "web/dist/reading-room.js": "9a780a437d29e5089aa19bf9a9cb6ec0249639e3aacae6f90c9d64f9ab8da0ef",
+    "web/dist/class-reading-writing.js": "3fa79697a68689dbdae53733597236912b8d73739549e733728d398faf0cf90a",
+    "web/api/index.js": "921dd8e2714263e667e3bb11d74125ae6f8cf0b9d1436e8ed4e9fe4893103386",
+    "web/server/class-reading-writing.js": "c5fc48555d546953487eb96f6808556b95e59da4407dbb60c65ffd66ee6d95b5",
+    "web/server/class-roster.js": "dfc5ca39b6417d97eb180bd9b68c2d4fa934458eaa4b539732fee30ce56a335d",
+    "web/server/class-writing-store.js": "b2cae469fa148715758d9ddef729c269b03c7e406f48254f283ccea452865d7b",
+    "web/server/classroom-store.js": "d9fcc057793e53df22a763b84a64c0687df84e176e8092ccc31e93b02b229b87",
+    "web/server/cloud-handler.js": "0df860a3f7fafbdc7dbb6fca32b372554ebaf9c977a277b644a72d82943ae6ca",
+    "web/server/cloud-store.js": "d3b5995a500268e013191b832a298f5c91de8bc73aa5c4f4092bc678d78fc08b",
+    "web/server/dialogue-flow.js": "dec10f5fd9ecdd4afa38ad9ae0da27f584f8ea9ce678fa53d3199f5b0b6fe699",
+    "web/server/discussion-store.js": "612f35068d031660fd5cf702dc8222e59d4163eeefd4a226f72b7414c175d5ba",
+    "web/server/ensemble-flow.js": "0e12cb6e89962303602ebd39054f9e741b4c15317a907427743b70a407d102d8",
+    "web/server/friend-host-recovery.js": "8f657ae15b88e85590fe5acd05d256f21ca23470f1bc0a5105cddc84f3166202",
+    "web/server/reading-flow.js": "6db0dbfb9b25e396d0b6d0adbb4da923356b5015bec24d0fa81de20ce80f4e9c",
+    "web/server/room-store.js": "c32e65aa51a5cc72fbc18c1e7672595d8b80cdb9183de6cd7193b6fba9ac4335",
+    "web/server/teacher-recovery.js": "097a20a50077814f16ed06b9d07cf4669515637546801dd29e623420971c58d9"
+  },
+  "scope": "Canonical engines, owner/storage adapters and API/server files. Bootstrap routing and JSX ownership intentionally changed. No manuscript, edition, API, storage-key, media or DB migration."
+}

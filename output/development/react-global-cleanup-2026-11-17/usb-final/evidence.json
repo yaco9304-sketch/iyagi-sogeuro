@@ -1,0 +1,125 @@
+{
+  "routes": [],
+  "sourceWorks": [
+    {
+      "work": "palace-draft-v4",
+      "reading": {
+        "passageId": "tokki-doubt",
+        "interpretation": ""
+      },
+      "passed": true
+    },
+    {
+      "work": "honggildong-v3",
+      "reading": {
+        "passageId": "honggildong-name",
+        "interpretation": ""
+      },
+      "passed": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "reading": {
+        "passageId": "prince-feet",
+        "interpretation": ""
+      },
+      "passed": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "reading": {
+        "passageId": "shirt-hesitation",
+        "interpretation": ""
+      },
+      "passed": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "reading": {
+        "passageId": "emperor-fear",
+        "interpretation": ""
+      },
+      "passed": true
+    }
+  ],
+  "offlineRequests": [],
+  "offline": true,
+  "checks": [
+    "37 current/archived role routes use original engine and retain unknown metadata",
+    "source/meaning/reason keeps textarea DOM and literal writing",
+    "CDP composition, rotation and Enter do not finish",
+    "8 default/enlarged layouts",
+    "latest quota-failed draft retries without replacing input",
+    "saved record round-trip",
+    "native synopsis and navigation cleanup"
+  ],
+  "layouts": [
+    {
+      "width": 820,
+      "height": 1180,
+      "scale": 100,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 660
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "scale": 100,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 850
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 100,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 850
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 100,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 330
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "scale": 200,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 660
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "scale": 200,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 850
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 200,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 850
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 200,
+      "directBookOwner": true,
+      "sideways": 0,
+      "field": 330
+    }
+  ],
+  "errors": [],
+  "scope": "Chrome local server, touch/viewport/CDP emulation. No physical device, student observation or performance claim.",
+  "passed": true
+}

@@ -1,0 +1,11 @@
+✔ production prince bundle and embedded manuscript match recorded source hashes (18.440291ms)
+✔ browser build source inputs fit the actual Vercel project and upload allowlist (41.746458ms)
+✔ captured prince reading data equals the acquired fixed-edition manuscript (1.478958ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.514

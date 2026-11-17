@@ -1,0 +1,48 @@
+✔ palace-draft-v4/rabbit: archive UI store preserves actual engine progression, editions and extra metadata (4.422041ms)
+✔ palace-draft-v4/turtle: archive UI store preserves actual engine progression, editions and extra metadata (1.256375ms)
+✔ palace-draft-v4/king: archive UI store preserves actual engine progression, editions and extra metadata (1.158917ms)
+✔ palace-draft-v4/minister: archive UI store preserves actual engine progression, editions and extra metadata (1.062875ms)
+✔ honggildong-v3/gildong: archive UI store preserves actual engine progression, editions and extra metadata (1.547583ms)
+✔ honggildong-v3/father: archive UI store preserves actual engine progression, editions and extra metadata (0.951709ms)
+✔ honggildong-v3/mother: archive UI store preserves actual engine progression, editions and extra metadata (0.898667ms)
+✔ honggildong-v3/brother: archive UI store preserves actual engine progression, editions and extra metadata (0.899958ms)
+✔ happy-prince-v1/prince-statue: archive UI store preserves actual engine progression, editions and extra metadata (0.966375ms)
+✔ happy-prince-v1/prince-mother: archive UI store preserves actual engine progression, editions and extra metadata (1.229875ms)
+✔ happy-prince-v1/prince-swallow: archive UI store preserves actual engine progression, editions and extra metadata (0.903292ms)
+✔ happy-prince-v1/prince-mayor: archive UI store preserves actual engine progression, editions and extra metadata (0.899334ms)
+✔ everlasting-shirt-v1/shirt-changnam: archive UI store preserves actual engine progression, editions and extra metadata (0.859833ms)
+✔ everlasting-shirt-v1/shirt-friend: archive UI store preserves actual engine progression, editions and extra metadata (0.844709ms)
+✔ everlasting-shirt-v1/shirt-teacher: archive UI store preserves actual engine progression, editions and extra metadata (1.084292ms)
+✔ everlasting-shirt-v1/shirt-mother: archive UI store preserves actual engine progression, editions and extra metadata (1.08725ms)
+✔ emperor-clothes-v1/emperor-minister: archive UI store preserves actual engine progression, editions and extra metadata (0.85675ms)
+✔ emperor-clothes-v1/emperor-king: archive UI store preserves actual engine progression, editions and extra metadata (0.849583ms)
+✔ emperor-clothes-v1/emperor-child: archive UI store preserves actual engine progression, editions and extra metadata (0.845917ms)
+✔ emperor-clothes-v1/emperor-parent: archive UI store preserves actual engine progression, editions and extra metadata (0.8975ms)
+✔ palace-draft-v1/rabbit: archive UI store preserves actual engine progression, editions and extra metadata (0.722125ms)
+✔ palace-draft-v1/turtle: archive UI store preserves actual engine progression, editions and extra metadata (0.421084ms)
+✔ palace-draft-v1/king: archive UI store preserves actual engine progression, editions and extra metadata (0.429333ms)
+✔ palace-draft-v2/rabbit: archive UI store preserves actual engine progression, editions and extra metadata (0.606375ms)
+✔ palace-draft-v2/turtle: archive UI store preserves actual engine progression, editions and extra metadata (0.580458ms)
+✔ palace-draft-v2/king: archive UI store preserves actual engine progression, editions and extra metadata (0.568833ms)
+✔ palace-draft-v3/rabbit: archive UI store preserves actual engine progression, editions and extra metadata (0.79325ms)
+✔ palace-draft-v3/turtle: archive UI store preserves actual engine progression, editions and extra metadata (0.783458ms)
+✔ palace-draft-v3/king: archive UI store preserves actual engine progression, editions and extra metadata (0.999166ms)
+✔ palace-draft-v3/minister: archive UI store preserves actual engine progression, editions and extra metadata (0.823875ms)
+✔ honggildong-v1/gildong: archive UI store preserves actual engine progression, editions and extra metadata (0.587416ms)
+✔ honggildong-v1/father: archive UI store preserves actual engine progression, editions and extra metadata (0.552875ms)
+✔ honggildong-v1/mother: archive UI store preserves actual engine progression, editions and extra metadata (0.565959ms)
+✔ honggildong-v2/gildong: archive UI store preserves actual engine progression, editions and extra metadata (0.805333ms)
+✔ honggildong-v2/father: archive UI store preserves actual engine progression, editions and extra metadata (0.993042ms)
+✔ honggildong-v2/mother: archive UI store preserves actual engine progression, editions and extra metadata (0.862ms)
+✔ honggildong-v2/brother: archive UI store preserves actual engine progression, editions and extra metadata (0.850208ms)
+✔ preview assigns every choice to the user, and an old action cannot skip the response (0.400208ms)
+✔ source binding, reading-only handling, latest failed draft and retry preserve the original metadata (1.3545ms)
+✔ saved thought initializes its original page, unrelated refreshes keep the selection and focus object (0.906959ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.292834

@@ -1,0 +1,557 @@
+{
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 3456,
+      "sha256": "706942ea30b85f41a074e3c63880585110f6322d3938fd1d96f64eca938f3b49",
+      "status": "commit"
+    },
+    {
+      "path": "browser/failure.json",
+      "bytes": 6991,
+      "sha256": "99d4b3a752fdbdcd6e4ef7147754c96a09d691e8bac50ee28abb951abec5297a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser/failure.png",
+      "bytes": 432086,
+      "sha256": "b4dca024eb7bf38d1203ee8b74d43870e535dc2a0dc70258fdd22f8c48347b0f",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final/failure.json",
+      "bytes": 6251,
+      "sha256": "e13ea7009e5f269f322640eadff84188a100234aeb5b6ff646f7dff3e1a0044f",
+      "status": "commit"
+    },
+    {
+      "path": "browser-final/failure.png",
+      "bytes": 244793,
+      "sha256": "343152d5d97f26b906f228154ae63d9b0eccb60630de9a2cfd265c5474d68101",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "build.log",
+      "bytes": 1011,
+      "sha256": "101d82421a10e1167200e7c75a4e0ea2186cc5e2f4e722d5ad4125aa032fe191",
+      "status": "commit"
+    },
+    {
+      "path": "business-preservation.json",
+      "bytes": 2937,
+      "sha256": "097856a12385904078e8e4669720e158a425e4cb6768613f912c461f0db0d2cf",
+      "status": "commit"
+    },
+    {
+      "path": "contracts.log",
+      "bytes": 396,
+      "sha256": "950c5ec4473be2c7a27cddbcd688e48f59135fba96ec0f52c566b9c41cb70824",
+      "status": "commit"
+    },
+    {
+      "path": "deletions.json",
+      "bytes": 2131,
+      "sha256": "cc0725be4f8204fdd5341046b62b970e439d8bfde5070d222ad2b07edf3951ab",
+      "status": "commit"
+    },
+    {
+      "path": "deployment.json",
+      "bytes": 805,
+      "sha256": "f43579356f37e59d656cdfedf174896bffed49b4b89e1be16e1f447f37b9ac58",
+      "status": "commit"
+    },
+    {
+      "path": "dialog-guide.md",
+      "bytes": 12425,
+      "sha256": "da5f9b9e62816335a81ec973dd3bdceb4e650de9527816d64916c806f9837f54",
+      "status": "commit"
+    },
+    {
+      "path": "entry-regression/class-recovery.png",
+      "bytes": 110998,
+      "sha256": "0f4fece4160ae0bb20eabf6e76b465f39472c5af4aa05df89dd715330a5f0543",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry-regression/connected-class-join.png",
+      "bytes": 93764,
+      "sha256": "07512e44ec3bf853cc7ad152ee42bb198280c207883b6a57098b36ec93fc278c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry-regression/friend-join.png",
+      "bytes": 100649,
+      "sha256": "9af7237a6d824c842bdffb5c4b1dbc61f152eec0366102886123d63fea2664e5",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry-regression/old-class-join.png",
+      "bytes": 94069,
+      "sha256": "5aba3a81fa8d355a4b65ca819a56f50e4d4826da470a22269ea8ba695f2d2789",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry-regression/results.json",
+      "bytes": 7903,
+      "sha256": "0f9cc740d06a502a3a53573e740c96c0c17d606df309dd72d81234f0c16a7b2e",
+      "status": "commit"
+    },
+    {
+      "path": "entry.log",
+      "bytes": 5165,
+      "sha256": "84378e8eb8de89b7a9599bcf0646439d3ee2ca3f665590852742c0685198fd43",
+      "status": "commit"
+    },
+    {
+      "path": "input/archive-finish.png",
+      "bytes": 239833,
+      "sha256": "3b589c2dcf81aa14ed6187703ba96e8919951eaa66d07e01fc9389e87c26663c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "input/failure.json",
+      "bytes": 1967,
+      "sha256": "22a17de1a787817543efd05c2088c9cdc025d8bb49be2195f4f3d3cacf1e4c72",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "input/failure.png",
+      "bytes": 1003213,
+      "sha256": "17e59e41620faebd317d5a00e90d1b1b44ff52ba060c32395f52e5e124856da3",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "input-final/archive-finish.png",
+      "bytes": 239833,
+      "sha256": "3b589c2dcf81aa14ed6187703ba96e8919951eaa66d07e01fc9389e87c26663c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "input-final/evidence.json",
+      "bytes": 1526,
+      "sha256": "4aca1a0e371ffb8d3b8ba07dbff91bdc2b2e63f235e5a3f295a7290d09513cf1",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "integration.json",
+      "bytes": 1162,
+      "sha256": "69d986eff3163297eccd92d45aba006b8fa3f6d645c29454e19b79c8d6c2b32c",
+      "status": "commit"
+    },
+    {
+      "path": "layout-production-final/archive-finish.png",
+      "bytes": 245798,
+      "sha256": "8b338b28cca0214701f26dac67f6bd2851ee7c21d6961ef5c51fd393288c46d2",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "layout-production-final/evidence.json",
+      "bytes": 2761,
+      "sha256": "036ae99097f191fccfd4fc8e7fd84a2644c9b454b3d558948b1a9beadd9431d7",
+      "status": "commit"
+    },
+    {
+      "path": "layout-production-final/tablet-writing.png",
+      "bytes": 541005,
+      "sha256": "4f6cae70b1affe9976a99ad4290fdf2f159a97127996674a3d21148b398c408a",
+      "status": "commit"
+    },
+    {
+      "path": "layout-production.log",
+      "bytes": 76,
+      "sha256": "c832f3d062b6abbfd0b6b7d0a7e6a4e20ff517f49ec3f5961cd5f539a454acc3",
+      "status": "commit"
+    },
+    {
+      "path": "legacy-regression/father-reflection-boundary.png",
+      "bytes": 375848,
+      "sha256": "b48d5912da3989dd7ccb9afd41965a6d7b254bfc1d134862c5ff986338fd94f6",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "legacy-regression/results.json",
+      "bytes": 6837,
+      "sha256": "55450cfb9047a0aa99f472cda8476a99bbc802e01f131326304066e76087a3d5",
+      "status": "commit"
+    },
+    {
+      "path": "legacy.log",
+      "bytes": 4979,
+      "sha256": "21087f9180e32ee1ed0724c518f26bb5a4a9aa4d551d54c4ab342d96693599b0",
+      "status": "commit"
+    },
+    {
+      "path": "ownership-audit.json",
+      "bytes": 1190,
+      "sha256": "88ed444e9ac206c8c1d03a8eb58e24544b509c849efba7d1d20caba9167b6c07",
+      "status": "commit"
+    },
+    {
+      "path": "records-regression/emperor-minister-two-records.png",
+      "bytes": 466919,
+      "sha256": "2896d44ff981be5ed7327bbbdcbc3e585dc44ec1fcd4ea8a9e12a74de00954ff",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/emperor-minister.txt",
+      "bytes": 3643,
+      "sha256": "94e796f6ca96a22a4c65fb3a82c5c53869a7c11688c5fb5e7e6bd2eb4e221e89",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/gildong-two-records.png",
+      "bytes": 467714,
+      "sha256": "3386f1ff458d187fe61c411cd18ed3aea00214c0962f2e5997d9381fa656ca01",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/gildong.txt",
+      "bytes": 4918,
+      "sha256": "f5aedca08f1242676ad1a7b2c32ac7b50d0f2dc59978551f922943f4cb91a191",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/prince-statue-two-records.png",
+      "bytes": 499184,
+      "sha256": "45796ea3d16bb23d085bfe2538d8968072bd71d66c314e6c847b6ad4966e4a10",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/prince-statue.txt",
+      "bytes": 4689,
+      "sha256": "5a5bc6178f2ec4a8018abb67e1ed8add6f84b3558a7f60b3de16e9e21fd32d94",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/rabbit-two-records.png",
+      "bytes": 487032,
+      "sha256": "e1ed0e5dc7724b3a39c9fa69a395035657b8c66babcff8a293819f7fd381abda",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/rabbit.txt",
+      "bytes": 4557,
+      "sha256": "8bdffb66b5ac647612ed32591aa46ede1a56a370de057ea7b3abd1f2294809dc",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/results.json",
+      "bytes": 9839,
+      "sha256": "cf2dd2a4867edf595b494f93dcacb3a86a88ec578df3a37bdd7f00000c5f9d2f",
+      "status": "commit"
+    },
+    {
+      "path": "records-regression/shirt-changnam-two-records.png",
+      "bytes": 334543,
+      "sha256": "869f7e80ea59cc2260897634967e3a11ec0e7ce5f94c661716e586f87155e2b4",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/shirt-changnam.txt",
+      "bytes": 3231,
+      "sha256": "2e209033738d496561ef0c4b46790f798d65de61aca6f4fa5353f4b4e14a6e48",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records.log",
+      "bytes": 52,
+      "sha256": "1b611a0f5badc4b1e93ff8d1e1c1fa4bb09acd496d2d79eb009a837727a93306",
+      "status": "commit"
+    },
+    {
+      "path": "release/archive-finish.png",
+      "bytes": 239833,
+      "sha256": "3b589c2dcf81aa14ed6187703ba96e8919951eaa66d07e01fc9389e87c26663c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "release/evidence.json",
+      "bytes": 5706,
+      "sha256": "0649a8d76d77ac201e6115a47df621d74cd67fcc7025a12a2a704d792f78c07c",
+      "status": "commit"
+    },
+    {
+      "path": "release.log",
+      "bytes": 77,
+      "sha256": "0fb474ed36fdfa2be8db2422cb223e59ef70e31371b6f23c800f2c8eeab3cc8d",
+      "status": "commit"
+    },
+    {
+      "path": "source-hashes.json",
+      "bytes": 5233,
+      "sha256": "3931c1b48cc1b35964b4fb0b16afc3a3b384c34c9ec6ebd367b402b24383222d",
+      "status": "commit"
+    },
+    {
+      "path": "store.log",
+      "bytes": 5103,
+      "sha256": "bb3d3bb964c7f3ae0faf8c38692ae5acc56f83dee7f9a2efc1202c25c1418e06",
+      "status": "commit"
+    },
+    {
+      "path": "strict/archive-finish.png",
+      "bytes": 239833,
+      "sha256": "3b589c2dcf81aa14ed6187703ba96e8919951eaa66d07e01fc9389e87c26663c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "strict/evidence.json",
+      "bytes": 6592,
+      "sha256": "2e6fbdf0dd7db3a8ddde6326a34b7978ce6e193601c19c2dfe610e0044b710eb",
+      "status": "commit"
+    },
+    {
+      "path": "strict-layout-final/archive-finish.png",
+      "bytes": 245798,
+      "sha256": "8b338b28cca0214701f26dac67f6bd2851ee7c21d6961ef5c51fd393288c46d2",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "strict-layout-final/evidence.json",
+      "bytes": 2656,
+      "sha256": "f6b27ac78b2a9077f630b023801b0c94b24300852d122ffcd399ed9210ed7ad1",
+      "status": "commit"
+    },
+    {
+      "path": "strict-layout.log",
+      "bytes": 76,
+      "sha256": "c832f3d062b6abbfd0b6b7d0a7e6a4e20ff517f49ec3f5961cd5f539a454acc3",
+      "status": "commit"
+    },
+    {
+      "path": "strict.log",
+      "bytes": 77,
+      "sha256": "0fb474ed36fdfa2be8db2422cb223e59ef70e31371b6f23c800f2c8eeab3cc8d",
+      "status": "commit"
+    },
+    {
+      "path": "student-deploy.log",
+      "bytes": 1352,
+      "sha256": "254a38a17538ca365c20e52e743b90d22a056c1fe2773796b18686fb1b367d96",
+      "status": "commit"
+    },
+    {
+      "path": "student-inspect.log",
+      "bytes": 708,
+      "sha256": "39c25f946ee042a799e81fe581c5dee5d82f6238e0a8bd274c2daf97acefb992",
+      "status": "commit"
+    },
+    {
+      "path": "teacher-deploy.log",
+      "bytes": 1302,
+      "sha256": "35f3eb8790a19f87424d695678b79e53583e439ce4a3c9bde0249eaa830df504",
+      "status": "commit"
+    },
+    {
+      "path": "teacher-inspect.log",
+      "bytes": 711,
+      "sha256": "8c72f60e57f98ab2a480907e272544c5a96fd1b7b953f207284a82d828b01db8",
+      "status": "commit"
+    },
+    {
+      "path": "teacher-regression/before-1024.png",
+      "bytes": 292273,
+      "sha256": "a0913092a0de8c7b00f030ab86e67118a33385fcc6adcb77645d7e60ec5a4f4b",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-1366.png",
+      "bytes": 435426,
+      "sha256": "2a26e85011729e8cd70344855ba5ac9e1228a846a12a6a6ce7983e4a4a15550f",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-320.png",
+      "bytes": 44209,
+      "sha256": "36a6aef7b05e9b9bd3f01d1ff309c0e5f6be5f4160d431cc7d5baa91ea675a4a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-390.png",
+      "bytes": 116001,
+      "sha256": "48b0c4349312560b8aaa76590493e69255d2b3202b543f6b17b2963a01a50a17",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-768.png",
+      "bytes": 315178,
+      "sha256": "b524bb6f6ba2ba59d6f920a278840cb2f9cf29a3769d92dcbbec507a3ecd3b93",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-846.png",
+      "bytes": 622175,
+      "sha256": "5ae9986a7980f1a230227fcda643c4615cdc007618ce3aae3260a678b2681cee",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-1024.png",
+      "bytes": 248522,
+      "sha256": "1c94377289388e6e0ef00459157657396fd25fd9eeb12b40a562277968dc9c28",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-1366.png",
+      "bytes": 397532,
+      "sha256": "c097726a84fbb4c8cb713ca91b50ceb6bf8db09fdb3bee41a5eb8bf269e232ee",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-320.png",
+      "bytes": 48546,
+      "sha256": "e11d0afbc6c15b48104238d892485ebe9e312cb9d31d2738107bcb080e0a6889",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-390.png",
+      "bytes": 85332,
+      "sha256": "aa4b5461bd30b8d3e8db160cff119154a27a3a66ae5adb9e02ccbe51468d80d2",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-768.png",
+      "bytes": 263353,
+      "sha256": "391d1f423afc6153a60aa96d7a37f919294f28d15485633a28950e8fedde7490",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-846.png",
+      "bytes": 570726,
+      "sha256": "646207d45d77d6dc936412e91c7f4706126bb10a17a6c9d78499b72c462df853",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-1024.png",
+      "bytes": 279021,
+      "sha256": "7dfbeb3e3ee9887b01ae1ac677cc94096456531afc6db8923fea67cc6ea593eb",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-1366.png",
+      "bytes": 421928,
+      "sha256": "20f1d9acc6c1bda86d944a296e3c2e9febe0f259205e4109b07212751cbde048",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-320.png",
+      "bytes": 42804,
+      "sha256": "0ea67a67809fb528fbf95c3cd5e1160b2f1aa3dc3ad6aebecf951bceeee1378a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-390.png",
+      "bytes": 106649,
+      "sha256": "a0f3452bf645750b63ad8646a4597e415fb4c3f584f9d5baf1cd6162ad262c3f",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-768.png",
+      "bytes": 298299,
+      "sha256": "e146bea850866d6cf7a5f4472ecfd4c8c0f2b7fb3293612f8f8a00ea244b297e",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-846.png",
+      "bytes": 604961,
+      "sha256": "235c9193faf904778aa3a3d9fb3272dd1ed34c9b97edab1a4306e4910e0ec86a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-1024.png",
+      "bytes": 234906,
+      "sha256": "85437d9adac225ffdf539aa6453a892738c01d04e583120cdf360dd5a2ce6b27",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-1366.png",
+      "bytes": 78068,
+      "sha256": "fe697938524da99378362dd3a4de9d42c5b0259430ff7033f75b93b9e948f437",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-320.png",
+      "bytes": 115882,
+      "sha256": "c088dc588ffdaf6df54b927fcef328780eabd3e13e198d54ac152683bca1d24e",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-390.png",
+      "bytes": 199187,
+      "sha256": "8c0da1273c4ddbb8a2f899897eb2dbae2c7ce61b0b8562dec5c01604f0928fe2",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-768.png",
+      "bytes": 277637,
+      "sha256": "f1fc0c829257a446c43e41dd3b263afbbeb6a90be988e7ed48311f5c3bb58336",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/results.json",
+      "bytes": 4923,
+      "sha256": "417e3dc69e4144132c6e3f90ed9a6f0a0fdb11bcaa53d589e810e475d707ace5",
+      "status": "commit"
+    },
+    {
+      "path": "teacher.log",
+      "bytes": 28,
+      "sha256": "9eb43c1eac4ed85e2d0f4e60b80a874448b8ea0b2a67fcc5faeb6f852b5c9bb2",
+      "status": "commit"
+    },
+    {
+      "path": "units.log",
+      "bytes": 120869,
+      "sha256": "a286a091bfe1a47f740867c9db05276932cb836ea84ed564b04f0c48f4f80750",
+      "status": "commit"
+    },
+    {
+      "path": "usb/archive-finish.png",
+      "bytes": 239837,
+      "sha256": "3b71cde4d1d3ac4a008c66b7731e56b5d188ce7803636c3220032f8d5fb213e9",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "usb/evidence.json",
+      "bytes": 2411,
+      "sha256": "ebc4cf44b71afcf39c4197f4d0b99d4c77bf94393c6f28cb71f388eb020d7914",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "usb-final/archive-finish.png",
+      "bytes": 245798,
+      "sha256": "8b338b28cca0214701f26dac67f6bd2851ee7c21d6961ef5c51fd393288c46d2",
+      "status": "commit"
+    },
+    {
+      "path": "usb-final/evidence.json",
+      "bytes": 2655,
+      "sha256": "4b1a0d025da4950987661052a5b06c277bbc48adb979fced241f176e3d94a088",
+      "status": "commit"
+    },
+    {
+      "path": "usb-regression/evidence.json",
+      "bytes": 4129,
+      "sha256": "e5bea64b01e58697c61300cb5a447cfb8b840392d6ac23bcfd2331ba1eec6cbd",
+      "status": "commit"
+    },
+    {
+      "path": "usb-regression.log",
+      "bytes": 140,
+      "sha256": "dd9bc1a2243c25377a9b3688eebe86d6d4e5e0c2f812364a40a574fbee7ceeb0",
+      "status": "commit"
+    },
+    {
+      "path": "usb.log",
+      "bytes": 76,
+      "sha256": "c832f3d062b6abbfd0b6b7d0a7e6a4e20ff517f49ec3f5961cd5f539a454acc3",
+      "status": "commit"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 1822,
+      "sha256": "6f3de93e008b1d1574938dc3f2b60bbca9d4f7f4840ebc9f84b2a41a0f45c154",
+      "status": "commit"
+    }
+  ],
+  "note": "QA captures only. No program media added/replaced. Previous manuscript/media/research/review records preserved."
+}

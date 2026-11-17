@@ -1,0 +1,36 @@
+{
+  "commit": "501c4021adb0744db7503f9ce9dd3e0410a22410",
+  "selfVerification": true,
+  "unitSuite": {
+    "tests": 1050,
+    "pass": 1050,
+    "fail": 0,
+    "log": "units.log",
+    "newStoreTests": 40,
+    "oldHtmlGeneratorTestsRemoved": 2,
+    "removedTestScope": "Only bookSpread string snapshots; actual JSX routes/layouts and existing real WebP/scene mapping tests remain."
+  },
+  "typecheck": "Final npm run build: tsc --noEmit + esbuild passed",
+  "canonicalProtectedFiles": 25,
+  "browser": {
+    "currentAndArchivedRoles": 37,
+    "productionJourney": "release/evidence.json",
+    "strictJourney": "strict/evidence.json",
+    "strictSourceWorks": 5,
+    "finalStrictLayout": "strict-layout-final/evidence.json",
+    "finalProductionLayout": "layout-production-final/evidence.json",
+    "layouts": 8,
+    "layoutDefinition": "4 sizes x 100%/200%; direct .experience > .book-spread and high contrast white paper/outline verified",
+    "writing": "Same textarea during meaning/reason, original round-trip, rotation and latest failed draft retry; CDP composition Enter does not finish",
+    "usb": "usb-final/evidence.json",
+    "usbSourceWorks": 5,
+    "usbHTTPRequests": 0,
+    "legacyRegression": "legacy-regression/results.json",
+    "entryRegression": "entry-regression/results.json",
+    "recordsRegression": "records-regression/results.json",
+    "teacherRegression": "teacher-regression/results.json",
+    "allRoleUsb": "usb-regression/evidence.json"
+  },
+  "ownershipAudit": "ownership-audit.json",
+  "limits": "Headless Chrome and viewport/touch/CDP emulation; no physical devices/student study/external review/performance claim. Initial scene paths were checked before a final fragment-only layout fix; the final layout/5-work/IME/storage/synopsis suite was repeated on production, StrictMode and USB."
+}

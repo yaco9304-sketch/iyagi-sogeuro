@@ -1,0 +1,291 @@
+{
+  "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=finish]')\u001b[22m\n",
+  "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=finish]')\u001b[22m\n\n    at /private/tmp/iyagi-global-react-20261117/web/tests/react-archive-browser.mjs:25:728",
+  "proof": {
+    "routes": [
+      {
+        "work": "palace-draft-v4",
+        "role": "rabbit",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "turtle",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "king",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "minister",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "gildong",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "father",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "mother",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "brother",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "happy-prince-v1",
+        "role": "prince-statue",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "happy-prince-v1",
+        "role": "prince-mother",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "happy-prince-v1",
+        "role": "prince-swallow",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "happy-prince-v1",
+        "role": "prince-mayor",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "everlasting-shirt-v1",
+        "role": "shirt-changnam",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "everlasting-shirt-v1",
+        "role": "shirt-friend",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "everlasting-shirt-v1",
+        "role": "shirt-teacher",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "everlasting-shirt-v1",
+        "role": "shirt-mother",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "emperor-clothes-v1",
+        "role": "emperor-minister",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "emperor-clothes-v1",
+        "role": "emperor-king",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "emperor-clothes-v1",
+        "role": "emperor-child",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "emperor-clothes-v1",
+        "role": "emperor-parent",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v1",
+        "role": "rabbit",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v1",
+        "role": "turtle",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v1",
+        "role": "king",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v2",
+        "role": "rabbit",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v2",
+        "role": "turtle",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v2",
+        "role": "king",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v3",
+        "role": "rabbit",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v3",
+        "role": "turtle",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v3",
+        "role": "king",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "palace-draft-v3",
+        "role": "minister",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v1",
+        "role": "gildong",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v1",
+        "role": "father",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v1",
+        "role": "mother",
+        "scenes": 3,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v2",
+        "role": "gildong",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v2",
+        "role": "father",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v2",
+        "role": "mother",
+        "scenes": 4,
+        "passed": true
+      },
+      {
+        "work": "honggildong-v2",
+        "role": "brother",
+        "scenes": 4,
+        "passed": true
+      }
+    ],
+    "checks": [],
+    "layouts": [
+      {
+        "width": 820,
+        "height": 1180,
+        "scale": 100,
+        "sideways": 0,
+        "field": 660
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "scale": 100,
+        "sideways": 0,
+        "field": 1020
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "scale": 100,
+        "sideways": 0,
+        "field": 1160
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "scale": 100,
+        "sideways": 0,
+        "field": 330
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "scale": 200,
+        "sideways": 0,
+        "field": 660
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "scale": 200,
+        "sideways": 0,
+        "field": 1020
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "scale": 200,
+        "sideways": 0,
+        "field": 1160
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "scale": 200,
+        "sideways": 0,
+        "field": 330
+      }
+    ],
+    "errors": [],
+    "scope": "Chrome local server, touch/viewport/CDP emulation. No physical device, student observation or performance claim."
+  }
+}
