@@ -1,3 +1,4 @@
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 // Regression checks for the N4b review findings P1-1 and P2-2. They test only what a teacher or student can observe.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -49,7 +50,7 @@ test('tokki compare names the different path wherever the shown moment is the ot
   let helpRoutes = 0;
   for (const path of routes(d)) {
     ui.attempt = replayDialogue(path, undefined, d); ui.topic = 0; ui.sourcePage = 0;
-    const moment = characterMoment(d.work, ui.attempt, shared), markup = ui.comparison();
+    const moment = characterMoment(d.work, ui.attempt, shared), markup = renderClassDialogue(ui, 'comparison');
     assert.ok(moment, 'every route has a moment in the shared passage');
     assert.ok(markup.includes('(앞뒤 줄거리 요약)') && markup.includes('현대어 옮김'));
     assert.ok(markup.includes(moment.response.replace(/[“”"]/g, '').slice(0, 8)) || markup.includes(moment.gist), 'the moment beside the original is the one experienced');

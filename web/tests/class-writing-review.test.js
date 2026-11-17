@@ -1,3 +1,5 @@
+import {createClassDialogueStore} from '../src/services/class-dialogue-store.ts';
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 // Phase B review (2026-11-07, actual Claude Opus 5.5): the collection boundary of new teacher classes.
 // Server: malformed input, authority, source anchors, limits, duplicates and lost replies, revision history,
 // teacher token retirement, delete after close, retention and restart, peer privacy.
@@ -194,14 +196,14 @@ test('client: a lost reply leaves a pending copy; reload resends it once under t
   assert.equal(server.revision, 1, 'the server did commit');
   assert.deepEqual(server.speeches.map(v => v.text), ['확정한_내_대사']);
   assert(!JSON.stringify(server).includes('아직_안보낸_초안') && !JSON.stringify(server).includes('모르는_대목'), 'drafts and unknown topics stay on the device');
-  assert.match(a.dialogue.finishControl(), /data-dialogue="done-unsent"/, 'the student can finish without sending');
+  assert.match(renderClassDialogue(a.dialogue, 'finish'), /data-dialogue="done-unsent"/, 'the student can finish without sending');
   // Reload: a new page on the same storage resends the same request once by itself.
   const b = device(f, 0, a.storage); b.sync();
-  b.dialogue.writingTools(); await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
+  const mounted=createClassDialogueStore(b.dialogue);renderClassDialogue(b.dialogue, 'writing'); await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
   assert.equal(b.room.posts, 1, 'one resend');
   assert.equal(JSON.parse(b.storage.getItem(classWritingPendingKey))[b.dialogue.recordId], undefined, 'pending cleared once the server answered');
   assert.equal(getTeacherWriting(f.store, f.code, f.teacher.token).records[0].revision, 1, 'no second revision');
-  assert.match(b.dialogue.writingTools(), /1회 제출/);
+  assert.match(renderClassDialogue(b.dialogue, 'writing'), /1회 제출/);
   // Offline: the failure is said as such and the pending copy stays for later.
   b.dialogue.responses = { [passages[0]]: '고친_감상' }; b.room.offline = true;
   assert.equal(await b.dialogue.submitWriting(), false); assert.match(b.dialogue.writingStatus, /보내지 못했어요/);
@@ -211,7 +213,7 @@ test('client: a lost reply leaves a pending copy; reload resends it once under t
   b.dialogue.keepPending(b.dialogue.recordId, { code: 'x', round: 1, body: { requestId: 'r' } });
   assert(b.dialogue.forget(b.dialogue.recordId));
   assert.equal(JSON.parse(b.storage.getItem(classWritingPendingKey))[b.dialogue.recordId], undefined);
-  assert(JSON.parse(b.storage.getItem(classroomRecordKey)).records.length === 0);
+  assert(JSON.parse(b.storage.getItem(classroomRecordKey)).records.length === 0);mounted.dispose();
 });
 
 test('client: a recovered device merges the server lines it does not know and says what the server holds', async () => {
@@ -226,7 +228,7 @@ test('client: a recovered device merges the server lines it does not know and sa
   assert.deepEqual(r.reflections.map(v => v.text).sort(), ['새_기기_감상', '학생0_감상']);
   // Closed class: the record copy says the server keeps what was sent.
   f.command('close'); fresh.sync(); fresh.dialogue.persist();
-  const html = fresh.dialogue.view();
+  const html = renderClassDialogue(fresh.dialogue, 'view');
   assert.match(html, /선생님께 이미 제출한 글은 서버에 남아요/);
 });
 

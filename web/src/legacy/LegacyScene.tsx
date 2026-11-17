@@ -11,7 +11,7 @@ import { editorialText } from '../../dist/editorial-copy.js';
 import { object, text } from '../contracts/common.js';
 
 type Conversation = Extract<LegacySceneState['screen'], { kind: 'conversation' }>;
-function FrameContent({ frame }: { frame: Frame | undefined }) {
+export function FrameContent({ frame }: { frame: Frame | undefined }) {
   if (!frame) return null;
   if (frame.kind === 'introduction') return <div className="conversation-introduction">{frame.paragraphs.map((text, i) => <p key={i}>{text}</p>)}</div>;
   if (frame.kind === 'narration') return <p className={frame.transition ? "character-transition palace-observation" : "palace-observation"}>{frame.label ? <span className="palace-line-label">{frame.label}</span> : null}{frame.text}</p>;

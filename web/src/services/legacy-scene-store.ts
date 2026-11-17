@@ -22,7 +22,7 @@ export function supportsLegacyScene(owner: unknown): owner is LegacyOwner {
   return (owner instanceof TokkiExperience || owner instanceof CharacterExperience && Boolean(owner.work)) && ['cover', 'first-reading', 'opening', 'play', 'ending', 'original', 'finish', 'done'].includes(owner.page);
 }
 const narration = (value: string, label = ''): Extract<Frame, { kind: 'narration' }> => ({ kind: 'narration', text: value, label, transition: false });
-function characterScene(owner: CharacterExperience) {
+export function characterScene(owner: CharacterExperience) {
   const work = object(editorialData(owner.work)), state = object(owner.attempt.state), node = object(object(work.nodes)[text(state.node)]);
   const ending = characterResult(owner.work, owner.attempt) ?? (retryExchangeRead(owner.attempt) ? { title: work.hasActions ? '바꾼 행동 뒤의 상황' : '바꾼 말에 돌아온 답', text: work.hasActions ? '같은 갈림길에서 앞서 한 말·행동과 비교해 보아요.' : '이 한 번의 대화를 앞선 말과 비교해 보아요.' } : null);
   const history = array(state.history, heard), previous = history.at(-1), opening = owner.page === 'opening', frames: Frame[] = [];

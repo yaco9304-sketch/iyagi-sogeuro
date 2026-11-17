@@ -1,3 +1,4 @@
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 // D1/D2 (2026-11-07): a class comparison that opens on a later page of a passage the student has not read
 // through shows that passage's context once and offers "처음부터 읽기"; after reading it through, the old
 // "다시 읽기" returns and the page-1 rule (context leads only the first page) holds again.
@@ -28,14 +29,14 @@ test('class comparisons that open mid-passage show the context once and name a f
   for (const d of midPage) {
     const ui = new ClassroomDialogue({ snapshot: null }); ui.configure(d.work);
     ui.page = 'finish'; ui.topic = 0; ui.sourcePage = d.work.readings[0].comparePage;
-    const p = ui.passage(0), unread = ui.comparison();
-    assert(unread.includes('palace-source-context') && unread.includes(p.context), `${d.role}: context with a mid-page comparison`);
+    const p = ui.passage(0), unread = renderClassDialogue(ui, 'comparison');
+    assert(unread.includes('palace-source-lead') && unread.includes(p.context), `${d.role}: context with a mid-page comparison`);
     assert.equal(unread.split(p.context).length - 1, 1, `${d.role}: context once`);
     assert(unread.includes(`${d.work.flexibleMeaning ? '이 대목' : '장면 앞뒤'} 처음부터 읽기`), d.role);
     assert(unread.includes(`${ui.sourcePage + 1} / ${p.pages.length}쪽`), 'the compared page itself is unchanged');
     ui.readThrough.add(p.id);
-    const read = ui.comparison();
-    assert(!read.includes('palace-source-context'), `${d.role}: read through, no repeat`);
+    const read = renderClassDialogue(ui, 'comparison');
+    assert(!read.includes('palace-source-lead'), `${d.role}: read through, no repeat`);
     assert(read.includes('다시 읽기') && !read.includes('처음부터 읽기'));
   }
 });

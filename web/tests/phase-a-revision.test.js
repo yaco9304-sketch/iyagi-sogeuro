@@ -1,3 +1,5 @@
+import {createClassDialogueStore} from '../src/services/class-dialogue-store.ts';
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 // Phase A (2026-11-07): a delete is reported only after storage no longer holds the record,
 // a teacher takes a class back with a separate key, and closing a tab is not offered as deleting.
 import test from 'node:test';
@@ -123,31 +125,31 @@ test('R1/R3 classroom: closed screen offers export and a confirmed delete; failu
   d.dialogue.responses = { a: '수업에서 쓴 내 생각' }; d.dialogue.persist();
   const id = d.dialogue.recordId; assert(d.dialogue.store.get(id));
   f.command('close'); d.sync();
-  let html = d.dialogue.view();
+  const dialogueUI=createClassDialogueStore(d.dialogue);let html = renderClassDialogue(d.dialogue, 'view');
   assert.match(html, /data-dialogue-closed="incomplete"/); assert.match(html, /창을 닫아도 이 기록은 지워지지 않아요/);
   assert.match(html, /data-record-action="download-text"/); assert.match(html, /data-record-action="delete-ask"/);
   assert.doesNotMatch(html, /탭을 닫거나/);
-  d.dialogue.recordAction('delete-ask', noop, fakeContainer);
-  assert.match(d.dialogue.view(), /이번 수업 기록을 이 기기에서 지울까요/);
+  dialogueUI.askDelete();
+  assert.match(renderClassDialogue(d.dialogue, 'view'), /이번 수업 기록을 이 기기에서 지울까요/);
   d.storage.failKeys.add(classroomRecordKey);
-  d.dialogue.recordAction('delete-confirm', noop, fakeContainer);
-  html = d.dialogue.view();
+  dialogueUI.delete();
+  html = renderClassDialogue(d.dialogue, 'view');
   assert.match(html, /data-record-delete-failed/); assert.doesNotMatch(html, /data-record-deleted/);
   assert(JSON.parse(d.storage.getItem(classroomRecordKey)).records.some(r => r.id === id));
   assert(!JSON.parse(d.storage.getItem(classroomForgottenKey) || '[]').includes(id), 'forgotten list rolled back with the failed delete');
   assert(new ClassroomDialogue(d.room, d.storage).store.get(id), 'a reload still lists it');
   // The forgotten list itself cannot be written: nothing is deleted and that is said.
   d.storage.failKeys = new Set([classroomForgottenKey]);
-  d.dialogue.recordAction('delete-confirm', noop, fakeContainer);
-  assert.match(d.dialogue.view(), /data-record-delete-failed/); assert(d.dialogue.store.get(id));
+  dialogueUI.delete();
+  assert.match(renderClassDialogue(d.dialogue, 'view'), /data-record-delete-failed/); assert(d.dialogue.store.get(id));
   d.storage.failKeys.clear();
-  d.dialogue.recordAction('delete-confirm', noop, fakeContainer);
-  assert.match(d.dialogue.view(), /data-record-deleted/);
+  dialogueUI.delete();
+  assert.match(renderClassDialogue(d.dialogue, 'view'), /data-record-deleted/);
   for (let n = 0; n < 3; n++) d.sync();
   assert.equal(JSON.parse(d.storage.getItem(classroomRecordKey)).records.length, 0);
-  assert.doesNotMatch(d.dialogue.view(), /수업에서 쓴 내 생각/);
+  assert.doesNotMatch(renderClassDialogue(d.dialogue, 'view'), /수업에서 쓴 내 생각/);
   const reloaded = device(f, 0, d.storage); reloaded.sync(); assert.equal(reloaded.dialogue.store.get(id), null);
-  assert.match(reloaded.dialogue.view(), /data-dialogue-closed="none"/);
+  assert.match(renderClassDialogue(reloaded.dialogue, 'view'), /data-dialogue-closed="none"/);dialogueUI.dispose();
 });
 
 test('R3 teacher text no longer offers closing a tab as deleting', () => {

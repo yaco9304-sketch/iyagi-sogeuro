@@ -9,6 +9,6 @@ export function soloFixture(episode,role,text='혼자 생각한 까닭'){
  }
  const store=new ExperienceRecords(null),ui=role==='rabbit'?new TokkiExperience(store):new CharacterExperience(store);
  if(role!=='rabbit')ui.configure(episode,role);
- ui.page='first-reading';ui.firstReading.note=text;const record=ui.record('active');
+ if(ui.firstReading){ui.page='first-reading';ui.firstReading.note=text;}else{ui.page='finish';ui.responses[ui.passage().id]=text;}const record=ui.record('active');
  return {key:experienceStorageKey,value:JSON.stringify({version:1,records:[record],active:{}})};
 }

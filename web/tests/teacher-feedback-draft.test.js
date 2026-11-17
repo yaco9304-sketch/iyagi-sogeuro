@@ -52,3 +52,20 @@ test('lost response retries retain the original target even after another submis
   assert.deepEqual(f.requests[1], f.requests[0]);
   assert.match(f.ui.form(f.record), /수정 중인 의견/);
 });
+
+test('a pending opinion stays focusable, announces busy, and ignores repeat submissions', async t => {
+  const f = fixture(t); f.write('읽은 말에 대한 질문');
+  let release;
+  f.ui.request = (_url, body) => {
+    f.requests.push(structuredClone(body));
+    return new Promise(resolve => { release = () => resolve({ acceptedRevision: 1, feedback: { revision: 1, writingRevision: 1, text: body.text } }); });
+  };
+  const sending = f.ui.send(f.key), markup = f.ui.form(f.record);
+  assert.match(markup, /aria-disabled="true"/);
+  assert.match(markup, /보내는 중/);
+  assert(!/<button[^>]*\sdisabled(?:[\s=>])/.test(markup), 'busy must not remove the native button from keyboard focus');
+  await f.ui.send(f.key); assert.equal(f.requests.length, 1);
+  release(); await sending;
+  assert.match(f.ui.form(f.record), /aria-disabled="false"/);
+  assert.match(f.ui.form(f.record), /학생에게 보냈습니다/);
+});

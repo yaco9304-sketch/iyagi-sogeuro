@@ -63,7 +63,7 @@ export async function checkTeacherFeedback({teacher, student, peer, store, code,
   const review=form.locator('[data-feedback-review]');
   assert(await review.evaluate(el=>document.activeElement===el),'blocked send focuses the review action');
   for(const size of [{width:1024,height:768},{width:1366,height:768},{width:390,height:844}]) {
-    await teacher.setViewportSize(size); await review.scrollIntoViewIfNeeded();
+    await teacher.setViewportSize(size); await review.evaluate(el=>el.scrollIntoView({block:'nearest'}));
     assert(await teacher.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert((await review.boundingBox()).height>=48);
     await teacher.screenshot({path:`${out}/${role}-feedback-review-${size.width}.png`});

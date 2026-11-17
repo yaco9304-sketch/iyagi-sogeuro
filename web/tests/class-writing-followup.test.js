@@ -1,3 +1,4 @@
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 // Phase B follow-up (2026-11-07, actual Claude Opus 5.5).
 // 1. An empty reflection box on a new device never clears what the server holds; a box the student emptied does,
 //    with a notice first and the earlier text kept in the submission history.
@@ -56,8 +57,8 @@ test('a new device with an empty box keeps the server reflection, shows it, and 
   // The student empties one box on purpose: a notice first, then the clear, with the earlier words kept.
   b.dialogue.touched.add(passages[0]); b.dialogue.responses[passages[0]] = '';
   b.dialogue.room.snapshot = { ...b.dialogue.room.snapshot, stage: 'branch' };
-  assert.match(b.dialogue.writingTools(), /data-writing-cleared/);
-  assert.match(b.dialogue.writingTools(), /달밤에 나눈 말/);
+  assert.match(renderClassDialogue(b.dialogue, 'writing'), /data-writing-cleared/);
+  assert.match(renderClassDialogue(b.dialogue, 'writing'), /달밤에 나눈 말/);
   b.dialogue.persist();
   // Reload before sending: the decision and the empty box survive; the server text is not poured back in.
   const c = device(f, 0, b.storage); await c.dialogue.loadWriting();

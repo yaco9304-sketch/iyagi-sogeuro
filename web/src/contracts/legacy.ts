@@ -11,6 +11,6 @@ export function choice(value: unknown) { const c = object(value); return { id: t
 export type Choice = ReturnType<typeof choice>;
 export function heard(value: unknown) {
   const h = object(value), origin = h.origin == null ? null : object(h.origin);
-  return { speech: text(h.speech), response: text(h.response), speaker: text(h.speaker), action: h.kind === 'action', authored: h.authored === true, gist: text(h.gist ?? ''), transition: text(h.transition ?? ''), meaningDriven: h.meaningDriven === true, origin: origin ? { kind: text(origin.kind), note: text(origin.note ?? ''), scene: text(origin.scene ?? origin.location ?? '') } : null };
+  return { unknown: h.source === 'unknown', speech: text(h.speech), response: text(h.response), speaker: text(h.speaker), action: h.kind === 'action', authored: h.authored === true, gist: text(h.gist ?? ''), transition: text(h.transition ?? ''), meaningDriven: h.meaningDriven === true, origin: origin ? { kind: text(origin.kind), note: text(origin.note ?? ''), scene: text(origin.scene ?? origin.location ?? '') } : null };
 }
 export function presentation(value: unknown) { if (value == null) return null; const p = object(value); return p.position === 'outside' ? text(p.src) : null; }

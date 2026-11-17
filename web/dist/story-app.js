@@ -13,6 +13,7 @@ import { openSynopsis } from './work-synopsis.js';
 import { mountBookWorkspace } from './react/book-workspace.js';
 import { mountRecordWorkspace, recordsRoute, mountActivityTools } from './react/record-workspace.js';
 import { mountRoomWorkspace, supportsRoom } from './react/room-workspace.js';
+import { mountClassDialogue } from './react/class-dialogue.js';
 import { mountLegacyScene, supportsLegacyScene } from './react/legacy-scene.js';
 import { TokkiExperience } from './tokki-experience.js';
 import { sharedExperienceRecords, downloadRecordText, statusText, safeLocalStorage } from './experience-records.js';
@@ -56,6 +57,7 @@ let bookWorkspace = null;
 let legacyScene = null;
 let recordWorkspace = null;
 let roomWorkspace = null;
+let dialogueWorkspace = null;
 let activityTools = null;
 let bookBackAt = -Infinity;
 
@@ -92,6 +94,14 @@ function renderEntry() {
   if (!entryWorkspace) { utilityNav.remove(); notice.remove(); container.replaceChildren(); entryWorkspace = mountEntryWorkspace(container, { store:entryStore, utility:utilityNav, notice, offline:location.protocol==='file:' }); }
   else entryWorkspace.refresh();
   refreshTools(); refreshOwnSaveStatus();
+}
+function disposeDialogue() { dialogueWorkspace?.dispose(); dialogueWorkspace = null; }
+function renderDialogue() {
+  syncRoomContext(); disposeRoom(); disposeBooks(); disposeLegacyScene(); disposeRecords(); disposeEntry();
+  container.classList.remove('preparation-page','group-entry-page','class-entry-page');
+  if (!dialogueWorkspace) { utilityNav.remove(); notice.remove(); container.replaceChildren(); dialogueWorkspace = mountClassDialogue(container,{owner:classroomDialogue,utility:utilityNav,notice}); }
+  else dialogueWorkspace.refresh();
+  activityTools?.refresh();
 }
 function disposeRoom() { roomWorkspace?.dispose(); roomWorkspace = null; }
 function syncRoomContext() {
@@ -425,7 +435,6 @@ function saveRoomRecords() {
 }
 
 function roomView() {
-  if (isDialogueActivity(room.snapshot)) return classroomDialogue.view(roomFeedback());
   if (isReadingActivity(room.snapshot)) return readingRoom.view(roomFeedback());
   return '';
 }
@@ -679,6 +688,7 @@ function render({ focus = true } = {}) {
   entryStore.configure();
   if (!entryRoute(hash)) disposeEntry();
   if (hash!=='#room'||!supportsRoom(room.snapshot)) disposeRoom();
+  if(hash!=='#room'||!isDialogueActivity(room.snapshot)) disposeDialogue();
   const isLanding = !hash || hash === '#play-modes';
   const isReadingRoom = hash === '#room' && isReadingActivity(room.snapshot);
   const isDialogueClass = hash === '#room' && isDialogueActivity(room.snapshot);
@@ -719,6 +729,7 @@ function render({ focus = true } = {}) {
     return;
   }
   if (entryRoute(hash)) { renderEntry(); return; }
+  if(hash==='#room'&&location.protocol!=='file:'&&isDialogueActivity(room.snapshot)){renderDialogue();return;}
   if (hash==='#room'&&location.protocol!=='file:'&&supportsRoom(room.snapshot)) { renderRooms(); return; }
   if (recordsRoute(hash)) { disposeLegacyScene(); renderRecords(); return; }
   disposeRecords();
@@ -778,8 +789,8 @@ function render({ focus = true } = {}) {
     if (finishVisible) revealInPane(container.querySelector('.own-finish-status'), container.querySelector('[data-action="group-finish"]'));
   }
   if (hash === '#room' && readingWriting.enabled) readingWriting.mount(container, { redraw: () => { if (location.hash === '#room') render({ focus: false }); }, noteFor: id => isReadingActivity(room.snapshot) ? readingRoom.reader.notes.entry(readingRoom.reader.noteScope, id).note : null, skip: () => { if (isReadingActivity(room.snapshot)) readingRoom.act('next', {}, { skipWriting: true }); else if (room.snapshot?.stage === 'wrap' && room.snapshot.participation?.me !== 'excluded') room.command('done'); } });
-  if (isDialogueClass) classroomDialogue.mount(container, () => render({ focus: false }));
-  if (isDialogueClass && classroomDialogue.readingSupportEnabled()) mountConversationStage(container, classroomDialogue);
+
+
   if (isReadingRoom || hash === '#reading-records') readingRoom.mount(container, (focus = true) => render({ focus }));
   if (hash === '#reading-preview') literaryReader.mount(container, (focus = true) => {
     const current = document.activeElement;
@@ -804,7 +815,7 @@ document.querySelectorAll('[data-mode]').forEach(element => element.addEventList
 
 container.addEventListener('toggle', event => {
   const details = event.target;
-  if (details.closest('[data-react-room]')||!details.matches('details')) return;
+  if (details.closest('[data-react-room], [data-react-classroom]')||!details.matches('details')) return;
   if (details.matches('.reading-examples')) {
     const body = details.querySelector('.reading-example-body');
     if (!body) return;
@@ -818,7 +829,7 @@ container.addEventListener('toggle', event => {
 }, true);
 
 container.addEventListener('change', event => {
-  if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room]')) return;
+  if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room], [data-react-classroom]')) return;
   if (event.target.name === 'shared-role') { room.command('set-role', { role: event.target.value }); return; }
   if (event.target.name === 'discussion-choice') { selectDiscussion(event.target.value); const confirm = container.querySelector('[data-command="first"], [data-command="final"]'); if (confirm) confirm.disabled = room.busy || !room.connected || Boolean(room.pending) || room.snapshot?.paused; return; }
   if (event.target.name === 'interpretation') {
@@ -854,7 +865,7 @@ container.addEventListener('click', event => {
   if (event.target.closest('.chapter-nav a[href="#"]') && performance.now() - bookBackAt < 600) event.preventDefault();
 });
 container.addEventListener('click', event => {
-  if (event.target.closest('[data-react-books], [data-react-legacy-nav], [data-react-records], [data-react-entry], [data-react-room]')) return;
+  if (event.target.closest('[data-react-books], [data-react-legacy-nav], [data-react-records], [data-react-entry], [data-react-room], [data-react-classroom]')) return;
   const target = event.target.closest('[data-action]');
   if (!target || target.disabled) return;
   const action = target.dataset.action;
@@ -938,7 +949,7 @@ container.addEventListener('click', event => {
 });
 
 container.addEventListener('input', event => {
-  if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room]')) return;
+  if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room], [data-react-classroom]')) return;
   if (event.target.id === 'reflection' && active()) { updateAttempt({ ...active(), reflection: event.target.value }); refreshOwnSaveStatus(); }
   if (event.target.id === 'room-reflection' && roomAttempt()) { const attempt = { ...roomAttempt(), reflection: event.target.value }; updateAttempt(attempt); readingWriting.short(attempt, true); }
 });
@@ -948,7 +959,7 @@ document.querySelector('.skip-link').addEventListener('click', event => {
     document.querySelector('#chapter-title').focus();
   }
 });
-container.addEventListener('click', event => { if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room]')) return; if (event.target.closest('[data-activity-tools]')) document.querySelector('#tools-dialog').showModal(); });
+container.addEventListener('click', event => { if (event.target.closest('[data-react-records], [data-react-entry], [data-react-room], [data-react-classroom]')) return; if (event.target.closest('[data-activity-tools]')) document.querySelector('#tools-dialog').showModal(); });
 window.addEventListener('hashchange', event => { disposeLegacyScene(); if (new URL(event.oldURL).hash.startsWith(characterRoute) && new URL(event.oldURL).hash !== new URL(event.newURL).hash) characterExperience.reset(); if (new URL(event.oldURL).hash === '#tokki-experience' && new URL(event.newURL).hash !== '#tokki-experience') tokkiExperience.reset(); if (new URL(event.oldURL).hash === '#reading-preview' && new URL(event.newURL).hash !== '#reading-preview') literaryReader.resetSolo(); disposeBooks(); if (location.hash !== '#solo' && location.hash !== '#lobby') pendingParent = null; readingEntry = ''; readingStep = 0; render(); });
 room.subscribe(function onRoomEvent(reason) {
   if (location.hash === '#room' && readingWriting.enabled && readingWriting.composing) {
@@ -966,24 +977,7 @@ room.subscribe(function onRoomEvent(reason) {
   }
   if (entryRoute(location.hash)) { entryStore.configure(); return; }
   if (location.hash==='#room'&&(roomWorkspace||supportsRoom(room.snapshot))) { if(roomWorkspace&&supportsRoom(room.snapshot)) { syncRoomContext(); roomWorkspace.refresh(); activityTools?.refresh(); } else render({focus:false}); return; }
-  if (isDialogueActivity(room.snapshot) && location.hash === '#room') {
-    const s = room.snapshot;
-    // Who takes part (roster edition) changes the screen too: a friend leaving, or this student being excluded.
-    const key = JSON.stringify([s.phase, s.stage, s.paused, s.current?.dialogue?.revision, s.current?.first, s.current?.final, s.current?.acknowledged, s.participation?.me, s.participation?.readmittable, s.participation?.absent?.length]);
-    const moved = classroomDialogue.renderKey !== key;
-    const update = () => {
-      // Pause and resume keep the private editor, so its focus, selection and caret come back.
-      let previous = []; try { previous = JSON.parse(classroomDialogue.renderKey || '[]'); } catch {}
-      const pauseOnly = moved && JSON.stringify(previous.filter((_, i) => i !== 2)) === JSON.stringify(JSON.parse(key).filter((_, i) => i !== 2));
-      const editing = s.phase === 'playing' && document.activeElement?.matches('#character-authored, #character-reflection');
-      classroomDialogue.renderKey = key;
-      render({ focus: moved && !(pauseOnly && editing) && !document.querySelector('dialog[open]') });
-    };
-    if (classroomDialogue.composing) { classroomDialogue.deferredRender = update; return; }
-    // A friend's progress or a connection change never rebuilds a field being typed in or a chosen meaning.
-    if (!moved && (reason !== 'status' || document.activeElement?.matches('#character-authored, #character-reflection, [name="character-action"]'))) { classroomDialogue.refreshLocks(container); refreshRoomFeedback(); return; }
-    update(); return;
-  }
+  if(isDialogueActivity(room.snapshot)&&location.hash==='#room'){if(dialogueWorkspace){syncRoomContext();dialogueWorkspace.refresh();activityTools?.refresh();}else render({focus:false});return;}
   if (isReadingActivity(room.snapshot) && location.hash === '#room') {
     const nextKey = JSON.stringify([room.snapshot.phase, room.snapshot.stage, room.snapshot.current?.reader?.position, room.snapshot.current?.reader?.anchor, room.snapshot.current?.reader?.comparison, room.snapshot.participation?.me, room.snapshot.participation?.readmittable, room.snapshot.participation?.absent?.length]);
     const moved = readingRoom.renderKey !== nextKey; readingRoom.renderKey = nextKey;

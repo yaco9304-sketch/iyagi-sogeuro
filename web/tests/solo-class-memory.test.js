@@ -1,3 +1,4 @@
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {soloMemories} from '../dist/solo-class-memory.js';
@@ -37,10 +38,10 @@ test('every primary classroom shows actual first and final judgments without ena
   for(const final of [choices[0],choices.at(-1)]){
    const room={snapshot:{stage:'wrap',current:{first:choices[0].id,final:final.id}}};
    const ui=new ClassroomDialogue(room,null);ui.configure(definition.work);ui.definition=definition;
-   const markup=ui.discussionTools();
+   const markup=renderClassDialogue(ui, 'judgment');
    assert(markup.includes('data-class-judgments'));assert(markup.includes(choices[0].label));assert(markup.includes(final.label));
    assert.equal(markup.includes('name="discussion-thought-change"'),Boolean(definition.learningSupport));
-   room.snapshot.stage='first';assert.equal(ui.discussionTools(),'','no later judgment before it exists');
+   room.snapshot.stage='first';assert.equal(renderClassDialogue(ui, 'judgment'),'','no later judgment before it exists');
   }
  }
 });

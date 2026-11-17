@@ -1,3 +1,4 @@
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -54,7 +55,7 @@ test('신규 1: 정상 마침 경로(실패 전)에서도 제출하지 않고 �
   }, memory());
   cd.work = { ...dialogueWork, learningSupport: false };
   cd.attempt = createCharacterAttempt(dialogueWork);
-  assert.match(cd.finishControl(), /data-dialogue="done-unsent"/);
+  assert.match(renderClassDialogue(cd, 'finish'), /data-dialogue="done-unsent"/);
 });
 
 test('신규 2 + E11: 신하 속마음과 직공의 주장을 분리하고, 적삼·직공 낱말 풀이를 표시 계층에서 제공한다', () => {

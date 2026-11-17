@@ -1,3 +1,4 @@
+import {renderClassDialogue} from './render-class-dialogue.mjs';
 // Regression checks for the Claude review fixes of the N4a gildong class (claude-fixes).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -173,7 +174,7 @@ test('speech source: authored and example on the writing device, unknown on anot
   const step = fresh.dialogue.attempt.state.history[0];
   assert.equal(step.source, 'unknown'); assert.equal(step.speech, '');
   const example = devices[1].dialogue.attempt.state.history[0].speech;
-  const html = fresh.dialogue.view(); assert(!html.includes(example), 'example is not shown as my words');
+  const html = renderClassDialogue(fresh.dialogue, 'view'); assert(!html.includes(example), 'example is not shown as my words');
   assert.match(html, /이 기기에서는 그때 쓴 말을 확인할 수 없어요/);
   const saved = fresh.dialogue.store.get(fresh.dialogue.recordId);
   assert(!recordText(saved).includes(example)); assert(saved.snapshot.lines.every(line => line.kind !== 'mine'));
@@ -188,14 +189,14 @@ test('device ending, compare and stale script boundaries', () => {
   d.dialogue.selected = routes[0][1]; d.dialogue.commitAction(1); d.sync();
   d.dialogue.selected = 'g-mother-later'; assert.equal(d.dialogue.commitAction(2), false); assert.equal(d.room.sent.length, 1, 'not an allowed action');
   d.dialogue.selected = routes[0][2]; d.dialogue.commitAction(2); d.sync();
-  let html = d.dialogue.view();
+  let html = renderClassDialogue(d.dialogue, 'actions');
   assert(!html.includes('data-character="original"'), 'no original before everyone reads');
   assert.match(html, /character-reflection/); assert.match(html, /data-dialogue="read"/);
   d.dialogue.responses[d.dialogue.passage(0).id] = '서러웠어요';
   d.room.command('read'); d.sync();
   f.send(1, 'dialogue-action', { action: routes[1][2], dialogueRevision: 2 }); f.send(1, 'read');
   for (let i = 2; i < 4; i++) f.finish(i);
-  d.sync(); html = d.dialogue.view();
+  d.sync(); html = renderClassDialogue(d.dialogue, 'view');
   assert.equal(d.dialogue.page, 'finish'); assert.equal(d.dialogue.sourcePage, 1);
   assert.match(html, /친구의 체험에서/); assert.match(html, /학생2/);
   for (const path of d.room.snapshot.current.paths.filter(p => p.id !== d.room.snapshot.me)) for (const step of path.steps) assert(!html.includes(`나: ${step.gist}`));
@@ -204,7 +205,7 @@ test('device ending, compare and stale script boundaries', () => {
   const stale = device(f, 2), saved = stale.storage.getItem(classroomRecordKey);
   stale.room.snapshot = { ...stale.room.snapshot, contentDigest: 'other' }; stale.dialogue.sync();
   stale.dialogue.responses.x = 'changed'; stale.dialogue.persist();
-  assert.equal(stale.dialogue.stale, true); assert.match(stale.dialogue.view(), /새로고침/); assert.equal(stale.storage.getItem(classroomRecordKey), saved);
+  assert.equal(stale.dialogue.stale, true); assert.match(renderClassDialogue(stale.dialogue, 'view'), /새로고침/); assert.equal(stale.storage.getItem(classroomRecordKey), saved);
   const ids = device(f, 3); ids.room.snapshot = structuredClone(ids.room.snapshot); ids.room.snapshot.stage = 'branch'; ids.room.snapshot.current.actionIds = ['g-unknown']; ids.room.snapshot.current.dialogue.ended = false; ids.dialogue.sync();
   assert.equal(ids.dialogue.stale, true); assert.equal(ids.dialogue.canCommit(), false);
   assert.equal(dialogueDigest.startsWith('gildong-conversation-v3#'), true);
@@ -213,7 +214,7 @@ test('device ending, compare and stale script boundaries', () => {
 test('a deleted classroom record stays deleted while polling continues; first offers meaning only', () => {
   const f = fixture(); f.start();
   const d = device(f, 0); d.sync();
-  const html = d.dialogue.view(); assert(!html.includes('character-authored')); assert(!html.includes('data-character="edit"'));
+  const html = renderClassDialogue(d.dialogue, 'view'); assert(!html.includes('character-authored')); assert(!html.includes('data-character="edit"'));
   d.dialogue.selected = 'g-name'; d.dialogue.commitAction(0); assert.equal(d.room.sent[0].type, 'first'); assert.equal(d.dialogue.candidates.length, 0);
   d.sync(); const id = d.dialogue.recordId; assert(d.dialogue.store.get(id));
   d.dialogue.forget(id); for (let n = 0; n < 3; n++) d.sync();
@@ -250,16 +251,16 @@ test('a lost dialogue command is confirmed by its request id in a later snapshot
 test('early close tells the truth about what this device kept', () => {
   const lobby = fixture({ groups: 1 }); const idle = device(lobby, 0);
   lobby.command('close'); idle.sync();
-  assert.match(idle.dialogue.view(), /data-dialogue-closed="none"/); assert.equal(idle.storage.getItem(classroomRecordKey), null);
+  assert.match(renderClassDialogue(idle.dialogue, 'view'), /data-dialogue-closed="none"/); assert.equal(idle.storage.getItem(classroomRecordKey), null);
   const f = fixture({ groups: 1 }); f.start();
   const none = device(f, 0), chose = device(f, 1);
   chose.dialogue.selected = 'g-hard'; chose.dialogue.commitAction(0); chose.sync();
   f.command('close', { group: 1 }); none.sync(); chose.sync();
-  assert.match(none.dialogue.view(), /data-dialogue-closed="none"/); assert.equal(none.storage.getItem(classroomRecordKey), null);
-  assert.match(chose.dialogue.view(), /data-dialogue-closed="incomplete"/);
+  assert.match(renderClassDialogue(none.dialogue, 'view'), /data-dialogue-closed="none"/); assert.equal(none.storage.getItem(classroomRecordKey), null);
+  assert.match(renderClassDialogue(chose.dialogue, 'view'), /data-dialogue-closed="incomplete"/);
   const kept = chose.dialogue.store.get(chose.dialogue.recordId); assert.equal(kept.status, 'incomplete'); assert.equal(kept.classroom.first, 'g-hard');
   const failing = memory(); const quota = fixture({ groups: 1 }); quota.start();
   const d = device(quota, 0, failing); failing.setItem = () => { throw Error('quota'); };
   d.dialogue.selected = 'g-name'; d.dialogue.commitAction(0); quota.command('close'); d.sync();
-  assert.match(d.dialogue.view(), /data-dialogue-closed="none"/);
+  assert.match(renderClassDialogue(d.dialogue, 'view'), /data-dialogue-closed="none"/);
 });

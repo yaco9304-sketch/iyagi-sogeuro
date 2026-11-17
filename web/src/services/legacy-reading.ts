@@ -69,7 +69,7 @@ export function sources(owner: LegacyOwner) {
 export function reflection(owner: LegacyOwner) {
   const rabbit = owner instanceof TokkiExperience, p = rabbit ? object(array(owner.originalPages, object).find(page => page.id === owner.topic)) : object(owner.passage()), key = topicKey(owner);
   const annotation = object(object(owner.annotations)[key] ?? {}), rawMoment = rabbit ? comparisonFor(owner.attempt, owner.topic) : characterMoment(owner.work, owner.attempt, key);
-  const moment = rawMoment && rawMoment.speech && rawMoment.response ? history(owner, { state: { history: [rawMoment] } })[0] ?? null : null;
+  const moment = rawMoment && (rawMoment.speech || rawMoment.source === 'unknown') && rawMoment.response ? history(owner, { state: { history: [rawMoment] } })[0] ?? null : null;
   const h = array(owner.attempt.state.history, object), focusIndex = h.findIndex(item => item.action === rawMoment?.action && item.speech === rawMoment?.speech);
   const turns = rabbit ? h.map((_, i) => i).slice(-2) : [...new Set([focusIndex, h.length - 1])].filter(i => i >= 0);
   const lines = turns.flatMap(turn => ['said', 'heard'].map(part => ({ turn, part })));
