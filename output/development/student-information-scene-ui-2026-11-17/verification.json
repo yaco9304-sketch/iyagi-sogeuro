@@ -1,0 +1,18 @@
+{
+  "source_commit": "014ac34fe0c22aa9eaaee1243bb300e5ceea8fec",
+  "unit_tests": {
+    "passed": 1055,
+    "failed": 0
+  },
+  "typecheck": "isolated and merged main passed",
+  "layout_cases": 90,
+  "connected_entry": "10 roles / 5 works + resume and old editions passed",
+  "student_regression": "5 works / IME / rotation / text scaling / lost reply passed",
+  "prince_regression": "production Prince browser suite passed",
+  "usb": "built; information-dialog.css and both stylesheet imports present",
+  "artwork_fraction": "measured between 0.4 and 0.52 of stage in 1180x820; previous grid .42fr:1fr, current .85fr:1fr",
+  "media": "No binary files added/replaced. Reuses existing scene images and named partner portraits; no generation or new media rights claim.",
+  "scope": "Chromium, Playwright WebKit, Ego Lite. Not physical iPad, Safari app or student observation.",
+  "source_only_changes": "Native information dialogs; image proportions and responsive rules; action/utterance distinction and explicit partner-turn transition. Story engine, manuscript text, APIs, versions and storage schemas unchanged.",
+  "pending_work": "59 pending tracked files preserved before integration; 5 coowned sources merged with originals backed up; existing two coowned generated Prince working files kept unchanged. No unrelated media/planning files published."
+}

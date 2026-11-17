@@ -1,0 +1,786 @@
+{
+  "cases": [
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "palace-draft-v4",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "honggildong-v3",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "happy-prince-v1",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "everlasting-shirt-v1",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "chromium",
+      "work": "emperor-clothes-v1",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "palace-draft-v4",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "honggildong-v3",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "happy-prince-v1",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "everlasting-shirt-v1",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 1180,
+      "height": 820,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 820,
+      "height": 1180,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modals": true,
+      "draftPreserved": true
+    },
+    {
+      "name": "webkit",
+      "work": "emperor-clothes-v1",
+      "artRatio": 0.4492042286245353,
+      "actionAndReaction": true
+    }
+  ],
+  "errors": [],
+  "scope": "Chromium / Playwright WebKit viewport and CSS text scaling; not physical iPad or Safari app"
+}

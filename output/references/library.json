@@ -17929,6 +17929,25 @@
         "output/development/teacher-modal-fix-2026-11-17/dialog-guide.md",
         "output/development/teacher-modal-fix-2026-11-17/layout-results.json"
       ]
+    },
+    {
+      "id": "UI-STUDENT-CONTEXT-20261117",
+      "category": "ui_ux_reference",
+      "title": "인물/상황 안내의 native dialog와 장면 비율·반응 흐름",
+      "publisher": "Modern Web Guidance / 실제 프로젝트 화면",
+      "urls": [
+        "https://github.com/GoogleChrome/modern-web-guidance"
+      ],
+      "accessed_on": "2026-11-17",
+      "read_scope": "CLI dialog 가이드 전문, 사용자 제공 화면, 기존 실제 화면 구조와 Ego Lite/Chromium/WebKit 로컬 실행. 새 외부 교육 서비스 조사를 완료했다고 주장하지 않음.",
+      "design_use": "모달 표준 동작·native 초점 복귀·명시적 보기 버튼, 삽화/본문 비율 개선, 행동 이름과 실제 대사 구분.",
+      "limitations": "태블릿/노트북 viewport와 CSS 글자 확대 검증. 실기기·교육 효과·교사/정책 문서 새 디자인 검증 아님.",
+      "application_status": "구현 및 자체 검증",
+      "evidence_paths": [
+        "output/development/student-information-scene-ui-2026-11-17/README.md",
+        "output/development/student-information-scene-ui-2026-11-17/verification.json",
+        "output/development/student-information-scene-ui-2026-11-17/dialog-guide.md"
+      ]
     }
   ],
   "archived_catalogs": [
