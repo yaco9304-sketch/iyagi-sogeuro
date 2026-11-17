@@ -1,0 +1,41 @@
+{
+  "reused_program_assets": "evidence/media/interface-theme-reuse-20261117.json",
+  "screenshots": [
+    {
+      "path": "screens/teacher.png",
+      "sha256": "7165d1ea2da6521e5957f699cc8b5317b5ffc95bb557cb0acc9aa9db067a9d6c",
+      "tool": "Ego Lite page.screenshot",
+      "actor": "main session",
+      "kind": "own program UI screenshot; no generated/edit raster asset",
+      "page": "Local isolated source at localhost:50605; teacher-page from the actual packaged HTTP root at localhost:54746",
+      "student_data": "No real student data"
+    },
+    {
+      "path": "screens/settings.png",
+      "sha256": "e2e3899a1874fadc3e5fb721ae6a3d795a4c4c8e187389b79af14c64fb8d8970",
+      "tool": "Ego Lite page.screenshot",
+      "actor": "main session",
+      "kind": "own program UI screenshot; no generated/edit raster asset",
+      "page": "Local isolated source at localhost:50605; teacher-page from the actual packaged HTTP root at localhost:54746",
+      "student_data": "No real student data"
+    },
+    {
+      "path": "screens/privacy.png",
+      "sha256": "d30e6cece8050941272b1af6b72214c3bf420591aa5d5da55243a46da262228f",
+      "tool": "Ego Lite page.screenshot",
+      "actor": "main session",
+      "kind": "own program UI screenshot; no generated/edit raster asset",
+      "page": "Local isolated source at localhost:50605; teacher-page from the actual packaged HTTP root at localhost:54746",
+      "student_data": "No real student data"
+    },
+    {
+      "path": "screens/teacher-page.png",
+      "sha256": "e9045e9a771382b1704553d767ad298eda63b515f337a8d594d8c2297a78fccd",
+      "tool": "Ego Lite page.screenshot",
+      "actor": "main session",
+      "kind": "own program UI screenshot; no generated/edit raster asset",
+      "page": "Local isolated source at localhost:50605; teacher-page from the actual packaged HTTP root at localhost:54746",
+      "student_data": "No real student data"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "code_commit": "ed972fe86149788f9de1655d149142a6129b6538",
+  "units": {
+    "passed": 1055,
+    "failed": 0,
+    "skipped": 0,
+    "log": "logs/units.log"
+  },
+  "ego": {
+    "report": "browser-results.json",
+    "passed": true,
+    "cases": 82,
+    "scope": "Actual Ego Lite, explicit viewport and CSS reading scale; checked requested values against measured values",
+    "sample_same_title_paper_scrim_texture": "final-samples.json",
+    "high_contrast": "Plain white with no texture",
+    "forced_colors": "System Canvas/CanvasText and native button borders",
+    "resolved_initial_failure": "Guide HTML lacked universal border-box. Scoped the paper main to border-box; all eight guide viewport checks then passed. Original failure retained."
+  },
+  "existing_browsers": {
+    "teacher26": "teacher-regression/results.json",
+    "five_classes_four_independent_students_40layouts": "class-teacher-regression/evidence.json",
+    "shared_settings_music_storage_and_usb": "settings-final/results.json",
+    "perspective9_credits22links_teacher_lifecycle_48layouts": "overlays-final/evidence.json"
+  },
+  "packaged_teacher": "teacher-package.json",
+  "usb": "Actual file: settings in Ego; matching face loaded, paper and SVG loaded. Existing settings regression also tests USB Prince settings and real audio state.",
+  "no_media_added_or_replaced": "evidence/media/interface-theme-reuse-20261117.json",
+  "limits": [
+    "No physical tablet or student study",
+    "No external or Claude review",
+    "Token contrast measurements do not certify every pixel or full WCAG conformance"
+  ]
+}

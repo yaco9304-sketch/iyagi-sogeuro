@@ -1,0 +1,34 @@
+{
+  "identical_copies": [
+    {
+      "path": "interface-theme.css",
+      "sha256": "7a2c3eed5a1d1d79cdfdff21b86272a3f1c8d251ff855857ae1ad38ea22083d5"
+    },
+    {
+      "path": "teacher-dashboard.css",
+      "sha256": "dc40b97499629562a54c06e5435f7e1855ab52630ad3d54729c5a3e52ae1a9f1"
+    },
+    {
+      "path": "class-teacher.css",
+      "sha256": "380d9ccf4eceef563267735098d6111a66bf409c68c47308964225869b429f7f"
+    },
+    {
+      "path": "assets/fonts/title.woff2",
+      "sha256": "091b0bcf6bc89a3e905b20d25fa701a96bd0d7bc8fd32e4117094e141142e1a2"
+    },
+    {
+      "path": "assets/fonts/OFL.txt",
+      "sha256": "49a57cc769fa9affd6eefb9070a61e3d3f6b757c97cafb15848bc6d1c81acc78"
+    },
+    {
+      "path": "assets/paper/book-paper.svg",
+      "sha256": "52a26a1dcdd95f8d3f666c03ee0ff90a4e4ebed1957486d55bdd54a7d16a7c37"
+    },
+    {
+      "path": "assets/landing-bg-poster.jpg",
+      "sha256": "14504309907f088571edea3e795a284a1920fcf36784c7b1a73e98618811997a"
+    }
+  ],
+  "browser": "Actual HTTP-served packaged teacher page in Ego Lite; title font loaded, matching paper/landscape and no horizontal overflow.",
+  "source_media_unchanged": true
+}

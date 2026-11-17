@@ -1,0 +1,1680 @@
+{
+  "cases": [
+    {
+      "name": "#settings-dialog-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 96,
+        "right": 850,
+        "bottom": 724
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-screen-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 232.5,
+        "right": 850,
+        "bottom": 587.5
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-sound-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 16,
+        "right": 850,
+        "bottom": 804
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-reading-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 96,
+        "right": 850,
+        "bottom": 724
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#privacy-dialog-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 260,
+        "y": 100.03125,
+        "right": 920,
+        "bottom": 719.9609375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#terms-dialog-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 260,
+        "y": 311.2734375,
+        "right": 920,
+        "bottom": 508.71875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#sources-dialog-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 260,
+        "y": 16,
+        "right": 920,
+        "bottom": 804
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#teacher-dialog-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 210,
+        "y": 139.3984375,
+        "right": 970,
+        "bottom": 680.59375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "teacher-page-1180x820-1",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 30,
+        "y": 84,
+        "right": 1150,
+        "bottom": 555.765625
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#settings-dialog-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 16,
+        "right": 850,
+        "bottom": 804
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-screen-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 181.6015625,
+        "right": 850,
+        "bottom": 638.390625
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-sound-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 16,
+        "right": 850,
+        "bottom": 804
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-reading-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 330,
+        "y": 16,
+        "right": 850,
+        "bottom": 804
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#privacy-dialog-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 260,
+        "y": 16,
+        "right": 920,
+        "bottom": 804
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#terms-dialog-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 260,
+        "y": 273.0546875,
+        "right": 920,
+        "bottom": 546.9453125
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#sources-dialog-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 260,
+        "y": 16,
+        "right": 920,
+        "bottom": 804
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#teacher-dialog-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 210,
+        "y": 98.4921875,
+        "right": 970,
+        "bottom": 721.5
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "teacher-page-1180x820-2",
+      "viewport": [
+        1180,
+        820
+      ],
+      "box": {
+        "x": 30,
+        "y": 104.515625,
+        "right": 1150,
+        "bottom": 623.6796875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#settings-dialog-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 276,
+        "right": 670,
+        "bottom": 904
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-screen-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 412.5,
+        "right": 670,
+        "bottom": 767.5
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-sound-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 184.8984375,
+        "right": 670,
+        "bottom": 995.09375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-reading-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 276,
+        "right": 670,
+        "bottom": 904
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#privacy-dialog-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 80,
+        "y": 280.03125,
+        "right": 740,
+        "bottom": 899.9609375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#terms-dialog-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 80,
+        "y": 491.2734375,
+        "right": 740,
+        "bottom": 688.71875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#sources-dialog-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 80,
+        "y": 16,
+        "right": 740,
+        "bottom": 1164
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#teacher-dialog-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 30,
+        "y": 324.0390625,
+        "right": 790,
+        "bottom": 855.953125
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "teacher-page-820x1180-1",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 24,
+        "y": 84,
+        "right": 796,
+        "bottom": 546.484375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#settings-dialog-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 136.0078125,
+        "right": 670,
+        "bottom": 1043.9921875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-screen-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 361.6015625,
+        "right": 670,
+        "bottom": 818.390625
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-sound-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 28.6171875,
+        "right": 670,
+        "bottom": 1151.3828125
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-reading-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 150,
+        "y": 136.0078125,
+        "right": 670,
+        "bottom": 1043.9921875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#privacy-dialog-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 80,
+        "y": 16,
+        "right": 740,
+        "bottom": 1164
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#terms-dialog-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 80,
+        "y": 457.453125,
+        "right": 740,
+        "bottom": 722.546875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#sources-dialog-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 80,
+        "y": 16,
+        "right": 740,
+        "bottom": 1164
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#teacher-dialog-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 30,
+        "y": 283.1328125,
+        "right": 790,
+        "bottom": 896.859375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "teacher-page-820x1180-2",
+      "viewport": [
+        820,
+        1180
+      ],
+      "box": {
+        "x": 24,
+        "y": 104.515625,
+        "right": 796,
+        "bottom": 614.3984375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#settings-dialog-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 16,
+        "right": 943,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-screen-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 132.5,
+        "right": 943,
+        "bottom": 487.5
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-sound-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 16,
+        "right": 943,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-reading-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 16,
+        "right": 943,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#privacy-dialog-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 353,
+        "y": 16,
+        "right": 1013,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#terms-dialog-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 353,
+        "y": 211.2734375,
+        "right": 1013,
+        "bottom": 408.71875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#sources-dialog-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 353,
+        "y": 16,
+        "right": 1013,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#teacher-dialog-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 303,
+        "y": 40,
+        "right": 1063,
+        "bottom": 580
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "teacher-page-1366x620-1",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 123,
+        "y": 84,
+        "right": 1243,
+        "bottom": 555.765625
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#settings-dialog-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 16,
+        "right": 943,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-screen-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 81.6015625,
+        "right": 943,
+        "bottom": 538.390625
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-sound-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 16,
+        "right": 943,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-reading-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 423,
+        "y": 16,
+        "right": 943,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#privacy-dialog-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 353,
+        "y": 16,
+        "right": 1013,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#terms-dialog-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 353,
+        "y": 169.046875,
+        "right": 1013,
+        "bottom": 450.9453125
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#sources-dialog-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 353,
+        "y": 16,
+        "right": 1013,
+        "bottom": 604
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#teacher-dialog-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 303,
+        "y": 40,
+        "right": 1063,
+        "bottom": 580
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "teacher-page-1366x620-2",
+      "viewport": [
+        1366,
+        620
+      ],
+      "box": {
+        "x": 123,
+        "y": 104.515625,
+        "right": 1243,
+        "bottom": 623.6796875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#settings-dialog-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 90.5,
+        "right": 371,
+        "bottom": 753.5
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-screen-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 244.5,
+        "right": 371,
+        "bottom": 599.5
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-sound-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16.8984375,
+        "right": 371,
+        "bottom": 827.09375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "settings-reading-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 90.5,
+        "right": 371,
+        "bottom": 753.5
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#privacy-dialog-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16,
+        "right": 371,
+        "bottom": 828
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#terms-dialog-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 336.2734375,
+        "right": 371,
+        "bottom": 507.71875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#sources-dialog-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16,
+        "right": 371,
+        "bottom": 828
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#teacher-dialog-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 12,
+        "y": 131.015625,
+        "right": 378,
+        "bottom": 712.9765625
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "teacher-page-390x844-1",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 12,
+        "y": 68,
+        "right": 378,
+        "bottom": 608.53125
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "#settings-dialog-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16,
+        "right": 371,
+        "bottom": 828
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-screen-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 154.40625,
+        "right": 371,
+        "bottom": 689.59375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-sound-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16,
+        "right": 371,
+        "bottom": 828
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "settings-reading-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16,
+        "right": 371,
+        "bottom": 828
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#privacy-dialog-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16,
+        "right": 371,
+        "bottom": 828
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#terms-dialog-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 271,
+        "right": 371,
+        "bottom": 572.9921875
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#sources-dialog-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 19,
+        "y": 16,
+        "right": 371,
+        "bottom": 828
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "#teacher-dialog-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 832
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "teacher-page-390x844-2",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 12,
+        "y": 68,
+        "right": 378,
+        "bottom": 817.6015625
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "2"
+    },
+    {
+      "name": "ensemble.html?solo=honggildong-v3&seat=0",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 16,
+        "y": 80.6484375,
+        "right": 374,
+        "bottom": 763.34375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "prince-three-nights/index.html",
+      "viewport": [
+        390,
+        844
+      ],
+      "box": {
+        "x": 21,
+        "y": 77.6484375,
+        "right": 369,
+        "bottom": 766.34375
+      },
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif",
+      "paper": "rgb(252, 249, 239)",
+      "ink": "rgb(37, 42, 38)",
+      "closeVisible": true,
+      "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")",
+      "scale": "1"
+    },
+    {
+      "name": "teacher-guide.html",
+      "viewport": [
+        1180,
+        820
+      ],
+      "x": 158,
+      "right": 1022,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    },
+    {
+      "name": "reading-guide.html",
+      "viewport": [
+        1180,
+        820
+      ],
+      "x": 158,
+      "right": 1022,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    },
+    {
+      "name": "teacher-guide.html",
+      "viewport": [
+        820,
+        1180
+      ],
+      "x": 24,
+      "right": 796,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    },
+    {
+      "name": "reading-guide.html",
+      "viewport": [
+        820,
+        1180
+      ],
+      "x": 24,
+      "right": 796,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    },
+    {
+      "name": "teacher-guide.html",
+      "viewport": [
+        1366,
+        620
+      ],
+      "x": 251,
+      "right": 1115,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    },
+    {
+      "name": "reading-guide.html",
+      "viewport": [
+        1366,
+        620
+      ],
+      "x": 251,
+      "right": 1115,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    },
+    {
+      "name": "teacher-guide.html",
+      "viewport": [
+        390,
+        844
+      ],
+      "x": 12,
+      "right": 378,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    },
+    {
+      "name": "reading-guide.html",
+      "viewport": [
+        390,
+        844
+      ],
+      "x": 12,
+      "right": 378,
+      "overflow": 0,
+      "documentOverflow": 0,
+      "font": "\"Story Interface\", Batang, serif"
+    }
+  ],
+  "errors": [],
+  "scope": "Ego Lite, emulated viewport and CSS reading scale; no physical device or student observation",
+  "initialFailure": [
+    "Error: teacher-guide.html: horizontal overflow\n    at check (file:////[eval2]:6:58)\n    at measure (file:////[eval2]:18:3)\n    at async file:////[eval2]:51:56"
+  ],
+  "resolvedBy": "Set box-sizing:border-box on the shared guide/main paper surface; guide HTML has no universal box sizing.",
+  "highContrast": {
+    "paper": "rgb(255, 255, 255)",
+    "texture": "none",
+    "color": "rgb(17, 17, 17)"
+  },
+  "forcedColors": {
+    "texture": "none",
+    "paper": "rgb(0, 0, 0)",
+    "color": "rgb(255, 255, 255)",
+    "buttonBackground": "rgb(0, 0, 0)",
+    "buttonColor": "rgb(255, 255, 255)",
+    "border": "solid"
+  },
+  "tools": {
+    "font": "\"Story Interface\", Batang, serif",
+    "paper": "rgb(252, 249, 239)",
+    "overflow": 0,
+    "inside": true
+  },
+  "passed": true
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "#settings-dialog",
+    "font": "\"Story Interface\", Batang, serif",
+    "paper": "rgb(252, 249, 239)",
+    "scrim": "rgba(37, 42, 38, 0.52)",
+    "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")"
+  },
+  {
+    "id": "#teacher-dialog",
+    "font": "\"Story Interface\", Batang, serif",
+    "paper": "rgb(252, 249, 239)",
+    "scrim": "rgba(37, 42, 38, 0.52)",
+    "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")"
+  },
+  {
+    "id": "#privacy-dialog",
+    "font": "\"Story Interface\", Batang, serif",
+    "paper": "rgb(252, 249, 239)",
+    "scrim": "rgba(37, 42, 38, 0.52)",
+    "texture": "url(\"http://127.0.0.1:50605/assets/paper/book-paper.svg\")"
+  }
+]

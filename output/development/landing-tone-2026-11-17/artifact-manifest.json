@@ -1,0 +1,297 @@
+{
+  "committed": [
+    "README.md",
+    "artifact-manifest.json",
+    "browser-check.mjs",
+    "browser-final-check.mjs",
+    "browser-results.json",
+    "business-preservation.json",
+    "class-teacher-regression/evidence.json",
+    "contrast.json",
+    "deployment.json",
+    "design-plan.md",
+    "final-samples.json",
+    "integration.json",
+    "logs/browser-final.log",
+    "logs/deploy-student.log",
+    "logs/deploy-teacher.log",
+    "logs/inspect-student.log",
+    "logs/inspect-teacher.log",
+    "logs/prince-build-final.log",
+    "logs/teacher-build-final.log",
+    "logs/units.log",
+    "logs/usb-build-final.log",
+    "media-registration.json",
+    "overlays-final/evidence.json",
+    "screens/privacy.png",
+    "screens/settings.png",
+    "screens/teacher-page.png",
+    "screens/teacher.png",
+    "settings-final/results.json",
+    "source-hashes.json",
+    "teacher-package.json",
+    "teacher-regression/results.json",
+    "verification.json",
+    "web-color-guide.md"
+  ],
+  "local_only": [
+    {
+      "path": "browser-failure.png",
+      "sha256": "6459fbce4126fc70fdd3fc91097af473638806b76c89568652c792e5e656200e",
+      "bytes": 204902,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-final/happy-prince-v1-sound.png",
+      "sha256": "d4f40984098dc5a42c4772a2fa16ccf379078eb039f5a6a7fbbb78bd562f226d",
+      "bytes": 56495,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-final/palace-draft-v4-sound.png",
+      "sha256": "630d0764c170d822ff32772624bd635dd3eb7be47d863da5d1ecf1366da54e0c",
+      "bytes": 51915,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-final/everlasting-shirt-v1-sound.png",
+      "sha256": "b9d20427733d4358470fb84574bb8d57625debb621da2c261ce2163e74763660",
+      "bytes": 49940,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-final/emperor-clothes-v1-sound.png",
+      "sha256": "89415d18c092a926ce38bd0912e3496e2370ec8d251eab3898b32b8a21d18851",
+      "bytes": 53534,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-final/honggildong-v3-sound.png",
+      "sha256": "23438d0a7baaa1180605d0b9467acced931c3764f710976b7e205c6cf98a5594",
+      "bytes": 54907,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "overlays-final/teacher-panel.png",
+      "sha256": "35d2521a19caf479551349d22d674a4c889eb5ff9dc4b49999993c5383b317f3",
+      "bytes": 367921,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-regression/happy-prince-v1-sound.png",
+      "sha256": "d4f40984098dc5a42c4772a2fa16ccf379078eb039f5a6a7fbbb78bd562f226d",
+      "bytes": 56495,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-regression/palace-draft-v4-sound.png",
+      "sha256": "630d0764c170d822ff32772624bd635dd3eb7be47d863da5d1ecf1366da54e0c",
+      "bytes": 51915,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-regression/results.json",
+      "sha256": "4334228216901ade6edf5fe73171017e446c7a62a801208c6d25aee34f591e0b",
+      "bytes": 2877,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-regression/everlasting-shirt-v1-sound.png",
+      "sha256": "b9d20427733d4358470fb84574bb8d57625debb621da2c261ce2163e74763660",
+      "bytes": 49940,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-regression/emperor-clothes-v1-sound.png",
+      "sha256": "89415d18c092a926ce38bd0912e3496e2370ec8d251eab3898b32b8a21d18851",
+      "bytes": 53534,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "settings-regression/honggildong-v3-sound.png",
+      "sha256": "23438d0a7baaa1180605d0b9467acced931c3764f710976b7e205c6cf98a5594",
+      "bytes": 54907,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "logs/settings-final.log",
+      "sha256": "b7bcb6b49ea6a4409b4bc13c258618a4523b6f36500c79c327b6f3a512ad0cd0",
+      "bytes": 1924,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "logs/class-teacher.log",
+      "sha256": "9251e5a908f93648b93d496f695f36ab2f2d8b08adef85ddbd89ac3ac3ecf31d",
+      "bytes": 73,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/home-320.png",
+      "sha256": "7cd93d4ef0e6f09473a84b978ccecb74d652b126b9bfae65d1e5d2c6a031df10",
+      "bytes": 102965,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/home-1366.png",
+      "sha256": "a955cd3b7fb1016bdf8894ba83a1ce89cfa0057db23ddc59ee108fc7c75ed43a",
+      "bytes": 527782,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/monitor-1024.png",
+      "sha256": "babbaf29dc76757d12044fd7c147fc8ab88569c45d5fded7475477b90920fc18",
+      "bytes": 184542,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/create-846.png",
+      "sha256": "8e66e5bb265ef883c2c8b1cc3adf61b55e3f44b68ef6480b1c37968aba8f9680",
+      "bytes": 663601,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/create-1366.png",
+      "sha256": "35fdd0542dffffbed1ee7509962be8b5328e7ddeb9b4bf75b2e56875f50ff11e",
+      "bytes": 497488,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/before-1024.png",
+      "sha256": "b68e7db7a69e0e0bd7c1e132408962b0f386dfd7b1dc6140563b63cf30c53110",
+      "bytes": 373940,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/monitor-320.png",
+      "sha256": "b47f65362d8beef99f324d88f4154d2b5367f82e23b5382c6bc25c51f60ffcc7",
+      "bytes": 93587,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/before-320.png",
+      "sha256": "a9254c30d7778d8274cff959aa7278e0513d1dd7145851f8cda3a7658ad0fc3b",
+      "bytes": 108371,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/before-390.png",
+      "sha256": "a605b55a92b925d56e514f673b24928d9abae8acfe9832afce80cf0ac6b92ba5",
+      "bytes": 187327,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/monitor-390.png",
+      "sha256": "2a3c453e513f3ca97659725d5c9f299f578c816648bf5eedb38a8103911398a5",
+      "bytes": 146456,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/monitor-768.png",
+      "sha256": "5e013247c1ba254ff4c6991135d7604c411477f80f8f48a8df11c4cd8fd29efd",
+      "bytes": 221463,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/before-768.png",
+      "sha256": "c98ce534c45c7b1f686f694d8a4d52f59972c162ee794069b27bce94f55bbb40",
+      "bytes": 402908,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/home-768.png",
+      "sha256": "e2cc84cfe1a25a956bb4924c2a273f040345626f9d7cdf5d7c6db94857d9206c",
+      "bytes": 395143,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/home-390.png",
+      "sha256": "9e4d89a3276319b487effc682e81d25364109f5d0e6957cf91c897e0ce56e9ea",
+      "bytes": 182624,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/create-768.png",
+      "sha256": "f53de493bb5277572f302b6967e7a275c9a35f5884dc0f25baa3db602d0a414f",
+      "bytes": 353076,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/create-390.png",
+      "sha256": "0e03dd1d2b5e83058ab43ce6b8688a3854baf97cfe56883388f9f1c37313d87a",
+      "bytes": 161031,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/home-1024.png",
+      "sha256": "790d4c72c7b26b038c958e2005439ca246401d8c07348d26eeb35af98d58f2cd",
+      "bytes": 368262,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/before-846.png",
+      "sha256": "06dea0cfaab61a6e5bb0ff7d9442067b84b185ec5ba02e3800fb0771799830cd",
+      "bytes": 713696,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/monitor-1366.png",
+      "sha256": "b3619db1376a925b5319df63be5698edee94d07d788774a5cc54d91327a8293e",
+      "bytes": 57890,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/create-320.png",
+      "sha256": "a949382c1fa86069b47009503e9edc4d05ca48fed3b8cc2fe11c73dba0693215",
+      "bytes": 99367,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/before-1366.png",
+      "sha256": "a43ae7bcf2dd40618f722080c66112dc1550ffa44fab449992bef97cd7e16554",
+      "bytes": 534490,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/create-1024.png",
+      "sha256": "42cfd1e9114bcdef24e435f0ffa7c2b3e1265454028fc1428aaf07431904f596",
+      "bytes": 332341,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "teacher-regression/home-846.png",
+      "sha256": "baa7fd004dd78e3f9b51a09ce37e3c5aec52b6106d816bac93bd19820928fa8a",
+      "bytes": 705270,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "class-teacher-regression/palace-draft-v4-monitor.png",
+      "sha256": "3992a210919d45a1fa831a5ff5a41e026ace2422d7c50f438cca12bbc3e0a09b",
+      "bytes": 241980,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "class-teacher-regression/everlasting-shirt-v1-monitor.png",
+      "sha256": "8950aa4b033514fcf1da800c593417921ee927a76f4dd1a26419d996b85d62ec",
+      "bytes": 242949,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "class-teacher-regression/honggildong-v3-monitor.png",
+      "sha256": "d72b18b16243d2f77b2f969fa5075cb6f6f2625a4f42207ae1d349bd5fad5d59",
+      "bytes": 242213,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "class-teacher-regression/emperor-clothes-v1-monitor.png",
+      "sha256": "f110f26e07a2ee72b7ab9695e43fcf0fefe5c291f802725e969a68090f969a7d",
+      "bytes": 243528,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    },
+    {
+      "path": "class-teacher-regression/happy-prince-v1-monitor.png",
+      "sha256": "aff7fbde8ec23555bd3cbaa3a6b1e71666799413dea2a5d67c1b1098e8217b88",
+      "bytes": 243531,
+      "reason": "Repeated regression screenshots/logs, initial guide overflow screenshot or initial suite attempt before USB package existed. Final JSON and source preservation are selected separately."
+    }
+  ]
+}

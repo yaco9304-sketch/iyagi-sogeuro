@@ -1,0 +1,29 @@
+{
+  "method": "sRGB relative luminance, (Llighter+.05)/(Ldarker+.05); flat design tokens only, not every picture pixel",
+  "pairs": [
+    {
+      "foreground": "ink",
+      "background": "paper",
+      "ratio": 13.87,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "paper",
+      "ratio": 6.08,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "accent",
+      "background": "paper",
+      "ratio": 5.8,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "border",
+      "background": "paper",
+      "ratio": 3.7,
+      "minimum": 3
+    }
+  ]
+}

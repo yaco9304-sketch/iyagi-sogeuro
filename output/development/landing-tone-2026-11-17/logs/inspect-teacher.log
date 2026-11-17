@@ -1,0 +1,24 @@
+Fetching deployment "iyagi-sogeuro-teacher-4y552m3d1-yaco9304-1355s-projects.vercel.app" in yaco9304-1355s-projects
+> Fetched deployment "iyagi-sogeuro-teacher-4y552m3d1-yaco9304-1355s-projects.vercel.app" in yaco9304-1355s-projects [500ms]
+
+  General
+
+    id		dpl_6mGYZLBSZd75ezcfU7caBAtmt8fu
+    name	iyagi-sogeuro-teacher
+    target	production
+    status	● Ready
+    url		https://iyagi-sogeuro-teacher-4y552m3d1-yaco9304-1355s-projects.vercel.app
+    created	Tue Nov 17 2026 18:58:16 GMT+0900 (Korean Standard Time) [2m ago]
+
+
+  Aliases
+
+    ╶ https://iyagi-sogeuro-teacher.vercel.app
+    ╶ https://iyagi-sogeuro-teacher-yaco9304-1355s-projects.vercel.app
+    
+
+  Builds
+
+    ╶ .        [0ms]
+    
+
