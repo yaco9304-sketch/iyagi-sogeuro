@@ -1,0 +1,437 @@
+{
+  "checks": [
+    {
+      "path": 1,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "ask_city_report",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 2,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "ask_leave_for_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 3,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "withdraw",
+        "continue",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 4,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "withdraw",
+        "continue",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 5,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "finish_request",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 6,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "finish_request",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 7,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_writer",
+        "request",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 8,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_writer",
+        "request",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 9,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_writer",
+        "request",
+        "continue",
+        "withdraw",
+        "continue",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 10,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_writer",
+        "request",
+        "continue",
+        "withdraw",
+        "continue",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 11,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_matchgirl",
+        "request",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 12,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_matchgirl",
+        "request",
+        "continue",
+        "maintain",
+        "confirm",
+        "continue",
+        "continue",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 13,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_matchgirl",
+        "request",
+        "continue",
+        "withdraw",
+        "continue",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 14,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "target_matchgirl",
+        "request",
+        "continue",
+        "withdraw",
+        "continue",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 15,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "finish_request",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 16,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "request",
+        "continue",
+        "continue",
+        "withdraw",
+        "continue",
+        "continue",
+        "finish_request",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 17,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "finish_request",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 18,
+      "actions": [
+        "request",
+        "continue",
+        "continue",
+        "continue",
+        "finish_request",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 19,
+      "actions": [
+        "finish_request",
+        "ask_about_egypt",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "path": 20,
+      "actions": [
+        "finish_request",
+        "say_goodbye",
+        "read_original"
+      ],
+      "reading": true
+    },
+    {
+      "draftReload": true,
+      "sourceReferenceWhileWriting": true,
+      "all13PagesReachable": true,
+      "rotationPreservesDraft": true,
+      "retryKeepsOriginal": true,
+      "blindViewHasNoCityImage": true,
+      "authoredTextLiteral": true
+    },
+    {
+      "saveFailureNoAdvance": true,
+      "recovery": true,
+      "staleTabBlocked": true
+    },
+    {
+      "latestDraftAfterFailedSave": true,
+      "emptyDraftReload": true
+    },
+    {
+      "modalSaveRecoveryReachable": true,
+      "latestReflectionPreserved": true
+    }
+  ],
+  "errors": []
+}

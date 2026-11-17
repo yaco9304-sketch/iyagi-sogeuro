@@ -1,0 +1,22 @@
+{
+  "base": "9d415ea",
+  "protectedTrackedFiles": 27,
+  "changed": [],
+  "owners": {
+    "engine": "prince-three-nights.js: original actions/replay/editions",
+    "persistence": "prince-preview-state.js: original schema, raw revision/storage conflict/deletion",
+    "interpretation": "original content/first-request/evidence/replay/entry helpers",
+    "UI": "new strict TS store and JSX; no HTML injection or legacy UI node construction"
+  },
+  "storage": [
+    "iyagi-prince-three-nights-v1",
+    "iyagi-internal-prince-preview-v1"
+  ],
+  "retainedRecordAdapter": "prince-records.js is a used pure-data reader; unchanged",
+  "validation": "existing persistence owner validates external saved data and each save; readModelBundle checks the typed view shape of model/dispatcher outputs, without duplicating event replay on every read",
+  "globalStillPending": [
+    "#story ownership and remaining legacy adapters",
+    "shared synopsis HTML helper outside the prince JSX view",
+    "unused-code/file audit requested after migration"
+  ]
+}

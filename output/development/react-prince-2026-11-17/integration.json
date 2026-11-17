@@ -1,0 +1,10 @@
+{
+  "base": "9d415ea13a56bce8cc53a34c91902ffccd709ff3",
+  "productCommit": "d4bcdb6816e6a789a7f5e7c6e94479623e294e63",
+  "unownedModifiedFilesPreserved": 28,
+  "ownedWorkingPathsSkippedToPreserveExistingChanges": [
+    "web/dist/prince-three-nights/build-manifest.json",
+    "web/dist/prince-three-nights/prince-preview.js"
+  ],
+  "releaseSource": "isolated detached git worktree; no uncommitted main assets/copy included"
+}

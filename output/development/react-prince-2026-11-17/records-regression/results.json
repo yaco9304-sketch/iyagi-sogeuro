@@ -1,0 +1,482 @@
+{
+  "scope": "Actual JSX and local stores in isolated Chrome, CDP Korean composition and deliberate quota failure; no physical devices or student observation",
+  "offline": false,
+  "cases": [
+    {
+      "work": "palace-draft-v4",
+      "soloReadOnly": true,
+      "snapshotAndEditionPreserved": true,
+      "twoRoles": true,
+      "missingPartner": true,
+      "classroomReadOnly": true,
+      "recordPaging": true,
+      "download": true,
+      "deleteFailureAndRetry": true,
+      "resume": true
+    },
+    {
+      "work": "honggildong-v3",
+      "soloReadOnly": true,
+      "snapshotAndEditionPreserved": true,
+      "twoRoles": true,
+      "missingPartner": true,
+      "classroomReadOnly": true,
+      "recordPaging": true,
+      "download": true,
+      "deleteFailureAndRetry": true,
+      "resume": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "soloReadOnly": true,
+      "snapshotAndEditionPreserved": true,
+      "twoRoles": true,
+      "missingPartner": true,
+      "classroomReadOnly": true,
+      "recordPaging": true,
+      "download": true,
+      "deleteFailureAndRetry": true,
+      "resume": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "soloReadOnly": true,
+      "snapshotAndEditionPreserved": true,
+      "twoRoles": true,
+      "missingPartner": true,
+      "classroomReadOnly": true,
+      "recordPaging": true,
+      "download": true,
+      "deleteFailureAndRetry": true,
+      "resume": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "soloReadOnly": true,
+      "snapshotAndEditionPreserved": true,
+      "twoRoles": true,
+      "missingPartner": true,
+      "classroomReadOnly": true,
+      "recordPaging": true,
+      "download": true,
+      "deleteFailureAndRetry": true,
+      "resume": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "oldAttemptReadOnly": true,
+      "comparisonAndThought": true,
+      "stableThoughtIME": true,
+      "memoStableIME": true,
+      "memoFailureVisible": true,
+      "memoReadOnlyOnRecord": true,
+      "metadataAndActionsPreserved": true
+    },
+    {
+      "work": "honggildong-v3",
+      "oldAttemptReadOnly": true,
+      "comparisonAndThought": true,
+      "stableThoughtIME": true,
+      "memoStableIME": true,
+      "memoFailureVisible": true,
+      "memoReadOnlyOnRecord": true,
+      "metadataAndActionsPreserved": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "oldAttemptReadOnly": true,
+      "comparisonAndThought": true,
+      "stableThoughtIME": true,
+      "memoStableIME": true,
+      "memoFailureVisible": true,
+      "memoReadOnlyOnRecord": true,
+      "metadataAndActionsPreserved": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "oldAttemptReadOnly": true,
+      "comparisonAndThought": true,
+      "stableThoughtIME": true,
+      "memoStableIME": true,
+      "memoFailureVisible": true,
+      "memoReadOnlyOnRecord": true,
+      "metadataAndActionsPreserved": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "oldAttemptReadOnly": true,
+      "comparisonAndThought": true,
+      "stableThoughtIME": true,
+      "memoStableIME": true,
+      "memoFailureVisible": true,
+      "memoReadOnlyOnRecord": true,
+      "metadataAndActionsPreserved": true
+    }
+  ],
+  "layouts": [
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "palace-draft-v4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "honggildong-v3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "overflow": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "external": [],
+  "passed": true
+}

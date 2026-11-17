@@ -1,0 +1,6 @@
+{
+  "scope": "Only Vercel-allowlisted tracked files and generated React outputs. No parent output/ directory. Existing dependencies linked; not a clean npm install.",
+  "root": "/var/folders/6m/8yc3vsrj66j43czxqp95c_1h0000gn/T/iyagi-prince-deploy-source-3b7YR2",
+  "files": 453,
+  "canonicalParentExists": false
+}

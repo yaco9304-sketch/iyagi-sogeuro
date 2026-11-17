@@ -1,0 +1,821 @@
+{
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 2955,
+      "sha256": "3132b88b220154ff99b29515ad0d6a7e9e2a142405a26eccb904c3e35f2c5def",
+      "status": "commit"
+    },
+    {
+      "path": "browser/evidence.json",
+      "bytes": 13878,
+      "sha256": "8e2e288b23ef62dcc20dd286e86482a587b801675d816b86202d924ee73f482b",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser/failure.png",
+      "bytes": 110085,
+      "sha256": "4104828b03568d7ae7428ac8da0f6f8be3956156f7e38b0138b07dda32a4fda1",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final/evidence.json",
+      "bytes": 14312,
+      "sha256": "389e4ac4c0c475100c4ae7aed87c2bd886aa7357017cc2ec6ae69f128f469c85",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final/failure.png",
+      "bytes": 55318,
+      "sha256": "a3aa1e13aca33488bf7b0cc4836536d696496fc9141dd55154dc87023d6de429",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final2/evidence.json",
+      "bytes": 14034,
+      "sha256": "a73e49c83ffd2b75f72b51406a05d4882536d856910f7d7b629fef47e4fe128a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final2/failure.png",
+      "bytes": 59807,
+      "sha256": "24853c4b2d2097a30fe3e51018ef6b24dcb752f62b78af1f7a23f51664396aae",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final2/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final3/evidence.json",
+      "bytes": 14069,
+      "sha256": "dc8fe0c297bdb4de7632df92ebb6b5401c2cf81aae3f32a51a747cc790fc816e",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser-final3/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "browser.log",
+      "bytes": 100,
+      "sha256": "637eca46d1c903cc26badb7d7c1daa83993c1b4abbe4aff36d15041c91965b91",
+      "status": "commit"
+    },
+    {
+      "path": "business-preservation.json",
+      "bytes": 1039,
+      "sha256": "69056d4cb79ccf1e66fb350336fab1d949322b09a36db8c725731870bb20153a",
+      "status": "commit"
+    },
+    {
+      "path": "controls/failure.png",
+      "bytes": 236441,
+      "sha256": "81a9ee69b0de8057cf32b3b72df6cb7962b5ff69a5f256f802f022b9e958762c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "controls/music-settings.png",
+      "bytes": 241321,
+      "sha256": "9bf291f8a6d9342181ec5bf9a99f9a019195eeb13cfad4fe73d79a9cb514fe9a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "controls/results.json",
+      "bytes": 474,
+      "sha256": "bbe97869a0ff51a5dbe71a7a424eaebce85590ba3375189b6dcb3c6c8a010c7d",
+      "status": "commit"
+    },
+    {
+      "path": "controls.log",
+      "bytes": 440,
+      "sha256": "9bfb2bae038e454d4784abc39ed957802c7ce1f1b770cd8165af3921365756ed",
+      "status": "commit"
+    },
+    {
+      "path": "database-check.json",
+      "bytes": 288,
+      "sha256": "3ae26a5c7afedf4b528e53c5f9e419c7fce46101d52cbded58c57a5dd9e112a5",
+      "status": "commit"
+    },
+    {
+      "path": "deploy-contract-green.log",
+      "bytes": 300,
+      "sha256": "06eb413880d0ea6a7b2835bd529869c634ff3cde691fd6b0da95b1a1a72028b1",
+      "status": "commit"
+    },
+    {
+      "path": "deploy-contract-red.log",
+      "bytes": 896,
+      "sha256": "1deec3bb34484699364f524944a3428d9f47fbdc0400edb8368ad7fc06519c6a",
+      "status": "commit"
+    },
+    {
+      "path": "deploy-copy-build.log",
+      "bytes": 949,
+      "sha256": "a74f2c107665671ff819e2643c781302ec62c5ab8f270e233f9fa41017810c00",
+      "status": "commit"
+    },
+    {
+      "path": "deploy-copy.json",
+      "bytes": 313,
+      "sha256": "4c71703e10ff663410b005b452f5ee9b70c1c4f1fd22334f432747951ad77d82",
+      "status": "commit"
+    },
+    {
+      "path": "deployment.json",
+      "bytes": 1286,
+      "sha256": "e91433b27ed25344a8200f0e21fb32553341498c5a1061be18efddde659233f3",
+      "status": "commit"
+    },
+    {
+      "path": "entry/passage-0-1024.png",
+      "bytes": 66318,
+      "sha256": "258b936da06f97b901d972e145aa6cace5fb6833b1dadca53ac56b0940806a89",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-0-1366.png",
+      "bytes": 68002,
+      "sha256": "1967d511b3a8b4e12c291d7f8a2b91bf5e7cffeaf33695fe0aac6f5bcfd25955",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-0-390.png",
+      "bytes": 59103,
+      "sha256": "50fedeaae6fc70b9c3a6f6d1f9240443b2af8789bdb2c9c547e0cf4b75ca8506",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-0-768.png",
+      "bytes": 63996,
+      "sha256": "b0fee098cc86354b2da0ba62b90be1ffd850ce0b4a19a2c5f07de4f956957519",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-1-1024.png",
+      "bytes": 105422,
+      "sha256": "18bd6283df062167a83766c065f133821bda1e1ba38421708cf5c89413d01c93",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-1-1366.png",
+      "bytes": 109269,
+      "sha256": "a1a970c7a005af0a74f895b03a1f86d05ff7ac8165cd78ea58ecb3487e809b4a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-1-390.png",
+      "bytes": 76082,
+      "sha256": "4b5aedbb6e7068ffd0e1943b6f9dee3e7a82e45b42ae27a33e393d222053a331",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-1-768.png",
+      "bytes": 105383,
+      "sha256": "df517ca87a22fd946778e1c88c8af9fc42cf68085361ed23ee277d8d54dffd3c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-2-1024.png",
+      "bytes": 105501,
+      "sha256": "2e4cdc81e56cdf5843abc6f430a91022e1cd8edfeb43b71964627c267d4050b8",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-2-1366.png",
+      "bytes": 108539,
+      "sha256": "09931f932597f704d15be577c0a2f471e7c2ecd49d7998cc3621b7e46a285ba7",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-2-390.png",
+      "bytes": 77491,
+      "sha256": "7a5413bcfe4de8600c91f112ce2f3f0e916239cc36ab2e895ad8287535459ea0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/passage-2-768.png",
+      "bytes": 104855,
+      "sha256": "9f3b91d6e5d1f0afe3eaf548ccb7298447f26c89a0e96c816ea659228939d9e6",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "entry/results.json",
+      "bytes": 1125,
+      "sha256": "33611e71cde891467f2832f27b5c03dd71042ca6ede3fea379a327024d2aef30",
+      "status": "commit"
+    },
+    {
+      "path": "entry.log",
+      "bytes": 810,
+      "sha256": "6beebcb41f4e702276f7d647983bc74e0680e9736dc8dba7cab54f43641a6e28",
+      "status": "commit"
+    },
+    {
+      "path": "fix-integration.json",
+      "bytes": 690,
+      "sha256": "27da5d875acf71cd90d8a1d79a4ce4be4bd78e3bc912c9f079a69735b006d590",
+      "status": "commit"
+    },
+    {
+      "path": "integration.json",
+      "bytes": 425,
+      "sha256": "0624ada1daad51afbddf9833470840b5fc3d997f1aa2dd1bfe1c84240da11d50",
+      "status": "commit"
+    },
+    {
+      "path": "internal-v3/prince-blind.png",
+      "bytes": 47619,
+      "sha256": "49648c879fcc05f681c5aab58d601298d51ed31633015e357141b25e1ca99384",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-completed.png",
+      "bytes": 104413,
+      "sha256": "bf5187684703616af590aea3452e3c668c3aa89ab22118c64f6dff25281fa151",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-first-night.png",
+      "bytes": 544524,
+      "sha256": "4f3359d05227ca071adb68c3c9bdb899f3236573a260d96f86f4d87e870f2210",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-preview-results.json",
+      "bytes": 7940,
+      "sha256": "d45dd5403412088e46b5452bbb3121f87fbefc264dc607888e41a306fef6e607",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-reading-1024.png",
+      "bytes": 114786,
+      "sha256": "ea74829297114728c591dad9ecff176b9fe641acdb0c34b113c77b405dfbf0aa",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-reading-1366.png",
+      "bytes": 123985,
+      "sha256": "84c067412fc104444fca9edc52e72aaaaa8e96d8da58c1c9a77adb211f58fea4",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-reading-390.png",
+      "bytes": 61541,
+      "sha256": "788dcbe855438bb355b0af3eaee0fdcdd05065713dccd223928ec494e06f0985",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-reading-768.png",
+      "bytes": 116441,
+      "sha256": "2368383194051b632ec06ca948d74b5b161121fe2402cae0ffd5c2835aa9a04c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-writing-1024.png",
+      "bytes": 102728,
+      "sha256": "3d84f6b73c2699c7203228201b537551698764c047c500a0201eaf7a97f1010d",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-writing-1366.png",
+      "bytes": 116950,
+      "sha256": "c71cba7587e3c172e46bc5c037813d6b4f51f9f93ec3fa8b7dbe0bd02d6651df",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-writing-390.png",
+      "bytes": 69374,
+      "sha256": "892a24852abe800cbdf423c02694d44340894db3360ab2394d8595ad4e51d691",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3/prince-writing-768.png",
+      "bytes": 119251,
+      "sha256": "ac15a0378620c210365916b1d792f44e59991360a10f98c94d2959e35c86f3ef",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-blind.png",
+      "bytes": 47536,
+      "sha256": "0da6219708a1a20950893bbd3ee287c231eb0448c6ef0a659b7845267529263a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-completed.png",
+      "bytes": 104353,
+      "sha256": "aac1b1c7d11e4e9d6708d04e90aba0d8d11ce710ce10abad0bedf3d78dcc9d80",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-first-night.png",
+      "bytes": 544459,
+      "sha256": "3f136ceca7a7aaa5eb74eebcf783bf3bd96d25a5618f59f8c418ee3e33d62aa5",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-preview-results.json",
+      "bytes": 8224,
+      "sha256": "dcf2a2bae9ee79d3d347edc7cf26d935b2de5ddc7d8388084669c39ec6e59c0a",
+      "status": "commit"
+    },
+    {
+      "path": "internal-v3-final/prince-reading-1024.png",
+      "bytes": 114833,
+      "sha256": "0a1d373db1f7e3a4408b175eaf9894635172ddf7d2441f0e0c1ef07efb21beac",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-reading-1366.png",
+      "bytes": 118188,
+      "sha256": "0001f83f96416f2dab92f7e824e4db78f2602b01d8945c0d3ad97a2b46fb978d",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-reading-390.png",
+      "bytes": 63629,
+      "sha256": "c8bceeb2f253bf40f97c07c667652540e5cdf33af446f84265fed243b0d41b0a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-reading-768.png",
+      "bytes": 116385,
+      "sha256": "bc1a660ad2a391c1225dfc27fb669c57d4f0e2cfd48592740e0d3b633c098304",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-writing-1024.png",
+      "bytes": 102728,
+      "sha256": "3d84f6b73c2699c7203228201b537551698764c047c500a0201eaf7a97f1010d",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-writing-1366.png",
+      "bytes": 116950,
+      "sha256": "c71cba7587e3c172e46bc5c037813d6b4f51f9f93ec3fa8b7dbe0bd02d6651df",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-writing-390.png",
+      "bytes": 69374,
+      "sha256": "892a24852abe800cbdf423c02694d44340894db3360ab2394d8595ad4e51d691",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3-final/prince-writing-768.png",
+      "bytes": 119251,
+      "sha256": "ac15a0378620c210365916b1d792f44e59991360a10f98c94d2959e35c86f3ef",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "internal-v3.log",
+      "bytes": 164,
+      "sha256": "c572acc27ad3ff939694621d964cb53be8b62449992c0fe6a60df5b1551b7181",
+      "status": "commit"
+    },
+    {
+      "path": "production-final/evidence.json",
+      "bytes": 14140,
+      "sha256": "7f345c3108fe0ca0d44c4ce0ecedbbdfc489a4f01973ad5b0da3a090b3afd9bd",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "production-final/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/emperor-minister-two-records.png",
+      "bytes": 466685,
+      "sha256": "7076a6a260cacb18588f3004fd197f37412132606d8a9efd16e16a1b2d94b8e4",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/emperor-minister.txt",
+      "bytes": 3643,
+      "sha256": "94e796f6ca96a22a4c65fb3a82c5c53869a7c11688c5fb5e7e6bd2eb4e221e89",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/gildong-two-records.png",
+      "bytes": 467454,
+      "sha256": "f159b948925271b57041f48bd5290dcaec28657de033f8c96fc72b2e58e7841a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/gildong.txt",
+      "bytes": 4918,
+      "sha256": "f5aedca08f1242676ad1a7b2c32ac7b50d0f2dc59978551f922943f4cb91a191",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/prince-statue-two-records.png",
+      "bytes": 498956,
+      "sha256": "4085b9dee11f08b769106e7b24242977b48d6b50fc991a4da62b92d546b38112",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/prince-statue.txt",
+      "bytes": 4689,
+      "sha256": "5a5bc6178f2ec4a8018abb67e1ed8add6f84b3558a7f60b3de16e9e21fd32d94",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/rabbit-two-records.png",
+      "bytes": 486789,
+      "sha256": "424f5f13bfd47f9b5646929e839f57f1a217c9141be239ab548d3f1a8a8da147",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/rabbit.txt",
+      "bytes": 4557,
+      "sha256": "8bdffb66b5ac647612ed32591aa46ede1a56a370de057ea7b3abd1f2294809dc",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/results.json",
+      "bytes": 9839,
+      "sha256": "cf2dd2a4867edf595b494f93dcacb3a86a88ec578df3a37bdd7f00000c5f9d2f",
+      "status": "commit"
+    },
+    {
+      "path": "records-regression/shirt-changnam-two-records.png",
+      "bytes": 334262,
+      "sha256": "902371cab4532a37be1be774177c72676217d814b636d59c0d6d14a80a6519f2",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression/shirt-changnam.txt",
+      "bytes": 3231,
+      "sha256": "2e209033738d496561ef0c4b46790f798d65de61aca6f4fa5353f4b4e14a6e48",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "records-regression.log",
+      "bytes": 52,
+      "sha256": "1b611a0f5badc4b1e93ff8d1e1c1fa4bb09acd496d2d79eb009a837727a93306",
+      "status": "commit"
+    },
+    {
+      "path": "release-browser/evidence.json",
+      "bytes": 14184,
+      "sha256": "d9461e72216f6d0fa95f324a2eb0582dc75b10ea3108d63a37e7e47ecd572a88",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "release-browser/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "release-final/evidence.json",
+      "bytes": 14184,
+      "sha256": "d9461e72216f6d0fa95f324a2eb0582dc75b10ea3108d63a37e7e47ecd572a88",
+      "status": "commit"
+    },
+    {
+      "path": "release-final/writing.png",
+      "bytes": 129659,
+      "sha256": "42a296f5eb73e80af8e4d44922bc979f9beecd4d341a1403b94713c556bf937c",
+      "status": "commit"
+    },
+    {
+      "path": "release-strict/evidence.json",
+      "bytes": 14184,
+      "sha256": "d9461e72216f6d0fa95f324a2eb0582dc75b10ea3108d63a37e7e47ecd572a88",
+      "status": "commit"
+    },
+    {
+      "path": "release-strict/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "commit"
+    },
+    {
+      "path": "release-usb/evidence.json",
+      "bytes": 433,
+      "sha256": "397099f1f17217474a1aac56925392a55d79076fb43be7ede5fa24a14c766692",
+      "status": "commit"
+    },
+    {
+      "path": "release-usb/usb-records.png",
+      "bytes": 59574,
+      "sha256": "38066f5aab8010759ea88b4a911e7393c7b3f34d60f5058caa8655eea764d907",
+      "status": "commit"
+    },
+    {
+      "path": "replay/comparison-1024.png",
+      "bytes": 90934,
+      "sha256": "ba2275be267b957b342ea8327221353fbc175a8ffe6089b37ab407791e3cc560",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "replay/comparison-1366.png",
+      "bytes": 101995,
+      "sha256": "6a8f5acb3f74aeace92638ad4ec8ccf717403c344e5135ae96a2e8aff3c06f15",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "replay/comparison-390.png",
+      "bytes": 52658,
+      "sha256": "322c5726c53e6bcf4d68acf00ae1ee841ea592ef1c0b3eae75500621211c3d0c",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "replay/results.json",
+      "bytes": 855,
+      "sha256": "0d9fc31aff5f62280f37ec009fc932635d3cfb1852f0f21c3132c9185f04e19c",
+      "status": "commit"
+    },
+    {
+      "path": "replay.log",
+      "bytes": 590,
+      "sha256": "3ec9865cddf874b13ebfa54a091804c36b0396c37749f2eb20e6fec85f34e665",
+      "status": "commit"
+    },
+    {
+      "path": "source-hashes.json",
+      "bytes": 5318,
+      "sha256": "71eb5985f6c96205c7ecdba392be3799e76eadc91ebb426e7c7dfb808fe2cf6f",
+      "status": "commit"
+    },
+    {
+      "path": "stale-action-green.log",
+      "bytes": 203,
+      "sha256": "b81f66814cd5c531554c16c2649f0dfb6fa14b9defdd7d3d727fb62879efc907",
+      "status": "commit"
+    },
+    {
+      "path": "stale-action-red.log",
+      "bytes": 950,
+      "sha256": "266ccc3f0970096de145a131bfee9db02bc2813b042ca6cb3f9cf3bed12940d8",
+      "status": "commit"
+    },
+    {
+      "path": "strict/evidence.json",
+      "bytes": 14140,
+      "sha256": "7f345c3108fe0ca0d44c4ce0ecedbbdfc489a4f01973ad5b0da3a090b3afd9bd",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "strict/writing.png",
+      "bytes": 112661,
+      "sha256": "474ac6498c72c64a5a53ee4e51d3ff63add68500367db22948eac5ee46fffdc0",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "strict.log",
+      "bytes": 100,
+      "sha256": "637eca46d1c903cc26badb7d7c1daa83993c1b4abbe4aff36d15041c91965b91",
+      "status": "commit"
+    },
+    {
+      "path": "student-deploy-timeout.log",
+      "bytes": 822,
+      "sha256": "a67c1bb29015751a79b2ce4eaeefe9903f392c127406c833d6f91e8bb0b393be",
+      "status": "commit"
+    },
+    {
+      "path": "student-failed-build.log",
+      "bytes": 4677,
+      "sha256": "cc50f26be02da707e7f2ffd7f7f335d7ad988cd69acdfe6559c8f0f82618a856",
+      "status": "commit"
+    },
+    {
+      "path": "student-final-inspect.log",
+      "bytes": 708,
+      "sha256": "c2b0324cb7272163e5e253db4937e3f682b9a918de9d3b4aa78963db8132f2dc",
+      "status": "commit"
+    },
+    {
+      "path": "teacher-deploy.log",
+      "bytes": 1163,
+      "sha256": "603d54ee4cd190fbec2ca0feb3174e542729302e2fb85ab1ec3853b3ea1468c9",
+      "status": "commit"
+    },
+    {
+      "path": "teacher-final-inspect.log",
+      "bytes": 711,
+      "sha256": "66adbbdc6c9fade5c409de6dd498f32c767dbbd66989ba8ab5f9e23dd516c735",
+      "status": "commit"
+    },
+    {
+      "path": "teacher-regression/before-1024.png",
+      "bytes": 292273,
+      "sha256": "a0913092a0de8c7b00f030ab86e67118a33385fcc6adcb77645d7e60ec5a4f4b",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-1366.png",
+      "bytes": 435426,
+      "sha256": "2a26e85011729e8cd70344855ba5ac9e1228a846a12a6a6ce7983e4a4a15550f",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-320.png",
+      "bytes": 44209,
+      "sha256": "36a6aef7b05e9b9bd3f01d1ff309c0e5f6be5f4160d431cc7d5baa91ea675a4a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-390.png",
+      "bytes": 116001,
+      "sha256": "48b0c4349312560b8aaa76590493e69255d2b3202b543f6b17b2963a01a50a17",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-768.png",
+      "bytes": 315178,
+      "sha256": "b524bb6f6ba2ba59d6f920a278840cb2f9cf29a3769d92dcbbec507a3ecd3b93",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/before-846.png",
+      "bytes": 622175,
+      "sha256": "5ae9986a7980f1a230227fcda643c4615cdc007618ce3aae3260a678b2681cee",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-1024.png",
+      "bytes": 248522,
+      "sha256": "1c94377289388e6e0ef00459157657396fd25fd9eeb12b40a562277968dc9c28",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-1366.png",
+      "bytes": 397532,
+      "sha256": "c097726a84fbb4c8cb713ca91b50ceb6bf8db09fdb3bee41a5eb8bf269e232ee",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-320.png",
+      "bytes": 48546,
+      "sha256": "e11d0afbc6c15b48104238d892485ebe9e312cb9d31d2738107bcb080e0a6889",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-390.png",
+      "bytes": 85332,
+      "sha256": "aa4b5461bd30b8d3e8db160cff119154a27a3a66ae5adb9e02ccbe51468d80d2",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-768.png",
+      "bytes": 263353,
+      "sha256": "391d1f423afc6153a60aa96d7a37f919294f28d15485633a28950e8fedde7490",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/create-846.png",
+      "bytes": 570726,
+      "sha256": "646207d45d77d6dc936412e91c7f4706126bb10a17a6c9d78499b72c462df853",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-1024.png",
+      "bytes": 279021,
+      "sha256": "7dfbeb3e3ee9887b01ae1ac677cc94096456531afc6db8923fea67cc6ea593eb",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-1366.png",
+      "bytes": 421928,
+      "sha256": "20f1d9acc6c1bda86d944a296e3c2e9febe0f259205e4109b07212751cbde048",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-320.png",
+      "bytes": 42804,
+      "sha256": "0ea67a67809fb528fbf95c3cd5e1160b2f1aa3dc3ad6aebecf951bceeee1378a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-390.png",
+      "bytes": 106649,
+      "sha256": "a0f3452bf645750b63ad8646a4597e415fb4c3f584f9d5baf1cd6162ad262c3f",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-768.png",
+      "bytes": 298299,
+      "sha256": "e146bea850866d6cf7a5f4472ecfd4c8c0f2b7fb3293612f8f8a00ea244b297e",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/home-846.png",
+      "bytes": 604961,
+      "sha256": "235c9193faf904778aa3a3d9fb3272dd1ed34c9b97edab1a4306e4910e0ec86a",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-1024.png",
+      "bytes": 234893,
+      "sha256": "289c5b74d13cc5e63362edeb705d3f28fe7eeae819c400e4eb5e1df02d770919",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-1366.png",
+      "bytes": 78215,
+      "sha256": "5619fa103f55219c11318bb24d4e2646284229c6309867d2b8104a8d2ea3a2df",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-320.png",
+      "bytes": 115612,
+      "sha256": "9b9c664573e5f1ce817f64bcd0a9bbf687186a026bbac5572908c7276692d0ad",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-390.png",
+      "bytes": 199442,
+      "sha256": "603201de3493d1f9c4e504c0256e7e871c08bfec0e6fe78b35d2bcff63dd0ff2",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/monitor-768.png",
+      "bytes": 277910,
+      "sha256": "8530afb327a7d52ac90ce8bb929c1f59b3dce8eb3e80e9faee7ed8eb38f4f1ba",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "teacher-regression/results.json",
+      "bytes": 4923,
+      "sha256": "417e3dc69e4144132c6e3f90ed9a6f0a0fdb11bcaa53d589e810e475d707ace5",
+      "status": "commit"
+    },
+    {
+      "path": "teacher-regression.log",
+      "bytes": 28,
+      "sha256": "9eb43c1eac4ed85e2d0f4e60b80a874448b8ea0b2a67fcc5faeb6f852b5c9bb2",
+      "status": "commit"
+    },
+    {
+      "path": "units.log",
+      "bytes": 115966,
+      "sha256": "4a66b00a405106fe30f72311f301431990679331ae9afb04d8d575e21de013c1",
+      "status": "commit"
+    },
+    {
+      "path": "usb-all/evidence.json",
+      "bytes": 4129,
+      "sha256": "e5bea64b01e58697c61300cb5a447cfb8b840392d6ac23bcfd2331ba1eec6cbd",
+      "status": "commit"
+    },
+    {
+      "path": "usb-all.log",
+      "bytes": 140,
+      "sha256": "dd9bc1a2243c25377a9b3688eebe86d6d4e5e0c2f812364a40a574fbee7ceeb0",
+      "status": "commit"
+    },
+    {
+      "path": "usb-prince/evidence.json",
+      "bytes": 433,
+      "sha256": "397099f1f17217474a1aac56925392a55d79076fb43be7ede5fa24a14c766692",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "usb-prince/usb-records.png",
+      "bytes": 59574,
+      "sha256": "38066f5aab8010759ea88b4a911e7393c7b3f34d60f5058caa8655eea764d907",
+      "status": "local-only repeated QA"
+    },
+    {
+      "path": "usb.log",
+      "bytes": 100,
+      "sha256": "ae3db07f706a8630d144b29a45f8234485e6c4e687bcef59bb0b8193fa9b3f9e",
+      "status": "commit"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 1712,
+      "sha256": "912edd2c316666176855945bdb7b9f37d4f52693da5dea3c3e8af5f97d8a6469",
+      "status": "commit"
+    },
+    {
+      "path": "web-guides.md",
+      "bytes": 31835,
+      "sha256": "a99581aa8285fab16e8a9fdb4a85daa6aff12bee9b1f7944fa85d187583ff65c",
+      "status": "commit"
+    }
+  ],
+  "mediaNote": "QA screenshots only; no program media added/replaced"
+}

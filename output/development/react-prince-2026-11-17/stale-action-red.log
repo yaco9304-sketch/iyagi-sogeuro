@@ -1,0 +1,30 @@
+✖ a rendered action cannot repeat into a later phase with the old revision (5.163542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.589458
+
+✖ failing tests:
+
+test at web/tests/react-prince.test.js:287:1
+✖ a rendered action cannot repeat into a later phase with the old revision (5.163542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'return_response'
+  - 'delivery_pending'
+  
+      at TestContext.<anonymous> (file:///private/tmp/iyagi-prince-react-20261117/web/tests/react-prince.test.js:287:329)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'return_response',
+    expected: 'delivery_pending',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

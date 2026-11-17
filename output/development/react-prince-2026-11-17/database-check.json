@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-11-17T03:45:25.137Z",
+  "provider": "Neon PostgreSQL",
+  "connected": true,
+  "storageTablePresent": true,
+  "productionStatePresent": true,
+  "scope": "Read-only transaction; metadata/existence only. No student payload read, no writes, no credentials recorded."
+}

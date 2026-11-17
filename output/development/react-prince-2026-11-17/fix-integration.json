@@ -1,0 +1,21 @@
+{
+  "base": "d4bcdb6816e6a789a7f5e7c6e94479623e294e63",
+  "commit": "8541fb74c60c971876717487d7395c82e251b908",
+  "owned": [
+    "web/.vercelignore",
+    "web/dist/prince-three-nights/build-manifest.json",
+    "web/dist/prince-three-nights/prince-preview.js",
+    "web/src/prince/Prince.tsx",
+    "web/src/prince/store.ts",
+    "web/tests/react-deployment-contract.test.js",
+    "web/tests/react-prince-browser.mjs",
+    "web/tests/react-prince.test.js",
+    "web/tools/build-ui.mjs"
+  ],
+  "preservedModifiedFiles": 28,
+  "skippedWorkingWrites": [
+    "web/dist/prince-three-nights/build-manifest.json",
+    "web/dist/prince-three-nights/prince-preview.js"
+  ],
+  "unchangedBytes": true
+}

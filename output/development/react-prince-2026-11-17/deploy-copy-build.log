@@ -1,0 +1,13 @@
+
+> build
+> npm run typecheck && npm run build:ui
+
+
+> typecheck
+> tsc --noEmit
+
+
+> build:ui
+> node tools/build-ui.mjs
+
+{"mode":"production","outputs":["dist/react/entry-workspace.js","dist/react/room-workspace.js","dist/react/deep-reading.js","dist/react/shared-MKNEPGGQ.js","dist/react/class-dialogue.js","dist/react/shared-G62KKMOU.js","dist/react/shared-3JWHUNFI.js","dist/react/prince-workspace.js","dist/react/class-teacher.js","dist/react/teacher-workspace.js","dist/react/shared-QFSC5QII.js","dist/react/ensemble-workspace.js","dist/react/reading-settings.js","dist/react/shared-EJ7QGQ4R.js","dist/react/book-workspace.js","dist/react/legacy-scene.js","dist/react/shared-MPLVZJ2C.js","dist/react/shared-6SB4YTBC.js","dist/react/shared-S3TNNA54.js","dist/react/shared-FPCEYDXY.js","dist/react/record-workspace.js","dist/react/shared-PFUVABRL.js","dist/react/shared-GG6V3VDR.js","dist/react/shared-QKAT3NKR.js","dist/react/shared-6BQSIVVD.js"]}

@@ -16648,7 +16648,7 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "일부 UI React/strict TypeScript 전환 및 자체 검증. 전체 기존 JS 타입 검사·전체 화면 전환·실기기·학생 연구·성능 개선·외부 검수 완료 아님. Vite는 비교안이며 미채택.",
-      "application_status": "교사/학생 공통·참가·기록·구판 공통 수업·같은 인물 대화·심화 읽기·기존 교사 UI React/strict TS 구현·자체 검증. 왕자 세 밤·전역 DOM/잔여 소비자 진행 중",
+      "application_status": "교사/학생 공통·참가·기록·구판 수업·같은 인물 대화·심화 읽기·기존 교사·왕자 세 밤 React/strict TS 구현·자체 검증. 전역 DOM/잔여 소비자·미사용 파일 정리 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json",
@@ -16789,6 +16789,16 @@
             "output/development/react-class-teacher-2026-11-17/verification.json"
           ],
           "limitations": "자체 검증과 Chrome/CDP 에뮬레이션. 전체 React 전환·실기기·학생 효과·성능 개선 입증 아님."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "Modern Web Guidance forms/dialog 전문639행. 기존 세 밤 engine/state/content/evidence/기록·배포 allowlist·빌드 그래프 대조. 새 React 공식 문서/논문 열람 주장 없음.",
+          "design_use": "지속 JSX/store·명시적 제출·IME 조합·native dialog 자동 초점/복귀·글쓰기 DOM 보존, stale action revision과 배포 source 경계",
+          "evidence_paths": [
+            "output/development/react-prince-2026-11-17/README.md",
+            "output/development/react-prince-2026-11-17/web-guides.md"
+          ],
+          "limitations": "Chrome 에뮬레이션·자체 검증. 실기기/교육효과/성능/외부 검수 아님."
         }
       ],
       "implementation_history": [
@@ -16887,6 +16897,17 @@
           "validation": "output/development/react-class-teacher-2026-11-17/verification.json",
           "deployment": "output/development/react-class-teacher-2026-11-17/deployment.json",
           "limitations": "왕자 세 밤 본편·기록 및 전역 DOM/마지막 소비자 정리 남음. 전체 전환 미완료."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "왕자 세 밤 본편/13쪽 원작/쓰기/재경험/기록 JSX·strict TS. 기존 엔진/키/세 판본·원고 보존, 중복 stale 행동·배포 allowlist/동일 원고 사본 보완.",
+          "code_commits": [
+            "d4bcdb6",
+            "8541fb7"
+          ],
+          "validation": "output/development/react-prince-2026-11-17/verification.json",
+          "deployment": "output/development/react-prince-2026-11-17/deployment.json",
+          "limitations": "전역 DOM/마지막 소비자·불필요 파일 정리 진행 중. 전체 전환 완료 아님."
         }
       ]
     },
@@ -17806,6 +17827,24 @@
       ],
       "source_record": "output/development/literary-reception-competence-hydrogen-2026-11-16/references.json#HODGSON-2017",
       "main_review": "메인의 전편 재독이 아니다. 조사 보고서와 일부 보관 원문·서지를 대조했다."
+    },
+    {
+      "id": "TECH-DB-POSTGRES-20261117",
+      "category": "technical_reference",
+      "title": "기존 Neon PostgreSQL 운영 연결과 Supabase 필요성 확인",
+      "publisher": "Supabase",
+      "urls": [
+        "https://supabase.com/docs/guides/database/connecting-to-postgres"
+      ],
+      "accessed_on": "2026-11-17",
+      "read_scope": "공식 문서의 serverless 연결·Supavisor transaction pooling 관련 절(조회본314–335행). 전체 문서 정독 아님. 기존 api/cloud-store/postgres-store와 환경변수 이름 확인, 실제 기존 DB 읽기 전용 연결·테이블/운영 상태 존재 조회. 학생 payload 미열람.",
+      "design_use": "현행 Neon PostgreSQL·서버 API 유지. 단독 기록/미제출 초안의 보관 범위와 교사 제출 서버 보관 구별.",
+      "application_status": "기존 DB 정상 연동 확인. Supabase 새 연동/이전 미실시.",
+      "limitations": "성능/동시성/보안 전체 감사·학생 데이터 내용 확인이 아니다. 연결 자격증명은 이력에 남기지 않았다.",
+      "evidence_paths": [
+        "output/development/react-prince-2026-11-17/database-check.json",
+        "output/development/react-prince-2026-11-17/README.md"
+      ]
     }
   ],
   "archived_catalogs": [

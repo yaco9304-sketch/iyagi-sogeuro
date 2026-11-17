@@ -1,0 +1,19 @@
+Retrieving project…
+Deploying yaco9304-1355s-projects/iyagi-sogeuro
+Uploading [--------------------] (0.0B/676.2KB)
+Uploading [=====---------------] (169.7KB/676.2KB)
+Uploading [==========----------] (345.7KB/676.2KB)
+Uploading [===============-----] (514.1KB/676.2KB)
+Uploading [====================] (676.2KB/676.2KB)
+{
+  "status": "error",
+  "reason": "deploy_failed",
+  "message": "request to https://api.vercel.com/v13/deployments?teamId=team_zk4qOZVWdMTOAZNV4iB7MGJm&skipAutoDetectionConfirmation=1 failed, reason: read ETIMEDOUT",
+  "next": [
+    {
+      "command": "vercel deploy --scope yaco9304-1355s-projects",
+      "when": "retry deploy"
+    }
+  ]
+}
+Error: request to https://api.vercel.com/v13/deployments?teamId=team_zk4qOZVWdMTOAZNV4iB7MGJm&skipAutoDetectionConfirmation=1 failed, reason: read ETIMEDOUT

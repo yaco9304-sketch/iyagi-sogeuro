@@ -1,0 +1,45 @@
+Fetching deployment "iyagi-sogeuro-bynrncfli-yaco9304-1355s-projects.vercel.app" in yaco9304-1355s-projects
+2026-11-17T04:26:48.800Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-17T04:26:48.800Z  Build machine configuration: 2 cores, 7 GB
+2026-11-17T04:26:48.818Z  Retrieving list of deployment files...
+2026-11-17T04:26:49.199Z  Downloading 444 deployment files...
+2026-11-17T04:26:50.611Z  Restored build cache from previous deployment (CJQ6egQrZ11RSWD8WR7SxxsD3o5q)
+2026-11-17T04:26:52.516Z  Running "vercel build"
+2026-11-17T04:26:52.525Z  Vercel CLI 65.15.0
+2026-11-17T04:26:53.400Z  Installing dependencies...
+2026-11-17T04:26:53.942Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-17T04:26:54.052Z  
+2026-11-17T04:26:54.052Z  up to date in 535ms
+2026-11-17T04:26:54.053Z  npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-11-17T04:26:54.053Z  npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-11-17T04:26:54.053Z  npm warn install-scripts
+2026-11-17T04:26:54.053Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-11-17T04:26:54.169Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-17T04:26:54.185Z  
+2026-11-17T04:26:54.185Z  > build
+2026-11-17T04:26:54.185Z  > npm run typecheck && npm run build:ui
+2026-11-17T04:26:54.185Z  
+2026-11-17T04:26:54.288Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-17T04:26:54.308Z  
+2026-11-17T04:26:54.308Z  > typecheck
+2026-11-17T04:26:54.308Z  > tsc --noEmit
+2026-11-17T04:26:54.308Z  
+2026-11-17T04:26:55.784Z  src/prince/Prince.tsx(11,36): error TS2307: Cannot find module '../../experiments/prince-entry-reading.js' or its corresponding type declarations.
+2026-11-17T04:26:55.784Z  src/prince/Prince.tsx(15,8): error TS2307: Cannot find module '../../experiments/prince-reading-evidence.js' or its corresponding type declarations.
+2026-11-17T04:26:55.784Z  src/prince/Prince.tsx(22,8): error TS2307: Cannot find module '../../experiments/prince-preview-content.js' or its corresponding type declarations.
+2026-11-17T04:26:55.785Z  src/prince/Prince.tsx(27,8): error TS2307: Cannot find module '../../experiments/prince-first-request.js' or its corresponding type declarations.
+2026-11-17T04:26:55.785Z  src/prince/Prince.tsx(28,40): error TS2307: Cannot find module '../../experiments/prince-three-nights.js' or its corresponding type declarations.
+2026-11-17T04:26:55.785Z  src/prince/Prince.tsx(243,29): error TS7006: Parameter 't' implicitly has an 'any' type.
+2026-11-17T04:26:55.785Z  src/prince/Prince.tsx(243,32): error TS7006: Parameter 'i' implicitly has an 'any' type.
+2026-11-17T04:26:55.785Z  src/prince/Prince.tsx(872,35): error TS7006: Parameter 'q' implicitly has an 'any' type.
+2026-11-17T04:26:55.785Z  src/prince/Prince.tsx(1126,40): error TS7006: Parameter 'p' implicitly has an 'any' type.
+2026-11-17T04:26:55.785Z  src/prince/Prince.tsx(1126,43): error TS7006: Parameter 'i' implicitly has an 'any' type.
+2026-11-17T04:26:55.785Z  src/prince/store.ts(8,8): error TS2307: Cannot find module '../../experiments/prince-preview-state.js' or its corresponding type declarations.
+2026-11-17T04:26:55.786Z  src/prince/store.ts(12,8): error TS2307: Cannot find module '../../experiments/prince-three-nights.js' or its corresponding type declarations.
+2026-11-17T04:26:55.786Z  src/prince/store.ts(19,8): error TS2307: Cannot find module '../../experiments/prince-preview-content.js' or its corresponding type declarations.
+2026-11-17T04:26:55.786Z  src/prince/store.ts(23,8): error TS2307: Cannot find module '../../experiments/prince-first-request.js' or its corresponding type declarations.
+2026-11-17T04:26:55.786Z  src/prince/store.ts(24,36): error TS2307: Cannot find module '../../experiments/prince-entry-reading.js' or its corresponding type declarations.
+2026-11-17T04:26:55.786Z  src/prince/store.ts(25,40): error TS2307: Cannot find module '../../experiments/prince-replay-comparison.js' or its corresponding type declarations.
+2026-11-17T04:26:55.786Z  src/prince/store.ts(26,36): error TS2307: Cannot find module '../../experiments/prince-reading-evidence.js' or its corresponding type declarations.
+2026-11-17T04:26:55.812Z  Error: [BUILD_UTILS_SPAWN_1] Command "npm run build" exited with 1
+status	● Error

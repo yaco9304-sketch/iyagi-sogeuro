@@ -1,0 +1,10 @@
+{
+  "scope": "Main Chrome headless; audio playback/time measured, not listening or physical-device testing",
+  "checks": [
+    "main→prince shared volume, real Gymnopedie playback/time, off, reset, prince→main shared volume",
+    "save-failure download preserves pending draft, retry, delete failure preserves records, successful delete and explicit new attempt",
+    "stale-tab delete refuses to erase another tab’s new progress"
+  ],
+  "errors": [],
+  "pass": true
+}

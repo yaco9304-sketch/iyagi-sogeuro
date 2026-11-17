@@ -1,0 +1,211 @@
+{
+  "checks": [
+    {
+      "width": 1366,
+      "height": 768,
+      "layeredMenu": true,
+      "oneViewOnly": true,
+      "backFocus": true,
+      "draftAcrossBack": true,
+      "draftAcrossClose": true,
+      "boundedModal": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "layeredMenu": true,
+      "oneViewOnly": true,
+      "backFocus": true,
+      "draftAcrossBack": true,
+      "draftAcrossClose": true,
+      "boundedModal": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "layeredMenu": true,
+      "oneViewOnly": true,
+      "backFocus": true,
+      "draftAcrossBack": true,
+      "draftAcrossClose": true,
+      "boundedModal": true
+    },
+    {
+      "width": 846,
+      "height": 1530,
+      "layeredMenu": true,
+      "oneViewOnly": true,
+      "backFocus": true,
+      "draftAcrossBack": true,
+      "draftAcrossClose": true,
+      "boundedModal": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "layeredMenu": true,
+      "oneViewOnly": true,
+      "backFocus": true,
+      "draftAcrossBack": true,
+      "draftAcrossClose": true,
+      "boundedModal": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "layeredMenu": true,
+      "oneViewOnly": true,
+      "backFocus": true,
+      "draftAcrossBack": true,
+      "draftAcrossClose": true,
+      "boundedModal": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "work": "palace-draft-v4",
+      "layeredOperations": true,
+      "create": true,
+      "lostResponseRetry": true,
+      "teacherRecovery": true,
+      "reload": true,
+      "closeStopsPolling": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "work": "honggildong-v3",
+      "layeredOperations": true,
+      "create": true,
+      "lostResponseRetry": false,
+      "teacherRecovery": false,
+      "reload": true,
+      "closeStopsPolling": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "work": "happy-prince-v1",
+      "layeredOperations": true,
+      "create": true,
+      "lostResponseRetry": false,
+      "teacherRecovery": false,
+      "reload": true,
+      "closeStopsPolling": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "work": "everlasting-shirt-v1",
+      "layeredOperations": true,
+      "create": true,
+      "lostResponseRetry": false,
+      "teacherRecovery": false,
+      "reload": true,
+      "closeStopsPolling": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "work": "emperor-clothes-v1",
+      "layeredOperations": true,
+      "create": true,
+      "lostResponseRetry": false,
+      "teacherRecovery": false,
+      "reload": true,
+      "closeStopsPolling": true
+    },
+    {
+      "hash": "#tokki-experience",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#tokki-experience",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#tokki-experience",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:honggildong-v3",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:honggildong-v3",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:honggildong-v3",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:happy-prince-v1",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:happy-prince-v1",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:happy-prince-v1",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:everlasting-shirt-v1",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:everlasting-shirt-v1",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:everlasting-shirt-v1",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:emperor-clothes-v1",
+      "width": 1024,
+      "height": 768,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:emperor-clothes-v1",
+      "width": 768,
+      "height": 1024,
+      "studentStatePreserved": true
+    },
+    {
+      "hash": "#character-experience:emperor-clothes-v1",
+      "width": 390,
+      "height": 844,
+      "studentStatePreserved": true
+    }
+  ],
+  "errors": [],
+  "scope": "Chrome viewport emulation; no physical devices/student observation"
+}

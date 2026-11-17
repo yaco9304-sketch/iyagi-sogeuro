@@ -1,0 +1,49 @@
+{
+  "codeCommits": [
+    "d4bcdb6816e6a789a7f5e7c6e94479623e294e63",
+    "8541fb74c60c971876717487d7395c82e251b908"
+  ],
+  "selfVerification": true,
+  "unitSuite": {
+    "tests": 1012,
+    "pass": 1012,
+    "fail": 0,
+    "log": "units.log",
+    "typecheck": "npm run build: tsc --noEmit + esbuild, final upload-copy build pass"
+  },
+  "princeStore": {
+    "tests": 12,
+    "modelRoutes": 62,
+    "editions": {
+      "v2": 20,
+      "v3": 20,
+      "v4": 22
+    },
+    "source": "web/tests/react-prince.test.js"
+  },
+  "browser": {
+    "routes": 26,
+    "layouts": 8,
+    "evidence": "release-final/evidence.json",
+    "strictMode": "release-strict/evidence.json",
+    "usb": "release-usb/evidence.json",
+    "firstReading": "entry/results.json",
+    "replay": "replay/results.json",
+    "controls": "controls/results.json",
+    "internalArchivedV3": "internal-v3-final/prince-preview-results.json",
+    "teacherRegression": "teacher-regression/results.json",
+    "recordsRegression": "records-regression/results.json",
+    "allRolesUSB": "usb-all/evidence.json"
+  },
+  "regressions": [
+    "old rendered callback cannot advance across two phases",
+    "Vercel allowlist and captured data dependencies"
+  ],
+  "packaging": {
+    "tests": 2,
+    "uploadCopy": "deploy-copy.json",
+    "cleanNpmInstall": false,
+    "npmDependencies": "existing node_modules symlink; actual remote build completed Ready"
+  },
+  "scope": "Local Chrome headless, CDP Korean composition and viewport/touch emulation; physical tablet, student observation, performance gain and external/Claude review not claimed. Current bookshelf uses connected ensemble; three nights tested through actual direct production entry and records link."
+}

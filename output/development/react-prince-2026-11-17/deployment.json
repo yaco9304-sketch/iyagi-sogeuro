@@ -1,0 +1,27 @@
+{
+  "codeCommit": "8541fb74c60c971876717487d7395c82e251b908",
+  "method": "Vercel CLI production deploy from isolated source; CLI inspect Ready + aliases, no production page fetch",
+  "student": {
+    "id": "dpl_H46EzxvJzwVMt1vDaRFtXp1mrs3H",
+    "url": "https://iyagi-sogeuro-3wkhhe1rt-yaco9304-1355s-projects.vercel.app",
+    "status": "Ready",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "requestOutcome": "CLI request timed out; list found exact commit Ready; inspect confirmed. No duplicate submission."
+  },
+  "teacher": {
+    "id": "dpl_2LTnMzLKhxW4yh47p2vA1RWoFhVq",
+    "url": "https://iyagi-sogeuro-teacher-id3l1xqzq-yaco9304-1355s-projects.vercel.app",
+    "status": "Ready",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app"
+  },
+  "failedAttempt": {
+    "id": "dpl_4wN2ifdwExT1rokLBPxFiqaDTnvd",
+    "codeCommit": "d4bcdb6",
+    "status": "Error",
+    "cause": "experiment module imports excluded by upload allowlist",
+    "evidence": "student-failed-build.log",
+    "resolvedIn": "8541fb74c60c971876717487d7395c82e251b908"
+  },
+  "unrelatedMainWorkingFiles": 28,
+  "gitDirtyMetadata": "Only phase docs and borrowed node_modules symlink remained uncommitted in isolated checkout; neither uploaded by web allowlist. Main unrelated files were not deployed."
+}
