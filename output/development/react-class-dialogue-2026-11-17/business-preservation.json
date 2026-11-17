@@ -1,0 +1,174 @@
+{
+  "recordedAt": "2026-11-16T23:00:47.696190+00:00",
+  "baseline": "14fe22c",
+  "file": "web/dist/classroom-dialogue.js",
+  "retainedBusinessMethods": [
+    {
+      "method": "forgotten",
+      "sha256": "1af3114151e164922a529f5bb37e8529d586a95ca012fae197cd4d2b3d70a564",
+      "byteIdentical": true
+    },
+    {
+      "method": "forget",
+      "sha256": "5d84d6976df8577d5fd21e497e8b9332563d39034e6ed9cb2d227722f77bab98",
+      "byteIdentical": true
+    },
+    {
+      "method": "pendingAll",
+      "sha256": "327d820bc9e7c44e560c1247824406217c3127d181abce16e879473afce5f660",
+      "byteIdentical": true
+    },
+    {
+      "method": "pendingFor",
+      "sha256": "5dfbe94a15035db2028e448af8392c01f1183b9b27ae4955b6a663fc74ffa200",
+      "byteIdentical": true
+    },
+    {
+      "method": "keepPending",
+      "sha256": "ee1fab8dd370730b17af7c9ecfe79aab7faa162123c8c4d2d3d4825482948e63",
+      "byteIdentical": true
+    },
+    {
+      "method": "dropPending",
+      "sha256": "139ec17135044b4510559d0cf665a6ead25bced9fc0a92e2aa41193ac285a8f5",
+      "byteIdentical": true
+    },
+    {
+      "method": "keepForgotten",
+      "sha256": "03b1b2f2482163fb45fffd6bf48be459071e546b8fb65ed5b6d4fb4db6099eb4",
+      "byteIdentical": true
+    },
+    {
+      "method": "candidateFor",
+      "sha256": "c7b803e3e096ccf98170770565d07469ce8ca12185b943f39d6bac20a926b845",
+      "byteIdentical": true
+    },
+    {
+      "method": "replay",
+      "sha256": "a74fbdbc43d7d7ece8ad0ff75c16faf1ac268cfb6922164edce71f0296da92d5",
+      "byteIdentical": true
+    },
+    {
+      "method": "restoreLocal",
+      "sha256": "0eeae863efdd96669fa98cb46ab93cb01f9b0070f1df8c2ec32ac9c219377cfb",
+      "byteIdentical": true
+    },
+    {
+      "method": "sync",
+      "sha256": "b1f8c3b3bf8835119a63830f1f1dfdf907a87e4e91a9628019ad38cc966afb76",
+      "byteIdentical": true
+    },
+    {
+      "method": "speechLines",
+      "sha256": "3a5462ebbb7db1cb1836c4ac338b6d9789db71f03fe403ca586155a47c9f4de1",
+      "byteIdentical": true
+    },
+    {
+      "method": "snapshot",
+      "sha256": "d7097f1c57a72af6a7b5fc0102284198c244e1c512aa21fdb5bf99a0136eabb8",
+      "byteIdentical": true
+    },
+    {
+      "method": "record",
+      "sha256": "ab245a2f6f3fb1e5e0824dbc710c7e8022d189a916e74232fd52a5280a02b080",
+      "byteIdentical": true
+    },
+    {
+      "method": "persist",
+      "sha256": "994bd48cfb2ca9204752f372db87a3283a8b76eb85528dd8099c086cf5201d72",
+      "byteIdentical": true
+    },
+    {
+      "method": "heardItems",
+      "sha256": "b65279a2799f178287391dc53bdf425faceb5faccb11c5729f487d3209ed09ec",
+      "byteIdentical": true
+    },
+    {
+      "method": "canCommit",
+      "sha256": "7be35894d7b2b765eb30f4b6764878fd867f11b947f6dcb92f907cb5e95c1055",
+      "byteIdentical": true
+    },
+    {
+      "method": "locked",
+      "sha256": "ccff28d74827060e4618203383212dc892fe3efa1d0b9c23209ef0445451859b",
+      "byteIdentical": true
+    },
+    {
+      "method": "commitLabel",
+      "sha256": "007e3dd8008292ced0da616b147723374a80db28a4d6ad7bd55cb224978a3395",
+      "byteIdentical": true
+    },
+    {
+      "method": "commitAction",
+      "sha256": "7c37c06fab9afe710b8ba46962a9ae1f8847560fa906b068dd8621600bd3e9b7",
+      "byteIdentical": true
+    },
+    {
+      "method": "readingSupportEnabled",
+      "sha256": "0c10af96e6d35e7a94425da0a2bc49eeafd94cac2bc84fe8c9c940fc512206d7",
+      "byteIdentical": true
+    },
+    {
+      "method": "annotationChanged",
+      "sha256": "12bdd6ac23d0120c4817c56d56c6491d1d2b4bc65a8cee7fb241cb1823321a33",
+      "byteIdentical": true
+    },
+    {
+      "method": "slotFor",
+      "sha256": "1615b09b481caae49789997dfaa4df62144439bac82b58907bdf6c0b7be7781d",
+      "byteIdentical": true
+    },
+    {
+      "method": "loadWriting",
+      "sha256": "f5498e2d6f2ed235e5442fe583b609689008af641e3997fa87c5a9b1a18500a3",
+      "byteIdentical": true
+    },
+    {
+      "method": "fillFromServer",
+      "sha256": "6eb86a8b35cf1c5a19ab34f060f9c6ad0fbf6f047fc414a266646e840ff02cd8",
+      "byteIdentical": true
+    },
+    {
+      "method": "clearedOnServer",
+      "sha256": "0409a3034f83652972b105d4d016f8a1b8094f8e5bdf1033f0b3ab65152f69f6",
+      "byteIdentical": true
+    },
+    {
+      "method": "clearedNotice",
+      "sha256": "747881820ffc91e4b24366e21d365ad7f18b840c4cc9e9c43f8a9c84941620a4",
+      "byteIdentical": true
+    },
+    {
+      "method": "writingBody",
+      "sha256": "662e0f914e4a140ae095b4c5eaf83414921b64179e935e6ba8c339db54683a20",
+      "byteIdentical": true
+    },
+    {
+      "method": "submitWriting",
+      "sha256": "f744b662207e90a941e6c80a092357fd1b5c544306728ad5e9630d315dc248d4",
+      "byteIdentical": true
+    }
+  ],
+  "removedHTMLMethods": [
+    "activityView",
+    "classSourceMarkup",
+    "comparison",
+    "controls",
+    "discussionTools",
+    "endingControls",
+    "finishControl",
+    "finishView",
+    "mount",
+    "mountSignal",
+    "readingSupportTools",
+    "recordAction",
+    "recordTools",
+    "refreshLocks",
+    "retryTools",
+    "situation",
+    "spoken",
+    "view",
+    "writingTools"
+  ],
+  "constructorChange": "사용하지 않게 된 렌더 키 필드만 제거. 스토리지·컨텍스트 초기화는 유지."
+}

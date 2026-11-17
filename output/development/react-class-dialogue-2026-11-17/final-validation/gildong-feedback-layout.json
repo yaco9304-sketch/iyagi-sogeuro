@@ -1,0 +1,42 @@
+[
+  {
+    "tag": "experience-record-actions",
+    "text": "내 기록 보기글 내려받기이 기기에서 지우기",
+    "rect": {
+      "x": 970.875,
+      "y": -90.625,
+      "width": 222.125,
+      "height": 176,
+      "top": -90.625,
+      "right": 1193,
+      "bottom": 85.375,
+      "left": 970.875
+    },
+    "visible": true,
+    "parents": [
+      "experience-finish",
+      "palace-original palace-reflection",
+      "palace-sheet character-work dialogue-class"
+    ]
+  },
+  {
+    "tag": "teacher-feedback-received",
+    "text": "선생님이 남긴 의견지금 제출한 글에 대한 의견이에요.교사질문_gildong: 작품의 어떤 말이 이 생각을 뒷받침하나요?",
+    "rect": {
+      "x": 163,
+      "y": 373.15625,
+      "width": 1040,
+      "height": 158,
+      "top": 373.15625,
+      "right": 1203,
+      "bottom": 531.15625,
+      "left": 163
+    },
+    "visible": true,
+    "parents": [
+      "",
+      "class-writing-tools",
+      "class-writing-disclosure"
+    ]
+  }
+]

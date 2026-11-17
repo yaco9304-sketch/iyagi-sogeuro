@@ -1,0 +1,106 @@
+{
+  "candidateModuleOverride": null,
+  "origin": "http://127.0.0.1:58796",
+  "checks": [
+    {
+      "activity": "father-role-learning-dialogue-v1",
+      "overnightReading": true,
+      "elapsedHours": 25,
+      "serverRestart": true,
+      "sameBrowserTabs": true,
+      "originalPage": "1",
+      "result": "pass"
+    },
+    {
+      "activity": "father-role-learning-dialogue-v1",
+      "role": "father",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": false,
+      "soloImport": false,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    }
+  ],
+  "errors": [],
+  "geometry": [
+    {
+      "tag": "father-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 46,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "father-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "father-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "father-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    }
+  ],
+  "imeChecks": [],
+  "hasTouch": false,
+  "compareViewports": [
+    {
+      "width": 320,
+      "height": 740
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "width": 1366,
+      "height": 768
+    }
+  ],
+  "requestCount": 148,
+  "privateTextOutsideWritingEndpoint": false,
+  "teacherCollectionVerified": true,
+  "scope": "selected class definitions, independent Chrome contexts, teacher/student UI actions; viewport/touch emulation, no actual pupils or native tablet keyboard"
+}

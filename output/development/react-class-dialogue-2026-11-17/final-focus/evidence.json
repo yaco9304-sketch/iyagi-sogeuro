@@ -1,0 +1,114 @@
+{
+  "candidateModuleOverride": null,
+  "origin": "http://127.0.0.1:61250",
+  "checks": [
+    {
+      "activity": "gildong-role-learning-dialogue-v1",
+      "nativeDelayedClose": true,
+      "result": "pass"
+    },
+    {
+      "activity": "gildong-role-learning-dialogue-v1",
+      "originalReturnCursor": true,
+      "result": "pass"
+    },
+    {
+      "activity": "gildong-role-learning-dialogue-v1",
+      "role": "gildong",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    }
+  ],
+  "errors": [],
+  "geometry": [
+    {
+      "tag": "gildong-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "gildong-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "gildong-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "gildong-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    }
+  ],
+  "imeChecks": [
+    {
+      "activity": "gildong-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    }
+  ],
+  "hasTouch": false,
+  "compareViewports": [
+    {
+      "width": 320,
+      "height": 740
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "width": 1366,
+      "height": 768
+    }
+  ],
+  "requestCount": 175,
+  "privateTextOutsideWritingEndpoint": false,
+  "teacherCollectionVerified": true,
+  "scope": "current teacher creation; selected class definitions, independent Chrome contexts, teacher/student UI actions; viewport/touch emulation, no actual pupils or native tablet keyboard"
+}

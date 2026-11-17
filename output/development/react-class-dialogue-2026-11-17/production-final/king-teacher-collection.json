@@ -1,0 +1,134 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462481252,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870484394
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "9e365da0-7aea-4b90-b7d3-25caa13215cb",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "6bcfbc19-58b4-4ac5-9c40-af38f03d595e",
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "script": "king-perspective-v1#bc6a5fd5",
+      "revision": 1,
+      "submittedAt": 1794870488789,
+      "speeches": [
+        {
+          "requestId": "6874deab-2490-4ee2-bd66-40b6fa8a8a2b",
+          "sequence": 0,
+          "text": "실제작성_king",
+          "action": "rk-proof",
+          "meaning": "무슨 증거인지 묻기",
+          "speaker": "rabbit",
+          "response": "산에 가서 확인하게 해 주십시오.",
+          "origin": {
+            "kind": "new",
+            "note": "이 선택 뒤에 이어지도록 새로 만든 가상 대화예요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "role-king-proof",
+          "text": "내느낌_king\n\n[혼자 하기에서 남긴 생각 · 용왕 · 체험 전 첫 생각]\n혼자비공개_king",
+          "title": "의심하고 되묻는 용왕",
+          "mark": {
+            "page": 0,
+            "block": 0,
+            "text": "줄거리 요약: 토끼가 간을 몸 밖에 두었다고 말하자 자라가 반박하고, 용왕도 의심한다."
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_king_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "rk-proof",
+      "final": "rk-proof",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "bbbd2baa-c9cb-4a92-b706-a966d63f3929",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "6bcfbc19-58b4-4ac5-9c40-af38f03d595e",
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "script": "king-perspective-v1#bc6a5fd5",
+      "revision": 1,
+      "submittedAt": 1794870488802,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "role-king-proof",
+          "text": "",
+          "title": "의심하고 되묻는 용왕",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_king_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "rk-proof",
+      "final": "rk-send",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "3e73f819-e2ae-4300-9672-ded86fc441e9",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "6bcfbc19-58b4-4ac5-9c40-af38f03d595e",
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "script": "king-perspective-v1#bc6a5fd5",
+      "revision": 1,
+      "submittedAt": 1794870488813,
+      "speeches": [],
+      "reflections": [],
+      "first": "rk-doubt",
+      "final": "rk-doubt",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "b26c8934-8801-4f54-b0ad-d6b9bc37d2d3",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "6bcfbc19-58b4-4ac5-9c40-af38f03d595e",
+      "episode": "palace-draft-v4",
+      "role": "king",
+      "script": "king-perspective-v1#bc6a5fd5",
+      "revision": 1,
+      "submittedAt": 1794870488836,
+      "speeches": [],
+      "reflections": [],
+      "first": "rk-proof",
+      "final": "rk-proof",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

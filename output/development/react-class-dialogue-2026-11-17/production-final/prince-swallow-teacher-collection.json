@@ -1,0 +1,136 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462512734,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870515875
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "1b5cb167-157e-438f-bde9-dab66225ecea",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "e95d0b4f-2032-4677-b7a6-39a89015c6f3",
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "script": "swallow-delivery-v2#711a7b27",
+      "revision": 1,
+      "submittedAt": 1794870521169,
+      "speeches": [
+        {
+          "requestId": "6dbf0c68-cd8d-42f6-b865-188dcbc65299",
+          "sequence": 0,
+          "text": "실제작성_prince-swallow",
+          "action": "sw-time",
+          "meaning": "떠나야 할 사정 전하기",
+          "speaker": "prince",
+          "response": "다락방의 젊은 작가가 춥고 배고파 글을 쓰지 못해. 이제 루비는 없으니, 사파이어로 된 내 눈 하나를 그에게 가져다주렴.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "작가의 사정과 눈을 보내 달라는 부탁",
+            "location": "보관 1910년 영문판 731~755행",
+            "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "swallow-another-night",
+          "text": "내느낌_prince-swallow\n\n[혼자 하기에서 남긴 생각 · 제비 · 체험 전 첫 생각]\n혼자비공개_prince-swallow",
+          "title": "반복되는 한밤과 제비의 망설임",
+          "mark": {
+            "page": 1,
+            "block": 0,
+            "text": "제비: 한밤 더 기다려 드릴게요. 그에게 루비를 하나 더 가져다줄까요?"
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_prince-swallow_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "sw-time",
+      "final": "sw-time",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "ab8a5201-dac8-41c4-b850-8197823adaaf",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "e95d0b4f-2032-4677-b7a6-39a89015c6f3",
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "script": "swallow-delivery-v2#711a7b27",
+      "revision": 1,
+      "submittedAt": 1794870521191,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "swallow-another-night",
+          "text": "",
+          "title": "반복되는 한밤과 제비의 망설임",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_prince-swallow_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "sw-time",
+      "final": "sw-cold",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "e6aea986-d97b-4b64-bbd9-7bbc87fd20c1",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "e95d0b4f-2032-4677-b7a6-39a89015c6f3",
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "script": "swallow-delivery-v2#711a7b27",
+      "revision": 1,
+      "submittedAt": 1794870521213,
+      "speeches": [],
+      "reflections": [],
+      "first": "sw-task",
+      "final": "sw-task",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "1c208b7e-d9bd-4682-b3e6-4d1d646344f3",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "e95d0b4f-2032-4677-b7a6-39a89015c6f3",
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "script": "swallow-delivery-v2#711a7b27",
+      "revision": 1,
+      "submittedAt": 1794870521230,
+      "speeches": [],
+      "reflections": [],
+      "first": "sw-time",
+      "final": "sw-time",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

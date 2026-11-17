@@ -1,0 +1,93 @@
+{
+  "version": "class-writing-v1",
+  "expiresAt": 1797462412559,
+  "deleted": false,
+  "records": [
+    {
+      "participant": "c938d427-ecd9-47c9-8862-5727a46066d1",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "e40cfc3e-ba8c-4e4e-bfd8-479a522724bb",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v2#90e87115",
+      "revision": 1,
+      "submittedAt": 1794870419557,
+      "speeches": [
+        {
+          "requestId": "17854aae-c36c-435f-b06b-dadf49c44d90",
+          "sequence": 0,
+          "text": "실제작성_shirt-changnam",
+          "action": "s-public",
+          "meaning": "셔츠가 없다고 지금 말하기",
+          "speaker": "teacher",
+          "response": "안에 입은 것이 없다고? 어찌 된 일이냐? 웃옷은 여미고 있어라.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "셔츠가 없는 까닭을 묻는 선생님",
+            "location": "만년 셔츠3절 “왜 셔츠를 안 입었니?”",
+            "note": "원작의 물음을 가져왔고, 웃옷을 여미라는 뒷말은 체험을 위해 썼어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "shirt-hesitation",
+          "text": "내느낌_shirt-changnam",
+          "title": "만년 샤쓰라는 말"
+        }
+      ],
+      "first": "s-public",
+      "final": "s-public",
+      "history": []
+    },
+    {
+      "participant": "435fc466-cc83-42c8-a8bb-15ee9f228deb",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "e40cfc3e-ba8c-4e4e-bfd8-479a522724bb",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v2#90e87115",
+      "revision": 1,
+      "submittedAt": 1794870419576,
+      "speeches": [],
+      "reflections": [],
+      "first": "s-joke",
+      "final": "s-joke",
+      "history": []
+    },
+    {
+      "participant": "5c927b38-5abb-42b3-8f3c-ef71ef8eaa6f",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "e40cfc3e-ba8c-4e4e-bfd8-479a522724bb",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v2#90e87115",
+      "revision": 1,
+      "submittedAt": 1794870419590,
+      "speeches": [],
+      "reflections": [],
+      "first": "s-private",
+      "final": "s-private",
+      "history": []
+    },
+    {
+      "participant": "d261b6db-ce9a-46ab-a19b-963aa3001a5e",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "e40cfc3e-ba8c-4e4e-bfd8-479a522724bb",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v2#90e87115",
+      "revision": 1,
+      "submittedAt": 1794870419623,
+      "speeches": [],
+      "reflections": [],
+      "first": "s-public",
+      "final": "s-public",
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462721164,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870724118
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "cf0f08e3-4f8b-49dd-9af1-7fbf5f1972a9",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "cb970a17-716d-4164-a23b-b3c4b3eec10b",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v3#7121f818",
+      "revision": 1,
+      "submittedAt": 1794870736241,
+      "speeches": [
+        {
+          "requestId": "edf4479e-9ace-4b14-a2ae-1ebdaf6389f2",
+          "sequence": 0,
+          "text": "실제작성_prince-statue",
+          "action": "p-ruby",
+          "meaning": "내 루비를 아이의 집에 전해 달라고 부탁하기",
+          "speaker": "swallow",
+          "response": "네 발이 붙어 있구나. 하지만 나는 이집트로 가야 해. 여기는 춥고 친구들이 기다리고 있어.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "첫 부탁을 들은 제비의 이집트 이야기",
+            "location": "The Happy Prince, “I am waited for in Egypt”",
+            "note": "이집트에서 친구들이 기다린다는 떠날 사정은 원작에서 가져왔어요. 오늘 밤 떠난다는 말과 내 부탁에 답하는 앞말은 체험에 맞춰 썼어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "prince-feet",
+          "text": "내느낌_prince-statue\n\n[혼자 하기에서 남긴 생각 · 왕자 · 체험 전 생각]\n혼자비공개_prince-statue",
+          "title": "하룻밤을 부탁하는 왕자",
+          "mark": {
+            "page": 1,
+            "block": 0,
+            "text": "제비: 이집트에서 친구들이 나를 기다리고 있어요."
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_prince-statue_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "p-ruby",
+      "final": "p-ruby",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "0e365ca3-18a3-444b-a5b3-ad2467d46ac5",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "cb970a17-716d-4164-a23b-b3c4b3eec10b",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v3#7121f818",
+      "revision": 1,
+      "submittedAt": 1794870736270,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "prince-feet",
+          "text": "",
+          "title": "하룻밤을 부탁하는 왕자",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_prince-statue_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "p-ruby",
+      "final": "p-time",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "19f175a4-b939-42bb-a054-511a4ae931c9",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "cb970a17-716d-4164-a23b-b3c4b3eec10b",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v3#7121f818",
+      "revision": 1,
+      "submittedAt": 1794870736293,
+      "speeches": [],
+      "reflections": [],
+      "first": "p-listen",
+      "final": "p-listen",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "b2aeb212-5c6f-4851-9ef1-e61968a1e89f",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "cb970a17-716d-4164-a23b-b3c4b3eec10b",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v3#7121f818",
+      "revision": 1,
+      "submittedAt": 1794870736314,
+      "speeches": [],
+      "reflections": [],
+      "first": "p-ruby",
+      "final": "p-ruby",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797470578838,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794878583128
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "ebea5bfb-a61a-44e5-b2a4-5bfcc30f4557",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "90939ecd-558f-48e5-ba6f-10b090f1ed4d",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794878590670,
+      "speeches": [
+        {
+          "requestId": "290e268a-282f-48be-842f-cab2aae1563f",
+          "sequence": 0,
+          "text": "실제작성_gildong",
+          "action": "g-name",
+          "meaning": "아버지라 부르기",
+          "speaker": "father",
+          "response": "그 호칭은 삼가라. 재상 집안에서 이런 처지에 있는 이가 너 하나뿐이더냐?",
+          "origin": {
+            "kind": "adapted",
+            "scene": "원작의 달밤, 아버지가 신분을 내세워 꾸짖는 말",
+            "location": "보관 전사본1100행, 아버지가 신분을 내세워 꾸짖는 말",
+            "note": "원작 대사를 짧게 바꾸어 이 선택의 대답으로 놓았어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "honggildong-name",
+          "text": "내느낌_gildong\n\n[혼자 하기에서 남긴 생각 · 길동 · 체험 전 첫 생각]\n혼자비공개_gildong",
+          "title": "달밤에 나눈 말",
+          "mark": {
+            "page": 1,
+            "block": 0,
+            "text": "아버지는 그 말을 듣고 길동이 가엾었다. 하지만 그 뜻을 위로해 주면 마음이 제멋대로 될까 걱정하여 크게 꾸짖었다."
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_gildong_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "g-name",
+      "final": "g-name",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "ff0676a1-6271-425f-9843-9fc47dc11cec",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "90939ecd-558f-48e5-ba6f-10b090f1ed4d",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794878590708,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "honggildong-name",
+          "text": "",
+          "title": "달밤에 나눈 말",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_gildong_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "g-name",
+      "final": "g-hard",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "a5a75678-f446-436f-ac5c-a49185feb6cc",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "90939ecd-558f-48e5-ba6f-10b090f1ed4d",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794878590738,
+      "speeches": [],
+      "reflections": [],
+      "first": "g-chance",
+      "final": "g-chance",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "c225844d-3ee9-4a89-9c69-8a1cb0b89ab0",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "90939ecd-558f-48e5-ba6f-10b090f1ed4d",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794878590781,
+      "speeches": [],
+      "reflections": [],
+      "first": "g-name",
+      "final": "g-name",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-11-17T01:36:44.218158+00:00",
+  "productCommit": "ecfac5b182e5b66b4b8bfc8b191f0329bdc9431e",
+  "method": "기존 사용자 승인에 따른 git push와 Vercel production CLI 배포. inspect의 Ready/alias 및 student 빌드 로그 확인. 배포 URL 직접 요청 없음.",
+  "student": {
+    "id": "dpl_5yx2UmKDSevCwEqsz2m771ynZ4Zd",
+    "url": "https://iyagi-sogeuro-6f0m6h66l-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_zSbqjquLNo4MgAYaFRWwt4CBg8M8",
+    "url": "https://iyagi-sogeuro-teacher-lbuaciiaq-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready"
+  }
+}

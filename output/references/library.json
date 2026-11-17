@@ -16756,6 +16756,17 @@
             "output/development/react-rooms-2026-11-17/verification.json"
           ],
           "limitations": "메인 자체 검증/Chrome 에뮬레이션. 실기기·학생 연구·성능·외부 검수 아님. 과거 fixture 수업과 현재 기본 개설 구분. 전체 전환 진행 중."
+        },
+        {
+          "date": "2026-11-17",
+          "read_scope": "Modern Web Guidance dialog 전문221행. 기존 같은 인물 수업·비교·원작·개인 글/교사 피드백·정확한 pending 재전송 소스와 Chrome 실제 UI 흐름 확인. 새 논문·React 공식 문서 신규 열람 주장 없음.",
+          "design_use": "지속 React root·native dialog portal, IME·커서·원작 복귀 유지, 원작/내 경험/친구 비교의 단독 부품 공유. 현재/과거 판본별 기능과 개인 글 공개 범위 보존.",
+          "evidence_paths": [
+            "output/development/react-class-dialogue-2026-11-17/README.md",
+            "output/development/react-class-dialogue-2026-11-17/dialog-guide.md",
+            "output/development/react-class-dialogue-2026-11-17/verification.json"
+          ],
+          "limitations": "메인 자체 검증/Chrome 에뮬레이션. 전체 전환·실기기·학생 연구·성능·외부 검수 아님."
         }
       ],
       "implementation_history": [
@@ -16827,6 +16838,14 @@
           "validation": "output/development/react-rooms-2026-11-17/verification.json",
           "deployment": "output/development/react-rooms-2026-11-17/deployment.json",
           "limitations": "ClassroomDialogue·LiteraryReader/ReadingRoom와 기록·기존 classroom.html 교사·왕자 세 밤·잔여 DOM 후속. 전체 전환 완료 아님."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "5작품 같은 인물 수업 ClassroomDialogue JSX/strict TS, 공통 단독 읽기 부품 재사용, 기존 HTML 전용19메서드 삭제·29비즈니스 메서드 바이트 보존",
+          "code_commit": "ecfac5b182e5b66b4b8bfc8b191f0329bdc9431e",
+          "validation": "output/development/react-class-dialogue-2026-11-17/verification.json",
+          "deployment": "output/development/react-class-dialogue-2026-11-17/deployment.json",
+          "limitations": "심화 읽기/기록·기존 classroom.html 교사·왕자 세 밤·전역 DOM 후속. 전체 전환 미완료."
         }
       ]
     },

@@ -1,0 +1,134 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462491312,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870494472
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "ddfde759-ffde-4166-b491-966b50cc32d6",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "2407bc8f-5bfe-424e-89b5-003b7f0d69a8",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "script": "emperor-perspective-v2#aba1166e",
+      "revision": 1,
+      "submittedAt": 1794870500187,
+      "speeches": [
+        {
+          "requestId": "635d7fa4-54a2-488b-8dae-f75c11badf79",
+          "sequence": 0,
+          "text": "실제작성_emperor-king",
+          "action": "ek-delay",
+          "meaning": "더 살핀 뒤 행진 옷을 정하겠다고 하기",
+          "speaker": "weaver",
+          "response": "행진 준비를 기다리게 하시겠습니까?",
+          "origin": {
+            "kind": "new",
+            "note": "이 선택 뒤에 이어지도록 새로 만든 가상 대화예요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "role-emperor-loom",
+          "text": "내느낌_emperor-king\n\n[혼자 하기에서 남긴 생각 · 임금 · 체험 전 첫 생각]\n혼자비공개_emperor-king",
+          "title": "아무것도 보이지 않는 임금",
+          "mark": {
+            "page": 0,
+            "block": 0,
+            "text": "임금은 신하들을 데리고 직공에게 갔다. 먼저 다녀간 두 신하가 빈 베틀을 가리키며 무늬와 색을 보라고 했다."
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_emperor-king_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "ek-delay",
+      "final": "ek-delay",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "de6620c7-238d-437d-a873-da93cdcb7d9a",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "2407bc8f-5bfe-424e-89b5-003b7f0d69a8",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "script": "emperor-perspective-v2#aba1166e",
+      "revision": 1,
+      "submittedAt": 1794870500203,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "role-emperor-loom",
+          "text": "",
+          "title": "아무것도 보이지 않는 임금",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_emperor-king_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "ek-delay",
+      "final": "ek-private",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "45834c37-6a07-4acb-a140-c3af1440e095",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "2407bc8f-5bfe-424e-89b5-003b7f0d69a8",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "script": "emperor-perspective-v2#aba1166e",
+      "revision": 1,
+      "submittedAt": 1794870500225,
+      "speeches": [],
+      "reflections": [],
+      "first": "ek-agree",
+      "final": "ek-agree",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "06259dd1-ce7c-494f-9447-81f141ab11fa",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "2407bc8f-5bfe-424e-89b5-003b7f0d69a8",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "script": "emperor-perspective-v2#aba1166e",
+      "revision": 1,
+      "submittedAt": 1794870500235,
+      "speeches": [],
+      "reflections": [],
+      "first": "ek-delay",
+      "final": "ek-delay",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

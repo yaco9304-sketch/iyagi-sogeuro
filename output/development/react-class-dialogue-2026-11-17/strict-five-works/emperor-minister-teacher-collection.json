@@ -1,0 +1,136 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462737433,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870740349
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "fc528607-d8a1-4a80-83ab-5d1f4d3c6c13",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "ce706fda-2771-4b37-88cb-8c48a9b0fc1c",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v4#70d69198",
+      "revision": 1,
+      "submittedAt": 1794870750955,
+      "speeches": [
+        {
+          "requestId": "7069a24e-53c7-4fee-8c3a-c5b7d6ee3c4d",
+          "sequence": 0,
+          "text": "실제작성_emperor-minister",
+          "action": "e-unseen",
+          "meaning": "내 눈에는 옷감이 보이지 않는다고 말하기",
+          "speaker": "weaver",
+          "response": "아주 가는 천이라 그렇습니다. 찬찬히 보십시오. 이 일을 맡을 자격이 없는 분은 아니시겠지요?",
+          "origin": {
+            "kind": "adapted",
+            "scene": "신하가 자격과 어리석음을 걱정하는 상황",
+            "location": "Keiserens nye Klæder, 신하의 첫 방문과 속생각",
+            "note": "원작에서는 신하가 속으로 두려워해요. 체험에서는 직공이 그 걱정을 건드리는 대답으로 바꾸었어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "emperor-fear",
+          "text": "내느낌_emperor-minister\n\n[혼자 하기에서 남긴 생각 · 신하 · 체험 전 첫 생각]\n혼자비공개_emperor-minister",
+          "title": "신하의 말, 임금의 말",
+          "mark": {
+            "page": 2,
+            "block": 0,
+            "text": "신하: 아, 아름답군요! 정말 멋집니다! 이 무늬와 색깔이라니! 임금님께 제가 대단히 마음에 들어 한다고 전하겠습니다."
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_emperor-minister_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "e-unseen",
+      "final": "e-unseen",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "3d89dccb-37f6-4340-8167-eec57681817c",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "ce706fda-2771-4b37-88cb-8c48a9b0fc1c",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v4#70d69198",
+      "revision": 1,
+      "submittedAt": 1794870750978,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "emperor-fear",
+          "text": "",
+          "title": "신하의 말, 임금의 말",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_emperor-minister_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "e-unseen",
+      "final": "e-praise",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "fc3eddb5-670c-4db1-922b-408646887ecb",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "ce706fda-2771-4b37-88cb-8c48a9b0fc1c",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v4#70d69198",
+      "revision": 1,
+      "submittedAt": 1794870751011,
+      "speeches": [],
+      "reflections": [],
+      "first": "e-detail",
+      "final": "e-detail",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "ae4e2fea-c783-4672-af9d-ee3cedfbb14f",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "ce706fda-2771-4b37-88cb-8c48a9b0fc1c",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v4#70d69198",
+      "revision": 1,
+      "submittedAt": 1794870751037,
+      "speeches": [],
+      "reflections": [],
+      "first": "e-unseen",
+      "final": "e-unseen",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

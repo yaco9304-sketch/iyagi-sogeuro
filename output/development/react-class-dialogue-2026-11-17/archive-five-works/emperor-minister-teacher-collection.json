@@ -1,0 +1,93 @@
+{
+  "version": "class-writing-v1",
+  "expiresAt": 1797462420528,
+  "deleted": false,
+  "records": [
+    {
+      "participant": "a2699ccf-6807-480b-a79b-ccd555a53647",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "bbd1790b-b637-4967-85f9-05e593b68174",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v2#baaac98c",
+      "revision": 1,
+      "submittedAt": 1794870428055,
+      "speeches": [
+        {
+          "requestId": "9980413f-50d5-482c-a811-a49d1ee456e9",
+          "sequence": 0,
+          "text": "실제작성_emperor-minister",
+          "action": "e-unseen",
+          "meaning": "내 눈에는 옷감이 보이지 않는다고 말하기",
+          "speaker": "weaver",
+          "response": "아주 가는 천이라 그렇습니다. 찬찬히 보십시오. 이 일을 맡을 자격이 없는 분은 아니시겠지요?",
+          "origin": {
+            "kind": "adapted",
+            "scene": "신하가 자격과 어리석음을 걱정하는 상황",
+            "location": "Keiserens nye Klæder, 신하의 첫 방문과 속생각",
+            "note": "원작에서는 신하가 속으로 두려워해요. 체험에서는 직공이 그 걱정을 건드리는 대답으로 바꾸었어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "emperor-fear",
+          "text": "내느낌_emperor-minister",
+          "title": "속으로 한 말, 입 밖으로 한 말"
+        }
+      ],
+      "first": "e-unseen",
+      "final": "e-unseen",
+      "history": []
+    },
+    {
+      "participant": "94e08a06-985a-4f1b-b9e9-99197c1380a7",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "bbd1790b-b637-4967-85f9-05e593b68174",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v2#baaac98c",
+      "revision": 1,
+      "submittedAt": 1794870428068,
+      "speeches": [],
+      "reflections": [],
+      "first": "e-praise",
+      "final": "e-praise",
+      "history": []
+    },
+    {
+      "participant": "a459efc0-a869-4c7b-8078-db00c7a371da",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "bbd1790b-b637-4967-85f9-05e593b68174",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v2#baaac98c",
+      "revision": 1,
+      "submittedAt": 1794870428083,
+      "speeches": [],
+      "reflections": [],
+      "first": "e-detail",
+      "final": "e-detail",
+      "history": []
+    },
+    {
+      "participant": "24b9f34e-c678-4c44-99f3-d1358c4ac65a",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "bbd1790b-b637-4967-85f9-05e593b68174",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "script": "minister-conversation-v2#baaac98c",
+      "revision": 1,
+      "submittedAt": 1794870428101,
+      "speeches": [],
+      "reflections": [],
+      "first": "e-unseen",
+      "final": "e-unseen",
+      "history": []
+    }
+  ]
+}

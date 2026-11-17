@@ -1,0 +1,116 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462432202,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870435431
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "b70cc087-594d-4b9b-a776-44d50b7d9dbe",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "ba28a7b9-78a9-4a12-aea8-5cfb59a2de75",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-friend",
+      "script": "shirt-friend-conversation-v2#c5a42e00",
+      "revision": 1,
+      "submittedAt": 1794870438890,
+      "speeches": [
+        {
+          "requestId": "35b18797-202a-4158-ab76-a6f1bc600f94",
+          "sequence": 0,
+          "text": "실제작성_shirt-friend",
+          "action": "cf-joke",
+          "meaning": "늘 하던 우스갯소리처럼 웃으며 묻기",
+          "speaker": "changnam",
+          "response": "맨몸이니까 갈아입을 일은 없잖아. 그래도 오늘은 좀 춥다.",
+          "origin": {
+            "kind": "new",
+            "note": "원작의 여러 학생을 바탕으로 새로 만든 한 친구와 창남이의 가상 대화예요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "friend-shirt-laughter",
+          "text": "내느낌_shirt-friend\n\n[혼자 하기에서 남긴 생각 · 친구 · 창남이를 보며 웃는 아이들]\n혼자비공개_shirt-friend",
+          "title": "창남이를 보며 웃는 아이들"
+        }
+      ],
+      "first": "cf-joke",
+      "final": "cf-joke",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "5237ba66-af04-4795-9136-096e95a76e52",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "ba28a7b9-78a9-4a12-aea8-5cfb59a2de75",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-friend",
+      "script": "shirt-friend-conversation-v2#c5a42e00",
+      "revision": 1,
+      "submittedAt": 1794870438900,
+      "speeches": [],
+      "reflections": [],
+      "first": "cf-wait",
+      "final": "cf-wait",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "a2a402fd-05db-40ee-9cd4-f13594351f87",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "ba28a7b9-78a9-4a12-aea8-5cfb59a2de75",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-friend",
+      "script": "shirt-friend-conversation-v2#c5a42e00",
+      "revision": 1,
+      "submittedAt": 1794870438917,
+      "speeches": [],
+      "reflections": [],
+      "first": "cf-cold",
+      "final": "cf-cold",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "35c6896d-f737-4cce-b7c5-ba00862fa24f",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "ba28a7b9-78a9-4a12-aea8-5cfb59a2de75",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-friend",
+      "script": "shirt-friend-conversation-v2#c5a42e00",
+      "revision": 1,
+      "submittedAt": 1794870438935,
+      "speeches": [],
+      "reflections": [],
+      "first": "cf-joke",
+      "final": "cf-joke",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "version": "class-writing-v1",
+  "expiresAt": 1797462395076,
+  "deleted": false,
+  "records": [
+    {
+      "participant": "faf69ae3-438f-4a6b-af45-994214ce7f1f",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "6d375cb4-39ec-40e0-9fff-b76fcb6067f2",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794870402920,
+      "speeches": [
+        {
+          "requestId": "e5b9fc92-d9c0-4758-b2bb-c2c418362789",
+          "sequence": 0,
+          "text": "실제작성_gildong",
+          "action": "g-name",
+          "meaning": "아버지라 부르기",
+          "speaker": "father",
+          "response": "그 호칭은 삼가라. 재상 집안에서 이런 처지에 있는 이가 너 하나뿐이더냐?",
+          "origin": {
+            "kind": "adapted",
+            "scene": "원작의 달밤, 아버지가 신분을 내세워 꾸짖는 말",
+            "location": "보관 전사본1100행, 아버지가 신분을 내세워 꾸짖는 말",
+            "note": "원작 대사를 짧게 바꾸어 이 선택의 대답으로 놓았어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "honggildong-name",
+          "text": "내느낌_gildong",
+          "title": "달밤에 나눈 말"
+        }
+      ],
+      "first": "g-name",
+      "final": "g-name",
+      "history": []
+    },
+    {
+      "participant": "3f771b90-f174-4ceb-87aa-266f3ce7cb7c",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "6d375cb4-39ec-40e0-9fff-b76fcb6067f2",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794870402937,
+      "speeches": [],
+      "reflections": [],
+      "first": "g-hard",
+      "final": "g-hard",
+      "history": []
+    },
+    {
+      "participant": "4b39cc76-1b7c-469e-a4b8-5328d9801457",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "6d375cb4-39ec-40e0-9fff-b76fcb6067f2",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794870402953,
+      "speeches": [],
+      "reflections": [],
+      "first": "g-chance",
+      "final": "g-chance",
+      "history": []
+    },
+    {
+      "participant": "6bd16184-0879-4570-aca9-1106c54ba91b",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "6d375cb4-39ec-40e0-9fff-b76fcb6067f2",
+      "episode": "honggildong-v3",
+      "role": "gildong",
+      "script": "gildong-conversation-v3#7e3980f8",
+      "revision": 1,
+      "submittedAt": 1794870402974,
+      "speeches": [],
+      "reflections": [],
+      "first": "g-name",
+      "final": "g-name",
+      "history": []
+    }
+  ]
+}

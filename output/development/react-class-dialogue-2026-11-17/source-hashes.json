@@ -1,0 +1,92 @@
+{
+  "recordedAt": "2026-11-17T01:25:40.375794+00:00",
+  "frozenBoundaries": [
+    {
+      "path": "web/dist/room-client.js",
+      "sha256": "35bfdbdb6fd5375e8a271338d096c08e6d3a39cc94c4d53d40fc271081d4f31f",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/dist/character-experience-engine.js",
+      "sha256": "7b4078ee408f94e36307b4d2e2621ad3dbcfbdd96eee86f9c59f8a867f273731",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/dist/character-experience-data.js",
+      "sha256": "2019d4e430d755819ed1fc5fcb94884004915355d53afa3ac46f782129bcf996",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/dist/dialogue-activity.js",
+      "sha256": "b71c098453705030232f5b6da68d5b463063333554f0d9d092ad3b4bc43fdbbf",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/dist/episode-registry.js",
+      "sha256": "6cd8a1dd777380f5f437a8d36e07598fa4c255fb58a87e4a8a9377be3e665067",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/dist/reading-support.js",
+      "sha256": "99ca302a83d705bf867f25de152d6a6c43a62ccde7c1ea5aa0f8d0dcb48ac8fb",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/server/room-store.js",
+      "sha256": "c32e65aa51a5cc72fbc18c1e7672595d8b80cdb9183de6cd7193b6fba9ac4335",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/server/dialogue-flow.js",
+      "sha256": "dec10f5fd9ecdd4afa38ad9ae0da27f584f8ea9ce678fa53d3199f5b0b6fe699",
+      "byteIdenticalTo": "14fe22c"
+    },
+    {
+      "path": "web/server/class-writing-store.js",
+      "sha256": "b2cae469fa148715758d9ddef729c269b03c7e406f48254f283ccea452865d7b",
+      "byteIdenticalTo": "14fe22c"
+    }
+  ],
+  "productFiles": [
+    {
+      "path": "web/src/services/class-dialogue-store.ts",
+      "sha256": "1527f3e26fdab26f8cb407b40f587f138be0b766cdc38f47f3b766b7421f8a46"
+    },
+    {
+      "path": "web/src/classroom/Dialogue.tsx",
+      "sha256": "210beebda0797358ef0ddde965fffd1d935015385032ef5b7747660b5a39c9fb"
+    },
+    {
+      "path": "web/src/classroom/mount.tsx",
+      "sha256": "03ea15dc82cf8a2a7181c91b8d6c44b951423cd6f555cc83c4f6c20bccab8368"
+    },
+    {
+      "path": "web/src/services/legacy-reading.ts",
+      "sha256": "6a0b5dd71fef0122d8ec9c76b305c3a3787e1085dbe3c31c2b71140176f93dea"
+    },
+    {
+      "path": "web/src/contracts/legacy.ts",
+      "sha256": "2543abaa3aacdd5e21683dbbd4b59f3d7c8024bc18a155a6b1edba52cba44b51"
+    },
+    {
+      "path": "web/src/legacy/ReadingCycle.tsx",
+      "sha256": "a8b5e5b0813d1feca5c8c6d3f34b44df22d77bb5818098e1ca9c96733d43484c"
+    },
+    {
+      "path": "web/dist/classroom-dialogue.js",
+      "sha256": "3bab6a3b009a3853cb34204414df44175255847b55e4edd10cedb228b8382348"
+    },
+    {
+      "path": "web/dist/story-app.js",
+      "sha256": "e06386f9ec1a0c1d7a193c359abf3c10c1bd5fcc3962687f6ff23a0b3fda25f9"
+    },
+    {
+      "path": "web/dist/teacher-feedback.js",
+      "sha256": "f1a8bdffd88583e9561ccb3bbf7fab67604439cff28dfd4a782b8f868fc0e326"
+    },
+    {
+      "path": "web/tools/build-ui.mjs",
+      "sha256": "c7d2dbad035060f7f423ad3b28af15bc5a772d72d6b333e58a03b2b09bdf7b57"
+    }
+  ]
+}

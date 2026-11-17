@@ -1,0 +1,116 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462422721,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870426040
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "94851dcb-7b85-4b5c-abd6-ede562d1d00d",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "db2acf2c-0b61-4025-b12c-09e048170679",
+      "episode": "happy-prince-v1",
+      "role": "prince-mother",
+      "script": "seamstress-conversation-v1#6be2d56d",
+      "revision": 1,
+      "submittedAt": 1794870429636,
+      "speeches": [
+        {
+          "requestId": "25c27cf7-4f89-4e72-badc-b75598e9e005",
+          "sequence": 0,
+          "text": "실제작성_prince-mother",
+          "action": "pm-fruit",
+          "meaning": "아이가 찾는 먹을 것을 부탁하기",
+          "speaker": "swallow",
+          "response": "먹을 것은 가져오지 못했어요. 대신 이 루비를 두고 갈게요.",
+          "origin": {
+            "kind": "new",
+            "note": "잠들지 않은 어머니와 제비가 만났다면 어떨지 새로 만든 대화예요. 원작에서 어머니가 한 말은 아니에요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "prince-seamstress-sleep",
+          "text": "내느낌_prince-mother\n\n[혼자 하기에서 남긴 생각 · 재봉사 · 궁전의 말, 잠든 어머니]\n혼자비공개_prince-mother",
+          "title": "궁전의 말, 잠든 어머니"
+        }
+      ],
+      "first": "pm-fruit",
+      "final": "pm-fruit",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "c9c70296-cfaa-494a-b686-15f213b9aab9",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "db2acf2c-0b61-4025-b12c-09e048170679",
+      "episode": "happy-prince-v1",
+      "role": "prince-mother",
+      "script": "seamstress-conversation-v1#6be2d56d",
+      "revision": 1,
+      "submittedAt": 1794870429654,
+      "speeches": [],
+      "reflections": [],
+      "first": "pm-ask",
+      "final": "pm-ask",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "a56ea178-d43b-4b1f-b842-28ce6c4892e2",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "db2acf2c-0b61-4025-b12c-09e048170679",
+      "episode": "happy-prince-v1",
+      "role": "prince-mother",
+      "script": "seamstress-conversation-v1#6be2d56d",
+      "revision": 1,
+      "submittedAt": 1794870429670,
+      "speeches": [],
+      "reflections": [],
+      "first": "pm-fan",
+      "final": "pm-fan",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "d2c7eb86-69db-4d34-a002-2101d459fa46",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "db2acf2c-0b61-4025-b12c-09e048170679",
+      "episode": "happy-prince-v1",
+      "role": "prince-mother",
+      "script": "seamstress-conversation-v1#6be2d56d",
+      "revision": 1,
+      "submittedAt": 1794870429688,
+      "speeches": [],
+      "reflections": [],
+      "first": "pm-fruit",
+      "final": "pm-fruit",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

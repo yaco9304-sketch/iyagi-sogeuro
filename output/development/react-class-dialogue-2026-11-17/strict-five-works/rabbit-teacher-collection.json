@@ -1,0 +1,136 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462702861,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870705862
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "75df2b92-f457-4fd8-a60a-a3a5372121b3",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "54cabcf4-0fd4-4494-9f7a-ea3ad91ee9aa",
+      "episode": "palace-draft-v4",
+      "role": "rabbit",
+      "script": "tokki-court-class-v3#c09282bb",
+      "revision": 1,
+      "submittedAt": 1794870720000,
+      "speeches": [
+        {
+          "requestId": "a1e93497-5191-4163-af67-a747b8bf9d51",
+          "sequence": 0,
+          "text": "실제작성_rabbit",
+          "action": "claim",
+          "meaning": "간을 산에 두고 왔으며, 육지에 가야 가져올 수 있다고 주장한다.",
+          "speaker": "king",
+          "response": "“간이 산에 있다고? 어떻게 확인할 수 있느냐?” 용왕이 되묻는다.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "증거를 묻는 용왕",
+            "location": "『토생전』 PDF 27쪽",
+            "note": "원작의 증거를 묻는 말을 내 말에 대한 대답으로 바꾸었어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "class-tokki-claim",
+          "text": "내느낌_rabbit\n\n[혼자 하기에서 남긴 생각 · 토끼 · 체험 전 첫 생각]\n혼자비공개_rabbit",
+          "title": "토끼는 말을 이어 간다.",
+          "mark": {
+            "page": 0,
+            "block": 0,
+            "text": "토끼: 간을 꺼내 두고 다닌다는 증거가 분명합니다."
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_rabbit_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "claim",
+      "final": "claim",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "938f0133-42a1-4bb8-94b4-8e96b11b36db",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "54cabcf4-0fd4-4494-9f7a-ea3ad91ee9aa",
+      "episode": "palace-draft-v4",
+      "role": "rabbit",
+      "script": "tokki-court-class-v3#c09282bb",
+      "revision": 1,
+      "submittedAt": 1794870720027,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "class-tokki-claim",
+          "text": "",
+          "title": "토끼는 말을 이어 간다.",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_rabbit_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "claim",
+      "final": "ask-turtle",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "aa3ea608-fe70-4711-956b-3d7b0e589937",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "54cabcf4-0fd4-4494-9f7a-ea3ad91ee9aa",
+      "episode": "palace-draft-v4",
+      "role": "rabbit",
+      "script": "tokki-court-class-v3#c09282bb",
+      "revision": 1,
+      "submittedAt": 1794870720064,
+      "speeches": [],
+      "reflections": [],
+      "first": "help",
+      "final": "help",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "63a8aece-1946-4e93-8f59-ceb6d1c38240",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "54cabcf4-0fd4-4494-9f7a-ea3ad91ee9aa",
+      "episode": "palace-draft-v4",
+      "role": "rabbit",
+      "script": "tokki-court-class-v3#c09282bb",
+      "revision": 1,
+      "submittedAt": 1794870720081,
+      "speeches": [],
+      "reflections": [],
+      "first": "claim",
+      "final": "claim",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

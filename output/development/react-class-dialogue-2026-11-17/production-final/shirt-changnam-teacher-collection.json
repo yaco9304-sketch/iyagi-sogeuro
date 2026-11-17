@@ -1,0 +1,136 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462562442,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870565690
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "7c329533-8ff1-4c67-bf4c-c991f25a5aa1",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "9b6ab8d6-a795-4e2f-a52d-187b822005bc",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v3#d6e12ffa",
+      "revision": 1,
+      "submittedAt": 1794870571773,
+      "speeches": [
+        {
+          "requestId": "3d9df3da-9d16-47e0-b08a-80c02eb8a1a9",
+          "sequence": 0,
+          "text": "실제작성_shirt-changnam",
+          "action": "s-public",
+          "meaning": "셔츠가 없다고 지금 말하기",
+          "speaker": "teacher",
+          "response": "안에 입은 것이 없다고? 어찌 된 일이냐? 웃옷은 여미고 있어라.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "셔츠가 없는 까닭을 묻는 선생님",
+            "location": "만년 셔츠3절 “왜 셔츠를 안 입었니?”",
+            "note": "원작의 물음을 가져왔고, 웃옷을 여미라는 뒷말은 체험을 위해 썼어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "shirt-hesitation",
+          "text": "내느낌_shirt-changnam\n\n[혼자 하기에서 남긴 생각 · 창남 · 체험 전 첫 생각]\n혼자비공개_shirt-changnam",
+          "title": "만년 샤쓰라는 말",
+          "mark": {
+            "page": 1,
+            "block": 0,
+            "text": "창남: 선생님, 만년 샤쓰도 좋습니까?"
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_shirt-changnam_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "s-public",
+      "final": "s-public",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "a9fd5132-0db0-48c1-9bf0-6300778938b8",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "9b6ab8d6-a795-4e2f-a52d-187b822005bc",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v3#d6e12ffa",
+      "revision": 1,
+      "submittedAt": 1794870571788,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "shirt-hesitation",
+          "text": "",
+          "title": "만년 샤쓰라는 말",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_shirt-changnam_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "s-public",
+      "final": "s-joke",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "a1caac75-79a3-4a9b-b441-fc28b665cfac",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "9b6ab8d6-a795-4e2f-a52d-187b822005bc",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v3#d6e12ffa",
+      "revision": 1,
+      "submittedAt": 1794870571813,
+      "speeches": [],
+      "reflections": [],
+      "first": "s-joke",
+      "final": "s-joke",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "289b1f43-39e1-4616-91fa-2fb44bb41d6e",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "9b6ab8d6-a795-4e2f-a52d-187b822005bc",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "script": "changnam-conversation-v3#d6e12ffa",
+      "revision": 1,
+      "submittedAt": 1794870571829,
+      "speeches": [],
+      "reflections": [],
+      "first": "s-public",
+      "final": "s-public",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

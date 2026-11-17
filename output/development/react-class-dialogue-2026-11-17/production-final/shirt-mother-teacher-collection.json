@@ -1,0 +1,118 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462403642,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870406723
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "80eb6a88-79a8-49fb-9af7-18b16d9050bd",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "ff3ddc89-4a86-46c3-96a0-7b466ea2fbfe",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "script": "shirt-mother-perspective-v1#8ff15280",
+      "revision": 1,
+      "submittedAt": 1794870410265,
+      "speeches": [
+        {
+          "requestId": "41c37e6e-2543-4e08-8425-e2e1c625c0f5",
+          "sequence": 0,
+          "text": "실제작성_shirt-mother",
+          "action": "sm-clothes",
+          "meaning": "창남이 입을 옷도 남았는지 묻기",
+          "speaker": "changnam",
+          "response": "예, 두 벌 남았으니 하나는 어머니 입으시지요.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "두 벌 남았다는 창남의 대답",
+            "location": "만년 셔츠4절, 창남이 나중에 선생님께 전한 말",
+            "note": "원작의 말과 상황을 짧게 바꾸어 이 대화에 놓았어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "role-shirt-mother",
+          "text": "내느낌_shirt-mother\n\n[혼자 하기에서 남긴 생각 · 어머니 · 어머니에게 남긴 말]\n혼자비공개_shirt-mother",
+          "title": "어머니에게 남긴 말"
+        }
+      ],
+      "first": "sm-clothes",
+      "final": "sm-clothes",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "9218f9ca-34dc-4d44-89c5-b0b05d22d209",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "ff3ddc89-4a86-46c3-96a0-7b466ea2fbfe",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "script": "shirt-mother-perspective-v1#8ff15280",
+      "revision": 1,
+      "submittedAt": 1794870410288,
+      "speeches": [],
+      "reflections": [],
+      "first": "sm-road",
+      "final": "sm-road",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "24c8c73c-6407-46c2-8f3c-c434978206b4",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "ff3ddc89-4a86-46c3-96a0-7b466ea2fbfe",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "script": "shirt-mother-perspective-v1#8ff15280",
+      "revision": 1,
+      "submittedAt": 1794870410309,
+      "speeches": [],
+      "reflections": [],
+      "first": "sm-warm",
+      "final": "sm-warm",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "a0f80d9e-5e0f-4dc3-b63f-ffb374b86ab4",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "ff3ddc89-4a86-46c3-96a0-7b466ea2fbfe",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-mother",
+      "script": "shirt-mother-perspective-v1#8ff15280",
+      "revision": 1,
+      "submittedAt": 1794870410322,
+      "speeches": [],
+      "reflections": [],
+      "first": "sm-clothes",
+      "final": "sm-clothes",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

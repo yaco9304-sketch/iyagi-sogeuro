@@ -1,0 +1,116 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462450386,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870453511
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "abb7d38d-a6b8-4a60-9b6a-eb869d5ff342",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "d5270688-b17e-49b0-9b24-0121190eae5a",
+      "episode": "happy-prince-v1",
+      "role": "prince-mayor",
+      "script": "mayor-grounded-conversation-v2#4a69f6c9",
+      "revision": 1,
+      "submittedAt": 1794870456603,
+      "speeches": [
+        {
+          "requestId": "ee3b1c11-4e9c-4b10-947e-48b6cf68c1e0",
+          "sequence": 0,
+          "text": "실제작성_prince-mayor",
+          "action": "mg-ask",
+          "meaning": "보석과 금이 어디로 갔는지 동네에 가서 알아보기",
+          "speaker": "councillors",
+          "response": "알아봐야지요! 꼭 알아봐야지요!",
+          "origin": {
+            "kind": "new",
+            "note": "원작에 없는 대화예요. 원작 인물의 처지와 말을 바탕으로 새로 만들었어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "mayor-shabby-statue",
+          "text": "내느낌_prince-mayor\n\n[혼자 하기에서 남긴 생각 · 시장 · 초라해진 동상을 본 시장]\n혼자비공개_prince-mayor",
+          "title": "초라해진 동상을 본 시장"
+        }
+      ],
+      "first": "mg-ask",
+      "final": "mg-ask",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "6cf142e9-98a7-42e2-b36d-32cb8af968e6",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "d5270688-b17e-49b0-9b24-0121190eae5a",
+      "episode": "happy-prince-v1",
+      "role": "prince-mayor",
+      "script": "mayor-grounded-conversation-v2#4a69f6c9",
+      "revision": 1,
+      "submittedAt": 1794870456626,
+      "speeches": [],
+      "reflections": [],
+      "first": "mg-meet",
+      "final": "mg-meet",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "85e6431b-1c1a-484d-9ac5-4343d3c0bdc2",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "d5270688-b17e-49b0-9b24-0121190eae5a",
+      "episode": "happy-prince-v1",
+      "role": "prince-mayor",
+      "script": "mayor-grounded-conversation-v2#4a69f6c9",
+      "revision": 1,
+      "submittedAt": 1794870456634,
+      "speeches": [],
+      "reflections": [],
+      "first": "mg-meet",
+      "final": "mg-meet",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "6e9b2b4a-8c22-4699-82d1-20bb2299bba1",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "d5270688-b17e-49b0-9b24-0121190eae5a",
+      "episode": "happy-prince-v1",
+      "role": "prince-mayor",
+      "script": "mayor-grounded-conversation-v2#4a69f6c9",
+      "revision": 1,
+      "submittedAt": 1794870456642,
+      "speeches": [],
+      "reflections": [],
+      "first": "mg-meet",
+      "final": "mg-meet",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

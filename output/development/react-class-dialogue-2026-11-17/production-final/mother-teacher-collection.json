@@ -1,0 +1,116 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462393910,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870397253
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "0776de95-873b-425a-8f7a-48bc7e2db05e",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "68b43206-58a0-4956-a414-6cd257a1da2f",
+      "episode": "honggildong-v3",
+      "role": "mother",
+      "script": "mother-perspective-v1#65f4d454",
+      "revision": 1,
+      "submittedAt": 1794870400953,
+      "speeches": [
+        {
+          "requestId": "b6e0a64f-a668-4e70-8e0f-54685ad010fc",
+          "sequence": 0,
+          "text": "실제작성_mother",
+          "action": "hm-listen",
+          "meaning": "떠나려는 까닭을 먼저 듣기",
+          "speaker": "gildong",
+          "response": "천대받는 일을 견디기가 어렵습니다. 다른 길을 찾고 싶습니다.",
+          "origin": {
+            "kind": "new",
+            "note": "이 선택 뒤에 이어지도록 새로 만든 가상 대화예요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "role-mother-leaving",
+          "text": "내느낌_mother\n\n[혼자 하기에서 남긴 생각 · 어머니 · 떠나겠다는 말을 들은 어머니]\n혼자비공개_mother",
+          "title": "떠나겠다는 말을 들은 어머니"
+        }
+      ],
+      "first": "hm-listen",
+      "final": "hm-listen",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "d4d8a7fe-454e-46eb-a731-fb1ee9853309",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "68b43206-58a0-4956-a414-6cd257a1da2f",
+      "episode": "honggildong-v3",
+      "role": "mother",
+      "script": "mother-perspective-v1#65f4d454",
+      "revision": 1,
+      "submittedAt": 1794870400985,
+      "speeches": [],
+      "reflections": [],
+      "first": "hm-plan",
+      "final": "hm-plan",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "32d33744-015b-4f04-9bf4-be44736073f4",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "68b43206-58a0-4956-a414-6cd257a1da2f",
+      "episode": "honggildong-v3",
+      "role": "mother",
+      "script": "mother-perspective-v1#65f4d454",
+      "revision": 1,
+      "submittedAt": 1794870401005,
+      "speeches": [],
+      "reflections": [],
+      "first": "hm-stay",
+      "final": "hm-stay",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "7bb034a2-a514-4a4e-93e9-1ceb816be3f9",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "68b43206-58a0-4956-a414-6cd257a1da2f",
+      "episode": "honggildong-v3",
+      "role": "mother",
+      "script": "mother-perspective-v1#65f4d454",
+      "revision": 1,
+      "submittedAt": 1794870401023,
+      "speeches": [],
+      "reflections": [],
+      "first": "hm-listen",
+      "final": "hm-listen",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

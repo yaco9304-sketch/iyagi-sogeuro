@@ -1,0 +1,102 @@
+{
+  "recordedAt": "2026-11-17T01:36:44.218158+00:00",
+  "productCommit": "ecfac5b182e5b66b4b8bfc8b191f0329bdc9431e",
+  "method": "메인 자체 검증. 시스템 Chrome 자동화·에뮬레이션·실제 로컬 서버. 실기기·학생 관찰·외부 검수·성능 측정 아님.",
+  "units": {
+    "passed": 960,
+    "failed": 0,
+    "newStoreTests": 40,
+    "newTeacherBusyTest": 1,
+    "targetedMigratedAndNew": 130
+  },
+  "checks": {
+    "production-final": {
+      "path": "production-final/evidence.json",
+      "passed": true,
+      "completedRoles": 18,
+      "geometry": 78,
+      "imeChecks": 18
+    },
+    "archive-five-works": {
+      "path": "archive-five-works/evidence.json",
+      "passed": true,
+      "completedRoles": 5,
+      "geometry": 20,
+      "imeChecks": 0
+    },
+    "responsive-final": {
+      "path": "responsive-final/evidence.json",
+      "passed": true,
+      "completedRoles": 2,
+      "geometry": 38,
+      "imeChecks": 2
+    },
+    "overnight": {
+      "path": "overnight/evidence.json",
+      "passed": true,
+      "completedRoles": 1,
+      "geometry": 4,
+      "imeChecks": 0
+    },
+    "strict-five-works": {
+      "path": "strict-five-works/evidence.json",
+      "passed": true,
+      "completedRoles": 5,
+      "geometry": 86,
+      "imeChecks": 5
+    },
+    "final-focus": {
+      "path": "final-focus/evidence.json",
+      "passed": true,
+      "completedRoles": 1,
+      "geometry": 4,
+      "imeChecks": 1
+    },
+    "final-validation": {
+      "path": "final-validation/evidence.json",
+      "passed": true,
+      "completedRoles": 1,
+      "geometry": 4,
+      "imeChecks": 1
+    },
+    "solo-regression": {
+      "path": "solo-regression/results.json",
+      "passed": true,
+      "cases": 5,
+      "layouts": 40
+    },
+    "entry-regression": {
+      "path": "entry-regression/results.json",
+      "passed": true,
+      "cases": 21,
+      "layouts": 32
+    },
+    "records-regression": {
+      "path": "records-regression/results.json",
+      "passed": true,
+      "cases": 10,
+      "layouts": 40
+    },
+    "usb": {
+      "path": "usb-final/evidence.json",
+      "passed": true,
+      "checks": 26,
+      "roles": 20
+    }
+  },
+  "preservedBoundaries": "source-hashes.json",
+  "preservedBusiness": "business-preservation.json",
+  "notes": [
+    "production-final은 현재 18역할 전체를 교사 개설 UI와 독립 학생 브라우저 4개로 검사했다. archive-five-works의 과거 5정의는 API 생성+교사 세션 복구로 검사했다.",
+    "전체 18역할 검사 후 추가된 커서/늦은 native close 처리는 StrictMode 5작품과 focused production으로 재검증했다. 마지막 빈 입력 오류·버튼 색은 final-validation의 최신 production 전체 흐름과 최종960단위로 검증했다.",
+    "overnight는 시계25시간 경과 시뮬레이션과 실제 로컬 서버 재시작이며 실제25시간 대기가 아니다.",
+    "자료 표시·교사 피드백 초점 및 구형 테스트 지정자 오류를 수정한 뒤 최종 증거를 구분했다. 이전 실패 캡처/JSON은 로컬 보존하며 통과 수에 포함하지 않는다.",
+    "새 제품 미디어·원고·판본·API/저장 변환 없음. Flow 사용자 파일2개는 제외. 전체 전환 진행 중."
+  ],
+  "remaining": [
+    "LiteraryReader/ReadingRoom·#reading-records",
+    "classroom.html/classroom.js의 기존 교사 화면",
+    "prince-three-nights 본편/기록",
+    "전역 #story DOM 소유권·마지막 소비자 이관 후 기존 생성기 삭제"
+  ]
+}

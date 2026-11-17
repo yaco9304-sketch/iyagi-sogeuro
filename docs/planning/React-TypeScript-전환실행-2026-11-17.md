@@ -129,3 +129,13 @@
 잔여 화면 점검에서 `classroom.html`이 실제로 `classroom.js`를 직접 불러오는 것도 확인했다. React 교사 공간/역할 분담 교사 화면과 구분해, 같은 인물·심화 읽기 수업용 기존 교사 UI를 후속 전환 목록에 포함한다. 기존 교사 전체가 이미 React라는 근거로 쓰지 않는다.
 
 구판 공통 수업 단계 반영: 코드 `ab145d7`을 푸시하고 학생·교사 운영 Ready를 CLI로 확인했다. 5작품의 대기실·구판 개별 역할·공통 토의·비교·원작/감상·마무리/제출 도구를 지속 React/strict TS로 이관했다. 전체 919단위, 실제 5작품 4인 역할 차례, 토의 마무리 오류/재전송 65검사·BGM 50단계, 현재 짧은 2역할과 과거 8역할/64배치/한글 조합8, StrictMode·3명 진행·심화15/160배치·진입21/32·기록10/40·USB20인물을 자체 확인했다. [범위·판본 보존·검증·배포](../../output/development/react-rooms-2026-11-17/README.md). 마무리 안내를 버튼 옆 한 status에 유지하고 새로고침 시 실제 작품의 배경/음악 맥락을 복원한다. 같은 인물 ClassroomDialogue·LiteraryReader/ReadingRoom·기존 classroom.html 교사·왕자 세 밤·잔여 DOM과 소비자 정리는 계속 남아 있다. 전체 전환 완료로 표시하지 않는다.
+
+### 같은 인물 대화 수업 계약
+
+읽기/쓰기 경계: ClassroomDialogue의 sync/replay/record/persist·pending 제출과 RoomClient를 유지한다. 수업 전용 Store가 서버 상태를 읽어 lobby/discuss/wait/conversation/source/reflection/closed/excluded/stale 중 하나로 표현한다. React는 같은 대화 frame·원작 block·말/반응 receipt 부품을 단독 화면과 공유한다. 모든 원고/활동/프로토콜·첫/재선택·응답·개인 후보/감상·원작 표시·토의 까닭·복구/잊기 키를 보존한다.
+
+단독 Store를 그대로 물리는 안은 로컬 완료/재경험이 수업 서버의 완료를 대신할 위험이 있어 제외한다. 수업 엔진 재작성도 제외한다. 선택한 구조는 `createClassDialogueStore(owner, room)`의 명시적 사용자 동작과 캐시된 snapshot, `mountClassDialogue`의 지속 root/외부 native dialog portal이다. `command/commit/submitWriting`은 기존 소유자에게만 전하고, `write/mark/change`는 기존 개인 저장소에만 반영한다. 교사 수집 글은 명시적 제출 뒤만 공개하며 기존 pending만 같은 ID/본문으로 재전송한다. 친구 비교에서는 서버가 공개한 뜻·반응만 보여 준다. 다른 기기에서 그때 쓴 말을 알 수 없으면 뜻과 미확인 안내를 유지한다.
+
+검증: 5작품의 현재/과거 같은 인물 정의, 실제 4인 토의와 대화·비교·감상·교사 수집·의견·복구/삭제 실패, 응답 유실의 정확한 재전송, 개인 글 비공개, IME/회전/확대·모달/키보드·StrictMode 및 단독 장면·USB 회귀. 소비자를 먼저 옮기고 ClassroomDialogue의 HTML 전용 메서드/이벤트와 관련 문자열 검사도 실제 JSX/브라우저로 이관한다. 심화 읽기와 별도 기존 교사 UI는 이어지는 단계다.
+
+같은 인물 수업 반영: 코드 `ecfac5b`를 푸시하고 학생·교사 운영 Ready/alias를 CLI로 확인했다. 현재18역할·과거5정의의 실제4인 흐름, 전체960단위·StrictMode5작품·한글 조합·회전/확대·원작 복귀 커서·늦은 native close·교사 피드백/수정·시계25시간 경과와 로컬 서버 재시작·단독/진입/기록/USB를 자체 검증했다. HTML 전용19메서드를 제거했고 기존 비즈니스29메서드의 본문은 바이트 동일하다. [범위·검증·한계](../../output/development/react-class-dialogue-2026-11-17/README.md). 다음은 LiteraryReader/ReadingRoom·심화 읽기 기록, 실제 기존 교사 UI, 왕자 세 밤 및 잔여 DOM 소유권이다. 전체 전환 완료로 표시하지 않는다.

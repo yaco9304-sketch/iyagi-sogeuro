@@ -1,0 +1,116 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462413170,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870416488
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "981b0ac8-764e-4704-8736-97cfdff4a509",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "99bba4be-de8d-438c-a7c6-f29bc09da4cb",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "script": "parent-perspective-v1#0c904c7e",
+      "revision": 1,
+      "submittedAt": 1794870420086,
+      "speeches": [
+        {
+          "requestId": "37e780fc-2f99-45b2-afda-7b93d9fd1c5f",
+          "sequence": 0,
+          "text": "실제작성_emperor-parent",
+          "action": "ep-repeat",
+          "meaning": "아이의 말을 주위에도 전하기",
+          "speaker": "neighbor",
+          "response": "아이가 임금의 옷에 대해 무슨 말을 했나요?",
+          "origin": {
+            "kind": "new",
+            "note": "이 선택 뒤에 이어지도록 새로 만든 가상 대화예요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "role-parent-voice",
+          "text": "내느낌_emperor-parent\n\n[혼자 하기에서 남긴 생각 · 아버지 · 아이의 말이 사람들 사이로 번진다]\n혼자비공개_emperor-parent",
+          "title": "아이의 말이 사람들 사이로 번진다"
+        }
+      ],
+      "first": "ep-repeat",
+      "final": "ep-repeat",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "57e10f0f-8f14-4b6e-a767-bf9668875c47",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "99bba4be-de8d-438c-a7c6-f29bc09da4cb",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "script": "parent-perspective-v1#0c904c7e",
+      "revision": 1,
+      "submittedAt": 1794870420105,
+      "speeches": [],
+      "reflections": [],
+      "first": "ep-quiet",
+      "final": "ep-quiet",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "dc470c85-b5cf-4e3d-8472-3368a51619c6",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "99bba4be-de8d-438c-a7c6-f29bc09da4cb",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "script": "parent-perspective-v1#0c904c7e",
+      "revision": 1,
+      "submittedAt": 1794870420120,
+      "speeches": [],
+      "reflections": [],
+      "first": "ep-ask",
+      "final": "ep-ask",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "16734c70-829e-40f9-a2d2-8f5eab5f8e92",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "99bba4be-de8d-438c-a7c6-f29bc09da4cb",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-parent",
+      "script": "parent-perspective-v1#0c904c7e",
+      "revision": 1,
+      "submittedAt": 1794870420157,
+      "speeches": [],
+      "reflections": [],
+      "first": "ep-repeat",
+      "final": "ep-repeat",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

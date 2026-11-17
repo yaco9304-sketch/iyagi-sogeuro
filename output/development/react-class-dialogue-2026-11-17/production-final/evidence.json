@@ -1,0 +1,1350 @@
+{
+  "candidateModuleOverride": null,
+  "origin": "http://127.0.0.1:59424",
+  "checks": [
+    {
+      "activity": "mother-perspective-dialogue-v1",
+      "role": "mother",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "shirt-mother-perspective-dialogue-v1",
+      "role": "shirt-mother",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "emperor-parent-perspective-dialogue-v1",
+      "role": "emperor-parent",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "seamstress-dialogue-v1",
+      "role": "prince-mother",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "shirt-friend-dialogue-v2",
+      "role": "shirt-friend",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "brother-grounded-dialogue-v1",
+      "role": "brother",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "mayor-grounded-dialogue-v2",
+      "role": "prince-mayor",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "child-grounded-dialogue-v1",
+      "role": "emperor-child",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": false,
+      "sourceAndDiscussionReason": false,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": false
+    },
+    {
+      "activity": "gildong-role-learning-dialogue-v1",
+      "role": "gildong",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "king-role-learning-dialogue-v1",
+      "role": "king",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "emperor-king-role-learning-dialogue-v1",
+      "role": "emperor-king",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "father-role-learning-dialogue-v1",
+      "role": "father",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "prince-swallow-role-learning-dialogue-v1",
+      "role": "prince-swallow",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "rabbit-role-learning-dialogue-v1",
+      "comparePage": "토끼는 말을 이어 간다.\n원작의 다른 대목도 읽기\n작품에서 · 현대어 옮김\n\n작품에서 · 2 / 2쪽\n\n이 대목의 상황 · 안내\n토끼와 자라가 육지에 닿았다. 자라가 어서 간을 찾아 들어가자고 하자, 토끼는 간을 감추어 두었지만 요즘 날이 더워 상해 없어졌을지도 모른다고 한다. 그러면서 자기는 빈손으로 왕을 뵐 수 없으니 자라더러 수궁에 돌아가 알리라고 한다. (앞뒤 줄거리 요약) 내 체험은 육지에 도착하기 전에 멈췄어요.\n\n토끼가 허허 웃으며 하늘에 고맙다고 인사하자, 자라는 토끼가 수궁 구경을 잘하고 나왔다고 고마워하는 줄로 여겼다.\n\n토끼\n“이놈아, 미련한 네 용왕이며 둔한 신하들이구나! …… 요술인 줄 몰랐더냐? 오장육부에 달린 간을 어찌 마음대로 넣었다 뺐다 하겠느냐? …… 나도 네게 속아 용궁 귀"
+    },
+    {
+      "activity": "rabbit-role-learning-dialogue-v1",
+      "role": "rabbit",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        3,
+        3,
+        5,
+        4
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "prince-statue-role-learning-dialogue-v1",
+      "comparePage": "하룻밤을 부탁하는 왕자\n원작의 다른 대목도 읽기\n작품에서 · 현대어 옮김\n\n체험보다 뒤 · 원작 끝부분 · 2 / 3쪽\n\n이 대목의 상황 · 안내\n이 체험보다 뒤의 일이에요. 앞쪽은 제비가 왕자의 금을 떼어 나누는 장면, 다음은 제비가 죽은 뒤 시장과 교수가 한 말, 마지막은 작품 끝에서 하느님이 천사에게 한 말이에요.\n\n제비가 죽은 다음 날 아침이었다.\n\n시장\n“저런! 행복한 왕자가 정말 초라해 보이는군!”\n시의원들\n“정말 초라하군요!”\n시장\n“칼에서 루비가 떨어졌고, 두 눈도 없어졌고, 이제 금빛도 아니야. 거지나 다름없군!”\n시의원들\n“거지나 다름없군요.”\n\n그래서 사람들은 행복한 왕자 동상을 끌어내렸다.\n\n미술 교수\n“이제 아름답지 않으니 더는 쓸모가 없군.”\n\n안내 · 중간의 일부 내용은 생략했어요"
+    },
+    {
+      "activity": "prince-statue-role-learning-dialogue-v1",
+      "role": "prince-statue",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        3,
+        2,
+        4,
+        3
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "emperor-minister-role-learning-dialogue-v1",
+      "role": "emperor-minister",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        4,
+        4,
+        5,
+        4
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "shirt-changnam-role-learning-dialogue-v1",
+      "role": "shirt-changnam",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        3,
+        3,
+        6,
+        3
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    },
+    {
+      "activity": "shirt-teacher-role-learning-dialogue-v1",
+      "role": "shirt-teacher",
+      "result": "pass",
+      "firstPrivacy": true,
+      "individualPaths": [
+        5,
+        1,
+        4,
+        5
+      ],
+      "realWritingLocal": true,
+      "pauseResume": true,
+      "sharedComparison": true,
+      "refreshReflection": true,
+      "recordExport": true,
+      "teacherReadExportDelete": true,
+      "teacherFeedback": true,
+      "soloImport": true,
+      "roleLearning": true,
+      "sourceAndDiscussionReason": true,
+      "actualSoloJourney": false,
+      "maintainedAndChanged": true
+    }
+  ],
+  "errors": [],
+  "geometry": [
+    {
+      "tag": "mother-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "mother-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "mother-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "mother-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "shirt-mother-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "shirt-mother-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "shirt-mother-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "shirt-mother-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-parent-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-parent-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-parent-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-parent-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "prince-mother-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-mother-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-mother-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-mother-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-friend-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-friend-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-friend-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-friend-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "brother-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "brother-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "brother-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "brother-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-mayor-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-mayor-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-mayor-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-mayor-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "emperor-child-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "emperor-child-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "emperor-child-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "emperor-child-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "gildong-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "gildong-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "gildong-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "gildong-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "king-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "king-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "king-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "king-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-king-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-king-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-king-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "emperor-king-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "father-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "father-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "father-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "father-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-swallow-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-swallow-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-swallow-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-swallow-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "rabbit-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "rabbit-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "rabbit-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "rabbit-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "rabbit-later-opens-on-speech",
+      "width": 820,
+      "height": 1180,
+      "lines": 2,
+      "total": 7,
+      "whole": false
+    },
+    {
+      "tag": "rabbit-later-opens-on-speech",
+      "width": 1366,
+      "height": 768,
+      "lines": 3,
+      "total": 5,
+      "whole": false
+    },
+    {
+      "tag": "rabbit-later-opens-on-speech",
+      "width": 1180,
+      "height": 820,
+      "lines": 3,
+      "total": 5,
+      "whole": false
+    },
+    {
+      "tag": "prince-statue-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-statue-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-statue-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-statue-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "prince-statue-later-opens-on-speech",
+      "width": 820,
+      "height": 1180,
+      "lines": 3,
+      "total": 3,
+      "whole": true
+    },
+    {
+      "tag": "prince-statue-later-opens-on-speech",
+      "width": 1366,
+      "height": 768,
+      "lines": 3,
+      "total": 3,
+      "whole": true
+    },
+    {
+      "tag": "prince-statue-later-opens-on-speech",
+      "width": 1180,
+      "height": 820,
+      "lines": 3,
+      "total": 3,
+      "whole": true
+    },
+    {
+      "tag": "emperor-minister-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "3"
+    },
+    {
+      "tag": "emperor-minister-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "3"
+    },
+    {
+      "tag": "emperor-minister-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "3"
+    },
+    {
+      "tag": "emperor-minister-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "3"
+    },
+    {
+      "tag": "shirt-changnam-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-changnam-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-changnam-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-changnam-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "2"
+    },
+    {
+      "tag": "shirt-teacher-compare-320x740",
+      "width": 320,
+      "height": 740,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "296px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "shirt-teacher-compare-390x844",
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "366px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "shirt-teacher-compare-820x1180",
+      "width": 820,
+      "height": 1180,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "700px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    },
+    {
+      "tag": "shirt-teacher-compare-1366x768",
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "vertical": 0,
+      "columns": "498px 498px",
+      "primaryActionInViewport": true,
+      "sourcePage": "1"
+    }
+  ],
+  "imeChecks": [
+    {
+      "activity": "mother-perspective-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "shirt-mother-perspective-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "emperor-parent-perspective-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "seamstress-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "shirt-friend-dialogue-v2",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "brother-grounded-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "mayor-grounded-dialogue-v2",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "child-grounded-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "gildong-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "king-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "emperor-king-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "father-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "prince-swallow-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "rabbit-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "prince-statue-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "emperor-minister-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "shirt-changnam-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    },
+    {
+      "activity": "shirt-teacher-role-learning-dialogue-v1",
+      "realKoreanComposition": true,
+      "stableEditorAndFocusOnPause": true,
+      "stableEditorOnResume": true
+    }
+  ],
+  "hasTouch": false,
+  "compareViewports": [
+    {
+      "width": 320,
+      "height": 740
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "width": 1366,
+      "height": 768
+    }
+  ],
+  "requestCount": 2585,
+  "privateTextOutsideWritingEndpoint": false,
+  "teacherCollectionVerified": true,
+  "scope": "current teacher creation; selected class definitions, independent Chrome contexts, teacher/student UI actions; viewport/touch emulation, no actual pupils or native tablet keyboard"
+}

@@ -1,0 +1,12 @@
+✔ refresh cannot silently attach an authored opinion to a newer student submission (1.785583ms)
+✔ a changed teacher opinion is not overwritten by a stale draft or stale clear (0.170333ms)
+✔ lost response retries retain the original target even after another submission arrives (0.393042ms)
+✔ a pending opinion stays focusable, announces busy, and ignores repeat submissions (0.230083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31.860041

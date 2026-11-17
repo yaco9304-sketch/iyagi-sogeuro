@@ -1,0 +1,93 @@
+{
+  "version": "class-writing-v1",
+  "expiresAt": 1797462403768,
+  "deleted": false,
+  "records": [
+    {
+      "participant": "d1000e01-ac80-4f78-9da3-9df35c0a2ff9",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "08a8c63d-9ead-462d-8a2a-1734190e8a0d",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v2#aec51b80",
+      "revision": 1,
+      "submittedAt": 1794870411524,
+      "speeches": [
+        {
+          "requestId": "06040f9a-24d4-4be5-a3cf-4315d2cf14cc",
+          "sequence": 0,
+          "text": "실제작성_prince-statue",
+          "action": "p-ruby",
+          "meaning": "내 루비를 아이의 집에 전해 달라고 부탁하기",
+          "speaker": "swallow",
+          "response": "네 발이 붙어 있구나. 하지만 나는 이집트로 가야 해. 여기는 춥고 친구들이 기다리고 있어.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "첫 부탁을 들은 제비의 이집트 이야기",
+            "location": "The Happy Prince, “I am waited for in Egypt”",
+            "note": "이집트에서 친구들이 기다린다는 떠날 사정은 원작에서 가져왔어요. 오늘 밤 떠난다는 말과 내 부탁에 답하는 앞말은 체험에 맞춰 썼어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "prince-feet",
+          "text": "내느낌_prince-statue",
+          "title": "하룻밤을 부탁하는 왕자"
+        }
+      ],
+      "first": "p-ruby",
+      "final": "p-ruby",
+      "history": []
+    },
+    {
+      "participant": "5d5e7c32-75eb-4fc6-b12a-04b2d872b180",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "08a8c63d-9ead-462d-8a2a-1734190e8a0d",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v2#aec51b80",
+      "revision": 1,
+      "submittedAt": 1794870411549,
+      "speeches": [],
+      "reflections": [],
+      "first": "p-time",
+      "final": "p-time",
+      "history": []
+    },
+    {
+      "participant": "d3b1419c-0356-4f6f-863a-98ab6e3d6e22",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "08a8c63d-9ead-462d-8a2a-1734190e8a0d",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v2#aec51b80",
+      "revision": 1,
+      "submittedAt": 1794870411571,
+      "speeches": [],
+      "reflections": [],
+      "first": "p-listen",
+      "final": "p-listen",
+      "history": []
+    },
+    {
+      "participant": "e70f33f2-602b-4f2c-9eab-664cb4088c2e",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "08a8c63d-9ead-462d-8a2a-1734190e8a0d",
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "script": "prince-conversation-v2#aec51b80",
+      "revision": 1,
+      "submittedAt": 1794870411603,
+      "speeches": [],
+      "reflections": [],
+      "first": "p-ruby",
+      "final": "p-ruby",
+      "history": []
+    }
+  ]
+}

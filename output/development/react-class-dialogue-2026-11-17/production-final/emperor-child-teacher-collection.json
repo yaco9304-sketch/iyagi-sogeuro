@@ -1,0 +1,118 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462459136,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870462329
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "be1b38db-b36b-48d5-bffa-9bb3e457081a",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "446bd512-8e37-4b7e-a6fa-96c1b23340b2",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "script": "child-grounded-conversation-v1#8db25488",
+      "revision": 1,
+      "submittedAt": 1794870467904,
+      "speeches": [
+        {
+          "requestId": "339e24b7-d267-4536-a253-903d43d7d24b",
+          "sequence": 0,
+          "text": "실제작성_emperor-child",
+          "action": "ch-see",
+          "meaning": "내가 본 것 전하기",
+          "speaker": "father",
+          "response": "세상에, 이 아이의 말을 들어 보시오.",
+          "origin": {
+            "kind": "adapted",
+            "scene": "아이의 말을 받아 전하는 아버지",
+            "location": "보관 덴마크어 전사 1060행",
+            "note": "같은 판본의 말과 상황을 짧게 바꾸어 놓았어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "child-procession-voice",
+          "text": "내느낌_emperor-child\n\n[혼자 하기에서 남긴 생각 · 아이 · 아이의 말 뒤에도 계속되는 행렬]\n혼자비공개_emperor-child",
+          "title": "아이의 말 뒤에도 계속되는 행렬"
+        }
+      ],
+      "first": "ch-see",
+      "final": "ch-see",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "1ba3def3-1dda-4b04-a2d3-451a95ab26ca",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "446bd512-8e37-4b7e-a6fa-96c1b23340b2",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "script": "child-grounded-conversation-v1#8db25488",
+      "revision": 1,
+      "submittedAt": 1794870467917,
+      "speeches": [],
+      "reflections": [],
+      "first": "ch-watch",
+      "final": "ch-watch",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "f18653b4-5150-4f4a-8ce7-df70dfb6399f",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "446bd512-8e37-4b7e-a6fa-96c1b23340b2",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "script": "child-grounded-conversation-v1#8db25488",
+      "revision": 1,
+      "submittedAt": 1794870467934,
+      "speeches": [],
+      "reflections": [],
+      "first": "ch-ask",
+      "final": "ch-ask",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "7523770c-2e17-442f-887d-f4eaac182e1f",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "446bd512-8e37-4b7e-a6fa-96c1b23340b2",
+      "episode": "emperor-clothes-v1",
+      "role": "emperor-child",
+      "script": "child-grounded-conversation-v1#8db25488",
+      "revision": 1,
+      "submittedAt": 1794870467956,
+      "speeches": [],
+      "reflections": [],
+      "first": "ch-see",
+      "final": "ch-see",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

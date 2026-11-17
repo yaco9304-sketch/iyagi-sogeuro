@@ -1,0 +1,134 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462502769,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870505923
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "8b77a9f8-2db5-408b-a266-889e99483f9a",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "4a882cad-99e1-4ac0-b76b-86dd0744dcf9",
+      "episode": "honggildong-v3",
+      "role": "father",
+      "script": "father-perspective-v3#977af19a",
+      "revision": 1,
+      "submittedAt": 1794870510251,
+      "speeches": [
+        {
+          "requestId": "d5c326cb-9773-4a15-a127-09c8df0f255f",
+          "sequence": 0,
+          "text": "실제작성_father",
+          "action": "hf-listen",
+          "meaning": "서러운 마음을 끝까지 들어 보기",
+          "speaker": "gildong",
+          "response": "배운 것이 있어도 형과 같은 길을 갈 수 없으니 답답합니다.",
+          "origin": {
+            "kind": "new",
+            "note": "이 선택 뒤에 이어지도록 새로 만든 가상 대화예요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "role-father-moon",
+          "text": "내느낌_father\n\n[혼자 하기에서 남긴 생각 · 아버지 · 체험 전 첫 생각]\n혼자비공개_father",
+          "title": "달밤에 나눈 말",
+          "mark": {
+            "page": 1,
+            "block": 0,
+            "text": "아버지는 그 말을 듣고 길동이 가엾었다. 하지만 그 뜻을 위로해 주면 마음이 제멋대로 될까 걱정하여 크게 꾸짖었다."
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_father_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "hf-listen",
+      "final": "hf-listen",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "6191ebbd-ae7a-4eca-8397-0a2e3104ca33",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "4a882cad-99e1-4ac0-b76b-86dd0744dcf9",
+      "episode": "honggildong-v3",
+      "role": "father",
+      "script": "father-perspective-v3#977af19a",
+      "revision": 1,
+      "submittedAt": 1794870510269,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "role-father-moon",
+          "text": "",
+          "title": "달밤에 나눈 말",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_father_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "hf-listen",
+      "final": "hf-ask",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "6771ebcc-a128-48ec-b8da-4a67e46c3450",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "4a882cad-99e1-4ac0-b76b-86dd0744dcf9",
+      "episode": "honggildong-v3",
+      "role": "father",
+      "script": "father-perspective-v3#977af19a",
+      "revision": 1,
+      "submittedAt": 1794870510287,
+      "speeches": [],
+      "reflections": [],
+      "first": "hf-rule",
+      "final": "hf-rule",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "9bffb38f-43b9-4c72-9269-f0ac3275077d",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "4a882cad-99e1-4ac0-b76b-86dd0744dcf9",
+      "episode": "honggildong-v3",
+      "role": "father",
+      "script": "father-perspective-v3#977af19a",
+      "revision": 1,
+      "submittedAt": 1794870510303,
+      "speeches": [],
+      "reflections": [],
+      "first": "hf-listen",
+      "final": "hf-listen",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}

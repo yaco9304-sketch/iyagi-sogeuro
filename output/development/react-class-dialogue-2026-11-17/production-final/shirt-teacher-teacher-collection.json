@@ -1,0 +1,136 @@
+{
+  "version": "class-writing-v1",
+  "rosterVersion": "class-roster-v1",
+  "expiresAt": 1797462574772,
+  "deleted": false,
+  "participation": [
+    {
+      "group": 1,
+      "started": true,
+      "startedWith": {
+        "count": 4,
+        "decision": "full",
+        "at": 1794870577976
+      },
+      "excluded": []
+    }
+  ],
+  "records": [
+    {
+      "participant": "62f2349b-4ad6-457b-8eaa-e251366d8c78",
+      "nickname": "친구0",
+      "group": 1,
+      "round": "2188d325-940c-4bed-ae76-1d245aedf7e1",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "script": "teacher-perspective-v2#400a44b4",
+      "revision": 1,
+      "submittedAt": 1794870583818,
+      "speeches": [
+        {
+          "requestId": "e647a263-b255-4b92-a71a-2db35640b108",
+          "sequence": 0,
+          "text": "실제작성_shirt-teacher",
+          "action": "st-command",
+          "meaning": "웃옷을 벗으라고 다시 지시하기",
+          "speaker": "changnam",
+          "response": "선생님, 만년 샤쓰도 좋습니까?",
+          "origin": {
+            "kind": "adapted",
+            "scene": "체조 시간의 창남과 선생님",
+            "location": "만년 셔츠3절 · 창남이의 첫 대답",
+            "note": "해당 대목을 현대 표기로 옮겨 가상 대화에 놓았어요."
+          }
+        }
+      ],
+      "reflections": [
+        {
+          "passage": "role-teacher-shirt",
+          "text": "내느낌_shirt-teacher\n\n[혼자 하기에서 남긴 생각 · 선생님 · 체험 전 첫 생각]\n혼자비공개_shirt-teacher",
+          "title": "무서운 말과 다정한 말 사이",
+          "mark": {
+            "page": 0,
+            "block": 0,
+            "text": "선생님: 벗어랏!"
+          },
+          "change": null,
+          "discussionChange": "clearer",
+          "discussionReason": "토의근거_shirt-teacher_0: 친구는 인물의 제약을 이야기했고 나는 처음 판단을 유지했다."
+        }
+      ],
+      "first": "st-command",
+      "final": "st-command",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "13e38ec3-c6dc-4f89-b589-cca8b8970c08",
+      "nickname": "친구1",
+      "group": 1,
+      "round": "2188d325-940c-4bed-ae76-1d245aedf7e1",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "script": "teacher-perspective-v2#400a44b4",
+      "revision": 1,
+      "submittedAt": 1794870583849,
+      "speeches": [],
+      "reflections": [
+        {
+          "passage": "role-teacher-shirt",
+          "text": "",
+          "title": "무서운 말과 다정한 말 사이",
+          "mark": null,
+          "change": null,
+          "discussionChange": "changed",
+          "discussionReason": "토의근거_shirt-teacher_1: 친구는 인물의 제약을 이야기했고 나는 다르게 골랐다."
+        }
+      ],
+      "first": "st-command",
+      "final": "st-time-first",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "1543f52d-2249-4bdd-8f4c-291b7394b42c",
+      "nickname": "친구2",
+      "group": 1,
+      "round": "2188d325-940c-4bed-ae76-1d245aedf7e1",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "script": "teacher-perspective-v2#400a44b4",
+      "revision": 1,
+      "submittedAt": 1794870583866,
+      "speeches": [],
+      "reflections": [],
+      "first": "st-command",
+      "final": "st-command",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    },
+    {
+      "participant": "53f25843-c5e0-4dd5-ad15-47110553af9f",
+      "nickname": "친구3",
+      "group": 1,
+      "round": "2188d325-940c-4bed-ae76-1d245aedf7e1",
+      "episode": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "script": "teacher-perspective-v2#400a44b4",
+      "revision": 1,
+      "submittedAt": 1794870583891,
+      "speeches": [],
+      "reflections": [],
+      "first": "st-command",
+      "final": "st-command",
+      "history": [],
+      "participation": {
+        "status": "active"
+      }
+    }
+  ]
+}
