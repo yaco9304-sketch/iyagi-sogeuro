@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "entries": [
+    "dist/classroom.js",
+    "dist/ensemble-ui.js",
+    "dist/teacher-panel.js",
+    "dist/app.js",
+    "dist/story-app.js",
+    "dist/turn-notice.js",
+    "dist/asset-credits.js",
+    "dist/prince-three-nights/prince-preview.js",
+    "dist/teacher-entry.js"
+  ],
+  "runtimeGraphInputs": 143,
+  "migrated": [
+    "dist/app.js",
+    "dist/story-app.js",
+    "dist/classroom.js",
+    "dist/ensemble-ui.js",
+    "dist/teacher-entry.js",
+    "dist/teacher-panel.js",
+    "dist/asset-credits.js",
+    "experiments/prince-preview.js"
+  ],
+  "retired": [
+    "dist/work-synopsis.js",
+    "dist/theme-preview.html",
+    "dist/theme-preview.js",
+    "dist/conversation-stage.js",
+    "dist/lesson-sequence.js",
+    "dist/perspective-reading.js"
+  ],
+  "violations": [],
+  "candidateModules": [],
+  "remainingHtmlWriters": [],
+  "limits": "Static JS import graph from every local HTML script. Candidate modules are not automatically deleted: tests, build tools, archived editions and runtime-composed paths need separate checks. Media, CSS URLs, manuscripts and evidence are outside deletion scope."
+}

@@ -1,0 +1,12 @@
+✔ USB includes every actual index module, including teacher script with type before src (4.529375ms)
+✔ controlled HTML module entries accept either attribute order, spacing and quote style (0.298542ms)
+✔ inline module is rejected instead of silently dropping build behavior (0.284958ms)
+✔ USB removes bundled modules with either quote style while keeping JSON and classic scripts (0.134375ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.281375

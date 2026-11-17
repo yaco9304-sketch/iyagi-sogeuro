@@ -1,0 +1,81 @@
+✖ USB includes every actual index module, including teacher script with type before src (4.47825ms)
+✖ controlled HTML module entries accept either attribute order, spacing and quote style (0.314792ms)
+✖ inline module is rejected instead of silently dropping build behavior (0.574084ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.652916
+
+✖ failing tests:
+
+test at web/tests/build-script-entries.test.js:5:1
+✖ USB includes every actual index module, including teacher script with type before src (4.47825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'app.js',
+      'story-app.js',
+      'turn-notice.js',
+      'asset-credits.js',
+  -   'teacher-panel.js'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/iyagi-overlays-react-20261117/web/tests/build-script-entries.test.js:5:191)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'app.js', 'story-app.js', 'turn-notice.js', 'asset-credits.js' ],
+    expected: [ 'app.js', 'story-app.js', 'turn-notice.js', 'asset-credits.js', 'teacher-panel.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at web/tests/build-script-entries.test.js:6:1
+✖ controlled HTML module entries accept either attribute order, spacing and quote style (0.314792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'one.js',
+  -   'two.js',
+  -   'three.js'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/iyagi-overlays-react-20261117/web/tests/build-script-entries.test.js:6:105)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'one.js' ],
+    expected: [ 'one.js', 'two.js', 'three.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at web/tests/build-script-entries.test.js:7:1
+✖ inline module is rejected instead of silently dropping build behavior (0.574084ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///private/tmp/iyagi-overlays-react-20261117/web/tests/build-script-entries.test.js:7:89)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /외부/,
+    operator: 'throws',
+    diff: 'simple'
+  }

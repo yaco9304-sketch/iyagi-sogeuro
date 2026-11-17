@@ -1,0 +1,16 @@
+{
+  "code_commit": "ae86451886b82c69f734d92dc05d521d69cc73e7",
+  "method": "Vercel CLI prod from isolated committed source; CLI inspect only; no deployed page fetch",
+  "student": {
+    "id": "dpl_5qZt44tC6WjGe8cWSResefrvkhSD",
+    "url": "https://iyagi-sogeuro-miz38lv8a-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "state": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_ESWEwttyPPevkERnpgKwLprXBMjY",
+    "url": "https://iyagi-sogeuro-teacher-ite69rfid-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "state": "Ready"
+  }
+}

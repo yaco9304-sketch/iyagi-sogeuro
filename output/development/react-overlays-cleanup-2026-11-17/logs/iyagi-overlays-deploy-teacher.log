@@ -1,0 +1,26 @@
+Retrieving project…
+Deploying yaco9304-1355s-projects/iyagi-sogeuro-teacher
+Inspect: https://vercel.com/yaco9304-1355s-projects/iyagi-sogeuro-teacher/ESWEwttyPPevkERnpgKwLprXBMjY [949ms]
+Production: https://iyagi-sogeuro-teacher-ite69rfid-yaco9304-1355s-projects.vercel.app [949ms]
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_ESWEwttyPPevkERnpgKwLprXBMjY",
+    "url": "https://iyagi-sogeuro-teacher-ite69rfid-yaco9304-1355s-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/yaco9304-1355s-projects/iyagi-sogeuro-teacher/ESWEwttyPPevkERnpgKwLprXBMjY",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_ESWEwttyPPevkERnpgKwLprXBMjY"
+  },
+  "message": "Deployment iyagi-sogeuro-teacher-ite69rfid-yaco9304-1355s-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel inspect iyagi-sogeuro-teacher-ite69rfid-yaco9304-1355s-projects.vercel.app --scope yaco9304-1355s-projects",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope yaco9304-1355s-projects",
+      "when": "Promote to production"
+    }
+  ]
+}

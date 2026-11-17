@@ -1,0 +1,60 @@
+{
+  "code_commit": "ae86451886b82c69f734d92dc05d521d69cc73e7",
+  "typecheck_build": {
+    "passed": true,
+    "log": "logs/iyagi-overlays-production-final-build.log"
+  },
+  "unit_suite": {
+    "passed": 1055,
+    "failed": 0,
+    "skipped": 0,
+    "log": "logs/iyagi-overlays-final-units.log"
+  },
+  "focused_after_final_test_assertion_refinement": {
+    "passed": 5,
+    "log": "logs/iyagi-overlays-final-focused.log"
+  },
+  "legacy_engine_focused": {
+    "passed": 97,
+    "log": "logs/iyagi-overlays-clean-units.log"
+  },
+  "usb_script_regression": {
+    "red": "logs/iyagi-overlays-script-red.log",
+    "green": "logs/iyagi-overlays-script-green.log",
+    "original_problem": "index teacher script has type before src; prior USB regex omitted it"
+  },
+  "browser": {
+    "operating_build": "production-final/evidence.json",
+    "development_strict": "strict-layout/evidence.json",
+    "usb": "usb-final/evidence.json",
+    "perspective_roles_per_run": 9,
+    "layout_cases_per_run": 48,
+    "credits": {
+      "works": 5,
+      "media": 20,
+      "fonts": 3,
+      "music": 7,
+      "exact_links": 22
+    },
+    "teacher_http": [
+      "cold import fail then retry",
+      "close held import then reopen"
+    ],
+    "teacher_usb": "read-only offline guidance, no server loading"
+  },
+  "regressions": {
+    "teacher": "teacher/results.json",
+    "books_and_video": "books/results.json",
+    "legacy_20_roles_10_books": "legacy/results.json",
+    "usb_20_roles_5_guards": "usb-sweep/evidence.json"
+  },
+  "ownership": "ownership-audit.json",
+  "retained_class_method_bodies": 96,
+  "removed_dom_functions": 10,
+  "limits": [
+    "Chrome emulation only",
+    "No physical tablet or student study",
+    "No performance claim or Claude review",
+    "Old string-generator test consumers remain for next cleanup"
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "committed": [
+    "README.md",
+    "artifact-manifest.json",
+    "books/results.json",
+    "business-preservation.json",
+    "deployment.json",
+    "dialog-guide.md",
+    "dom-removal.json",
+    "integration.json",
+    "legacy/results.json",
+    "logs/iyagi-overlays-books.log",
+    "logs/iyagi-overlays-clean-units.log",
+    "logs/iyagi-overlays-deploy-student.log",
+    "logs/iyagi-overlays-deploy-teacher.log",
+    "logs/iyagi-overlays-final-focused.log",
+    "logs/iyagi-overlays-final-units.log",
+    "logs/iyagi-overlays-inspect-student.log",
+    "logs/iyagi-overlays-inspect-teacher.log",
+    "logs/iyagi-overlays-legacy.log",
+    "logs/iyagi-overlays-manifest-final.log",
+    "logs/iyagi-overlays-production-final-build.log",
+    "logs/iyagi-overlays-production-final.log",
+    "logs/iyagi-overlays-script-green.log",
+    "logs/iyagi-overlays-script-red.log",
+    "logs/iyagi-overlays-strict-layout.log",
+    "logs/iyagi-overlays-teacher-final-build.log",
+    "logs/iyagi-overlays-teacher.log",
+    "logs/iyagi-overlays-usb-final-build.log",
+    "logs/iyagi-overlays-usb-final.log",
+    "logs/iyagi-overlays-usb-sweep.log",
+    "ownership-audit.json",
+    "production-final/evidence.json",
+    "source-hashes.json",
+    "strict-layout/evidence.json",
+    "teacher/results.json",
+    "usb-final/evidence.json",
+    "usb-sweep/evidence.json",
+    "usb/failure.json",
+    "usb/failure.png",
+    "verification.json"
+  ],
+  "local_only": [
+    {
+      "path": "browser-3/evidence.json",
+      "bytes": 1874,
+      "sha256": "35df5c493ae60c58fc0c404ab944e75f72ff2f1df1e692de5c0cee89bdb99a4c",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "browser-3/teacher-panel.png",
+      "bytes": 279019,
+      "sha256": "539db87f6b8a4fcd47af972701ac01a1383d93d522db375ce857e2e265856bc2",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "browser-2/failure.png",
+      "bytes": 313818,
+      "sha256": "83f1c3d46f73c2a781ce5b2d6151eaeb1bcf79c7e459aa260e4c723c9b77f610",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "browser-2/failure.json",
+      "bytes": 744,
+      "sha256": "b5e47899ee35f43e2595dcaeb90b428fbee6052c2ad62ddedc070aef20b73abd",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "strict-layout/teacher-panel.png",
+      "bytes": 279019,
+      "sha256": "539db87f6b8a4fcd47af972701ac01a1383d93d522db375ce857e2e265856bc2",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "legacy/father-reflection-boundary.png",
+      "bytes": 375848,
+      "sha256": "b48d5912da3989dd7ccb9afd41965a6d7b254bfc1d134862c5ff986338fd94f6",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "books/palace-draft-v4-roles.png",
+      "bytes": 365794,
+      "sha256": "64913746b1ba7370394d818d23325ed1e6b4cb8a831c206b217c7b28359c9b36",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "books/everlasting-shirt-v1-roles.png",
+      "bytes": 262778,
+      "sha256": "fdeba89535b1053725adcc8c871a5fb14d272e45324131c7f5e76a2a61f5c551",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "books/happy-prince-v1-roles.png",
+      "bytes": 343677,
+      "sha256": "87ebc84cd602d8dfcd1539b303aaf47cfc30d2d030920cf488acff4ed38b514c",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "books/honggildong-v3-roles.png",
+      "bytes": 346112,
+      "sha256": "a4c4b4e0ea9e9405cf5a3eb09fc481e60d27525668d4ba6d290ad66f08b14bbc",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "books/emperor-clothes-v1-roles.png",
+      "bytes": 345924,
+      "sha256": "7e89cb2d09858b031422392ebe76040c6138a77b435ebbc88c1b2fea52cde392",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "production-final/teacher-panel.png",
+      "bytes": 279019,
+      "sha256": "539db87f6b8a4fcd47af972701ac01a1383d93d522db375ce857e2e265856bc2",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "browser/failure.png",
+      "bytes": 395550,
+      "sha256": "225c5df1bbc723cb7884d5cbbaf0635bdd04ed462191847c1cb72246b035c380",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "browser/failure.json",
+      "bytes": 726,
+      "sha256": "209f512150e5dfc8fa8ab94ba3560b25d10e8340ee8534b05e81d9741ada41e3",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "strict/evidence.json",
+      "bytes": 1874,
+      "sha256": "35df5c493ae60c58fc0c404ab944e75f72ff2f1df1e692de5c0cee89bdb99a4c",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "strict/teacher-panel.png",
+      "bytes": 279019,
+      "sha256": "539db87f6b8a4fcd47af972701ac01a1383d93d522db375ce857e2e265856bc2",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "production/evidence.json",
+      "bytes": 13925,
+      "sha256": "56ffdad1ec8532ab6c6357fc4fa169376e4e47b46375e50acf2a135bc72d744f",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "production/teacher-panel.png",
+      "bytes": 279019,
+      "sha256": "539db87f6b8a4fcd47af972701ac01a1383d93d522db375ce857e2e265856bc2",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "after-dom-cleanup/evidence.json",
+      "bytes": 1874,
+      "sha256": "35df5c493ae60c58fc0c404ab944e75f72ff2f1df1e692de5c0cee89bdb99a4c",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "after-dom-cleanup/teacher-panel.png",
+      "bytes": 279019,
+      "sha256": "539db87f6b8a4fcd47af972701ac01a1383d93d522db375ce857e2e265856bc2",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/home-320.png",
+      "bytes": 42804,
+      "sha256": "0ea67a67809fb528fbf95c3cd5e1160b2f1aa3dc3ad6aebecf951bceeee1378a",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/home-1366.png",
+      "bytes": 421928,
+      "sha256": "20f1d9acc6c1bda86d944a296e3c2e9febe0f259205e4109b07212751cbde048",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/monitor-1024.png",
+      "bytes": 234702,
+      "sha256": "4e4935a69c7433e4a33d1f9c40dfb331d623ef92e7fa79fd0f942cfd74e9c48f",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/create-846.png",
+      "bytes": 570726,
+      "sha256": "646207d45d77d6dc936412e91c7f4706126bb10a17a6c9d78499b72c462df853",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/create-1366.png",
+      "bytes": 397532,
+      "sha256": "c097726a84fbb4c8cb713ca91b50ceb6bf8db09fdb3bee41a5eb8bf269e232ee",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/before-1024.png",
+      "bytes": 292243,
+      "sha256": "c76972c692be7c5aa9a9271aefcaf62360f732eb84f69055508d677975fc916e",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/monitor-320.png",
+      "bytes": 115837,
+      "sha256": "058d65cbaf61f4d7e0ed2b14c4f5db94d94654a051602c550c2e5c03ee94fc96",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/before-320.png",
+      "bytes": 44209,
+      "sha256": "36a6aef7b05e9b9bd3f01d1ff309c0e5f6be5f4160d431cc7d5baa91ea675a4a",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/before-390.png",
+      "bytes": 116001,
+      "sha256": "48b0c4349312560b8aaa76590493e69255d2b3202b543f6b17b2963a01a50a17",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/monitor-390.png",
+      "bytes": 199587,
+      "sha256": "cc63b6a82879673c94e8881ccfab599110559cf83d02a5997c82aaebfee62cfc",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/monitor-768.png",
+      "bytes": 277952,
+      "sha256": "477574b4a2dc63d1ee6881621f95a779e2d63f3dafdf530bca6c304fa6b850a7",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/before-768.png",
+      "bytes": 315178,
+      "sha256": "b524bb6f6ba2ba59d6f920a278840cb2f9cf29a3769d92dcbbec507a3ecd3b93",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/home-768.png",
+      "bytes": 298299,
+      "sha256": "e146bea850866d6cf7a5f4472ecfd4c8c0f2b7fb3293612f8f8a00ea244b297e",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/home-390.png",
+      "bytes": 106649,
+      "sha256": "a0f3452bf645750b63ad8646a4597e415fb4c3f584f9d5baf1cd6162ad262c3f",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/create-768.png",
+      "bytes": 263353,
+      "sha256": "391d1f423afc6153a60aa96d7a37f919294f28d15485633a28950e8fedde7490",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/create-390.png",
+      "bytes": 85332,
+      "sha256": "aa4b5461bd30b8d3e8db160cff119154a27a3a66ae5adb9e02ccbe51468d80d2",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/home-1024.png",
+      "bytes": 279003,
+      "sha256": "2cd8341af9cc540194e884b363753d2212fa4ffc64cfde94adbb7285e04ea1ed",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/before-846.png",
+      "bytes": 622175,
+      "sha256": "5ae9986a7980f1a230227fcda643c4615cdc007618ce3aae3260a678b2681cee",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/monitor-1366.png",
+      "bytes": 78148,
+      "sha256": "9d9324c7605062b627f3530ecadf529d4855414891a64f57b02e8c7011b1ba94",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/create-320.png",
+      "bytes": 48546,
+      "sha256": "e11d0afbc6c15b48104238d892485ebe9e312cb9d31d2738107bcb080e0a6889",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/before-1366.png",
+      "bytes": 435426,
+      "sha256": "2a26e85011729e8cd70344855ba5ac9e1228a846a12a6a6ce7983e4a4a15550f",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/create-1024.png",
+      "bytes": 248528,
+      "sha256": "36300862997254f663504d83d8675533ffc970cc77909296d0c8a10a2fae296e",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    },
+    {
+      "path": "teacher/home-846.png",
+      "bytes": 604961,
+      "sha256": "235c9193faf904778aa3a3d9fb3272dd1ed34c9b97edab1a4306e4910e0ec86a",
+      "reason": "repeated screenshots or intermediate test-fixture attempts; final evidence selected separately"
+    }
+  ]
+}
