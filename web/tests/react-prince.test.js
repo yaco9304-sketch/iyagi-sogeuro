@@ -283,3 +283,17 @@ test("an explicit fresh URL creates one new attempt, preserves the parent bytes,
   assert(activeEntry(s.bundle).ui.entryReading);
   assert.equal(cleared, 1);
 });
+
+test("a rendered action cannot repeat into a later phase with the old revision", async (t) => {
+  const { ui } = await fixture(t);
+  ui.command("request");
+  ui.command("ask_stay");
+  const revision = activeEntry(ui.getSnapshot().bundle).record.state.revision;
+  ui.command("continue", undefined, revision);
+  ui.command("continue", undefined, revision);
+  assert.equal(
+    activeEntry(ui.getSnapshot().bundle).record.state.phase,
+    "delivery_pending",
+  );
+  assert.equal(activeEntry(ui.getSnapshot().bundle).record.events.length, 3);
+});

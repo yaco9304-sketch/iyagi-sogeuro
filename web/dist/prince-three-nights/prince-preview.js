@@ -2657,7 +2657,7 @@ Error generating stack: ` + a.message + `
         f3 = 0, g2 = y = i3 = null, c2 = e;
         do {
           var o = c2.lane & -536870913, h2 = o !== c2.lane;
-          if (h2 ? (R2 & o) === o : (a & o) === o) {
+          if (h2 ? (R & o) === o : (a & o) === o) {
             o !== 0 && o === Hu && (wc = true), g2 !== null && (g2 = g2.next = { lane: 0, tag: c2.tag, payload: c2.payload, callback: null, next: null });
             l: {
               var s = l2, b = c2;
@@ -2809,7 +2809,7 @@ Error generating stack: ` + a.message + `
       var l2 = { memoizedState: null, baseState: null, baseQueue: null, queue: null, next: null };
       return tl === null ? M.memoizedState = tl = l2 : tl = tl.next = l2, tl;
     }
-    function P() {
+    function P2() {
       if (Z2 === null) {
         var l2 = M.alternate;
         l2 = l2 !== null ? l2.memoizedState : null;
@@ -2852,7 +2852,7 @@ Error generating stack: ` + a.message + `
       return typeof t == "function" ? t(l2) : t;
     }
     function be2(l2) {
-      var t = P();
+      var t = P2();
       return c0(t, Z2, l2);
     }
     function c0(l2, t, u) {
@@ -2873,7 +2873,7 @@ Error generating stack: ` + a.message + `
         var c2 = f3 = null, i3 = null, y = t, g2 = false;
         do {
           var T = y.lane & -536870913;
-          if (T !== y.lane ? (R2 & T) === T : (Ht & T) === T) {
+          if (T !== y.lane ? (R & T) === T : (Ht & T) === T) {
             var o = y.revertLane;
             if (o === 0) i3 !== null && (i3 = i3.next = { lane: 0, revertLane: 0, gesture: null, action: y.action, hasEagerState: y.hasEagerState, eagerState: y.eagerState, next: null }), T === Hu && (g2 = true);
             else if ((Ht & o) === o) {
@@ -2890,7 +2890,7 @@ Error generating stack: ` + a.message + `
       return n3 === null && (a.lanes = 0), [l2.memoizedState, a.dispatch];
     }
     function ic(l2) {
-      var t = P(), u = t.queue;
+      var t = P2(), u = t.queue;
       if (u === null) throw Error(E2(311));
       u.lastRenderedReducer = l2;
       var a = u.dispatch, n3 = u.pending, e = t.memoizedState;
@@ -2905,7 +2905,7 @@ Error generating stack: ` + a.message + `
       return [e, a];
     }
     function lo(l2, t, u) {
-      var a = M, n3 = P(), e = U;
+      var a = M, n3 = P2(), e = U;
       if (e) {
         if (u === void 0) throw Error(E2(407));
         u = u();
@@ -3051,7 +3051,7 @@ Error generating stack: ` + a.message + `
       return u = Al(), u.memoizedState = u.baseState = t, a = { pending: null, lanes: 0, dispatch: null, lastRenderedReducer: vo, lastRenderedState: t }, u.queue = a, u = Do.bind(null, M, a), a.dispatch = u, a = $c(false), e = m0.bind(null, M, false, a.queue), a = Al(), n3 = { state: t, dispatch: null, action: l2, pending: null }, a.queue = n3, u = lg.bind(null, M, n3, e, u), n3.dispatch = u, a.memoizedState = l2, [t, u, false];
     }
     function I1(l2) {
-      var t = P();
+      var t = P2();
       return yo(t, Z2, l2);
     }
     function yo(l2, t, u) {
@@ -3061,7 +3061,7 @@ Error generating stack: ` + a.message + `
         throw f3 === qa ? Tf : f3;
       }
       else a = t;
-      t = P();
+      t = P2();
       var n3 = t.queue, e = n3.dispatch;
       return u !== t.memoizedState && (M.flags |= 2048, Oa(9, { destroy: void 0 }, tg.bind(null, n3, u), null)), [a, e, l2];
     }
@@ -3069,9 +3069,9 @@ Error generating stack: ` + a.message + `
       l2.action = t;
     }
     function k1(l2) {
-      var t = P(), u = Z2;
+      var t = P2(), u = Z2;
       if (u !== null) return yo(t, u, l2);
-      P(), t = t.memoizedState, u = P();
+      P2(), t = t.memoizedState, u = P2();
       var a = u.queue.dispatch;
       return u.memoizedState = l2, [t, a, false];
     }
@@ -3079,14 +3079,14 @@ Error generating stack: ` + a.message + `
       return l2 = { tag: l2, create: u, deps: a, inst: t, next: null }, t = M.updateQueue, t === null && (t = Ef(), M.updateQueue = t), u = t.lastEffect, u === null ? t.lastEffect = l2.next = l2 : (a = u.next, u.next = l2, l2.next = a, t.lastEffect = l2), l2;
     }
     function oo() {
-      return P().memoizedState;
+      return P2().memoizedState;
     }
     function Oe2(l2, t, u, a) {
       var n3 = Al();
       M.flags |= l2, n3.memoizedState = Oa(1 | t, { destroy: void 0 }, u, a === void 0 ? null : a);
     }
     function zf(l2, t, u, a) {
-      var n3 = P();
+      var n3 = P2();
       a = a === void 0 ? null : a;
       var e = n3.memoizedState.inst;
       Z2 !== null && a !== null && t0(a, Z2.memoizedState.deps) ? n3.memoizedState = Oa(t, e, u, a) : (M.flags |= l2, n3.memoizedState = Oa(1 | t, e, u, a));
@@ -3107,7 +3107,7 @@ Error generating stack: ` + a.message + `
       }
     }
     function mo(l2) {
-      var t = P().memoizedState;
+      var t = P2().memoizedState;
       return ug({ ref: t, nextImpl: l2 }), function() {
         if ((B2 & 2) !== 0) throw Error(E2(440));
         return t.impl.apply(void 0, arguments);
@@ -3137,13 +3137,13 @@ Error generating stack: ` + a.message + `
     function v0() {
     }
     function Eo(l2, t) {
-      var u = P();
+      var u = P2();
       t = t === void 0 ? null : t;
       var a = u.memoizedState;
       return t !== null && t0(t, a[1]) ? a[0] : (u.memoizedState = [l2, t], l2);
     }
     function so(l2, t) {
-      var u = P();
+      var u = P2();
       t = t === void 0 ? null : t;
       var a = u.memoizedState;
       if (t !== null && t0(t, a[1])) return a[0];
@@ -3158,10 +3158,10 @@ Error generating stack: ` + a.message + `
       return u.memoizedState = [a, t], a;
     }
     function y0(l2, t, u) {
-      return u === void 0 || (Ht & 1073741824) !== 0 && (R2 & 261930) === 0 ? l2.memoizedState = t : (l2.memoizedState = u, l2 = om(), M.lanes |= l2, du |= l2, u);
+      return u === void 0 || (Ht & 1073741824) !== 0 && (R & 261930) === 0 ? l2.memoizedState = t : (l2.memoizedState = u, l2 = om(), M.lanes |= l2, du |= l2, u);
     }
     function zo(l2, t, u, a) {
-      return xl(u, t) ? u : ou.current !== null ? (l2 = y0(l2, u, a), xl(l2, t) || (al = true), l2) : (Ht & 106) === 0 || (Ht & 1073741824) !== 0 && (R2 & 261930) === 0 ? (al = true, l2.memoizedState = u) : (l2 = om(), M.lanes |= l2, du |= l2, t);
+      return xl(u, t) ? u : ou.current !== null ? (l2 = y0(l2, u, a), xl(l2, t) || (al = true), l2) : (Ht & 106) === 0 || (Ht & 1073741824) !== 0 && (R & 261930) === 0 ? (al = true, l2.memoizedState = u) : (l2 = om(), M.lanes |= l2, du |= l2, t);
     }
     function bo(l2, t, u, a, n3) {
       var e = G2.p;
@@ -3205,10 +3205,10 @@ Error generating stack: ` + a.message + `
       return dl(ra);
     }
     function Ao() {
-      return P().memoizedState;
+      return P2().memoizedState;
     }
     function No() {
-      return P().memoizedState;
+      return P2().memoizedState;
     }
     function ng(l2) {
       for (var t = l2.return; t !== null; ) {
@@ -3321,7 +3321,7 @@ Error generating stack: ` + a.message + `
         u = u();
       } else {
         if (u = t(), x === null) throw Error(E2(349));
-        (R2 & 127) !== 0 || to(a, t, u);
+        (R & 127) !== 0 || to(a, t, u);
       }
       n3.memoizedState = u;
       var e = { value: u, getSnapshot: t };
@@ -3349,24 +3349,24 @@ Error generating stack: ` + a.message + `
     } }, Co = { readContext: dl, use: sf, useCallback: Eo, useContext: dl, useEffect: i0, useImperativeHandle: To, useInsertionEffect: ho, useLayoutEffect: go, useMemo: so, useReducer: be2, useRef: oo, useState: function() {
       return be2(Rt2);
     }, useDebugValue: v0, useDeferredValue: function(l2, t) {
-      var u = P();
+      var u = P2();
       return zo(u, Z2.memoizedState, l2, t);
     }, useTransition: function() {
-      var l2 = be2(Rt2)[0], t = P().memoizedState;
+      var l2 = be2(Rt2)[0], t = P2().memoizedState;
       return [typeof l2 == "boolean" ? l2 : Xn(l2), t];
     }, useSyncExternalStore: lo, useId: Ao, useHostTransitionStatus: o0, useFormState: I1, useActionState: I1, useOptimistic: function(l2, t) {
-      var u = P();
+      var u = P2();
       return fo(u, Z2, l2, t);
     }, useMemoCache: f0, useCacheRefresh: No, useEffectEvent: mo }, fg = { readContext: dl, use: sf, useCallback: Eo, useContext: dl, useEffect: i0, useImperativeHandle: To, useInsertionEffect: ho, useLayoutEffect: go, useMemo: so, useReducer: ic, useRef: oo, useState: function() {
       return ic(Rt2);
     }, useDebugValue: v0, useDeferredValue: function(l2, t) {
-      var u = P();
+      var u = P2();
       return Z2 === null ? y0(u, l2, t) : zo(u, Z2.memoizedState, l2, t);
     }, useTransition: function() {
-      var l2 = ic(Rt2)[0], t = P().memoizedState;
+      var l2 = ic(Rt2)[0], t = P2().memoizedState;
       return [typeof l2 == "boolean" ? l2 : Xn(l2), t];
     }, useSyncExternalStore: lo, useId: Ao, useHostTransitionStatus: o0, useFormState: k1, useActionState: k1, useOptimistic: function(l2, t) {
-      var u = P();
+      var u = P2();
       return Z2 !== null ? fo(u, Z2, l2, t) : (u.baseState = l2, [l2, u.queue.dispatch]);
     }, useMemoCache: f0, useCacheRefresh: No, useEffectEvent: mo };
     function vc(l2, t, u, a) {
@@ -5439,12 +5439,12 @@ Error generating stack: ` + a.message + `
       return u === void 0 && (u = l2(), t.data.set(l2, u)), u;
     }, cacheSignal: function() {
       return dl(ul).controller.signal;
-    } }, Sg = typeof WeakMap == "function" ? WeakMap : Map, B2 = 0, x = null, C = null, R2 = 0, Q2 = 0, Yl = null, $t2 = false, Ga = false, b0 = false, qt2 = 0, k2 = 0, du = 0, Mu = 0, lf = 0, Xl = 0, _a = 0, mn = null, Ml = null, gi = false, _f = 0, vm = 0, tf = 1 / 0, uf = null, eu = null, $ = 0, nt2 = null, Bu = null, Et = 0, Si = 0, Ti = null, ym = null, Sa = null, Ta = null, Ea = null, dn = 0, Me2 = null;
+    } }, Sg = typeof WeakMap == "function" ? WeakMap : Map, B2 = 0, x = null, C = null, R = 0, Q2 = 0, Yl = null, $t2 = false, Ga = false, b0 = false, qt2 = 0, k2 = 0, du = 0, Mu = 0, lf = 0, Xl = 0, _a = 0, mn = null, Ml = null, gi = false, _f = 0, vm = 0, tf = 1 / 0, uf = null, eu = null, $ = 0, nt2 = null, Bu = null, Et = 0, Si = 0, Ti = null, ym = null, Sa = null, Ta = null, Ea = null, dn = 0, Me2 = null;
     function Zl() {
-      return (B2 & 2) !== 0 && R2 !== 0 ? R2 & -R2 : A2.T !== null ? _0() : dy();
+      return (B2 & 2) !== 0 && R !== 0 ? R & -R : A2.T !== null ? _0() : dy();
     }
     function om() {
-      if (Xl === 0) if ((R2 & 536870912) === 0 || U) {
+      if (Xl === 0) if ((R & 536870912) === 0 || U) {
         var l2 = Fn;
         Fn <<= 1, (Fn & 3932160) === 0 && (Fn = 262144), Xl = l2;
       } else Xl = 536870912;
@@ -5457,7 +5457,7 @@ Error generating stack: ` + a.message + `
       }
     }
     function Cl(l2, t, u) {
-      (l2 === x && (Q2 === 2 || Q2 === 9) || l2.cancelPendingCommit !== null) && (Na(l2, 0), It(l2, R2, Xl, false)), Yn(l2, u), ((B2 & 2) === 0 || l2 !== x) && (l2 === x && ((B2 & 2) === 0 && (Mu |= u), k2 === 4 && It(l2, R2, Xl, false)), bt(l2));
+      (l2 === x && (Q2 === 2 || Q2 === 9) || l2.cancelPendingCommit !== null) && (Na(l2, 0), It(l2, R, Xl, false)), Yn(l2, u), ((B2 & 2) === 0 || l2 !== x) && (l2 === x && ((B2 & 2) === 0 && (Mu |= u), k2 === 4 && It(l2, R, Xl, false)), bt(l2));
     }
     function mm(l2, t, u) {
       if ((B2 & 6) !== 0) throw Error(E2(327));
@@ -5581,14 +5581,14 @@ Error generating stack: ` + a.message + `
     }
     function Na(l2, t) {
       var u = l2.timeoutHandle;
-      return u !== -1 && (l2.timeoutHandle = -1, jg(u)), u = l2.cancelPendingCommit, u !== null && (l2.cancelPendingCommit = null, u()), Et = 0, O0(), x = l2, C = u = Mt2(l2.current, null), R2 = t, Q2 = 0, Yl = null, $t2 = false, Ga = Rn(l2, t), b0 = false, _a = Xl = lf = Mu = du = k2 = 0, Ml = mn = null, gi = false, qt2 = iy(l2, t), hf(), u;
+      return u !== -1 && (l2.timeoutHandle = -1, jg(u)), u = l2.cancelPendingCommit, u !== null && (l2.cancelPendingCommit = null, u()), Et = 0, O0(), x = l2, C = u = Mt2(l2.current, null), R = t, Q2 = 0, Yl = null, $t2 = false, Ga = Rn(l2, t), b0 = false, _a = Xl = lf = Mu = du = k2 = 0, Ml = mn = null, gi = false, qt2 = iy(l2, t), hf(), u;
     }
     function dm(l2, t) {
       M = null, A2.H = We2, t === qa || t === Tf ? (t = K1(), Q2 = 3) : t === Ii ? (t = K1(), Q2 = 4) : Q2 = t === d0 ? 8 : t !== null && typeof t == "object" && typeof t.then == "function" ? 6 : 1, Yl = t, C === null && (k2 = 1, Fe2(l2, $l(t, l2.current)));
     }
     function hm() {
       var l2 = Tl.current;
-      return l2 === null ? true : (R2 & 4194048) === R2 ? zl === null : (R2 & 62914560) === R2 || (R2 & 536870912) !== 0 ? l2 === zl : false;
+      return l2 === null ? true : (R & 4194048) === R ? zl === null : (R & 62914560) === R || (R & 536870912) !== 0 ? l2 === zl : false;
     }
     function gm() {
       var l2 = A2.H;
@@ -5599,13 +5599,13 @@ Error generating stack: ` + a.message + `
       return A2.A = gg, l2;
     }
     function af() {
-      k2 = 4, $t2 || (R2 & 4194048) !== R2 && Tl.current !== null || (Ga = true), (du & 134217727) === 0 && (Mu & 134217727) === 0 || x === null || It(x, R2, Xl, false);
+      k2 = 4, $t2 || (R & 4194048) !== R && Tl.current !== null || (Ga = true), (du & 134217727) === 0 && (Mu & 134217727) === 0 || x === null || It(x, R, Xl, false);
     }
     function gc(l2, t, u) {
       var a = B2;
       B2 |= 2;
       var n3 = gm(), e = Sm();
-      (x !== l2 || R2 !== t) && (uf = null, Na(l2, t)), t = false;
+      (x !== l2 || R !== t) && (uf = null, Na(l2, t)), t = false;
       var f3 = k2;
       l: do
         try {
@@ -5636,7 +5636,7 @@ Error generating stack: ` + a.message + `
           dm(l2, g2);
         }
       while (true);
-      return t && l2.shellSuspendCounter++, Dt2 = Vu = null, B2 = a, A2.H = n3, A2.A = e, C === null && (x = null, R2 = 0, hf()), f3;
+      return t && l2.shellSuspendCounter++, Dt2 = Vu = null, B2 = a, A2.H = n3, A2.A = e, C === null && (x = null, R = 0, hf()), f3;
     }
     function Eg() {
       for (; C !== null; ) Tm(C);
@@ -5645,7 +5645,7 @@ Error generating stack: ` + a.message + `
       var u = B2;
       B2 |= 2;
       var a = gm(), n3 = Sm();
-      x !== l2 || R2 !== t ? (uf = null, tf = Ql() + 500, Na(l2, t)) : Ga = Rn(l2, t);
+      x !== l2 || R !== t ? (uf = null, tf = Ql() + 500, Na(l2, t)) : Ga = Rn(l2, t);
       l: do
         try {
           if (Q2 !== 0 && C !== null) {
@@ -5711,7 +5711,7 @@ Error generating stack: ` + a.message + `
           dm(l2, g2);
         }
       while (true);
-      return Dt2 = Vu = null, A2.H = a, A2.A = n3, B2 = u, C !== null ? 0 : (x = null, R2 = 0, hf(), k2);
+      return Dt2 = Vu = null, A2.H = a, A2.A = n3, B2 = u, C !== null ? 0 : (x = null, R = 0, hf(), k2);
     }
     function zg() {
       for (; C !== null && !Xd(); ) Tm(C);
@@ -5725,10 +5725,10 @@ Error generating stack: ` + a.message + `
       switch (t.tag) {
         case 15:
         case 0:
-          t = cv(u, t, t.pendingProps, t.type, void 0, R2);
+          t = cv(u, t, t.pendingProps, t.type, void 0, R);
           break;
         case 11:
-          t = cv(u, t, t.pendingProps, t.type.render, t.ref, R2);
+          t = cv(u, t, t.pendingProps, t.type.render, t.ref, R);
           break;
         case 5:
           e0(t);
@@ -5743,7 +5743,7 @@ Error generating stack: ` + a.message + `
       Dt2 = Vu = null, e0(t), da = null, zn = 0;
       var n3 = t.return;
       try {
-        if (cg(l2, n3, t, u, R2)) {
+        if (cg(l2, n3, t, u, R)) {
           k2 = 1, Fe2(l2, $l(u, l2.current)), C = null;
           return;
         }
@@ -5752,7 +5752,7 @@ Error generating stack: ` + a.message + `
         k2 = 1, Fe2(l2, $l(u, l2.current)), C = null;
         return;
       }
-      t.flags & 32768 ? (U || a === 1 ? l2 = true : Ga || (R2 & 536870912) !== 0 ? l2 = false : ($t2 = l2 = true, (a === 2 || a === 9 || a === 3 || a === 6) && (a = Tl.current, a !== null && a.tag === 13 && (a.flags |= 16384))), Em(t, l2)) : Nf(t);
+      t.flags & 32768 ? (U || a === 1 ? l2 = true : Ga || (R & 536870912) !== 0 ? l2 = false : ($t2 = l2 = true, (a === 2 || a === 9 || a === 3 || a === 6) && (a = Tl.current, a !== null && a.tag === 13 && (a.flags |= 16384))), Em(t, l2)) : Nf(t);
     }
     function Nf(l2) {
       var t = l2;
@@ -5798,7 +5798,7 @@ Error generating stack: ` + a.message + `
       if ((B2 & 6) !== 0) throw Error(E2(327));
       if (t !== null) {
         if (t === l2.current) throw Error(E2(177));
-        l2 === x && (C = x = null, R2 = 0), Bu = t, nt2 = l2, Et = u, Ti = n3, ym = a, bg(l2, t, u, f3, c2, i3, T);
+        l2 === x && (C = x = null, R = 0), Bu = t, nt2 = l2, Et = u, Ti = n3, ym = a, bg(l2, t, u, f3, c2, i3, T);
       }
     }
     function bg(l2, t, u, a, n3, e, f3) {
@@ -5967,7 +5967,7 @@ Error generating stack: ` + a.message + `
     }
     function Ag(l2, t, u) {
       var a = l2.pingCache;
-      a !== null && a.delete(t), l2.pingedLanes |= l2.suspendedLanes & u, l2.warmLanes &= ~u, x === l2 && (R2 & u) === u && ((k2 === 4 || k2 === 3 && (R2 & 62914560) === R2 && 300 > Ql() - _f) && (B2 & 2) === 0 ? Na(l2, 0) : lf |= u, _a === R2 && (_a = 0)), bt(l2);
+      a !== null && a.delete(t), l2.pingedLanes |= l2.suspendedLanes & u, l2.warmLanes &= ~u, x === l2 && (R & u) === u && ((k2 === 4 || k2 === 3 && (R & 62914560) === R && 300 > Ql() - _f) && (B2 & 2) === 0 ? Na(l2, 0) : lf |= u, _a === R && (_a = 0)), bt(l2);
     }
     function zm(l2, t) {
       t === 0 && (t = vy()), l2 = ju(l2, t), l2 !== null && (Yn(l2, t), bt(l2));
@@ -6015,7 +6015,7 @@ Error generating stack: ` + a.message + `
                 e = (1 << 31 - Vl(42 | l2) + 1) - 1, e &= n3 & ~(f3 & ~c2), e = e & 201326741 ? e & 201326741 | 1 : e ? e | 2 : 0;
               }
               e !== 0 && (u = true, Ov(a, e));
-            } else e = R2, e = vf(a, a === x ? e : 0, a.cancelPendingCommit !== null || a.timeoutHandle !== -1), (e & 3) === 0 || Rn(a, e) || (u = true, Ov(a, e));
+            } else e = R, e = vf(a, a === x ? e : 0, a.cancelPendingCommit !== null || a.timeoutHandle !== -1), (e & 3) === 0 || Rn(a, e) || (u = true, Ov(a, e));
             a = a.next;
           }
         while (u);
@@ -6040,7 +6040,7 @@ Error generating stack: ` + a.message + `
         var f3 = 31 - Vl(e), c2 = 1 << f3, i3 = n3[f3];
         i3 === -1 ? ((c2 & u) === 0 || (c2 & a) !== 0) && (n3[f3] = Jd(c2, t)) : i3 <= t && (l2.expiredLanes |= c2), e &= ~c2;
       }
-      if (t = x, u = R2, u = vf(l2, l2 === t ? u : 0, l2.cancelPendingCommit !== null || l2.timeoutHandle !== -1), a = l2.callbackNode, u === 0 || l2 === t && (Q2 === 2 || Q2 === 9) || l2.cancelPendingCommit !== null) return a !== null && a !== null && Ff(a), l2.callbackNode = null, l2.callbackPriority = 0;
+      if (t = x, u = R, u = vf(l2, l2 === t ? u : 0, l2.cancelPendingCommit !== null || l2.timeoutHandle !== -1), a = l2.callbackNode, u === 0 || l2 === t && (Q2 === 2 || Q2 === 9) || l2.cancelPendingCommit !== null) return a !== null && a !== null && Ff(a), l2.callbackNode = null, l2.callbackPriority = 0;
       if ((u & 3) === 0 || Rn(l2, u)) {
         if (t = u & -u, t === l2.callbackPriority) return t;
         switch (a !== null && Ff(a), Qi(u)) {
@@ -6065,7 +6065,7 @@ Error generating stack: ` + a.message + `
       if ($ !== 0 && $ !== 5) return l2.callbackNode = null, l2.callbackPriority = 0, null;
       var u = l2.callbackNode;
       if (Df() && l2.callbackNode !== u) return null;
-      var a = R2;
+      var a = R;
       return a = vf(l2, l2 === x ? a : 0, l2.cancelPendingCommit !== null || l2.timeoutHandle !== -1), a === 0 ? null : (mm(l2, a, t), Om(l2, Ql()), l2.callbackNode != null && l2.callbackNode === u ? _m.bind(null, l2) : null);
     }
     function Ov(l2, t) {
@@ -9054,7 +9054,7 @@ Error generating stack: ` + a.message + `
     if (!qt(e)) throw Error("\uC800\uC7A5\uB41C \uCCB4\uD5D8\uC744 \uC77D\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC6D0\uBCF8 \uAE30\uB85D\uC740 \uADF8\uB300\uB85C \uB450\uC5C8\uC2B5\uB2C8\uB2E4.");
     return e;
   }
-  function R(e) {
+  function P(e) {
     let t = e.attempts.find((i3) => i3.record.id === e.activeId);
     if (!t) throw Error("\uCCB4\uD5D8\uC744 \uCC3E\uC9C0 \uBABB\uD588\uC5B4\uC694.");
     return t;
@@ -9068,8 +9068,8 @@ Error generating stack: ` + a.message + `
     return { manuscript: { entries: w(i3.entries, (o) => {
       let u = c(o);
       return { id: i(u.id), ...u.beats === void 0 ? {} : { beats: w(u.beats, G) }, variants: w(u.variants, (d) => {
-        let g2 = c(d);
-        return { when: c(g2.when), beats: w(g2.beats, G) };
+        let p = c(d);
+        return { when: c(p.when), beats: w(p.beats, G) };
       }) };
     }), placeholders: { recipient: s(a.recipient), egypt_story: s(a.egypt_story) } }, reading: { omissions: i(r2.omissions), pages: w(r2.pages, (o) => {
       let u = c(o);
@@ -9093,8 +9093,8 @@ Error generating stack: ` + a.message + `
   }
   var n2 = n(RS(), 1);
   var X = n(Xf(), 1);
-  function w2({ state: e, store: t, action: i3, children: r2, onClick: a, allow: s = false, disabled: o = false, hidden: u = false, type: d = "button", className: g2, pressed: h2 }) {
-    return (0, n2.jsx)("button", { type: d, hidden: u, "data-action": i3, disabled: o || !!(e.pending && !s), className: g2, "aria-pressed": h2, onClick: a, children: r2 });
+  function w2({ state: e, store: t, action: i3, children: r2, onClick: a, allow: s = false, disabled: o = false, hidden: u = false, type: d = "button", className: p, pressed: h2 }) {
+    return (0, n2.jsx)("button", { type: d, hidden: u, "data-action": i3, disabled: o || !!(e.pending && !s), className: p, "aria-pressed": h2, onClick: a, children: r2 });
   }
   function ze({ state: e, store: t }) {
     let i3 = e.pending;
@@ -9137,14 +9137,14 @@ Error generating stack: ` + a.message + `
     return (0, n2.jsxs)("details", { className: "first-reading-role-boundary", children: [(0, n2.jsx)("summary", { children: "\uC778\uBB3C\uC774 \uB418\uC5B4 \uC2DC\uC791\uD560 \uB54C, \uB0B4\uAC00 \uC544\uB294 \uAC83\uC740?" }), (0, n2.jsx)("dl", { className: "role-briefing-facts", "data-role-briefing": true, children: [["known", "\uB0B4\uAC00 \uC544\uB294 \uC77C"], ["purpose", "\uD574 \uBCF4\uACE0 \uC2F6\uC740 \uC77C"], ["constraint", "\uAC78\uB9AC\uB294 \uAC83"]].map(([t, i3]) => (0, n2.jsxs)("div", { children: [(0, n2.jsx)("dt", { children: i3 }), (0, n2.jsx)("dd", { children: t ? i(e[t]) : "" })] }, t)) }), (0, n2.jsxs)("details", { className: "role-briefing-context", children: [(0, n2.jsx)("summary", { children: "\uC544\uC9C1 \uBAA8\uB974\uB294 \uAC83\uACFC \uC55E\uB4A4 \uC0C1\uD669" }), (0, n2.jsx)("p", { "data-role-unknown": true, children: i(e.unknown) }), (0, n2.jsx)("p", { className: "small-note", children: "\uCCB4\uD5D8\uC744 \uC2DC\uC791\uD558\uB294 \uCC98\uC9C0\uB97C \uC815\uB9AC\uD55C \uC548\uB0B4\uC608\uC694. \uB2E4\uB978 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC120\uD0DD\uD574\uB3C4 \uAD1C\uCC2E\uC544\uC694." })] }), (0, n2.jsx)("p", { className: "writing-help", children: "\uC6D0\uC791\uC5D0\uC11C \uC77D\uC740 \uC81C\uBE44\uC758 \uC18D\uB9C8\uC74C\uC740, \uC655\uC790\uAC00 \uC9C1\uC811 \uB4E4\uC740 \uB9D0\uACFC \uB2EC\uB77C\uC694." })] });
   }
   function $t(e) {
-    let { state: t, store: i3 } = e, r2 = R(t.bundle), a = r2.ui.entryReading, s = (0, A.useRef)(false);
+    let { state: t, store: i3 } = e, r2 = P(t.bundle), a = r2.ui.entryReading, s = (0, A.useRef)(false);
     if (!a) return null;
     let o = E.pages.length, u = E.pages[a.page], d = a.page > 0 ? (0, n2.jsx)(w2, { ...e, action: "entry-previous", onClick: () => i3.changeEntry({ page: a.page - 1 }), children: "\u2190 \uC55E \uB300\uBAA9" }) : null;
-    return (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)("h1", { tabIndex: -1, children: a.page < o ? "\uC655\uC790\uB97C \uB9CC\uB098\uAE30 \uC804\uC5D0" : "\uC77D\uACE0 \uB5A0\uC624\uB978 \uC0DD\uAC01" }), (0, n2.jsx)("p", { className: "entry-progress", children: a.page < o ? `\uC6D0\uC791 \uB300\uBAA9 ${a.page + 1} / ${o}` : "\uC774\uC81C \uC655\uC790\uC758 \uC790\uB9AC\uC5D0\uC11C \uC774\uC57C\uAE30\uB97C \uC2DC\uC791\uD574\uC694." }), u ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)(Ze, { page: u }), (0, n2.jsxs)("nav", { className: "actions", "aria-label": "\uCCAB \uC77D\uAE30 \uC774\uB3D9", children: [d, (0, n2.jsx)(w2, { ...e, action: "entry-next", onClick: () => i3.changeEntry({ page: a.page + 1 }), children: a.page < o - 1 ? "\uB2E4\uC74C \uB300\uBAA9 \u2192" : "\uC0DD\uAC01\uD574 \uBCF4\uAE30 \u2192" })] })] }) : (0, n2.jsxs)("form", { "aria-label": "\uCCB4\uD5D8 \uC804 \uC0DD\uAC01", onSubmit: (g2) => {
-      g2.preventDefault(), !s.current && !t.pending && i3.changeEntry({ entered: true });
-    }, onKeyDown: (g2) => {
-      g2.key === "Enter" && (g2.nativeEvent.isComposing || s.current) && g2.preventDefault();
-    }, children: [(0, n2.jsx)("p", { id: "entry-question", children: E.question }), (0, n2.jsx)(Lt, {}), (0, n2.jsx)("label", { htmlFor: "entry-note", children: "\uC9C0\uAE08 \uB5A0\uC624\uB978 \uC0DD\uAC01 \xB7 \uC4F0\uC9C0 \uC54A\uC544\uB3C4 \uAD1C\uCC2E\uC544\uC694." }), (0, n2.jsx)("textarea", { id: "entry-note", name: "initial-thought", maxLength: 2e3, value: R(t.pending?.bundle ?? t.bundle).ui.entryReading?.note ?? a.note, "aria-describedby": "entry-question entry-save-help", onChange: (g2) => i3.changeEntry({ note: g2.currentTarget.value }), onCompositionStart: () => {
+    return (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)("h1", { tabIndex: -1, children: a.page < o ? "\uC655\uC790\uB97C \uB9CC\uB098\uAE30 \uC804\uC5D0" : "\uC77D\uACE0 \uB5A0\uC624\uB978 \uC0DD\uAC01" }), (0, n2.jsx)("p", { className: "entry-progress", children: a.page < o ? `\uC6D0\uC791 \uB300\uBAA9 ${a.page + 1} / ${o}` : "\uC774\uC81C \uC655\uC790\uC758 \uC790\uB9AC\uC5D0\uC11C \uC774\uC57C\uAE30\uB97C \uC2DC\uC791\uD574\uC694." }), u ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)(Ze, { page: u }), (0, n2.jsxs)("nav", { className: "actions", "aria-label": "\uCCAB \uC77D\uAE30 \uC774\uB3D9", children: [d, (0, n2.jsx)(w2, { ...e, action: "entry-next", onClick: () => i3.changeEntry({ page: a.page + 1 }), children: a.page < o - 1 ? "\uB2E4\uC74C \uB300\uBAA9 \u2192" : "\uC0DD\uAC01\uD574 \uBCF4\uAE30 \u2192" })] })] }) : (0, n2.jsxs)("form", { "aria-label": "\uCCB4\uD5D8 \uC804 \uC0DD\uAC01", onSubmit: (p) => {
+      p.preventDefault(), !s.current && !t.pending && i3.changeEntry({ entered: true });
+    }, onKeyDown: (p) => {
+      p.key === "Enter" && (p.nativeEvent.isComposing || s.current) && p.preventDefault();
+    }, children: [(0, n2.jsx)("p", { id: "entry-question", children: E.question }), (0, n2.jsx)(Lt, {}), (0, n2.jsx)("label", { htmlFor: "entry-note", children: "\uC9C0\uAE08 \uB5A0\uC624\uB978 \uC0DD\uAC01 \xB7 \uC4F0\uC9C0 \uC54A\uC544\uB3C4 \uAD1C\uCC2E\uC544\uC694." }), (0, n2.jsx)("textarea", { id: "entry-note", name: "initial-thought", maxLength: 2e3, value: P(t.pending?.bundle ?? t.bundle).ui.entryReading?.note ?? a.note, "aria-describedby": "entry-question entry-save-help", onChange: (p) => i3.changeEntry({ note: p.currentTarget.value }), onCompositionStart: () => {
       s.current = true;
     }, onCompositionEnd: () => {
       s.current = false;
@@ -9153,36 +9153,36 @@ Error generating stack: ` + a.message + `
     } }), (0, n2.jsx)("p", { className: "writing-help", id: "entry-save-help", children: "\uC774 \uAE30\uAE30\uC5D0\uB9CC \uC800\uC7A5\uB3FC\uC694. \uCCB4\uD5D8 \uB4A4\uC5D0 \uB2E4\uC2DC \uBCFC \uC218 \uC788\uC5B4\uC694." }), (0, n2.jsxs)("nav", { className: "actions", "aria-label": "\uCCAB \uC77D\uAE30 \uC774\uB3D9", children: [d, (0, n2.jsx)(w2, { ...e, type: "submit", action: "entry-start", children: "\uC655\uC790\uAC00 \uB418\uC5B4 \uC2DC\uC791\uD558\uAE30" })] })] }), (0, n2.jsx)(et, {})] });
   }
   function Tt(e) {
-    let { state: t, store: i3 } = e, r2 = i3.model(), { entry: a, s, index: o, beats: u, view: d, departed: g2, art: h2 } = r2, f3 = (0, A.useRef)(false), S = Se(s), L = s.phase === "delivery_pending" ? { action: "D", authored: s.draft } : s.phase === "withdraw_response" ? s.history.at(-1) : null, j2 = (y) => y === "finish_request" ? s.phase === "n1_reply" ? "\uBD80\uD0C1\uC744 \uAC70\uB450\uAE30" : s.phase === "n1_context" && a.ui.firstRequestPresentation === 3 ? "\uC9C0\uAE08\uC740 \uBD80\uD0C1\uD558\uC9C0 \uC54A\uAE30" : "\uBD80\uD0C1\uC744 \uADF8\uB9CC\uD558\uACE0 \uC791\uBCC4\uD558\uAE30" : s.phase === "n1_context" && y === "request" ? "\uB8E8\uBE44\uB97C \uC804\uD574 \uB2EC\uB77C\uACE0 \uBD80\uD0C1\uD558\uAE30" : s.night === 1 && s.phase === "delivery_pending" && y === "continue" ? "\uB8E8\uBE44\uB97C \uBCF4\uB0B4\uACE0 \uC81C\uBE44 \uAE30\uB2E4\uB9AC\uAE30" : i(Te(y, s, a.record.edition)), te = h2 ? `${i3.production ? "../" : "/"}assets/scenes/${h2.file}` : i3.scene, K = h2?.alt || (["window", "away"].includes(d?.scene ?? "") ? "\uC81C\uBE44\uAC00 \uBCF4\uC774\uC9C0 \uC54A\uB294 \uB3C4\uC2DC \uC9C0\uBD95 \uBD80\uBD84\uC744 \uD655\uB300\uD55C \uC0BD\uD654" : "\uB192\uC740 \uBC1B\uCE68\uB300\uC5D0\uC11C \uBC14\uB77C\uBCF4\uB294 \uBC24\uC758 \uB3C4\uC2DC\uC640 \uACC1\uC758 \uC81C\uBE44"), v = R(t.pending?.bundle ?? t.bundle).record.state.draft, P = (0, n2.jsxs)("div", { className: "actions", children: [o > 0 ? (0, n2.jsx)(w2, { ...e, action: "previous-beat", onClick: () => i3.changeUi({ beat: o - 1 }), children: s.phase === "n1_context" ? o === 1 ? "\uCC98\uC74C \uC7A5\uBA74\uC73C\uB85C" : "\uCC3D\uBB38 \uB2E4\uC2DC \uBCF4\uAE30" : "\uC55E\uC758 \uB9D0" }) : null, o < u.length - 1 ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)(w2, { ...e, action: "next-beat", onClick: () => i3.changeUi({ beat: o + 1 }), children: d?.next || "\uC774\uC5B4\uC11C \uB4E3\uAE30" }), s.phase === "n1_context" && o === 0 ? (0, n2.jsx)(w2, { ...e, action: "look-swallow", onClick: () => i3.changeUi({ beat: u.length - 1 }), children: "\uACC1\uC758 \uC81C\uBE44\uC5D0\uAC8C \uB9D0 \uAC78\uAE30" }) : null] }) : r2.actions.map((y) => (0, X.createElement)(w2, { ...e, key: y, action: y, type: s.phase === "utterance_preview" && y === "confirm" ? "submit" : "button", ...s.phase === "utterance_preview" && y === "confirm" ? {} : { onClick: () => i3.command(y) } }, j2(y)))] }), $ = (0, n2.jsxs)(n2.Fragment, { children: [d?.note ? (0, n2.jsx)("p", { className: "scene-note", children: d.note }) : null, s.night === 1 && s.phase === "acceptance" && a.ui.firstRequestPresentation === 2 && o === 0 ? (0, n2.jsxs)("p", { className: "my-request", children: ["\uB0B4\uAC00 \uD55C \uBD80\uD0C1: ", D.context[2]?.text] }) : null, s.phase === "acceptance" && s.night === 1 && a.ui.firstRequestPresentation === 3 ? (0, n2.jsx)("p", { className: "my-request", children: "\uB0B4\uAC00 \uD55C \uBD80\uD0C1: \uD558\uB8FB\uBC24\uB9CC \uBA38\uBB3C\uBA70 \uB0B4 \uC2EC\uBD80\uB984\uC744 \uD574 \uC8FC\uACA0\uB2C8?" }) : null, s.phase === "n1_reply" ? (0, n2.jsx)("p", { className: "my-request", children: "\uB0B4\uAC00 \uD55C \uBD80\uD0C1: \uB8E8\uBE44\uB97C \uC800 \uC9D1\uC5D0 \uAC00\uC838\uB2E4\uC8FC\uACA0\uB2C8?" }) : null, (0, n2.jsx)("p", { className: "speaker", children: d?.speaker || (["utterance_preview", "n3_request"].includes(s.phase) ? "\uC774\uB807\uAC8C \uB9D0\uD560\uAE4C?" : { \uB098: "\uB0B4\uAC00 \uBCF4\uACE0 \uB290\uB080 \uAC83", "\uB098\uC758 \uB9D0": "\uB0B4\uAC00 \uD55C \uB9D0" }[r2.beat.speaker] || r2.beat.speaker) }), (0, n2.jsx)("p", { className: "utterance", children: d?.text || r2.beat.text }), s.night === 1 && s.phase === "acceptance" && a.ui.firstRequestPresentation === void 0 ? (() => {
-      let y = t.data.manuscript.entries.find((J) => J.id === "n1_context")?.beats?.find((J) => J.speaker === "\uB098\uC758 \uB9D0");
-      return y ? (0, n2.jsxs)("details", { className: "my-request", children: [(0, n2.jsx)("summary", { children: "\uB0B4\uAC00 \uD55C \uBD80\uD0C1" }), (0, n2.jsx)("p", { children: y.text })] }) : null;
+    let { state: t, store: i3 } = e, r2 = i3.model(), { entry: a, s, index: o, beats: u, view: d, departed: p, art: h2 } = r2, f3 = (0, A.useRef)(false), S = Se(s), L = s.phase === "delivery_pending" ? { action: "D", authored: s.draft } : s.phase === "withdraw_response" ? s.history.at(-1) : null, j2 = (m2) => m2 === "finish_request" ? s.phase === "n1_reply" ? "\uBD80\uD0C1\uC744 \uAC70\uB450\uAE30" : s.phase === "n1_context" && a.ui.firstRequestPresentation === 3 ? "\uC9C0\uAE08\uC740 \uBD80\uD0C1\uD558\uC9C0 \uC54A\uAE30" : "\uBD80\uD0C1\uC744 \uADF8\uB9CC\uD558\uACE0 \uC791\uBCC4\uD558\uAE30" : s.phase === "n1_context" && m2 === "request" ? "\uB8E8\uBE44\uB97C \uC804\uD574 \uB2EC\uB77C\uACE0 \uBD80\uD0C1\uD558\uAE30" : s.night === 1 && s.phase === "delivery_pending" && m2 === "continue" ? "\uB8E8\uBE44\uB97C \uBCF4\uB0B4\uACE0 \uC81C\uBE44 \uAE30\uB2E4\uB9AC\uAE30" : i(Te(m2, s, a.record.edition)), te = h2 ? `${i3.production ? "../" : "/"}assets/scenes/${h2.file}` : i3.scene, K = h2?.alt || (["window", "away"].includes(d?.scene ?? "") ? "\uC81C\uBE44\uAC00 \uBCF4\uC774\uC9C0 \uC54A\uB294 \uB3C4\uC2DC \uC9C0\uBD95 \uBD80\uBD84\uC744 \uD655\uB300\uD55C \uC0BD\uD654" : "\uB192\uC740 \uBC1B\uCE68\uB300\uC5D0\uC11C \uBC14\uB77C\uBCF4\uB294 \uBC24\uC758 \uB3C4\uC2DC\uC640 \uACC1\uC758 \uC81C\uBE44"), v = P(t.pending?.bundle ?? t.bundle).record.state.draft, q = (0, n2.jsxs)("div", { className: "actions", children: [o > 0 ? (0, n2.jsx)(w2, { ...e, action: "previous-beat", onClick: () => i3.changeUi({ beat: o - 1 }), children: s.phase === "n1_context" ? o === 1 ? "\uCC98\uC74C \uC7A5\uBA74\uC73C\uB85C" : "\uCC3D\uBB38 \uB2E4\uC2DC \uBCF4\uAE30" : "\uC55E\uC758 \uB9D0" }) : null, o < u.length - 1 ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)(w2, { ...e, action: "next-beat", onClick: () => i3.changeUi({ beat: o + 1 }), children: d?.next || "\uC774\uC5B4\uC11C \uB4E3\uAE30" }), s.phase === "n1_context" && o === 0 ? (0, n2.jsx)(w2, { ...e, action: "look-swallow", onClick: () => i3.changeUi({ beat: u.length - 1 }), children: "\uACC1\uC758 \uC81C\uBE44\uC5D0\uAC8C \uB9D0 \uAC78\uAE30" }) : null] }) : r2.actions.map((m2) => (0, X.createElement)(w2, { ...e, key: m2, action: m2, type: s.phase === "utterance_preview" && m2 === "confirm" ? "submit" : "button", ...s.phase === "utterance_preview" && m2 === "confirm" ? {} : { onClick: () => i3.command(m2, void 0, s.phase === "utterance_preview" ? void 0 : s.revision) } }, j2(m2)))] }, `${s.phase}:${o}`), $ = (0, n2.jsxs)(n2.Fragment, { children: [d?.note ? (0, n2.jsx)("p", { className: "scene-note", children: d.note }) : null, s.night === 1 && s.phase === "acceptance" && a.ui.firstRequestPresentation === 2 && o === 0 ? (0, n2.jsxs)("p", { className: "my-request", children: ["\uB0B4\uAC00 \uD55C \uBD80\uD0C1: ", D.context[2]?.text] }) : null, s.phase === "acceptance" && s.night === 1 && a.ui.firstRequestPresentation === 3 ? (0, n2.jsx)("p", { className: "my-request", children: "\uB0B4\uAC00 \uD55C \uBD80\uD0C1: \uD558\uB8FB\uBC24\uB9CC \uBA38\uBB3C\uBA70 \uB0B4 \uC2EC\uBD80\uB984\uC744 \uD574 \uC8FC\uACA0\uB2C8?" }) : null, s.phase === "n1_reply" ? (0, n2.jsx)("p", { className: "my-request", children: "\uB0B4\uAC00 \uD55C \uBD80\uD0C1: \uB8E8\uBE44\uB97C \uC800 \uC9D1\uC5D0 \uAC00\uC838\uB2E4\uC8FC\uACA0\uB2C8?" }) : null, (0, n2.jsx)("p", { className: "speaker", children: d?.speaker || (["utterance_preview", "n3_request"].includes(s.phase) ? "\uC774\uB807\uAC8C \uB9D0\uD560\uAE4C?" : { \uB098: "\uB0B4\uAC00 \uBCF4\uACE0 \uB290\uB080 \uAC83", "\uB098\uC758 \uB9D0": "\uB0B4\uAC00 \uD55C \uB9D0" }[r2.beat.speaker] || r2.beat.speaker) }), (0, n2.jsx)("p", { className: "utterance", children: d?.text || r2.beat.text }), s.night === 1 && s.phase === "acceptance" && a.ui.firstRequestPresentation === void 0 ? (() => {
+      let m2 = t.data.manuscript.entries.find((J) => J.id === "n1_context")?.beats?.find((J) => J.speaker === "\uB098\uC758 \uB9D0");
+      return m2 ? (0, n2.jsxs)("details", { className: "my-request", children: [(0, n2.jsx)("summary", { children: "\uB0B4\uAC00 \uD55C \uBD80\uD0C1" }), (0, n2.jsx)("p", { children: m2.text })] }) : null;
     })() : null, L?.authored?.trim() ? (0, n2.jsx)("p", { className: "my-words", children: `\uB0B4\uAC00 \uC4F4 \uB9D0: ${L.authored}
-\uC774\uC57C\uAE30\uC5D0 \uC804\uD55C \uB73B: ${z(L)}` }) : null, a.ui.firstRequestPresentation === 3 && s.phase === "n1_context" ? (0, n2.jsx)("div", { className: "observations", role: "group", "aria-label": "\uB0B4\uAC00 \uC0B4\uD3B4\uBCFC \uACF3", children: [["window", "\uC800 \uCC3D\uBB38 \uC0B4\uD53C\uAE30"], ["ruby", "\uB0B4\uAC00 \uD560 \uC218 \uC788\uB294 \uC77C \uC0B4\uD53C\uAE30"]].map(([y, J]) => (0, X.createElement)(w2, { ...e, key: y, action: "look-" + y, pressed: a.ui.firstLook === y, onClick: () => {
-      y && i3.changeUi({ firstLook: a.ui.firstLook === y ? "swallow" : y });
-    } }, J)) }) : null, s.phase === "utterance_preview" && o === u.length - 1 ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)("label", { htmlFor: "utterance-draft", children: "\uB0B4\uAC00 \uC4F8 \uB9D0 \xB7 \uC4F0\uC9C0 \uC54A\uC544\uB3C4 \uAD1C\uCC2E\uC544\uC694." }), (0, n2.jsx)("p", { className: "writing-help", id: "utterance-help", children: $e(a.record.edition) }), (0, n2.jsx)("textarea", { id: "utterance-draft", name: "utterance", maxLength: 2e3, value: v, "aria-describedby": "utterance-help", onChange: (y) => i3.command("write", y.currentTarget.value), onCompositionStart: () => {
+\uC774\uC57C\uAE30\uC5D0 \uC804\uD55C \uB73B: ${z(L)}` }) : null, a.ui.firstRequestPresentation === 3 && s.phase === "n1_context" ? (0, n2.jsx)("div", { className: "observations", role: "group", "aria-label": "\uB0B4\uAC00 \uC0B4\uD3B4\uBCFC \uACF3", children: [["window", "\uC800 \uCC3D\uBB38 \uC0B4\uD53C\uAE30"], ["ruby", "\uB0B4\uAC00 \uD560 \uC218 \uC788\uB294 \uC77C \uC0B4\uD53C\uAE30"]].map(([m2, J]) => (0, X.createElement)(w2, { ...e, key: m2, action: "look-" + m2, pressed: a.ui.firstLook === m2, onClick: () => {
+      m2 && i3.changeUi({ firstLook: a.ui.firstLook === m2 ? "swallow" : m2 });
+    } }, J)) }) : null, s.phase === "utterance_preview" && o === u.length - 1 ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)("label", { htmlFor: "utterance-draft", children: "\uB0B4\uAC00 \uC4F8 \uB9D0 \xB7 \uC4F0\uC9C0 \uC54A\uC544\uB3C4 \uAD1C\uCC2E\uC544\uC694." }), (0, n2.jsx)("p", { className: "writing-help", id: "utterance-help", children: $e(a.record.edition) }), (0, n2.jsx)("textarea", { id: "utterance-draft", name: "utterance", maxLength: 2e3, value: v, "aria-describedby": "utterance-help", onChange: (m2) => i3.command("write", m2.currentTarget.value), onCompositionStart: () => {
       f3.current = true;
     }, onCompositionEnd: () => {
       f3.current = false;
     }, onBlur: () => {
       f3.current = false;
-    } }), (0, n2.jsx)("p", { className: "chosen-meaning", children: "\uB0B4\uAC00 \uACE0\uB978 \uB73B: \uBCF4\uC11D\uC744 \uBD80\uD0C1\uD558\uAC70\uB098, \uBD80\uD0C1\uC744 \uAC70\uB458 \uC218 \uC788\uC5B4\uC694." })] }) : null, P] });
-    return (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsxs)("div", { className: "scene-heading", children: [(0, n2.jsxs)("span", { children: [s.night, "\uBC88\uC9F8 \uBC24 \xB7 \uB098, \uC655\uC790"] }), (0, n2.jsx)(Xe, { s })] }), (0, n2.jsxs)("figure", { className: `scene${s.eyes === 0 || g2 && !h2 ? " listening" : ""}${h2 ? " observation" : ""}`, "data-view": d?.scene || "swallow", children: [g2 && !h2 ? (0, n2.jsx)("p", { children: "\uC81C\uBE44\uAC00 \uC2DC\uC57C\uC5D0\uC11C \uBA40\uC5B4\uC9C4\uB2E4." }) : s.eyes > 0 ? h2 ? (0, n2.jsx)("div", { className: "observation-frame", children: (0, n2.jsx)("img", { src: te, alt: K }) }) : ["window", "away"].includes(d?.scene ?? "") ? (0, n2.jsxs)("div", { className: "city-crop", children: [(0, n2.jsx)("img", { src: te, alt: K }), d?.scene === "window" ? (0, n2.jsx)("span", { className: "window-anchor", children: (0, n2.jsx)("span", { className: "window-cue", children: "\uC5B4\uBA38\uB2C8\uC640 \uC544\uC774\uAC00 \uC788\uB294 \uC9D1" }) }) : null] }) : (0, n2.jsx)("img", { src: te, alt: K }) : (0, n2.jsx)("p", { children: `\uC774\uC81C \uB3C4\uC2DC\uB97C \uBCFC \uC218 \uC5C6\uB2E4.
-\uACC1\uC5D0 \uC788\uB294 \uC81C\uBE44\uC758 \uB9D0\uC744 \uB4E3\uB294\uB2E4.` }), s.eyes > 0 && (!g2 || h2) ? (0, n2.jsxs)("figcaption", { className: "ruby-trace", "data-ruby": S.present ? "present" : "sent", children: [(0, n2.jsx)("span", { className: "ruby-mark", "aria-hidden": "true" }), (0, n2.jsx)("span", { children: S.text }), h2 ? (0, n2.jsx)(w2, { ...e, action: "scene-detail", className: "scene-detail", onClick: () => i3.open("scene-detail"), children: "\uADF8\uB9BC \uC790\uC138\uD788 \uBCF4\uAE30" }) : null] }) : null] }), (0, n2.jsx)("section", { className: "speech", "aria-label": "\uC9C0\uAE08 \uC624\uAC00\uB294 \uB9D0", tabIndex: -1, children: s.phase === "utterance_preview" ? (0, n2.jsx)("form", { "aria-label": "\uB0B4\uAC00 \uC4F8 \uB9D0\uACFC \uD589\uB3D9", onSubmit: (y) => {
-      y.preventDefault(), f3.current || i3.command("confirm");
-    }, onKeyDown: (y) => {
-      y.key === "Enter" && (y.nativeEvent.isComposing || f3.current) && y.preventDefault();
+    } }), (0, n2.jsx)("p", { className: "chosen-meaning", children: "\uB0B4\uAC00 \uACE0\uB978 \uB73B: \uBCF4\uC11D\uC744 \uBD80\uD0C1\uD558\uAC70\uB098, \uBD80\uD0C1\uC744 \uAC70\uB458 \uC218 \uC788\uC5B4\uC694." })] }) : null, q] });
+    return (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsxs)("div", { className: "scene-heading", children: [(0, n2.jsxs)("span", { children: [s.night, "\uBC88\uC9F8 \uBC24 \xB7 \uB098, \uC655\uC790"] }), (0, n2.jsx)(Xe, { s })] }), (0, n2.jsxs)("figure", { className: `scene${s.eyes === 0 || p && !h2 ? " listening" : ""}${h2 ? " observation" : ""}`, "data-view": d?.scene || "swallow", children: [p && !h2 ? (0, n2.jsx)("p", { children: "\uC81C\uBE44\uAC00 \uC2DC\uC57C\uC5D0\uC11C \uBA40\uC5B4\uC9C4\uB2E4." }) : s.eyes > 0 ? h2 ? (0, n2.jsx)("div", { className: "observation-frame", children: (0, n2.jsx)("img", { src: te, alt: K }) }) : ["window", "away"].includes(d?.scene ?? "") ? (0, n2.jsxs)("div", { className: "city-crop", children: [(0, n2.jsx)("img", { src: te, alt: K }), d?.scene === "window" ? (0, n2.jsx)("span", { className: "window-anchor", children: (0, n2.jsx)("span", { className: "window-cue", children: "\uC5B4\uBA38\uB2C8\uC640 \uC544\uC774\uAC00 \uC788\uB294 \uC9D1" }) }) : null] }) : (0, n2.jsx)("img", { src: te, alt: K }) : (0, n2.jsx)("p", { children: `\uC774\uC81C \uB3C4\uC2DC\uB97C \uBCFC \uC218 \uC5C6\uB2E4.
+\uACC1\uC5D0 \uC788\uB294 \uC81C\uBE44\uC758 \uB9D0\uC744 \uB4E3\uB294\uB2E4.` }), s.eyes > 0 && (!p || h2) ? (0, n2.jsxs)("figcaption", { className: "ruby-trace", "data-ruby": S.present ? "present" : "sent", children: [(0, n2.jsx)("span", { className: "ruby-mark", "aria-hidden": "true" }), (0, n2.jsx)("span", { children: S.text }), h2 ? (0, n2.jsx)(w2, { ...e, action: "scene-detail", className: "scene-detail", onClick: () => i3.open("scene-detail"), children: "\uADF8\uB9BC \uC790\uC138\uD788 \uBCF4\uAE30" }) : null] }) : null] }), (0, n2.jsx)("section", { className: "speech", "aria-label": "\uC9C0\uAE08 \uC624\uAC00\uB294 \uB9D0", tabIndex: -1, children: s.phase === "utterance_preview" ? (0, n2.jsx)("form", { "aria-label": "\uB0B4\uAC00 \uC4F8 \uB9D0\uACFC \uD589\uB3D9", onSubmit: (m2) => {
+      m2.preventDefault(), f3.current || i3.command("confirm");
+    }, onKeyDown: (m2) => {
+      m2.key === "Enter" && (m2.nativeEvent.isComposing || f3.current) && m2.preventDefault();
     }, children: $ }) : $ }), (0, n2.jsxs)("div", { className: "provenance", children: [(0, n2.jsx)("small", { children: "\uC791\uD488\uC5D0\uC11C \uCD9C\uBC1C\uD55C \uAC00\uC0C1 \uCCB4\uD5D8 \xB7 \uC6D0\uC791\uC758 \uB2E4\uC74C \uB300\uBAA9\uC740 \uCCB4\uD5D8 \uB4A4\uC5D0 \uD568\uAED8 \uC77D\uC5B4\uC694." }), i3.initial() ? (0, n2.jsx)(w2, { ...e, action: "entry-passages", onClick: () => i3.open("entry-passages"), children: "\uCC98\uC74C \uC77D\uC740 \uB300\uBAA9" }) : null] })] });
   }
   function tt({ entry: e, ...t }) {
     return (0, n2.jsxs)("section", { className: "record-tools", "data-record-tools": true, children: [(0, n2.jsx)("p", { children: "\uC774 \uAE30\uAE30\uC5D0 \uC800\uC7A5\uB3FC\uC694. \uAC19\uC740 \uAE30\uAE30\uB97C \uC4F0\uB294 \uB2E4\uB978 \uC0AC\uB78C\uB3C4 \uC774 \uAE30\uB85D\uC744 \uC5F4 \uC218 \uC788\uC5B4\uC694." }), (0, n2.jsxs)("div", { className: "actions", children: [(0, n2.jsx)(w2, { ...t, allow: true, action: "download-records", onClick: () => t.store.download(e?.record.id), children: e ? "\uC774 \uCCB4\uD5D8 \uAE00 \uB0B4\uB824\uBC1B\uAE30" : "\uBAA8\uB4E0 \uCCB4\uD5D8 \uAE00 \uB0B4\uB824\uBC1B\uAE30" }), (0, n2.jsx)(w2, { ...t, allow: true, action: "delete-records", onClick: () => t.store.open("delete"), children: "\uC138 \uBC24 \uAE30\uB85D \uBAA8\uB450 \uC9C0\uC6B0\uAE30" })] })] });
   }
   function Mt(e) {
-    let { store: t, state: i3 } = e, r2 = t.readingModel(), { entry: a, page: s, parent: o, comparison: u } = r2, d = t.initial(a), g2 = Q(a.ui.evidenceMark), h2 = Object.entries(thoughtChanges).find(([f3]) => f3 === a.ui.thoughtChange)?.[1];
-    return (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsxs)("div", { className: "scene-heading", tabIndex: -1, children: [(0, n2.jsx)("h1", { children: "\uB0B4 \uB9D0 \uB4A4\uC5D0 \uB2E4\uC2DC \uC77D\uB294 \uC791\uD488" }), (0, n2.jsx)(w2, { ...e, action: "contents", onClick: () => t.open("contents"), children: "\uB2E4\uB978 \uB300\uBAA9" })] }), (0, n2.jsx)("p", { className: "reading-question", children: r2.question }), u ? (0, n2.jsx)(w2, { ...e, action: "compare-replay", onClick: () => t.open("compare"), children: "\uB450 \uBC88\uC9F8 \uBC24\uC758 \uB450 \uC120\uD0DD \uBE44\uAD50\uD558\uAE30" }) : null, d?.entered ? (0, n2.jsxs)("details", { className: "initial-thought", children: [(0, n2.jsx)("summary", { children: "\uCCB4\uD5D8 \uC804\uC5D0 \uB0A8\uAE34 \uC0DD\uAC01" }), (0, n2.jsx)("p", { className: "my-words", children: d.note || "\uAE00\uB85C \uB0A8\uAE34 \uC0DD\uAC01\uC740 \uC5C6\uC5B4\uC694." })] }) : null, a.ui.completed ? null : (0, n2.jsx)("div", { className: "actions reading-action", children: (0, n2.jsx)(w2, { ...e, action: "reflection", onClick: () => t.open("writing"), children: a.ui.reflection ? "\uC4F0\uB358 \uC0DD\uAC01 \uC774\uC5B4 \uC4F0\uAE30" : "\uC791\uD488\uC744 \uBCF4\uBA70 \uB0B4 \uC0DD\uAC01 \uC4F0\uAE30" }) }), (0, n2.jsxs)("div", { className: "reading-layout", children: [(0, n2.jsxs)("article", { className: "source", children: [(0, n2.jsx)("p", { className: "relation", children: Me(s, a.record) }), (0, n2.jsxs)("small", { children: ["\uC791\uD488\uC5D0\uC11C \xB7 ", s.kind.replace(/제작진\s*/g, "")] }), (0, n2.jsx)("h2", { children: s.title }), (0, n2.jsx)("p", { children: s.text }), (0, n2.jsxs)("nav", { className: "actions", children: [a.ui.page > 0 ? (0, n2.jsxs)(w2, { ...e, action: "previous-page", onClick: () => t.changeUi({ page: a.ui.page - 1 }), children: ["\u2190 ", i3.data.reading.pages[a.ui.page - 1]?.title] }) : null, a.ui.page < i3.data.reading.pages.length - 1 ? (0, n2.jsxs)(w2, { ...e, action: "next-page", onClick: () => t.changeUi({ page: a.ui.page + 1 }), children: [i3.data.reading.pages[a.ui.page + 1]?.title, " \u2192"] }) : null] })] }), (0, n2.jsxs)("aside", { className: "own", children: [(0, n2.jsx)("h2", { children: "\uB0B4 \uCCB4\uD5D8" }), (0, n2.jsx)("p", { className: "my-words", children: r2.own }), (0, n2.jsx)(Je, { entry: a, store: t }), (0, n2.jsx)(Xe, { s: a.record.state })] })] }), a.ui.completed ? (0, n2.jsxs)("section", { className: "result", children: [(0, n2.jsx)("h2", { children: "\uB0B4\uAC00 \uB0A8\uAE34 \uC0DD\uAC01" }), (0, n2.jsx)("p", { children: a.ui.reflection || "\uAE00 \uB300\uC2E0 \uB9D0\uB85C \uC0DD\uAC01\uC744 \uB098\uB204\uC5C8\uC5B4\uC694." }), a.ui.evidence !== null ? (0, n2.jsxs)("p", { children: ["\uD568\uAED8 \uC77D\uC740 \uB300\uBAA9:", " ", i3.data.reading.pages[a.ui.evidence]?.title] }) : null, g2 ? (0, n2.jsxs)("p", { children: [g2.label, "\uC5D0\uC11C \uC9DA\uC740 \uB9D0: \u201C", g2.text, "\u201D"] }) : null, h2 ? (0, n2.jsxs)("p", { children: ["\uC77D\uACE0 \uB09C \uB0B4 \uC0DD\uAC01: ", h2] }) : null, se(a.record) ? (0, n2.jsx)(w2, { ...e, action: "retry-night", onClick: t.retryNight, children: "\uB450 \uBC88\uC9F8 \uBC24\uC5D0\uC11C \uB2E4\uB974\uAC8C \uB9D0\uD574 \uBCF4\uAE30" }) : null, o ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)("h2", { children: "\uB2E4\uC2DC \uB9D0\uD558\uAE30 \uC804\uC758 \uB0B4 \uCCB4\uD5D8" }), (0, n2.jsx)(Je, { entry: o, store: t }), (0, n2.jsx)("p", { children: o.ui.reflection })] }) : null, t.production ? (0, n2.jsx)("a", { href: "../index.html#character-experience:happy-prince-v1/prince-swallow", children: "\uC81C\uBE44\uC758 \uC790\uB9AC\uC5D0\uC11C \uCCB4\uD5D8\uD558\uAE30" }) : null, (0, n2.jsx)(tt, { ...e, entry: a })] }) : null, (0, n2.jsxs)("details", { className: "provenance", children: [(0, n2.jsx)("summary", { children: "\uC6D0\uC791\uACFC \uCD9C\uCC98" }), (0, n2.jsx)("p", { children: i3.data.reading.omissions }), (0, n2.jsx)("p", { children: "Oscar Wilde, The Happy Prince. Project Gutenberg #902. \uCCB4\uD5D8\uC740 \uC6D0\uC791\uC5D0 \uC5C6\uB294 \uC120\uD0DD\xB7\uBC18\uC751\uC744 \uD3EC\uD568\uD558\uBA70 \uCC38\uACE0 \uBB38\uD5CC\uC774 \uC0AC\uAC74 \uC790\uCCB4\uB97C \uC785\uC99D\uD558\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4." }), (0, n2.jsxs)("details", { children: [(0, n2.jsx)("summary", { children: "\uC81C\uC791\xB7\uC774\uBBF8\uC9C0 \uCC38\uACE0(\uAD50\uC0AC\uC6A9)" }), (0, n2.jsx)("p", { children: "\uC7A5\uBA74\uC740 \uAE30\uC874 AI \uC0DD\uC131 \uC801\uC6A9\uBCF8\uC744 \uC7AC\uC0AC\uC6A9\uD588\uC2B5\uB2C8\uB2E4. \uCC3D\uBB38\uC758 \uD45C\uC9C0\uB294 \uC704\uCE58\uB97C \uC9DA\uB294 \uC5F0\uCD9C\uC774\uBA70 \uBC29 \uC548\uC744 \uADF8\uB9B0 \uC0C8 \uC0BD\uD654\uB294 \uC544\uB2D9\uB2C8\uB2E4." }), (0, n2.jsx)("p", { children: "\uCCAB \uBD80\uD0C1\uC740 \uC6D0\uC791\uC758 \uBAA8\uC790 \uC124\uBA85\xB7\uB8E8\uBE44 \uBD80\uD0C1\xB7\uC774\uC9D1\uD2B8 \uB2F5\uBCC0\xB7\uC7AC\uBD80\uD0C1\xB7\uC218\uB77D\uC744 \uAC04\uCD94\uB838\uC2B5\uB2C8\uB2E4. \uC81C\uBE44\uAC00 \uACE8\uBB34 \uC606\uC5D0 \uB8E8\uBE44\uB97C \uB193\uACE0 \uBD80\uCC44\uC9C8\uD55C \uC77C\uC744 \uC655\uC790\uC5D0\uAC8C \uBCF4\uACE0\uD558\uB294 \uAD6C\uCCB4 \uB300\uC0AC\uB294 \uC6D0\uC791 \uD589\uB3D9\uC744 \uB300\uC0AC\uB85C \uAC01\uC0C9\uD55C \uAC83\uC785\uB2C8\uB2E4. \uC6D0\uC791\uC5D0 \uADF8\uB300\uB85C \uC2E4\uB9B0 \uB300\uC0AC\uAC00 \uC544\uB2D9\uB2C8\uB2E4." })] }), (0, n2.jsx)("a", { href: "https://www.gutenberg.org/files/902/902-h/902-h.htm", target: "_blank", rel: "noopener", children: "\uC601\uC5B4 \uC6D0\uC791 \uC804\uCCB4 \uBCF4\uAE30 \xB7 \uC0C8 \uD0ED" })] })] });
+    let { store: t, state: i3 } = e, r2 = t.readingModel(), { entry: a, page: s, parent: o, comparison: u } = r2, d = t.initial(a), p = Q(a.ui.evidenceMark), h2 = Object.entries(thoughtChanges).find(([f3]) => f3 === a.ui.thoughtChange)?.[1];
+    return (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsxs)("div", { className: "scene-heading", tabIndex: -1, children: [(0, n2.jsx)("h1", { children: "\uB0B4 \uB9D0 \uB4A4\uC5D0 \uB2E4\uC2DC \uC77D\uB294 \uC791\uD488" }), (0, n2.jsx)(w2, { ...e, action: "contents", onClick: () => t.open("contents"), children: "\uB2E4\uB978 \uB300\uBAA9" })] }), (0, n2.jsx)("p", { className: "reading-question", children: r2.question }), u ? (0, n2.jsx)(w2, { ...e, action: "compare-replay", onClick: () => t.open("compare"), children: "\uB450 \uBC88\uC9F8 \uBC24\uC758 \uB450 \uC120\uD0DD \uBE44\uAD50\uD558\uAE30" }) : null, d?.entered ? (0, n2.jsxs)("details", { className: "initial-thought", children: [(0, n2.jsx)("summary", { children: "\uCCB4\uD5D8 \uC804\uC5D0 \uB0A8\uAE34 \uC0DD\uAC01" }), (0, n2.jsx)("p", { className: "my-words", children: d.note || "\uAE00\uB85C \uB0A8\uAE34 \uC0DD\uAC01\uC740 \uC5C6\uC5B4\uC694." })] }) : null, a.ui.completed ? null : (0, n2.jsx)("div", { className: "actions reading-action", children: (0, n2.jsx)(w2, { ...e, action: "reflection", onClick: () => t.open("writing"), children: a.ui.reflection ? "\uC4F0\uB358 \uC0DD\uAC01 \uC774\uC5B4 \uC4F0\uAE30" : "\uC791\uD488\uC744 \uBCF4\uBA70 \uB0B4 \uC0DD\uAC01 \uC4F0\uAE30" }) }), (0, n2.jsxs)("div", { className: "reading-layout", children: [(0, n2.jsxs)("article", { className: "source", children: [(0, n2.jsx)("p", { className: "relation", children: Me(s, a.record) }), (0, n2.jsxs)("small", { children: ["\uC791\uD488\uC5D0\uC11C \xB7 ", s.kind.replace(/제작진\s*/g, "")] }), (0, n2.jsx)("h2", { children: s.title }), (0, n2.jsx)("p", { children: s.text }), (0, n2.jsxs)("nav", { className: "actions", children: [a.ui.page > 0 ? (0, n2.jsxs)(w2, { ...e, action: "previous-page", onClick: () => t.changeUi({ page: a.ui.page - 1 }), children: ["\u2190 ", i3.data.reading.pages[a.ui.page - 1]?.title] }) : null, a.ui.page < i3.data.reading.pages.length - 1 ? (0, n2.jsxs)(w2, { ...e, action: "next-page", onClick: () => t.changeUi({ page: a.ui.page + 1 }), children: [i3.data.reading.pages[a.ui.page + 1]?.title, " \u2192"] }) : null] })] }), (0, n2.jsxs)("aside", { className: "own", children: [(0, n2.jsx)("h2", { children: "\uB0B4 \uCCB4\uD5D8" }), (0, n2.jsx)("p", { className: "my-words", children: r2.own }), (0, n2.jsx)(Je, { entry: a, store: t }), (0, n2.jsx)(Xe, { s: a.record.state })] })] }), a.ui.completed ? (0, n2.jsxs)("section", { className: "result", children: [(0, n2.jsx)("h2", { children: "\uB0B4\uAC00 \uB0A8\uAE34 \uC0DD\uAC01" }), (0, n2.jsx)("p", { children: a.ui.reflection || "\uAE00 \uB300\uC2E0 \uB9D0\uB85C \uC0DD\uAC01\uC744 \uB098\uB204\uC5C8\uC5B4\uC694." }), a.ui.evidence !== null ? (0, n2.jsxs)("p", { children: ["\uD568\uAED8 \uC77D\uC740 \uB300\uBAA9:", " ", i3.data.reading.pages[a.ui.evidence]?.title] }) : null, p ? (0, n2.jsxs)("p", { children: [p.label, "\uC5D0\uC11C \uC9DA\uC740 \uB9D0: \u201C", p.text, "\u201D"] }) : null, h2 ? (0, n2.jsxs)("p", { children: ["\uC77D\uACE0 \uB09C \uB0B4 \uC0DD\uAC01: ", h2] }) : null, se(a.record) ? (0, n2.jsx)(w2, { ...e, action: "retry-night", onClick: t.retryNight, children: "\uB450 \uBC88\uC9F8 \uBC24\uC5D0\uC11C \uB2E4\uB974\uAC8C \uB9D0\uD574 \uBCF4\uAE30" }) : null, o ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)("h2", { children: "\uB2E4\uC2DC \uB9D0\uD558\uAE30 \uC804\uC758 \uB0B4 \uCCB4\uD5D8" }), (0, n2.jsx)(Je, { entry: o, store: t }), (0, n2.jsx)("p", { children: o.ui.reflection })] }) : null, t.production ? (0, n2.jsx)("a", { href: "../index.html#character-experience:happy-prince-v1/prince-swallow", children: "\uC81C\uBE44\uC758 \uC790\uB9AC\uC5D0\uC11C \uCCB4\uD5D8\uD558\uAE30" }) : null, (0, n2.jsx)(tt, { ...e, entry: a })] }) : null, (0, n2.jsxs)("details", { className: "provenance", children: [(0, n2.jsx)("summary", { children: "\uC6D0\uC791\uACFC \uCD9C\uCC98" }), (0, n2.jsx)("p", { children: i3.data.reading.omissions }), (0, n2.jsx)("p", { children: "Oscar Wilde, The Happy Prince. Project Gutenberg #902. \uCCB4\uD5D8\uC740 \uC6D0\uC791\uC5D0 \uC5C6\uB294 \uC120\uD0DD\xB7\uBC18\uC751\uC744 \uD3EC\uD568\uD558\uBA70 \uCC38\uACE0 \uBB38\uD5CC\uC774 \uC0AC\uAC74 \uC790\uCCB4\uB97C \uC785\uC99D\uD558\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4." }), (0, n2.jsxs)("details", { children: [(0, n2.jsx)("summary", { children: "\uC81C\uC791\xB7\uC774\uBBF8\uC9C0 \uCC38\uACE0(\uAD50\uC0AC\uC6A9)" }), (0, n2.jsx)("p", { children: "\uC7A5\uBA74\uC740 \uAE30\uC874 AI \uC0DD\uC131 \uC801\uC6A9\uBCF8\uC744 \uC7AC\uC0AC\uC6A9\uD588\uC2B5\uB2C8\uB2E4. \uCC3D\uBB38\uC758 \uD45C\uC9C0\uB294 \uC704\uCE58\uB97C \uC9DA\uB294 \uC5F0\uCD9C\uC774\uBA70 \uBC29 \uC548\uC744 \uADF8\uB9B0 \uC0C8 \uC0BD\uD654\uB294 \uC544\uB2D9\uB2C8\uB2E4." }), (0, n2.jsx)("p", { children: "\uCCAB \uBD80\uD0C1\uC740 \uC6D0\uC791\uC758 \uBAA8\uC790 \uC124\uBA85\xB7\uB8E8\uBE44 \uBD80\uD0C1\xB7\uC774\uC9D1\uD2B8 \uB2F5\uBCC0\xB7\uC7AC\uBD80\uD0C1\xB7\uC218\uB77D\uC744 \uAC04\uCD94\uB838\uC2B5\uB2C8\uB2E4. \uC81C\uBE44\uAC00 \uACE8\uBB34 \uC606\uC5D0 \uB8E8\uBE44\uB97C \uB193\uACE0 \uBD80\uCC44\uC9C8\uD55C \uC77C\uC744 \uC655\uC790\uC5D0\uAC8C \uBCF4\uACE0\uD558\uB294 \uAD6C\uCCB4 \uB300\uC0AC\uB294 \uC6D0\uC791 \uD589\uB3D9\uC744 \uB300\uC0AC\uB85C \uAC01\uC0C9\uD55C \uAC83\uC785\uB2C8\uB2E4. \uC6D0\uC791\uC5D0 \uADF8\uB300\uB85C \uC2E4\uB9B0 \uB300\uC0AC\uAC00 \uC544\uB2D9\uB2C8\uB2E4." })] }), (0, n2.jsx)("a", { href: "https://www.gutenberg.org/files/902/902-h/902-h.htm", target: "_blank", rel: "noopener", children: "\uC601\uC5B4 \uC6D0\uC791 \uC804\uCCB4 \uBCF4\uAE30 \xB7 \uC0C8 \uD0ED" })] })] });
   }
   function Ut(e) {
-    let { store: t, state: i3 } = e, r2 = t.readingModel(), a = R(i3.pending?.bundle ?? i3.bundle).ui, { page: s, entry: o } = r2, u = t.initial(), d = Q(a.evidenceMark), g2 = le(o.ui.page), h2 = (0, A.useRef)(false);
-    return (0, n2.jsx)(H, { ...e, kind: "writing", title: "\uC791\uD488\uC744 \uBCF4\uBA70 \uB0B4 \uC0DD\uAC01 \uC4F0\uAE30", children: (0, n2.jsxs)("div", { className: "reading-layout", children: [(0, n2.jsxs)(Ye, { page: s, children: [g2.length ? (0, n2.jsxs)("details", { className: "evidence-quotes", children: [(0, n2.jsx)("summary", { children: "\uB300\uC0AC\uC5D0\uC11C \uADFC\uAC70 \uC9DA\uAE30" }), (0, n2.jsx)("p", { children: "\uB2E4\uB978 \uB9D0\uC744 \uC9DA\uC73C\uBA74 \uC55E\uC11C \uC9DA\uC740 \uB9D0\uC774 \uBC14\uB00C\uC5B4\uC694." }), g2.map((f3) => (0, X.createElement)(w2, { ...e, key: f3.quote, action: "mark-evidence", pressed: d?.page === o.ui.page && d?.quote === f3.quote, onClick: () => t.changeUi({ evidence: o.ui.page, evidenceMark: { page: o.ui.page, quote: f3.quote } }, false) }, "\u201C", f3.text, "\u201D \uC9DA\uAE30"))] }) : null, (0, n2.jsx)("nav", { className: "actions", "aria-label": "\uAE00\uC744 \uC4F0\uBA70 \uC6D0\uC791 \uCABD \uB118\uAE30\uAE30", children: [[-1, "\u2190 \uC55E\uCABD", "writing-previous"], [1, "\uB4A4\uCABD \u2192", "writing-next"]].map(([f3, S, L]) => {
+    let { store: t, state: i3 } = e, r2 = t.readingModel(), a = P(i3.pending?.bundle ?? i3.bundle).ui, { page: s, entry: o } = r2, u = t.initial(), d = Q(a.evidenceMark), p = le(o.ui.page), h2 = (0, A.useRef)(false);
+    return (0, n2.jsx)(H, { ...e, kind: "writing", title: "\uC791\uD488\uC744 \uBCF4\uBA70 \uB0B4 \uC0DD\uAC01 \uC4F0\uAE30", children: (0, n2.jsxs)("div", { className: "reading-layout", children: [(0, n2.jsxs)(Ye, { page: s, children: [p.length ? (0, n2.jsxs)("details", { className: "evidence-quotes", children: [(0, n2.jsx)("summary", { children: "\uB300\uC0AC\uC5D0\uC11C \uADFC\uAC70 \uC9DA\uAE30" }), (0, n2.jsx)("p", { children: "\uB2E4\uB978 \uB9D0\uC744 \uC9DA\uC73C\uBA74 \uC55E\uC11C \uC9DA\uC740 \uB9D0\uC774 \uBC14\uB00C\uC5B4\uC694." }), p.map((f3) => (0, X.createElement)(w2, { ...e, key: f3.quote, action: "mark-evidence", pressed: d?.page === o.ui.page && d?.quote === f3.quote, onClick: () => t.changeUi({ evidence: o.ui.page, evidenceMark: { page: o.ui.page, quote: f3.quote } }, false) }, "\u201C", f3.text, "\u201D \uC9DA\uAE30"))] }) : null, (0, n2.jsx)("nav", { className: "actions", "aria-label": "\uAE00\uC744 \uC4F0\uBA70 \uC6D0\uC791 \uCABD \uB118\uAE30\uAE30", children: [[-1, "\u2190 \uC55E\uCABD", "writing-previous"], [1, "\uB4A4\uCABD \u2192", "writing-next"]].map(([f3, S, L]) => {
       let j2 = o.ui.page + Number(f3);
       return (0, X.createElement)(w2, { ...e, key: String(L), action: String(L), disabled: j2 < 0 || j2 >= i3.data.reading.pages.length, onClick: () => t.changeUi({ page: j2 }, false) }, S);
     }) })] }), (0, n2.jsxs)("section", { children: [(0, n2.jsx)("p", { className: "writing-question", id: "reflection-writing-focus", children: r2.question }), (0, n2.jsx)("p", { className: "draft-note", id: "reflection-writing-hint", children: reflectionWritingHint(!!u?.entered) }), u?.entered ? (0, n2.jsxs)("details", { className: "initial-thought", children: [(0, n2.jsx)("summary", { children: "\uCCB4\uD5D8 \uC804\uC5D0 \uB0A8\uAE34 \uB0B4 \uC0DD\uAC01" }), (0, n2.jsx)("p", { children: u.note || "\uCC98\uC74C \uC0DD\uAC01\uC740 \uAE00\uB85C \uB0A8\uAE30\uC9C0 \uC54A\uC558\uC5B4\uC694." })] }) : null, r2.own ? (0, n2.jsx)("p", { className: "my-words", children: r2.own }) : null, (0, n2.jsxs)("label", { className: "evidence", children: [(0, n2.jsx)("input", { type: "checkbox", checked: a.evidence === o.ui.page, onChange: (f3) => t.changeUi({ evidence: f3.currentTarget.checked ? o.ui.page : null, evidenceMark: null }, false) }), "\uC774 \uB300\uBAA9\uC744 \uADFC\uAC70\uB85C \uB0A8\uAE30\uAE30"] }), (0, n2.jsx)("p", { className: "my-words", "data-selected-evidence": true, role: "status", children: d ? `${d.label} \xB7 ${d.title} \xB7 \u201C${d.text}\u201D` : a.evidence !== null ? `\uADFC\uAC70\uB85C \uACE0\uB978 \uB300\uBAA9: ${i3.data.reading.pages[a.evidence]?.title} \xB7 ${i3.data.reading.pages[a.evidence]?.kind}` : "\uC544\uC9C1 \uC9DA\uC740 \uB9D0\uC774 \uC5C6\uC5B4\uC694. \uD45C\uC2DC\uD558\uC9C0 \uC54A\uACE0 \uB9D0\uB85C \uC774\uC57C\uAE30\uD574\uB3C4 \uC88B\uC544\uC694." }), (0, n2.jsx)(w2, { ...e, action: "clear-evidence-mark", hidden: !d, onClick: () => t.changeUi({ evidenceMark: null }, false), children: "\uC9DA\uC740 \uB9D0 \uC9C0\uC6B0\uAE30" }), (0, n2.jsx)("label", { htmlFor: "reflection-draft", children: "\uB0B4 \uB290\uB08C\uACFC \uADF8 \uAE4C\uB2ED \xB7 \uB9D0\uB85C \uB098\uB204\uC5B4\uB3C4 \uC88B\uC544\uC694." }), (0, n2.jsx)("textarea", { id: "reflection-draft", name: "reflection", maxLength: 2e3, value: a.reflection, "aria-describedby": "reflection-writing-focus reflection-writing-hint", onChange: (f3) => t.changeUi({ reflection: f3.currentTarget.value }, false), onCompositionStart: () => {
@@ -9200,7 +9200,7 @@ Error generating stack: ` + a.message + `
     return (0, n2.jsxs)("details", { className: "work-reading-route", children: [(0, n2.jsx)("summary", { children: "\uCC45\uC73C\uB85C \uB354 \uC77D\uACE0 \uC2F6\uB2E4\uBA74" }), (0, n2.jsx)("p", { children: "\uC774 \uC571\uC5D0\uC11C\uB294 \uC804\uCCB4 \uC904\uAC70\uB9AC\uC640 \uACE0\uB978 \uB300\uBAA9\uC744 \uC77D\uC5B4\uC694. \uC791\uD488 \uC804\uBB38\uC744 \uBAA8\uB450 \uC2E3\uC9C0\uB294 \uC54A\uC558\uC5B4\uC694." }), (0, n2.jsx)("p", { children: e.next }), (0, n2.jsxs)("p", { children: ["\uD559\uAD50\uB098 \uB3C4\uC11C\uAD00\uC5D0\uC11C ", (0, n2.jsx)("strong", { children: e.book }), "\uC744 \uCC3E\uC544\uBCF4\uC138\uC694. ", e.bookNote] }), (0, n2.jsxs)("details", { children: [(0, n2.jsx)("summary", { children: "\uC571\uC774 \uCC38\uACE0\uD55C \uC6D0\uBB38 \uC790\uB8CC" }), (0, n2.jsx)("p", { children: e.sourceNote }), (0, n2.jsxs)("a", { href: e.url, target: "_blank", rel: "noopener noreferrer", children: [e.sourceLabel, " \uBCF4\uAE30 \xB7 \uC0C8 \uD0ED"] }), (0, n2.jsx)("p", { children: "\uC778\uD130\uB137 \uC5F0\uACB0\uC774 \uD544\uC694\uD574\uC694. \uC790\uB8CC\uB97C \uC5F4\uC5C8\uB2E4\uACE0 \uB3C5\uC11C\uB97C \uB9C8\uCE5C \uAC83\uC73C\uB85C \uAE30\uB85D\uD558\uC9C0 \uC54A\uC544\uC694." })] })] });
   }
   function Dt({ kind: e, ...t }) {
-    let { store: i3, state: r2 } = t, a = R(r2.bundle);
+    let { store: i3, state: r2 } = t, a = P(r2.bundle);
     if (e === "writing") return (0, n2.jsx)(Ut, { ...t });
     if (e === "records") return (0, n2.jsx)(H, { ...t, kind: e, title: "\uB0B4 \uCCB4\uD5D8", children: (0, n2.jsxs)("div", { id: "records-list", children: [r2.cleared ? (0, n2.jsx)("p", { children: "\uB0A8\uC544 \uC788\uB294 \uC138 \uBC24 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694." }) : (0, n2.jsxs)(n2.Fragment, { children: [r2.bundle.attempts.map((o, u) => (0, X.createElement)(w2, { ...t, key: o.record.id, action: "record-" + u, onClick: () => i3.selectRecord(o.record.id) }, u + 1, "\uBC88\uC9F8 \uCCB4\uD5D8 \xB7", " ", o.ui.entryReading && !o.ui.entryReading.entered ? "\uCCB4\uD5D8 \uC804 \uC6D0\uC791 \uC77D\uB294 \uC911" : o.ui.completed ? "\uC0DD\uAC01 \uB0A8\uAE40" : o.record.state.phase === "reading" ? "\uC791\uD488 \uC77D\uB294 \uC911" : `${o.record.state.night}\uBC88\uC9F8 \uBC24`)), (0, n2.jsx)(tt, { ...t })] }), (0, n2.jsx)(w2, { ...t, action: "new", onClick: i3.startNew, children: "\uCC98\uC74C\uBD80\uD130 \uC0C8 \uCCB4\uD5D8" })] }) });
     if (e === "delete") return (0, n2.jsxs)(H, { ...t, kind: e, title: "\uC138 \uBC24 \uAE30\uB85D\uC744 \uC774 \uAE30\uAE30\uC5D0\uC11C \uBAA8\uB450 \uC9C0\uC6B8\uAE4C\uC694?", destructive: true, children: [(0, n2.jsxs)("p", { children: ["\uC774 \uAE30\uAE30\uC5D0 \uB0A8\uAE34 \uC655\uC790\uC758 \uC138 \uBC24 \uB300\uC0AC\uC640 \uC0DD\uAC01\uC744 \uBAA8\uB450 \uC9C0\uC6CC\uC694. \uC9C0\uC6B0\uBA74 \uB418\uB3CC\uB9B4 \uC218 \uC5C6\uC5B4\uC694. \uB2E4\uB978 \uC778\uBB3C\uC758 \uAE30\uB85D\uC740 \uADF8\uB300\uB85C \uB0A8\uC544\uC694.", i3.hasOldPrince() ? " \uC608\uC804\uC5D0 \uD55C \uC655\uC790 \uCCB4\uD5D8\uC740 \uC804\uCCB4 \uAE30\uB85D\uC5D0\uC11C \uB530\uB85C \uC9C0\uC6B8 \uC218 \uC788\uC5B4\uC694." : ""] }), (0, n2.jsx)("p", { role: "status", children: r2.deleteError }), (0, n2.jsxs)("div", { className: "actions", children: [(0, n2.jsx)("button", { type: "button", ref: Ge, "data-action": "cancel-delete", onClick: () => i3.close("delete"), children: "\uCDE8\uC18C" }), (0, n2.jsx)(w2, { ...t, allow: true, action: "confirm-delete", onClick: i3.deleteRecords, children: "\uBAA8\uB4E0 \uC138 \uBC24 \uAE30\uB85D \uC9C0\uC6B0\uAE30" })] })] });
@@ -9214,14 +9214,14 @@ Error generating stack: ` + a.message + `
     if (e === "compare") {
       let o = i3.readingModel(), u = o.comparison;
       if (!u) return null;
-      let d = r2.data.reading.pages.find((g2) => g2.id === "second-night");
-      return (0, n2.jsxs)(H, { ...t, kind: e, title: "\uB450 \uBC88\uC9F8 \uBC24\uC758 \uB450 \uC120\uD0DD", children: [(0, n2.jsxs)("p", { children: ["\uAC19\uC740 \uCD9C\uBC1C \uC0C1\uD669 \xB7 \uB8E8\uBE44 ", u.start.ruby, "\uAC1C, \uB208\uC758 \uC0AC\uD30C\uC774\uC5B4 ", u.start.eyes, "\uAC1C. \uCCAB\uB0A0\uC758 \uB8E8\uBE44\uB294 \uC5B4\uBA38\uB2C8\uC640 \uC544\uC774\uC5D0\uAC8C \uBCF4\uB0C8\uACE0, \uB0B4 \uBC1C\uC740 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4\uC694."] }), (0, n2.jsx)("div", { className: "reading-layout", children: [{ label: "\uC55E\uC120 \uCCB4\uD5D8", path: u.before }, { label: "\uB2E4\uC2DC \uD55C \uCCB4\uD5D8", path: u.after }].map(({ label: g2, path: h2 }) => (0, n2.jsxs)("section", { className: "own", children: [(0, n2.jsx)("h3", { children: g2 }), (0, n2.jsxs)("p", { children: ["\uB0B4\uAC00 \uACE0\uB978 \uB73B: ", z(h2.turn)] }), h2.turn.authored ? (0, n2.jsxs)("p", { className: "my-words", children: ["\uB0B4\uAC00 \uC4F4 \uB9D0: ", h2.turn.authored] }) : null, (0, n2.jsxs)("p", { children: ["\uADF8 \uC120\uD0DD \uB4A4 \xB7 \uB8E8\uBE44 ", h2.result.ruby, "\uAC1C, \uB208\uC758 \uC0AC\uD30C\uC774\uC5B4", " ", h2.result.eyes, "\uAC1C"] }), (0, n2.jsx)("p", { children: h2.result.deliveries.find((f3) => f3.night === 2) ? "\uCCAD\uB144\uC5D0\uAC8C \uC0AC\uD30C\uC774\uC5B4\uB97C \uBCF4\uB0C8\uC5B4\uC694." : "\uC774\uBC88 \uC120\uD0DD\uC5D0\uC11C\uB294 \uCCAD\uB144\uC5D0\uAC8C \uBCF4\uC11D\uC744 \uBCF4\uB0B4\uC9C0 \uC54A\uC558\uC5B4\uC694." }), (0, n2.jsxs)("details", { children: [(0, n2.jsx)("summary", { children: "\uC774 \uC120\uD0DD\uC5D0 \uC774\uC5B4\uC9C4 \uBC18\uC751" }), w(V(r2.data.manuscript, h2.result), G).map((f3, S) => (0, n2.jsxs)("p", { children: [f3.speaker, ": ", f3.text] }, S))] })] }, g2)) }), (0, n2.jsx)("p", { className: "replay-unchanged", children: "\uB450 \uC120\uD0DD \uB4A4\uC5D0\uB3C4 \uB098\uB294 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4 \uC9C1\uC811 \uAC08 \uC218 \uC5C6\uC5B4\uC694." }), (0, n2.jsx)("p", { children: u.sameAction ? "\uAC19\uC740 \uB73B\uC744 \uACE8\uB790\uC5B4\uC694. \uC9C1\uC811 \uC4F4 \uB9D0\uC774\uB098 \uADF8 \uAE4C\uB2ED\uC740 \uB2EC\uB790\uB098\uC694?" : "\uBD80\uD0C1\uC744 \uBC14\uAFB8\uB2C8 \uBB34\uC5C7\uC774 \uB2EC\uB77C\uC9C0\uACE0, \uBB34\uC5C7\uC740 \uADF8\uB300\uB85C \uB0A8\uC558\uB098\uC694?" }), d ? (0, n2.jsx)(Ye, { page: d }) : null, (0, n2.jsx)("p", { className: "provenance", children: "\uB450 \uBC88\uC9F8 \uBC24\uC758 \uC120\uD0DD \uC9C1\uD6C4\uB97C \uBE44\uAD50\uD574\uC694. \uADF8 \uB4A4\uC5D0 \uD55C \uC120\uD0DD\uAE4C\uC9C0 \uD55C \uBC88\uC5D0 \uBC14\uAFBC \uD6A8\uACFC\uB85C \uBCF4\uC9C0\uB294 \uC54A\uC544\uC694." })] });
+      let d = r2.data.reading.pages.find((p) => p.id === "second-night");
+      return (0, n2.jsxs)(H, { ...t, kind: e, title: "\uB450 \uBC88\uC9F8 \uBC24\uC758 \uB450 \uC120\uD0DD", children: [(0, n2.jsxs)("p", { children: ["\uAC19\uC740 \uCD9C\uBC1C \uC0C1\uD669 \xB7 \uB8E8\uBE44 ", u.start.ruby, "\uAC1C, \uB208\uC758 \uC0AC\uD30C\uC774\uC5B4 ", u.start.eyes, "\uAC1C. \uCCAB\uB0A0\uC758 \uB8E8\uBE44\uB294 \uC5B4\uBA38\uB2C8\uC640 \uC544\uC774\uC5D0\uAC8C \uBCF4\uB0C8\uACE0, \uB0B4 \uBC1C\uC740 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4\uC694."] }), (0, n2.jsx)("div", { className: "reading-layout", children: [{ label: "\uC55E\uC120 \uCCB4\uD5D8", path: u.before }, { label: "\uB2E4\uC2DC \uD55C \uCCB4\uD5D8", path: u.after }].map(({ label: p, path: h2 }) => (0, n2.jsxs)("section", { className: "own", children: [(0, n2.jsx)("h3", { children: p }), (0, n2.jsxs)("p", { children: ["\uB0B4\uAC00 \uACE0\uB978 \uB73B: ", z(h2.turn)] }), h2.turn.authored ? (0, n2.jsxs)("p", { className: "my-words", children: ["\uB0B4\uAC00 \uC4F4 \uB9D0: ", h2.turn.authored] }) : null, (0, n2.jsxs)("p", { children: ["\uADF8 \uC120\uD0DD \uB4A4 \xB7 \uB8E8\uBE44 ", h2.result.ruby, "\uAC1C, \uB208\uC758 \uC0AC\uD30C\uC774\uC5B4", " ", h2.result.eyes, "\uAC1C"] }), (0, n2.jsx)("p", { children: h2.result.deliveries.find((f3) => f3.night === 2) ? "\uCCAD\uB144\uC5D0\uAC8C \uC0AC\uD30C\uC774\uC5B4\uB97C \uBCF4\uB0C8\uC5B4\uC694." : "\uC774\uBC88 \uC120\uD0DD\uC5D0\uC11C\uB294 \uCCAD\uB144\uC5D0\uAC8C \uBCF4\uC11D\uC744 \uBCF4\uB0B4\uC9C0 \uC54A\uC558\uC5B4\uC694." }), (0, n2.jsxs)("details", { children: [(0, n2.jsx)("summary", { children: "\uC774 \uC120\uD0DD\uC5D0 \uC774\uC5B4\uC9C4 \uBC18\uC751" }), w(V(r2.data.manuscript, h2.result), G).map((f3, S) => (0, n2.jsxs)("p", { children: [f3.speaker, ": ", f3.text] }, S))] })] }, p)) }), (0, n2.jsx)("p", { className: "replay-unchanged", children: "\uB450 \uC120\uD0DD \uB4A4\uC5D0\uB3C4 \uB098\uB294 \uBC1B\uCE68\uB300\uC5D0 \uBD99\uC5B4 \uC788\uC5B4 \uC9C1\uC811 \uAC08 \uC218 \uC5C6\uC5B4\uC694." }), (0, n2.jsx)("p", { children: u.sameAction ? "\uAC19\uC740 \uB73B\uC744 \uACE8\uB790\uC5B4\uC694. \uC9C1\uC811 \uC4F4 \uB9D0\uC774\uB098 \uADF8 \uAE4C\uB2ED\uC740 \uB2EC\uB790\uB098\uC694?" : "\uBD80\uD0C1\uC744 \uBC14\uAFB8\uB2C8 \uBB34\uC5C7\uC774 \uB2EC\uB77C\uC9C0\uACE0, \uBB34\uC5C7\uC740 \uADF8\uB300\uB85C \uB0A8\uC558\uB098\uC694?" }), d ? (0, n2.jsx)(Ye, { page: d }) : null, (0, n2.jsx)("p", { className: "provenance", children: "\uB450 \uBC88\uC9F8 \uBC24\uC758 \uC120\uD0DD \uC9C1\uD6C4\uB97C \uBE44\uAD50\uD574\uC694. \uADF8 \uB4A4\uC5D0 \uD55C \uC120\uD0DD\uAE4C\uC9C0 \uD55C \uBC88\uC5D0 \uBC14\uAFBC \uD6A8\uACFC\uB85C \uBCF4\uC9C0\uB294 \uC54A\uC544\uC694." })] });
     }
     if (e === "scene-detail") {
       let o = i3.model(), u = o.art;
       if (!u) return null;
-      let [d = 0, g2 = 0, h2 = 1, f3 = 1] = u.detail;
-      return (0, n2.jsxs)(H, { ...t, kind: e, title: "\uADF8\uB9BC \uC790\uC138\uD788 \uBCF4\uAE30", children: [(0, n2.jsx)("p", { children: u.detailLabel }), (0, n2.jsx)("figure", { className: "observation-closeup", style: { aspectRatio: String(1672 * h2 / (941 * f3)) }, children: (0, n2.jsx)("img", { src: `${i3.production ? "../" : "/"}assets/scenes/${u.file}`, alt: u.alt, style: { width: `${100 / h2}%`, height: `${100 / f3}%`, left: `${-100 * d / h2}%`, top: `${-100 * g2 / f3}%` } }) })] });
+      let [d = 0, p = 0, h2 = 1, f3 = 1] = u.detail;
+      return (0, n2.jsxs)(H, { ...t, kind: e, title: "\uADF8\uB9BC \uC790\uC138\uD788 \uBCF4\uAE30", children: [(0, n2.jsx)("p", { children: u.detailLabel }), (0, n2.jsx)("figure", { className: "observation-closeup", style: { aspectRatio: String(1672 * h2 / (941 * f3)) }, children: (0, n2.jsx)("img", { src: `${i3.production ? "../" : "/"}assets/scenes/${u.file}`, alt: u.alt, style: { width: `${100 / h2}%`, height: `${100 / f3}%`, left: `${-100 * d / h2}%`, top: `${-100 * p / f3}%` } }) })] });
     }
     if (e === "synopsis") {
       let o = workIntroductions["happy-prince-v1"];
@@ -9236,13 +9236,13 @@ Error generating stack: ` + a.message + `
     let t = (0, A.useSyncExternalStore)(e.subscribe, e.getSnapshot), i3 = (0, A.useRef)(null), r2 = t.kind === "ready" ? t.focus : 0;
     if ((0, A.useLayoutEffect)(() => {
       if (t.kind !== "ready" || t.modals.length) return;
-      let d = R(t.bundle), g2 = t.cleared ? "[data-action=new]" : d.ui.entryReading && !d.ui.entryReading.entered ? "h1" : d.record.state.phase === "reading" ? ".scene-heading" : ".speech";
-      i3.current?.querySelector(g2)?.focus({ preventScroll: true });
+      let d = P(t.bundle), p = t.cleared ? "[data-action=new]" : d.ui.entryReading && !d.ui.entryReading.entered ? "h1" : d.record.state.phase === "reading" ? ".scene-heading" : ".speech";
+      i3.current?.querySelector(p)?.focus({ preventScroll: true });
       let f3 = i3.current?.closest(".prince-page");
       f3 ? f3.scrollTo(0, 0) : window.scrollTo(0, 0);
     }, [r2, e]), t.kind === "loading") return (0, n2.jsxs)("div", { className: e.production ? "prince-page" : void 0, children: [(0, n2.jsx)(me, { store: e, disabled: true }), (0, n2.jsx)("main", { id: "stage", children: (0, n2.jsx)("h1", { children: "\uC774\uC57C\uAE30\uB97C \uC900\uBE44\uD558\uACE0 \uC788\uC5B4\uC694" }) })] });
     if (t.kind === "error") return (0, n2.jsxs)("div", { className: e.production ? "prince-page" : void 0, children: [(0, n2.jsx)(me, { store: e, disabled: true }), (0, n2.jsx)("main", { id: "stage", children: (0, n2.jsx)("p", { id: "save-status", role: "status", children: t.message }) })] });
-    let a = R(t.bundle), s = a.ui.entryReading && !a.ui.entryReading.entered, o = a.record.state.phase === "reading", u = !s && !o && !t.cleared && Ie(a.record.state);
+    let a = P(t.bundle), s = a.ui.entryReading && !a.ui.entryReading.entered, o = a.record.state.phase === "reading", u = !s && !o && !t.cleared && Ie(a.record.state);
     return (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsxs)("div", { className: e.production ? "prince-page" : void 0, children: [(0, n2.jsx)(me, { store: e, disabled: !!t.pending }), t.modals.length ? null : (0, n2.jsx)(ze, { state: t, store: e }), (0, n2.jsx)("main", { ref: i3, id: "stage", "data-phase": t.cleared ? void 0 : s ? "entry_reading" : a.record.state.phase, className: `${u ? "scene-stage " : ""}${!s && !o && !t.cleared && e.model().art ? "observation-stage" : ""}`, children: t.cleared ? (0, n2.jsxs)(n2.Fragment, { children: [(0, n2.jsx)("h1", { children: "\uC774 \uAE30\uAE30\uC5D0 \uB0A8\uC740 \uC138 \uBC24 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694." }), (0, n2.jsx)(w2, { state: t, store: e, action: "new", onClick: e.startNew, children: "\uCC98\uC74C\uBD80\uD130 \uC0C8 \uCCB4\uD5D8" })] }) : s ? (0, n2.jsx)($t, { state: t, store: e }) : o ? (0, n2.jsx)(Mt, { state: t, store: e }) : (0, n2.jsx)(Tt, { state: t, store: e }) })] }), t.modals.map((d) => (0, n2.jsx)(Dt, { kind: d, state: t, store: e }, d))] });
   }
   var we = "iyagi-internal-prince-preview-v1";
@@ -9295,8 +9295,8 @@ Error generating stack: ` + a.message + `
       d.revision = a.revision + 1;
       try {
         if (e.getItem(t) !== r2) return { ok: false, reason: "conflict" };
-        let g2 = JSON.stringify(d);
-        return e.setItem(t, g2), e.getItem(t) !== g2 ? { ok: false, reason: "storage" } : (r2 = g2, a = d, { ok: true });
+        let p = JSON.stringify(d);
+        return e.setItem(t, p), e.getItem(t) !== p ? { ok: false, reason: "storage" } : (r2 = p, a = d, { ok: true });
       } catch {
         return { ok: false, reason: "storage" };
       }
@@ -9323,68 +9323,68 @@ Error generating stack: ` + a.message + `
   var Bt = (e) => e === "conflict" ? "conflict" : e === "invalid" ? "invalid" : "storage";
   function pt({ production: e = false, storageKey: t = we, scene: i3 = "./scene.webp", storage: r2 = () => localStorage, load: a, fresh: s = false, records: o = false, clearFresh: u = () => {
   } } = {}) {
-    let d = { kind: "loading" }, g2 = null, h2 = false, f3 = false, S = null, L = /* @__PURE__ */ new Set(), j2 = new AbortController(), te = () => d;
+    let d = { kind: "loading" }, p = null, h2 = false, f3 = false, S = null, L = /* @__PURE__ */ new Set(), j2 = new AbortController(), te = () => d;
     function K(l2) {
       d = l2, L.forEach((c2) => c2());
     }
     let v = () => d.kind === "ready" ? d : null;
-    function P(l2) {
+    function q(l2) {
       let c2 = v();
       c2 && K({ ...c2, ...l2 });
     }
     function $(l2, c2 = false) {
-      let p = v();
-      if (!p || !g2) return false;
-      let m2 = c(g2.save(l2));
-      return m2.ok !== true ? (P({ pending: { bundle: l2, reason: Bt(m2.reason) } }), false) : (P({ bundle: B(g2.snapshot()), pending: null, cleared: false, notice: "", focus: p.focus + (c2 ? 1 : 0) }), true);
+      let g2 = v();
+      if (!g2 || !p) return false;
+      let y = c(p.save(l2));
+      return y.ok !== true ? (q({ pending: { bundle: l2, reason: Bt(y.reason) } }), false) : (q({ bundle: B(p.snapshot()), pending: null, cleared: false, notice: "", focus: g2.focus + (c2 ? 1 : 0) }), true);
     }
-    function y(l2, c2 = true) {
-      let p = v();
-      if (!p) return false;
-      let m2 = structuredClone(p.pending?.bundle ?? p.bundle), x = R(m2).ui, N = l2.page !== void 0 && l2.page !== x.page || l2.entryReading && l2.entryReading.page !== x.entryReading?.page;
+    function m2(l2, c2 = true) {
+      let g2 = v();
+      if (!g2) return false;
+      let y = structuredClone(g2.pending?.bundle ?? g2.bundle), x = P(y).ui, R = l2.page !== void 0 && l2.page !== x.page || l2.entryReading && l2.entryReading.page !== x.entryReading?.page;
       Object.assign(x, l2);
-      let k2 = $(m2, c2);
-      return k2 && N && playEffect("page"), k2;
+      let k2 = $(y, c2);
+      return k2 && R && playEffect("page"), k2;
     }
-    function J(l2, c2) {
-      let p = v();
-      if (!p || p.pending && l2 !== "write") return;
-      let m2 = p.pending?.bundle ?? p.bundle, x = R(m2).record, N = st(m2, { type: l2, revision: x.state.revision, ...c2 !== void 0 ? { value: c2 } : {} });
-      if (N === m2) return;
-      let k2 = B(N);
-      if (p.pending) {
-        P({ pending: { ...p.pending, bundle: k2 } });
+    function J(l2, c2, g2) {
+      let y = v();
+      if (!y || y.pending && l2 !== "write") return;
+      let x = y.pending?.bundle ?? y.bundle, R = P(x).record, k2 = st(x, { type: l2, revision: g2 ?? R.state.revision, ...c2 !== void 0 ? { value: c2 } : {} });
+      if (k2 === x) return;
+      let N = B(k2);
+      if (y.pending) {
+        q({ pending: { ...y.pending, bundle: N } });
         return;
       }
-      $(k2, l2 !== "write") && ["request", "ask_stay", "finish_request", "confirm", "withdraw", "say_goodbye", "ask_about_egypt", "ask_city_report", "ask_leave_for_egypt"].includes(l2) && playEffect("confirm");
+      $(N, l2 !== "write") && ["request", "ask_stay", "finish_request", "confirm", "withdraw", "say_goodbye", "ask_about_egypt", "ask_city_report", "ask_leave_for_egypt"].includes(l2) && playEffect("confirm");
     }
     function ht(l2) {
       let c2 = v();
       if (!c2) return;
-      let p = c2.modals.indexOf(l2);
-      p >= 0 && P({ modals: c2.modals.slice(0, p), deleteError: "" });
+      let g2 = c2.modals.indexOf(l2);
+      g2 >= 0 && q({ modals: c2.modals.slice(0, g2), deleteError: "" });
     }
     function yt(l2) {
       let c2 = v();
       if (!c2) return null;
-      let p = at(c2.pending?.bundle ?? c2.bundle, l2 ?? R(c2.pending?.bundle ?? c2.bundle));
-      if (p === null) return null;
-      let m2 = c(p);
-      return { version: i(m2.version), page: Number(m2.page), note: i(m2.note), entered: m2.entered === true };
+      let g2 = at(c2.pending?.bundle ?? c2.bundle, l2 ?? P(c2.pending?.bundle ?? c2.bundle));
+      if (g2 === null) return null;
+      let y = c(g2);
+      return { version: i(y.version), page: Number(y.page), note: i(y.note), entered: y.entered === true };
     }
     function ve(l2) {
       return l2.record.state.history.map((c2) => {
-        let p = c2.target ? { seamstress: "\uC5B4\uBA38\uB2C8\uC640 \uC544\uC774", writer: "\uCCAD\uB144", matchgirl: "\uC131\uB0E5\uD314\uC774 \uC544\uC774" }[c2.target] : "";
-        return `${c2.night}\uBC88\uC9F8 \uBC24 \xB7 ${c2.action === "F" ? "\uC624\uB298 \uBD80\uD0C1\uC744 \uB9C8\uCCE4\uB2E4" : c2.action === "K" ? `${p}\uC5D0\uAC8C \uC804\uD558\uB294 \uBD80\uD0C1\uC744 \uAC70\uB450\uC5C8\uB2E4` : `${p}\uC5D0\uAC8C \uBCF4\uC11D\uC744 \uC804\uD588\uB2E4`}${c2.authored?.trim() ? ` \u2014 \uB0B4\uAC00 \uC4F4 \uB9D0: ${c2.authored} \xB7 \uC774\uC57C\uAE30\uC5D0 \uC804\uD55C \uB73B: ${z(c2)}` : ""}`;
+        let g2 = c2.target ? { seamstress: "\uC5B4\uBA38\uB2C8\uC640 \uC544\uC774", writer: "\uCCAD\uB144", matchgirl: "\uC131\uB0E5\uD314\uC774 \uC544\uC774" }[c2.target] : "";
+        return `${c2.night}\uBC88\uC9F8 \uBC24 \xB7 ${c2.action === "F" ? "\uC624\uB298 \uBD80\uD0C1\uC744 \uB9C8\uCCE4\uB2E4" : c2.action === "K" ? `${g2}\uC5D0\uAC8C \uC804\uD558\uB294 \uBD80\uD0C1\uC744 \uAC70\uB450\uC5C8\uB2E4` : `${g2}\uC5D0\uAC8C \uBCF4\uC11D\uC744 \uC804\uD588\uB2E4`}${c2.authored?.trim() ? ` \u2014 \uB0B4\uAC00 \uC4F4 \uB9D0: ${c2.authored} \xB7 \uC774\uC57C\uAE30\uC5D0 \uC804\uD55C \uB73B: ${z(c2)}` : ""}`;
       });
     }
     function mt(l2) {
       let c2 = v();
       if (!c2) return;
-      let p = c2.pending?.bundle ?? c2.bundle, x = ["\uD589\uBCF5\uD55C \uC655\uC790 \xB7 \uC138 \uBC24 \u2014 \uC774 \uAE30\uAE30\uC758 \uAC1C\uC778 \uAE30\uB85D", "\uC791\uD488\uC5D0\uC11C \uCD9C\uBC1C\uD55C \uAC00\uC0C1 \uCCB4\uD5D8\uC785\uB2C8\uB2E4. \uB0B4\uAC00 \uC4F4 \uB9D0\uACFC \uC774\uC57C\uAE30\uC5D0 \uC804\uD55C \uB73B\uC744 \uAD6C\uBD84\uD574 \uC77D\uC5B4\uC694.", ...(l2 ? p.attempts.filter((q) => q.record.id === l2) : p.attempts).map((q, Y) => {
-        let T = [`${Y + 1}\uBC88\uC9F8 \uCCB4\uD5D8`, ve(q).join(`
-`)], M = q.ui;
-        M.entryReading && T.push(`\uCCB4\uD5D8 \uC804 \uC6D0\uC791 \uB300\uBAA9: ${E.source} \xB7 \uD55C\uAD6D\uC5B4 \uC62E\uAE40`, `\uCCB4\uD5D8 \uC804 \uC0DD\uAC01: ${M.entryReading.note || "\uAE00\uB85C \uB0A8\uAE30\uC9C0 \uC54A\uC74C"}`), q.record.state.draft && T.push("\uC4F0\uB358 \uB9D0: " + q.record.state.draft);
+      let g2 = c2.pending?.bundle ?? c2.bundle, x = ["\uD589\uBCF5\uD55C \uC655\uC790 \xB7 \uC138 \uBC24 \u2014 \uC774 \uAE30\uAE30\uC758 \uAC1C\uC778 \uAE30\uB85D", "\uC791\uD488\uC5D0\uC11C \uCD9C\uBC1C\uD55C \uAC00\uC0C1 \uCCB4\uD5D8\uC785\uB2C8\uB2E4. \uB0B4\uAC00 \uC4F4 \uB9D0\uACFC \uC774\uC57C\uAE30\uC5D0 \uC804\uD55C \uB73B\uC744 \uAD6C\uBD84\uD574 \uC77D\uC5B4\uC694.", ...(l2 ? g2.attempts.filter((N) => N.record.id === l2) : g2.attempts).map((N, Y) => {
+        let T = [`${Y + 1}\uBC88\uC9F8 \uCCB4\uD5D8`, ve(N).join(`
+`)], M = N.ui;
+        M.entryReading && T.push(`\uCCB4\uD5D8 \uC804 \uC6D0\uC791 \uB300\uBAA9: ${E.source} \xB7 \uD55C\uAD6D\uC5B4 \uC62E\uAE40`, `\uCCB4\uD5D8 \uC804 \uC0DD\uAC01: ${M.entryReading.note || "\uAE00\uB85C \uB0A8\uAE30\uC9C0 \uC54A\uC74C"}`), N.record.state.draft && T.push("\uC4F0\uB358 \uB9D0: " + N.record.state.draft);
         let W = M.evidence !== null ? c2.data.reading.pages[M.evidence] : null;
         W && T.push(`\uADFC\uAC70\uB85C \uACE0\uB978 \uB300\uBAA9: ${W.title} (${W.kind.replace(/제작진\s*/g, "")})`, W.text);
         let ne = Q(M.evidenceMark);
@@ -9397,18 +9397,18 @@ Error generating stack: ` + a.message + `
 
 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 
-`), N = URL.createObjectURL(new Blob(["\uFEFF", x], { type: "text/plain;charset=utf-8" })), k2 = document.createElement("a");
-      k2.href = N, k2.download = "\uD589\uBCF5\uD55C-\uC655\uC790-\uB0B4-\uAE00.txt", document.body.append(k2), k2.click(), k2.remove(), setTimeout(() => URL.revokeObjectURL(N), 1e3);
+`), R = URL.createObjectURL(new Blob(["\uFEFF", x], { type: "text/plain;charset=utf-8" })), k2 = document.createElement("a");
+      k2.href = R, k2.download = "\uD589\uBCF5\uD55C-\uC655\uC790-\uB0B4-\uAE00.txt", document.body.append(k2), k2.click(), k2.remove(), setTimeout(() => URL.revokeObjectURL(R), 1e3);
     }
     async function ke() {
       return S || (S = (async () => {
         try {
           if (!a) throw Error("\uC6D0\uACE0 \uD30C\uC77C\uC744 \uC77D\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.");
-          let [l2, c2] = await a(j2.signal), p = Fe(l2, c2);
-          if (p.reading.pages.length !== 13) throw Error("\uC6D0\uC791 \uB300\uBAA9 \uC790\uB8CC\uB97C \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.");
+          let [l2, c2] = await a(j2.signal), g2 = Fe(l2, c2);
+          if (g2.reading.pages.length !== 13) throw Error("\uC6D0\uC791 \uB300\uBAA9 \uC790\uB8CC\uB97C \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.");
           if (f3) return;
-          let m2 = r2().getItem(t) === null;
-          g2 = ct(r2(), t, { entryReading: e }), K({ kind: "ready", data: p, bundle: B(g2.snapshot()), pending: null, cleared: false, notice: "", modals: [], deleteError: "", focus: 1 }), s && e && !m2 ? (xe(), v()?.pending || u()) : m2 && o ? P({ cleared: true }) : m2 && $(B(g2.snapshot())) && s && u(), o && !v()?.pending && P({ modals: ["records"] });
+          let y = r2().getItem(t) === null;
+          p = ct(r2(), t, { entryReading: e }), K({ kind: "ready", data: g2, bundle: B(p.snapshot()), pending: null, cleared: false, notice: "", modals: [], deleteError: "", focus: 1 }), s && e && !y ? (xe(), v()?.pending || u()) : y && o ? q({ cleared: true }) : y && $(B(p.snapshot())) && s && u(), o && !v()?.pending && q({ modals: ["records"] });
         } catch (l2) {
           f3 || K({ kind: "error", message: l2 instanceof Error ? l2.message : "\uC6D0\uACE0 \uD30C\uC77C\uC744 \uC77D\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4." });
         }
@@ -9416,14 +9416,14 @@ Error generating stack: ` + a.message + `
     }
     function xe() {
       let l2 = v();
-      if (!l2 || !g2 || l2.pending) return;
-      let c2 = B(g2.snapshot());
-      if (l2.cleared) $(c2, true) && P({ modals: [] });
+      if (!l2 || !p || l2.pending) return;
+      let c2 = B(p.snapshot());
+      if (l2.cleared) $(c2, true) && q({ modals: [] });
       else {
-        let p = F(), m2 = c(p), x = oe(p, { entryReading: e });
-        c2.activeId = i(m2.id);
-        let N = B({ ...c2, attempts: [...c2.attempts, x] });
-        $(N, true) && P({ modals: [] });
+        let g2 = F(), y = c(g2), x = oe(g2, { entryReading: e });
+        c2.activeId = i(y.id);
+        let R = B({ ...c2, attempts: [...c2.attempts, x] });
+        $(R, true) && q({ modals: [] });
       }
     }
     let Ne = (l2) => {
@@ -9437,14 +9437,14 @@ Error generating stack: ` + a.message + `
       return h2 || (h2 = true, window.addEventListener("beforeunload", Ne)), ke();
     }, dispose() {
       f3 = true, j2.abort(), typeof window < "u" && window.removeEventListener("beforeunload", Ne), L.clear();
-    }, initialize: ke, changeUi: y, command: J, initial: yt, trace: ve, download: mt, startNew: xe, open(l2) {
+    }, initialize: ke, changeUi: m2, command: J, initial: yt, trace: ve, download: mt, startNew: xe, open(l2) {
       let c2 = v();
-      !c2 || c2.modals.includes(l2) || c2.pending && !["delete", "synopsis"].includes(l2) || P({ modals: [...c2.modals, l2], deleteError: "" });
+      !c2 || c2.modals.includes(l2) || c2.pending && !["delete", "synopsis"].includes(l2) || q({ modals: [...c2.modals, l2], deleteError: "" });
     }, close: ht, changeEntry(l2) {
       let c2 = v();
       if (!c2) return;
-      let p = R(c2.pending?.bundle ?? c2.bundle).ui.entryReading;
-      p && y({ entryReading: { ...p, ...l2 } }, l2.page !== void 0 || l2.entered === true);
+      let g2 = P(c2.pending?.bundle ?? c2.bundle).ui.entryReading;
+      g2 && m2({ entryReading: { ...g2, ...l2 } }, l2.page !== void 0 || l2.entered === true);
     }, retrySave() {
       let l2 = v();
       return l2?.pending && l2.pending.reason !== "conflict" ? $(l2.pending.bundle, true) : false;
@@ -9456,23 +9456,23 @@ Error generating stack: ` + a.message + `
     }, selectRecord(l2) {
       let c2 = v();
       if (!c2 || c2.pending) return;
-      let p = structuredClone(c2.bundle);
-      p.activeId = l2, $(p, true) && P({ modals: [] });
+      let g2 = structuredClone(c2.bundle);
+      g2.activeId = l2, $(g2, true) && q({ modals: [] });
     }, deleteRecords() {
       let l2 = v();
-      if (!l2 || !g2) return;
-      let c2 = c(g2.clear());
+      if (!l2 || !p) return;
+      let c2 = c(p.clear());
       if (c2.ok !== true) {
-        P({ deleteError: c2.reason === "conflict" ? "\uB2E4\uB978 \uD0ED\uC5D0\uC11C \uAE30\uB85D\uC774 \uBC14\uB00C\uC5C8\uC5B4\uC694. \uCDE8\uC18C\uB97C \uB20C\uB7EC \uB3CC\uC544\uAC04 \uB4A4, \uAE00\uC744 \uB0B4\uB824\uBC1B\uACE0 \uC0C8\uB85C \uC5F4\uC5B4 \uC8FC\uC138\uC694." : "\uC9C0\uC6B0\uC9C0 \uBABB\uD588\uC5B4\uC694. \uAE30\uB85D\uC740 \uADF8\uB300\uB85C \uC788\uC5B4\uC694. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694." });
+        q({ deleteError: c2.reason === "conflict" ? "\uB2E4\uB978 \uD0ED\uC5D0\uC11C \uAE30\uB85D\uC774 \uBC14\uB00C\uC5C8\uC5B4\uC694. \uCDE8\uC18C\uB97C \uB20C\uB7EC \uB3CC\uC544\uAC04 \uB4A4, \uAE00\uC744 \uB0B4\uB824\uBC1B\uACE0 \uC0C8\uB85C \uC5F4\uC5B4 \uC8FC\uC138\uC694." : "\uC9C0\uC6B0\uC9C0 \uBABB\uD588\uC5B4\uC694. \uAE30\uB85D\uC740 \uADF8\uB300\uB85C \uC788\uC5B4\uC694. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694." });
         return;
       }
-      P({ bundle: B(g2.snapshot()), pending: null, cleared: true, notice: "\uC138 \uBC24 \uAE30\uB85D\uC744 \uC774 \uAE30\uAE30\uC5D0\uC11C \uC9C0\uC6E0\uC5B4\uC694.", modals: [], focus: l2.focus + 1 });
+      q({ bundle: B(p.snapshot()), pending: null, cleared: true, notice: "\uC138 \uBC24 \uAE30\uB85D\uC744 \uC774 \uAE30\uAE30\uC5D0\uC11C \uC9C0\uC6E0\uC5B4\uC694.", modals: [], focus: l2.focus + 1 });
     }, hasOldPrince() {
       try {
         let l2 = c(JSON.parse(r2().getItem("iyagi-experience-records-v1") ?? "{}"));
         return Array.isArray(l2.records) && l2.records.some((c2) => {
-          let p = c(c2);
-          return p.work === "happy-prince-v1" && p.role === "prince-statue";
+          let g2 = c(c2);
+          return g2.work === "happy-prince-v1" && g2.role === "prince-statue";
         });
       } catch {
         return false;
@@ -9480,25 +9480,25 @@ Error generating stack: ` + a.message + `
     }, model() {
       let l2 = v();
       if (!l2) throw Error("\uCCB4\uD5D8\uC744 \uC900\uBE44\uD558\uB294 \uC911\uC785\uB2C8\uB2E4.");
-      let c2 = R(l2.bundle), p = c2.record.state, m2 = w(Ae(p, V(l2.data.manuscript, p), c2.ui.firstRequestPresentation), G), x = Math.min(c2.ui.beat, m2.length - 1), N = m2[x];
-      if (!N) throw Error("\uC774 \uC7A5\uBA74\uC758 \uAE00\uC744 \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694.");
-      let k2 = Ee(p, x, N, c2.ui.firstRequestPresentation, c2.ui.firstLook), q = k2 ? G(k2) : null, Y = p.phase === "closure_response" && ["say_goodbye", "ask_about_egypt"].includes(p.closureAction ?? "") && x === m2.length - 1;
-      return { entry: c2, s: p, beats: m2, index: x, beat: N, view: q, departed: Y, art: He(Le(p, x, Y && q ? { ...q, scene: "away" } : q)), actions: w(ge(c2.record), Ke).filter((T) => T !== "write") };
+      let c2 = P(l2.bundle), g2 = c2.record.state, y = w(Ae(g2, V(l2.data.manuscript, g2), c2.ui.firstRequestPresentation), G), x = Math.min(c2.ui.beat, y.length - 1), R = y[x];
+      if (!R) throw Error("\uC774 \uC7A5\uBA74\uC758 \uAE00\uC744 \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694.");
+      let k2 = Ee(g2, x, R, c2.ui.firstRequestPresentation, c2.ui.firstLook), N = k2 ? G(k2) : null, Y = g2.phase === "closure_response" && ["say_goodbye", "ask_about_egypt"].includes(g2.closureAction ?? "") && x === y.length - 1;
+      return { entry: c2, s: g2, beats: y, index: x, beat: R, view: N, departed: Y, art: He(Le(g2, x, Y && N ? { ...N, scene: "away" } : N)), actions: w(ge(c2.record), Ke).filter((T) => T !== "write") };
     }, readingModel() {
       let l2 = v();
       if (!l2) throw Error("\uCCB4\uD5D8\uC744 \uC900\uBE44\uD558\uB294 \uC911\uC785\uB2C8\uB2E4.");
-      let c2 = R(l2.bundle), p = l2.data.reading.pages[c2.ui.page];
-      if (!p) throw Error("\uC6D0\uC791 \uB300\uBAA9\uC744 \uCC3E\uC9C0 \uBABB\uD588\uC5B4\uC694.");
-      let m2 = l2.bundle.attempts.find((k2) => k2.record.id === c2.record.parentId), x = m2 ? ut(m2.record, c2.record) : null, N = null;
+      let c2 = P(l2.bundle), g2 = l2.data.reading.pages[c2.ui.page];
+      if (!g2) throw Error("\uC6D0\uC791 \uB300\uBAA9\uC744 \uCC3E\uC9C0 \uBABB\uD588\uC5B4\uC694.");
+      let y = l2.bundle.attempts.find((k2) => k2.record.id === c2.record.parentId), x = y ? ut(y.record, c2.record) : null, R = null;
       if (x) {
-        let k2 = c(x), q = (Y) => {
+        let k2 = c(x), N = (Y) => {
           let T = c(Y), M = ye(T.result), W = M.history.find((ne) => ne.night === 2);
           if (!W) throw Error("\uB450 \uBC88\uC9F8 \uBC24\uC758 \uC120\uD0DD\uC744 \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694.");
           return { result: M, turn: W };
         };
-        N = { start: ye(k2.start), before: q(k2.before), after: q(k2.after), sameAction: k2.sameAction === true };
+        R = { start: ye(k2.start), before: N(k2.before), after: N(k2.after), sameAction: k2.sameAction === true };
       }
-      return { entry: c2, page: p, parent: m2, comparison: N, question: i(De(p, c2.record)), own: i(Oe(p, c2.record, l2.data.manuscript)) };
+      return { entry: c2, page: g2, parent: y, comparison: R, question: i(De(g2, c2.record)), own: i(Oe(g2, c2.record, l2.data.manuscript)) };
     } };
   }
   var be = n(RS(), 1);

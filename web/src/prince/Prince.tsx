@@ -423,7 +423,7 @@ function Conversation(props: Props) {
         : "높은 받침대에서 바라보는 밤의 도시와 곁의 제비"),
     draft = active(state.pending?.bundle ?? state.bundle).record.state.draft;
   const nav = (
-    <div className="actions">
+    <div className="actions" key={`${s.phase}:${index}`}>
       {index > 0 ? (
         <Control
           {...props}
@@ -469,7 +469,14 @@ function Conversation(props: Props) {
             }
             {...(s.phase === "utterance_preview" && a === "confirm"
               ? {}
-              : { onClick: () => store.command(a) })}
+              : {
+                  onClick: () =>
+                    store.command(
+                      a,
+                      undefined,
+                      s.phase === "utterance_preview" ? undefined : s.revision,
+                    ),
+                })}
           >
             {label(a)}
           </Control>

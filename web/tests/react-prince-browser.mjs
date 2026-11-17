@@ -143,6 +143,22 @@ try {
       await p.context().close();
     }
   }
+  let rapid = createPrincePrototype("stale-button");
+  for (const type of ["request", "ask_stay"])
+    rapid = advancePrincePrototype(rapid, {
+      type,
+      revision: rapid.state.revision,
+    });
+  const rapidPage = await open(seed(rapid));
+  await rapidPage.locator("[data-action=continue]").evaluate((el) => {
+    window.princeOldAction = el;
+    el.click();
+    el.click();
+  });
+  await rapidPage.locator("#stage[data-phase=delivery_pending]").waitFor();
+  assert.equal(activeEntry(await snap(rapidPage)).record.events.length, 3);
+  assert(await rapidPage.evaluate(() => !window.princeOldAction.isConnected));
+  await rapidPage.context().close();
   let record = createPrincePrototype("writing");
   for (let i = 0; record.state.phase !== "reading" && i < 60; i++) {
     const type = princePrototypeActions(record).find((a) =>
@@ -340,6 +356,7 @@ try {
   await p.context().close();
   proof.checks.push({
     synopsisJSXAndFocus: true,
+    staleDetachedActionNoAdvance: true,
     mainRecordsRoundTrip: true,
     continuousWritingDOM: true,
     sourcePagingCursor: true,

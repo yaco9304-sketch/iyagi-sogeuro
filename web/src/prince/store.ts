@@ -139,7 +139,7 @@ export function createPrinceStore({
     if (ok && turned) playEffect("page");
     return ok;
   }
-  function command(type: Action, value?: string) {
+  function command(type: Action, value?: string, expectedRevision?: number) {
     const s = current();
     if (!s) return;
     if (s.pending && type !== "write") return;
@@ -147,7 +147,7 @@ export function createPrinceStore({
       r = active(b).record;
     const next: unknown = dispatchPreview(b, {
       type,
-      revision: r.state.revision,
+      revision: expectedRevision ?? r.state.revision,
       ...(value !== undefined ? { value } : {}),
     });
     if (next === b) return;
@@ -310,7 +310,10 @@ export function createPrinceStore({
         candidate = object(raw);
       const item: unknown = previewEntry(raw, { entryReading: production });
       next.activeId = text(candidate.id);
-      const b = readModelBundle({ ...next, attempts: [...next.attempts, item] });
+      const b = readModelBundle({
+        ...next,
+        attempts: [...next.attempts, item],
+      });
       if (save(b, true)) update({ modals: [] });
     } else if (save(next, true)) update({ modals: [] });
   }

@@ -14,3 +14,11 @@
 !tools
 !tools/build-ui.mjs
 !vercel.json
+!experiments
+!experiments/prince-entry-reading.js
+!experiments/prince-reading-evidence.js
+!experiments/prince-first-request.js
+!experiments/prince-preview-content.js
+!experiments/prince-three-nights.js
+!experiments/prince-preview-state.js
+!experiments/prince-replay-comparison.js
