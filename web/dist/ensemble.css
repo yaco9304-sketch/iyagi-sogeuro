@@ -16,7 +16,7 @@ a{color:inherit;text-underline-offset:7px}button,a,input,select,textarea{touch-a
 .received details summary { padding-block: 4px; }
 
 /* Scene artwork sits beside the decision, in the same paper-and-ink layout for all works. */
-.stage.scene-stage{grid-template-columns:minmax(0,.42fr) minmax(0,1fr)}
+.stage.scene-stage{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
 .scene-aside{min-inline-size:0;align-self:start}
 .scene-figure{margin:0;min-inline-size:0}
 .scene-open{display:block;position:relative;inline-size:100%;padding:0;border:0;background:transparent;aspect-ratio:13/8;min-block-size:0}
@@ -45,5 +45,5 @@ a{color:inherit;text-underline-offset:7px}button,a,input,select,textarea{touch-a
 .student-text{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){.ending-overview,.learning-exchange,.learning-workspace{grid-template-columns:1fr}.ending-overview .ending-art{max-inline-size:22rem}.learning-source{border-inline-end:0;border-block-end:1px solid var(--line);padding-inline-end:0;padding-block-end:1rem}.learning-source details{margin-block:.5rem}.learning-workspace{gap:1.5rem}}
 @media(min-width:1000px){.scene-stage .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-stage .actions label:last-child:nth-of-type(odd){grid-column:1/-1}}
-@media(max-width:999px), (orientation:portrait){.stage.scene-stage{grid-template-columns:1fr}.scene-aside{max-inline-size:28rem}.scene-open{max-block-size:15rem}.scene-aside .scene-figure{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:end}.scene-figure figcaption{margin-block:0}}
-@media(max-width:600px){.scene-aside{max-inline-size:none}.scene-aside .scene-figure{display:block}.scene-open{max-block-size:12rem}.scene-figure figcaption{margin-block-start:.5rem}}
+@media(max-width:999px), (orientation:portrait){.stage.scene-stage{grid-template-columns:1fr}.scene-aside{max-inline-size:none}.scene-open{aspect-ratio:auto}.scene-open img{block-size:auto;max-block-size:36dvh}.scene-figure figcaption{margin-block:10px 0}}
+@media(max-width:600px){.scene-open img{max-block-size:32dvh}}

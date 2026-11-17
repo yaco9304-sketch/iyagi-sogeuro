@@ -48,3 +48,20 @@ body:not(.teacher-dashboard) #reflection .primary { justify-self: end; margin-bl
  body:not(.teacher-dashboard) #ensemble .stage > section > .prose { margin-block-end:14px; }
 }
 body:not(.teacher-dashboard) #workspace-tools { display: grid; place-items: center; padding: 8px; border: 0; background: transparent; }
+
+body:not(.teacher-dashboard) .scene-exchange{padding:18px 0 22px;margin-block-end:24px;border-block:1px solid var(--line);min-inline-size:0}
+body:not(.teacher-dashboard) .scene-exchange>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-block-end:10px;font:600 calc(.95rem * var(--read-scale,1))/1.5 system-ui,sans-serif}
+body:not(.teacher-dashboard) .scene-exchange>header>span:last-child{font-size:.85em;font-weight:400}
+body:not(.teacher-dashboard) #ensemble .scene-exchange .prose{margin:0;max-inline-size:32em;font-size:calc(1.3rem * var(--read-scale,1));line-height:1.8}
+body:not(.teacher-dashboard) .exchange-speech{padding-inline-start:20px;border-inline-start:3px solid var(--accent)}
+body:not(.teacher-dashboard) .scene-exchange button.story-info-trigger{font-size:.9em;margin-block-end:0}
+body:not(.teacher-dashboard) .turn-handoff{display:flex;flex-wrap:wrap;align-items:center;gap:16px 18px;padding:24px 0;margin-block:6px 20px;border-block-end:1px solid var(--line)}
+body:not(.teacher-dashboard) .handoff-person{display:grid;place-items:center;flex:none;inline-size:64px;block-size:64px;border:1px solid var(--line);border-radius:50%;font:600 1.3rem/1.5 Reading,serif}
+body:not(.teacher-dashboard) .handoff-copy{flex:1 1 12em;min-inline-size:0}
+body:not(.teacher-dashboard) #ensemble .handoff-copy h2{font-size:calc(1.2rem * var(--read-scale,1));line-height:1.5;margin:0 0 6px}
+body:not(.teacher-dashboard) .handoff-copy p{font:calc(.95rem * var(--read-scale,1))/1.7 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+body:not(.teacher-dashboard) #ensemble .turn-handoff>button{margin-inline-start:auto;min-height:52px;padding:12px 20px}
+@media(min-width:1000px){body:not(.teacher-dashboard) .scene-aside{position:sticky;top:24px}}
+@media(max-width:600px){body:not(.teacher-dashboard) #ensemble .turn-handoff>button{width:100%}}
+
+body:not(.teacher-dashboard) .handoff-person img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}

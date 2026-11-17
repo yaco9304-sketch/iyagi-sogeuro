@@ -1,3 +1,4 @@
+import { InformationDialog } from "../components/InformationDialog.js";
 import {
   useCallback,
   useLayoutEffect,
@@ -86,6 +87,7 @@ function RoleBriefing({
     <>
       {f ? (
         <>
+          <InformationDialog title="인물이 되어 시작할 때, 내가 아는 것은?" label="인물의 처지">
           <dl className="role-briefing-facts" data-role-briefing>
             {[
               ["내가 아는 일", f.known],
@@ -98,13 +100,13 @@ function RoleBriefing({
               </div>
             ))}
           </dl>
-          <details>
-            <summary>아직 모르는 것과 앞뒤 상황</summary>
+          </InformationDialog>
+          <InformationDialog title="아직 모르는 것과 앞뒤 상황" label="장면의 상황">
             <p data-role-unknown>{f.unknown}</p>
             {lines.map((t, i) => (
               <p key={i}>{t}</p>
             ))}
-          </details>
+          </InformationDialog>
         </>
       ) : (
         lines.map((t, i) => <p key={i}>{t}</p>)

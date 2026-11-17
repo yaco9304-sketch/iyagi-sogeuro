@@ -1,3 +1,4 @@
+import { InformationDialog } from "../components/InformationDialog.js";
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -261,8 +262,8 @@ function EntrySource() {
 function RoleBoundary() {
   const f = object(roleFrameFor("prince-statue"));
   return (
-    <details className="first-reading-role-boundary">
-      <summary>인물이 되어 시작할 때, 내가 아는 것은?</summary>
+    <div className="first-reading-role-boundary">
+      <InformationDialog title="인물이 되어 시작할 때, 내가 아는 것은?" label="인물의 처지">
       <dl className="role-briefing-facts" data-role-briefing>
         {[
           ["known", "내가 아는 일"],
@@ -275,18 +276,16 @@ function RoleBoundary() {
           </div>
         ))}
       </dl>
-      <details className="role-briefing-context">
-        <summary>아직 모르는 것과 앞뒤 상황</summary>
+      <p className="writing-help">원작에서 읽은 제비의 속마음은, 왕자가 직접 들은 말과 달라요.</p>
+      </InformationDialog>
+      <InformationDialog title="아직 모르는 것과 앞뒤 상황" label="장면의 상황">
         <p data-role-unknown>{text(f.unknown)}</p>
         <p className="small-note">
           체험을 시작하는 처지를 정리한 안내예요. 다른 말이나 행동을 선택해도
           괜찮아요.
         </p>
-      </details>
-      <p className="writing-help">
-        원작에서 읽은 제비의 속마음은, 왕자가 직접 들은 말과 달라요.
-      </p>
-    </details>
+      </InformationDialog>
+    </div>
   );
 }
 function EntryStage(props: Props) {
