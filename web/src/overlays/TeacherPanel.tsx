@@ -16,7 +16,8 @@ function Panel({
 }) {
   const offline = dialog.ownerDocument.location.protocol === "file:";
   const host = useRef<HTMLDivElement>(null),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [isLoading, setLoading] = useState(!offline);
   useLayoutEffect(() => {
     let alive = true,
       workspace: Workspace | null = null,
@@ -28,6 +29,7 @@ function Panel({
         setError("");
         if (!dialog.open) dialog.showModal();
         if (offline) return;
+        setLoading(!workspace);
         try {
           loading ??= import("../teacher/mount.tsx");
           const module = await loading;
@@ -36,9 +38,11 @@ function Panel({
             onError: setError,
           });
           workspace.start();
+          setLoading(false);
         } catch {
           if (!alive) return;
           loading = null;
+          setLoading(false);
           setError("교사 공간을 불러오지 못했어요. 닫았다가 다시 열어 주세요.");
         }
       },
@@ -76,7 +80,8 @@ function Panel({
       <p className="teacher-error" role="alert">
         {error}
       </p>
-      <div className="teacher-workspace" ref={host}>
+      {isLoading ? <p className="teacher-loading" role="status">교사 공간을 불러오고 있어요.</p> : null}
+      <div className="teacher-workspace" ref={host} aria-busy={isLoading}>
         {offline ? (
           <p data-teacher-offline>
             교사·모둠 수업은 서버에서 열 수 있어요. 지금은 USB 혼자 하기를

@@ -36,7 +36,7 @@
     "web/dist/interface-theme.css": "7a2c3eed5a1d1d79cdfdff21b86272a3f1c8d251ff855857ae1ad38ea22083d5",
     "web/dist/sound-effects.js": "de51ae126071e14904dc2fd983dddc0e7a57d49f01b104853ec27f40b8657d29",
     "web/dist/react/archive-story.js": "16a5db34ad882d5252750e1ee2a22655e60bfa098a91db0159e3f7ed18274019",
-    "web/dist/react/auxiliary-workspace.js": "5d10b6266d814c315730abee893693658636cb2145b390ecc6ae5d980af4671f",
+    "web/dist/react/auxiliary-workspace.js": "02a3ed4d579b6f0cec2dfaa886f3771e99fd1935a99c80d79eba3eedadc7f90e",
     "web/dist/react/book-workspace.js": "ce4dff89b7c0d1f53c7fc8dd202c7fae8d817e5f86871249fb0174b820126725",
     "web/dist/react/class-dialogue.js": "3983dd5e343f084a778c1c6a8a2375510d79a96ca0f6a5c3a66f92f25a013fe2",
     "web/dist/react/class-teacher.js": "7c25e910588dd7732264cf558a9d9adc3f957abb99b573e3721443e3c3684816",

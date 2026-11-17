@@ -70,10 +70,10 @@ body.teacher-dashboard{margin:0}
 .recovery-result{background:#f5ebd8;padding:16px 24px;border:1px solid #c8ab72;margin-top:20px}
 .teacher-error:empty,body.teacher-dashboard #notice:empty,body.teacher-dashboard #error:empty{display:none}
 .teacher-error:not(:empty),body.teacher-dashboard #error:not(:empty){margin:16px 28px 0;padding:12px;background:#fbebe4;color:#873c2d}
-#teacher-dialog{--teacher-modal-gap:clamp(12px,3vw,40px);inset:0;width:calc(100% - 2 * var(--teacher-modal-gap));max-width:760px;max-height:calc(100dvh - 2 * var(--teacher-modal-gap));height:fit-content;margin:auto;padding:0;border:1px solid var(--shell-border);border-radius:5px;box-shadow:var(--shell-shadow);overflow:hidden;overscroll-behavior:contain}
+#teacher-dialog{--teacher-modal-gap:clamp(12px,2dvh,28px);inset:0;width:calc(100% - 2 * var(--teacher-modal-gap));max-width:840px;max-height:calc(100dvh - 2 * var(--teacher-modal-gap));height:min(560px,calc(100dvh - 2 * var(--teacher-modal-gap)));margin:auto;padding:0;border:1px solid var(--shell-border);border-radius:5px;box-shadow:var(--shell-shadow);overflow:hidden;overscroll-behavior:contain}
 #teacher-dialog:is([data-teacher-view=monitor],[data-teacher-view=writing]){max-width:1120px;height:min(820px,calc(100dvh - 2 * var(--teacher-modal-gap)))}
 #teacher-dialog[open]{display:flex;flex-direction:column}
-#teacher-dialog .teacher-workspace{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#teacher-dialog .teacher-workspace{flex:1 1 0%;min-height:0;margin:0;max-width:none;padding:24px 32px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 #teacher-dialog::backdrop{background:var(--shell-scrim);overflow:hidden;overscroll-behavior:contain}
 #teacher-panel-title:focus{outline:none}
 .teacher-dashboard #teacher-view-title:focus-visible{outline:2px solid var(--shell-accent);outline-offset:6px}
@@ -91,3 +91,15 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 }
 
 @media(max-width:600px){.teacher-task>span:first-child{grid-template-columns:1fr;gap:2px}.teacher-task strong{font-size:1.15em}}
+
+#teacher-dialog.teacher-dashboard > .teacher-shell-header{min-height:80px;padding:14px 28px;gap:20px}
+#teacher-dialog .teacher-view > h1,#teacher-dialog .class-teacher > h1{font-size:1.3em;margin-bottom:16px}
+#teacher-dialog .teacher-task{min-height:76px;padding:14px 4px}
+#teacher-dialog .teacher-task strong{font-size:1.08em}
+#teacher-dialog .teacher-task small{margin-top:0}
+@media(max-width:600px){
+ #teacher-dialog.teacher-dashboard > .teacher-shell-header{padding:12px 20px;min-height:72px}
+ #teacher-dialog .teacher-workspace{padding:20px}
+}
+
+#teacher-dialog .teacher-loading{flex-shrink:0;margin:0;padding:24px 32px 0;color:var(--teacher-muted)}
