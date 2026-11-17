@@ -12,7 +12,10 @@ body[data-work="happy-prince-v1"]:has(.prince-pilot) .prince-pilot>.scene-aside{
 .prince-pilot .scene-open img{block-size:100%;max-block-size:none;object-fit:cover;object-position:50% 50%}
 .prince-pilot .scene-open img[src*="ruby-"]{object-position:45% 50%}
 .prince-pilot .scene-open img:is([src*="/p01"],[src*="/p02"]){object-position:30% 50%}
+.prince-pilot .scene-open img:is([src*="base-statue-"],[src*="prince-depart-"]){object-position:80% 50%}
+.prince-pilot .scene-open img:is([src*="ruby-room"],[src*="seamstress-table-"]){object-position:55% 50%}
 .prince-pilot .scene-figure figcaption{flex:none}
+@media(orientation:landscape) and (min-width:801px){.prince-pilot .scene-open:has(img:is([src*="ruby-room"],[src*="seamstress-table-"])){aspect-ratio:4/3}}
 body[data-work="happy-prince-v1"]:has(.prince-pilot) .prince-pilot>section{display:flex;flex-direction:column;min-block-size:0;min-inline-size:0}
 .prince-pilot .prince-phase-nav{display:flex;gap:24px;flex:none;align-items:center;border-block-end:1px solid var(--line);margin-block-end:8px}
 body:not(.teacher-dashboard) #ensemble .prince-pilot .prince-phase-nav button{border:0;border-radius:0;background:transparent;min-block-size:48px;padding:8px 0;color:var(--ink);font-size:1rem}
