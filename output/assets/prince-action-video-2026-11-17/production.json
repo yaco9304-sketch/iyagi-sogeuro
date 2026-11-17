@@ -1,0 +1,55 @@
+{
+  "status": "downloaded",
+  "tool": "Google Flow via ego-browser",
+  "model_ui_label": "Veo 3.1 - Fast",
+  "model_api_id": null,
+  "requested_output_count": 1,
+  "ui_duration_seconds": 8,
+  "ui_resolution": "720p",
+  "ui_aspect_ratio": "16:9",
+  "ui_generation_cost_credits": 20,
+  "observed_account_balance_before": 50,
+  "project_url": "https://flow.google.com/u/0/project/a6167ce1-423d-4748-963e-89836b5edf78",
+  "prompt": "Create ONE 8-second 16:9 animated watercolor and fine charcoal-ink storybook scene, preserving the exact hand-painted paper texture, moonlit blue Victorian rooftops, small swallow design and brown-haired young writer from the two attached references. Reference p01.webp defines the swallow; prince-writer-observation-v1.png defines the attic, writer and city. This is The Happy Prince: the swallow delivers ONE BLUE SAPPHIRE to the cold young playwright. It is NOT a red ruby. The bird is a small natural swallow, dark blue back, warm orange throat, cream belly, forked tail, normal two wings and two feet. Keep bird, destination and gem legible, not tiny in an empty panorama. 0-3 seconds: medium tracking shot of the same swallow already carrying a single small blue sapphire in its beak, flying above the moonlit slate roofs toward that attic. 3-5 seconds: it darts through a small opening in the attic roof beside the dormer, approaching the paper-covered desk. 5-8 seconds: clear close shot as it gently places the blue sapphire on the withered violets in the glass beside the papers. The writer remains with his head buried in his hands and does not notice the bird during this action. Hold the sapphire placement long enough to understand. One continuous coherent action with a gentle camera move; no character transformation, no extra bird, no extra jewels, no statue eye removal, no magic sparkles, no miraculous heating of the room, no completed play, no spoken dialogue, no subtitles or added text, no music. Only soft wing rustle and quiet room ambience if audio is generated. Do not imitate a 3D render or photorealistic film; retain the supplied illustrated watercolor style throughout.",
+  "references": [
+    {
+      "path": "web/dist/assets/ensemble/p01.webp",
+      "sha256": "94552979d0d5ffc4a7e3757a92957a781602cf6c4d044117141bb8aeee150b1f"
+    },
+    {
+      "path": "web/dist/assets/scenes/prince-writer-observation-v1.png",
+      "sha256": "4bf9201ab563bb9f5334711e8a9a7b430e4ae10b0ee63b11be78bb21ef9036d4"
+    }
+  ],
+  "source_grounding": "evidence/literature/phase37/happy-prince.txt lines 765-782: roof hole, sapphire on withered violets, writer head in hands; adaptation camera and pacing authored",
+  "adoption_status": "candidate downloaded; visual frame check only; not deployed",
+  "rights": "Existing project AI references; new output terms and rights not inferred from generation.",
+  "actual_reference_chips": [
+    {
+      "url": "https://flow-content.google/image/0509f58e-e324-41cc-a46d-b739f87e3a47?Expires=1794942862&KeyName=labs-flow-prod-cdn-key&Signature=yPAr1LSQ-pRBvZ9oEJOSFhPWHz4",
+      "width": 1248
+    },
+    {
+      "url": "https://flow-content.google/image/cf61f9b7-7cf6-4ef9-937e-c4e0f65a5350?Expires=1794943095&KeyName=labs-flow-prod-cdn-key&Signature=iE24xfGQ3X6eZJH3-K9VUHW9WKw",
+      "width": 1672
+    }
+  ],
+  "submitted_at": "2026-11-17T13:18:50.408Z",
+  "downloaded_at": "2026-11-17T13:21:33.971Z",
+  "original_path": "output/assets/prince-action-video-2026-11-17/original-v1.mp4",
+  "sha256": "02e2f764bcd793c6cccf62347d2b0590e0a367bd29c64ad7688bd07d517b7034",
+  "suggested_filename": "Swallow_delivers_sapphire_to_writer_af48d35e.mp4",
+  "measured_duration_seconds": 7.93,
+  "measured_dimensions": [
+    1280,
+    720
+  ],
+  "codec": "H.264 / AAC",
+  "main_visual_review": "1초 간격 8개 프레임 확인. 파란 사파이어 1개, 제비의 비행·입실·꽃 위 전달이 이어진다. 작가는 고개를 숙인 상태를 유지한다.",
+  "limitations": [
+    "원문은 지붕 구멍으로 들어가지만 생성물은 기존 참조의 열린 다락 창으로 진입한다. 화면 각색의 차이로 기록한다.",
+    "참조보다 방의 노란 램프 불빛이 강조됐다. 원작의 불 없는 벽난로·추위가 해소된 장면으로 사용하지 않는다.",
+    "오디오 트랙이 있으나 이번 확인은 프레임 중심이며 음성·사운드의 청취 적합성은 미확인.",
+    "현재 영상은 다운로드한 시안이며 앱의 자동 재생·행동 결과에 연결하지 않았다."
+  ]
+}

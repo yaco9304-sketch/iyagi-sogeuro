@@ -1,0 +1,64 @@
+{
+  "source_id": "WE17",
+  "source": "evidence/literature/phase37/happy-prince.txt",
+  "read_on": "2026-11-17",
+  "prose_edition": "prince-prose-v1",
+  "scope": "Happy Prince solo pilot; engine remains ensemble-v3",
+  "groups": [
+    {
+      "transcription_lines": "598–649",
+      "nodes": [
+        "ruby-request",
+        "travel",
+        "ruby-answer",
+        "ruby-deliver"
+      ]
+    },
+    {
+      "transcription_lines": "650–689",
+      "nodes": [
+        "ruby-observe",
+        "ruby-report"
+      ]
+    },
+    {
+      "transcription_lines": "716–782",
+      "nodes": [
+        "eye-request",
+        "eye-answer",
+        "writer-look"
+      ]
+    },
+    {
+      "transcription_lines": "806–840",
+      "nodes": [
+        "last-request",
+        "last-answer"
+      ]
+    },
+    {
+      "transcription_lines": "858–906",
+      "nodes": [
+        "city",
+        "gold",
+        "gold-answer",
+        "gold-observe"
+      ]
+    }
+  ],
+  "adaptation_rules": [
+    "관찰 가능한 모습, 직접 들은 말, 해당 시점에 이미 아는 사정으로 전개",
+    "전달 전에는 전달 결과를 미리 보여 주지 않음",
+    "날개로 부채질하지 않은 경로에서 부채질·아이의 호전을 단정하지 않음",
+    "작가가 보석을 받은 뒤에도 작품 완성이나 후원자의 정체 인지를 꾸며 넣지 않음",
+    "해당 문장은 1인칭 가상 체험 각색이며 원문 인용·원작 발췌가 아님",
+    "원작에 없는 학생의 거절·조건 제안 등 기존 분기의 행동과 결과는 바꾸지 않음"
+  ],
+  "versioning": "New Happy Prince attempts pin proseEdition; existing attempts and rooms retain their text. Restart archives the previous record before opting into the new pack.",
+  "limitations": [
+    "새 선택 차례·사건 수 증가는 이번 범위에 없음",
+    "원작은 왕자가 신체적 한계 너머 도시 사정을 말하는 서술을 포함한다. 본문 확장도 기존 장면에 제공된 정보 범위에서 각색했다.",
+    "의료적 회복·모든 빈곤 해소 같은 장기 결과는 추가하지 않음",
+    "주요 15대목 이외의 조건 분기 원고는 기존 텍스트를 사용함"
+  ]
+}

@@ -1,0 +1,1158 @@
+{
+  "cases": [
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 0,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "chromium",
+      "seat": 1,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "legacy",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 0,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 0,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 1,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 2,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 1024,
+      "height": 578,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 1180,
+      "height": 820,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 820,
+      "height": 1180,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    },
+    {
+      "name": "webkit",
+      "seat": 1,
+      "scene": 3,
+      "width": 1366,
+      "height": 620,
+      "proseEdition": "prince-prose-v1",
+      "readingAndDecisionNoScroll": true
+    }
+  ],
+  "errors": [],
+  "scope": "Happy Prince solo prototype only; Chromium and Playwright WebKit emulation, no physical-device claim"
+}

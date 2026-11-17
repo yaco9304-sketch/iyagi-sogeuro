@@ -374,3 +374,6 @@ ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다�
 2026-11-16 체험 본문 확장판: [합성 QA 화면·도구·SHA256](../../output/development/story-prose-expansion-2026-11-16/media-registration.json). 원작 읽기·태블릿·판본 전환 검사 캡처이며 새 삽화·영상·음악 제작이나 앱 자산 교체가 아니다.
 
 2026-11-16 본문 확장 후 장면 연결: [원본·프롬프트·참조·채택21장·재사용14장·안전한 컷편집10장과 해시](../../output/assets/branch-scene-adoption-2026-11-16/provenance.json). 별도 GPT 탭의 실제 Google Flow 생성이며 내부 합성 모델ID와 권리 미확인을 구분했다. 원본31장·실패/제외 보존. [합성 QA 캡처 이력](../../output/development/ensemble-scene-art-2026-11-16/media-registration.json). 메인 자체 확인이며 외부 검수·학생 효과 검증 아님.
+
+
+2026-11-17 행복한 왕자 행동 영상: Google Flow의 UI 모델 Veo 3.1 - Fast로 약 8초 사파이어 전달 시안 한 편을 생성했다. [실제 입력·참조 해시·원본·확인 한계](../../output/assets/prince-action-video-2026-11-17/production.json)를 보존한다. 프레임 검토만 했고 앱에는 연결하지 않았다. 원문과 다른 창 진입·램프 불빛 및 오디오 미청취를 기록했다. 두 모델 비교나 Claude 검수를 수행했다고 표시하지 않는다.

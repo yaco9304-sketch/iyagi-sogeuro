@@ -2369,6 +2369,17 @@
           "status": "implemented ensemble-v2; main self-verification, no external review or learning-effect evidence",
           "evidence": "evidence/literature/ensemble-v2/grounding.json",
           "design": "docs/planning/체험본문-확장판-2026-11-16.md"
+        },
+        {
+          "date": "2026-11-17",
+          "reader": "main",
+          "read_scope": "보존 happy-prince.txt 598–715,716–805,806–906행 재열람. 단편·모음집 전체 재독 아님.",
+          "use": "행복한 왕자 혼자 하기 시범의 15대목을 위한 1인칭 가상 체험 원고 및 작가에게 사파이어를 전하는 영상 제작 지시의 근거",
+          "status": "로컬 구현·자체 검증; 원작 발췌·학습효과 증명·외부 검수로 표시하지 않음",
+          "evidence_paths": [
+            "output/development/prince-prose-expansion-2026-11-17/grounding.json",
+            "output/assets/prince-action-video-2026-11-17/production.json"
+          ]
         }
       ],
       "implementation_history": [

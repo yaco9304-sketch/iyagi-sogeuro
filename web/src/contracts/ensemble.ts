@@ -44,7 +44,8 @@ export function solo(value: unknown) {
   if (!validEnsembleWorld(s.world)) throw new Error('이전 체험 기록의 판본을 확인해 주세요.');
   const w = world(s.world), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
   if (entry) { const [id, role] = entry.key.split('/'), context = connectedEntry(id, role); if (id !== w.episode || context?.seat !== w.members.indexOf('me')) throw new Error('처음 읽은 대목과 내 인물을 확인해 주세요.'); }
-  return { ...s, id: text(s.id), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
+  if (s.proseEdition !== undefined && (s.proseEdition !== 'prince-prose-v1' || w.episode !== 'happy-prince-v1' || w.edition !== 'ensemble-v3')) throw new Error('이야기 원고 판본을 확인해 주세요.');
+  return { ...s, ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
 }
 export type Solo = ReturnType<typeof solo>;
 export function current(value: unknown) {

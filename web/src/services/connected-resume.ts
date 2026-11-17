@@ -1,6 +1,7 @@
+import { princeProseText } from '../../dist/prince-pilot-prose.js';
 import { connectedEntry } from '../../dist/connected-entry.js';
 import { ensembleWorldView } from '../../dist/ensemble-engine.js';
-import { solo, current } from '../contracts/ensemble.js';
+import { solo, current } from '../contracts/ensemble.ts';
 import type { WorkId } from '../contracts/common.js';
 
 // Read-only preview; use the same keys and filtered view as the destination.
@@ -12,7 +13,8 @@ export function connectedResume({ work, role }: { work: WorkId; role: string }) 
       const value = solo(JSON.parse(raw));
       if (value.world.episode !== work || value.world.members.indexOf('me') !== context.seat) continue;
       if (!value.world.revision) return null;
-      const view = current(ensembleWorldView(value.world, 'me'));
+      const rawView = ensembleWorldView(value.world, 'me');
+      const view = current({ ...rawView, text: princeProseText(rawView, value.proseEdition) });
       return { role: view.role, text: view.text, title: view.title, complete: view.node === 'end' };
     } catch { /* Opening the destination keeps its existing recovery path. */ }
   }

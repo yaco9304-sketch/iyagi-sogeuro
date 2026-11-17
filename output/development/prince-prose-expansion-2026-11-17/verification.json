@@ -1,0 +1,13 @@
+{
+  "prose_passages": 15,
+  "old_characters": 2646,
+  "new_characters": 5801,
+  "unit_tests": 37,
+  "browser_cases": 128,
+  "build": "passed",
+  "git_diff_check": "passed",
+  "video_candidate_only": true,
+  "learning_effect_measured": false,
+  "new_events_added": false,
+  "other_works_manuscript_changed": false
+}

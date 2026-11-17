@@ -1,3 +1,4 @@
+import { princeProseEdition, princeProseText } from '../../dist/prince-pilot-prose.js';
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork } from '../../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleChoices } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
@@ -53,7 +54,7 @@ export function createEnsembleStore(search: string) {
     if (!soloId) throw new Error('작품을 확인해 주세요.');
     const world = parse.world(createEnsembleWorld(soloId, members)), role = connectedReadingConfig(soloId, members.indexOf('me'))?.key.split('/')[1];
     const entry = newConnectedReading(soloId, role);
-    return { id: crypto.randomUUID(), world, ...(entry ? { entryReading: parse.connectedReadingState(entry) } : {}) };
+    return { id: crypto.randomUUID(), world, ...(soloId === 'happy-prince-v1' ? { proseEdition: princeProseEdition } : {}), ...(entry ? { entryReading: parse.connectedReadingState(entry) } : {}) };
   }
   const firstReading = () => solo?.entryReading ?? solo?.firstReading;
   function keep(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { localWarning = '이 기기에 저장하지 못했어요. 이 탭을 열어 두고 글을 내려받아 주세요.'; return false; } }
@@ -83,7 +84,7 @@ export function createEnsembleStore(search: string) {
   }
   function room() { return roomClient.snapshot == null ? null : parse.roomSnapshot(roomClient.snapshot); }
   function view(): Current | null {
-    if (solo && soloId) return parse.current({ ...ensembleWorldView(solo.world, 'me'), question: parse.work(ensembleWork(soloId, solo.world.edition)).question, comparisons: solo.world.readers.includes('me') ? [{ pair: 1, outcome: solo.world.facts.outcome ?? '', events: solo.world.events.filter(event => !event.private) }] : null });
+    if (solo && soloId) { const raw = ensembleWorldView(solo.world, 'me'); return parse.current({ ...raw, text: princeProseText(raw, solo.proseEdition), question: parse.work(ensembleWork(soloId, solo.world.edition)).question, comparisons: solo.world.readers.includes('me') ? [{ pair: 1, outcome: solo.world.facts.outcome ?? '', events: solo.world.events.filter(event => !event.private) }] : null }); }
     const snapshot = room(); return snapshot?.kind === 'ensemble' ? snapshot.current : null;
   }
   function saveDraft() { if (currentKey) keep(`ensemble-draft:${currentKey}`, { selected: draft.selected, text: draft.text, page: draft.page, originalFinished: draft.originalFinished, sourceScene: draft.sourceScene, ...(draft.sourceMark ? { sourceMark: draft.sourceMark } : {}) }); }
@@ -114,7 +115,7 @@ export function createEnsembleStore(search: string) {
     const v = view(); if (!v) return { kind: 'finished' };
     loadDraft(v, s);
     const work = parse.work(ensembleWork(v.episode, v.edition));
-    const scene: Scene = { view: v, work, art: parse.art(ensembleArt(v)), solo: Boolean(solo), closed: !solo && s?.phase === 'closed', paused: !solo && s?.paused === true, group: solo ? null : s?.group ?? null, upgrade: Boolean(solo && solo.world.edition !== ensembleVersion), partner: s?.players.find(p => p.id === v.partner) ?? null };
+    const scene: Scene = { view: v, work, art: parse.art(ensembleArt(v)), solo: Boolean(solo), closed: !solo && s?.phase === 'closed', paused: !solo && s?.paused === true, group: solo ? null : s?.group ?? null, upgrade: Boolean(solo && (solo.world.edition !== ensembleVersion || (soloId === 'happy-prince-v1' && solo.proseEdition !== princeProseEdition))), partner: s?.players.find(p => p.id === v.partner) ?? null };
     const roleKey = `ensemble-role:${solo ? solo.id : s?.round}:${v.seat}`, previousRole = read(roleKey);
     if (!previousRole) keep(roleKey, v.role);
     if (previousRole && previousRole !== v.role && v.node !== 'end') return { kind: 'role-change', scene, roleKey };
