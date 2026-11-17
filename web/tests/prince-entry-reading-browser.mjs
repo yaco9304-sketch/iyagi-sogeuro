@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
@@ -7,7 +7,7 @@ import {RoomStore} from '../server/room-store.js';
 import {createPreview,activeEntry,dispatchPreview} from '../experiments/prince-preview-state.js';
 import {openSoloBook,selectSoloRole} from './book-selection-journey.mjs';
 import {princeEntryReading} from '../experiments/prince-entry-reading.js';
-const out=new URL('../../output/development/prince-entry-reading-2026-11-15/browser/',import.meta.url);await mkdir(out,{recursive:true});
+const out=process.env.IYAGI_QA_OUTPUT?pathToFileURL(process.env.IYAGI_QA_OUTPUT+'/'):new URL('../../output/development/prince-entry-reading-2026-11-15/browser/',import.meta.url);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin=`http://127.0.0.1:${server.address().port}`,key='iyagi-prince-three-nights-v1';
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
@@ -15,7 +15,7 @@ const result={scope:'Chrome emulation; no physical device or student observation
 try{
  for(const [width,height] of [[1024,768],[1366,768],[768,1024],[390,844]]){
   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>result.errors.push(e.message));
-  await page.goto(origin+'/#solo');await openSoloBook(page,'happy-prince-v1');await selectSoloRole(page,'prince-statue');await page.locator('[data-action=start-solo]').click();
+  await page.goto(origin+'/prince-three-nights/index.html');
   await page.locator('#stage[data-phase=entry_reading]').waitFor();
   assert.equal(await page.locator('[data-action=request]').count(),0);
   for(let i=0;i<princeEntryReading.pages.length;i++){
@@ -51,7 +51,7 @@ try{
   let old=createPreview('saved');old=dispatchPreview(old,{type:'request',revision:activeEntry(old).record.state.revision});
   await page.evaluate(({key,old})=>localStorage.setItem(key,JSON.stringify(old)),{key,old});await page.reload();await page.locator('#stage[data-phase=n1_reply]').waitFor();
   assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key),old);
-  result.checks.push({width,height,bookEntry:true,positionAndThoughtReload:true,rotation125:true,originalAndLaterThought:true,export:true,legacyUnchanged:true});
+  result.checks.push({width,height,directProductionEntry:true,positionAndThoughtReload:true,rotation125:true,originalAndLaterThought:true,export:true,legacyUnchanged:true});
   await context.close();
  }
  assert.deepEqual(result.errors,[]);result.pass=true;

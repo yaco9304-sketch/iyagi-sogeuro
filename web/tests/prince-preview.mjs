@@ -3,7 +3,9 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {createPreviewServer} from '../tools/preview-prince.mjs';
-import {createPrincePrototype,princePrototypeActions,advancePrincePrototype} from '../experiments/prince-three-nights.js';
+import {createPrincePrototype as createCurrentPrincePrototype,princePrototypeActions,advancePrincePrototype} from '../experiments/prince-three-nights.js';
+import {previewEntry} from '../experiments/prince-preview-state.js';
+const createPrincePrototype=(id='legacy',parent=null)=>createCurrentPrincePrototype(id,parent,'prince-three-nights-prototype-v3');
 const out=new URL(process.env.IYAGI_REVIEW_OUT || '../../output/development/reading-and-three-nights-2026-11-12/verification/',import.meta.url);await mkdir(out,{recursive:true});
 const server=createPreviewServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin=`http://127.0.0.1:${server.address().port}`;
@@ -16,7 +18,7 @@ function paths(r=createPrincePrototype('walk'),path=[]){
 async function nextBeats(){for(let i=0;i<10&&await p.locator('[data-action=next-beat]').count();i++)await p.locator('[data-action=next-beat]').click();}
 async function shot(name){await p.screenshot({path:fileURLToPath(new URL(name+'.png',out))});}
 async function start(){
- if(context)await context.close();context=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'});p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(origin);await p.locator('#stage[data-phase=n1_context]').waitFor();
+ if(context)await context.close();context=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'});p=await context.newPage();await p.addInitScript(saved=>{if(localStorage.getItem('iyagi-internal-prince-preview-v1')===null)localStorage.setItem('iyagi-internal-prince-preview-v1',JSON.stringify(saved));},{version:1,revision:0,activeId:'legacy',attempts:[previewEntry(createPrincePrototype())]});p.on('pageerror',e=>errors.push(e.message));await p.goto(origin);await p.locator('#stage[data-phase=n1_context]').waitFor();
 }
 try{
  const allPaths=paths();assert.equal(allPaths.length,20);
@@ -44,12 +46,12 @@ try{
  }
  await p.setViewportSize({width:1024,height:768});
  await p.locator('[data-action=contents]').click();assert.equal(await p.locator('.contents button').count(),13);await p.locator('[data-action=page-12]').click();
- await p.locator('[data-action=reflection]').click();await p.locator('.evidence input').check();
+ await p.locator('[data-action=reflection]').click();await p.locator('.evidence input[type=checkbox]').check();
  const revisedReflection='금빛이 사라진 뒤에도 나는 왕자를 다르게 보았다. 제비가 들려준 이야기가 마음에 남는다.';
  await p.locator('#reflection-draft').fill(revisedReflection);await p.keyboard.press('Escape');
  await p.locator('[data-action=reflection]').click();
  assert.equal(await p.locator('#reflection-draft').inputValue(),revisedReflection,'reopening without reload restores the newest reflection');
- assert(await p.locator('.evidence input').isChecked(),'reopening restores the selected evidence');
+ assert(await p.locator('.evidence input[type=checkbox]').isChecked(),'reopening restores the selected evidence');
  const finalQuestion=await p.locator('dialog:modal .writing-question').textContent();
  await p.locator('[data-action=writing-previous]').click();
  assert.equal(await p.locator('#reflection-draft').inputValue(),revisedReflection);
@@ -57,11 +59,11 @@ try{
  await p.locator('[data-action=writing-next]').click();
  assert.equal(await p.locator('dialog:modal .writing-question').textContent(),finalQuestion);
  assert.equal(await p.locator('#reflection-draft').inputValue(),revisedReflection);
- assert(await p.locator('.evidence input').isChecked(),'source paging preserves the selected evidence');
+ assert(await p.locator('.evidence input[type=checkbox]').isChecked(),'source paging preserves the selected evidence');
 
  await p.keyboard.press('Escape');await p.reload();
  assert.equal(await p.locator('#stage > .reading-layout .source h2').textContent(),'다른 기준의 귀중함');
- await p.locator('[data-action=reflection]').click();assert.equal(await p.locator('#reflection-draft').inputValue(),revisedReflection);assert(await p.locator('.evidence input').isChecked());
+ await p.locator('[data-action=reflection]').click();assert.equal(await p.locator('#reflection-draft').inputValue(),revisedReflection);assert(await p.locator('.evidence input[type=checkbox]').isChecked());
  await p.locator('[data-action=finish]').click();const old=await p.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-internal-prince-preview-v1')).attempts[0]);
  await p.locator('[data-action=retry-night]').click();assert.equal(await p.locator('#stage').getAttribute('data-phase'),'n2_context');
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-internal-prince-preview-v1')).attempts[0]),old);
@@ -72,7 +74,7 @@ try{
  await p.locator('[data-action=request]').click();assert.equal(await p.locator('#stage').getAttribute('data-phase'),'n1_context');assert(await p.locator('[data-action=request]').isDisabled());
  await p.evaluate(()=>{Storage.prototype.setItem=window.originalSetItem;});await p.locator('[data-action=retry-save]').click();assert.equal(await p.locator('#stage').getAttribute('data-phase'),'acceptance');
  // Another tab's save must not be overwritten.
- const second=await context.newPage();await second.goto(origin);await second.locator('#stage[data-phase=acceptance]').waitFor();
+ await nextBeats();const second=await context.newPage();await second.goto(origin);await second.locator('#stage[data-phase=acceptance]').waitFor();
  await nextBeats();await p.locator('[data-action=continue]').click();assert.equal(await p.locator('#stage').getAttribute('data-phase'),'delivery_pending');await second.locator('[data-action=continue]').click();assert.match(await second.locator('#save-status').textContent(),/다른 탭/);
  checks.push({saveFailureNoAdvance:true,recovery:true,staleTabBlocked:true});
  // Continue editing while storage is full: recovery must keep the newest text, including deletion.
@@ -98,7 +100,7 @@ try{
  assert(await p.locator('dialog:modal [data-action=retry-save]').isEnabled(),'recovery must be operable within the modal');
  assert(await p.locator('dialog:modal form[method=dialog] button').isEnabled(),'touch users can still close the dialog');
  await p.evaluate(()=>{Storage.prototype.setItem=window.originalSetItem;});await p.locator('dialog:modal [data-action=retry-save]').click();
- await p.locator('[data-action=reflection]').click();assert.equal(await p.locator('#reflection-draft').inputValue(),'제비의 말에서 망설임을 느꼈다. 다시 쓴 마지막 생각.');
+ assert.equal(await p.locator('dialog:modal #reflection-draft').inputValue(),'제비의 말에서 망설임을 느꼈다. 다시 쓴 마지막 생각.');
  checks.push({modalSaveRecoveryReachable:true,latestReflectionPreserved:true});
- assert.deepEqual(errors,[]);console.log('Prince preview: 20 ending paths, four viewports, authored text/reload, blindness, reading/writing, retry isolation and storage failure/conflict passed.');
+ assert.deepEqual(errors,[]);console.log('Prince archived v3 preview: 20 ending paths, four viewports, authored text/reload, blindness, reading/writing, retry isolation and storage failure/conflict passed.');
 }finally{await writeFile(new URL('prince-preview-results.json',out),JSON.stringify({checks,errors},null,2));await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

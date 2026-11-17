@@ -15,7 +15,8 @@ const files = new Map([
 ]);
 export function createPreviewServer() {
  return http.createServer(async (req,res)=>{
-  const file=files.get(new URL(req.url,'http://localhost').pathname);
+  const pathname=new URL(req.url,'http://localhost').pathname;
+  const file=files.get(pathname) || (/^\/dist\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(js|json|css|ttf|woff2|svg)$/.test(pathname)?['web'+pathname,pathname.endsWith('.js')?'text/javascript; charset=utf-8':pathname.endsWith('.json')?'application/json; charset=utf-8':pathname.endsWith('.css')?'text/css; charset=utf-8':'application/octet-stream']:null);
   if(!file || !['GET','HEAD'].includes(req.method)){res.writeHead(404);res.end();return;}
   try {const data=await readFile(new URL(file[0],root));res.writeHead(200,{'Content-Type':file[1],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}
   catch {res.writeHead(500);res.end('Internal preview file unavailable');}

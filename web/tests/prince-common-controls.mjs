@@ -18,7 +18,7 @@ try{
  p=await context.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>result.errors.push(e.message));
  await p.goto(origin+'/index.html#solo');await p.getByRole('button',{name:'설정',exact:true}).click();await p.locator('[data-setting-page=sound]').click();await p.locator('#music-volume').fill('67');
  await p.goto(origin+'/prince-three-nights/index.html');await enterPrinceScene(p);await p.locator('#stage[data-phase=n1_context]').waitFor();
- await p.getByRole('button',{name:'설정',exact:true}).click();assert.equal(await p.locator('#music-volume').inputValue(),'67');
+ await p.getByRole('button',{name:'설정',exact:true}).click();await p.locator('[data-setting-page=sound]').click();assert.equal(await p.locator('#music-volume').inputValue(),'67');
  await p.locator('#music-toggle').click();await p.waitForFunction(()=>{const a=document.querySelector('#background-music');return a&&!a.paused&&a.currentTime>.2;});
  assert.match(await p.locator('#background-music').getAttribute('src'),/\/assets\/music\/prince-gymnopedie.mp3$/);assert.match(await p.locator('#music-credit').textContent(),/CC BY 4.0/);
  await p.locator('#music-volume').fill('42');assert.equal(await p.evaluate(()=>localStorage.getItem('iyagi-music-volume')),'42');

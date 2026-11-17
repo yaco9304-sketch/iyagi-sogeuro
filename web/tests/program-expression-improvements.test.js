@@ -106,7 +106,7 @@ test('E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발�
   assert.match(reflectionJs, /내 말과 비교하기/);
   assert.doesNotMatch(reflectionJs, /내 말과 견주기/);
 
-  const princeSource = await readFile(new URL('../experiments/prince-preview.js', import.meta.url), 'utf8');
+  const princeSource = await readFile(new URL('../src/prince/Prince.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(princeSource, /원작·생략·생성 이력/);
   assert.match(princeSource, /원작과 출처/);
   assert.match(princeSource, /제작·이미지 참고\(교사용\)/);
