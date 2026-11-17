@@ -1,9 +1,10 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkBranchBasis } from '../../tools/check_branch_basis.mjs';
 import { gildongBranchBasis } from '../dist/gildong-branch-basis-data.js';
-import { branchBasisFor, branchBasisMarkup } from '../dist/branch-basis.js';
+import { branchBasisFor } from '../dist/branch-basis.js';
 import { gildongConversationV3, gildongLinkedScenesV1, gildongLinkedScenesV2, characterWorkFor } from '../dist/character-experience-data.js';
 import { characterScript, replayCharacterAttempt } from '../dist/character-script.js';
 import { createCharacterAttempt, speakAsCharacter } from '../dist/character-experience-engine.js';
@@ -26,7 +27,7 @@ test('an earlier choice selects its own conditional warrant; unrelated and unwit
   assert.equal(specific.entries[1].id, 'answer/g-hear/g-hard');
   const ordinary = branchBasisFor(work, run(['g-name', 'g-hear', 'g-quiet']));
   assert.equal(ordinary.entries[1].id, 'answer/g-hear/default');
-  const markup = branchBasisMarkup(work, run(['g-hard', 'g-hear', 'g-quiet']));
+  const ui=new CharacterExperience();ui.configure(work);ui.attempt=run(['g-hard','g-hear','g-quiet']);const markup=renderLegacy(ui,'sources');
   assert(!markup.includes('data-branch-basis-id="mother/'));
   assert.match(markup, /문학 검수 전/);
 });
@@ -37,8 +38,8 @@ test('typed speech keeps the selected meaning and source mapping after serializi
   assert(restored);
   assert.equal(branchBasisFor(work, restored).entries[1].id, 'answer/g-why/g-chance');
   const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt;
-  assert.match(ui.sources(), /data-branch-basis/);
-  assert(!ui.sources().includes('<b>내 생각</b>'));
+  assert.match(renderLegacy(ui, 'sources'), /data-branch-basis/);
+  assert(!renderLegacy(ui, 'sources').includes('<b>내 생각</b>'));
 });
 
 test('missing conditional evidence, source changes and manuscript drift fail the production check', async () => {
@@ -59,8 +60,8 @@ test('the sidecar does not rewrite solo or classroom editions, nor attach Gildon
   assert.equal(characterScript(work), baseline.solo);
   assert.deepEqual(Object.fromEntries(Object.entries(dialogueDefinitions).filter(([, d]) => !d.roleLearning).map(([id, definition]) => [id, definition.digest])), baseline.classroom);
   const other = characterWorkFor('honggildong-v3', 'father');
-  assert.equal(branchBasisMarkup(other, createCharacterAttempt(other)), '');
-  assert.equal(branchBasisMarkup({ ...work, version: 'earlier-edition' }, createCharacterAttempt(work)), '');
+  assert.equal(branchBasisFor(other, createCharacterAttempt(other)), null);
+  assert.equal(branchBasisFor({ ...work, version: 'earlier-edition' }, createCharacterAttempt(work)), null);
 });
 
 
@@ -71,7 +72,7 @@ test('both linked editions audit all105 paths and explain ending construction in
   for(const [id,entry] of Object.entries(basis.endings))assert.notEqual(entry.reason,work.endings[id].text);
   let attempt=createCharacterAttempt(work);
   for(const action of ['g-hard','gd-end-early','gd-pause'])attempt=speakAsCharacter(work,attempt,action);
-  assert.match(branchBasisMarkup(work,attempt),/떠날 뜻을 듣지 못한 어머니/);
+  const ui=new CharacterExperience();ui.configure(work);ui.attempt=attempt;assert.match(renderLegacy(ui,'sources'),/떠날 뜻을 듣지 못한 어머니/);
   const broken=structuredClone(basis);delete broken.endings['left-unsaid'].snapshot;
   await assert.rejects(checkBranchBasis(work,broken),/마무리 변경/);
  }

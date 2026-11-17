@@ -1,3 +1,4 @@
+import { renderLegacy, legacyStore } from './render-legacy-scene.mjs';
 import {createClassDialogueStore} from '../src/services/class-dialogue-store.ts';
 import {renderClassDialogue} from './render-class-dialogue.mjs';
 // Phase A (2026-11-07): a delete is reported only after storage no longer holds the record,
@@ -37,7 +38,7 @@ function finishedGildong(storage) {
   experience.configure('honggildong-v3'); experience.enter();
   experience.attempt = say(characterWorkFor('honggildong-v3'), experience.attempt, ['g-name', 'g-why', 'g-quiet']);
   experience.page = 'finish'; experience.responses = { x: '나만 아는 생각' }; experience.persist();
-  experience.recordAction('finish-activity', noop, fakeContainer);
+  legacyStore(experience).finish();
   return { store, experience };
 }
 
@@ -63,18 +64,18 @@ test('R1 store: a failed delete keeps the record in memory and storage and never
 
 test('R1 done screen (character): failure shows what is left, retry and export; success only after storage', () => {
   const storage = new FaultyStorage(), { experience } = finishedGildong(storage), id = experience.attempt.id;
-  experience.recordAction('delete-ask', noop, fakeContainer);
+  legacyStore(experience).askDelete();
   storage.failKeys.add(experienceStorageKey);
-  experience.recordAction('delete-confirm', noop, fakeContainer);
-  let html = experience.view();
+  legacyStore(experience).delete();
+  let html = renderLegacy(experience);
   assert.doesNotMatch(html, /data-record-deleted/); assert.doesNotMatch(html, /이 기기에서 지웠어요/);
   assert.match(html, /data-record-delete-failed/); assert.match(html, /기록은 아직 이 기기에 남아 있어요/);
   assert.match(html, /다시 지우기/); assert.match(html, /data-record-action="download-text"/);
   assert.deepEqual(ids(storage), [id], 'reload would show it again, so it is shown');
   assert.match(new CharacterExperience(new ExperienceRecords(storage)).store.get(id).responses.x, /나만 아는 생각/);
   storage.failKeys.clear();
-  experience.recordAction('delete-confirm', noop, fakeContainer);
-  html = experience.view();
+  legacyStore(experience).delete();
+  html = renderLegacy(experience);
   assert.match(html, /data-record-deleted/); assert.doesNotMatch(html, /data-record-delete-failed/);
   assert.equal(new ExperienceRecords(storage).get(id), null);
 });
@@ -85,13 +86,13 @@ test('R1 done screen (tokki): the same failure and retry', () => {
   let attempt = enterCourt(applyAction(createExperience(), 'protest'));
   for (const id of ['claim', 'clarify', 'search']) attempt = applyAction(attempt, id, attempt.state.revision);
   tokki.attempt = attempt; tokki.page = 'finish'; tokki.topic = 'claim'; tokki.responses = { claim: '장담이 떨렸다' }; tokki.persist();
-  tokki.recordAction('finish-activity', noop, fakeContainer); tokki.recordAction('delete-ask', noop, fakeContainer);
+  legacyStore(tokki).finish(); legacyStore(tokki).askDelete();
   storage.failKeys.add(experienceStorageKey);
-  tokki.recordAction('delete-confirm', noop, fakeContainer);
-  assert.doesNotMatch(tokki.view(), /data-record-deleted/); assert.match(tokki.view(), /data-record-delete-failed/);
+  legacyStore(tokki).delete();
+  assert.doesNotMatch(renderLegacy(tokki), /data-record-deleted/); assert.match(renderLegacy(tokki), /data-record-delete-failed/);
   assert.deepEqual(ids(storage), [attempt.id]);
-  storage.failKeys.clear(); tokki.recordAction('delete-confirm', noop, fakeContainer);
-  assert.match(tokki.view(), /data-record-deleted/); assert.deepEqual(ids(storage), []);
+  storage.failKeys.clear(); legacyStore(tokki).delete();
+  assert.match(renderLegacy(tokki), /data-record-deleted/); assert.deepEqual(ids(storage), []);
 });
 
 // Classroom: a real in-memory server, one device adapter per student.

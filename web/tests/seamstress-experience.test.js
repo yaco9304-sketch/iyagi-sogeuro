@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,7 +34,7 @@ test('the mother speaks twice in nine first-person paths; the first request affe
     assert(attempt.state.history.every(h => h.origin.kind === 'new' && h.origin.note.includes('원작')));
     assert(!/나았다|완치|좋은 선택|정답/.test(characterResult(work, attempt).text));
     const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt; ui.page = 'finish';
-    const markup = ui.view();
+    const markup = renderLegacy(ui);
     assert(markup.includes(attempt.state.history[1].response));
     assert(markup.includes('잠들어 있어요') && markup.includes('현대어 옮김'));
     assert(!markup.includes('undefined'));

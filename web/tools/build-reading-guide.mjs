@@ -1,7 +1,11 @@
 import {writeFile} from 'node:fs/promises';
-import {workReadingRoutes,readingRoute,lessonBudgets} from '../dist/work-reading-route.js';
+import {workReadingRoutes,lessonBudgets} from '../dist/work-reading-route.js';
 const titles=['이야기와 인물 만나기','인물로 판단하기','친구의 판단과 비교하기','작품의 말로 다시 설명하기'];
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function readingRoute(id) {
+  const work=workReadingRoutes[id];if(!work)return '';
+  return `<details class="work-reading-route"><summary>책으로 더 읽고 싶다면</summary><p>이 앱에서는 전체 줄거리와 고른 대목을 읽어요. 작품 전문을 모두 싣지는 않았어요.</p><p>${escape(work.next)}</p><p>학교나 도서관에서 <strong>${escape(work.book)}</strong>을 찾아보세요. ${escape(work.bookNote)}</p><details><summary>앱이 참고한 원문 자료</summary><p>${escape(work.sourceNote)}</p><a href="${escape(work.url)}" target="_blank" rel="noopener noreferrer">${escape(work.sourceLabel)} 보기 · 새 탭</a><p>인터넷 연결이 필요해요. 자료를 열었다고 독서를 마친 것으로 기록하지 않아요.</p></details></details>`;
+}
 const content=`<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>작품별 읽기와 4차시 운영 · 이야기 속으로</title><style>
 body{margin:0;background:#fffdf7;color:#24352f;font:1.1rem/1.8 system-ui,sans-serif}main{max-width:52rem;margin:auto;padding:clamp(16px,4vw,40px)}h1{font-size:1.8rem}h2{font-size:1.5rem}h3{font-size:1.2rem}section{scroll-margin-top:24px}main>section{border-top:1px solid #8a9388;margin-top:3rem;padding-top:1rem}a{color:#743d27}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:8px 24px}nav a,summary{min-height:48px;align-content:center}p,li{overflow-wrap:anywhere}summary{cursor:pointer}.budget{font-size:1rem;color:#46544d}details{margin-block:1rem}li{margin-bottom:.5rem}@media print{nav{display:none}main{max-width:none;padding:0}h2,h3{break-after:avoid}details{display:block}}

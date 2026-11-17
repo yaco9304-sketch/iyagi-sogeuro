@@ -1,3 +1,5 @@
+import {stageFor} from '../dist/tokki-stage.js';
+import { renderLegacy, legacyStore } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createExperience, enterCourt, availableActions, applyAction, outcome, retryExperience, comparisonFor, observe, turnPrompt, legacyVersion, currentVersion } from '../dist/tokki-experience-engine.js';
@@ -106,15 +108,15 @@ test('reflection is tied to each source passage, escaped, and never retained for
   ui.attempt = run(null, ['help', 'search']); ui.page = 'finish';
   ui.responses = { claim: '<script>PRIVATE</script>', doubt: '다른 대목의 생각' };
   ui.completed.push({ attempt: ui.attempt, responses: { shore: '<b>PAST_PRIVATE</b>' } });
-  assert(ui.view().includes('&lt;script&gt;PRIVATE'));
-  assert(!ui.view().includes('<script>PRIVATE'));
-  assert(ui.view().includes('&lt;b&gt;PAST_PRIVATE'));
+  assert(renderLegacy(ui, 'writing').includes('&lt;script&gt;PRIVATE'));
+  assert(!renderLegacy(ui).includes('<script>PRIVATE'));
+  assert(renderLegacy(ui, 'resources').includes('&lt;b&gt;PAST_PRIVATE'));
   ui.topic = 'doubt';
-  assert(ui.view().includes('다른 대목의 생각'));
-  assert(!ui.view().includes('&lt;script&gt;PRIVATE'));
+  assert(renderLegacy(ui, 'writing').includes('다른 대목의 생각'));
+  assert(!renderLegacy(ui).includes('&lt;script&gt;PRIVATE'));
   ui.reset();
   assert.deepEqual(ui.responses, {}); assert.deepEqual(ui.completed, []);
-  assert(!ui.view().includes('PRIVATE'));
+  assert(!renderLegacy(ui).includes('PRIVATE'));
 });
 
 test('a rabbit can sustain its claim after being challenged without a moral verdict', () => {
@@ -154,17 +156,17 @@ test('each source moment matches the actual corresponding conversation, never a 
 
 test('comparison is visible beside its source and summary never masquerades as a quotation', () => {
   const ui = new TokkiExperience(); ui.attempt = run(null, ['help', 'search']); ui.page = 'finish';
-  assert(ui.view().includes('<section class="palace-comparison"'));
-  assert(!ui.view().includes('<details class="palace-comparison"'));
+  assert(renderLegacy(ui).includes('<section class="palace-comparison"'));
+  assert(!renderLegacy(ui).includes('<details class="palace-comparison"'));
   ui.topic = 'shore';
-  assert(ui.view().includes('요술인 줄 몰랐더냐'));
-  assert(ui.view().includes('data-original-kind="omission"'));
-  assert(ui.view().includes('palace-source-text'));
+  assert(renderLegacy(ui).includes('요술인 줄 몰랐더냐'));
+  assert(renderLegacy(ui).includes('data-original-kind="omission"'));
+  assert(renderLegacy(ui).includes('palace-source-text'));
   ui.script = tokkiScriptR1; // the first reading of the shore is still a summary, labelled as one
-  assert(!ui.view().includes('<blockquote>'));
-  assert(ui.view().includes('palace-source-summary'));
-  assert(ui.view().includes('원작 요약'));
-  assert(!ui.view().includes('달라진 말을 읽고'));
+  assert(!renderLegacy(ui).includes('<blockquote>'));
+  assert(renderLegacy(ui).includes('palace-source-summary'));
+  assert.equal(legacyStore(ui).getSnapshot().screen.source.summary.length>0,true);
+  assert(!renderLegacy(ui).includes('달라진 말을 읽고'));
   const before = run(null, []), challenged = run('protest', ['claim']);
   assert.notEqual(observe(before), observe(challenged));
   assert(observe(challenged).includes('번갈아'));
@@ -192,9 +194,9 @@ test('authored words and declared meaning stay separate through reactions, compa
   assert.equal(retry.state.history[0].speech, words);
   assert.equal(retry.state.history[0].place, 'foyer');
   const ui = new TokkiExperience(); ui.attempt = a; ui.page = 'finish';
-  assert(ui.view().includes(words));
+  assert(renderLegacy(ui, 'resources').includes(words));
   ui.completed.push({ attempt: a, responses: {}, marked: null }); ui.attempt = retry;
-  assert(ui.view().includes(claim));
+  assert(renderLegacy(ui, 'resources').includes(claim));
 });
 
 test('authored input rejects empty, non-string, excessive and stale submissions without fallback', () => {
@@ -211,29 +213,29 @@ test('student HTML is text in editor, history, comparison and earlier attempts',
   const ui = new TokkiExperience();
   ui.attempt = enterCourt(createExperience());
   ui.selected = 'claim'; ui.editing = true; ui.page = 'play'; ui.drafts[ui.draftKey()] = payload;
-  assert(ui.view().includes('&lt;/textarea&gt;&lt;img'));
-  assert(!ui.view().includes('<img src=x'));
+  assert(renderLegacy(ui, 'actions').includes('&lt;/textarea&gt;&lt;img'));
+  assert(!renderLegacy(ui, ui.editing ? 'actions' : 'view').includes('<img src=x'));
   ui.attempt = applyAction(ui.attempt, 'claim', ui.attempt.state.revision, payload); ui.editing = false;
   ui.page = 'finish'; ui.topic = 'doubt';
-  assert(ui.view().includes('&lt;img src=x'));
-  assert(!ui.view().includes('<img src=x'));
+  assert(renderLegacy(ui).includes('&lt;img src=x'));
+  assert(!renderLegacy(ui, ui.editing ? 'actions' : 'view').includes('<img src=x'));
 });
 
 test('situations show private conversation, full court, and only actual departure agreements', () => {
   const ui = new TokkiExperience(); ui.page = 'play';
-  assert(ui.view().includes('data-stage-place="foyer"'));
+  assert(stageFor(ui.attempt, ui.page).place === 'foyer');
   ui.attempt = enterCourt(ui.attempt);
-  assert(ui.view().includes('data-stage-place="court"'));
+  assert(stageFor(ui.attempt, ui.page).place === 'court');
   ui.attempt = run(null, ['claim', 'stop']); ui.page = 'ending';
-  assert(ui.view().includes('data-stage-place="court"'));
-  assert(!ui.view().includes('data-stage-place="departure"'));
+  assert(stageFor(ui.attempt, ui.page).place === 'court');
+  assert(stageFor(ui.attempt, ui.page).place !== 'departure');
   // v5: the King refuses the other medicine, so the ending stays in the court.
   ui.attempt = run(null, ['help', 'search']);
-  assert(ui.view().includes('data-stage-place="court"'));
-  assert(!ui.view().includes('data-stage-place="departure"'));
+  assert(stageFor(ui.attempt, ui.page).place === 'court');
+  assert(stageFor(ui.attempt, ui.page).place !== 'departure');
   // A saved v4 attempt keeps its own departure ending.
   ui.attempt = run(null, ['help', 'search'], legacyVersion);
-  assert(ui.view().includes('data-stage-place="departure"'));
+  assert(stageFor(ui.attempt, ui.page).place === 'departure');
 });
 
 
@@ -281,13 +283,13 @@ test('every reachable turn offers a current prompt, and exhausted foyer choices 
 test('shared-intent reflection belongs to the displayed reply and keeps the original expression open to interpretation', () => {
   const ui = new TokkiExperience(); ui.page = 'finish'; ui.topic = 'claim';
   ui.attempt = run(null, ['claim','persist','escort']);
-  assert.match(ui.view(), /같은 뜻을 고른 내 마음/);
-  assert.match(ui.view(), /토끼가 처한 상황/);
-  assert.match(ui.view(), /다르게 느껴도 괜찮아/);
-  ui.topic = 'doubt'; assert(!ui.view().includes('같은 뜻을 고른 내 마음'));
+  assert.match(renderLegacy(ui, 'resources'), /같은 뜻을 고른 내 마음/);
+  assert.match(renderLegacy(ui, 'resources'), /토끼가 처한 상황/);
+  assert.match(renderLegacy(ui, 'resources'), /다르게 느껴도 괜찮아/);
+  ui.topic = 'doubt'; assert(!renderLegacy(ui, 'resources').includes('같은 뜻을 고른 내 마음'));
   ui.topic = 'claim';ui.attempt = run(null,['claim','help','search']);
-  assert(!ui.view().includes('같은 뜻을 고른 내 마음'));
+  assert(!renderLegacy(ui, 'resources').includes('같은 뜻을 고른 내 마음'));
   ui.attempt = applyAction(enterCourt(createExperience()),'claim',1,'내가 쓴 다른 말');
-  assert.match(ui.view(), /같은 뜻을 고른 내 마음/);
-  assert(!ui.view().includes('같은 말을 고른'));
+  assert.match(renderLegacy(ui, 'resources'), /같은 뜻을 고른 내 마음/);
+  assert(!renderLegacy(ui).includes('같은 말을 고른'));
 });

@@ -1,3 +1,5 @@
+import {tokkiScriptR1} from '../dist/tokki-experience.js';
+import { renderTurn, renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -31,8 +33,8 @@ test('all 75 refined character routes compare an actual first exchange with a so
  for(const w of characterWorks.slice(1))for(const a of paths(w)){
   count++;const m=characterMoment(w,a,w.readings[0].passage);assert(m);assert.equal(m,a.state.history[0]);
   const ui=new CharacterExperience();ui.configure(w);ui.attempt=a;ui.page='finish';ui.sourcePage=ui.comparePage();
-  assert(ui.comparison().includes(m.response));assert(!ui.comparison().includes('이 대목의 사건을 겪지 않았어요'));
-  for(const h of a.state.history){assert(['modern','adapted','new'].includes(h.origin.kind));if(h.origin.kind!=='new')assert(h.origin.location);assert(ui.reaction(h).includes(h.origin.note));}
+  assert(renderLegacy(ui, 'comparison').includes(m.response));assert(!renderLegacy(ui, 'comparison').includes('이 대목의 사건을 겪지 않았어요'));
+  for(const h of a.state.history){assert(['modern','adapted','new'].includes(h.origin.kind));if(h.origin.kind!=='new')assert(h.origin.location);assert(renderTurn(ui,h).includes(h.origin.note));}
   assert.equal(ui.passage().pages.length,3);assert(ui.passage().readingLabel.includes('현대어'));
  }assert.equal(count,75);
 });
@@ -41,9 +43,9 @@ test('rabbit compares the real respondent, keeps all three source topics and dis
  for(const a of rabbit())for(const h of a.state.history)assert(h.origin?.note);
  let a=applyAction(createExperience(),'protest');a=applyAction(enterCourt(a),'claim');
  const own=comparisonFor(a,'doubt');assert.equal(own.speaker,'turtle');assert.equal(own.origin.kind,'new');
- const ui=new TokkiExperience();ui.attempt=a;ui.topic='doubt';assert(ui.comparison().includes('자라의 대답'));
+ const ui=new TokkiExperience();ui.attempt=a;ui.topic='doubt';assert(renderLegacy(ui, 'comparison').includes('자라</span>'));
  assert.equal(originalPages.length,3);assert.equal(originalPages[1].blocks.length,2);assert.equal(originalPages[2].passage,null);
- assert.match(ui.sourceText(originalPages[1]),/분명합니다/);assert.match(ui.sourceText(originalPages[1]),/증거가 있느냐/);assert.match(ui.sourceText(originalPages[2]),/palace-source-summary/);
+ ui.script=tokkiScriptR1; assert.match((ui.page='original',ui.originalIndex=1,renderLegacy(ui, 'source')),/분명합니다/);assert.match((ui.page='original',ui.originalIndex=1,renderLegacy(ui, 'source')),/증거가 있느냐/);assert.match((ui.page='original',ui.originalIndex=2,renderLegacy(ui, 'source')),/palace-source-summary/);
  const ordinary=applyAction(enterCourt(createExperience()),'claim');assert.equal(ordinary.state.last.origin.kind,'adapted');
  const divergent=applyAction(applyAction(enterCourt(createExperience()),'help'),'claim');assert.equal(divergent.state.last.origin.kind,'new');
 });

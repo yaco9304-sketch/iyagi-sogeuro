@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TokkiExperience,tokkiScriptR1} from '../dist/tokki-experience.js';
@@ -21,7 +22,7 @@ test('rabbit accepts shore narration and plea within one topic, rejects omission
  const {ui}=rabbit();ui.topic='shore';assert(ui.markSourceLine({page:2,block:0}));assert(ui.markSourceLine({page:3,block:0}));
  for(const mark of [{page:3,block:2},{page:1,block:0},{page:-1,block:0},{page:3,block:99},{turn:0,part:'said'}])assert.equal(ui.markSourceLine(mark),false);
  ui.reflectionPage=2;const saved=ui.record('active');const copy=new TokkiExperience({chain:()=>[saved]});copy.restore(saved);assert.equal(copy.sourcePage,2);
- assert.match(copy.view(),/두 동강/);assert.match(copy.view(),/data-source-block="0"/);
+ assert.match(renderLegacy(copy),/두 동강/);assert.match(renderLegacy(copy),/data-source-block="0"/);
 });
 test('old rabbit summaries never become markable original quotations; old virtual marks survive',()=>{
  const {ui}=rabbit();ui.script=tokkiScriptR1;

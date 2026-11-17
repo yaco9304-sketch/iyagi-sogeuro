@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 // The r2 wording and court v3 served before two lines were corrected: what was saved or opened on them stays on them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -133,11 +134,11 @@ test('the excerpt note is rendered text only: the prince manuscripts are unchang
   const v2 = characterWorkFor('happy-prince-v1'); assert.equal(characterScript(v2), 'prince-conversation-v2#aec51b80');
   const note = 'data-source-note="excerpt"';
   const ui = new CharacterExperience(); ui.configure(princeConversationV3); ui.originalIndex = 2; ui.topic = 2; ui.sourcePage = 1;
-  const rendered = ui.sourceText(ui.passage(2));
+  const rendered = renderLegacy(ui, 'source');
   assert.equal(rendered.split(note).length, 2); assert(rendered.includes('안내 · 중간의 일부 내용은 생략했어요.'));
   assert(rendered.indexOf(note) > rendered.lastIndexOf('data-original-kind'), 'it follows the excerpt');
   assert(!JSON.stringify(princeConversationV3.readings).includes('중간의 일부 내용'));
-  for (let i = 0; i < 2; i++) assert(!ui.sourceText({ ...ui.passage(i), pages: ui.passage(i).pages }).includes(note), 'other readings carry no note');
+  for (let i = 0; i < 2; i++) { ui.topic=i; assert(!renderLegacy(ui, 'source').includes(note), 'other readings carry no note'); }
   const old = new CharacterExperience(); old.configure(v2);
-  old.work.readings.forEach((_, i) => { old.sourcePage = 0; assert(!old.sourceText(old.passage(i)).includes(note), 'the v2 reading is displayed as it was'); });
+  old.work.readings.forEach((_, i) => { old.topic=i; old.sourcePage = 0; assert(!renderLegacy(old, 'source').includes(note), 'the v2 reading is displayed as it was'); });
 });

@@ -1,9 +1,10 @@
+import { renderLegacy,renderRetryPair } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { characterWorkFor } from '../dist/character-experience-data.js';
 import { createCharacterAttempt, speakAsCharacter, retryCharacter } from '../dist/character-experience-engine.js';
 import { createExperience, enterCourt, applyAction, retryExperience } from '../dist/tokki-experience-engine.js';
-import { characterRetrySituation, rabbitRetrySituation, retryContextMarkup, retryNextMarkup } from '../dist/retry-situation.js';
+import { characterRetrySituation, rabbitRetrySituation } from '../dist/retry-situation.js';
 import { CharacterExperience } from '../dist/character-experience.js';
 
 const walk = (work, actions) => actions.reduce((a,id) => speakAsCharacter(work,a,id),createCharacterAttempt(work));
@@ -25,10 +26,10 @@ for (const [episode,role,actions,index,changed] of cases) test(`${role}: compare
   assert.equal(comparison.context,work.nodes[parent.state.history[index].node].observation);
   assert.notDeepEqual(comparison.left,comparison.right);
   assert.equal(JSON.stringify(parent),saved);
-  const ui=new CharacterExperience();ui.configure(work);ui.attempt=retry;ui.completed=[{attempt:parent}];
-  assert.match(ui.pair(),/바꾸기 직전 · 같은 상황/);
-  assert.match(ui.pair(),/이후의 선택으로 생긴 일은 이 비교에 넣지 않았어요/);
-  assert(ui.pair().includes(comparison.right.text));
+  const ui=new CharacterExperience();ui.configure(work);ui.attempt=retry;ui.completed=[{attempt:parent,responses:{}}];
+  assert.match(renderLegacy(ui, 'compare'),/바꾸기 직전 · 같은 상황/);
+  assert.match(renderLegacy(ui, 'compare'),/이후의 선택으로 생긴 일은 이 비교에 넣지 않았어요/);
+  assert(renderLegacy(ui, 'compare').includes(comparison.right.text));
 });
 
 test('taking an eye is not undone by withholding delivery; the comparison starts with one eye and the carried gem',()=>{
@@ -75,7 +76,7 @@ test('unrelated checkpoints and changed prefixes do not claim the same starting 
 });
 
 test('comparison context and choices escape student input and reveal secondary detail only on request',()=>{
-  const html=retryContextMarkup({context:'<img src=x>',prior:'<script>alert(1)</script>'})+retryNextMarkup({text:'<svg>',choices:['<b>私の言葉</b>']});
+  const html=renderRetryPair({kind:'wording',context:'<img src=x>',prior:'<script>alert(1)</script>',left:{text:'<svg>',choices:['<b>私の言葉</b>']},right:null,before:null,after:null,sameScene:false,sameChoices:false});
   assert(!html.includes('<img'));assert(!html.includes('<script>'));assert(!html.includes('<svg>'));assert(!html.includes('<b>'));
   assert.match(html,/&lt;script&gt;/);assert(!html.includes('<details open'));
 });

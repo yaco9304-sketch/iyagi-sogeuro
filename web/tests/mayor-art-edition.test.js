@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
@@ -43,7 +44,7 @@ test('a v1 solo record stays readable as written; a new solo start shows the new
   assert(!characterRecordRestorable(saved), 'a v1 record is read-only now');
   assert(recordText(saved).includes('내가 쓴 시장의 말')); assert(recordText(saved).includes('알아봐야지요! 꼭 알아봐야지요!'));
   const now = new CharacterExperience(store); now.configure('happy-prince-v1', 'prince-mayor'); now.page = 'opening';
-  assert(now.view().includes('mayor-square-winter-pov-v2.webp')); assert(!now.view().includes('prince-city-pov-v1.webp'));
+  assert(renderLegacy(now).includes('mayor-square-winter-pov-v2.webp')); assert(!renderLegacy(now).includes('prince-city-pov-v1.webp'));
   now.attempt = speakAsCharacter(mayorGroundedWorkV2, now.attempt, 'mg-meet'); now.page = 'finish'; now.persist();
   assert(characterRecordRestorable(new ExperienceRecords(storage).get(now.attempt.id)));
 });

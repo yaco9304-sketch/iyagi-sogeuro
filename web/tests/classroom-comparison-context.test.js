@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import {renderClassDialogue} from './render-class-dialogue.mjs';
 // D1/D2 (2026-11-07): a class comparison that opens on a later page of a passage the student has not read
 // through shows that passage's context once and offers "처음부터 읽기"; after reading it through, the old
@@ -44,9 +45,9 @@ test('class comparisons that open mid-passage show the context once and name a f
 test('the original reading itself keeps the context on its first page only', () => {
   for (const d of midPage) {
     const ui = new CharacterExperience(null); ui.configure(d.work);
-    const p = ui.passage(0);
-    ui.sourcePage = 0; assert(ui.sourceText(p).includes(p.context));
-    ui.sourcePage = 1; assert(!ui.sourceText(p).includes(p.context), `${d.role}: no context on page 2 of the reading`);
+    const p = ui.passage(0); ui.page='original';
+    ui.sourcePage = 0; assert(renderLegacy(ui, 'source').includes(p.context));
+    ui.sourcePage = 1; assert(!renderLegacy(ui, 'source').includes(p.context), `${d.role}: no context on page 2 of the reading`);
   }
 });
 

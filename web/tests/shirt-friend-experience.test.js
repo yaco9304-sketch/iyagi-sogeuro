@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -38,7 +39,7 @@ test('the same twenty-role catalogue offers a composite friend with two real spe
     assert(attempt.state.history.every(step => step.origin.kind === 'new'));
     assert.equal(characterMoment(work, attempt, reading.passage), attempt.state.history[1]);
     const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt;
-    assert(ui.comparison().includes(attempt.state.last.text));
+    assert(renderLegacy(ui, 'comparison').includes(attempt.state.last.text));
     assert(!/잘했|정답|좋은 선택|가난이 해결/.test(characterResult(work, attempt).text));
   }
 });

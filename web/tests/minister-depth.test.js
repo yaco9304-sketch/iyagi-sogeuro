@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -79,5 +80,5 @@ test('new original reading separates the later scene, exposes inner speech only 
   const ui = new CharacterExperience(); ui.configure(work);
   assert.equal(ui.work, work);
   ui.attempt = follow(['e-detail', 'e-check', 'e-report-seen', 'e-stand']); ui.page = 'original'; ui.sourcePage = 3;
-  assert.match(ui.view(), /중간 생략/); assert.match(ui.view(), /임금의 속생각/);
+  assert.match(renderLegacy(ui), /중간 생략/); assert.match(renderLegacy(ui), /임금의 속생각/);
 });

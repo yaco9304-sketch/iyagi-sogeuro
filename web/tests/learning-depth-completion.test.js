@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -44,7 +45,7 @@ test('one chosen exchange returns to reading without inventing the remainder, in
   assert.equal(ui.attempt.state.history.length, 1); assert.equal(ui.attempt.retryFrom, 0);
   assert.equal(replayCharacterAttempt(work, ui.attempt).retryFrom, 0);
   assert.equal(retryComparisonFor(ui.attempt, original).kind, 'unchanged');
-  assert(!ui.view().includes('name="character-action"'));
+  assert(!renderLegacy(ui).includes('name="character-action"'));
   assert.match(ui.snapshot().ending, /그 뒤 사건까지 겪은 것은 아니에요/);
 });
 test('new teacher classes accept only canonical marked lines; other students never receive them; edits preserve earlier submission', () => {

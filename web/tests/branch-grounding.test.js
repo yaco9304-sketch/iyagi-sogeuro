@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -78,7 +79,7 @@ test('every choice combination hears the same reply as before except the reviewe
       }
     }
     const ui = new CharacterExperience(); ui.configure(c.now); ui.attempt = route(c.now, c.first, c.second);
-    assert(ui.comparison().includes(c.text));
+    assert(renderLegacy(ui, 'comparison').includes(c.text));
   }
 });
 

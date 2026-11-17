@@ -1,11 +1,11 @@
+import {renderFirstReading} from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { soloRoleBriefing } from '../dist/solo-role-briefing.js';
 import { rolePaths } from '../dist/role-paths.js';
 import { roleActivityInfo } from '../dist/role-activity-info.js';
 import { getEpisode } from '../dist/episode-registry.js';
-import { roleBriefingMarkup } from '../dist/solo-role-briefing.js';
-import { firstReadingFor, newFirstReading, firstReadingView } from '../dist/first-reading.js';
+import { firstReadingFor, newFirstReading } from '../dist/first-reading.js';
 
 test('the teacher enters before learning Changnam’s hidden situation', () => {
   const text = soloRoleBriefing('everlasting-shirt-v1', 'shirt-teacher').lines.join(' ');
@@ -57,7 +57,7 @@ test('reading ahead does not erase the distinction between reader and character 
     const config = firstReadingFor(work, role);
     if (!config) continue; // The statue uses its own production reading screen.
     const state = newFirstReading(config); state.position = config.pages.length;
-    const view = firstReadingView(config, state);
+    const view = renderFirstReading(config, state);
     assert.match(view, /first-reading-role-boundary/);
     assert(view.includes(soloRoleBriefing(work, role).frame.unknown));
     assert.match(view, /원작에서 미리 읽은 다른 인물의 속마음/);
@@ -66,8 +66,8 @@ test('reading ahead does not erase the distinction between reader and character 
 
 test('briefings disclose context on request and escape text without turning it into controls', () => {
   const briefing = {lines:['<img src=x onerror=alert(1)>'],frame:{known:'<button>fake</button>',purpose:'원함',constraint:'제약',unknown:'모름'}};
-  const markup = roleBriefingMarkup(briefing);
+  const config=firstReadingFor('honggildong-v3','gildong'),state=newFirstReading(config);state.position=config.pages.length;const markup = renderFirstReading(config,state,briefing);
   assert.match(markup, /<dl/); assert.match(markup, /<summary>/);
-  assert.doesNotMatch(markup, /<details[^>]*\bopen\b|<img|<button>/);
+  assert.doesNotMatch(markup, /<details[^>]*\bopen\b|<img|<button>fake/);
   assert.match(markup, /&lt;img/);
 });

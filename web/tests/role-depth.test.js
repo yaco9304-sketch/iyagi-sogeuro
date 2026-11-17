@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -84,7 +85,7 @@ test('all eighteen complete paths compare the response actually heard and preser
         const snapshot = ui.snapshot();
         assert(snapshot.lines.some(line => line.kind === 'reply' && line.text === moment.response));
         assert.equal(snapshot.readings[0].text, w.readings[0].reading);
-        const html = ui.comparison(); assert(html.includes(moment.response)); assert(!html.includes('undefined'));
+        const html = renderLegacy(ui, 'comparison'); assert(html.includes(moment.response)); assert(!html.includes('undefined'));
         paths++;
       }
     }
@@ -95,13 +96,13 @@ test('all eighteen complete paths compare the response actually heard and preser
 test('the situation line is labelled as the production team’s note on the first page and on a later compared page', () => {
   for (const w of roleDepthWorks) {
     const ui = new CharacterExperience(); ui.configure(w); const p = ui.passage();
-    ui.sourcePage = 0; const first = ui.sourceText(p);
+    ui.sourcePage = 0; const first = renderLegacy(ui, 'source');
     assert.match(first, /<p class="palace-source-lead"><small>이 대목의 상황 · 안내<\/small> /); assert(first.includes(p.context));
     assert(!first.includes('palace-source-context')); assert.equal((first.match(/안내/g) || []).length, 1);
     // Translated lines stay outside the labelled note.
     assert(first.indexOf('palace-source-lead') < first.indexOf('data-original-kind'));
     ui.sourcePage = 1;
-    assert.match(ui.sourceText(p, { context: true }), /<p class="palace-source-context"><small>이 대목의 상황 · 안내<\/small> /);
-    assert(!ui.sourceText(p).includes('안내'));
+    assert(renderLegacy(ui, 'source').includes(p.context),'unread comparison page retains its situation');
+    ui.readThrough.add(p.id);assert(!renderLegacy(ui, 'source').includes('안내'));ui.page='original';assert(!renderLegacy(ui, 'source').includes(p.context));
   }
 });

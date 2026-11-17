@@ -1,3 +1,4 @@
+import { renderLegacy, legacyStore } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -67,9 +68,9 @@ for (const work of characterWorks) {
     assert.deepEqual(initial, snapshot);
     assert.equal(typed.state.last.text, speakAsCharacter(work, initial, choice.id).state.last.text);
     const ui = new CharacterExperience(); ui.configure(work); ui.attempt = typed; ui.page = 'play';
-    assert.match(ui.view(), /&lt;b&gt;내 말&lt;\/b&gt;/);
-    assert(!ui.view().includes('<b>내 말</b>'));
-    assert.match(ui.view(), /이야기에 전한 뜻/);
+    assert.match(renderLegacy(ui), /&lt;b&gt;내 말&lt;\/b&gt;/);
+    assert(!renderLegacy(ui).includes('<b>내 말</b>'));
+    assert.equal(ui.snapshot().lines.find(l => l.kind === 'meaning').text, ui.attempt.state.history.at(-1).gist);
     assert.deepEqual(getEpisode(work.episode).passages, original);
   });
 }
@@ -125,10 +126,10 @@ test('later canonical events remain opt-in and never become fabricated results o
   for (const id of ['everlasting-shirt-v1', 'emperor-clothes-v1', 'happy-prince-v1']) {
     const work = characterWorkFor(id), ui = new CharacterExperience(); ui.configure(work);
     ui.attempt = paths(work)[0]; ui.page = 'finish'; ui.topic = 2;
-    assert.match(ui.view(), /원작의 다른 대목도 읽기/);
-    assert.match(ui.view(), /다음 날|체험보다 뒤/);
-    if (id !== 'everlasting-shirt-v1') assert.match(ui.view(), /이 대목의 사건을 겪지 않았어요/);
-    const p = ui.passage(2); assert(ui.view().includes(p.pages ? p.pages[ui.sourcePage][0].text : p.reading));
+    assert.match(renderLegacy(ui, 'resources'), /원작의 다른 대목도 읽기/);
+    assert.match(renderLegacy(ui), /다음 날|체험보다 뒤/);
+    if (id !== 'everlasting-shirt-v1') assert.match(renderLegacy(ui), /이 대목의 사건을 겪지 않았어요/);
+    const p = ui.passage(2); assert(renderLegacy(ui).includes(p.pages ? p.pages[ui.sourcePage][0].text : p.reading));
   }
 });
 
@@ -142,31 +143,31 @@ test('only the immediate retry at the same checkpoint yields its first changed e
   const identical = complete(work, ['g-name', 'g-why', 'g-quiet'], retryCharacter(work, first));
   assert.equal(retryComparisonFor(identical, first), null);
   const ui = new CharacterExperience(); ui.configure(work); ui.attempt = second; ui.completed = [{ attempt: first, responses: {} }]; ui.page = 'finish';
-  assert.match(ui.view(), /앞서 한 말과 비교하기/);
-  ui.configure('unknown'); assert(!ui.view().includes('gildong-conversation-v1'));
+  assert.match(renderLegacy(ui, 'compare'), /같은 갈림길의 두 선택/);
+  assert.equal(ui.configure('unknown'), false); assert.equal(ui.work, null);
 });
 
 
 test('rereading controls and first-person staging stay clear across branches', () => {
   const work = characterWorkFor('honggildong-v3'), ui = new CharacterExperience(); ui.configure(work);
   ui.attempt = complete(work, ['g-name', 'g-mother', 'g-share']); ui.page = 'ending';
-  assert.match(ui.view(), /같은 밤 · 어머니 방/);
-  assert(!ui.view().includes('아버지 앞에서 삼켰던'));
+  assert.match(ui.work.nodes[ui.attempt.state.node].location, /같은 밤 · 어머니 방/);
+  assert(!renderLegacy(ui).includes('아버지 앞에서 삼켰던'));
   assert.equal(characterMoment(work, ui.attempt, 'honggildong-name').action, 'g-name');
-  const history = ui.history();
+  const history = renderLegacy(ui, 'resources');
   assert(history.indexOf('지금은 어머니께') < history.indexOf('마당을 떠나 어머니 방'));
   assert(history.indexOf('마당을 떠나 어머니 방') < history.indexOf('이 밤에 어찌 왔느냐'));
   ui.page = 'original';
   // N2: three short pages belong to the same continuous passage, not three mandatory topics.
-  assert.match(ui.view(), /data-source-page="1" data-source-pages="3"/);
-  assert(!ui.view().includes('data-character="mark"'));
+  assert.match(renderLegacy(ui), /data-source-page="1" data-source-pages="3"/);
+  assert(!renderLegacy(ui).includes('data-character="mark"'));
   ui.page = 'finish'; ui.topic = 2;
-  assert.doesNotMatch(ui.view(), /character-extra-readings" open/); // the list folds so the passage keeps the screen
-  assert.match(ui.view(), /지금 읽는 대목: /);
-  assert.match(ui.view(), /원작에서는 다른 날/);
-  assert(!ui.view().includes('data-character="restart"'));
+  assert.doesNotMatch(renderLegacy(ui), /character-extra-readings" open/); // the list folds so the passage keeps the screen
+  assert.match(renderLegacy(ui, 'resources'), /지금 읽는 대목: /);
+  assert.match(renderLegacy(ui), /원작에서는 다른 날/);
+  assert(!renderLegacy(ui).includes('data-character="restart"'));
   ui.configure('happy-prince-v1'); ui.page = 'original'; ui.originalIndex = 2;
-  assert(!ui.view().includes('체험 속 시장'));
+  assert(!renderLegacy(ui).includes('체험 속 시장'));
   ui.configure('emperor-clothes-v1'); ui.page = 'original'; ui.originalIndex = 1;
-  assert(!ui.view().includes('체험에서는 행진 전에 옷을 확인'));
+  assert(!renderLegacy(ui).includes('체험에서는 행진 전에 옷을 확인'));
 });

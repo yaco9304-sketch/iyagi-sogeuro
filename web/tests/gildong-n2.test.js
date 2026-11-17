@@ -1,3 +1,4 @@
+import { renderTurn, renderLegacy, legacyStore } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -19,8 +20,8 @@ test('every Gildong route starts comparison with an actual father exchange, incl
     const moment = characterMoment(work, attempt, work.readings[0].passage);
     assert(moment); assert.equal(moment.speaker, 'father'); assert(attempt.state.history.includes(moment));
     const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt; ui.page = 'finish';
-    assert(!ui.comparison().includes('이 대목의 사건을 겪지 않았어요'));
-    assert(ui.comparison().includes(moment.response));
+    assert(!renderLegacy(ui, 'comparison').includes('이 대목의 사건을 겪지 않았어요'));
+    assert(renderLegacy(ui, 'comparison').includes(moment.response));
   }
 });
 
@@ -30,7 +31,7 @@ test('the continuous original keeps speech, tears, narrated father feelings, reb
   assert.match(p.reading, /아버지를 아버지라/); assert.match(p.reading, /눈물을 흘려 옷을 적셨다/);
   assert.match(p.reading, /가엾었다/); assert.match(p.reading, /제멋대로 될까/);
   assert.match(p.reading, /내 앞에 나오지 못할/); assert.match(p.reading, /땅에 엎드려/); assert.match(p.reading, /자기 방/);
-  for (let i=0;i<3;i++) { ui.sourcePage=i; const html=ui.sourceText(p); assert.match(html,new RegExp(`data-source-page="${i+1}"`)); assert(html.includes(p.pages[i][0].text)); }
+  for (let i=0;i<3;i++) { ui.page='original';ui.sourcePage=i; const html=renderLegacy(ui, 'source'); assert.match(html,new RegExp(`data-source-page="${i+1}"`)); assert(html.includes(p.pages[i][0].text)); }
   assert(p.pages[1].some(t => t.kind==='narration' && t.text.includes('가엾었다')));
   assert(p.pages[1].some(t => t.kind==='speech' && t.speaker==='아버지'));
 });
@@ -42,8 +43,8 @@ test('every heard reply variant retains its source relation and never presents i
     if(item.origin.kind!=='new') assert(item.origin.location);
     heard.add(item.response);
     const ui=new CharacterExperience();ui.configure(work);ui.attempt=a;
-    assert(ui.reaction(item).includes(sourceRelationLabels[item.origin.kind]));
-    assert(!ui.reaction(item).includes('전사본'));
+    assert(renderTurn(ui,item).includes(sourceRelationLabels[item.origin.kind]));
+    assert(!renderTurn(ui,item).includes('전사본'));
   }
   assert.equal(heard.size,15);
   assert.equal(work.nodes.courtyard.line.origin.kind,'adapted');
@@ -128,25 +129,25 @@ test('empty and over-long drafts survive a meaning change and stay blocked until
   for(const value of ['','가'.repeat(101)]){
     const ui=composer();ui.writeDraft(value);ui.chooseMeaning('g-chance');assert.equal(ui.draft,value);
     assert.equal(commit(ui),ui.attempt);
-    assert.match(ui.view(),/data-character="commit"[^>]*disabled/);
+    const store=legacyStore(ui),revision=ui.attempt.state.revision; store.commit(revision); assert.equal(ui.attempt.state.revision,revision); assert.match(store.getSnapshot().error,/써 주세요|자 안으로/);
   }
 });
 
 test('after cancelling a written draft the two buttons name what each one does',()=>{
   const ui=composer();ui.writeDraft('내가 쓰던 말');ui.editing=false;
-  const html=ui.view();assert.match(html,/쓰던 말로 돌아가기/);assert.match(html,/예시 문장으로 말하기/);assert(!html.includes('내가 쓰던 말'));
+  const html=renderLegacy(ui);assert.match(html,/쓰던 말로 돌아가기/);assert.match(html,/예시 문장으로 말하기/);assert(!html.includes('내가 쓰던 말'));
   assert.equal(ui.authoredSpeech(),undefined);
-  const plain=composer();plain.editing=false;const view=plain.view();assert.match(view,/내 말로 고쳐 쓰기/);assert.match(view,/이렇게 말하기/);
+  const plain=composer();plain.editing=false;const view=renderLegacy(plain);assert.match(view,/내 말로 고쳐 쓰기/);assert.match(view,/이렇게 말하기/);
   const other=new CharacterExperience();other.configure('happy-prince-v1');other.selected=characterChoices(other.work,other.attempt)[0].id;other.page='play';other.draftEdited=true;other.draft='x';
-  assert.match(other.view(),/쓰던 말로 돌아가기/);assert.match(other.view(),/예시 문장으로 말하기/);
+  assert.match(renderLegacy(other),/쓰던 말로 돌아가기/);assert.match(renderLegacy(other),/예시 문장으로 말하기/);
 });
 
 test('reading screens state context once, the composer states the meaning once, and comparison opens on the father page',()=>{
   const ui=new CharacterExperience();ui.configure(work);const p=ui.passage(0);
-  ui.sourcePage=0;assert(ui.sourceText(p).includes(p.context));
-  for(const page of [1,2]){ui.sourcePage=page;assert(!ui.sourceText(p).includes(p.context));}
+  ui.page='original';ui.sourcePage=0;assert(renderLegacy(ui, 'source').includes(p.context));
+  for(const page of [1,2]){ui.sourcePage=page;assert(!renderLegacy(ui, 'source').includes(p.context));}
   assert.equal(ui.comparePage(),1);
-  const c=composer();assert.equal((c.view().match(/내가 고른 뜻/g) || []).length, 1);
+  const c=composer();assert.equal((renderLegacy(c, 'actions').match(/class="palace-meaning"/g)||[]).length,1);
   const summary=ui.passage(1);assert.equal(summary.readingLabel,'원작 요약');assert.match(summary.title,/요약/);assert(!summary.title.includes('망설임'));
   assert.equal(work.extraReadingsLabel,'요약과 다른 대목 읽기');
 });
@@ -154,10 +155,10 @@ test('reading screens state context once, the composer states the meaning once, 
 test('the closing sources name only what this route heard and keep transcript lines out of the student screen',()=>{
   const ui=new CharacterExperience();ui.configure(work);ui.page='finish';
   for(const a of paths()){
-    ui.attempt=a;const html=ui.sources(),adapted=a.state.history.some(h=>h.origin.kind==='adapted'),mother=a.state.history.some(h=>h.speaker==='mother');
+    ui.attempt=a;const html=renderLegacy(ui, 'sources');
     assert(!html.includes('전사본'));assert(!html.includes('체험 대사는 제작진이 새로'));
-    assert.equal(html.includes('아래에 표시한 것도 원작을 바탕으로'),adapted);assert.equal(html.includes('내가 들은 대답은 모두'),!adapted);
-    assert.equal(html.includes('어머니와 나눈 대화는 원작에 없는'),mother);
+    for(const h of ui.attempt.state.history){assert(html.includes(h.origin.note));assert(html.includes(sourceRelationLabels[h.origin.kind]));}
+    for(const h of ui.attempt.state.history)assert(html.includes(h.response));
   }
   assert.match(work.nodes.pause.choices[0].after['g-hear'].text,/들어 보니/);assert.equal(work.nodes.pause.choices[0].after['g-hear'].origin.kind,'adapted');
   const route=paths().find(a=>a.state.history.map(h=>h.action).join()==='g-hard,g-hear,g-sorrow');

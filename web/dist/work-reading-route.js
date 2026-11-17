@@ -56,11 +56,6 @@ export const workReadingRoutes = {
     adjust: '시간이 부족하면 임금 역할 재체험을 빼고 실제 임금 대목을 함께 읽습니다. 아이의 말이 퍼지는 뒤 장면은 이어 읽기 질문으로 남길 수 있습니다.',
   },
 };
-const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function readingRoute(id) {
-  const work=workReadingRoutes[id];if(!work)return '';
-  return `<details class="work-reading-route"><summary>책으로 더 읽고 싶다면</summary><p>이 앱에서는 전체 줄거리와 고른 대목을 읽어요. 작품 전문을 모두 싣지는 않았어요.</p><p>${escape(work.next)}</p><p>학교나 도서관에서 <strong>${escape(work.book)}</strong>을 찾아보세요. ${escape(work.bookNote)}</p><details><summary>앱이 참고한 원문 자료</summary><p>${escape(work.sourceNote)}</p><a href="${escape(work.url)}" target="_blank" rel="noopener noreferrer">${escape(work.sourceLabel)} 보기 · 새 탭</a><p>인터넷 연결이 필요해요. 자료를 열었다고 독서를 마친 것으로 기록하지 않아요.</p></details></details>`;
-}
 export const lessonBudgets = [
   [['안내·접속',5],['줄거리와 실제 대목',15],['인물 상황·첫 읽기',15],['처음 생각 정리',5]],
   [['기록 이어가기',5],['인물 체험',20],['같은 갈림길 비교·원작 읽기',10],['정리',5]],

@@ -1,3 +1,4 @@
+import { renderLegacy, legacyStore } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ExperienceRecords, experienceStorageKey, experienceRecoveryPrefix, recordText, statusText, validExperienceRecord } from '../dist/experience-records.js';
@@ -21,8 +22,6 @@ class MemoryStorage {
 const legacy = { 'iyagi-attempts-v1': '{"version":1,"activeId":null,"attempts":[]}', 'iyagi-discussion-records-v2': '{"version":2}', 'iyagi-literary-class-records-v1': 'not json' };
 const stored = storage => JSON.parse(storage.getItem(experienceStorageKey));
 const gildong = characterWorkFor('honggildong-v3');
-const noop = () => {};
-const fakeContainer = { querySelector: () => null };
 
 function say(work, attempt, ids) {
   for (const id of ids) { const next = speakAsCharacter(work, attempt, id); assert.notEqual(next, attempt, id); attempt = next; }
@@ -38,7 +37,7 @@ test('first visit has no choice step and creates no record before a meaningful c
   const storage = new MemoryStorage();
   const { experience } = gildongExperience(storage);
   assert.equal(experience.entry, null);
-  assert.match(experience.view(), /data-character-page="opening"/);
+  assert.match(renderLegacy(experience), /data-character-page="opening"/);
   experience.persist();
   assert.equal(storage.getItem(experienceStorageKey), null);
 });
@@ -48,21 +47,21 @@ test('mid-activity draft, chosen meaning and screen survive a reload, but only a
   let { experience } = gildongExperience(storage);
   experience.attempt = say(gildong, experience.attempt, ['g-name']);
   experience.page = 'play';
-  const next = experience.view().match(/name="character-action" value="([^"]+)"/)[1];
+  const next = legacyStore(experience).getSnapshot().screen.choices[0].id;
   experience.selected = next; experience.editing = true; experience.draft = '아직 다 못 쓴 비밀 문장';
   experience.persist();
   ({ experience } = gildongExperience(storage));
-  const before = experience.view();
+  const before = renderLegacy(experience);
   assert.match(before, /data-experience-entry="choose"/);
   assert.match(before, /data-record-action="resume"/);
   assert.match(before, /data-record-action="start-new"/);
   assert.match(before, /data-shared-device-note/);
   assert(!before.includes('아직 다 못 쓴 비밀 문장'), 'previous draft is not shown before choosing');
   assert(!before.includes(experience.attempt.state.history?.[0]?.speech || '아버지를 아버지라'), 'previous lines are hidden');
-  experience.recordAction('resume', noop, fakeContainer);
+  legacyStore(experience).resume();
   assert.equal(experience.page, 'play'); assert.equal(experience.selected, next); assert.equal(experience.editing, true);
   assert.equal(experience.draft, '아직 다 못 쓴 비밀 문장');
-  assert.match(experience.view(), /아직 다 못 쓴 비밀 문장/);
+  assert.match(renderLegacy(experience, 'actions'), /아직 다 못 쓴 비밀 문장/);
   for (const [key, value] of Object.entries(legacy)) assert.equal(storage.getItem(key), value, `${key} untouched`);
 });
 
@@ -72,7 +71,7 @@ test('start new keeps the earlier attempt untouched and opens a fresh attempt', 
   experience.attempt = say(gildong, experience.attempt, ['g-name']); experience.page = 'play'; experience.persist();
   const earlier = structuredClone(store.get(experience.attempt.id));
   ({ experience, store } = gildongExperience(storage));
-  experience.recordAction('start-new', noop, fakeContainer);
+  legacyStore(experience).startNew();
   assert.equal(experience.entry, null); assert.equal(experience.attempt.state.history.length, 0);
   assert.notEqual(experience.attempt.id, earlier.id);
   experience.attempt = say(gildong, experience.attempt, ['g-hard']); experience.page = 'play'; experience.persist();
@@ -95,19 +94,19 @@ test('retry parent, reflections and finish with an empty thought are kept; finis
   experience.attempt = say(gildong, experience.attempt, ['g-hard', 'g-mother', 'g-outside']); experience.page = 'finish'; experience.persist();
   // reload, resume, then finish without writing anything
   const again = gildongExperience(storage).experience;
-  again.recordAction('resume', noop, fakeContainer);
+  legacyStore(again).resume();
   assert.equal(again.completed.length, 1); assert.equal(again.completed[0].attempt.id, parentId);
   assert.equal(again.completed[0].responses['honggildong-name'], '첫 생각');
-  assert.match(again.view(), /data-record-action="finish-activity"/);
-  again.recordAction('finish-activity', noop, fakeContainer);
-  again.recordAction('finish-activity', noop, fakeContainer);
+  assert.match(renderLegacy(again, 'writing'), /data-record-action="finish-activity"/);
+  legacyStore(again).finish();
+  legacyStore(again).finish();
   const saved = new ExperienceRecords(storage);
   assert.equal(saved.get(again.attempt.id).status, 'finished');
   assert.equal(saved.get(parentId).status, 'retried');
   assert.equal(saved.get(again.attempt.id).parentId, parentId);
   assert.equal(saved.activeFor('honggildong-v3'), null);
   assert.equal(gildongExperience(storage).experience.entry, null, 'finished activity opens fresh without a choice');
-  assert.match(again.view(), /data-character-page="done"/);
+  assert.match(renderLegacy(again), /data-character-page="done"/);
 });
 
 test('deleting a retry parent keeps the child and clears its parent link; other records stay', () => {
@@ -137,19 +136,19 @@ test('done screen delete removes the whole activity chain only after confirmatio
   experience.attempt = say(gildong, retryCharacter(gildong, experience.attempt), ['g-hard', 'g-mother', 'g-outside']); experience.page = 'finish'; experience.persist();
   const keep = new ExperienceRecords(storage), unrelated = new CharacterExperience(keep);
   unrelated.configure('happy-prince-v1'); unrelated.attempt = say(unrelated.work, unrelated.attempt, ['p-time']); unrelated.page = 'play'; unrelated.persist();
-  experience.recordAction('finish-activity', noop, fakeContainer);
-  experience.recordAction('delete-confirm', noop, fakeContainer);
+  legacyStore(experience).finish();
+  legacyStore(experience).delete();
   assert.equal(new ExperienceRecords(storage).records.length, 3, 'nothing deleted without asking');
-  experience.recordAction('delete-ask', noop, fakeContainer);
-  assert.match(experience.view(), /이번 활동의 시도 2개를 이 기기에서 지울까요/);
-  experience.recordAction('delete-cancel', noop, fakeContainer);
+  legacyStore(experience).askDelete();
+  assert.match(renderLegacy(experience), /이번 활동의 시도 2개를 이 기기에서 지울까요/);
+  legacyStore(experience).cancelDelete();
   assert.equal(new ExperienceRecords(storage).records.length, 3);
-  experience.recordAction('delete-ask', noop, fakeContainer);
-  experience.recordAction('delete-confirm', noop, fakeContainer);
+  legacyStore(experience).askDelete();
+  legacyStore(experience).delete();
   const after = new ExperienceRecords(storage);
   assert.equal(after.records.length, 1);
   assert.equal(after.records[0].work, 'happy-prince-v1');
-  assert.match(experience.view(), /data-record-deleted/);
+  assert.match(renderLegacy(experience), /data-record-deleted/);
 });
 
 test('corrupt storage keeps a recovery copy and valid records; unsupported versions are never overwritten', () => {
@@ -175,8 +174,8 @@ test('corrupt storage keeps a recovery copy and valid records; unsupported versi
   experience.attempt = say(gildong, experience.attempt, ['g-name']); experience.page = 'play'; experience.persist();
   assert.equal(blocked.mode, 'unsupported');
   assert.equal(newer.getItem(experienceStorageKey), future);
-  assert.match(experience.view(), /data-experience-save="unsupported"/);
-  assert.match(experience.view(), /data-record-action="download-text"/);
+  assert.match(renderLegacy(experience), /data-experience-save="warning"/);
+  assert.match(renderLegacy(experience), /data-record-action="download-text"/);
 });
 
 test('backup failure preserves the original and write failures are reported, never shown as saved', () => {
@@ -231,19 +230,19 @@ test('a denied write during constructor recovery reports failed, keeps both copi
   assert.deepEqual(store.records.map(item => item.id), [id], 'readable records stay usable in memory');
   const experience = new CharacterExperience(store);
   experience.configure(gildong); experience.enter();
-  assert.match(experience.view(), /data-experience-entry="choose"/);
-  assert.match(experience.view(), /data-experience-save="failed"/);
-  assert.match(experience.view(), /data-record-action="download-text"/);
-  experience.recordAction('resume', noop, fakeContainer);
+  assert.match(renderLegacy(experience), /data-experience-entry="choose"/);
+  assert.match(renderLegacy(experience), /data-experience-save="warning"/);
+  assert.match(renderLegacy(experience), /data-record-action="download-text"/);
+  legacyStore(experience).resume();
   experience.page = 'play'; experience.selected = 'g-why'; experience.editing = true; experience.draft = '보관되지 못한 내 문장';
   for (let typed = 0; typed < 30; typed++) { experience.draft = `보관되지 못한 내 문장${'.'.repeat(typed)}`; experience.persist(); }
   experience.draft = '보관되지 못한 내 문장'; experience.persist();
   assert.equal(store.mode, 'failed', 'repeated typing does not turn the failure into preserve');
   assert.deepEqual(recoveryCopies(storage), [raw], 'typing does not copy the same original again');
   assert.equal(storage.getItem(experienceStorageKey), raw);
-  assert.match(experience.view(), /data-experience-save="failed"/);
-  assert.match(experience.view(), /data-record-action="download-text"/);
-  assert.match(experience.view(), /보관되지 못한 내 문장/);
+  assert.match(renderLegacy(experience), /data-experience-save="warning"/);
+  assert.match(renderLegacy(experience), /data-record-action="download-text"/);
+  assert.match(renderLegacy(experience, 'actions'), /보관되지 못한 내 문장/);
   assert.match(recordText(experience.record('active')), /보관되지 못한 내 문장/, 'the download text carries the draft');
   storage.failure = null;
   experience.persist();
@@ -261,12 +260,12 @@ test('constructor recovery reports failed when the write cannot be read back, an
   assert.deepEqual(recoveryCopies(unreadable), [raw], 'the primary may be replaced, so the copy holds the original');
   const experience = new CharacterExperience(store);
   experience.configure(gildong); experience.enter();
-  experience.recordAction('start-new', noop, fakeContainer);
+  legacyStore(experience).startNew();
   experience.page = 'play'; experience.selected = 'g-name'; experience.editing = true; experience.draft = '읽어 보지 못한 문장';
   experience.persist();
   assert.equal(store.mode, 'failed');
-  assert.match(experience.view(), /data-experience-save="failed"/);
-  assert.match(experience.view(), /data-record-action="download-text"/);
+  assert.match(renderLegacy(experience), /data-experience-save="warning"/);
+  assert.match(renderLegacy(experience), /data-record-action="download-text"/);
   assert.match(recordText(experience.record('active')), /읽어 보지 못한 문장/);
   const silent = new MemoryStorage({ [experienceStorageKey]: raw }); silent.dropWrites = true;
   const dropped = new ExperienceRecords(silent);
@@ -328,11 +327,11 @@ test('a changed script or tampered state opens read-only from the saved text cop
     assert.equal(characterRecordRestorable(value), false);
     const copy = new MemoryStorage({ [experienceStorageKey]: JSON.stringify({ version: 1, active: { 'honggildong-v3': value.id }, records: [value] }) });
     const reopened = gildongExperience(copy).experience;
-    const view = reopened.view();
+    const view = renderLegacy(reopened);
     assert.match(view, /data-experience-entry="choose"/);
     assert(!view.includes('data-record-action="resume"'), 'no resume for another script');
     assert.match(view, /data-record-action="open-record"/);
-    reopened.recordAction('resume', noop, fakeContainer);
+    legacyStore(reopened).resume();
     assert.equal(reopened.attempt.state.history.length, 0, 'not replayed with the current engine');
   }
   const text = recordText(record);
@@ -355,9 +354,9 @@ test('tokki records replay foyer, court and retry chains and restore reflections
   tokki.attempt = retryExperience(attempt); tokki.responses = {}; tokki.page = 'play';
   tokki.selected = 'help'; tokki.editing = true; tokki.drafts = { 'court:help': '쓰는 중' }; tokki.persist();
   const reopened = new TokkiExperience(new ExperienceRecords(storage)); reopened.enter();
-  assert.match(reopened.view(), /data-palace-page="choose"/);
-  assert(!reopened.view().includes('쓰는 중'));
-  reopened.recordAction('resume', noop, fakeContainer);
+  assert.match(renderLegacy(reopened), /data-palace-page="choose"/);
+  assert(!renderLegacy(reopened).includes('쓰는 중'));
+  legacyStore(reopened).resume();
   assert.equal(reopened.page, 'play'); assert.equal(reopened.selected, 'help'); assert.equal(reopened.drafts['court:help'], '쓰는 중');
   assert.equal(reopened.completed.length, 1); assert.equal(reopened.completed[0].responses.claim, '장담이 떨렸다');
   assert.equal(reopened.attempt.parentId, attempt.id);
@@ -370,7 +369,7 @@ test('unsaved in-progress drafts are part of the text copy, and leave it once sp
   experience.page = 'play'; experience.selected = 'g-name'; experience.editing = true; experience.draft = '아직 말하지 않은 초안';
   experience.persist();
   assert.equal(store.mode, 'failed');
-  assert.match(experience.view(), /data-experience-save="failed"/);
+  assert.match(renderLegacy(experience), /data-experience-save="warning"/);
   assert.match(recordText(experience.record('active')), /아직 전하지 않고 쓰던 말\n아직 말하지 않은 초안/);
   experience.attempt = speakAsCharacter(gildong, experience.attempt, 'g-name', experience.draft); experience.draft = ''; experience.editing = false;
   const text = recordText(experience.record('active'));

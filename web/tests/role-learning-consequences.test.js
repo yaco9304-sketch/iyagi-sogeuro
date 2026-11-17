@@ -1,3 +1,4 @@
+import { renderLegacy, legacyStore } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -132,11 +133,11 @@ test('physical actions cannot be submitted as authored dialogue, and UI/export l
   const ui=new CharacterExperience();ui.configure(work);ui.attempt=play(work,['sw-task','sw-agree']);ui.page='play';
   ui.chooseMeaning('sw-carry-eye');ui.openComposer();assert.equal(ui.editing,false);
   assert.equal(ui.commitLabel(ui.selectedChoice()),'이렇게 하기');
-  assert.match(ui.controls(work.nodes.sapphire),/data-character="edit" hidden/);
+  assert(!renderLegacy(ui, 'actions').includes('data-character="edit"'));
   assert.equal(speakAsCharacter(work,ui.attempt,'sw-carry-eye','무엇이든 말하기'),ui.attempt);
   const a=speakAsCharacter(work,ui.attempt,'sw-carry-eye');
-  ui.attempt=a;assert.match(ui.spoken(a.state.history.at(-1)),/내가 한 행동/);
-  assert.doesNotMatch(ui.dialogueLine(a.state.last,''),/palace-utterance/);
+  ui.attempt=a;assert.equal(ui.snapshot().lines.findLast(l=>l.kind==='mine').label,'내가 한 행동');
+  assert(legacyStore(ui).getSnapshot().screen.frames.every(f=>f.kind!=='speech'));assert.doesNotMatch(renderLegacy(ui),/palace-utterance/);
   const values=new Map(),storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
   ui.store=new ExperienceRecords(storage);ui.persist();
   const saved=new ExperienceRecords(storage).get(a.id);assert(saved);assert(characterRecordRestorable(saved));

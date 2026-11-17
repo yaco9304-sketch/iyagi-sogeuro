@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -70,7 +71,7 @@ test('new starts choose the one-turn manuscripts: one turn, two choices, each wi
       const typed = speakAsCharacter(work, createCharacterAttempt(work), attempt.state.history[0].action, '<b>내가 직접 쓴 말</b>');
       assert.equal(typed.state.last.text, attempt.state.last.text); assert.equal(typed.state.history[0].speech, '<b>내가 직접 쓴 말</b>');
       const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt; ui.page = 'finish';
-      assert(ui.comparison().includes(attempt.state.last.text)); assert(!ui.view().includes('undefined'));
+      assert(renderLegacy(ui, 'comparison').includes(attempt.state.last.text)); assert(!renderLegacy(ui).includes('undefined'));
     }
   }
 });

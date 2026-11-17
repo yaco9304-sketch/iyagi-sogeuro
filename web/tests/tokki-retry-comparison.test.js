@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createExperience, enterCourt, applyAction, retryExperience } from '../dist/tokki-experience-engine.js';
@@ -48,9 +49,9 @@ test('same meaning with different authored words retains equal reactions without
   assert.equal(pair.before.gist, pair.after.gist);
   assert.equal(pair.before.response, pair.after.response);
   const ui = new TokkiExperience();
-  ui.attempt = current; ui.completed = [{ attempt: parent }];
-  assert.match(ui.retryComparison(), /대답은 같았어요/);
-  assert.match(ui.retryComparison(), /이야기는 고른 뜻에 따라 이어져요/);
+  ui.attempt = current; ui.completed = [{ attempt: parent, responses: {} }];
+  assert.match(renderLegacy(ui, 'compare'), /대답은 같았어요/);
+  assert.match(renderLegacy(ui, 'compare'), /data-retry-difference="(?:mode|wording)"/);
 });
 
 test('switching to writing the same words is classified separately from changing their meaning', () => {
@@ -60,9 +61,9 @@ test('switching to writing the same words is classified separately from changing
   assert.equal(pair.kind, 'mode');
   assert.equal(pair.before.speech, pair.after.speech);
   assert.notEqual(pair.before.response, pair.after.response);
-  const ui = new TokkiExperience(); ui.attempt = current; ui.completed = [{ attempt: parent }];
-  assert.match(ui.retryComparison(), /고른 뜻에 따른 장면/);
-  assert.match(ui.retryComparison(), /이야기는 고른 뜻에 따라 이어져요/);
+  const ui = new TokkiExperience(); ui.attempt = current; ui.completed = [{ attempt: parent, responses: {} }];
+  assert.match(renderLegacy(ui, 'compare'), /고른 뜻에 따른 장면/);
+  assert.match(renderLegacy(ui, 'compare'), /data-retry-difference="(?:mode|wording)"/);
 });
 
 test('unrelated, differently prepared, unfinished and identical attempts never produce a made-up contrast', () => {
@@ -86,27 +87,27 @@ test('the direct parent is compared after several attempts and only at the origi
   const current = again(parent, ['claim', 'ask-turtle', 'escort']);
   const ui = new TokkiExperience(); ui.attempt = current;
   ui.completed = [{ attempt: oldest, responses: {} }, { attempt: parent, responses: {} }];
-  assert(ui.retryComparison().includes(actions.help.speech));
-  ui.attempt = retryExperience(parent); ui.page = 'play'; assert(!ui.view().includes('palace-retry-comparison'));
+  assert(renderLegacy(ui, 'compare').includes(actions.help.speech));
+  ui.attempt = retryExperience(parent); ui.page = 'play'; assert(!renderLegacy(ui).includes('palace-retry-comparison'));
   ui.attempt = current;
-  ui.page = 'finish'; assert(ui.view().includes('palace-retry-comparison'));
-  for (const topic of ['doubt', 'shore']) { ui.topic = topic; assert(!ui.view().includes('palace-retry-comparison')); }
-  ui.reset(); assert(!ui.view().includes('palace-retry-comparison'));
+  ui.page = 'finish'; assert(renderLegacy(ui, 'resources').includes('palace-retry-comparison'));
+  for (const topic of ['doubt', 'shore']) { ui.topic = topic; assert(!renderLegacy(ui).includes('palace-retry-comparison')); }
+  ui.reset(); assert(!renderLegacy(ui).includes('palace-retry-comparison'));
 });
 
 test('comparison escapes authored HTML and remains a closed optional disclosure', () => {
   const words = '<img src=x onerror=alert(1)>내 말';
   const parent = first([['claim', words], 'ask-turtle', 'escort']);
   const current = again(parent, [['claim', '다른 표현'], 'ask-turtle', 'escort']);
-  const ui = new TokkiExperience(); ui.attempt = current; ui.completed = [{ attempt: parent }];
-  const html = ui.retryComparison();
+  const ui = new TokkiExperience(); ui.attempt = current; ui.completed = [{ attempt: parent, responses: {} }];
+  const html = renderLegacy(ui, 'compare');
   assert(html.includes('&lt;img src=x'));
   assert(!html.includes('<img src=x'));
   assert(!html.includes('<details open'));
-  assert.match(html, /앞서 한 말과 비교하기/);
+  assert.match(html, /앞서 한 말·행동과 비교하기/);
   assert.match(html, /내가 바꾼 장면 · 가상 체험/);
-  assert.match(html, /data-palace="reread"/);
-  assert.match(html, /토끼의 장담 다시 읽기/);
+  ui.page='finish';assert.match(renderLegacy(ui), /data-palace="reread"/);
+  assert.match(renderLegacy(ui), /장면 앞뒤 다시 읽기/);
   assert(!html.includes('재시도'));
 });
 

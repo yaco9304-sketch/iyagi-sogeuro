@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import {renderDeepWriting} from './render-deep-reading.mjs';
 import {renderClassDialogue} from './render-class-dialogue.mjs';
 import test from 'node:test';
@@ -9,7 +10,6 @@ import { ClassroomDialogue } from '../dist/classroom-dialogue.js';
 import { readingSupport, displayReadingText, passageVocabulary } from '../dist/reading-support.js';
 import { CharacterExperience } from '../dist/character-experience.js';
 import { TokkiExperience } from '../dist/tokki-experience.js';
-import { branchBasisMarkup } from '../dist/branch-basis.js';
 import { characterWorkFor } from '../dist/character-experience-data.js';
 import { createCharacterAttempt, speakAsCharacter } from '../dist/character-experience-engine.js';
 import { characterScript } from '../dist/character-script.js';
@@ -79,9 +79,9 @@ test('신규 2 + E11: 신하 속마음과 직공의 주장을 분리하고, 적�
   const ui = new CharacterExperience();
   ui.configure('emperor-clothes-v1', 'emperor-minister');
   ui.page = 'finish';
-  const html = ui.finishView();
+  const html = renderLegacy(ui, 'view');
   assert.match(html, /data-vocabulary-note="직공"/);
-  assert.match(html, /직공의 말이 사실인 것은 아니에요/);
+  assert.match(renderLegacy(ui, 'support'), /직공의 말이 사실인 것은 아니에요/);
   assert.equal(characterScript(ministerWork), beforeDigest);
 });
 
@@ -117,15 +117,15 @@ test('E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발�
 
   // TokkiExperience display layer uses 해요체 without modifying frozen digests.
   const tokki = new TokkiExperience();
-  assert.match(tokki.view(), /건네 보아요/);
+  assert.match(renderLegacy(tokki), /건네 보아요/);
   tokki.page = 'play';
-  assert.match(tokki.view(), /상상해 보아요/);
+  assert.match(renderLegacy(tokki), /상상해 보아요/);
   tokki.page = 'finish';
-  assert.match(tokki.view(), /이야기해 보아요/);
+  assert.match(renderLegacy(tokki, 'writing'), /내 느낌과 그 까닭/);
 
   // Branch basis keeps transparent pre-review status explicitly labeled as teacher draft.
   const gildong = characterWorkFor('honggildong-v3', 'gildong');
   const a = speakAsCharacter(gildong, createCharacterAttempt(gildong), 'g-hard');
-  const markup = branchBasisMarkup(gildong, a);
+  const basisUi=new CharacterExperience();basisUi.configure(gildong);basisUi.attempt=a;const markup=renderLegacy(basisUi,'sources');
   assert.match(markup, /교사용 참고\(문학 검수 전 초안\)/);
 });

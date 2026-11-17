@@ -46,21 +46,3 @@ export function rabbitRetrySituation(attempt, previous) {
     prior: replay.start.state.history.at(-1)?.speech || null,
     left: situation(replay.before), right: situation(replay.after) };
 }
-
-const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function retryContextMarkup(comparison) {
-  if (!comparison) return '';
-  return `<section data-retry-context><h3>바꾸기 직전 · 같은 상황</h3><p>${escape(comparison.context)}</p>${comparison.prior ? `<details><summary>그 전에 내가 한 말·행동</summary><p>${escape(comparison.prior)}</p></details>` : ''}</section>`;
-}
-
-export function retryNextMarkup(situation) {
-  if (!situation) return '';
-  return `<div data-retry-next><h4>바로 뒤의 상황</h4><p>${escape(situation.text)}</p>${situation.choices.length ? `<details><summary>이어서 할 수 있는 말·행동</summary><ul>${situation.choices.map(text => `<li>${escape(text)}</li>`).join('')}</ul></details>` : '<p class="small-note">이 갈래의 체험은 여기서 마쳐요.</p>'}</div>`;
-}
-
-export function retryScopeMarkup(comparison) {
-  if (!comparison) return '';
-  const sameScene = comparison.left.text === comparison.right.text;
-  const sameChoices = JSON.stringify(comparison.left.choices) === JSON.stringify(comparison.right.choices);
-  return `<p data-retry-scope>${sameScene ? '바로 뒤의 상황 안내는 같아요. ' : ''}${sameChoices && comparison.left.choices.length ? '이어서 할 수 있는 말·행동도 같아요. ' : ''}두 선택 바로 뒤를 비교해요. 이후의 선택으로 생긴 일은 이 비교에 넣지 않았어요.</p>`;
-}

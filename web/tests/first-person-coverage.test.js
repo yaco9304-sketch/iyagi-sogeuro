@@ -1,3 +1,4 @@
+import {renderRoleArt} from './render-legacy-scene.mjs';
 // Every solo role plays in first person, and the display layer never shows a picture from the wrong place or time.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -104,9 +105,9 @@ test('the seamstress sees the ruby in the beak at the opening and on the table f
   const { ClassroomDialogue } = await import('../dist/classroom-dialogue.js');
   const view = new ClassroomDialogue({ snapshot: null });
   view.work = work;
-  assert.match(view.image(work.art, 'opening'), /seamstress-arrival-pov-v6\.webp/);
-  assert.match(view.image(work.art), /seamstress-table-pov-v6\.webp/);
-  assert.match(view.image(work.art, 'needle'), /seamstress-departed-pov-v3\.webp/);
+  assert.match(renderRoleArt(view,work.art,'opening'), /seamstress-arrival-pov-v6\.webp/);
+  assert.match(renderRoleArt(view,work.art), /seamstress-table-pov-v6\.webp/);
+  assert.match(renderRoleArt(view,work.art,'needle'), /seamstress-departed-pov-v3\.webp/);
 });
 
 test('a one-picture role shows the same picture at either moment', () => {
@@ -120,11 +121,11 @@ test('a class that uses the shared character view gets the same pictures without
   const { ClassroomDialogue } = await import('../dist/classroom-dialogue.js');
   const view = new ClassroomDialogue({ snapshot: null });
   view.work = characterWorkFor('honggildong-v3', 'gildong');
-  assert.match(view.image(view.work.nodes['leaving-day'].image), /gildong-mother-pov-v1\.webp/);
-  assert.match(view.image(view.work.art), /gildong-father-pov-v2\.webp/);
+  assert.match(renderRoleArt(view,view.work.nodes['leaving-day'].image), /gildong-mother-pov-v1\.webp/);
+  assert.match(renderRoleArt(view,view.work.art), /gildong-father-pov-v2\.webp/);
   view.work = characterWorkFor('everlasting-shirt-v1', 'shirt-mother');
-  assert.match(view.image(view.work.art), /data-role-senses/);
-  assert.doesNotMatch(view.image(view.work.art), /<img/);
+  assert.match(renderRoleArt(view,view.work.art), /data-role-senses/);
+  assert.doesNotMatch(renderRoleArt(view,view.work.art), /<img/);
 });
 
 test('a role never loses its manuscript picture to a replacement meant for another picture', () => {

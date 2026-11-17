@@ -11,7 +11,6 @@ const statuses = ['active', 'retried', 'finished'];
 const lineKinds = ['mine', 'meaning', 'transition', 'reply'];
 const textLimit = 5000;
 
-const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const text = (value, max = textLimit) => typeof value === 'string' && value.length <= max;
 const plainObject = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
@@ -206,33 +205,9 @@ export function statusText(store) {
     unsupported: '지원하지 않는 기록 형식이라 원본을 그대로 두었어요. 이번 글은 보관되지 않아요.',
   }[store?.mode] || '';
 }
-const actionButton = (action, label, extra = '') => `<button type="button" class="story-button" data-record-action="${action}" ${extra}>${label}</button>`;
-export function saveStatusMarkup(store, { download = true } = {}) {
-  const message = statusText(store);
-  if (!message) return '';
-  return `<div class="experience-save-status" data-experience-save="${store.mode}"><p role="status">${escape(message)}</p>${download && !store.saved ? actionButton('download-text', '글 내려받기') : ''}</div>`;
-}
-
-export function confirmMarkup(scope) {
-  return `<div class="experience-confirm" data-record-confirm role="group" aria-label="지우기 확인"><p>${escape(scope)} 이 기기에서 지울까요? 지우면 되돌릴 수 없어요.</p>${actionButton('delete-confirm', '지우기')}${actionButton('delete-cancel', '취소')}</div>`;
-}
 // Closing the tab or window does not delete anything; only this button does.
 export const closeKeepsNote = '창을 닫아도 이 기록은 지워지지 않아요. 지우려면 아래 단추를 눌러 주세요.';
 export const deleteFailedText = '지우지 못했어요. 기록은 아직 이 기기에 남아 있어요.';
-// Shown in place of the confirm row after a failed delete: what is left, a retry and a copy to take.
-export function deleteFailedMarkup({ download = true } = {}) {
-  return `<div class="experience-confirm" data-record-delete-failed role="alert"><p>${deleteFailedText} 다시 지우거나, 글을 내려받아 가져가세요.</p>${actionButton('delete-confirm', '다시 지우기')}${download ? actionButton('download-text', '글 내려받기') : ''}${actionButton('delete-cancel', '그대로 두기')}</div>`;
-}
-
-export function chooseMarkup({ kicker, restorable }) {
-  return `<section class="palace-original experience-choose" data-experience-entry="choose"><p class="palace-kicker">${escape(kicker)}</p><h1 id="chapter-title" tabindex="-1">지난 활동이 이 기기에 남아 있어요</h1><p>${restorable ? '이어 하면 앞서 쓴 글이 다시 보여요.' : '이야기 원고가 바뀌어 이어 할 수 없어요. 지난 기록은 읽을 수 있어요.'}</p><p class="palace-write-note" data-shared-device-note>${sharedDeviceNote}</p><div class="experience-record-actions">${restorable ? actionButton('resume', '이어 하기') : actionButton('open-record', '지난 기록 읽기')}${actionButton('start-new', '새로 시작')}</div></section>`;
-}
-
-export function doneMarkup({ roleName, said, thoughts, store, stored, confirm, deleted, deleteFailed, scope }) {
-  if (deleted) return `<section class="palace-original experience-done"><h1 id="chapter-title" tabindex="-1">이 기기에서 지웠어요</h1><p role="status" data-record-deleted>이 기기에서 지웠어요.</p><div class="experience-record-actions"><a class="story-button" href="#solo">책장으로</a></div></section>`;
-  return `<section class="palace-original experience-done"><h1 id="chapter-title" tabindex="-1">활동을 마쳤어요</h1><p>${escape(roleName)} · 한 말 ${said}번 · 글로 남긴 생각 ${thoughts}개</p>${stored ? `<p class="palace-write-note" data-shared-device-note>${sharedDeviceNote} ${closeKeepsNote}</p>` : ''}<div class="experience-record-actions">${stored ? actionButton('open-record', '내 기록 보기') : ''}${actionButton('download-text', '글 내려받기')}${stored ? actionButton('delete-ask', '이 기기에서 지우기', `aria-expanded="${Boolean(confirm || deleteFailed)}"`) : ''}<a class="story-button" href="#solo">책장으로</a></div>${stored && deleteFailed ? deleteFailedMarkup({ download: false }) : stored && confirm ? confirmMarkup(scope) : ''}${saveStatusMarkup(store, { download: false })}</section>`;
-}
-
 export function statusLabel(record, restorable) {
   if (!restorable) return '이전 원고 · 읽기 전용';
   return statusNames[record.status];

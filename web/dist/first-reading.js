@@ -1,10 +1,7 @@
-import { editorialData } from './editorial-copy.js';
-import { soloRoleBriefing, roleBriefingMarkup } from './solo-role-briefing.js';
 import {characterWorkFor} from './character-experience-data.js';
 import {getEpisode} from './episode-registry.js';
 import {originalPages} from './tokki-experience-data-v5r2.js';
 
-const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const selections = {
   'palace-draft-v4/turtle': {pages:[0,1], question:'토끼의 장담에 용왕은 무엇을 되묻나요?'},
   'palace-draft-v4/king': {pages:[0,1], question:'용왕은 토끼의 말을 어떤 태도로 듣고 있나요?'},
@@ -35,17 +32,6 @@ export function validFirstReading(value){
 export function restoreFirstReading(record,chain=[]){
   const value=record.ui?.firstReading ?? [...chain].reverse().find(r=>r.id!==record.id && r.work===record.work && r.role===record.role && r.ui?.firstReading)?.ui.firstReading;
   return value && validFirstReading(value)?structuredClone(value):null;
-}
-const sourcePage=source=>{const p=editorialData(source);return `<section class="first-reading-passage"><p class="palace-kicker">${escape(p.label)}</p><h2>${escape(p.title)}</h2>${p.blocks.map(b=>b.kind==='speech'?`<blockquote><span class="palace-speaker">${escape(b.speaker)}</span>${escape(b.text)}</blockquote>`:`<p${b.kind==='summary'?' class="small-note"':''}>${b.kind==='summary'?'앞뒤 상황 · 원작 요약: ':''}${escape(b.text)}</p>`).join('')}<details><summary>이 대목의 출처</summary><p>${escape(p.location)}</p></details></section>`;};
-export function firstReadingView(config,state){
- const p=config.pages[state.position];
- const [work,role]=config.key.split('/'),briefing=soloRoleBriefing(work,role);
- const boundary=briefing?.frame?`<details class="first-reading-role-boundary"><summary>인물이 되어 시작할 때, 내가 아는 것은?</summary>${roleBriefingMarkup(briefing)}<p class="small-note">원작에서 미리 읽은 다른 인물의 속마음은, 체험 속 내가 직접 아는 사실과 달라요.</p></details>`:'';
- return `<section class="first-reading-stage"><p class="palace-kicker">체험 전 원작 읽기 · ${state.position+1} / ${config.pages.length+1}</p><h1 id="chapter-title" tabindex="-1">${p?'인물이 마주한 상황 읽기':'지금 떠오른 생각'}</h1>${p?sourcePage(p):`<p>${escape(config.question)}</p>${boundary}<form data-first-reading-form aria-labelledby="first-reading-note-label"><label id="first-reading-note-label" for="first-reading-note">지금 떠오른 생각 · 쓰지 않아도 괜찮아요.</label><textarea id="first-reading-note" name="initialThought" rows="3" maxlength="1000" aria-describedby="first-reading-help">${escape(state.note)}</textarea><p id="first-reading-help" class="small-note">이 기기에 저장해요. 같은 기기를 쓰는 사람도 볼 수 있어요. 교사나 친구에게 자동 전송하지 않아요.</p><button type="submit" class="story-button" data-first-reading="start">인물이 되어 시작하기</button></form>`}<nav class="palace-turns" aria-label="체험 전 대목 넘기기">${state.position?'<button type="button" class="story-button" data-first-reading="previous">← 앞쪽</button>':''}${p?'<button type="button" class="story-button" data-first-reading="next">다음 →</button>':''}</nav></section>`;
-}
-export function firstReadingMemory(config,state){
- if(!config || !state?.entered)return '';
- return `<details class="first-reading-memory"><summary>체험 전에 읽은 대목과 내 생각</summary><p class="user-text">${escape(state.note || '글로 남긴 생각은 없어요.')}</p>${config.pages.map(sourcePage).join('')}</details>`;
 }
 export function firstReadingSnapshot(config,state){
  return config && state && (state.entered || state.position || state.note)?[{title:'체험 전 첫 생각',label:'체험 전 원작 대목 · 선택 메모',text:config.pages.map(p=>[p.label,p.title,...p.blocks.map(b=>`${b.kind==='summary'?'원작 요약 · ':''}${b.speaker?b.speaker+': ':''}${b.text}`),p.location].join('\n')).join('\n\n'),response:state.note}]:[];

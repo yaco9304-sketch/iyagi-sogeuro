@@ -1,5 +1,4 @@
 import { roleFrameFor } from './role-briefing-view.js';
-export { roleBriefingMarkup } from './role-briefing-view.js';
 import { characterWorkFor } from './character-experience-data.js';
 import { getEpisode } from './episode-registry.js';
 

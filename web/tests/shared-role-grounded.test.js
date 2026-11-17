@@ -1,3 +1,4 @@
+import { renderLegacy } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -36,7 +37,7 @@ for(const w of sharedRoleGroundedWorks)test(`${w.role}: all nine two-exchange pa
   for(const first of characterChoices(w,createCharacterAttempt(w))){
     const a=speakAsCharacter(w,createCharacterAttempt(w),first.id,'내가 직접 쓴 첫 말');
     const ui=new CharacterExperience();ui.configure(w);ui.attempt=a;ui.page='encounter';
-    assert(ui.view().includes(a.state.last.text));
+    assert(renderLegacy(ui).includes(a.state.last.text));
     if(w.role==='prince-swallow')assert.match(a.state.last.text,/눈[\s\S]*(그에게|가져다|가져)/);
     for(const final of characterChoices(w,a)){
       const b=speakAsCharacter(w,a,final.id,'내가 직접 쓴 다음 말');responses.add(b.state.last.text);
@@ -45,7 +46,7 @@ for(const w of sharedRoleGroundedWorks)test(`${w.role}: all nine two-exchange pa
       const values=new Map(),storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
       const store=new ExperienceRecords(storage),view=new CharacterExperience(store);view.configure(w);view.attempt=b;view.page='finish';view.responses[w.readings[0].passage]='원작과 내가 들은 대답을 함께 읽었어요.';view.persist();
       const saved=new ExperienceRecords(storage).get(b.id);assert(characterRecordRestorable(saved));
-      const text=recordText(saved);assert(text.includes(b.state.last.text));assert(text.includes('내가 직접 쓴 첫 말'));assert(text.includes('내가 직접 쓴 다음 말'));assert(view.comparison().includes(b.state.last.text));
+      const text=recordText(saved);assert(text.includes(b.state.last.text));assert(text.includes('내가 직접 쓴 첫 말'));assert(text.includes('내가 직접 쓴 다음 말'));assert(renderLegacy(view, 'comparison').includes(b.state.last.text));
       for(const p of w.readings[0].pages.flat())assert(text.includes(p.text));
     }
   }

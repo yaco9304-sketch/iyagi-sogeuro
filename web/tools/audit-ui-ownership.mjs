@@ -63,6 +63,21 @@ for (const path of migrated) {
       reason: "HTML string writer in a migrated product bootstrap",
     });
 }
+for (const path of [
+  "dist/character-experience.js",
+  "dist/tokki-experience.js",
+]) {
+  const source = await readFile(resolve(web, path), "utf8");
+  if (
+    /^\s*(?:view|recordAction|mount)\(/m.test(source) ||
+    /<(?:button|section|article|dialog|textarea)\b/.test(source)
+  )
+    violations.push({
+      path,
+      reason:
+        "Retired HTML renderer or DOM adapter returned to a data owner; use src/legacy JSX and LegacySceneStore",
+    });
+}
 const retired = [
   "dist/work-synopsis.js",
   "dist/theme-preview.html",
@@ -70,6 +85,8 @@ const retired = [
   "dist/conversation-stage.js",
   "dist/lesson-sequence.js",
   "dist/perspective-reading.js",
+  "dist/comparison-view.js",
+  "dist/tokki-recap.js",
 ];
 const sourceFiles = [
   ...files.filter(

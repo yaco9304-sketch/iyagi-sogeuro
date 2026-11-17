@@ -1,3 +1,4 @@
+import { renderLegacy, legacyStore } from './render-legacy-scene.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -60,14 +61,14 @@ test('the r2 shore keeps the plea, the misreading, the reversal and “나도 �
 test('new tokki activities read r2 in order; the shore plea is a reading page, not an extra discussion topic', () => {
   const ui = new TokkiExperience(); ui.page = 'original'; ui.originalIndex = 2;
   assert.equal(ui.script, tokkiScript);
-  let view = ui.view();
-  assert(view.includes('3 / 4')); assert(view.includes('두 동강')); assert(!view.includes('요술인 줄'));
+  let view = renderLegacy(ui);
+  assert(view.includes('3/4')); assert(view.includes('두 동강')); assert(!view.includes('요술인 줄'));
   assert(view.includes('<small>앞뒤 줄거리 요약</small>'));
-  ui.originalIndex = 3; view = ui.view();
-  assert(view.includes('4 / 4')); assert(view.includes('요술인 줄')); assert(view.includes('data-original-kind="omission"'));
+  ui.originalIndex = 3; view = renderLegacy(ui);
+  assert(view.includes('4/4')); assert(view.includes('요술인 줄')); assert(view.includes('data-original-kind="omission"'));
   assert(!view.includes('<small>앞뒤 줄거리 요약</small>'), 'nothing on this page is summary');
-  ui.page = 'finish'; ui.topic = 'shore'; view = ui.view();
-  assert.equal((view.match(/data-topic="/g) || []).length, 3);
+  ui.page = 'finish'; ui.topic = 'shore'; view = renderLegacy(ui);
+  assert.equal((renderLegacy(ui, 'resources').match(/data-topic="/g) || []).length, 3);
   assert(view.includes('남은 것이라도 달라고 매달렸다'), 'the comparison keeps the plea in view');
   assert(!view.includes('약속을 지키지 않고'), 'the question does not prejudge the rabbit');
   assert(!view.includes('undefined'));
@@ -89,7 +90,7 @@ test('a saved r1 solo activity resumes with its own summary, drafts and progress
   assert.equal(now.store.get(old.attempt.id).script, tokkiScriptR1, 'saving again does not move it to r2');
   assert.equal(now.record('active').snapshot.readings.at(-1).text.includes('원작 요약'), true);
   const fresh = new TokkiExperience(new ExperienceRecords(storage)); fresh.enter();
-  fresh.recordAction('start-new', () => {}, { querySelector: () => null });
+  legacyStore(fresh).startNew();
   assert.equal(fresh.script, tokkiScript); assert.equal(fresh.originalPages.length, 4);
 });
 
@@ -143,12 +144,12 @@ test('a saved prince v2 solo resumes as v2 through render, reload and retry; lea
   const ui = new CharacterExperience(new ExperienceRecords(storage));
   ui.configure('happy-prince-v1'); ui.enter();
   assert.equal(ui.work, princeConversationV3, 'the choice screen belongs to the current edition'); assert(ui.entry);
-  assert(ui.view().includes('data-record-action="resume"') || ui.restorable(ui.store.get(ui.entry)));
-  ui.recordAction('resume', () => {}, { querySelector: () => null });
+  assert(renderLegacy(ui).includes('data-record-action="resume"') || ui.restorable(ui.store.get(ui.entry)));
+  legacyStore(ui).resume();
   assert.equal(ui.work, princeV2()); assert.equal(ui.draft, '이어 쓰던 초안'); assert.equal(ui.editing, true);
   assert.equal(ui.attempt.state.history[0].speech, '내가 직접 쓴 왕자의 말');
 
-  for (let i = 0; i < 3; i++) { assert.equal(ui.configure('happy-prince-v1'), true); ui.view(); assert.equal(ui.work, princeV2(), 'each render must keep the resumed edition'); assert.equal(ui.draft, '이어 쓰던 초안'); }
+  for (let i = 0; i < 3; i++) { assert.equal(ui.configure('happy-prince-v1'), true); renderLegacy(ui); assert.equal(ui.work, princeV2(), 'each render must keep the resumed edition'); assert.equal(ui.draft, '이어 쓰던 초안'); }
   ui.configure('happy-prince-v1', 'prince-statue'); assert.equal(ui.work, princeV2());
   assert.equal(ui.passage(2).pages, undefined, 'the older reading stays');
   ui.persist();
@@ -160,7 +161,7 @@ test('a saved prince v2 solo resumes as v2 through render, reload and retry; lea
   ui.configure('happy-prince-v1', 'prince-swallow'); assert.equal(ui.work.role, 'prince-swallow'); assert.equal(ui.draft, '');
   ui.configure('happy-prince-v1', 'prince-statue'); assert.equal(ui.work, princeConversationV3);
   ui.enter(); assert(ui.entry, 'coming back offers the saved v2 activity');
-  ui.recordAction('start-new', () => {}, { querySelector: () => null });
+  legacyStore(ui).startNew();
   assert.equal(ui.work, princeConversationV3); assert.equal(ui.attempt.version, 'prince-conversation-v3'); assert.equal(ui.draft, '');
   assert.equal(ui.record('active').script, characterScript(princeConversationV3));
 

@@ -1,3 +1,4 @@
+import { renderTurn, renderLegacy } from './render-legacy-scene.mjs';
 // Regressions for the adopted N3 Claude review fixes (P1-1, P1-3, P2-1, P2-2). The composer radio layout is checked in the N3 browser test.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,11 +20,11 @@ test('replies that echo an original line are marked as adaptations, with the sou
   const joke = firstReply('everlasting-shirt-v1', 's-joke');
   assert.equal(joke.item.origin.kind, 'adapted');
   assert.match(joke.item.origin.location, /만년 셔츠란 무어야/);
-  assert.match(joke.ui.reaction(joke.item), /원작 사건을 바탕으로 한 각색/);
+  assert.match(renderTurn(joke.ui,joke.item), /원작 사건을 바탕으로 한 각색/);
   const praise = firstReply('emperor-clothes-v1', 'e-praise');
   assert.equal(praise.item.origin.kind, 'adapted');
   assert.match(praise.item.origin.location, /Naa det fornøier os!/);
-  assert.match(praise.ui.reaction(praise.item), /원작 사건을 바탕으로 한 각색/);
+  assert.match(renderTurn(praise.ui,praise.item), /원작 사건을 바탕으로 한 각색/);
   const listen = firstReply('happy-prince-v1', 'p-listen');
   assert.deepEqual(listen.item.origin, princeOrigins.leaving);
   // The note separates the sourced leaving reason from the branch's own wording.
@@ -50,12 +51,12 @@ test('the mother passage stays inside Changnam’s report, with his lie and her 
 
 test('rabbit play scene shows no source detail; the folded recap, comparison and sources keep it', () => {
   const ui = new TokkiExperience(); ui.attempt = applyAction(enterCourt(createExperience()), 'claim'); ui.page = 'play';
-  const play = ui.view();
-  const scene = play.slice(play.indexOf('class="palace-encounter"'), play.indexOf('class="palace-tools"'));
-  assert(scene.includes('용왕이 되묻는다'));
+  const play = renderLegacy(ui);
+  const scene = play;
+  assert(scene.includes('용왕</span>'));assert(scene.includes(ui.attempt.state.last.text.split('“')[1]?.split('”')[0] || ui.attempt.state.last.text));
   assert(!scene.includes('이 대답의 바탕'));
-  assert(ui.history().includes('이 대답의 바탕'));
+  assert(renderLegacy(ui, 'resources').includes('이 대답의 바탕'));
   ui.topic = 'claim';
-  assert(ui.comparison().includes('이 대답의 바탕'));
-  assert(ui.sources().includes('각 대답의 바탕'));
+  assert(renderLegacy(ui, 'comparison').includes('이 대답의 바탕'));
+  assert(renderLegacy(ui, 'sources').includes('이 대답의 바탕'));
 });
