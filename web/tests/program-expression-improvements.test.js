@@ -1,3 +1,4 @@
+import {renderDeepWriting} from './render-deep-reading.mjs';
 import {renderClassDialogue} from './render-class-dialogue.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,7 +29,7 @@ test('신규 1: 정상 마침 경로(실패 전)에서도 제출하지 않고 �
     async request() { return { revision: 0, record: null }; },
   };
   const rw = new ClassReadingWriting(room, () => memory());
-  const toolsHtml = rw.tools({ finishable: true });
+  const toolsHtml = renderDeepWriting(rw);
   assert.match(toolsHtml, /data-class-writing-skip/);
   assert.match(toolsHtml, /제출하지 않고 마치기/);
   assert.match(toolsHtml, /제출 칸만 비우기/);

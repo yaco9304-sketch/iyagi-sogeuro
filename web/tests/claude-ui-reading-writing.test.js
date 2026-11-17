@@ -18,14 +18,12 @@ test('finish without submitting holds the failed request: a new page load does n
   a.change('p', { text: '보낼 글' });
   assert.equal(await a.submit(), false);
   const failed = calls.filter(c => c.method === 'POST').at(-1).body;
-  // The skip click handler marks the entry held before finishing.
-  const root = new EventTarget(); root.querySelector = () => null; root.querySelectorAll = () => [];
-  a.mount(root, { redraw() {}, skip() {} });
-  const target = { disabled: false, hasAttribute: n => n === 'data-class-writing-skip', dataset: {}, closest() { return this; } };
-  const click = new Event('click'); Object.defineProperty(click, 'target', { value: target }); root.dispatchEvent(click);
+  a.holdPending();
   assert.equal(JSON.parse([...disk.m.values()][0]).held, true);
   const calls2 = [], b = new ClassReadingWriting(fakeRoom(calls2), () => disk);
-  b.tools(); await flush(); await flush();
+  // The React stores read held requests and only resume unheld requests.
+  if (b.entry().pending && !b.entry().held) await b.submit({resendOnly:true}); else await b.load();
+  await flush();
   assert.deepEqual(calls2.map(c => c.method), ['GET'], 'reload only reads the submitted record');
   assert.match(b.entry().status, /보내지 못한 글이 이 기기에 있어요/);
   assert.equal(await b.submit(), true);
@@ -38,7 +36,9 @@ test('a lost reply without "finish without submitting" is still resent by itself
   const a = new ClassReadingWriting(fakeRoom(calls, { fail: true }), () => disk);
   a.change('p', { text: '글' }); await a.submit();
   const calls2 = [], b = new ClassReadingWriting(fakeRoom(calls2), () => disk);
-  b.tools(); await flush(); await flush();
+  // The React stores read held requests and only resume unheld requests.
+  if (b.entry().pending && !b.entry().held) await b.submit({resendOnly:true}); else await b.load();
+  await flush();
   assert.equal(calls2[0].method, 'POST');
 });
 

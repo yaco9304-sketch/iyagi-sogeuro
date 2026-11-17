@@ -106,5 +106,5 @@ test('old classes, private notes and unrelated stored records are never scanned 
   f.storage.setItem('iyagi-attempts-v1', 'OLD_SOLO_WRITING');
   f.client.change('reflection:change', { text: '낼 글' }); await f.client.submit();
   const sent = JSON.stringify(f.requests); assert(!sent.includes('PRIVATE_NOTE') && !sent.includes('OLD_SOLO_WRITING'));
-  f.room.snapshot.writingVersion = undefined; assert.equal(await f.client.submit(), false); assert.equal(f.client.tools(), '');
+  f.room.snapshot.writingVersion = undefined; assert.equal(await f.client.submit(), false); assert.equal(f.client.enabled, false);
 });
