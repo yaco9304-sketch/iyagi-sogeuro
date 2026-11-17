@@ -1,3 +1,4 @@
+@import url("prince-layout-pilot.css");
 /* A single editorial rhythm for the five connected-story experiences. */
 body:not(.teacher-dashboard) #ensemble { max-inline-size: 1200px; padding-block: 20px 48px; }
 body:not(.teacher-dashboard) .top { border-block-end: 1px solid #dce1d7; padding-block: 12px; }
