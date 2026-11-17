@@ -1,9 +1,8 @@
 import { editorialData, editorialText } from './editorial-copy.js';
-import { playEffect } from './sound-effects.js';
-import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot,mountFirstReading} from './first-reading.js';
+import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot} from './first-reading.js';
 import { markedConversationLine, displayReadingText, rabbitReadingQuestion, thoughtChanges } from './reading-support.js';
-import { comparisonView, bindComparison, reflectionSelection, returnToReflection } from './comparison-view.js';
-import { recapMarkup, mountRecap } from './tokki-recap.js';
+import { comparisonView } from './comparison-view.js';
+import { recapMarkup } from './tokki-recap.js';
 import { stageFor } from './tokki-stage.js';
 import { retryComparisonFor } from './tokki-retry-comparison.js';
 import { rabbitRetrySituation, retryContextMarkup, retryNextMarkup, retryScopeMarkup } from './retry-situation.js';
@@ -12,7 +11,7 @@ import * as tokkiDataR1 from './tokki-experience-data-v5.js';
 import * as tokkiDataInterim from './tokki-experience-data-v5r2-interim.js';
 import { actions, introduction, opening, provenance, sceneArt, sharedClaimHelp, version } from './tokki-experience-data-v5.js';
 import { contentDigest } from './content-digest.js';
-import { chooseMarkup, doneMarkup, saveStatusMarkup, syncSaveStatus, downloadRecordText } from './experience-records.js';
+import { chooseMarkup, doneMarkup, saveStatusMarkup, downloadRecordText } from './experience-records.js';
 import { createExperience, enterCourt, availableActions, applyAction, outcome, retryExperience, comparisonFor, observe, speechLimit, validAuthoredSpeech, turnPrompt } from './tokki-experience-engine.js';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -205,12 +204,6 @@ export class TokkiExperience {
     const meaning = comparisonFor(this.attempt, this.topic)?.gist;
     return meaning ? `체험에서 ‘${meaning}’를 고를 때 한 생각은, 원작을 읽고 나니` : '원작을 읽고 나니';
   }
-  syncReadingMarkControls(root) {
-    const marked = this.selectedReadingMark();
-    root.querySelectorAll('[data-palace="mark-line"]').forEach(control => control.setAttribute('aria-pressed', String(marked?.turn === Number(control.dataset.markTurn) && marked?.part === control.dataset.markPart)));
-    root.querySelectorAll('[data-palace="clear-mark"]').forEach(control => { control.hidden = !marked; });
-    root.querySelectorAll('[data-reading-mark-status]').forEach(node => { node.textContent = [this.markNotice, marked ? `${marked.label} · ${marked.text}` : '아직 짚은 말이 없어요.'].filter(Boolean).join(' '); });
-  }
   sourceTurns() {
     const pages = this.originalPages.map((p, i) => topicOf(p) === this.topic ? i : -1).filter(i => i >= 0);
     if (pages.length < 2) return '';
@@ -297,122 +290,5 @@ export class TokkiExperience {
     }
     return `<article class="palace-sheet" data-palace-page="${this.entry ? 'choose' : this.page}" data-palace-revision="${s.revision}">${this.page === 'done' && !this.entry ? '' : saveStatusMarkup(this.store)}${body}</article>`;
   }
-  mount(container, render) {
-    this.cleanupRecap?.(); this.cleanupRecap = null;
-    const sheet = container.querySelector('.palace-sheet');
-    mountFirstReading(sheet,this,render,()=>syncSaveStatus(sheet,this.store));
-    this.cleanupRecap = mountRecap(sheet, () => { this.readReturn = null; this.page = 'opening'; render(); })?.cleanup;
-    const stage = sheet.querySelector('.palace-stage');
-    if (stage) {
-      this.seenStages.add(stage.dataset.stageKey);
-      this.stagePlace = stage.dataset.stagePlace;
-      const fail = () => { stage.hidden = true; };
-      stage.querySelectorAll('img').forEach(img => {
-        img.addEventListener('error', fail, { once: true });
-        if (img.complete && !img.naturalWidth) fail();
-      });
-    }
-    const observation = sheet.querySelector('#palace-observe');
-    observation?.addEventListener('close', () => sheet.querySelector('[data-palace="observe"]')?.focus({ preventScroll: true }));
-    observation?.addEventListener('click', event => {
-      if (event.target !== observation) return;
-      const box = observation.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) observation.close();
-    });
-    sheet.addEventListener('change', event => {
-      if (event.target.name === 'reading-thought-change' && Object.hasOwn(thoughtChanges, event.target.value)) {
-        this.annotations[this.topic] = { ...this.annotations[this.topic], change: event.target.value }; this.persist(); syncSaveStatus(sheet, this.store); return;
-      }
-      if (event.target.name !== 'palace-action') return;
-      this.chooseMeaning(event.target.value);
-      const preview = sheet.querySelector('[data-palace-speech]');
-      if (preview) preview.textContent = actions[this.selected].speech;
-      const edit = sheet.querySelector('[data-palace="edit-speech"]');
-      if (edit) edit.hidden = false;
-      if (this.editing) {
-        if (!this.hasOwnDraft()) sheet.querySelector('#palace-authored').value = this.drafts[this.draftKey()];
-        sheet.querySelector('[data-palace-meaning]').textContent = `내가 고른 뜻: ${actions[this.selected].gist}`;
-        sheet.querySelector('[data-palace="commit"]').textContent = `‘${actions[this.selected].label}’ 뜻으로 말하기`;
-      }
-      const commit = sheet.querySelector('[data-palace="commit"]');
-      commit.disabled = this.editing && !validAuthoredSpeech(this.drafts[this.draftKey()]);
-      // On low laptop and tablet heights a long reply can push the speak button below the fold; bring it into view
-      // once a meaning is chosen, without moving the page when it is already visible.
-      commit.scrollIntoView?.({ block: 'nearest' });
-      this.persist(); syncSaveStatus(sheet, this.store);
-    });
-    sheet.addEventListener('input', event => {
-      if (event.target.id === 'palace-reflection') this.responses[this.topic] = event.target.value;
-      if (event.target.id === 'palace-authored') {
-        this.drafts[this.draftKey()] = event.target.value; this.draftEdits[this.draftKey()] = true;
-        sheet.querySelector('[data-palace="commit"]').disabled = !validAuthoredSpeech(event.target.value);
-        sheet.querySelector('#palace-write-error').textContent = this.draftError(event.target.value);
-      }
-      if (['palace-reflection', 'palace-authored'].includes(event.target.id)) { this.persist(); syncSaveStatus(sheet, this.store); }
-    });
-    bindComparison(sheet, this);
-    sheet.addEventListener('submit', event => { if (event.target.method !== 'dialog') event.preventDefault(); });
-    sheet.addEventListener('click', event => {
-      const recordControl = event.target.closest('[data-record-action]');
-      if (recordControl && !recordControl.disabled && this.recordAction(recordControl.dataset.recordAction, render, container)) return;
-      const control = event.target.closest('[data-palace]');
-      if (!control || control.disabled) return;
-      const action = control.dataset.palace;
-      if (action === 'observe') { observation.showModal(); return; }
-      if (action === 'close-observe') { observation.close(); return; }
-      if (action === 'begin') { this.readReturn = null; this.page = 'opening'; }
-      else if (action === 'opening') { this.readReturn = this.page; this.page = 'opening'; }
-      else if (action === 'opening-next') { this.page = this.readReturn || (this.firstReading && !this.firstReading.entered ? 'first-reading' : 'play'); this.readReturn = null; }
-      else if (action === 'enter') { this.attempt = enterCourt(this.attempt); this.selected = ''; this.editing = false; this.page = 'play'; }
-      else if (action === 'edit-speech') {
-        if (!this.hasOwnDraft()) this.drafts[this.draftKey()] = actions[this.selected].speech; this.editing = true;
-      } else if (action === 'clear-draft') { this.drafts[this.draftKey()] = ''; this.draftEdits[this.draftKey()] = true; }
-      else if (action === 'cancel-draft') this.editing = false;
-      else if (action === 'commit') {
-        const next = applyAction(this.attempt, this.selected, Number(sheet.dataset.palaceRevision), this.editing && this.hasOwnDraft() ? this.drafts[this.draftKey()] : undefined);
-        if (next === this.attempt) return;
-        playEffect('confirm');
-        delete this.drafts[this.draftKey()]; delete this.draftEdits[this.draftKey()]; this.editing = false;
-        this.attempt = next; this.selected = ''; this.page = outcome(next) ? 'ending' : 'play';
-      } else if (action === 'original') { this.readReturn = this.page === 'finish' ? 'finish' : null; this.page = 'original'; this.originalIndex = 0; }
-      else if (action === 'reread') { this.reflectionSelection = reflectionSelection(container, 'palace-reflection'); this.readReturn = 'finish'; this.originalIndex = this.originalPages.findIndex(p => topicOf(p) === this.topic); this.page = 'original'; }
-      else if (action === 'original-next') {
-        if (this.originalIndex < this.originalPages.length - 1) { this.originalIndex++; playEffect('page'); }
-        else { this.page = 'finish'; this.readReturn = null; }
-      } else if (action === 'original-back' && this.originalIndex > 0) { this.originalIndex--; playEffect('page'); }
-      else if (action === 'reading-return') { this.page = this.readReturn || 'finish'; this.readReturn = null; }
-      else if (action === 'mark') { this.topic = topicOf(this.originalPages[this.originalIndex]); this.marked = this.topic; }
-      else if (action === 'topic') { this.topic = control.dataset.topic; this.reflectionPage = null; this.markNotice = ''; this.comparisonPane = 'source'; }
-      else if (action === 'source-prev' || action === 'source-next') {
-        const pages = this.originalPages.map((p, i) => topicOf(p) === this.topic ? i : -1).filter(i => i >= 0);
-        const position = pages.indexOf(this.sourcePage) + (action === 'source-prev' ? -1 : 1);
-        if (pages[position] === undefined) return;
-        this.reflectionPage = pages[position]; playEffect('page');
-      }
-      else if (action === 'reading-support') { this.syncReadingMarkControls(sheet); sheet.querySelector('[data-rabbit-reading-support]').showModal(); return; }
-      else if (action === 'mark-line' || action === 'clear-mark') {
-        const mark = action === 'clear-mark' ? null : { turn: Number(control.dataset.markTurn), part: control.dataset.markPart };
-        if (mark && !markedConversationLine({ speakers: names }, this.attempt, mark)) return;
-        const annotation = { ...this.annotations[this.topic] };
-        if (mark) annotation.mark = mark; else delete annotation.mark;
-        this.markNotice = ''; this.annotations[this.topic] = annotation;
-      }
-      else if (action === 'clear-thought-change') { delete this.annotations[this.topic]?.change; }
-      else if (action === 'retry') {
-        const next = retryExperience(this.attempt);
-        if (next === this.attempt) return;
-        this.store?.put(this.record('retried'), { active: false });
-        this.completed.push({ attempt: this.attempt, responses: structuredClone(this.responses), annotations: structuredClone(this.annotations), marked: this.marked });
-        this.attempt = next; this.page = 'play'; this.selected = ''; this.drafts = {}; this.draftEdits = {}; this.editing = false; this.responses = {}; this.annotations = {}; this.marked = null; this.topic = 'claim';
-      } else if (action === 'restart') { this.store?.setActive(tokkiWork, null); this.reset(); this.entered = true; this.freshPage = 'cover'; }
-      else return;
-      this.persist();
-      render();
-      if (action === 'mark-line' || action === 'clear-mark') container.querySelector('[data-palace=reading-support]')?.focus();
-      if (action === 'reading-return') returnToReflection(container, 'palace-reflection', this.reflectionSelection);
-      if (['edit-speech', 'clear-draft'].includes(action)) container.querySelector('#palace-authored')?.focus();
-      else if (action === 'opening-next' && this.editing) container.querySelector('#palace-authored')?.focus();
-      else if (action === 'cancel-draft') container.querySelector('[data-palace="edit-speech"]')?.focus();
-    });
-  }
+
 }

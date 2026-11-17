@@ -212,15 +212,6 @@ export function saveStatusMarkup(store, { download = true } = {}) {
   if (!message) return '';
   return `<div class="experience-save-status" data-experience-save="${store.mode}"><p role="status">${escape(message)}</p>${download && !store.saved ? actionButton('download-text', '글 내려받기') : ''}</div>`;
 }
-export function syncSaveStatus(root, store) {
-  if (!store) return;
-  const current = root.querySelector('[data-experience-save]');
-  const next = saveStatusMarkup(store);
-  if (current?.dataset.experienceSave === store.mode && next) return;
-  if (!next) { current?.remove(); return; }
-  if (current) current.outerHTML = next;
-  else root.insertAdjacentHTML('afterbegin', next);
-}
 
 export function confirmMarkup(scope) {
   return `<div class="experience-confirm" data-record-confirm role="group" aria-label="지우기 확인"><p>${escape(scope)} 이 기기에서 지울까요? 지우면 되돌릴 수 없어요.</p>${actionButton('delete-confirm', '지우기')}${actionButton('delete-cancel', '취소')}</div>`;

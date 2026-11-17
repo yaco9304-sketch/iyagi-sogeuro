@@ -1,0 +1,99 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { creditsModel } from "../contracts/credits.ts";
+import type { Media } from "../contracts/credits.ts";
+function Link({ url, children }: { url: string; children: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+function MediaItem({ item }: { item: Media }) {
+  return (
+    <>
+      <p>
+        {item.label} · {item.tool}
+        {item.model ? ` · ${item.model}` : ""}
+        {item.license ? ` · ${item.license}` : ""}
+      </p>
+      {item.files.length ? (
+        <p className="small-note">{item.files.join(", ")}</p>
+      ) : null}
+    </>
+  );
+}
+function Credits() {
+  const data = creditsModel();
+  return (
+    <>
+      <details open>
+        <summary>작품별 원전 판본</summary>
+        {data.works.map((work, index) => (
+          <section key={index}>
+            <h3>{work.title}</h3>
+            <p>
+              <Link url={work.source.url}>{work.source.title}</Link> ·{" "}
+              {work.source.edition}
+            </p>
+            <p>{work.source.provider}</p>
+            <p>{work.source.license}</p>
+          </section>
+        ))}
+        <p>
+          표시 대목은 원전을 현대어로 옮겼어요. 체험 장면과 다른 선택의 전개는
+          체험을 위해 새로 썼어요.
+        </p>
+      </details>
+      <details>
+        <summary>AI 생성 삽화·배경 영상</summary>
+        {data.illustrations.map((item, index) => (
+          <MediaItem key={index} item={item} />
+        ))}
+      </details>
+      <details>
+        <summary>배경 재질</summary>
+        {data.materials.map((item, index) => (
+          <MediaItem key={index} item={item} />
+        ))}
+      </details>
+      <details>
+        <summary>글꼴</summary>
+        {data.fonts.map((font, index) => (
+          <p key={index}>
+            <Link url={font.url}>{font.name}</Link> · {font.license}
+          </p>
+        ))}
+      </details>
+      <details>
+        <summary>음악</summary>
+        {data.music.map((music, index) => (
+          <section key={index}>
+            <p>
+              <Link url={music.sourcePage}>{music.title}</Link> · {music.artist}
+            </p>
+            <p>
+              <Link url={music.licenseUrl}>{music.license}</Link> ·{" "}
+              {music.modification}
+            </p>
+            <p>{music.attribution}</p>
+          </section>
+        ))}
+      </details>
+    </>
+  );
+}
+export function mountCredits(element: Element | null) {
+  if (!(element instanceof HTMLElement)) return;
+  const root = createRoot(element);
+  root.render(
+    <StrictMode>
+      <Credits />
+    </StrictMode>,
+  );
+  return {
+    dispose() {
+      root.unmount();
+    },
+  };
+}

@@ -8,7 +8,7 @@ import { teacherViewLabels, works } from '../services/teacher-store.js';
 import type { TeacherStore, TeacherView } from '../services/teacher-store.js';
 
 type State = ReturnType<TeacherStore['getSnapshot']>;
-type Props = { classStore:ClassTeacherStore;store: TeacherStore; container: HTMLElement; errorElement: Element | null; studentBase: string };
+type Props = { classStore:ClassTeacherStore;store: TeacherStore; container: HTMLElement; errorElement: Element | null; studentBase: string; onError:((message:string)=>void)|null };
 type TaskProps = { view: TeacherView; description?: string; store: TeacherStore; id?: string };
 function Task({ view, description, store, id }: TaskProps) {
   return <button id={id ?? `teacher-open-${view}`} type="button" className="teacher-task" data-teacher-view={view} onClick={() => store.navigate(view)}><span><strong>{teacherViewLabels[view]}</strong>{description ? <small>{description}</small> : null}</span><span aria-hidden="true">→</span></button>;
@@ -44,13 +44,13 @@ function WritingPanel({ state, store, locked }: { state: State; store: TeacherSt
   </section>;
 }
 type Forms = { episode: WorkId; groups: string; code: string; key: string };
-export function Dashboard({ classStore,store, container, errorElement, studentBase }: Props) {
+export function Dashboard({ classStore,store, container, errorElement, studentBase, onError }: Props) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const [mode,setMode]=useState<'ensemble'|'classroom'>(()=>classStore.getSnapshot().pending||(classStore.getSnapshot().session&&!state.session.credentials)?'classroom':'ensemble');
   const view = state.navigation.at(-1) ?? 'home', parent = state.navigation.at(-2), s = state.snapshot;
   const credentials = state.session.credentials, locked = state.busy || state.session.pending !== null;
   const [forms, setForms] = useState<Forms>({ episode: 'palace-draft-v4', groups: '1', code: '', key: '' });
-  useLayoutEffect(() => { if (errorElement) errorElement.textContent = mode==='ensemble'?state.error:''; }, [errorElement, state.error, mode]);
+  useLayoutEffect(() => { const message=mode==='ensemble'?state.error:'';if(onError)onError(message);else if(errorElement)errorElement.textContent=message; }, [errorElement, state.error, mode, onError]);
   useLayoutEffect(() => {
     if(mode!=='ensemble')return;
     const modal = container.closest<HTMLElement>('#teacher-dialog');

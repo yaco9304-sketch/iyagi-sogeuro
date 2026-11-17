@@ -1,6 +1,5 @@
 import { editorialData } from './editorial-copy.js';
 import { soloRoleBriefing, roleBriefingMarkup } from './solo-role-briefing.js';
-import { playEffect } from './sound-effects.js';
 import {characterWorkFor} from './character-experience-data.js';
 import {getEpisode} from './episode-registry.js';
 import {originalPages} from './tokki-experience-data-v5r2.js';
@@ -50,15 +49,4 @@ export function firstReadingMemory(config,state){
 }
 export function firstReadingSnapshot(config,state){
  return config && state && (state.entered || state.position || state.note)?[{title:'체험 전 첫 생각',label:'체험 전 원작 대목 · 선택 메모',text:config.pages.map(p=>[p.label,p.title,...p.blocks.map(b=>`${b.kind==='summary'?'원작 요약 · ':''}${b.speaker?b.speaker+': ':''}${b.text}`),p.location].join('\n')).join('\n\n'),response:state.note}]:[];
-}
-export function mountFirstReading(sheet,owner,render,sync){
- const state=owner.firstReading,config=owner.firstReadingConfig();if(!state || !config)return;
- const redraw=()=>{owner.persist();render();document.querySelector('#chapter-title')?.focus();};
- sheet.querySelector('#first-reading-note')?.addEventListener('input',event=>{state.note=event.target.value;owner.persist();sync?.();});
- sheet.querySelector('[data-first-reading-form]')?.addEventListener('submit',event=>{event.preventDefault();state.entered=true;owner.page='play';redraw();});
- sheet.querySelectorAll('[data-first-reading]').forEach(button=>button.addEventListener('click',()=>{
-  if(button.dataset.firstReading==='start')return;
-  const previous=state.position;
-  state.position=Math.max(0,Math.min(config.pages.length,state.position+(button.dataset.firstReading==='next'?1:-1)));if(previous!==state.position)playEffect('page');redraw();
- }));
 }

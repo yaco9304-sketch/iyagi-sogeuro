@@ -1,4 +1,4 @@
-import { firstReadingFor, newFirstReading, firstReadingView, mountFirstReading } from './first-reading.js';
+import { firstReadingFor, newFirstReading, firstReadingView } from './first-reading.js';
 const roles = {
  'palace-draft-v4':['rabbit','turtle'], 'honggildong-v3':['gildong','father'],
  'happy-prince-v1':['prince-statue','prince-swallow'], 'everlasting-shirt-v1':['shirt-changnam','shirt-teacher'],
@@ -14,4 +14,4 @@ export function prepareConnectedReading(solo, episode, seat) {
  if(!solo.firstReading)solo.firstReading=newFirstReading(config);
  return config;
 }
-export { firstReadingView, mountFirstReading };
+export { firstReadingView };

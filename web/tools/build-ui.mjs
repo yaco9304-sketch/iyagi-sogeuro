@@ -10,6 +10,7 @@ await mkdir(output, { recursive: true });
 const result = await build({
   absWorkingDir: web,
   entryPoints: {
+    "auxiliary-workspace": "src/overlays/mount.tsx",
     "archive-story": "src/archive/mount.tsx",
     "prince-workspace": "src/prince/mount.tsx",
     "class-teacher": "src/teacher/class-mount.tsx",

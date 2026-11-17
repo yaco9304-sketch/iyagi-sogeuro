@@ -4,7 +4,7 @@ import { createAttempt, validAttempt, episodeFor } from './story-engine.js';
 import { applyPresentation } from './book-presentation.js';
 import { ensembleWorks, isEnsemble } from './ensemble-content.js';
 import { experienceComparisonRoute, experienceComparisonIds } from './experience-comparison.js';
-import { openPerspectiveReading } from './perspective-reading.js';
+import { openPerspectiveReading } from './react/auxiliary-workspace.js';
 import { ClassReadingWriting } from './class-reading-writing.js';
 import { ClassroomDialogue } from './classroom-dialogue.js';
 import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.js';
@@ -247,8 +247,8 @@ function renderLegacyScene(owner) {
     disposeLegacyScene(); utilityNav.remove(); notice.remove(); container.replaceChildren();
     legacyScene = mountLegacyScene(container, { owner, utility: utilityNav, notice,
       onBoundary() { queueMicrotask(() => render()); },
-      onSynopsis() { openSynopsis(episode.id, container.querySelector('[data-action="read-synopsis"]')); },
-      onPerspective(work, role, button) { openPerspectiveReading(work, role, button); },
+      onSynopsis() { openSynopsis(episode.id); },
+      onPerspective(work, role) { openPerspectiveReading(work, role); },
     });
   } else legacyScene.refresh();
   refreshTools();

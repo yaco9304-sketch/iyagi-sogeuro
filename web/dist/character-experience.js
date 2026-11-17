@@ -1,7 +1,6 @@
 import { editorialData, editorialText } from './editorial-copy.js';
-import { playEffect } from './sound-effects.js';
-import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot,mountFirstReading} from './first-reading.js';
-import { comparisonView, bindComparison, reflectionSelection, returnToReflection } from './comparison-view.js';
+import {firstReadingFor,newFirstReading,restoreFirstReading,firstReadingView,firstReadingMemory,firstReadingSnapshot} from './first-reading.js';
+import { comparisonView } from './comparison-view.js';
 import { readingMark, readingSupport, literaryReadingQuestion, thoughtChanges, discussionChanges, displayReadingText, passageVocabulary } from './reading-support.js';
 import { roleSceneArt } from './role-scene-art.js';
 import { splitLine } from './tokki-stage.js';
@@ -11,7 +10,7 @@ import { characterWorkFor } from './character-experience-data.js';
 import { createCharacterAttempt, characterChoices, speakAsCharacter, characterResult, retryCharacter, retryExchangeRead, characterMoment, speechLimit, validAuthoredSpeech } from './character-experience-engine.js';
 import { retryComparisonFor } from './tokki-retry-comparison.js';
 import { characterRetrySituation, retryContextMarkup, retryNextMarkup, retryScopeMarkup } from './retry-situation.js';
-import { chooseMarkup, doneMarkup, saveStatusMarkup, syncSaveStatus, downloadRecordText } from './experience-records.js';
+import { chooseMarkup, doneMarkup, saveStatusMarkup, downloadRecordText } from './experience-records.js';
 import { sourceRelationLabels } from './gildong-reading.js';
 import { branchBasisMarkup } from './branch-basis.js';
 const contextLabel = '이 대목의 상황 · 안내';
@@ -205,16 +204,6 @@ export class CharacterExperience {
     const meaning = this.reflectionMeaning();
     return meaning ? `체험에서 ‘${meaning}’를 고를 때 한 생각은, 원작을 읽고 나니` : '원작을 읽고 나니';
   }
-  syncReadingMarkControls(root) {
-    const marked = this.selectedReadingMark();
-    root.querySelectorAll('[data-character="mark-line"]').forEach(control => {
-      control.setAttribute('aria-pressed', String(marked?.turn === Number(control.dataset.markTurn) && marked?.part === control.dataset.markPart));
-    });
-    root.querySelectorAll('[data-character="clear-mark"]').forEach(control => { control.hidden = !marked; });
-    root.querySelectorAll('[data-reading-mark-status]').forEach(node => {
-      node.textContent = [this.markNotice, marked ? `${marked.label} · ${marked.text}` : '아직 짚은 말이 없어요.'].filter(Boolean).join(' ');
-    });
-  }
   readingQuestion() { return this.readingSupportEnabled() ? literaryReadingQuestion(this.work, this.attempt, this.passage()) : this.passage().question; }
   readingSupportTools() {
     if (!this.readingSupportEnabled()) return '';
@@ -295,95 +284,6 @@ export class CharacterExperience {
     const page = this.entry ? 'choose' : this.page;
     return `<article class="palace-sheet character-work" data-character-page="${page}" data-character-work="${w.episode}" data-character-version="${w.version}" data-character-revision="${state.revision}">${this.page === 'done' && !this.entry ? '' : saveStatusMarkup(this.store)}${content}</article>`;
   }
-  mount(container, render) {
-    const sheet = container.querySelector('.character-work');
-    if (!sheet) return;
-    mountFirstReading(sheet,this,render,()=>syncSaveStatus(sheet,this.store));
-    sheet.addEventListener('change', event => {
-      if (event.target.name === 'reading-thought-change') {
-        const id = this.passage().id; this.annotations[id] = { ...this.annotations[id], change: event.target.value }; this.annotationChanged?.(id); this.persist(); syncSaveStatus(sheet, this.store); return;
-      }
-      if (event.target.name !== 'character-action') return;
-      this.chooseMeaning(event.target.value);
-      const selected = this.selectedChoice();
-      const field = sheet.querySelector('#character-authored');
-      if (field && field.value !== this.draft) field.value = this.draft;
-      const preview = sheet.querySelector('[data-character-speech]');
-      if (preview) preview.textContent = selected.speech;
-      const meaning = sheet.querySelector('[data-character-meaning]');
-      if (meaning) meaning.textContent = `내가 고른 뜻: ${selected.gist || selected.label}`;
-      const commit = sheet.querySelector('[data-character="commit"]');
-      commit.disabled = !this.canCommit() || (this.editing && !validAuthoredSpeech(this.draft));
-      commit.textContent = this.commitLabel(selected);
-      const edit = sheet.querySelector('[data-character="edit"]');
-      if (edit) edit.hidden = selected.kind === 'action';
-      this.persist(); syncSaveStatus(sheet, this.store);
-    });
-    sheet.addEventListener('input', event => {
-      if (event.target.id === 'character-reflection') this.responses[this.passage().id] = event.target.value;
-      if (event.target.id === 'character-authored') {
-        this.writeDraft(event.target.value);
-        sheet.querySelector('#character-error').textContent = this.draftError();
-        sheet.querySelector('[data-character="commit"]').disabled = !this.canCommit() || !validAuthoredSpeech(this.draft);
-      }
-      if (['character-reflection', 'character-authored'].includes(event.target.id)) { this.persist(); syncSaveStatus(sheet, this.store); }
-    });
-    bindComparison(sheet, this);
-    sheet.addEventListener('submit', event => { if (event.target.getAttribute('method') !== 'dialog') event.preventDefault(); });
-    sheet.addEventListener('click', event => {
-      const recordControl = event.target.closest('[data-record-action]');
-      if (recordControl && !recordControl.disabled && this.recordAction(recordControl.dataset.recordAction, render, container)) return;
-      const control = event.target.closest('[data-character]');
-      if (!control || control.disabled) return;
-      const action = control.dataset.character;
-      if (action === 'begin') { this.page = this.readReturn || (this.firstReading && !this.firstReading.entered ? 'first-reading' : 'play'); this.readReturn = null; }
-      else if (action === 'context') { this.readReturn = 'play'; this.page = 'opening'; }
-      else if (action === 'edit') this.openComposer();
-      else if (action === 'cancel') this.editing = false;
-      else if (action === 'commit') {
-        if (!this.commitAction(Number(sheet.dataset.characterRevision))) return;
-        playEffect('confirm');
-      } else if (action === 'original') { this.page = 'original'; this.originalIndex = 0; this.sourcePage = 0; this.readReturn = null; }
-      
-      else if (action === 'next') {
-        if (this.sourcePage < (this.passage(this.originalIndex).pages?.length || 1) - 1) { this.sourcePage++; playEffect('page'); }
-        else { this.topic = this.originalIndex; this.page = 'finish'; this.sourcePage = this.comparePage(); this.readReturn = null; }
-      }
-      else if (action === 'source-prev' || action === 'source-next') {
-        const p = this.passage(this.page === 'original' ? this.originalIndex : this.topic);
-        const previous = this.sourcePage;
-        this.sourcePage = Math.max(0, Math.min((p.pages?.length || 1) - 1, this.sourcePage + (action === 'source-prev' ? -1 : 1)));
-        if (previous !== this.sourcePage) playEffect('page');
-      }
-      else if (action === 'reread') { this.reflectionSelection = reflectionSelection(container, 'character-reflection'); this.comparedPage = this.sourcePage; this.originalIndex = this.topic; this.page = 'original'; this.sourcePage = 0; this.readReturn = 'finish'; }
-      else if (action === 'return') { this.page = this.readReturn || 'finish'; this.readReturn = null; this.sourcePage = this.comparedPage ?? this.comparePage(); this.comparedPage = null; }
-      else if (action === 'topic') { this.topic = Number(control.dataset.topic); this.markNotice = ''; this.sourcePage = this.comparePage(); this.comparisonPane = 'source'; control.closest('details')?.removeAttribute('open'); }
-      else if (action === 'reading-support') { this.syncReadingMarkControls(sheet); sheet.querySelector('[data-reading-support]').showModal(); return; }
-      else if (action === 'mark-line' || action === 'clear-mark' || action === 'clear-thought-change') {
-        const id = this.passage().id, a = { ...this.annotations[id] };
-        if (action === 'mark-line') { const mark = { turn: Number(control.dataset.markTurn), part: control.dataset.markPart }; if (!readingMark(this.work, this.attempt, this.passage(), mark)) return; this.markNotice = a.mark && JSON.stringify(a.mark) !== JSON.stringify(mark) ? '앞서 짚은 말을 새 말로 바꿨어요.' : ''; a.mark = mark; }
-        else if (action === 'clear-mark') { delete a.mark; this.markNotice = ''; } else delete a.change;
-        this.annotations[id] = a; this.annotationChanged?.(id);
-      }
-      else if (action === 'retry-picker') { sheet.querySelector('[data-retry-picker]').showModal(); return; }
-      else if (action === 'retry') {
-        const next = retryCharacter(this.work, this.attempt, Number(control.dataset.retryIndex || 0));
-        if (next === this.attempt) return;
-        this.store?.put(this.record('retried'), { active: false });
-        this.completed.push({ attempt: this.attempt, responses: structuredClone(this.responses), annotations: structuredClone(this.annotations) });
-        this.attempt = next; this.page = 'play'; this.responses = {}; this.annotations = {}; this.topic = 0; this.sourcePage = 0; this.selected = ''; this.editing = false; this.draft = ''; this.draftEdited = false;
-      }
-      else return;
-      if (this.page === 'original') { const p = this.passage(this.originalIndex); if (this.sourcePage >= (p.pages?.length || 1) - 1) this.readThrough.add(p.id); }
-      this.persist();
-      render();
-      if (action === 'mark-line' || action === 'clear-mark') container.querySelector('[data-character=reading-support]')?.focus();
-      if (action === 'clear-thought-change') { const details = container.querySelector('.palace-reading-support > details'); if (details) details.open = true; container.querySelector('[name=reading-thought-change]')?.focus(); }
-      if (action === 'return') returnToReflection(container, 'character-reflection', this.reflectionSelection);
-      if (action === 'edit' || (action === 'begin' && this.editing)) container.querySelector('#character-authored')?.focus();
-    });
-  }
-  // Returns true when the click was an N1 record control handled here.
   recordAction(action, render, container) {
     if (action === 'resume' && this.entry) {
       const saved = this.store.get(this.entry);

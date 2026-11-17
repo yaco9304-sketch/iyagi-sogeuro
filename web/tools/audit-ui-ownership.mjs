@@ -50,6 +50,8 @@ const migrated = [
   "dist/classroom.js",
   "dist/ensemble-ui.js",
   "dist/teacher-entry.js",
+  "dist/teacher-panel.js",
+  "dist/asset-credits.js",
   "experiments/prince-preview.js",
 ];
 const violations = [];
@@ -67,6 +69,7 @@ const retired = [
   "dist/theme-preview.js",
   "dist/conversation-stage.js",
   "dist/lesson-sequence.js",
+  "dist/perspective-reading.js",
 ];
 const sourceFiles = [
   ...files.filter(

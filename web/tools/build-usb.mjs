@@ -1,3 +1,4 @@
+import { moduleScriptSources, stripModuleScripts } from './html-module-scripts.mjs';
 import { build } from 'esbuild';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -34,7 +35,7 @@ for (const name of ['dist', 'src', 'experiments', 'tsconfig.json', 'server', 'se
 await cp(join(source, 'dist'), usb, { recursive: true });
 const readerData = JSON.parse(await readFile(join(source, 'dist/literary-reader-data.json'), 'utf8'));
 const originalIndex = await readFile(join(usb, 'index.html'), 'utf8');
-const entries = [...originalIndex.matchAll(/<script src="([^"]+)" type="module"><\/script>/g)].map(match => `import './${match[1]}';`).join('\n');
+const entries = moduleScriptSources(originalIndex).map(entry => `import './${entry}';`).join('\n');
 if (!entries) throw Error('시작 스크립트를 찾지 못했어요.');
 const result = await build({
   absWorkingDir: web,
@@ -63,7 +64,7 @@ const result = await build({
 });
 await writeFile(join(usb, 'usb-app.js'), result.outputFiles[0].contents);
 let index = await readFile(join(usb, 'index.html'), 'utf8');
-index = index.replace(/\s*<script\b[^>]*type="module"[^>]*><\/script>/g, '');
+index = stripModuleScripts(index);
 index = index.replace(/\s*<link\b[^>]*as="font"[^>]*>/g, '');
 index = index.replace('</head>', '  <script src="usb-app.js" defer></script>\n</head>');
 await writeFile(join(usb, 'index.html'), index);
@@ -71,9 +72,7 @@ await writeFile(join(usb, 'index.html'), index);
 // The current book entry navigates to ensemble.html. It also needs a classic
 // script: a local file cannot load the original ESM graph in Chrome.
 const ensembleHtml = await readFile(join(usb, 'ensemble.html'), 'utf8');
-const ensembleEntries = [...ensembleHtml.matchAll(/<script\b([^>]*)>\s*<\/script>/g)]
-  .filter(match => /\btype="module"/.test(match[1]))
-  .map(match => /\bsrc="([^"]+)"/.exec(match[1])?.[1]);
+const ensembleEntries = moduleScriptSources(ensembleHtml);
 if (!ensembleEntries.length || ensembleEntries.some(entry => !entry)) throw Error('연결 사건 시작 스크립트를 확인해 주세요.');
 const ensembleBundle = await build({
   absWorkingDir: web,
@@ -92,7 +91,7 @@ const ensembleBundle = await build({
 const { ensembleWorks } = await import('../dist/ensemble-content.js');
 const offlineNotice = '<main><h1>교사·모둠 수업은 서버 실행이 필요해요</h1><a href="index.html#solo">혼자 하기로</a></main>';
 await writeFile(join(usb, 'usb-ensemble.js'), `if(new URLSearchParams(location.search).has('teacher')||!${JSON.stringify(Object.keys(ensembleWorks))}.includes(new URLSearchParams(location.search).get('solo'))){document.body.innerHTML=${JSON.stringify(offlineNotice)};}else{\n${ensembleBundle.outputFiles[0].text}\n}\n`);
-await writeFile(join(usb, 'ensemble.html'), ensembleHtml.replace(/\s*<script\b[^>]*type="module"[^>]*>\s*<\/script>/g, '').replace('</head>', '<script src="usb-ensemble.js" defer></script></head>'));
+await writeFile(join(usb, 'ensemble.html'), stripModuleScripts(ensembleHtml).replace('</head>', '<script src="usb-ensemble.js" defer></script></head>'));
 
 // The separate three-night edition shares the same settings UI. Bundle its
 // asynchronous import into its classic script too, so file:// needs no ESM fetch.
