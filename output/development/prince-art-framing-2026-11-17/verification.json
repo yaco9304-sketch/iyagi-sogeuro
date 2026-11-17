@@ -1,0 +1,23 @@
+{
+  "source_commit": "d9d5052da471713a344e9db68a0095417e07e676",
+  "checks": {
+    "web_build": "passed",
+    "happy_prince_browser_cases": 64,
+    "engines": [
+      "Chromium",
+      "Playwright WebKit"
+    ],
+    "full_image_modal": {
+      "source": "assets/scenes/prince-ruby-returned-v5.png",
+      "object_fit": "contain",
+      "natural_dimensions": [
+        1672,
+        941
+      ]
+    },
+    "git_diff_check": "passed",
+    "pending_tracked_paths_preserved": 59,
+    "responsive_art_fixture_screenshots": 8
+  },
+  "scope": "Happy Prince solo pilot; no manuscript, engine, storage, image asset or other-work changes"
+}

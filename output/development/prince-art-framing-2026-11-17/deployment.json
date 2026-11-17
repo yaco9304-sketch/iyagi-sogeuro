@@ -1,0 +1,10 @@
+{
+  "source_commit": "d9d5052da471713a344e9db68a0095417e07e676",
+  "deployment_id": "dpl_3daPjCvB8XE73e7vSaBSn5eFUJgq",
+  "url": "https://iyagi-sogeuro-82t4n1ys4-yaco9304-1355s-projects.vercel.app",
+  "alias": "https://iyagi-sogeuro.vercel.app",
+  "status": "Ready",
+  "verification": "vercel inspect; no deployed-page fetch",
+  "supersedes_this_task_deployment": "dpl_EQXNhiibTm7UuMaT6BgoNP1dLBKZ",
+  "teacher_deployment_changed": false
+}

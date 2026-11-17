@@ -1,0 +1,17 @@
+--- web/tests/prince-pilot-browser.mjs
++++ web/tests/prince-art-verify.tmp.mjs
+@@ -23,6 +23,14 @@
+    assert.equal(original,ensembleWorldView(world,'me').text);
+    await page.locator('.prince-phase-nav button').nth(1).click();await visibleWithoutScroll(page,'.prince-action-panel');await visibleWithoutScroll(page,'#act>.primary');
+    assert(await page.evaluate(()=>document.scrollingElement.scrollHeight<=innerHeight+1&&document.scrollingElement.scrollWidth<=innerWidth+1));
++   if(name==='chromium'&&seat===0&&scene===1){
++    const img=page.locator('.scene-open img'), original=await img.evaluate(i=>({src:i.getAttribute('src'),srcset:i.getAttribute('srcset')}));
++    for(const file of ['prince-depart-v1.webp','seamstress-table-pov-v6.webp']){
++     await img.evaluate(async(i,f)=>{i.removeAttribute('srcset');i.src='/assets/scenes/'+f;await i.decode();},file);
++     await visibleWithoutScroll(page,'.scene-open');await page.screenshot({path:`${out}/${file}-${width}.png`});
++    }
++    await img.evaluate(async(i,o)=>{i.src=o.src;if(o.srcset)i.setAttribute('srcset',o.srcset);await i.decode();},original);
++   }
+    if(seat===0&&scene===1&&width===1024)await page.screenshot({path:`${out}/${name}-decision.png`});cases.push({name,seat,scene,width,height,readingAndDecisionNoScroll:true});
+   }
+   await page.locator('[name=action]').first().check();const choice=await page.locator('[name=action]:checked').inputValue();await page.getByRole('button',{name:'내 말로 덧붙이기 보기',exact:true}).click();await page.locator('#speech').fill('나는 그 처지를 함께 생각해 보고 싶어.');await page.keyboard.press('Escape');

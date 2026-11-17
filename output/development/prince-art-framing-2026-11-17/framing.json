@@ -1,0 +1,49 @@
+{
+  "scope": "Happy Prince solo pilot only",
+  "new_images_generated": false,
+  "method": "CSS display framing; source assets and scene mapping unchanged",
+  "landscape": "square aspect-ratio, capped at panel height minus caption; cover",
+  "portrait": "existing wide contain layout retained",
+  "focal_points": {
+    "ruby": "45% 50%",
+    "p01/p02": "30% 50%",
+    "other": "50% 50%",
+    "statue_closeup": "80% 50%",
+    "ruby_room": "55% 50%"
+  },
+  "measured_1024x578": {
+    "before_frame": [
+      428.7109375,
+      263.8203125
+    ],
+    "after_frame": [
+      428.7109375,
+      393.796875
+    ]
+  },
+  "measured_1180x820": {
+    "after_frame": [
+      504.7109375,
+      504.7109375
+    ]
+  },
+  "source_sha256": {
+    "web/dist/assets/scenes/prince-ruby-before-v5.png": "6ff34c74b48dc44422133110a9ce606fd59fbf15fc0320b4f7129f01a4122f0e",
+    "web/dist/assets/scenes/prince-ruby-away-v5.png": "08069ea63d2379c46b153365b8177263e3b902d48a5185fcc8c62cd5ceb5c474",
+    "web/dist/assets/scenes/prince-ruby-returned-v5.png": "3051b457a25d677bd3db3c8e6fbc22d527223e7ee06e3cc3db4cfbd11fa084f1",
+    "web/dist/assets/ensemble/p01.webp": "94552979d0d5ffc4a7e3757a92957a781602cf6c4d044117141bb8aeee150b1f",
+    "web/dist/assets/ensemble/p02.webp": "80c410e854ae33649777c2c792c3c07e49b89af3c2934bc7ed862812e6f2123e",
+    "web/dist/assets/ensemble/p03b.webp": "563bbec5981cef78e0ebcc6ff8015d009ba251b15b7f7dc2bd8148bf15a4a3eb",
+    "web/dist/assets/ensemble/p04.webp": "d840bd6e2672543734a034caddf2d83d95f81e6944f154f27375544572f3fec4",
+    "web/dist/assets/ensemble/p05.webp": "a90ab2ddf546c6cc3369d1c012403b2d9e454e47a78ccd762086577bfdfeb8c4",
+    "web/dist/assets/scenes/prince-depart-v1.webp": "dbe4ab4f7ec293f5e0f06d605332040c68bf3633286d2d0b3b9d3e36f2ce989f",
+    "web/dist/assets/scenes/seamstress-table-pov-v6.webp": "90e691a1842fb644df7f978f090521be829a31a02d6700bd81b3ab4f7aef7e65"
+  },
+  "visual_fixture_disclosure": "Swallow/statue fixture screenshots replace only the local DOM image source to inspect crop safety; they do not show canonical story states. Other screenshots use canonical second-night solo world.",
+  "device_scope": "Ego Lite desktop Chromium emulation and automated Chromium/WebKit; no physical tablet claim",
+  "guide": {
+    "id": "responsive-design",
+    "rule": "Use aspect-ratio for media elements (like <img> and <video>) to reserve space during loading and prevent Cumulative Layout Shift (CLS)."
+  },
+  "landscape_room": "4/3 frame preserves swallow, sick child and ruby together"
+}
