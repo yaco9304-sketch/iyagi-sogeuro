@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-11-17T02:43:34.378898+00:00",
+  "productCommit": "1764f1f",
+  "releaseCommit": "c930b6f53d617e406a75e2aa05c4fe00188213b0",
+  "source": "git detached release worktree /tmp/iyagi-deep-release-20261117; other working changes excluded",
+  "method": "git push 후 기존 승인에 따라 Vercel production CLI. inspect Ready/alias와 student build 로그 확인. 배포 URL 직접 요청 없음.",
+  "student": {
+    "id": "dpl_2A1iHx2ZwMkEatFLw5b3utmJFs2j",
+    "url": "https://iyagi-sogeuro-ltwgrjtw1-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_9M4XguFxFdPf7Qmt2MDnTFvgET7A",
+    "url": "https://iyagi-sogeuro-teacher-4wkxaeawt-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready"
+  }
+}

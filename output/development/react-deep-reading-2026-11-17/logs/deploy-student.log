@@ -1,0 +1,31 @@
+Retrieving project…
+Deploying yaco9304-1355s-projects/iyagi-sogeuro
+Uploading [--------------------] (0.0B/565.8KB)
+Uploading [=====---------------] (151.0KB/565.8KB)
+Uploading [==========----------] (294.8KB/565.8KB)
+Uploading [===============-----] (439.0KB/565.8KB)
+Uploading [====================] (565.8KB/565.8KB)
+Inspect: https://vercel.com/yaco9304-1355s-projects/iyagi-sogeuro/2A1iHx2ZwMkEatFLw5b3utmJFs2j [3s]
+Production: https://iyagi-sogeuro-ltwgrjtw1-yaco9304-1355s-projects.vercel.app [3s]
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_2A1iHx2ZwMkEatFLw5b3utmJFs2j",
+    "url": "https://iyagi-sogeuro-ltwgrjtw1-yaco9304-1355s-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/yaco9304-1355s-projects/iyagi-sogeuro/2A1iHx2ZwMkEatFLw5b3utmJFs2j",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_2A1iHx2ZwMkEatFLw5b3utmJFs2j"
+  },
+  "message": "Deployment iyagi-sogeuro-ltwgrjtw1-yaco9304-1355s-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel inspect iyagi-sogeuro-ltwgrjtw1-yaco9304-1355s-projects.vercel.app --scope yaco9304-1355s-projects",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope yaco9304-1355s-projects",
+      "when": "Promote to production"
+    }
+  ]
+}

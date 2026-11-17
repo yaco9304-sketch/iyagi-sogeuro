@@ -1,0 +1,29 @@
+✔ writing stays local until explicit submit; pending copy survives a lost reply and reload sends the exact same request (3.733917ms)
+✔ a submission freezes the words at the click; typing while awaiting GET remains an unsubmitted draft (0.317042ms)
+✔ fresh-device blank sends no clearing field; only deliberately emptied writing clears the named passage (1.199083ms)
+✔ room/round/participant isolation and device-only clearing preserve server writing (0.332625ms)
+✔ an in-flight submit or own-record load cannot act in a different participant context (0.566041ms)
+✔ corrupt records and concurrent tab writes are preserved; failed storage removal never claims success (0.371792ms)
+✔ old classes, private notes and unrelated stored records are never scanned or uploaded (0.474459ms)
+✔ finish without submitting holds the failed request: a new page load does not send it, an explicit click sends the same request (5.805875ms)
+✔ a lost reply without "finish without submitting" is still resent by itself on reload (1.830208ms)
+✔ the one short thought field moves its draft when the passage changes (0.420583ms)
+✔ literary-class-v1/a: React deep-reading store completes canonical four-student branching, private notes, comparison and original (126.181708ms)
+✔ literary-class-v1/b: React deep-reading store completes canonical four-student branching, private notes, comparison and original (86.813958ms)
+✔ literary-class-v1/c: React deep-reading store completes canonical four-student branching, private notes, comparison and original (84.687542ms)
+✔ literary-class-v2/a: React deep-reading store completes canonical four-student branching, private notes, comparison and original (79.763875ms)
+✔ literary-class-v2/b: React deep-reading store completes canonical four-student branching, private notes, comparison and original (77.07975ms)
+✔ literary-class-v2/c: React deep-reading store completes canonical four-student branching, private notes, comparison and original (78.179958ms)
+✔ literary-class-v3/a: React deep-reading store completes canonical four-student branching, private notes, comparison and original (99.74675ms)
+✔ literary-class-v3/b: React deep-reading store completes canonical four-student branching, private notes, comparison and original (98.179625ms)
+✔ literary-class-v3/c: React deep-reading store completes canonical four-student branching, private notes, comparison and original (97.101667ms)
+✔ deep-reading lost accepted choice retries identical pending request body (7.733958ms)
+✔ deep-reading boundary rejects malformed manuscript/reader data (0.557458ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1028.266291

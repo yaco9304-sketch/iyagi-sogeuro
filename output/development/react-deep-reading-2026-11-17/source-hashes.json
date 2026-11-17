@@ -1,0 +1,100 @@
+{
+  "recordedAt": "2026-11-17T02:40:03.725810+00:00",
+  "releaseCommit": "c930b6f53d617e406a75e2aa05c4fe00188213b0",
+  "releaseTree": "9fc1318a6b5857476c24545297cbfae9a991c793",
+  "frozen": [
+    {
+      "path": "web/dist/literary-reader-data.json",
+      "sha256": "9268b34dd4142e89f2535026c6f105995f76780896475633dad09bfd6c4721c3",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/dist/literary-reader-state.js",
+      "sha256": "991fa4c0265f25598466cd6dafcf7f3418f5d77c693b4a24aa6bf225512f7f21",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/dist/reading-activity.js",
+      "sha256": "7a75aef0df932913f74d308032efe21fc47902923b4b5eeeb7fc3d510fab18d5",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/dist/reading-notes.js",
+      "sha256": "a744ec1d1b714b6a0ec9d9076f3688efcb743f8f53abd064c19b70a92adcadae",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/dist/room-client.js",
+      "sha256": "35bfdbdb6fd5375e8a271338d096c08e6d3a39cc94c4d53d40fc271081d4f31f",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/dist/dialogue-activity.js",
+      "sha256": "b71c098453705030232f5b6da68d5b463063333554f0d9d092ad3b4bc43fdbbf",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/server/reading-flow.js",
+      "sha256": "6db0dbfb9b25e396d0b6d0adbb4da923356b5015bec24d0fa81de20ce80f4e9c",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/server/room-store.js",
+      "sha256": "c32e65aa51a5cc72fbc18c1e7672595d8b80cdb9183de6cd7193b6fba9ac4335",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/server/classroom-store.js",
+      "sha256": "d9fcc057793e53df22a763b84a64c0687df84e176e8092ccc31e93b02b229b87",
+      "byteIdenticalTo": "5cbca01"
+    },
+    {
+      "path": "web/server/class-writing-store.js",
+      "sha256": "b2cae469fa148715758d9ddef729c269b03c7e406f48254f283ccea452865d7b",
+      "byteIdenticalTo": "5cbca01"
+    }
+  ],
+  "product": [
+    {
+      "path": "web/src/contracts/deep-reading.ts",
+      "sha256": "7d4f93d2573eb16b5e23be6d2aafbabcbd228f8abcc8d316d73fa6dfe2a1a596"
+    },
+    {
+      "path": "web/src/services/deep-reading-store.ts",
+      "sha256": "6be99d8b17c93a023f848a7446d8cb96385c8d6725738bd1511e2704e07d6141"
+    },
+    {
+      "path": "web/src/deep-reading/Reader.tsx",
+      "sha256": "28195f89f555938aa4cdbecdb12286574757456a748d8795b346b632ed5b4af7"
+    },
+    {
+      "path": "web/src/deep-reading/mount.tsx",
+      "sha256": "79c5c211a6d7e96823e91c686aca9a942754a1dd7e15a5d68af131bc9230e455"
+    },
+    {
+      "path": "web/dist/class-reading-writing.js",
+      "sha256": "3fa79697a68689dbdae53733597236912b8d73739549e733728d398faf0cf90a"
+    },
+    {
+      "path": "web/dist/literary-reader.js",
+      "sha256": "9e5e6b941e8e277ae6d16287bb11ac76fd3e6e59f02da9238eb4db5f5c838989"
+    },
+    {
+      "path": "web/dist/reading-room.js",
+      "sha256": "9a780a437d29e5089aa19bf9a9cb6ec0249639e3aacae6f90c9d64f9ab8da0ef"
+    },
+    {
+      "path": "web/dist/story-app.js",
+      "sha256": "3f332e69988bf5173a2b280b9fefe1c6c7657a40ad94d85e8b7d86fdb4068b05"
+    },
+    {
+      "path": "web/src/services/room-store.ts",
+      "sha256": "c9a7b1842642b1cb211e7628e991b4fbe7082c73a655aa1d17e5a54165d6bd69"
+    },
+    {
+      "path": "web/dist/prince-three-nights/build-manifest.json",
+      "sha256": "4f27df613c124cc83c7c58dc14b35e41f3c4223c6492750d39660cec47fa470d"
+    }
+  ],
+  "isolation": "Source/asset changes from other work were excluded by building the committed tree in a detached release worktree. Dependencies reused via node_modules symlink; source files were checked out from git."
+}

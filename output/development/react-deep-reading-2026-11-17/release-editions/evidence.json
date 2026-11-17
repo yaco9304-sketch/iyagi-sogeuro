@@ -1,0 +1,210 @@
+{
+  "scope": "Historical v1/v2 seeded from canonical fixture; v3 restored class. Actual four independent Chrome students and HTTP. Teacher commands invoked on local store; not current teacher creation UI. Emulated touch/layouts and actual CDP Korean IME, not physical devices/students.",
+  "checks": [
+    {
+      "malformedManuscriptBoundary": true,
+      "retryRecoversWithoutCrash": true
+    },
+    {
+      "version": "literary-class-v1",
+      "result": "pass",
+      "students": 4,
+      "firstPrivacy": true,
+      "compareOriginalAndFinish": true,
+      "notesFeature": false
+    },
+    {
+      "version": "literary-class-v2",
+      "result": "pass",
+      "students": 4,
+      "firstPrivacy": true,
+      "compareOriginalAndFinish": true,
+      "notesFeature": true
+    },
+    {
+      "version": "literary-class-v3",
+      "explicitImportConsent": true,
+      "nativeEscFocus": true,
+      "originalBytesPreserved": true,
+      "noImportSubmission": true
+    },
+    {
+      "heldPendingAfterSkip": true,
+      "reloadDoesNotResend": true,
+      "acceptedReplyLoss": true
+    },
+    {
+      "version": "literary-class-v3",
+      "result": "pass",
+      "students": 4,
+      "firstPrivacy": true,
+      "compareOriginalAndFinish": true,
+      "notesFeature": true
+    }
+  ],
+  "layouts": [
+    {
+      "version": "literary-class-v2",
+      "scale": 1,
+      "width": 1180,
+      "height": 820,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v2",
+      "scale": 2,
+      "width": 1180,
+      "height": 820,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v2",
+      "scale": 1,
+      "width": 768,
+      "height": 1024,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v2",
+      "scale": 2,
+      "width": 768,
+      "height": 1024,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v2",
+      "scale": 1,
+      "width": 1366,
+      "height": 620,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v2",
+      "scale": 2,
+      "width": 1366,
+      "height": 620,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v2",
+      "scale": 1,
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v2",
+      "scale": 2,
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 1,
+      "width": 1180,
+      "height": 820,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 2,
+      "width": 1180,
+      "height": 820,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 1,
+      "width": 768,
+      "height": 1024,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 2,
+      "width": 768,
+      "height": 1024,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 1,
+      "width": 1366,
+      "height": 620,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 2,
+      "width": 1366,
+      "height": 620,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 1,
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    },
+    {
+      "version": "literary-class-v3",
+      "scale": 2,
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "navs": 1,
+      "spreads": 1
+    }
+  ],
+  "ime": [
+    {
+      "version": "literary-class-v2",
+      "pauseRotationSameDOM": true,
+      "actualCDP": true
+    },
+    {
+      "version": "literary-class-v3",
+      "pauseRotationSameDOM": true,
+      "actualCDP": true
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "expectedNetworkErrors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "intentionalLostWritingReply": 1,
+  "privateOutsideSubmission": false
+}

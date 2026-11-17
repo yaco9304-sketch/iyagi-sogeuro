@@ -1,0 +1,95 @@
+{
+  "recordedAt": "2026-11-17T02:43:34.378898+00:00",
+  "productCommit": "1764f1f",
+  "releaseCommit": "c930b6f53d617e406a75e2aa05c4fe00188213b0",
+  "units": {
+    "passed": 971,
+    "failed": 0,
+    "newStoreTests": 11,
+    "targetedBusinessAndStoreTests": 21,
+    "migratedJSXAndHeldRules": 6
+  },
+  "checks": {
+    "release-editions": {
+      "path": "release-editions/evidence.json",
+      "passed": true,
+      "checks": 6,
+      "layouts": 16,
+      "ime": 2
+    },
+    "release-class-v3": {
+      "path": "release-class-v3/evidence.json",
+      "passed": true,
+      "checks": 15,
+      "layout": 160
+    },
+    "release-usb": {
+      "path": "release-usb/evidence.json",
+      "passed": true,
+      "checks": 26
+    },
+    "release-solo": {
+      "path": "release-solo/evidence.json",
+      "passed": true,
+      "checks": 4,
+      "layout": 5
+    },
+    "strict-latest": {
+      "path": "strict-latest/evidence.json",
+      "passed": true,
+      "checks": 6,
+      "layouts": 16,
+      "ime": 2
+    },
+    "class-v3-latest": {
+      "path": "class-v3-latest/evidence.json",
+      "passed": true,
+      "checks": 15,
+      "layout": 160
+    },
+    "strict-solo-final": {
+      "path": "strict-solo-final/evidence.json",
+      "passed": true,
+      "checks": 4,
+      "layout": 5
+    },
+    "shared-device": {
+      "path": "shared-device/evidence.json",
+      "passed": true,
+      "checks": 3
+    },
+    "entry-regression": {
+      "path": "entry-regression/results.json",
+      "passed": true,
+      "cases": 21,
+      "layouts": 32
+    },
+    "records-regression": {
+      "path": "records-regression/results.json",
+      "passed": true,
+      "cases": 10,
+      "layouts": 40
+    },
+    "common-writing-regression": {
+      "path": "common-writing-regression/evidence.json",
+      "passed": true,
+      "checks": 2,
+      "geometry": 0,
+      "imeChecks": 0
+    }
+  },
+  "method": "메인 자체 검증·시스템 Chrome 자동화/에뮬레이션·격리 로컬 서버. 실기기·학생 연구·성능·외부 검수 아님.",
+  "deploymentSource": "release-*는 분리한 git 커밋 소스. 다른 작업의 이미지·문구 변경은 커밋/배포에서 제외. 나머지 회귀/Strict 증거는 당시 원래 작업 폴더의 실행.",
+  "notes": [
+    "세 판본4인 검사는 과거 canonical 수업 fixture/저장 세션으로 진입하며 교사 명령은 실제 로컬 store를 호출한다. 교사 수집15검사는 실제 교사 UI와 학생 브라우저4개다.",
+    "release-editions의 기대 네트워크 오류1개는 서버 수락 후 제출 응답만 의도적으로 유실시킨 검사다. 일반 실행/콘솔 오류는0.",
+    "기존 공통 수업2역할 회귀는 교사/학생1 실제 UI와 동료3 HTTP다. 실제4인으로 표시하지 않는다.",
+    "Strict 검증 뒤 최종 판본의 대기실 수집 안내/빠진 단계 문구를 맞췄고 분리한 제품 소스에서 전체971단위와 3판본/교사수집/단독/USB를 다시 검증했다.",
+    "원고·활동 판본·digest·프로토콜·서버·개인 메모/기록 형식 변환 없음. 제품 미디어 추가 없음."
+  ],
+  "remaining": [
+    "classroom.html/classroom.js의 기존 교사 화면",
+    "prince-three-nights 본편/기록",
+    "전역 #story DOM 소유권과 마지막 소비자 이관 후 잔여 HTML 생성기·위임 정리"
+  ]
+}

@@ -1,0 +1,984 @@
+{
+  "result": "pass",
+  "checks": [
+    "reader fetch failure remains retryable",
+    "historical deep-reading class resumes in teacher UI; four independent students join and ready",
+    "lost commit response and reload retry retain one committed action",
+    "reload preserves first choice and reading position",
+    "private first judgment; split reread and return survive reload",
+    "teacher-issued recovery restores the same reader in a new browser and revokes the old token",
+    "marked passage and optional private memo survive polling/reload; friend-reason aid available",
+    "teacher pause/resume; discussion checkpoint; independent finals; paginated comparison; teacher opens original",
+    "deep writing: private note copied explicitly, copying/typing send nothing; lost reply keeps reflection open; exact pending resend on reload; canonical o07 labels; four widths retain draft",
+    "teacher sees and exports the one deliberately submitted reflection; four completed students do not imply four essays",
+    "own notes remain available in records and private download; individual and device-wide cleanup clicked",
+    "all four complete original reading/reflection; separate own records and download survive reload",
+    "invalid local record is preserved instead of overwritten",
+    "mismatched manuscript cannot submit against old classroom digest",
+    "private evidence/memos absent from all POSTs and server rooms; original paired passages return to same question"
+  ],
+  "errors": [],
+  "layout": [
+    {
+      "width": 390,
+      "position": "cover",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "r01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "r04",
+      "horizontal": 0,
+      "vertical": 6
+    },
+    {
+      "width": 390,
+      "position": "a1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "cover",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "r01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "r04",
+      "horizontal": 0,
+      "vertical": 6
+    },
+    {
+      "width": 320,
+      "position": "b1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "b1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "b1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "b2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "b2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "b2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "b2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "cover",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "r01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "r04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "c1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "c1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "c2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "c2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "cover",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "r01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "r04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "a1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "a1",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "a2",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "무엇을 보고 골랐나요?",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "무엇을 보고 골랐나요?",
+      "horizontal": 0,
+      "vertical": 79
+    },
+    {
+      "width": 820,
+      "position": "무엇을 보고 골랐나요?",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "무엇을 보고 골랐나요?",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "leave-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "leave-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "take-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "take-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "take-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "seek-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "seek-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "take-result",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생0의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생1 · 학생3의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "학생2의 제비",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "original",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o02",
+      "horizontal": 0,
+      "vertical": 32
+    },
+    {
+      "width": 390,
+      "position": "o02",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 13
+    },
+    {
+      "width": 390,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 390,
+      "position": "o07",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 423
+    },
+    {
+      "width": 390,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 319
+    },
+    {
+      "width": 820,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1366,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 341
+    },
+    {
+      "width": 1366,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 341
+    },
+    {
+      "width": 320,
+      "position": "original",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o02",
+      "horizontal": 0,
+      "vertical": 13
+    },
+    {
+      "width": 320,
+      "position": "o02",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 13
+    },
+    {
+      "width": 320,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "o07",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 320,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 423
+    },
+    {
+      "width": 820,
+      "position": "original",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o02",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o02",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "o07",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 820,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 197
+    },
+    {
+      "width": 1280,
+      "position": "original",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o01",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o02",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o03",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o04",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o05",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o06",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "o07",
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "width": 1280,
+      "position": "reflection",
+      "horizontal": 0,
+      "vertical": 208
+    }
+  ],
+  "maximumVertical": 423
+}

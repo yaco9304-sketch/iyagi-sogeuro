@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "checks": [
+    "student 1: actual enrollment through completion in same browser; current memo only in view/export",
+    "student 2: actual enrollment through completion in same browser; current memo only in view/export",
+    "explicit device-wide erasure removes old orphan keys and cached notes; free text never posted"
+  ],
+  "errors": [],
+  "method": "one real browser reused by two students; three peer seats and teacher driven through real store protocol in isolated in-memory server"
+}

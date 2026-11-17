@@ -1,0 +1,14 @@
+✔ finish without submitting holds the failed request: a new page load does not send it, an explicit click sends the same request (10.365416ms)
+✔ a lost reply without "finish without submitting" is still resent by itself on reload (2.671583ms)
+✔ the one short thought field moves its draft when the passage changes (0.897667ms)
+✔ 신규 1: 정상 마침 경로(실패 전)에서도 제출하지 않고 마치기 선택권을 제공한다 (18.67625ms)
+✔ 신규 2 + E11: 신하 속마음과 직공의 주장을 분리하고, 적삼·직공 낱말 풀이를 표시 계층에서 제공한다 (3.850875ms)
+✔ E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발·저장·진입 표현 확인 (11.108708ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 620.816292

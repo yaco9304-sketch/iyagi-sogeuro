@@ -16767,6 +16767,17 @@
             "output/development/react-class-dialogue-2026-11-17/verification.json"
           ],
           "limitations": "메인 자체 검증/Chrome 에뮬레이션. 전체 전환·실기기·학생 연구·성능·외부 검수 아님."
+        },
+        {
+          "date": "2026-11-17",
+          "read_scope": "Modern Web Guidance dialog 전문221행. 심화 읽기/쪽 분할/원고 해시·개인 메모/제출·기록·세 저장 판본 소스 대조와 실제 시스템 Chrome UI. 새 논문·React 공식 문서 신규 열람 주장 없음.",
+          "design_use": "지속 React/TS 읽기 root·native dialog portal, native details 펼침 수명과 빠른 입력 경합 방지, 한글 조합·커서·회전/확대·복귀, 판본별 기능/공개·보관 소유권 보존.",
+          "evidence_paths": [
+            "output/development/react-deep-reading-2026-11-17/README.md",
+            "output/development/react-deep-reading-2026-11-17/dialog-guide.md",
+            "output/development/react-deep-reading-2026-11-17/verification.json"
+          ],
+          "limitations": "자체 검증/Chrome 에뮬레이션. 전체 전환·외부 검수·실기기·학생 효과·성능 입증 아님."
         }
       ],
       "implementation_history": [
@@ -16846,6 +16857,17 @@
           "validation": "output/development/react-class-dialogue-2026-11-17/verification.json",
           "deployment": "output/development/react-class-dialogue-2026-11-17/deployment.json",
           "limitations": "심화 읽기/기록·기존 classroom.html 교사·왕자 세 밤·전역 DOM 후속. 전체 전환 미완료."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "심화 읽기 단독/수업 v1/v2/v3·읽기 기록 JSX/strict TS, 기존 HTML/미사용16메서드 제거·비즈니스31메서드 본문 바이트 보존",
+          "code_commits": [
+            "1764f1f",
+            "c930b6f"
+          ],
+          "validation": "output/development/react-deep-reading-2026-11-17/verification.json",
+          "deployment": "output/development/react-deep-reading-2026-11-17/deployment.json",
+          "limitations": "기존 classroom.html 교사·왕자 세 밤·전역 DOM/잔여 소비자 후속. 전체 전환 미완료."
         }
       ]
     },

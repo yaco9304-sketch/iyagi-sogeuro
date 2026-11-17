@@ -1,0 +1,42 @@
+{
+  "result": "pass",
+  "checks": [
+    "solo reload/new tab starts with clean evidence and memo; no persisted orphan keys",
+    "r01/o06/o07 at 320/1280px: exact visible paragraphs and source labels saved, without joined paragraphs",
+    "delete can be cancelled; explicit deletion clears evidence/memo; enlarged text remains horizontally contained",
+    "same-tab shelf exit/back, completed reading reentry, and device cleanup all restart solo at cover with empty notes"
+  ],
+  "layout": [
+    {
+      "name": "reflection-320",
+      "width": 320,
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "name": "reflection-390",
+      "width": 390,
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "name": "reflection-820",
+      "width": 820,
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "name": "reflection-1280",
+      "width": 1280,
+      "horizontal": 0,
+      "vertical": 0
+    },
+    {
+      "name": "reflection-320-expanded-200",
+      "width": 320,
+      "horizontal": 0,
+      "vertical": 993
+    }
+  ],
+  "errors": []
+}

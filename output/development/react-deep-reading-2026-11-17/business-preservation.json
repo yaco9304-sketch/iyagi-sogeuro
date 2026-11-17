@@ -1,0 +1,189 @@
+{
+  "baseline": "5cbca01",
+  "classes": [
+    {
+      "file": "web/dist/literary-reader.js",
+      "byteIdenticalBusinessMethods": [
+        {
+          "method": "resetSolo",
+          "sha256": "793ec7b6fe5fa568b678e83eb7da006b239dd94d2719de69f648b76d89d23919"
+        },
+        {
+          "method": "data",
+          "sha256": "161d957b4ad4b3b6bf5dd1345ebf9309d8605c735cf6634674deb0c357cdc146"
+        },
+        {
+          "method": "improved",
+          "sha256": "d50f1b8bf20c0a69133a543e4a0e9574d512e434b4aeb6b7785b10c2a566a438"
+        },
+        {
+          "method": "contentDigest",
+          "sha256": "1bd8905cb567cb164862afcd9f02c4124018625de76027edd0de71d9f69c99de"
+        },
+        {
+          "method": "refined",
+          "sha256": "8bbe621b8bd50e1c85e4d788a57d698960de03b1e67139e959d43ba8abb228c7"
+        },
+        {
+          "method": "noteSlot",
+          "sha256": "a745b289291ba11fc21832af5c38ab5e59982ac82ad9f677c26663dc6ba21c77"
+        },
+        {
+          "method": "capacity",
+          "sha256": "fd87547eedb61d4497f1b15287aac91065452588ecc6ae32e084257fbf889805"
+        },
+        {
+          "method": "page",
+          "sha256": "dd91c64415105577a3ad3d00c07d33f54e450e6ed37529288d7210461fbc0e15"
+        },
+        {
+          "method": "parts",
+          "sha256": "fc3d8a2d5cb4f6e05c6e8570a2f8e9108680f0198ac69c16928612e986283496"
+        },
+        {
+          "method": "partIndex",
+          "sha256": "d6805181af556a2ea3595afa7a5cc82765409db3e6b7f47adf80fd2dbf6ec76f"
+        },
+        {
+          "method": "lockedChoice",
+          "sha256": "d88d114fa69899e39ff50f6ecb81a65f4aa908074c5e536ed57ea95807d3b369"
+        },
+        {
+          "method": "load",
+          "sha256": "7fbc515fed8c98b6aac745e2171afd4e06e6f75df99953d3e8b5fb388475bebc"
+        }
+      ],
+      "changed": [
+        "constructor",
+        "move"
+      ],
+      "added": [],
+      "removedHTMLOrUnusedMethods": [
+        "noteView",
+        "passageLink",
+        "reflectionMain",
+        "reflectionLinks",
+        "discussionHelp",
+        "reflectionHelp",
+        "layoutKey",
+        "mount",
+        "view",
+        "click"
+      ]
+    },
+    {
+      "file": "web/dist/reading-room.js",
+      "byteIdenticalBusinessMethods": [
+        {
+          "method": "sync",
+          "sha256": "8b60a9cc41d167c14929d9e78668d3f1178350ae2b976ccf48e749c163539c90"
+        },
+        {
+          "method": "blocked",
+          "sha256": "8fd4b3a94c742c5f3967f8d85aa00526fee4f75529ac02037eba422f3d7689f3"
+        },
+        {
+          "method": "label",
+          "sha256": "63abec80f64af9c7d087ca779e35e4a70237921efa088351bdb9f2c86afb2a4d"
+        },
+        {
+          "method": "ownsNotes",
+          "sha256": "efbc6df13fd93652bd35e4d48e5e3c88704580d588188b86d8d94bfbfc564f69"
+        },
+        {
+          "method": "download",
+          "sha256": "a7535315c69197265ddc07d84c265ccc6168a0380f3b8fba7c460b139702702f"
+        }
+      ],
+      "changed": [
+        "constructor",
+        "act"
+      ],
+      "added": [],
+      "removedHTMLOrUnusedMethods": [
+        "mount",
+        "view",
+        "recordNotes",
+        "recordsView"
+      ]
+    },
+    {
+      "file": "web/dist/class-reading-writing.js",
+      "byteIdenticalBusinessMethods": [
+        {
+          "method": "constructor",
+          "sha256": "caab8f7867f80616a85c8566ee084342474b5e688f511c2dfa494879b961ba85"
+        },
+        {
+          "method": "connectReact",
+          "sha256": "a0e73a32aa96323400c45a88ab087d9c727f4e93d244810883232751c56f268d"
+        },
+        {
+          "method": "enabled",
+          "sha256": "852590dbd20f3238931c45dafc03dc98e78db6869523904a0d382e7d194661e5"
+        },
+        {
+          "method": "context",
+          "sha256": "035f02c1d06f1390fd8b6b77d860ab5d6b8bb4206bfb8d24f7b788f1d4a2e728"
+        },
+        {
+          "method": "entry",
+          "sha256": "776eba15213efecd7b2cdb5b08db694d604f7bde0359df5dde9cb146da2eef02"
+        },
+        {
+          "method": "persist",
+          "sha256": "c5ada77be4059ebc198bfa6a110050def46200549bf0b9b791839855da7c0b50"
+        },
+        {
+          "method": "short",
+          "sha256": "3763e7b4bd3af79cc7337adec6a206c84801d7ecf73fc2941e020d1a8c378601"
+        },
+        {
+          "method": "value",
+          "sha256": "7c576f9fe2eba0d0468607553be77d5ea39988edbcfac401532d843e327cf714"
+        },
+        {
+          "method": "refresh",
+          "sha256": "ff7d8fd42140f3c740c196230d86924fc8f51c0ab6b529eb260c138e2e667275"
+        },
+        {
+          "method": "load",
+          "sha256": "85b66d2415835fc7d6857e80bc04d412b741a32e2fe22881cd8c21371cf01707"
+        },
+        {
+          "method": "submit",
+          "sha256": "3eef5a40fbd21b8562dd1d9f1799ec6e76e18e2dcc6188e6cfc68b236361517c"
+        },
+        {
+          "method": "download",
+          "sha256": "757892574ef87dba5c0c426da082c356f4ba7c2fbf9ddae81e35e76204066213"
+        },
+        {
+          "method": "cleared",
+          "sha256": "69a251b12d6a15c13d13aa7aedb1447bd41c5b09c3ab186580977493cd0c91e4"
+        },
+        {
+          "method": "finishLabel",
+          "sha256": "1ba51af85ec2dc61f8cbfdb3573048b0987b3a7eebb6415247224f39ac427546"
+        }
+      ],
+      "changed": [
+        "detach",
+        "change",
+        "clear"
+      ],
+      "added": [
+        "holdPending"
+      ],
+      "removedHTMLOrUnusedMethods": [
+        "tools",
+        "mount"
+      ]
+    }
+  ],
+  "changeReasons": [
+    "LiteraryReader constructor: DOM resize/storage listeners moved to disposable store. move uses optional redraw after disposal. JSDoc widens the existing state and loaded-manuscript boundary for TS callers.",
+    "ReadingRoom constructor initializes noteNotice. act removes only the old DOM question-focus line; submit and reading-action fields retain their owner.",
+    "ClassReadingWriting detach/change/clear remove unused DOM/replaceFields ownership. holdPending extracts the old skip click rule; both React stores call it. tools/mount HTML handlers removed after their last consumers migrated. Request/persist/submit/load implementations preserved."
+  ]
+}

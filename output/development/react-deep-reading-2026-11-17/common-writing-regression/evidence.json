@@ -1,0 +1,34 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "episode": "palace-draft-v4",
+      "role": "turtle",
+      "result": "pass",
+      "shownSources": [
+        "tokki-claim",
+        "tokki-task",
+        "tokki-doubt"
+      ],
+      "submittedSource": "tokki-doubt",
+      "coverage": "teacher and one student actual UI, 3 synthetic HTTP peers"
+    },
+    {
+      "episode": "palace-draft-v4",
+      "role": "minister",
+      "result": "pass",
+      "shownSources": [
+        "tokki-claim",
+        "tokki-task",
+        "tokki-doubt"
+      ],
+      "submittedSource": "tokki-doubt",
+      "coverage": "teacher and one student actual UI, 3 synthetic HTTP peers"
+    }
+  ],
+  "errors": [],
+  "imeChecks": [],
+  "geometry": [],
+  "writingPosts": 6,
+  "scope": "2 default short roles, 4 participants; deep reading covered separately; no real students"
+}
