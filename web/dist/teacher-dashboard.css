@@ -1,3 +1,4 @@
+@import url('class-teacher.css');
 @font-face{font-family:TeacherReading;src:url('assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf') format('truetype');font-display:swap}
 .teacher-dashboard{--teacher-paper:#faf8f1;--teacher-ink:#253831;--teacher-muted:#59675e;--teacher-line:#ced0c2;--teacher-action:#27685b;box-sizing:border-box;background:var(--teacher-paper);color:var(--teacher-ink);font:calc(17px * var(--read-scale,1))/1.65 system-ui,sans-serif;text-align:start}
 .teacher-dashboard *,.teacher-dashboard *::before,.teacher-dashboard *::after{box-sizing:border-box}

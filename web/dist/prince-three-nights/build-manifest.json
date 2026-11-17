@@ -33,6 +33,7 @@
     "web/dist/sound-effects.js": "de51ae126071e14904dc2fd983dddc0e7a57d49f01b104853ec27f40b8657d29",
     "web/dist/react/book-workspace.js": "ff965ee2aff33e90bc87e378d8fd8dc4537a4b7ccdcae96a263e83aaab3d87c9",
     "web/dist/react/class-dialogue.js": "ef2640f9c94b344d1f95eb1e7a22a7ad599d2322befd74c1cc0c9497b9711d83",
+    "web/dist/react/class-teacher.js": "f168f315fc0eb42b1ebab75b8a60b05591ec597e565418308ea4d6b5b9018754",
     "web/dist/react/deep-reading.js": "8e91170734a651ba0729f97a2f8f7b76e9b302809634b5394370df5396326f88",
     "web/dist/react/ensemble-workspace.js": "d9f80c52fafaab24ec696015c9b859f846a158ba824c1c6e532c92e29c4d7b72",
     "web/dist/react/entry-workspace.js": "b05d4c2ed37da7fcf7a38f20086ac3b87ac4ef88756fb61a3a0c5781f803c2e8",
@@ -52,7 +53,8 @@
     "web/dist/react/shared-O7QFLS7W.js": "d311638d08179cf48b04809916e6e022effab8b2d89315de2c7df2ae2d03c06e",
     "web/dist/react/shared-PFUVABRL.js": "9ce682a1cc1b68ad62fe3720394abeca17b6ad011b07471a700eab03e0b9505e",
     "web/dist/react/shared-RAUINL37.js": "6a02ac6b4e128ab0b2a2ddec1b1070a25f7102ee26aa6d3ab269c0c50bad65fd",
-    "web/dist/react/teacher-workspace.js": "4eeafd82e3c9e1a2bf23197ec1e619ccc66236059be14fd53972ee5a191aa607",
+    "web/dist/react/shared-YEXI5RAO.js": "1d878814968dcad58621a6b046256605d5ec48821c472ae4fc23c121f0d0b231",
+    "web/dist/react/teacher-workspace.js": "ea9e11367c381085177e20bbacc6f16c5d06c94f01785d5894e477920546b8c5",
     "output/development/numeric-game-review-2026-11-12/manuscript/dialogue-draft.json": "6d9fbea0c191ce71709766b4178d6aceb0a27958f1486f03fe6c056c694225b4",
     "output/development/numeric-game-review-2026-11-12/manuscript/reading-pages.json": "a413ba3eda337f9d0d16c73a65bda6b7674ba84a78e78c14d162ba5e3bee5821"
   },

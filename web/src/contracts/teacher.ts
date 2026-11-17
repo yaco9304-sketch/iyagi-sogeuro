@@ -23,7 +23,7 @@ export function classCode(value: unknown): ClassCode {
   return code;
 }
 function isTeacherToken(value: string): value is TeacherToken { return /^[a-f0-9]{64}$/.test(value); }
-function teacherToken(value: unknown): TeacherToken {
+export function teacherToken(value: unknown): TeacherToken {
   const token = text(value);
   if (!isTeacherToken(token)) throw invalid();
   return token;

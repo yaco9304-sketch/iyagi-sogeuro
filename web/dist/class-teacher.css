@@ -1,0 +1,64 @@
+.class-teacher{color:var(--teacher-ink,#253831);min-width:0;text-align:start}
+.teacher-dashboard .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.class-teacher h2,.class-teacher h3{font-family:TeacherReading,serif}
+.class-teacher fieldset{min-width:0;margin:0 0 22px;padding:0;border:0}
+.class-teacher legend{padding:0 0 12px;font-weight:600}
+.class-teacher .work-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.class-teacher .work-index-row,.class-teacher .teacher-role-list label{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px;border:1px solid var(--teacher-line,#ced0c2);border-radius:4px;cursor:pointer}
+.class-teacher label:has(input:checked){border-color:var(--teacher-action,#27685b);background:#eaf0e9}
+.class-teacher input[type=radio]{width:20px;height:20px;min-height:0;flex:0 0 auto;accent-color:var(--teacher-action,#27685b)}
+.class-teacher .teacher-role-list{display:flex;flex-wrap:wrap;gap:8px}
+.class-teacher .lesson-options h2{margin-bottom:16px}
+.class-teacher .small{font-size:.9em;color:var(--teacher-muted,#59675e)}
+.class-teacher .lesson-notes{border-block:1px solid var(--teacher-line,#ced0c2);padding-block:16px;margin-bottom:22px}
+.class-teacher .group-count-controls,.class-teacher .setup-actions,.class-teacher .class-section-links,.class-teacher .class-actions,.class-teacher .group-actions,.class-teacher .class-writing-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:14px}
+.class-teacher #teacher-groups{width:5em;text-align:center}
+.class-teacher button,.class-teacher input,.class-teacher textarea{font:inherit;min-height:48px;max-width:100%;box-sizing:border-box}
+.class-teacher input:not([type=radio]),.class-teacher textarea{border:1px solid #77867a;border-radius:4px;color:inherit;background:#fffdf8;padding:10px}
+.class-teacher .reclaim-fields{display:grid;gap:12px;max-width:40rem}
+.class-teacher .reclaim-fields button{justify-self:start;margin-top:8px}
+.class-teacher .class-banner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--teacher-line,#ced0c2);padding-bottom:18px;margin-block:16px}
+.class-teacher .class-banner h2{font-size:1.5em}
+.class-teacher .join-code{font:600 2.3em/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.class-teacher .eyebrow{color:#844633}
+.class-teacher .teacher-key-value{font-family:ui-monospace,monospace;font-size:1.25em;overflow-wrap:anywhere}
+.class-teacher .class-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.class-teacher .class-group{border-top:1px solid var(--teacher-line,#ced0c2);padding-block:20px;min-width:0}
+.class-teacher .group-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.class-teacher .group-stage{font-size:.9em;color:var(--teacher-muted,#59675e)}
+.class-teacher .group-members{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin-block:12px}
+.class-teacher .group-members li{border-right:1px solid var(--teacher-line,#ced0c2);padding-right:12px;overflow-wrap:anywhere}
+.class-teacher details{margin-block:14px}
+.class-teacher summary{cursor:pointer;padding-block:10px;min-height:48px}
+.class-teacher #writing-content>details{border-top:1px solid var(--teacher-line,#ced0c2);padding-block:8px}
+.class-teacher .teacher-feedback-form{display:grid;gap:10px;margin-top:20px;padding-block:16px;border-top:1px solid var(--teacher-line,#ced0c2)}
+.class-teacher .teacher-feedback-form textarea{width:100%;min-height:7em;resize:vertical}
+.class-teacher .teacher-feedback-form button{justify-self:start}
+.class-teacher .user-text,.class-teacher blockquote{white-space:pre-wrap;overflow-wrap:anywhere}
+.class-teacher blockquote{margin-inline:0;padding-left:16px;border-left:2px solid var(--teacher-action,#27685b)}
+.class-teacher .recovery,.class-teacher .problem{border-left:3px solid #934832;padding:16px;background:#fbf2ed;margin-block:16px;overflow-wrap:anywhere}
+.class-teacher .recovery strong{font:600 1.3em/1.5 ui-monospace,monospace}
+.class-teacher :focus-visible{outline:3px solid #8a4a31;outline-offset:3px}
+.class-teacher #class-status:empty,.class-teacher #class-stage-notice:empty{margin:0}
+.teacher-dashboard .teacher-mode{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.teacher-dashboard .teacher-mode label{display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:48px;border:1px solid var(--teacher-line);border-radius:4px;cursor:pointer}
+.teacher-dashboard .teacher-mode input{width:18px;height:18px;accent-color:var(--teacher-action)}
+.teacher-dashboard .teacher-mode label:has(:checked){border-color:var(--teacher-action);background:#eaf0e9}
+@media(max-width:780px){.class-teacher .class-groups{grid-template-columns:1fr}.class-teacher .work-index{grid-template-columns:1fr 1fr}.class-teacher .class-banner{gap:12px}.class-teacher .class-actions button{flex:1 1 9em}}
+@media(max-width:400px){.class-teacher .work-index{grid-template-columns:1fr}.class-teacher .group-count-controls{gap:6px}.class-teacher .group-count-controls button{padding-inline:12px}}
+
+.class-teacher h1{margin-bottom:12px}
+.class-teacher .class-banner p{margin:0}
+.class-teacher .class-banner>div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:100%}
+.class-teacher .join-code{font-size:1.8em}
+.class-teacher .class-section-links,.class-teacher .class-actions{margin-block:8px}
+.teacher-dashboard .teacher-mode{border:0;padding:0;margin:0 0 14px}
+
+.class-teacher .work-index-title{font-size:1.12em}
+.class-teacher .reclaim-link{display:inline-flex;align-items:center;min-height:48px}
+.teacher-dashboard .class-teacher :is(button,input:not([type=radio]),textarea){min-height:48px;min-width:48px}
+.teacher-dashboard .class-teacher .work-index-title{font-size:1.12em}
+.teacher-dashboard .class-teacher #reclaim-cancel{display:inline-flex;align-items:center;min-height:48px}
+
+.teacher-dashboard .teacher-nav{flex-wrap:wrap}
+.teacher-dashboard .teacher-nav a{display:inline-flex;align-items:center;min-height:48px}

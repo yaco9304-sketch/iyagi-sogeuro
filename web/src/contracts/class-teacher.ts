@@ -1,0 +1,329 @@
+import { array, object, text, numeric, logical, workId, isWorkId } from "./common.ts";
+import { classCode, teacherToken } from "./teacher.ts";
+export const classTeacherSessionKey = "iyagi-teacher-class-v1";
+export const teacherKeyPattern =
+  /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/;
+const optional = (v: unknown) => (v == null ? "" : text(v));
+export type Credentials = {
+  code: ReturnType<typeof classCode>;
+  token: ReturnType<typeof teacherToken>;
+  teacherKey?: string;
+};
+export type ClassCommand = {
+  type:
+    | "start"
+    | "pause"
+    | "resume"
+    | "close"
+    | "recover"
+    | "remove"
+    | "start-three"
+    | "exclude"
+    | "readmit"
+    | "reading-advance";
+  group?: number;
+  player?: string;
+  players?: string[];
+};
+export type CreateBody = {
+  episode: ReturnType<typeof workId>;
+  role: string;
+  groups: number;
+  requestId: string;
+  teacherKey?: string;
+  activityVersion?: string;
+  writingVersion?: string;
+  rosterVersion?: string;
+};
+type CommandBody = ClassCommand & { requestId: string };
+export type ClassPending =
+  | { kind: "create"; path: string; body: CreateBody }
+  | {
+      kind: "recover";
+      path: string;
+      body: { teacherKey: string; requestId: string };
+    }
+  | { kind: "command"; path: string; body: CommandBody };
+const commands = [
+  "start",
+  "pause",
+  "resume",
+  "close",
+  "recover",
+  "remove",
+  "start-three",
+  "exclude",
+  "readmit",
+  "reading-advance",
+];
+const id = (v: unknown) => typeof v === "string" && /^[\da-f-]{36}$/i.test(v);
+function isCreate(v: unknown): v is CreateBody {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return false;
+  const b = object(v);
+  return (
+    typeof b.episode === "string" &&
+    isWorkId(b.episode) &&
+    typeof b.role === "string" &&
+    typeof b.groups === "number" &&
+    Number.isInteger(b.groups) &&
+    b.groups >= 1 &&
+    b.groups <= 10 &&
+    id(b.requestId) &&
+    ["teacherKey", "activityVersion", "writingVersion", "rosterVersion"].every(
+      (k) => b[k] === undefined || typeof b[k] === "string",
+    )
+  );
+}
+function isRecover(v: unknown): v is { teacherKey: string; requestId: string } {
+  const b = object(v);
+  return (
+    typeof b.teacherKey === "string" &&
+    teacherKeyPattern.test(b.teacherKey) &&
+    id(b.requestId)
+  );
+}
+function isCommand(v: unknown): v is CommandBody {
+  const b = object(v);
+  return (
+    typeof b.type === "string" &&
+    commands.includes(b.type) &&
+    id(b.requestId) &&
+    (b.group === undefined ||
+      (typeof b.group === "number" && Number.isInteger(b.group))) &&
+    (b.player === undefined || typeof b.player === "string") &&
+    (b.players === undefined ||
+      (Array.isArray(b.players) &&
+        b.players.every((v) => typeof v === "string")))
+  );
+}
+export function parseClassSession(value: unknown) {
+  const v = object(value);
+  let session: Credentials | null = null,
+    pending: ClassPending | null = null;
+  if (v.session != null) {
+    const s = object(v.session);
+    session = {
+      code: classCode(s.code),
+      token: teacherToken(s.token),
+      ...(typeof s.teacherKey === "string" &&
+      teacherKeyPattern.test(s.teacherKey)
+        ? { teacherKey: s.teacherKey }
+        : {}),
+    };
+  }
+  if (v.pending != null) {
+    const p = object(v.pending),
+      path = text(p.path),
+      body = p.body;
+    if (path === "/api/classes" && isCreate(body))
+      pending = { kind: "create", path, body };
+    else if (/^\/api\/classes\/\d{6}\/teacher$/.test(path) && isRecover(body))
+      pending = { kind: "recover", path, body };
+    else if (/^\/api\/classes\/\d{6}\/commands$/.test(path) && isCommand(body))
+      pending = { kind: "command", path, body };
+    else
+      throw Error(
+        "이 탭의 대기 요청을 확인하지 못했어요. 원본은 보존했습니다.",
+      );
+  }
+  return { session, pending };
+}
+function classPhase(v: unknown) {
+  if (v !== "lobby" && v !== "playing" && v !== "closed")
+    throw Error("모둠의 진행 상태를 확인해 주세요.");
+  return v;
+}
+export function parseClassSnapshot(value: unknown) {
+  const s = object(value);
+  return {
+    code: classCode(s.code),
+    episode: workId(s.episode),
+    role: text(s.role),
+    activityVersion: optional(s.activityVersion),
+    writingVersion: optional(s.writingVersion),
+    rosterVersion: optional(s.rosterVersion),
+    closed: logical(s.closed),
+    version: numeric(s.version),
+    retentionUntil:
+      typeof s.retentionUntil === "number" ? s.retentionUntil : null,
+    writingDeleted: s.writingDeleted === true,
+    groups: array(s.groups, (v) => {
+      const g = object(v),
+        p = g.participation == null ? null : object(g.participation),
+        started = p?.startedWith == null ? null : object(p.startedWith),
+        counts = object(g.counts ?? {});
+      return {
+        number: numeric(g.number),
+        phase: classPhase(g.phase),
+        stage: optional(g.stage),
+        paused: logical(g.paused),
+        canStart: logical(g.canStart),
+        rosterVersion: optional(g.rosterVersion),
+        canStartThree: g.canStartThree === true,
+        canAdvance: g.canAdvance === true,
+        initialCount: typeof g.initialCount === "number" ? g.initialCount : 0,
+        players: array(g.players, (v) => {
+          const r = object(v);
+          return {
+            id: text(r.id),
+            nickname: text(r.nickname),
+            connected: logical(r.connected),
+            ready: logical(r.ready),
+            facilitator: r.facilitator === true,
+          };
+        }),
+        waiting: array(g.waiting ?? [], text),
+        counts: Object.fromEntries(
+          [
+            "first",
+            "discussed",
+            "final",
+            "ended",
+            "read",
+            "compared",
+            "done",
+          ].map((k) => [k, typeof counts[k] === "number" ? counts[k] : 0]),
+        ),
+        participation: p
+          ? {
+              count: numeric(p.count),
+              canExclude: p.canExclude === true,
+              three: started?.decision === "teacher-three",
+              excluded: array(p.excluded, (v) => {
+                const r = object(v);
+                return {
+                  id: text(r.id),
+                  nickname: text(r.nickname),
+                  stage: text(r.stage),
+                  readmittable: r.readmittable === true,
+                  connected: logical(r.connected),
+                };
+              }),
+            }
+          : null,
+      };
+    }),
+  };
+}
+export type ClassSnapshot = ReturnType<typeof parseClassSnapshot>;
+export function parseClassResult(value: unknown) {
+  const v = object(value);
+  return {
+    snapshot: parseClassSnapshot(v.snapshot),
+    token: v.token == null ? null : teacherToken(v.token),
+    recovery:
+      v.recovery == null
+        ? null
+        : (() => {
+            const r = object(v.recovery);
+            return {
+              group: numeric(r.group),
+              nickname: text(r.nickname),
+              room: text(r.room),
+              code: text(r.code),
+            };
+          })(),
+  };
+}
+export type Feedback = {
+  revision: number;
+  writingRevision: number;
+  text: string;
+};
+function isFeedback(value: unknown): value is Feedback {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const f = object(value);
+  return (
+    typeof f.revision === "number" &&
+    Number.isInteger(f.revision) &&
+    typeof f.writingRevision === "number" &&
+    Number.isInteger(f.writingRevision) &&
+    typeof f.text === "string"
+  );
+}
+type FeedbackRecord = {
+  round: string | number;
+  participant: string;
+  nickname: string;
+  revision: number;
+  feedback?: Feedback | null;
+};
+function isFeedbackRecord(value: unknown): value is FeedbackRecord {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const r = object(value);
+  return (
+    (typeof r.round === "string" ||
+      (typeof r.round === "number" && Number.isFinite(r.round))) &&
+    typeof r.participant === "string" &&
+    typeof r.nickname === "string" &&
+    typeof r.revision === "number" &&
+    Number.isInteger(r.revision) &&
+    (r.feedback == null || isFeedback(r.feedback))
+  );
+}
+function reflection(value: unknown) {
+  const r = object(value),
+    source = r.source == null ? null : object(r.source),
+    mark = r.mark == null ? null : object(r.mark);
+  return {
+    title: text(r.title),
+    text: text(r.text),
+    mark: mark ? text(mark.text) : "",
+    change: optional(r.change),
+    discussionChange: optional(r.discussionChange),
+    discussionReason: optional(r.discussionReason),
+    source: source
+      ? source.blocks == null
+        ? [{ label: text(source.label), text: text(source.text) }]
+        : array(source.blocks, (v) => {
+            const b = object(v);
+            return { label: text(b.label), text: text(b.text) };
+          })
+      : [],
+  };
+}
+function speech(value: unknown) {
+  const s = object(value);
+  return {
+    text: text(s.text),
+    meaning: optional(s.meaning),
+    response: optional(s.response),
+  };
+}
+export function parseClassWriting(value: unknown) {
+  const w = object(value);
+  return {
+    document: value,
+    deleted: logical(w.deleted),
+    expiresAt: typeof w.expiresAt === "number" ? w.expiresAt : null,
+    records: array(w.records, (v) => {
+      if (!isFeedbackRecord(v))
+        throw Error("학생 글의 제출 정보를 확인해 주세요.");
+      const r = object(v);
+      return {
+        document: v,
+        group: numeric(r.group),
+        speeches: array(r.speeches ?? [], speech),
+        reflections: array(r.reflections ?? [], reflection),
+        history: array(r.history ?? [], (v) => {
+          const h = object(v);
+          return {
+            revision: numeric(h.revision),
+            speeches: array(h.speeches ?? [], speech),
+            reflections: array(h.reflections ?? [], reflection),
+          };
+        }),
+      };
+    }),
+  };
+}
+export function parseFeedbackResult(value: unknown) {
+  const r = object(value);
+  if (r.feedback != null && !isFeedback(r.feedback))
+    throw Error("보낸 의견을 확인하지 못했어요.");
+  return {
+    acceptedRevision: numeric(r.acceptedRevision),
+    feedback: r.feedback == null ? null : r.feedback,
+  };
+}
+export type ClassWriting = ReturnType<typeof parseClassWriting>;

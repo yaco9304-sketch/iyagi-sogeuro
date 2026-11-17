@@ -12,6 +12,17 @@ export async function checkTeacherFeedback({teacher, student, peer, store, code,
   await teacher.locator('#writing-load').click();
   assert.equal(await input.inputValue(),note,'refresh while composing preserves draft');
   await input.dispatchEvent('compositionend');
+  if(process.env.IYAGI_TEACHER_REAL_IME==='1') {
+    await input.focus();await input.evaluate(el=>{window.teacherFeedbackField=el;window.teacherIMEEvents=[];for(const n of ['compositionstart','compositionupdate','compositionend','beforeinput','input','blur'])el.addEventListener(n,e=>window.teacherIMEEvents.push({type:e.type,data:e.data,inputType:e.inputType,isComposing:e.isComposing}));});
+    const ime=await teacher.context().newCDPSession(teacher);
+    await ime.send('Input.imeSetComposition',{text:'함',selectionStart:1,selectionEnd:1});
+    await teacher.setViewportSize({width:768,height:1024});
+    await teacher.waitForTimeout(1200);
+    assert(await input.evaluate(el=>el===window.teacherFeedbackField&&document.activeElement===el),'poll and rotation retain the composing textarea');
+    await teacher.keyboard.press('Enter');
+    assert.equal(Object.keys(store.classrooms[code].feedback||{}).length,0,'composition Enter never sends feedback');
+    await ime.send('Input.insertText',{text:'함께'});await ime.detach();await input.press('Tab');await writeFile(`${out}/${role}-teacher-ime-events.json`,JSON.stringify(await teacher.evaluate(()=>window.teacherIMEEvents),null,2));await input.fill(note);
+  }
   await input.evaluate(el=>{el.focus();el.setSelectionRange(2,5);});
   for(const size of [{width:1180,height:820},{width:1366,height:768},{width:390,height:844}]) {
     await teacher.setViewportSize(size);
@@ -77,8 +88,7 @@ export async function checkTeacherFeedback({teacher, student, peer, store, code,
 
   await teacher.reload();await teacher.locator('#writing-load').click();await teacher.locator('#writing-content details > summary').first().click();
   assert.equal(await input.inputValue(),changedNote,'sent feedback survives teacher reload');
-  await teacher.locator('#four-lesson-guide > summary').click();
-  assert.equal(await teacher.locator('#four-lesson-guide li').count(),4);
-  const txt=await teacher.locator('#four-lesson-guide').innerText();assert(txt.includes('미제출 초안은 따라가지 않습니다'));
+  assert.equal(await teacher.locator('#four-lesson-guide').count(),0,'obsolete lesson guide is absent');
+  assert((await teacher.locator('#teacher-writing').innerText()).includes('학생 글'));
   return true;
 }

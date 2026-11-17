@@ -153,7 +153,7 @@ test('R1/R3 classroom: closed screen offers export and a confirmed delete; failu
 });
 
 test('R3 teacher text no longer offers closing a tab as deleting', () => {
-  const source = readFileSync(new URL('../dist/classroom.js', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../src/teacher/ClassTeacher.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /탭을 닫거나/);
   assert.match(source, /탭을 닫아도 학생 글은 그 기기에 남습니다/);
 });
