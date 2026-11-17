@@ -16648,7 +16648,7 @@
       "read_scope": "기존 React 도입, TSX·props·상태와 이벤트 타입, JS 마이그레이션 소스/출력·allowJs, esbuild TS 변환/검사 한계, 외부 store 구독/스냅샷, StrictMode Effect 정리, Vite 서버/manifest 관련 절. React 도입 페이지를 ego로 실제 열고 snapshot 확인. 전체 문서 정독 아님.",
       "design_use": "별도 교사 화면부터 시작하고 학생 5작품 공통 UI로 확대. esbuild 재사용과 별도 타입 검사. 기존 engine·digest·API·초안·복구 보존.",
       "limitations": "일부 UI React/strict TypeScript 전환 및 자체 검증. 전체 기존 JS 타입 검사·전체 화면 전환·실기기·학생 연구·성능 개선·외부 검수 완료 아님. Vite는 비교안이며 미채택.",
-      "application_status": "교사 공간·연결 사건·설정·책/인물·단독 장면·기록/도구·참가·구판 공통 수업 React/strict TS 구현·자체 검증·운영 Ready. 같은 인물 대화·심화 읽기/기존 교사·왕자 세 밤·잔여 DOM 진행 중",
+      "application_status": "교사/학생 공통·참가·기록·구판 공통 수업·같은 인물 대화·심화 읽기·기존 교사 UI React/strict TS 구현·자체 검증. 왕자 세 밤·전역 DOM/잔여 소비자 진행 중",
       "evidence_paths": [
         "docs/planning/React-TypeScript-도입검토-2026-11-16.md",
         "output/development/react-typescript-review-2026-11-16/review.json",
@@ -16778,6 +16778,17 @@
             "output/development/react-deep-reading-2026-11-17/verification.json"
           ],
           "limitations": "자체 검증/Chrome 에뮬레이션. 전체 전환·외부 검수·실기기·학생 효과·성능 입증 아님."
+        },
+        {
+          "accessed_on": "2026-11-17",
+          "read_scope": "Modern Web Guidance forms와 dialog 전문639행을 조회·열람. 폼 명시 제출, IME Enter, native dialog 초점과 닫기 규칙을 관련 구현에 적용. 기존 React/TS 공식 문서는 앞 단계 열람 범위이며 이번 새 논문 열람 없음.",
+          "design_use": "기존 같은 인물 교사 HTML을 JSX/strict TS로 옮기고 내부 교사 모달에 연결. 조합 입력·지연 조회·수명·pending 보존.",
+          "evidence_paths": [
+            "output/development/react-class-teacher-2026-11-17/web-guides.md",
+            "output/development/react-class-teacher-2026-11-17/README.md",
+            "output/development/react-class-teacher-2026-11-17/verification.json"
+          ],
+          "limitations": "자체 검증과 Chrome/CDP 에뮬레이션. 전체 React 전환·실기기·학생 효과·성능 개선 입증 아님."
         }
       ],
       "implementation_history": [
@@ -16868,6 +16879,14 @@
           "validation": "output/development/react-deep-reading-2026-11-17/verification.json",
           "deployment": "output/development/react-deep-reading-2026-11-17/deployment.json",
           "limitations": "기존 classroom.html 교사·왕자 세 밤·전역 DOM/잔여 소비자 후속. 전체 전환 미완료."
+        },
+        {
+          "date": "2026-11-17",
+          "scope": "기존 classroom.html의 교사 개설/진행/학생 글·개인 피드백/복구/3인·제외·재참여를 JSX/strict TS로 이관. 내부 모달의 같은 인물/서로 다른 인물 선택과 수업 전·중·후, HTML·capture/위임/미사용CSS 제거.",
+          "code_commit": "2f153e7ade8ad62d2a0658a83675b8c6ffa8d09a",
+          "validation": "output/development/react-class-teacher-2026-11-17/verification.json",
+          "deployment": "output/development/react-class-teacher-2026-11-17/deployment.json",
+          "limitations": "왕자 세 밤 본편·기록 및 전역 DOM/마지막 소비자 정리 남음. 전체 전환 미완료."
         }
       ]
     },

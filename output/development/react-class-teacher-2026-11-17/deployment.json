@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-17T03:37:49.952682+00:00",
+  "productCommit": "2f153e7ade8ad62d2a0658a83675b8c6ffa8d09a",
+  "source": "isolated detached git worktree; main uncommitted assets and copy excluded",
+  "verification": "Vercel CLI deploy/inspect/build logs; both Ready and production aliases confirmed; no production HTTP fetch or physical-device claim",
+  "student": {
+    "id": "dpl_CJQ6egQrZ11RSWD8WR7SxxsD3o5q",
+    "url": "https://iyagi-sogeuro-6172c08cj-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "state": "Ready",
+    "buildLog": "logs/student-build-logs.log"
+  },
+  "teacher": {
+    "id": "dpl_77QWkoEQhbvCfaNBHBHWhoJF9bia",
+    "url": "https://iyagi-sogeuro-teacher-geo6eu5kl-yaco9304-1355s-projects.vercel.app",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "state": "Ready",
+    "buildLog": "logs/teacher-build-logs.log"
+  }
+}

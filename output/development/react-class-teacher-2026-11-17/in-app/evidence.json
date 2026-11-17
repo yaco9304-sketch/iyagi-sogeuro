@@ -1,0 +1,465 @@
+{
+  "checks": [
+    {
+      "work": "palace-draft-v4",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": true
+    },
+    {
+      "work": "honggildong-v3",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    }
+  ],
+  "layout": [
+    {
+      "label": "palace-draft-v4-1",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "palace-draft-v4-2",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "palace-draft-v4-1",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "palace-draft-v4-2",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "palace-draft-v4-1",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "palace-draft-v4-2",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "palace-draft-v4-1",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "palace-draft-v4-2",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-1",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-2",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-1",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-2",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-1",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-2",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-1",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "honggildong-v3-2",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-1",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-2",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-1",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-2",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-1",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-2",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-1",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "happy-prince-v1-2",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-1",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-2",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-1",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-2",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-1",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-2",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-1",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "everlasting-shirt-v1-2",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-1",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-2",
+      "width": 1180,
+      "height": 820,
+      "x": 35.40625,
+      "y": 35.40625,
+      "right": 1144.59375,
+      "bottom": 784.59375,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-1",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-2",
+      "width": 768,
+      "height": 1024,
+      "x": 23.046875,
+      "y": 102,
+      "right": 744.953125,
+      "bottom": 922,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-1",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-2",
+      "width": 1366,
+      "height": 620,
+      "x": 123,
+      "y": 40,
+      "right": 1243,
+      "bottom": 580,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-1",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    },
+    {
+      "label": "emperor-clothes-v1-2",
+      "width": 390,
+      "height": 844,
+      "x": 12,
+      "y": 12,
+      "right": 378,
+      "bottom": 832,
+      "overflow": 0
+    }
+  ],
+  "ime": [
+    {
+      "compositionEnterSafe": true,
+      "rotationSameDOM": true,
+      "realCDP": true
+    }
+  ],
+  "errors": [],
+  "scope": "Actual in-app native teacher modal, five works, four independent browser students per class. Chrome touch/size/IME emulation, no physical tablet or pupils."
+}

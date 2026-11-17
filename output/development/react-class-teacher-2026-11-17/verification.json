@@ -1,0 +1,80 @@
+{
+  "recordedAt": "2026-11-17T03:35:14.592054+00:00",
+  "productCommit": "2f153e7ade8ad62d2a0658a83675b8c6ffa8d09a",
+  "suite": {
+    "total": 998,
+    "passed": 998,
+    "failed": 0,
+    "skipped": 0,
+    "newStoreTests": 27,
+    "includesBrowserTest": "phase-a-layout.test.js: 80 work/role/viewport measurements, scroll reachability, minimum control size and readable text"
+  },
+  "checks": {
+    "in-app": {
+      "path": "in-app/evidence.json",
+      "checks": 5,
+      "layouts": 40,
+      "errors": 0
+    },
+    "strict-in-app": {
+      "path": "strict-in-app/evidence.json",
+      "checks": 5,
+      "layouts": 40,
+      "errors": 0
+    },
+    "strict-deep": {
+      "path": "strict-deep/evidence.json",
+      "checks": 15,
+      "layouts": 160,
+      "errors": 0
+    },
+    "strict-ensemble": {
+      "path": "strict-ensemble/results.json",
+      "checks": 3,
+      "layouts": 0,
+      "errors": 0
+    },
+    "feedback-final": {
+      "path": "feedback-final/evidence.json",
+      "checks": 7,
+      "layouts": 0,
+      "errors": 0
+    },
+    "roster": {
+      "path": "roster/evidence.json",
+      "checks": 5,
+      "layouts": 0,
+      "errors": 0
+    },
+    "usb": {
+      "path": "usb/evidence.json",
+      "checks": 26,
+      "layouts": 0,
+      "errors": 0
+    },
+    "panel": {
+      "path": "panel/results.json",
+      "checks": 26,
+      "layouts": 0,
+      "errors": 0
+    }
+  },
+  "builds": [
+    "strict TypeScript",
+    "production React",
+    "development React StrictMode",
+    "student web",
+    "separate teacher package: 65 files",
+    "USB classic scripts and source manifest",
+    "prince source/output hashes refreshed"
+  ],
+  "composition": "5 actual CDP teacher feedback compositions; rotation and same input DOM during polling; Enter does not submit. Composition cancellation/blur state cleared before explicit send. 1 actual CDP recovery composition in each in-app run. These are Chrome protocol emulation, not a physical Korean keyboard.",
+  "pending": "Creation/recovery/feedback accepted reply-loss exact retries; reload/pending body preservation, stale read vs newer command, close stops polling, accepted deletion clears cached writing even after close. No implicit create/submission.",
+  "limitations": [
+    "Self verification with system Chrome, local memory HTTP API and viewport/touch/CDP emulation; no physical tablet or student observation",
+    "Roster test uses actual teacher browser plus 8 synthetic HTTP seats; in-app and five representative dialogue tests use four independent student browser contexts per class",
+    "Historical deep class v3 restored; this does not advertise creation of archival reading editions",
+    "No media created or replaced; existing uncommitted main images/copy were preserved and excluded",
+    "Prince-three-nights and global DOM/remaining consumers still pending; full React/TypeScript migration is incomplete"
+  ]
+}

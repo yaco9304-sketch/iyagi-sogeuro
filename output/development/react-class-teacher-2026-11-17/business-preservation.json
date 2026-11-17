@@ -1,0 +1,57 @@
+{
+  "base": "bd9e3ee",
+  "feedback": {
+    "file": "web/dist/teacher-feedback.js",
+    "comparison": "Exact method text sections between method headers; not an AST proof.",
+    "methods": [
+      {
+        "name": "constructor",
+        "result": "changed"
+      },
+      {
+        "name": "sync",
+        "result": "section-identical"
+      },
+      {
+        "name": "capture",
+        "result": "removed"
+      },
+      {
+        "name": "changed",
+        "result": "section-identical"
+      },
+      {
+        "name": "review",
+        "result": "changed"
+      },
+      {
+        "name": "form",
+        "result": "removed"
+      },
+      {
+        "name": "send",
+        "result": "changed"
+      }
+    ],
+    "added": [
+      "write",
+      "entry"
+    ],
+    "note": "DOM form/capture/root listeners removed; sync/changed rules preserved. send/review now call JSX focus callbacks; business request/revision/pending rules verified against real server."
+  },
+  "protectedTrackedFiles": {
+    "checked": 359,
+    "changed": [],
+    "includes": [
+      "server",
+      "experiments",
+      "dist excluding the six explicit migration/manifest files",
+      "tracked manuscript files"
+    ]
+  },
+  "storageKeys": [
+    "iyagi-teacher-class-v1",
+    "iyagi-ensemble-teacher-v1"
+  ],
+  "scope": "No new manuscript, edition, digest, API, protocol, backend or media. Exact pending body object preserved; parser validates teacher-only boundaries."
+}

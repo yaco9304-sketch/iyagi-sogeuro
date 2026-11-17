@@ -1,0 +1,1547 @@
+{
+  "scope": "selected final evidence; failed/repeated original captures remain local-only",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6047,
+      "sha256": "c5dbc452e19b1e960fba4d94ad022f6b74653a5ba497ec3e4cf5398e20a3eb22",
+      "status": "committed"
+    },
+    {
+      "path": "business-preservation.json",
+      "bytes": 1449,
+      "sha256": "f6ac77fd7fbb25026153abcd975ebfd3b716d13f2a1e7fbaed1e5086aeac1dd0",
+      "status": "committed"
+    },
+    {
+      "path": "deep/320-200percent-discussion.png",
+      "bytes": 34353,
+      "sha256": "12be530294d836f8a4f0624cc0bbc21fea9ebb28f9185af19186339f5ec70fdc",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/320-comparison.png",
+      "bytes": 191358,
+      "sha256": "5c4f1240fba279044ea4c502c9a59486f013f952bab8cae5b0d98e2db089ae3e",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/320-discussion.png",
+      "bytes": 187606,
+      "sha256": "29f2154d044b67b6ce42ed2ed70f3e1bab822f9be3e10dca23460d6af2e2d576",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/390-decision.png",
+      "bytes": 207566,
+      "sha256": "a5677d0adef61c56f4b0e73281c666a2f27e819784128071038948d66cc7dfa3",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/390-discussion.png",
+      "bytes": 219221,
+      "sha256": "db9a2a78f7e9ee72cedddd08623827b2cfa4f61cd75842ccaacee55f3aa34aec",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/evidence.json",
+      "bytes": 18668,
+      "sha256": "534c196b5f665915f8aa7b6d0cba52bfd865cb59b77cc0f5df20b2e27550d399",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/submission-1366.png",
+      "bytes": 585174,
+      "sha256": "254b295f48bbec1b391a043fa3bb99cd9b2f14b7016bcdbe071972e26fa03b45",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/submission-320.png",
+      "bytes": 170490,
+      "sha256": "4f3cf19b4df14c3ecaa3ffefe12a0a5c8bb5974ff247b87d7596c8b842a9c5f3",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/submission-390.png",
+      "bytes": 227365,
+      "sha256": "f8c5bb2f8e6d487ac7689a43f8355d285467ef6790749b15f5cbe042497813d1",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/submission-820.png",
+      "bytes": 433120,
+      "sha256": "99345d7eaf389f209b3dd3423ac45abf61cbbfac1e7c705ca205fc780349c8e3",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/teacher-checkpoint.png",
+      "bytes": 86162,
+      "sha256": "bba277957a9652f3f2c68f1f1c5f6007d069fffe68cd76bba78c4aefac019a3d",
+      "status": "local-only"
+    },
+    {
+      "path": "deep/teacher-submitted-writing.png",
+      "bytes": 150665,
+      "sha256": "b38c43a7bb81c80b82bd6c67e1d97188d5dbcbc58c53237c77b21cb79bac95a1",
+      "status": "local-only"
+    },
+    {
+      "path": "deployment.json",
+      "bytes": 904,
+      "sha256": "7ad74917d92df64d56151d56fca50423c6df5e70716ee82aa073658f2edfdc22",
+      "status": "committed"
+    },
+    {
+      "path": "feedback/evidence.json",
+      "bytes": 2176,
+      "sha256": "70105b6d3b1c2cf2415db5dd7f931efcab96cf64a9954743ac27e5c7bbd897a6",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/failure-0.png",
+      "bytes": 191814,
+      "sha256": "9510c5c86bd36adedb0db214cfba69bbbdaa745febd4375dce695c4e8e4d8f3b",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/failure-1.png",
+      "bytes": 760793,
+      "sha256": "1fe3d6273f541eb09abd664930af98e7fe2bafc75e3cefd6fa368489a699f2b1",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/failure-2.png",
+      "bytes": 403839,
+      "sha256": "9f27dfcf9860adbf1ba899ff40b054887da8907a13c8f0083f2ca3836f692cbe",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/failure-3.png",
+      "bytes": 404181,
+      "sha256": "9748f42c44b56f717618f609ea0d8651901fb6c7425f7f478dfe34fbd77f44c4",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/failure-4.png",
+      "bytes": 401614,
+      "sha256": "761f4480963b6dbdfc2e8be50ed89c72346c03ee98a1dcb81b5d06125b7efe56",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-compare-390.png",
+      "bytes": 247081,
+      "sha256": "dd547f5ce0ed48a50cd80b7e1f89b946714b3d8d856b209d5617f98f13a8aeef",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-feedback-1180.png",
+      "bytes": 75471,
+      "sha256": "ddfb28439370608fdf74bc63a98f52424a3eff0a28ef18afe29b1d754c864e9f",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-feedback-1366.png",
+      "bytes": 72503,
+      "sha256": "07249d043722aa4e00f6f73082d81657d625dd1ccfe23032a7e47e90be92377c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-feedback-390.png",
+      "bytes": 61231,
+      "sha256": "46f1f9c8556030ee4f18571c24a136e924adb8732d4a6e7896ab43d4ec16c00e",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-peer-wrap-proposal.png",
+      "bytes": 347153,
+      "sha256": "f40bc8ddb8cb5554321b3468ccbf236515a6ee310d413182583b6baccf19241b",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-reason-1024.png",
+      "bytes": 286424,
+      "sha256": "a9ab32e301a43eb6da3c5c4ec3162e78017368d426c2e30fb474299b52799b5c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-reason-1366.png",
+      "bytes": 308864,
+      "sha256": "302eef5023b05a75526b20d1d92bc96e9df35efda7621d05f7fa20609ed6a2f6",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-reason-390.png",
+      "bytes": 208114,
+      "sha256": "47f48111f676086382afd035fe3f02b22bcbd4a31049b7b2e193c0d820a92759",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-record.txt",
+      "bytes": 3051,
+      "sha256": "ad59e73faa5c8a8d131d18bb3e1a6eb40adb9fcd6b4a99c66ab09c9359269179",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/gildong-teacher-collection.json",
+      "bytes": 4156,
+      "sha256": "031023423baa60e28cfa65aa0fa5b065faddaebfe2e976661483e85f65cff17f",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback/teacher-ime-events.json",
+      "bytes": 840,
+      "sha256": "baead9d27f78a9f2baa73ee149786d7904e6d9edf7c9ecce1261ef267ffde69d",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-compare-390.png",
+      "bytes": 276705,
+      "sha256": "1667f836e3a991f9c524ed762bc330aec5bd9c8156543bb239f3643a730100af",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-1180.png",
+      "bytes": 76792,
+      "sha256": "1ea19193b613dc51e3b4e64dff6343d67b9986e02bb0cc57dc1d3dddcee425c5",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-1366.png",
+      "bytes": 73664,
+      "sha256": "28b94020411d57949086e27efabda2d616c1f8c789f117259a030e8184ff6453",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-390.png",
+      "bytes": 62709,
+      "sha256": "d23f273712998ec34681bb4d9c4078c8f7a40b9d1992503244202f1045178bb5",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-layout.json",
+      "bytes": 1031,
+      "sha256": "eab136adbb6c8cdeeeb178cfabdfbfcb181557ad1d1e68ecda21c637d55342fc",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-review-1024.png",
+      "bytes": 98873,
+      "sha256": "2625f11d587bc6bf9f06c918ac4f6519e927b9e0a901d297a106e0b23db8cf6c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-review-1366.png",
+      "bytes": 102441,
+      "sha256": "52843c4b4962107b91badde6081b07aea0f591c3b803718ff5c37744cb3ba9a3",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-review-390.png",
+      "bytes": 82094,
+      "sha256": "1d0adf32dae69007171d78ada1ff689c2e6dd8661a9aabbcf0a0a0d4abff0154",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-student-1180.png",
+      "bytes": 380661,
+      "sha256": "c8a64069beae6e7da6743499f8967c5d9435c6a9fab23da5b8aaace88c244a21",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-student-1366.png",
+      "bytes": 365717,
+      "sha256": "6eb38f4949eb2abf2b40463b52f64dc1c274dd03696c78e5eb5516c7a6fc72df",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-feedback-student-390.png",
+      "bytes": 282124,
+      "sha256": "d7e6522c660f270e4c1a6d3f23231da15d23cf973a0873bc3b655a846fa0ebc0",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-peer-wrap-proposal.png",
+      "bytes": 384486,
+      "sha256": "44e9097d94e885ca255ffc7513180aaa4c673d6655bcdd97579d1b70f386a967",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-reason-1024.png",
+      "bytes": 308567,
+      "sha256": "094f563cdcbb0c6ca60afb438cbc527337b5b4523260a08ffb652853b105f75f",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-reason-1366.png",
+      "bytes": 360883,
+      "sha256": "855f8d8e8d3f6b7766baa4c4dde897d5e390e939a63fdb731f3edbed2f02f442",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-reason-390.png",
+      "bytes": 218868,
+      "sha256": "f3baaffaf282a5b464e6a219912030bfd8c9dc1ee30a7ba26d3bfb6f485be69d",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-record.txt",
+      "bytes": 3859,
+      "sha256": "af0a14a55c6470cbbbfb9f429774a8e00938e889728bbe9ed180c8d84c38f7a8",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-teacher-collection.json",
+      "bytes": 4370,
+      "sha256": "c26726a0b87fa0c0a3e592ad26a6f58ea9cfa517cb742d9994c4dc16b4ebb9dc",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/emperor-minister-teacher-ime-events.json",
+      "bytes": 840,
+      "sha256": "baead9d27f78a9f2baa73ee149786d7904e6d9edf7c9ecce1261ef267ffde69d",
+      "status": "committed"
+    },
+    {
+      "path": "feedback-final/evidence.json",
+      "bytes": 11561,
+      "sha256": "d81c88827d7565374f5033e66f549039f401b5b6c6dbfc1a2d6074638da15ad6",
+      "status": "committed"
+    },
+    {
+      "path": "feedback-final/gildong-compare-390.png",
+      "bytes": 247081,
+      "sha256": "dd547f5ce0ed48a50cd80b7e1f89b946714b3d8d856b209d5617f98f13a8aeef",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-1180.png",
+      "bytes": 75471,
+      "sha256": "ddfb28439370608fdf74bc63a98f52424a3eff0a28ef18afe29b1d754c864e9f",
+      "status": "committed"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-1366.png",
+      "bytes": 72503,
+      "sha256": "07249d043722aa4e00f6f73082d81657d625dd1ccfe23032a7e47e90be92377c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-390.png",
+      "bytes": 61231,
+      "sha256": "46f1f9c8556030ee4f18571c24a136e924adb8732d4a6e7896ab43d4ec16c00e",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-layout.json",
+      "bytes": 1010,
+      "sha256": "65f6f79976ae2f46cc1deb6c90f639f36f7d410b390351d3f3efeb414947fefd",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-review-1024.png",
+      "bytes": 95888,
+      "sha256": "e53ebd22f11ad7f7f52925cf6a11c8ef193045cd7b9f977302f6670a1a791bec",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-review-1366.png",
+      "bytes": 99583,
+      "sha256": "b223836e5af46c655043fd317723d781c2b94e498bf9b54988a0f95c61f0cbf5",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-review-390.png",
+      "bytes": 78666,
+      "sha256": "d383086293bf83422a28d271441b3f0b767109ea57d5ad5ffeb12e4baf411191",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-student-1180.png",
+      "bytes": 349122,
+      "sha256": "0f7c7a8ee06b49f3678f4c984f26385e7f038cff9ccb9b1c7d20731b8375802d",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-student-1366.png",
+      "bytes": 336875,
+      "sha256": "daa7f9b2a7838f04753f2a9db27cc6cc65029c5d2bb540b2ddf6f9de15c8ae06",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-feedback-student-390.png",
+      "bytes": 260746,
+      "sha256": "e14d9ca1eb91d25a11a4b9ecc334bae74b906eb8ff40f1866b98b771f576a0b0",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-peer-wrap-proposal.png",
+      "bytes": 347153,
+      "sha256": "f40bc8ddb8cb5554321b3468ccbf236515a6ee310d413182583b6baccf19241b",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-reason-1024.png",
+      "bytes": 286424,
+      "sha256": "a9ab32e301a43eb6da3c5c4ec3162e78017368d426c2e30fb474299b52799b5c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-reason-1366.png",
+      "bytes": 325821,
+      "sha256": "5b8401c4c6d40b2bdb8dfebe4a573740fa698f5ddb93eade7e52f7ea8c5afa88",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-reason-390.png",
+      "bytes": 208114,
+      "sha256": "47f48111f676086382afd035fe3f02b22bcbd4a31049b7b2e193c0d820a92759",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-record.txt",
+      "bytes": 3051,
+      "sha256": "ad59e73faa5c8a8d131d18bb3e1a6eb40adb9fcd6b4a99c66ab09c9359269179",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-teacher-collection.json",
+      "bytes": 4156,
+      "sha256": "54b4f22f6b6dc73134cc07b905c9567b3a41595ebbf005bdf0b4bfaafbb22ba9",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/gildong-teacher-ime-events.json",
+      "bytes": 840,
+      "sha256": "baead9d27f78a9f2baa73ee149786d7904e6d9edf7c9ecce1261ef267ffde69d",
+      "status": "committed"
+    },
+    {
+      "path": "feedback-final/prince-statue-compare-390.png",
+      "bytes": 271736,
+      "sha256": "6f115396a84aaa7a80b590d95ffeeea522af3415bc7d34c2bb13a483440be4a4",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-1180.png",
+      "bytes": 71292,
+      "sha256": "55c7a77b2f2cd515aa40732b2870c38642633638fa8b00500a9c2698158fde2a",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-1366.png",
+      "bytes": 66846,
+      "sha256": "6088a4b735f94ae719f1ce3d0fa266c359804dda0919605ca51f76dafc88a778",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-390.png",
+      "bytes": 60077,
+      "sha256": "e2b124026d916acf6dfc41b6ddfcc306f0eb22d4020d9db0bed96947106b4964",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-layout.json",
+      "bytes": 1016,
+      "sha256": "0a022fb9e971d2e0fa81ff362a6c7dc9628e824897c2047c3e533d7896ab376e",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-review-1024.png",
+      "bytes": 93358,
+      "sha256": "a9e818cc52c14c1194ed54195d602a5868adeff6c0c03e75916dbe395533ac3b",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-review-1366.png",
+      "bytes": 96636,
+      "sha256": "354487f43eac4ac0c6bf448b8f609f7fc4bced107fff45cc01e625cd47b348d2",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-review-390.png",
+      "bytes": 78264,
+      "sha256": "be023684d3ece6603a5f6afe1f66ebf02b80a944e7067986abe8aa34a3e7f9dc",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-student-1180.png",
+      "bytes": 372416,
+      "sha256": "6592ebe32bcfa3caede52283be75f63a40f2f7d798dda15b139ff95109a914f5",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-student-1366.png",
+      "bytes": 357123,
+      "sha256": "2060dc2abafbea813b2b3b5c5e40c6bb57f0caedee782037a3eed1029cfee10b",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-feedback-student-390.png",
+      "bytes": 276319,
+      "sha256": "2f5e76d04ab92fdcae4d18984915aa6e9f0aafef2793f6b73a34057495d13778",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-later-reading-1180x820.png",
+      "bytes": 399615,
+      "sha256": "3a8a04ea6bf24e3c7755c4641799bc33c333f262361c1c010696739eaf02484d",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-later-reading-1366x768.png",
+      "bytes": 389376,
+      "sha256": "416654925086fdc6cfd17a64b478f8ff69f5080820b6806aa86cee53a6e5033c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-later-reading-820x1180.png",
+      "bytes": 488811,
+      "sha256": "d26f3297c64d3d32a997fa349fe80bc32bcb974f27c1891fa2872581757f67d5",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-peer-wrap-proposal.png",
+      "bytes": 384000,
+      "sha256": "b71311c6e3e97aab4e94c69c098327cede26785ee61b05863e6b2aa82f5a2080",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-reason-1024.png",
+      "bytes": 304651,
+      "sha256": "050cc1cbda370f237c74b6bd9c88d8b87c6a64991a66df0d4745225c87ca7cc4",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-reason-1366.png",
+      "bytes": 360012,
+      "sha256": "409e05fe403e63e42f016d498093e683335d90d88b4010c08e95a4f198c683d7",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-reason-390.png",
+      "bytes": 214630,
+      "sha256": "9356188b5c3b9f3ff4e43d2421e2ae7d7aa4396041cdf8f0de431f5fe7882b9a",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-record.txt",
+      "bytes": 4875,
+      "sha256": "298f1f44a51ab3f65f8d9a032bd6280c104d135b93f97f814ac2be1843a2a8f3",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-teacher-collection.json",
+      "bytes": 4263,
+      "sha256": "5890b5455521008be52e5cf504cb7d4f358ecdcddea0b4ad544520aede37740f",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/prince-statue-teacher-ime-events.json",
+      "bytes": 840,
+      "sha256": "baead9d27f78a9f2baa73ee149786d7904e6d9edf7c9ecce1261ef267ffde69d",
+      "status": "committed"
+    },
+    {
+      "path": "feedback-final/rabbit-compare-390.png",
+      "bytes": 246396,
+      "sha256": "4eff56ca21eaf43d988c84c70647d7eac1677016d65d22d54ab02a4e9de53336",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-1180.png",
+      "bytes": 68075,
+      "sha256": "2c6b784de5adeb10a754dbd433062e04435c56bccdaab996dce44e6e86e6201c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-1366.png",
+      "bytes": 64114,
+      "sha256": "e526bb815d8007f37e65d031504cb6c42e289041b8c1ef9cde8eb44516a23535",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-390.png",
+      "bytes": 58139,
+      "sha256": "2340a803e7d710038211e3a168cbddc89717493ba10dbbd232bae736296ccbff",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-layout.json",
+      "bytes": 1009,
+      "sha256": "26c12b7e4c4826fe90cbd53909efbd6f45da92a8fb99a913e11837e103ac0ab3",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-review-1024.png",
+      "bytes": 88608,
+      "sha256": "cae8681f9ef5d4d00e082252710562354369b14d30e879276bb7d8e7057a0411",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-review-1366.png",
+      "bytes": 91591,
+      "sha256": "c4a40631dc3c6997d56230588e23396ab6993afbab64b8187738507beb03bfd7",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-review-390.png",
+      "bytes": 74634,
+      "sha256": "0a9991d1b7929a35ea1ea71b76b580a8b51e4d663d7fd6c0e3852e3429fcc920",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-student-1180.png",
+      "bytes": 341663,
+      "sha256": "bf5c4838e763c7f2243c078ad693d8ddd21551dfb3ff7fc89016794fc7516aaa",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-student-1366.png",
+      "bytes": 329104,
+      "sha256": "54f268f728b82c72bf058b269ca44138298f324035d632aa4bca12ed918d8375",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-feedback-student-390.png",
+      "bytes": 255697,
+      "sha256": "445e6d124d43f0d40ce3e58b8263b00b1b02dd64caea19bbbd359cf1b2f865eb",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-later-reading-1180x820.png",
+      "bytes": 407291,
+      "sha256": "08f22922bbe3f1f7a8967308055f79af41d3664a44d1c492fa5564ca54c83ff5",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-later-reading-1366x768.png",
+      "bytes": 397007,
+      "sha256": "0a2b16be646cb1e7f244c00371cb8659254648b4d9f2d1cfbbd2396c3976efd1",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-later-reading-820x1180.png",
+      "bytes": 465371,
+      "sha256": "22e698f3c1d43e29d0bf00b4642a2ed20f17973432bb98307b7f5b80aa3d6b62",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-peer-wrap-proposal.png",
+      "bytes": 355735,
+      "sha256": "6e285bb21c0fdfbb0b7435f16914339bdaf2bd2529a666924065941f4db2b5ea",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-reason-1024.png",
+      "bytes": 275704,
+      "sha256": "1f78a1085538dfd3079707879eaa6f2d2cc60d1a30580354ad0b077ce20cbcd2",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-reason-1366.png",
+      "bytes": 314454,
+      "sha256": "9448981cb20d3a8fbc93db93ea4788b84f583c7b6cd66b7656555fa327fe2dc7",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-reason-390.png",
+      "bytes": 204297,
+      "sha256": "ef6120a8298abf68bc6b39c3793029ecd6b43f733b28f02794f7fd5625651d39",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-record.txt",
+      "bytes": 3769,
+      "sha256": "b971cd36f52b121bd745f97d3cb59fc4dce58e580bf71f22e13a94081a30367e",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-teacher-collection.json",
+      "bytes": 4038,
+      "sha256": "20232eaa78473293ae3336ea0304d76f694e722f9bedb5c1989a8f6cd1ff7781",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/rabbit-teacher-ime-events.json",
+      "bytes": 840,
+      "sha256": "baead9d27f78a9f2baa73ee149786d7904e6d9edf7c9ecce1261ef267ffde69d",
+      "status": "committed"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-compare-390.png",
+      "bytes": 157495,
+      "sha256": "c65664b3e8f602ead068097044aaaa699e6ae1a591c9ea0446419a6d348109dc",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-1180.png",
+      "bytes": 70744,
+      "sha256": "201539d928da14d0e7957886d29a24101a6d2c0b3a0453c4f4f96ea796cf840f",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-1366.png",
+      "bytes": 67412,
+      "sha256": "64c3868401f7b1fee48299e8d0b71381c768d991885485b8a4b12b0262140665",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-390.png",
+      "bytes": 60389,
+      "sha256": "721031cf20ada82bcc82f017779f8f0785673f6fb26de65e432e8c4ef523606a",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-layout.json",
+      "bytes": 1029,
+      "sha256": "b497598301e6bcb3993b719079e7adf6050f13e61845b3ab14e9ab74015b375e",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-review-1024.png",
+      "bytes": 92782,
+      "sha256": "37b67dd0647666a004c82793ab39acebb9d6b8fb488f6dfcfd6d8f26cb4373ad",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-review-1366.png",
+      "bytes": 90519,
+      "sha256": "0ecba899774ac34de61be135075e10f75eccd42571bc24df285b2c0e9e2d6090",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-review-390.png",
+      "bytes": 78204,
+      "sha256": "7cbb82522d28a78cebc959fe10bd92d213515f08d55927e009a9754cd6e7ae8c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-student-1180.png",
+      "bytes": 225135,
+      "sha256": "461985d011fb172373c711115998054be0a312b566c84c18ff59fe5f274445e9",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-student-1366.png",
+      "bytes": 219200,
+      "sha256": "fb2f38806b7991ad11aa9c81fc51714dc5483c9b13b9e8297ae8583cdfc63f05",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-feedback-student-390.png",
+      "bytes": 162018,
+      "sha256": "e689bfd744a337b6d6f3949bff69e354876e43debaaa98b9618d4bc6e533029d",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-peer-wrap-proposal.png",
+      "bytes": 250612,
+      "sha256": "3e29cf1b75fbeeb75c01f0a3fdd1d172fd21117593bf3ca854f4325250382447",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-reason-1024.png",
+      "bytes": 200681,
+      "sha256": "05ca0dc07258a918a7b2cf5cded26af0bf32c88036ee56bd3fbcc8ce5044000f",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-reason-1366.png",
+      "bytes": 233419,
+      "sha256": "fd8713f5c0e2302acc7ac227950dbf3fabc6252f3f1eb7c4e63a014ffc5a818d",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-reason-390.png",
+      "bytes": 146095,
+      "sha256": "403b63eec98229bec245f4f4f28b58e36ddf35aa39c2a67caae0443092ad138c",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-record.txt",
+      "bytes": 3384,
+      "sha256": "42995f54c283fa482a132a0e317d599aaf48e8f403e65ab747d8c6cf3dabe26f",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-teacher-collection.json",
+      "bytes": 4127,
+      "sha256": "3564f4db54410584e0962f9706317372a57fca57b00201399704f6d1c3d51866",
+      "status": "local-only"
+    },
+    {
+      "path": "feedback-final/shirt-changnam-teacher-ime-events.json",
+      "bytes": 840,
+      "sha256": "baead9d27f78a9f2baa73ee149786d7904e6d9edf7c9ecce1261ef267ffde69d",
+      "status": "committed"
+    },
+    {
+      "path": "five-dialogues/emperor-minister-compare-390.png",
+      "bytes": 276705,
+      "sha256": "1667f836e3a991f9c524ed762bc330aec5bd9c8156543bb239f3643a730100af",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/emperor-minister-peer-wrap-proposal.png",
+      "bytes": 384486,
+      "sha256": "44e9097d94e885ca255ffc7513180aaa4c673d6655bcdd97579d1b70f386a967",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/emperor-minister-reason-1024.png",
+      "bytes": 308567,
+      "sha256": "094f563cdcbb0c6ca60afb438cbc527337b5b4523260a08ffb652853b105f75f",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/emperor-minister-reason-1366.png",
+      "bytes": 360883,
+      "sha256": "855f8d8e8d3f6b7766baa4c4dde897d5e390e939a63fdb731f3edbed2f02f442",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/emperor-minister-reason-390.png",
+      "bytes": 218868,
+      "sha256": "f3baaffaf282a5b464e6a219912030bfd8c9dc1ee30a7ba26d3bfb6f485be69d",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/emperor-minister-record.txt",
+      "bytes": 3859,
+      "sha256": "af0a14a55c6470cbbbfb9f429774a8e00938e889728bbe9ed180c8d84c38f7a8",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/emperor-minister-teacher-collection.json",
+      "bytes": 4370,
+      "sha256": "e8789827075632c01b39fa5a508c479a7d6ab27f2884892590853c6cc7f5743d",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/evidence.json",
+      "bytes": 11567,
+      "sha256": "6dd5c06e53cdba0d493763250be72dc6e297c77d8dec28fcbb4368a9c67f38d3",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/gildong-compare-390.png",
+      "bytes": 247081,
+      "sha256": "dd547f5ce0ed48a50cd80b7e1f89b946714b3d8d856b209d5617f98f13a8aeef",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/gildong-peer-wrap-proposal.png",
+      "bytes": 347153,
+      "sha256": "f40bc8ddb8cb5554321b3468ccbf236515a6ee310d413182583b6baccf19241b",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/gildong-reason-1024.png",
+      "bytes": 286424,
+      "sha256": "a9ab32e301a43eb6da3c5c4ec3162e78017368d426c2e30fb474299b52799b5c",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/gildong-reason-1366.png",
+      "bytes": 308864,
+      "sha256": "302eef5023b05a75526b20d1d92bc96e9df35efda7621d05f7fa20609ed6a2f6",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/gildong-reason-390.png",
+      "bytes": 208114,
+      "sha256": "47f48111f676086382afd035fe3f02b22bcbd4a31049b7b2e193c0d820a92759",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/gildong-record.txt",
+      "bytes": 3051,
+      "sha256": "ad59e73faa5c8a8d131d18bb3e1a6eb40adb9fcd6b4a99c66ab09c9359269179",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/gildong-teacher-collection.json",
+      "bytes": 4156,
+      "sha256": "adee6365b6c4c526c523d0b8f69675aefa0deb2cbf5436d2875a28a8151bef09",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-compare-390.png",
+      "bytes": 271736,
+      "sha256": "6f115396a84aaa7a80b590d95ffeeea522af3415bc7d34c2bb13a483440be4a4",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-later-reading-1180x820.png",
+      "bytes": 399615,
+      "sha256": "3a8a04ea6bf24e3c7755c4641799bc33c333f262361c1c010696739eaf02484d",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-later-reading-1366x768.png",
+      "bytes": 389376,
+      "sha256": "416654925086fdc6cfd17a64b478f8ff69f5080820b6806aa86cee53a6e5033c",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-later-reading-820x1180.png",
+      "bytes": 488811,
+      "sha256": "d26f3297c64d3d32a997fa349fe80bc32bcb974f27c1891fa2872581757f67d5",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-peer-wrap-proposal.png",
+      "bytes": 384000,
+      "sha256": "b71311c6e3e97aab4e94c69c098327cede26785ee61b05863e6b2aa82f5a2080",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-reason-1024.png",
+      "bytes": 304651,
+      "sha256": "050cc1cbda370f237c74b6bd9c88d8b87c6a64991a66df0d4745225c87ca7cc4",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-reason-1366.png",
+      "bytes": 360012,
+      "sha256": "409e05fe403e63e42f016d498093e683335d90d88b4010c08e95a4f198c683d7",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-reason-390.png",
+      "bytes": 214630,
+      "sha256": "9356188b5c3b9f3ff4e43d2421e2ae7d7aa4396041cdf8f0de431f5fe7882b9a",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-record.txt",
+      "bytes": 4875,
+      "sha256": "298f1f44a51ab3f65f8d9a032bd6280c104d135b93f97f814ac2be1843a2a8f3",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/prince-statue-teacher-collection.json",
+      "bytes": 4263,
+      "sha256": "c89486797d9268587bcf2128c58eacef95672d7bbe691b484d4c165fd0869bbc",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-compare-390.png",
+      "bytes": 246396,
+      "sha256": "4eff56ca21eaf43d988c84c70647d7eac1677016d65d22d54ab02a4e9de53336",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-later-reading-1180x820.png",
+      "bytes": 407291,
+      "sha256": "08f22922bbe3f1f7a8967308055f79af41d3664a44d1c492fa5564ca54c83ff5",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-later-reading-1366x768.png",
+      "bytes": 397007,
+      "sha256": "0a2b16be646cb1e7f244c00371cb8659254648b4d9f2d1cfbbd2396c3976efd1",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-later-reading-820x1180.png",
+      "bytes": 465371,
+      "sha256": "22e698f3c1d43e29d0bf00b4642a2ed20f17973432bb98307b7f5b80aa3d6b62",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-peer-wrap-proposal.png",
+      "bytes": 355735,
+      "sha256": "6e285bb21c0fdfbb0b7435f16914339bdaf2bd2529a666924065941f4db2b5ea",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-reason-1024.png",
+      "bytes": 275704,
+      "sha256": "1f78a1085538dfd3079707879eaa6f2d2cc60d1a30580354ad0b077ce20cbcd2",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-reason-1366.png",
+      "bytes": 314454,
+      "sha256": "9448981cb20d3a8fbc93db93ea4788b84f583c7b6cd66b7656555fa327fe2dc7",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-reason-390.png",
+      "bytes": 204297,
+      "sha256": "ef6120a8298abf68bc6b39c3793029ecd6b43f733b28f02794f7fd5625651d39",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-record.txt",
+      "bytes": 3769,
+      "sha256": "b971cd36f52b121bd745f97d3cb59fc4dce58e580bf71f22e13a94081a30367e",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/rabbit-teacher-collection.json",
+      "bytes": 4038,
+      "sha256": "9397516d81fb4a0a69147bb1f7a03e61161990d369219303583f5655667bd5a0",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/shirt-changnam-compare-390.png",
+      "bytes": 157495,
+      "sha256": "c65664b3e8f602ead068097044aaaa699e6ae1a591c9ea0446419a6d348109dc",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/shirt-changnam-peer-wrap-proposal.png",
+      "bytes": 250612,
+      "sha256": "3e29cf1b75fbeeb75c01f0a3fdd1d172fd21117593bf3ca854f4325250382447",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/shirt-changnam-reason-1024.png",
+      "bytes": 200681,
+      "sha256": "05ca0dc07258a918a7b2cf5cded26af0bf32c88036ee56bd3fbcc8ce5044000f",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/shirt-changnam-reason-1366.png",
+      "bytes": 233419,
+      "sha256": "fd8713f5c0e2302acc7ac227950dbf3fabc6252f3f1eb7c4e63a014ffc5a818d",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/shirt-changnam-reason-390.png",
+      "bytes": 146095,
+      "sha256": "403b63eec98229bec245f4f4f28b58e36ddf35aa39c2a67caae0443092ad138c",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/shirt-changnam-record.txt",
+      "bytes": 3384,
+      "sha256": "42995f54c283fa482a132a0e317d599aaf48e8f403e65ab747d8c6cf3dabe26f",
+      "status": "local-only"
+    },
+    {
+      "path": "five-dialogues/shirt-changnam-teacher-collection.json",
+      "bytes": 4127,
+      "sha256": "db48e8784388e50d3e8b598df57e017123ac87be375afd5f71251ea0807b388c",
+      "status": "local-only"
+    },
+    {
+      "path": "in-app/emperor-clothes-v1-monitor.png",
+      "bytes": 322856,
+      "sha256": "7934278fe307dba49109b50becb2c7719d7d283191dc857552e411e3a1b5e952",
+      "status": "local-only"
+    },
+    {
+      "path": "in-app/everlasting-shirt-v1-monitor.png",
+      "bytes": 320211,
+      "sha256": "584734d2956ae56dc3bf529b42ecf155bf42d388969529c417e21f9e0d54946d",
+      "status": "local-only"
+    },
+    {
+      "path": "in-app/evidence.json",
+      "bytes": 9518,
+      "sha256": "d4f27c1087c96db0d76430089feeca18c5a452a06d90dcf8cf8f1f361f2cd5b3",
+      "status": "committed"
+    },
+    {
+      "path": "in-app/failure.json",
+      "bytes": 2046,
+      "sha256": "6e9ae498e9903684e9e657c6609727ef2cc454438b30be6bbc594c9c11e033ad",
+      "status": "local-only"
+    },
+    {
+      "path": "in-app/failure.png",
+      "bytes": 314526,
+      "sha256": "0f4b488a18f3ab83158416336ce7f5337108f408588a995d8bc2aa62b12b8af5",
+      "status": "local-only"
+    },
+    {
+      "path": "in-app/happy-prince-v1-monitor.png",
+      "bytes": 322486,
+      "sha256": "e597733bfdbd8db6cbdc4d1c8c45836a8ecba29d25b9a4b9df15626d514554af",
+      "status": "local-only"
+    },
+    {
+      "path": "in-app/honggildong-v3-monitor.png",
+      "bytes": 321477,
+      "sha256": "1fd21ca6131388e44ea845e8c8811dfe7346f8c5f24da5a9041936112b4b8367",
+      "status": "committed"
+    },
+    {
+      "path": "in-app/palace-draft-v4-monitor.png",
+      "bytes": 319672,
+      "sha256": "713ca0ae55b794b9337420dee2d60cb7fe15c5f26058424a67f2935108208866",
+      "status": "local-only"
+    },
+    {
+      "path": "integration.json",
+      "bytes": 371,
+      "sha256": "e91246acbd306bf8fc4cf503673a38fc60e8f4d903b35bd4ad09a9e4cd0d1de5",
+      "status": "committed"
+    },
+    {
+      "path": "legacy-basic/failure-0.png",
+      "bytes": 117272,
+      "sha256": "a4faa406b732de7df89212e971b1d7e1c1ce91e6ca74c0abb4903765f4e57462",
+      "status": "local-only"
+    },
+    {
+      "path": "legacy-basic/failure-1.png",
+      "bytes": 239763,
+      "sha256": "3dbfcdea359b72addfe4c2e5664d950e377bfcc4bc313bed3668db452b88af22",
+      "status": "local-only"
+    },
+    {
+      "path": "legacy-basic/failure.json",
+      "bytes": 284,
+      "sha256": "e55508f3260240b3609a0a3ef3285bbfbc3295d3437db8bce651efa6f3039e3d",
+      "status": "local-only"
+    },
+    {
+      "path": "legacy-basic/student-join-390.png",
+      "bytes": 168042,
+      "sha256": "a43fffa26210fecb49941c82c4d765914e3d4ac6cd6a4340aad9c6fbc35a42e8",
+      "status": "local-only"
+    },
+    {
+      "path": "legacy-basic/teacher-waiting.png",
+      "bytes": 89027,
+      "sha256": "80074211b2e01fe96eb58d39791d3ffc60f6deca07044899a2234e974bf4f661",
+      "status": "local-only"
+    },
+    {
+      "path": "logs/build.log",
+      "bytes": 916,
+      "sha256": "942c7055731bceb8bc52cbba19e91207d7230e4a8c8a2116306a96bc2ab14bbb",
+      "status": "committed"
+    },
+    {
+      "path": "logs/feedback.log",
+      "bytes": 216,
+      "sha256": "c7060f88227fefe7de5a0c35c94f159d1e64cf4673a7defac638eb184425a870",
+      "status": "committed"
+    },
+    {
+      "path": "logs/in-app.log",
+      "bytes": 73,
+      "sha256": "9251e5a908f93648b93d496f695f36ab2f2d8b08adef85ddbd89ac3ac3ecf31d",
+      "status": "committed"
+    },
+    {
+      "path": "logs/panel.log",
+      "bytes": 28,
+      "sha256": "9eb43c1eac4ed85e2d0f4e60b80a874448b8ea0b2a67fcc5faeb6f852b5c9bb2",
+      "status": "committed"
+    },
+    {
+      "path": "logs/prince-build.log",
+      "bytes": 84,
+      "sha256": "723595e3ad71cf882cdd17a1696585c0c3246b90780c6520f2f3d0701b6e7530",
+      "status": "committed"
+    },
+    {
+      "path": "logs/roster.log",
+      "bytes": 78,
+      "sha256": "615ce35db1abbcef1fc17044fcdc42acf204293f416ebd4bf1313c9be9230ace",
+      "status": "committed"
+    },
+    {
+      "path": "logs/strict-deep.log",
+      "bytes": 28,
+      "sha256": "b42abe8f5c3da105a0c22be5856bb1cd3f87f0ba00bf5286cc85d2cd07a6cd53",
+      "status": "committed"
+    },
+    {
+      "path": "logs/strict-ensemble.log",
+      "bytes": 386,
+      "sha256": "b8639f1ac063ce2f77231639277570fa0dd35378232e2504877b23c5523e973f",
+      "status": "committed"
+    },
+    {
+      "path": "logs/strict-in-app.log",
+      "bytes": 73,
+      "sha256": "9251e5a908f93648b93d496f695f36ab2f2d8b08adef85ddbd89ac3ac3ecf31d",
+      "status": "committed"
+    },
+    {
+      "path": "logs/student-build-logs.log",
+      "bytes": 3459,
+      "sha256": "b3ef29ce8587c717eeed2be36971a6d5a9203490192fbb25d67ccb62a826f43a",
+      "status": "committed"
+    },
+    {
+      "path": "logs/student-deploy.log",
+      "bytes": 1352,
+      "sha256": "fe69c96a4955986a47f11e22962e00a51fbd09f950f271b6aa74d803f350fc3f",
+      "status": "committed"
+    },
+    {
+      "path": "logs/student-inspect.log",
+      "bytes": 708,
+      "sha256": "f72cf64b836b1fba00a863dcc342ef93c91bbde9717a404dc047aab9341d8dbd",
+      "status": "committed"
+    },
+    {
+      "path": "logs/teacher-build-logs.log",
+      "bytes": 856,
+      "sha256": "53fd3eda571e8f9619e0a681f0e7ab6a66c3e8334ad9e22c2a9eb25581714e12",
+      "status": "committed"
+    },
+    {
+      "path": "logs/teacher-build.log",
+      "bytes": 944,
+      "sha256": "b98f9614bb493aa98b384d5e63ae80d44616c0206455deeac8b281a7dbb33262",
+      "status": "committed"
+    },
+    {
+      "path": "logs/teacher-deploy.log",
+      "bytes": 1163,
+      "sha256": "09dead89df3528d94631f29dfe107ded57774027a7f009af35df813a38a290e2",
+      "status": "committed"
+    },
+    {
+      "path": "logs/teacher-inspect.log",
+      "bytes": 710,
+      "sha256": "55f385c121532d32e6ef89392f8cb122c3274513e82a5b679c6d1311ecf5da1a",
+      "status": "committed"
+    },
+    {
+      "path": "logs/types.log",
+      "bytes": 29,
+      "sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f",
+      "status": "committed"
+    },
+    {
+      "path": "logs/units.log",
+      "bytes": 114594,
+      "sha256": "b062ad4d14042f491fbf0ed544bf003ff7dcde2a882567a664abc011bda049bf",
+      "status": "committed"
+    },
+    {
+      "path": "logs/usb-build.log",
+      "bytes": 1045,
+      "sha256": "6eb272bc63ff6bacbc257d177e9507980def74f6feabf3963df19e73d548fe99",
+      "status": "committed"
+    },
+    {
+      "path": "logs/usb.log",
+      "bytes": 140,
+      "sha256": "dd9bc1a2243c25377a9b3688eebe86d6d4e5e0c2f812364a40a574fbee7ceeb0",
+      "status": "committed"
+    },
+    {
+      "path": "panel/before-1024.png",
+      "bytes": 283947,
+      "sha256": "99b155e8eefa71a85b45bdd4d867f538ee30f36fa0034eb8636d97bafd227b07",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/before-1366.png",
+      "bytes": 426928,
+      "sha256": "b742125691907465134964f0f34a0fc474a17fbeee9b4593e3c6ee0acba07342",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/before-320.png",
+      "bytes": 44121,
+      "sha256": "4970f5b0e8ff2b988932954f82bb8363b54eb91c4ce8ac2df4573cbb6713226c",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/before-390.png",
+      "bytes": 110613,
+      "sha256": "ab58cbf873b930ac6c8b5b11b1668d12fbce927a262282271687d5b180f47dd2",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/before-768.png",
+      "bytes": 305255,
+      "sha256": "e8c4e75e4fde80249b0780669e320258e0e4a930099cb7d92c7c7cc7dd79b7c2",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/before-846.png",
+      "bytes": 611440,
+      "sha256": "da8d6896e1d2bf4ca44609a2dcb2b5e49f919ccd39addc29df153958ff17d00e",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/create-1024.png",
+      "bytes": 235997,
+      "sha256": "742b7d30809af85f819fa9db453e12218c5e5a55ba546333959d8cd6f4f17e10",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/create-1366.png",
+      "bytes": 397164,
+      "sha256": "f08df4edee381de8efedfd2b7dfccb218817fc0e6790eed2f05a10f0a6dc1fa1",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/create-320.png",
+      "bytes": 48667,
+      "sha256": "882a5c4648a0cff1d57127d5f6eb1fb870d8ee3c1bb2bb9f63c182bbe6e62201",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/create-390.png",
+      "bytes": 78952,
+      "sha256": "6d4e1075bb55f079902298e3b53255352e4079643b46fcd7e9e5f97893bb31aa",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/create-768.png",
+      "bytes": 252183,
+      "sha256": "03d6a3d297e33893496fb715ad5217e579b76ddb31a3d91651336609c4ee8ae4",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/create-846.png",
+      "bytes": 559936,
+      "sha256": "f78f6da76e8fb192d51add49d8b8fbe56bbda37748e0d833224d53862632b553",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/home-1024.png",
+      "bytes": 268696,
+      "sha256": "db2eaf6d524c52b8a8656447e0002e969406bfaf2ed02883e89dfc03ea1c391a",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/home-1366.png",
+      "bytes": 414299,
+      "sha256": "024fa0860ca28061db91505eb74766716d43db412a755a882a2d321644e62a6b",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/home-320.png",
+      "bytes": 41571,
+      "sha256": "92ce576660ad8c96ee32c32ebd2d3d0a132cc76f1798b58c72f89a1cf91b79a7",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/home-390.png",
+      "bytes": 100928,
+      "sha256": "13b779fa9a1f7fe0077968828305a58654ae2e423fbf44102f140be678316263",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/home-768.png",
+      "bytes": 287820,
+      "sha256": "10ced76e1b43c093acd5212cbddf7e18e9b50c2573a4e3d93d7a1f0261b10815",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/home-846.png",
+      "bytes": 594140,
+      "sha256": "0f7cffc655d8b0caaf614c716153743c01c62a05fb4722a9ee31f265e45455f9",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/monitor-1024.png",
+      "bytes": 239864,
+      "sha256": "30443f5a9fbd1f495fb770e0e509004f5c2783f3f98f2bcf6c9d88cbbdb91a09",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/monitor-1366.png",
+      "bytes": 76124,
+      "sha256": "4ab88293170c3645b76b5fef83a7f563ce0ddc820be9b98b09f47c1fd68b5331",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/monitor-320.png",
+      "bytes": 111780,
+      "sha256": "cc5b0168dbf9692bd00a7c756dde9818c12bad28a78b988d702b1db16d8aaff1",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/monitor-390.png",
+      "bytes": 198677,
+      "sha256": "d1ee1d93a1a92a16169c0303ce57ba6071fd355d889b305a178ea8a62d30286f",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/monitor-768.png",
+      "bytes": 281276,
+      "sha256": "72f78970b6bb81776c6f2c3e1904479c1ff771a65f860117cbbee738840396bf",
+      "status": "local-only"
+    },
+    {
+      "path": "panel/results.json",
+      "bytes": 4923,
+      "sha256": "417e3dc69e4144132c6e3f90ed9a6f0a0fdb11bcaa53d589e810e475d707ace5",
+      "status": "committed"
+    },
+    {
+      "path": "roster/evidence.json",
+      "bytes": 452,
+      "sha256": "3087685234debb9f346676a4c1d7b018dc1e375e2255788142da10cef5a09d2c",
+      "status": "committed"
+    },
+    {
+      "path": "roster/failure.png",
+      "bytes": 118529,
+      "sha256": "7c18062f7d7df93abf6ce0708084034d7048a0c502e4997fe17c1da59f09e1ac",
+      "status": "local-only"
+    },
+    {
+      "path": "roster/roster.png",
+      "bytes": 102030,
+      "sha256": "a73ea7fef954784ccfe89d97097700bf546c4a98758fbda975a3102590a44ded",
+      "status": "committed"
+    },
+    {
+      "path": "source-hashes.json",
+      "bytes": 5312,
+      "sha256": "2fee50e62b51007ac6a230cbc93658dfbb59199912b2046dc774f0445de65bb7",
+      "status": "committed"
+    },
+    {
+      "path": "strict-deep/320-200percent-discussion.png",
+      "bytes": 34353,
+      "sha256": "12be530294d836f8a4f0624cc0bbc21fea9ebb28f9185af19186339f5ec70fdc",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/320-comparison.png",
+      "bytes": 191358,
+      "sha256": "5c4f1240fba279044ea4c502c9a59486f013f952bab8cae5b0d98e2db089ae3e",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/320-discussion.png",
+      "bytes": 187606,
+      "sha256": "29f2154d044b67b6ce42ed2ed70f3e1bab822f9be3e10dca23460d6af2e2d576",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/390-decision.png",
+      "bytes": 207566,
+      "sha256": "a5677d0adef61c56f4b0e73281c666a2f27e819784128071038948d66cc7dfa3",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/390-discussion.png",
+      "bytes": 219221,
+      "sha256": "db9a2a78f7e9ee72cedddd08623827b2cfa4f61cd75842ccaacee55f3aa34aec",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/evidence.json",
+      "bytes": 18668,
+      "sha256": "534c196b5f665915f8aa7b6d0cba52bfd865cb59b77cc0f5df20b2e27550d399",
+      "status": "committed"
+    },
+    {
+      "path": "strict-deep/submission-1366.png",
+      "bytes": 581097,
+      "sha256": "8d885ea865b3ca0e4d3452283b437fac28e988be3fe5037e2407441fb6cda1dc",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/submission-320.png",
+      "bytes": 170490,
+      "sha256": "4f3cf19b4df14c3ecaa3ffefe12a0a5c8bb5974ff247b87d7596c8b842a9c5f3",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/submission-390.png",
+      "bytes": 229648,
+      "sha256": "7b5dfdc332f3c74eded0f7ff3c91034f5c9cf3660b7a5d7b7000973619d0bd30",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/submission-820.png",
+      "bytes": 433504,
+      "sha256": "c85d5384e69e448e53d4a3837b0a648bec26f99945f7bdca06def37934a41b10",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/teacher-checkpoint.png",
+      "bytes": 89330,
+      "sha256": "5196d49212d45785b4d04fe476e5addf90bbd74bcabf58c0fc3f1a0cc93750c8",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-deep/teacher-submitted-writing.png",
+      "bytes": 150619,
+      "sha256": "aa653760ae08c0fc8959911a735f0e4b4d47d2cb1ab39c7fdb38e066f202943a",
+      "status": "committed"
+    },
+    {
+      "path": "strict-ensemble/results.json",
+      "bytes": 617,
+      "sha256": "6561577e51a7e00bf8431d077bf96c4d06e95e92128d06c180aa2cefc22ec5ef",
+      "status": "committed"
+    },
+    {
+      "path": "strict-ensemble/writing.json",
+      "bytes": 2455,
+      "sha256": "3d50c700dcae2396346c77e94ccb7a68daf414555e76fa38ae6b6c9766b5985c",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-ensemble/writing.txt",
+      "bytes": 645,
+      "sha256": "faa21c4aac381193af333f8d414eb01c5b2b2b02e81863d8918736deeebebddd",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-in-app/emperor-clothes-v1-monitor.png",
+      "bytes": 323488,
+      "sha256": "9bf4d1752bf58b0e4762124fb4641cd33748c80351fe09973fc3a052368a6e99",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-in-app/everlasting-shirt-v1-monitor.png",
+      "bytes": 320959,
+      "sha256": "04601462972c6afc05b1bb4687e8fe401ba69fe844407e05cb0280c84b7b9b95",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-in-app/evidence.json",
+      "bytes": 9518,
+      "sha256": "d4f27c1087c96db0d76430089feeca18c5a452a06d90dcf8cf8f1f361f2cd5b3",
+      "status": "committed"
+    },
+    {
+      "path": "strict-in-app/happy-prince-v1-monitor.png",
+      "bytes": 322437,
+      "sha256": "662d804ba681c5d0096ce3dce88357deafdfeca31755f96d171c38b3591676cb",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-in-app/honggildong-v3-monitor.png",
+      "bytes": 321429,
+      "sha256": "7f95281bf92bd3983089d8f19d4f0975f1b8c014d619ac9e7c5e8225324c0b44",
+      "status": "local-only"
+    },
+    {
+      "path": "strict-in-app/palace-draft-v4-monitor.png",
+      "bytes": 319700,
+      "sha256": "667d9d7a19d00ad8fc57c173f6506dd8b4d5fac03928c6daae032fe7adbead2c",
+      "status": "local-only"
+    },
+    {
+      "path": "usb/evidence.json",
+      "bytes": 4129,
+      "sha256": "e5bea64b01e58697c61300cb5a447cfb8b840392d6ac23bcfd2331ba1eec6cbd",
+      "status": "committed"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 2900,
+      "sha256": "91ff14bed8c0d0f1ee382a5ac647481b500d2b46a8cefe00e262e42ddb42a58b",
+      "status": "committed"
+    },
+    {
+      "path": "web-guides.md",
+      "bytes": 31835,
+      "sha256": "a99581aa8285fab16e8a9fdb4a85daa6aff12bee9b1f7944fa85d187583ff65c",
+      "status": "committed"
+    }
+  ]
+}

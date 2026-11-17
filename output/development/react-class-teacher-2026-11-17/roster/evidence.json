@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "teacher": "actual React standalone UI",
+  "studentSeats": "8 synthetic HTTP clients on real local server; no student browser claim",
+  "checks": [
+    "three-person requires explicit group action",
+    "class-wide start leaves three-person group waiting",
+    "disconnected active seat receives recovery code",
+    "exclude and readmit at same stage preserve roster",
+    "disconnected lobby seat removed"
+  ],
+  "errors": []
+}

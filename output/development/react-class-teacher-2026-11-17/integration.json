@@ -1,0 +1,9 @@
+{
+  "base": "bd9e3eec0852713f90a7b8bc8699797338c68c4a",
+  "productCommit": "2f153e7ade8ad62d2a0658a83675b8c6ffa8d09a",
+  "unownedModifiedFilesPreserved": 28,
+  "ownedWorkingPathsSkippedToPreserveExistingChanges": [
+    "web/dist/prince-three-nights/build-manifest.json"
+  ],
+  "releaseSource": "isolated detached git worktree; no uncommitted main assets/copy included"
+}

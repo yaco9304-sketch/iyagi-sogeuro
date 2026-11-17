@@ -1,0 +1,49 @@
+[
+  {
+    "type": "compositionstart",
+    "data": "질문_"
+  },
+  {
+    "type": "compositionupdate",
+    "data": "함"
+  },
+  {
+    "type": "beforeinput",
+    "data": "함",
+    "inputType": "insertCompositionText",
+    "isComposing": true
+  },
+  {
+    "type": "input",
+    "data": "함",
+    "inputType": "insertCompositionText",
+    "isComposing": true
+  },
+  {
+    "type": "beforeinput",
+    "data": null,
+    "inputType": "insertLineBreak",
+    "isComposing": false
+  },
+  {
+    "type": "input",
+    "data": null,
+    "inputType": "insertCompositionText",
+    "isComposing": true
+  },
+  {
+    "type": "beforeinput",
+    "data": "함께",
+    "inputType": "insertText",
+    "isComposing": false
+  },
+  {
+    "type": "input",
+    "data": "함께",
+    "inputType": "insertText",
+    "isComposing": false
+  },
+  {
+    "type": "blur"
+  }
+]
