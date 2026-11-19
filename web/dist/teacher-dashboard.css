@@ -149,30 +149,88 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 }
 .teacher-dashboard .teacher-home button {
   display:grid;
-  gap:4px;
+  grid-template-columns:minmax(0, 1fr) auto;
+  align-items:center;
+  gap:4px 18px;
   width:100%;
-  min-height:78px;
-  padding:16px 14px;
+  min-block-size:78px;
+  padding:14px 16px;
   border:0;
   border-block-end:1px solid var(--teacher-line);
   border-radius:0;
   background:transparent;
   text-align:start;
 }
-.teacher-dashboard .teacher-home button:first-child {
-  border-block-start:1px solid var(--teacher-line);
-  background:var(--shell-wash);
-}
-.teacher-dashboard .teacher-home button:hover {
-  background:var(--shell-wash);
-  box-shadow:inset 3px 0 var(--shell-accent);
+.teacher-home button::after {
+  content:"";
+  grid-column:2;
+  grid-row:1 / span 2;
+  inline-size:.48em;
+  block-size:.48em;
+  margin-inline-end:.35em;
+  border-block-start:2px solid currentColor;
+  border-inline-end:2px solid currentColor;
+  transform:rotate(45deg);
 }
 .teacher-home strong {
   font:600 1.18em/1.4 var(--shell-display);
 }
 .teacher-home span {
+  grid-column:1;
   color:var(--teacher-muted);
   font-size:.9em;
+}
+.teacher-dashboard .teacher-home button:hover {
+  background:var(--shell-wash);
+}
+.teacher-dashboard .teacher-home #teacher-management {
+  min-block-size:92px;
+  margin-block-end:10px;
+  border:1px solid transparent;
+  border-radius:3px;
+  background:#603a30;
+  color:#fffaf0;
+}
+.teacher-dashboard .teacher-home #teacher-management:hover {
+  background:#4c2e26;
+}
+.teacher-home #teacher-management span {
+  color:#f1e0d0;
+}
+
+@media (min-height:720px) {
+  .teacher-workspace:has(> .teacher-home) {
+    display:flex;
+    flex-direction:column;
+  }
+  .teacher-workspace:has(> .teacher-home) > * {
+    flex:none;
+  }
+  .teacher-workspace:has(> .teacher-home)::after {
+    content:"";
+    flex:0 1 15rem;
+    min-block-size:0;
+    margin-block-start:auto;
+    background:var(--shell-landscape) right 82% / 215% auto no-repeat;
+    mask-image:linear-gradient(to bottom, transparent, #000 48%, transparent);
+    opacity:.6;
+    pointer-events:none;
+  }
+}
+:root[data-contrast="contrast"] .teacher-dashboard .teacher-home #teacher-management {
+  border-color:currentColor;
+  background:var(--shell-paper);
+  color:var(--shell-ink);
+}
+:root[data-contrast="contrast"] .teacher-home #teacher-management span {
+  color:var(--shell-muted);
+}
+@media (forced-colors:active) {
+  .teacher-dashboard .teacher-home #teacher-management {
+    border-color:ButtonText;
+    background:ButtonFace;
+    color:ButtonText;
+  }
 }
 .teacher-help li {
   margin-block-end:10px;
