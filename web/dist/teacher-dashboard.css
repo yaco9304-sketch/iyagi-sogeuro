@@ -84,13 +84,13 @@ body.teacher-dashboard{margin:0}
   overflow:hidden;
   overscroll-behavior:contain;
 }
-#teacher-dialog:is([data-teacher-view=monitor],[data-teacher-view=writing],[data-teacher-view=storage]) {
+#teacher-dialog:is([data-teacher-view=during],[data-teacher-view=group],[data-teacher-view=monitor],[data-teacher-view=writing],[data-teacher-view=storage]) {
   width:min(100%, 62rem);
 }
 #teacher-dialog[open]{display:flex;flex-direction:column}
 #teacher-dialog .teacher-workspace{flex:1 1 0%;min-height:0;margin:0;max-width:none;padding:24px 32px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 #teacher-dialog.teacher-dashboard::backdrop{background:rgb(37 42 38 / 26%);backdrop-filter:none;overflow:hidden;overscroll-behavior:contain}
-#teacher-dialog:is([data-teacher-view=monitor],[data-teacher-view=writing],[data-teacher-view=storage])::backdrop{background:var(--shell-scrim)}
+#teacher-dialog:is([data-teacher-view=during],[data-teacher-view=group],[data-teacher-view=monitor],[data-teacher-view=writing],[data-teacher-view=storage])::backdrop{background:var(--shell-scrim)}
 @media (forced-colors: none) {
   :root:not([data-contrast="contrast"]) #teacher-dialog[data-teacher-view=menu] {
     --teacher-muted:#443d35;
@@ -227,7 +227,54 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 }
 @media (max-width:600px) {
   #teacher-dialog,
-  #teacher-dialog:is([data-teacher-view=monitor],[data-teacher-view=writing],[data-teacher-view=storage]) {
+  #teacher-dialog:is([data-teacher-view=during],[data-teacher-view=group],[data-teacher-view=monitor],[data-teacher-view=writing],[data-teacher-view=storage]) {
     width:100%;
   }
 }
+
+.live-group-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap:12px;
+  margin:0 0 24px;
+  padding:0;
+  list-style:none;
+}
+.live-group {
+  min-width:0;
+  border:1px solid var(--teacher-line);
+  border-radius:4px;
+  background:var(--shell-paper-raised);
+}
+.live-group[data-live-disconnected=true] {
+  border-inline-start:4px solid var(--shell-accent);
+}
+.teacher-dashboard .live-group h2 {margin:0}
+.teacher-dashboard .live-group h2 button {
+  display:flex;
+  width:100%;
+  justify-content:space-between;
+  gap:8px;
+  border:0;
+  border-radius:0;
+  background:var(--shell-wash);
+  padding:8px 12px;
+  text-align:start;
+  font-weight:700;
+}
+.teacher-dashboard .live-group p {
+  margin:0;
+  padding:6px 12px;
+}
+.live-group p span {display:block}
+.live-group-disconnected {font-weight:700}
+.live-group-writing {
+  color:var(--teacher-muted);
+  border-block-start:1px solid var(--teacher-line);
+}
+/* Teacher test mode: dashed edge so a test seat never reads as a real student's. */
+.teacher-test-seats{margin:12px 0;padding:10px 12px;border:1px dashed var(--teacher-line);border-radius:4px;background:var(--shell-wash)}
+.teacher-dashboard .teacher-test-label{margin:0 0 8px;color:var(--teacher-muted);font-size:.88em}
+.teacher-test-label strong{color:var(--teacher-ink);margin-inline-end:6px}
+.teacher-test-seats ul{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.teacher-test-groups{grid-column:1/-1}

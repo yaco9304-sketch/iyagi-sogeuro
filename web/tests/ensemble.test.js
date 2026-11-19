@@ -6,14 +6,14 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {RoomStore} from '../server/room-store.js';
 import {createClassroom,joinClassroom,classroomCommand} from '../server/classroom-store.js';
-import {ensembleWorks,ensembleVersion,ensembleWritingVersion,ensembleWork} from '../dist/ensemble-content.js';
+import {ensembleWorks,ensembleVersion,ensembleWritingVersion,ensembleWork,ensembleReflectionForm} from '../dist/ensemble-content.js';
 import {ensembleChoices,createEnsembleWorld,ensembleStep,ensembleNode,validEnsembleWorld,ensembleWorldView} from '../dist/ensemble-engine.js';
 import {getTeacherWriting,deleteTeacherWriting,teacherWritingText} from '../server/class-writing-store.js';
 import {ensembleStateKey} from './ensemble-state-key.js';
 import {ensembleLearning,ensembleEvidence} from '../dist/ensemble-learning.js';
 const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince-v1':'prince-statue','everlasting-shirt-v1':'shirt-changnam','emperor-clothes-v1':'emperor-minister'};
-function fixture(episode,edition=ensembleVersion){
- const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:edition,writingVersion:ensembleWritingVersion,requestId:randomUUID()});
+function fixture(episode,edition=ensembleVersion,reflectionForm){
+ const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:edition,writingVersion:ensembleWritingVersion,...(reflectionForm?{reflectionForm}:{}),requestId:randomUUID()});
  const students=Array.from({length:4},(_,i)=>joinClassroom(store,t.snapshot.code,{group:1,nickname:`학생${i+1}`,protocol:9,requestId:randomUUID()}));
  const state=i=>store.get(students[i].snapshot.code,students[i].token,9);
  const body=(i,action,extra={})=>{const s=state(i);return {type:'ensemble-action',action,ensembleRevision:s.current?.revision,protocol:9,activityVersion:s.activityVersion,instanceId:s.instanceId,contentDigest:s.contentDigest,version:s.version,round:s.round,beat:s.beat,configEpoch:s.configEpoch,requestId:randomUUID(),...extra};};
@@ -176,4 +176,35 @@ for(const episode of Object.keys(ensembleWorks))test(`${episode}: selected sourc
  const restored=new RoomStore({snapshot:{version:3,rooms:f.store.rooms,classrooms:f.store.classrooms},pauseOnRestore:false});
  assert.deepEqual(restored.get(f.students[0].snapshot.code,f.students[0].token,9).current.reflection.sourceMark,sourceMark);
  assert(teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text.includes(evidence.text));
+});
+
+test('v3 evidence-form class replays a saved lens; v4 withdrawal goes to both students and uses the actual choices in reading',()=>{
+ const old=fixture('palace-draft-v4','ensemble-v3',ensembleReflectionForm);
+ old.cmd(0,old.body(0,'liver',{lens:'character'}));
+ const restored=new RoomStore({snapshot:{version:3,rooms:old.store.rooms,classrooms:old.store.classrooms},pauseOnRestore:false});
+ const oldState=restored.get(old.students[0].snapshot.code,old.students[0].token,9);
+ assert.equal(oldState.current.form,ensembleReflectionForm);
+ assert.equal(oldState.current.events[0].lens,'character');
+ assert.equal(oldState.contentChanged,undefined);
+
+ const fresh=fixture('happy-prince-v1',ensembleVersion,ensembleReflectionForm);
+ for(const [actor,answer] of [[0,'rest'],[2,'leave']]){
+  fresh.cmd(actor,fresh.body(actor,'withdraw'));
+  assert.equal(fresh.state(actor+1).current.node,'ruby-no-request');
+  assert.equal(fresh.state(actor+1).current.events[0].label,'왕자의 칼자루에 루비가 그대로 있다');
+  assert.equal(fresh.state(actor+1).current.myTurn,true);
+  fresh.cmd(actor+1,fresh.body(actor+1,answer));
+ }
+ for(let i=0;i<4;i++)fresh.cmd(i,fresh.body(i,'read-original'));
+ const stay=ensembleLearning(fresh.state(1).current), leave=ensembleLearning(fresh.state(3).current);
+ assert.match(stay.question,/자기 판단으로 잠시 쉬었어요/);
+ assert.match(leave.question,/여행을 계속했어요/);
+ assert.equal(fresh.state(1).current.comparisons.length,2);
+ assert(!JSON.stringify(fresh.state(1).current.comparisons).includes('이번 부탁을 하지 않기'));
+ const sourceScene=stay.scene, sourceMark={page:stay.pages[0].index,block:0};
+ fresh.cmd(1,fresh.body(1,'reflect',{sourceScene,sourceMark,meaning:'제비에게 루비를 옮겨 달라고 부탁했다.',speech:'부탁을 듣고 남는 것과 잠시 쉬는 일은 다르다.'}));
+ const record=getTeacherWriting(fresh.store,fresh.t.snapshot.code,fresh.t.token).records.find(r=>r.participant===fresh.state(1).me);
+ assert.equal(record.reflections[0].source.text,stay.pages[0].blocks[0]);
+ assert(teacherWritingText(fresh.store,fresh.t.snapshot.code,fresh.t.token).text.includes(stay.pages[0].blocks[0]));
+ assert.equal(fresh.state(0).current.reflection,null);
 });

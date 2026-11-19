@@ -9,6 +9,7 @@ import { RoomError, requestId } from './room-store.js';
 import { dialogueDefinitionFor, replayDialogue } from '../dist/dialogue-activity.js';
 import { getEpisode } from '../dist/episode-registry.js';
 import { isExcluded } from './class-roster.js';
+import { flagTestRecords, flagTestText } from './teacher-test.js';
 export const writingVersion = 'class-writing-v1';
 export const writingRetentionMs = 30 * 24 * 60 * 60 * 1000;
 export const expiresAt = (value, ttl) => value.retentionUntil ?? value.createdAt + ttl;
@@ -122,9 +123,13 @@ function recordParticipation(store, c, r) {
  return isExcluded(room, r.participant) ? { status: 'excluded', stage: room.excluded[r.participant].stage, at: room.excluded[r.participant].at } : { status: 'active' };
 }
 function teacher(store, code, token) { const c = lesson(store, code); need(token && token === c.token, '교사 수업 화면에서 다시 열어 주세요.', 401); return c; }
+const lessonRooms = (store, c) => c.groups.map(code => store.rooms[code]).filter(Boolean);
 export function getTeacherWriting(store, code, token) {
  const c = teacher(store, code, token);
- const records = c.writingVersion === ensembleWritingVersion ? (c.writingDeleted ? [] : ensembleWritingRecords(store,c)) : Object.values(c.writings || {}).map(r => withFeedback(c, r));
+ return { ...teacherWriting(store, c), ...(lessonRooms(store, c).some(r => r.players.some(p => p.test)) ? { includesTest: true } : {}) };
+}
+function teacherWriting(store, c) {
+ const records = flagTestRecords(c.writingVersion === ensembleWritingVersion ? (c.writingDeleted ? [] : ensembleWritingRecords(store,c)) : Object.values(c.writings || {}).map(r => withFeedback(c, r)), lessonRooms(store, c));
  if (!c.rosterVersion) return { version: c.writingVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), records };
  return { version: c.writingVersion, rosterVersion: c.rosterVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), participation: groupParticipation(store, c), records: records.map(r => ({ ...r, participation: recordParticipation(store, c, r) || null })) };
 }
@@ -166,6 +171,9 @@ const when = ms => new Date(ms).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul'
 const indent = (text, pad = '   ') => String(text).split('\n').map(line => pad + line).join('\n');
 export function teacherWritingText(store, code, token) {
  const c = teacher(store, code, token);
+ return flagTestText(writingText(store, c), lessonRooms(store, c));
+}
+function writingText(store, c) {
  if (c.writingVersion === readingWritingVersion) return readingWritingText(store, c, Object.values(c.writings || {}).map(r => withFeedback(c, r)), groupParticipation(store, c));
  if (c.writingVersion === ensembleWritingVersion) {
   const records = c.writingDeleted ? [] : ensembleWritingRecords(store, c);

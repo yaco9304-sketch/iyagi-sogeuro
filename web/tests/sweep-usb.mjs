@@ -1,3 +1,4 @@
+import { dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -19,6 +20,7 @@ async function readEntry() {
   for (let n = 0; n < 15 && await p.locator('[data-conversation=next]:visible').count(); n++) await p.locator('[data-conversation=next]').click();
 }
 try {
+  await dismissUnexpectedReactionFilms(p);
   for (const episode of episodes) for (const role of episode.roles) {
     await p.goto(base + '#solo'); await openSoloBook(p, episode.id);
     if (rolePaths[episode.id].reading.includes(role.id)) {
@@ -33,11 +35,11 @@ try {
     await p.waitForFunction(() => location.pathname.endsWith('/ensemble.html') || location.hash.startsWith('#character-experience:') || location.hash === '#tokki-experience');
     if (new URL(p.url()).pathname.endsWith('/ensemble.html')) {
       await p.locator('[data-first-reading=next],[data-first-reading=start],#stage-title').first().waitFor(); await readEntry();
-      for (let n = 0; n < 8 && !await p.locator('#act').count(); n++) {
+      for (let n = 0; n < 8 && !await p.locator('#act, [data-turn-phase=reading]').count(); n++) {
         if (await p.locator('[data-do=confirm-role]').count()) await p.locator('[data-do=confirm-role]').click();
         else await p.locator('[data-do=npc]').click();
       }
-      await p.locator('[name=action]').first().check(); await p.locator('#act .primary').click();if(await p.locator('[data-lens]').count())await p.locator('[data-lens]').first().click();
+      await openDecision(p); await p.locator('[name=action]').first().check(); await sendAction(p);
       await p.locator('.scene-figure img, .portrait img').first().evaluate(image => image.decode());
       const text = await p.locator('#ensemble').innerText(); assert(text.length > 50);
       await p.reload(); await p.locator('#stage-title').waitFor(); assert.equal(await p.locator('#ensemble').innerText(), text);

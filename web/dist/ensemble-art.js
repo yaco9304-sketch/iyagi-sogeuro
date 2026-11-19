@@ -1,3 +1,4 @@
+import { supportsEnsembleEvidence } from './ensemble-content.js';
 import { ensembleArtCatalog as art } from './ensemble-art-catalog.js';
 
 // This takes the same filtered view as the reader, never the world's private facts.
@@ -23,7 +24,7 @@ export function ensembleArt(view) {
   case 'happy-prince-v1': {
    // These private observations need their own artwork; keep the role portrait
    // until matching Flow candidates are available instead of showing the wrong place.
-   if(view.edition==='ensemble-v3'&&view.seat===1&&['writer-look','gold-observe'].includes(view.node))return null;
+   if(supportsEnsembleEvidence(view.edition)&&view.seat===1&&['writer-look','gold-observe'].includes(view.node))return null;
    if(has('gold-answer','give'))return pick('p04');
    if(has('last-answer','deliver'))return pick('p05');
    if(has('eye-answer','deliver')||has('eye-final','deliver'))return pick('p03b');

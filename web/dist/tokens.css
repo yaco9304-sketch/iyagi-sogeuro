@@ -1,0 +1,129 @@
+/*
+ * Design tokens for 이야기 속으로. Plain CSS custom properties, loaded once per page
+ * (index.html links this file before every other stylesheet).
+ * Legacy `--book-*` / `--shell-*` variables still exist; migrate them to these names screen by screen.
+ * Type sizes multiply `--read-scale`, so the reading-size setting keeps working.
+ */
+:root {
+  /* Color roles */
+  --ui-ink: #24352f;
+  --ui-ink-muted: #4e5853;
+  --ui-paper: #faf8f0;
+  --ui-paper-raised: #fffdf7;
+  --ui-wash: #e8ece3;
+  --ui-line: #92988b;
+  --ui-line-strong: #738077;
+  --ui-accent: #993f2c;
+  --ui-action: #24352f;
+  --ui-on-action: #fffdf5;
+  --ui-disabled-bg: #e9ece7;
+  --ui-disabled-ink: #526158;
+  --ui-scrim: rgb(37 42 38 / 52%);
+  --ui-backdrop-wash: rgb(250 248 240 / 62%);
+
+  /* Type scale (each step follows the reader's size setting) */
+  --ui-text-xs: calc(13px * var(--read-scale, 1));
+  --ui-text-sm: calc(15px * var(--read-scale, 1));
+  --ui-text-md: calc(17px * var(--read-scale, 1));
+  --ui-text-lg: calc(20px * var(--read-scale, 1));
+  --ui-text-xl: calc(26px * var(--read-scale, 1));
+  --ui-text-2xl: calc(clamp(28px, 3vw, 36px) * var(--read-scale, 1));
+  --ui-font-reading: 'Story Myeongjo', 'Experience Reading', 'AppleMyungjo', serif;
+  --ui-font-control: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* Spacing, radius, touch target */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
+  --ui-radius-sm: 2px;
+  --ui-radius-md: 6px;
+  --ui-radius-lg: 12px;
+  --ui-touch: 44px;
+
+  /* Elevation and focus */
+  --ui-shadow-paper: 5px 6px 0 -1px #f5f2e9, 5px 6px 0 #d2cbb9, 0 8px 25px #28322516;
+  --ui-shadow-raised: 0 6px 26px #24352f26;
+  --ui-focus-ring: 3px solid var(--ui-accent);
+  --ui-focus-offset: 3px;
+
+  /* Motion */
+  --ui-motion-fast: 120ms;
+  --ui-motion-base: 240ms;
+
+  /* Work material: paper and texture (한지 is the default) */
+  --ui-texture: url('assets/paper/hanji.svg');
+  --ui-backdrop: url('assets/shelf/study-room-v1.webp');
+}
+
+/* 양피지: world tales and world literature */
+:is([data-book-theme="world-tale"], [data-book-theme="world-literature"]) {
+  --ui-paper: #efeee5;
+  --ui-texture: url('assets/paper/parchment.svg');
+}
+
+/* 종이책: modern literature */
+[data-book-theme="modern-literature"] {
+  --ui-paper: #fffefa;
+  --ui-texture: url('assets/paper/book-paper.svg');
+}
+
+/* The connected-story page names the work on <body data-work> instead of data-book-theme. */
+:is([data-work="happy-prince-v1"], [data-work="emperor-clothes-v1"]) {
+  --ui-paper: #efeee5;
+  --ui-texture: url('assets/paper/parchment.svg');
+}
+[data-work="everlasting-shirt-v1"] {
+  --ui-paper: #fffefa;
+  --ui-texture: url('assets/paper/book-paper.svg');
+}
+
+/* High contrast: the in-app setting, the OS preference, and forced colors */
+html[data-contrast="contrast"] {
+  --ui-ink: #000;
+  --ui-ink-muted: #222;
+  --ui-paper: #fff;
+  --ui-paper-raised: #fff;
+  --ui-wash: #fff;
+  --ui-line: #000;
+  --ui-line-strong: #000;
+  --ui-accent: #000;
+  --ui-action: #000;
+  --ui-on-action: #fff;
+  --ui-disabled-bg: #fff;
+  --ui-disabled-ink: #444;
+  --ui-backdrop-wash: #fff;
+  --ui-shadow-paper: none;
+  --ui-shadow-raised: none;
+  --ui-texture: none;
+  --ui-backdrop: none;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="normal"]) {
+    --ui-ink-muted: #24352f;
+    --ui-line: #24352f;
+    --ui-disabled-ink: #333;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --ui-focus-ring: 3px solid Highlight;
+    --ui-shadow-paper: none;
+    --ui-shadow-raised: none;
+    --ui-texture: none;
+    --ui-backdrop: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-motion-fast: 0.01ms;
+    --ui-motion-base: 0.01ms;
+  }
+}

@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
+import { LiveGroups } from "./LiveGroups.tsx";
+import { TestSeats } from "./TestSeats.tsx";
 import { getEpisode } from "../../dist/episode-registry.js";
 import {
   isDialogueActivity,
@@ -339,6 +341,35 @@ function Recover({ state: s, store }: StateProps) {
   );
 }
 type Group = ClassSnapshot["groups"][number];
+function During({ state, store }: StateProps) {
+  const snapshot = state.snapshot;
+  if (!snapshot) return null;
+  const definition = dialogueDefinitionFor(snapshot);
+  const reading = isReadingActivity(snapshot);
+  return (
+    <>
+      <LiveGroups groups={snapshot.groups.map(group => {
+        const playing = group.phase === "playing";
+        const waiting = group.waiting.join(", ");
+        const facilitator = group.players.find(player => player.facilitator);
+        const activity = definition?.work.title ?? (reading ? "제비로 읽는 두 번의 부탁" : "");
+        const status = group.phase === "closed" ? "수업 마침" : group.paused ? "잠시 멈춤" : playing ? labels[group.stage] ?? "체험 중" : group.canStart ? "시작 준비됨" : "입장 중";
+        const detail = waiting ? `다음 행동 · ${waiting}` : group.canAdvance ? "다음 장을 여는 선생님 차례" : !definition && !reading && facilitator ? `${facilitator.nickname} · 쪽 넘김` : "";
+        return {
+          number: group.number,
+          status,
+          progress: playing ? [{ label: activity, detail }].filter(item => item.label || item.detail) : [],
+          disconnected: group.phase === "closed" ? [] : group.players.filter(player => !player.connected && !group.participation?.excluded.some(seat => seat.id === player.id)).map(player => player.nickname),
+          writing: !snapshot.writingVersion ? "학생 기기에 글 보관" : group.writingSubmitted === null ? "학생 글 보기에서 제출 확인" : `학생 글 ${group.writingSubmitted}명 제출`,
+        };
+      })} openGroup={group => store.navigate("group", group)} />
+      <div className="teacher-task-menu">
+        <Task store={store} view="monitor" />
+        {snapshot.writingVersion ? <Task store={store} view="writing">전체 모둠 학생 글</Task> : null}
+      </div>
+    </>
+  );
+}
 function GroupActions({ g, ...props }: { g: Group } & StateProps) {
   return (
     <div className="group-actions">
@@ -354,14 +385,14 @@ function GroupActions({ g, ...props }: { g: Group } & StateProps) {
     </div>
   );
 }
-function Connection({ g, ...props }: { g: Group } & StateProps) {
+function Connection({ g, scoped, ...props }: { g: Group; scoped: boolean } & StateProps) {
   const p = g.participation,
     out = (id: string) => p?.excluded.find((v) => v.id === id),
     lost = g.players.filter((v) => !v.connected && !out(v.id)),
     back = p?.excluded.filter((v) => v.readmittable) ?? [];
   if (!lost.length && !back.length) return null;
   return (
-    <details id={`help-${g.number}`}>
+    <details id={`help-${g.number}`} open={scoped || undefined}>
       <summary>연결 도움</summary>
       {lost.map((v) => (
         <p key={v.id}>
@@ -414,7 +445,7 @@ function Connection({ g, ...props }: { g: Group } & StateProps) {
     </details>
   );
 }
-function GroupCard({ g, ...props }: { g: Group } & StateProps) {
+function GroupCard({ g, scoped = false, ...props }: { g: Group; scoped?: boolean } & StateProps) {
   const s = props.state.snapshot;
   if (!s) return null;
   const n = g.participation?.count ?? 4,
@@ -483,6 +514,23 @@ function GroupCard({ g, ...props }: { g: Group } & StateProps) {
           );
         })}
       </ul>
+      {s.test && !s.closed ? (
+        <TestSeats
+          group={g.number}
+          seats={s.test.seats}
+          canFill={g.phase === "lobby" && g.players.length < 4}
+          locked={props.state.busy || Boolean(props.state.pending)}
+          page="index.html#room"
+          fill={() => {
+            void props.store.command({ type: "test-students", group: g.number });
+          }}
+          onBlocked={() =>
+            props.store.notify(
+              "새 탭이 막혔어요. 브라우저에서 이 사이트의 팝업을 허용해 주세요.",
+            )
+          }
+        />
+      ) : null}
       {dialogue && g.phase === "playing" ? (
         <>
           <p className="small">{progress[g.stage]}</p>
@@ -562,7 +610,7 @@ function GroupCard({ g, ...props }: { g: Group } & StateProps) {
         ) : null
       ) : null}
       {!s.closed && g.phase !== "closed" ? (
-        <Connection g={g} {...props} />
+        <Connection g={g} scoped={scoped} {...props} />
       ) : null}
     </section>
   );
@@ -809,7 +857,9 @@ export function FeedbackForm({
 }
 function WritingPanel(props: StateProps) {
   const { state: s, store } = props,
-    w = s.writing;
+    w = s.writing,
+    group = s.navigation.at(-1) === "writing" ? s.writingGroup : null,
+    records = w?.records.filter(record => group === null || record.group === group) ?? [];
   return (
     <section id="teacher-writing">
       <button
@@ -839,12 +889,12 @@ function WritingPanel(props: StateProps) {
         ) : (
           <>
             <p>
-              제출 {w.records.length}건 · 보관 종료{" "}
+              제출 {records.length}건 · 보관 종료{" "}
               {w.expiresAt
                 ? new Date(w.expiresAt).toLocaleDateString("ko-KR")
                 : "확인 필요"}
             </p>
-            <div className="class-writing-actions">
+            {group === null ? <div className="class-writing-actions">
               <button
                 type="button"
                 id="writing-download-text"
@@ -874,17 +924,15 @@ function WritingPanel(props: StateProps) {
                   서버 수집 글 지우기
                 </button>
               ) : null}
-            </div>
-            <p className="small">
-              내려받은 글은 학생이 제출한 그대로예요. 점수나 성취 판정이
-              아니에요.
-            </p>
+            </div> : null}
+            {group === null ? <p className="small">내려받은 글은 학생이 제출한 그대로예요.</p> : null}
             {!s.snapshot?.closed ? (
               <p className="small">
                 서버 수집 글은 수업을 마친 뒤 지울 수 있습니다.
               </p>
             ) : null}
-            {w.records.map((r) => (
+            {records.length ? null : <p>아직 제출한 글이 없습니다.</p>}
+            {records.map((r) => (
               <details
                 key={`${r.document.round}:${r.document.participant}`}
                 id={`writing-${r.document.round}-${r.document.participant}`}
@@ -943,6 +991,20 @@ function WritingPanel(props: StateProps) {
     </section>
   );
 }
+function RecoveryCode({ state, store }: StateProps) {
+  const recovery = state.recovery;
+  return recovery ? (
+    <section className="recovery" role="status">
+      {recovery.group}모둠 {recovery.nickname} · 5분 안에 사용
+      <p>방 코드 <strong>{recovery.room}</strong> / 복구코드 <strong>{recovery.code}</strong></p>
+      <p className="small">
+        학생 화면에서 ‘함께 하기’ → ‘복구코드로 이어하기’로 들어갑니다.
+        수업 코드 대신 위의 모둠 방 코드를 알려 주세요.
+      </p>
+      <button type="button" id="hide-class-recovery" onClick={store.hideRecovery}>닫기</button>
+    </section>
+  ) : null;
+}
 export function ClassTeacher({ store, studentBase = "" }: Props) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot),
     view = state.navigation.at(-1) ?? "home",
@@ -954,16 +1016,14 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
     return () => store.deactivate();
   }, [store]);
   useLayoutEffect(() => {
-    root.current
-      ?.querySelector<HTMLElement>(state.focus.selector)
-      ?.focus({ preventScroll: true });
-  }, [state.focus]);
-  useLayoutEffect(() => {
     const modal = root.current?.closest<HTMLElement>("#teacher-dialog");
     if (modal) modal.dataset.teacherView = view;
     const scroller = root.current?.closest(".teacher-workspace");
     if (scroller) scroller.scrollTop = 0;
-  }, [view]);
+    const target = root.current?.querySelector<HTMLElement>(state.focus.selector);
+    (target ?? root.current?.querySelector<HTMLElement>("#class-view-title"))?.focus({ preventScroll: true });
+    if (state.focus.selector !== "#class-view-title") target?.scrollIntoView({ block: "nearest" });
+  }, [view, state.focus]);
   let body: ReactNode;
   if (view === "home")
     body = (
@@ -986,19 +1046,6 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
             <Task store={store} view="create" />
             <Task store={store} view="recover" />
           </>
-        )}
-      </div>
-    );
-  else if (view === "during")
-    body = (
-      <div className="teacher-task-menu">
-        {state.session ? (
-          <>
-            <Task store={store} view="monitor" />
-            <Task store={store} view="writing" />
-          </>
-        ) : (
-          <Task store={store} view="create" />
         )}
       </div>
     );
@@ -1040,6 +1087,15 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
         </button>
       </>
     );
+  else if (view === "during") body = <During {...props} />;
+  else if (view === "group") {
+    const group = s.groups.find(item => item.number === state.group);
+    body = group ? <>
+      {s.writingVersion ? <button type="button" data-class-view="writing" onClick={() => { void store.openWriting(group.number); }}>{group.number}모둠 학생 글 확인</button> : null}
+      {state.recovery?.group === group.number ? <RecoveryCode {...props} /> : null}
+      <GroupCard g={group} scoped {...props} />
+    </> : <p>모둠을 찾지 못했습니다.</p>;
+  }
   else if (view === "writing") body = <WritingPanel {...props} />;
   else if (view === "storage")
     body = (
@@ -1093,7 +1149,7 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
     "writing",
     "key",
     "storage",
-  ].includes(view);
+  ].includes(view) && (view !== "writing" || state.writingGroup === null);
   const work = s ? store.works.find((w) => w.id === s.episode) : null,
     ready = s?.groups.filter((g) => g.canStart).length ?? 0;
   return (
@@ -1109,7 +1165,7 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
         </button>
       ) : null}
       <h1 id="class-view-title" tabIndex={-1}>
-        {!state.session && view === "create" ? "수업 준비" : classViews[view]}
+        {view === "group" ? `${state.group}모둠 진행·연결 복구` : view === "writing" && state.writingGroup ? `${state.writingGroup}모둠 학생 글·의견` : !state.session && view === "create" ? "수업 준비" : classViews[view]}
       </h1>
       <p
         id="class-stage-notice"
@@ -1205,27 +1261,7 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
               수업 전·중·후
             </button>
           </nav>
-          {state.recovery ? (
-            <section className="recovery" role="status">
-              {state.recovery.group}모둠 {state.recovery.nickname} · 5분 안에
-              사용
-              <p>
-                방 코드 <strong>{state.recovery.room}</strong> / 복구코드{" "}
-                <strong>{state.recovery.code}</strong>
-              </p>
-              <p className="small">
-                학생 화면에서 ‘함께 하기’ → ‘복구코드로 이어하기’로 들어갑니다.
-                수업 코드 대신 위의 모둠 방 코드를 알려 주세요.
-              </p>
-              <button
-                type="button"
-                id="hide-class-recovery"
-                onClick={store.hideRecovery}
-              >
-                닫기
-              </button>
-            </section>
-          ) : null}
+          {view === "monitor" ? <RecoveryCode {...props} /> : null}
           {(view === "writing" || view === "storage" || view === "prepare") &&
           s.writingVersion ? (
             <p className="small">

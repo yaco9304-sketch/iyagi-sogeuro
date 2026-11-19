@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {ensembleArt} from '../dist/ensemble-art.js';
 import {ensembleArtCatalog} from '../dist/ensemble-art-catalog.js';
-import {ensembleWorks} from '../dist/ensemble-content.js';
+import {ensembleWorks,supportsEnsembleEvidence} from '../dist/ensemble-content.js';
 import {createEnsembleWorld,ensembleNode,ensembleChoices,ensembleStep,ensembleWorldView} from '../dist/ensemble-engine.js';
 import {ensembleStateKey} from './ensemble-state-key.js';
 const world=(episode,actions)=>actions.reduce((w,a)=>ensembleStep(w,ensembleNode(w).actor,a),createEnsembleWorld(episode,['a','b'],'ensemble-v2'));
@@ -51,7 +51,7 @@ test('reachable nodes use existing art, the reading bridge, or declared portrait
    const key=stateKey(w);
    for(const member of w.members){const v=ensembleWorldView(w,member),art=ensembleArt(v);
     if(id==='honggildong-v3'&&v.scene===3){assert.equal(art,null);continue;}
-    if(v.edition==='ensemble-v3'&&id==='happy-prince-v1'&&v.seat===1&&['writer-look','gold-observe'].includes(v.node)){assert.equal(art,null);continue;}
+    if(supportsEnsembleEvidence(v.edition)&&id==='happy-prince-v1'&&v.seat===1&&['writer-look','gold-observe'].includes(v.node)){assert.equal(art,null);continue;}
     assert(art,`${id}/${w.node}: missing artwork`);assert(art.alt.trim());assert(art.width>0&&art.height>0);
     assert(existsSync(new URL('../dist/'+art.src,import.meta.url)),art.src);if(art.small)assert(existsSync(new URL('../dist/'+art.small,import.meta.url)));
     used.add(art.src);

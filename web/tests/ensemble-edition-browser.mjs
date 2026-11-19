@@ -1,3 +1,4 @@
+import { openDecision } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
@@ -41,14 +42,22 @@ try{
   for(const viewport of [{width:1024,height:768},{width:768,height:1024},{width:1366,height:768},{width:390,height:844}]){
    const c=await browser.newContext({viewport}),p=await c.newPage();p.on('pageerror',e=>report.errors.push(e.message));
    await p.goto(base);await p.evaluate(({id,sample,seat})=>localStorage.setItem(`iyagi-ensemble-solo-v1:${id}:seat${seat}`,JSON.stringify({id:`layout-${id}`,world:sample})),{id,sample,seat});
-   await p.goto(`${base}/ensemble.html?solo=${id}&seat=${seat}`);await p.locator('#act').waitFor();
-   const paragraphs=p.locator('.stage section > .prose');assert.equal(await paragraphs.innerText(),text);
+   await p.goto(`${base}/ensemble.html?solo=${id}&seat=${seat}`);
+   const paragraph=p.locator('[data-scene-passage]');
+   const next=p.getByRole('navigation',{name:'장면의 쪽 넘기기'}).getByRole('button',{name:'다음 쪽',exact:true});
+   let read=await paragraph.textContent();
+   while(await next.count()){await next.click();read+=await paragraph.textContent();}
+   assert.equal(read,text);
+   const lastPage=await paragraph.textContent();
    for(const scale of [1,2]){
     await p.evaluate(scale=>document.documentElement.style.setProperty('--read-scale',scale),scale);
     assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),`${id}/${viewport.width}/${scale}: horizontal overflow`);
-    const prose=await paragraphs.evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));assert(prose.scroll<=prose.height+1);
+    const prose=await paragraph.evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));assert(prose.scroll<=prose.height+1);
+    await openDecision(p);
     await p.locator('#act .primary').scrollIntoViewIfNeeded();const button=await p.locator('#act .primary').boundingBox();if(!(button.y>=-1&&button.y+button.height<=viewport.height+1)){await p.screenshot({path:`${out}/layout-failure.png`,fullPage:true});throw Error(JSON.stringify({id,viewport,scale,button,scroll:await p.evaluate(()=>({y:scrollY,max:document.documentElement.scrollHeight-innerHeight}))}));}
-    report.layouts.push({id,node:sample.node,viewport,scale,fullText:true,actionReachable:true,horizontalOverflow:false});
+    await p.getByRole('button',{name:'장면 읽기',exact:true}).click();
+    assert.equal(await paragraph.textContent(),lastPage);
+    report.layouts.push({id,node:sample.node,viewport,scale,fullText:true,keptReadingPage:true,actionReachable:true,horizontalOverflow:false});
    }
    if(viewport.width===768){await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale',1));await p.screenshot({path:`${out}/${id}-long-situation-portrait.png`,fullPage:true});}
    await c.close();

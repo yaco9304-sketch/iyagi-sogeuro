@@ -36,6 +36,7 @@ export const classViews = {
   recover: "열어 둔 수업 이어받기",
   prepare: "참가 준비",
   monitor: "모둠 진행·연결 복구",
+  group: "모둠 상세",
   writing: "학생 글·의견",
   key: "교사 복구 열쇠",
   storage: "기록 보관·삭제",
@@ -70,6 +71,8 @@ type State = {
   recovery: ReturnType<typeof parseClassResult>["recovery"];
   forms: Forms;
   navigation: ClassView[];
+  group: number | null;
+  writingGroup: number | null;
   focus: { revision: number; selector: string };
   busy: boolean;
   error: string;
@@ -149,6 +152,8 @@ export function createClassTeacherStore({
     writingLoading: false,
     writingError: "",
     feedbacks: [],
+    group: null,
+    writingGroup: null,
     recovery: null,
     forms: {
       episode: pendingCreate?.episode ?? workId(first.id),
@@ -433,6 +438,8 @@ export function createClassTeacherStore({
         ...(changed
           ? {
               writing: null,
+              group: null,
+              writingGroup: null,
               stageNotice: "",
               writingError: "",
               navigation: standalone
@@ -477,6 +484,8 @@ export function createClassTeacherStore({
       writing: null,
       writingError: "",
       recovery: null,
+      group: null,
+      writingGroup: null,
       stageNotice:'',notice:'',
       error: "",
       revoked: false,
@@ -486,10 +495,12 @@ export function createClassTeacherStore({
     });
     remember();
   }
-  function navigate(view: ClassView) {
+  function navigate(view: ClassView, group?: number) {
     if (state.busy || state.pending || state.navigation.at(-1)===view) return;
     publish({
       navigation: view==='home'?['home']:[...state.navigation, view],
+      ...(view === "group" ? { group: group ?? null } : {}),
+      ...(view === "writing" ? { writingGroup: group ?? null } : {}),
       error: "",
       focus: focusOn(
         view === "recover" ? "#reclaim-code" : "#class-view-title",
@@ -672,7 +683,11 @@ export function createClassTeacherStore({
       if (state.navigation.length > 1)
         publish({
           navigation: state.navigation.slice(0, -1),
-          focus: focusOn(),
+          focus: focusOn(
+            state.navigation.at(-1) === "group"
+              ? `[data-live-group="${state.group}"]`
+              : `[data-class-view="${state.navigation.at(-1)}"]`,
+          ),
         });
       else if (!state.session)
         publish({ navigation: ["create"], error: "", focus: focusOn() });
@@ -796,6 +811,9 @@ export function createClassTeacherStore({
     hideRecovery() {
       publish({ recovery: null });
     },
+    notify(notice: string) {
+      publish({ notice });
+    },
     async copy(kind: "link" | "key", studentBase = "") {
       const s = state.session;
       if (!s) return;
@@ -822,8 +840,8 @@ export function createClassTeacherStore({
       }
     },
     writingAction,
-    async openWriting() {
-      navigate("writing");
+    async openWriting(group?: number) {
+      navigate("writing", group);
       await writingAction("load");
     },
     feedbackCursor(key: string, start?: number, end?: number) {

@@ -99,7 +99,8 @@ export class RoomStore {
   commitClassrooms(rooms, classrooms) {
     this.persist(rooms, classrooms); this.rooms = rooms; this.classrooms = classrooms;
   }
-  connected(player) { if (!player) return false; return player.npc || (!player.left && this.clock() - (this.seen.get(player.id) ?? -Infinity) <= this.disconnectMs); }
+  // A teacher's test seat counts as present: the teacher plays it from tabs that may sit in the background.
+  connected(player) { if (!player) return false; return player.npc || player.test === true || (!player.left && this.clock() - (this.seen.get(player.id) ?? -Infinity) <= this.disconnectMs); }
   room(code) {
     const room = this.rooms[code];
     requireState(room && this.clock() < expiresAt(room, this.ttlMs), '방을 찾을 수 없어요. 코드를 확인해 주세요.', 404);

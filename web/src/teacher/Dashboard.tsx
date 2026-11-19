@@ -1,4 +1,6 @@
 import {ClassTeacher, ObservationGuide} from './ClassTeacher.tsx';
+import { LiveGroups } from './LiveGroups.tsx';
+import { TestSeats } from './TestSeats.tsx';
 import type {ClassTeacherStore} from '../services/class-teacher-store.ts';
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { workId } from '../contracts/common.js';
@@ -20,27 +22,54 @@ function Controls({ store, locked, command, children, disabled = false }: { stor
   return <button type="button" data-command={command.type} data-group={command.group} data-player={command.player} disabled={locked || disabled} onClick={() => { void store.command(command); }}>{children}</button>;
 }
 function groupStatus(g: TeacherGroup) { return g.phase === 'closed' ? '수업 마침' : g.paused ? '잠시 멈춤' : g.phase === 'playing' ? '체험 중' : g.canStart ? '시작 준비됨' : '입장 중'; }
-function Monitor({ state, store, locked }: { state: State; store: TeacherStore; locked: boolean }) {
+function pairProgress(group: TeacherGroup, pair: NonNullable<TeacherGroup['ensemble']>['pairs'][number]) {
+  if (pair.ended) return '체험 마침';
+  const player = group.players.find(member => member.id === pair.waitingFor);
+  return player ? `${player.nickname} 차례${player.connected ? '' : ' · 연결 끊김'}` : '다음 차례 확인 중';
+}
+function During({ state, store }: { state: State; store: TeacherStore }) {
+  const groups = state.snapshot?.groups ?? [];
+  return <>
+    <LiveGroups groups={groups.map(group => ({
+      number: group.number,
+      status: groupStatus(group),
+      progress: group.ensemble?.pairs.map(pair => ({ label: `${pair.number}쌍 · ${pair.title}`, detail: pairProgress(group, pair) })) ?? [],
+      disconnected: group.phase === 'closed' ? [] : group.players.filter(player => !player.connected).map(player => player.nickname),
+      writing: `감상 ${group.ensemble?.done ?? 0}/4명 제출`,
+    }))} openGroup={group => store.navigate('group', group)} />
+    <div className="teacher-task-menu"><Task view="monitor" description="전체 수업 운영" store={store} /><Task view="writing" description="전체 모둠의 제출 글 확인" store={store} /></div>
+  </>;
+}
+function GroupTest({ state, store, locked, group, studentBase }: { state: State; store: TeacherStore; locked: boolean; group: TeacherGroup; studentBase: string }) {
+  if (!state.test || state.snapshot?.closed) return null;
+  return <TestSeats group={group.number} seats={state.test.seats} canFill={group.phase === 'lobby' && group.players.length < 4} locked={locked} page={`${studentBase}ensemble.html`} fill={() => { void store.fillTest(group.number); }} onBlocked={() => store.notify('새 탭이 막혔어요. 브라우저에서 이 사이트의 팝업을 허용해 주세요.')} />;
+}
+function Monitor({ state, store, locked, group, studentBase }: { state: State; store: TeacherStore; locked: boolean; group?: TeacherGroup; studentBase: string }) {
   const s = state.snapshot;
   if (!s) return null;
   return <>
-    <button id="teacher-live-writing" type="button" data-teacher-view="writing" onClick={() => store.navigate('writing')}>학생 글 바로 확인</button>
-    <nav className="teacher-controls" aria-label="전체 수업 진행">{!s.closed ? <><Controls store={store} locked={locked} command={{ type: 'pause' }}>전체 잠시 멈춤</Controls><Controls store={store} locked={locked} command={{ type: 'resume' }}>전체 계속하기</Controls><Controls store={store} locked={locked} command={{ type: 'close' }}>수업 마치기</Controls></> : <p>수업을 마쳤습니다. 글을 내려받은 뒤 새 수업을 준비할 수 있습니다.</p>}</nav>
-    {state.recovery ? <aside className="recovery-result" role="status"><strong>{state.recovery.group}모둠 {state.recovery.nickname} 자리 복구</strong><p>방 코드 {state.recovery.room} / 복구코드 {state.recovery.code} · 5분 안에 입력</p></aside> : null}
-    <div className="teacher-section-heading"><h2 id="teacher-groups">모둠 진행</h2><span>학생 준비와 연결 상태가 자동으로 갱신됩니다.</span></div>
-    <div className="groups teacher-groups">{s.groups.map(g => <section key={g.number} className="group teacher-group" data-state={g.paused ? 'paused' : g.phase}>
+    <button id="teacher-live-writing" type="button" data-teacher-view="writing" onClick={() => {
+      store.navigate('writing', group?.number);
+      if (group) void store.writingAction('load');
+    }}>{group ? `${group.number}모둠 학생 글 확인` : '학생 글 바로 확인'}</button>
+    {!group ? <nav className="teacher-controls" aria-label="전체 수업 진행">{!s.closed ? <><Controls store={store} locked={locked} command={{ type: 'pause' }}>전체 잠시 멈춤</Controls><Controls store={store} locked={locked} command={{ type: 'resume' }}>전체 계속하기</Controls><Controls store={store} locked={locked} command={{ type: 'close' }}>수업 마치기</Controls></> : <p>수업을 마쳤습니다. 글을 내려받은 뒤 새 수업을 준비할 수 있습니다.</p>}</nav> : null}
+    {state.recovery && (!group || state.recovery.group === group.number) ? <aside className="recovery-result" role="status"><strong>{state.recovery.group}모둠 {state.recovery.nickname} 자리 복구</strong><p>방 코드 {state.recovery.room} / 복구코드 {state.recovery.code} · 5분 안에 입력</p></aside> : null}
+    {!group ? <div className="teacher-section-heading"><h2 id="teacher-groups">모둠 진행</h2><span>학생 준비와 연결 상태가 자동으로 갱신됩니다.</span></div> : null}
+    <div className="groups teacher-groups">{(group ? [group] : s.groups).map(g => <section key={g.number} className="group teacher-group" data-state={g.paused ? 'paused' : g.phase}>
       <header><h3>{g.number}모둠</h3><span className="group-state">{groupStatus(g)}</span></header>
-      <ul className="teacher-roster">{g.players.map((p, i) => <li key={p.id}><span><strong>{p.nickname}</strong><small>{i < 2 ? '첫째' : '둘째'} 쌍</small></span><span className="member-status" data-connected={p.connected}>{p.connected ? p.ready ? '준비됨' : g.phase === 'playing' ? '참여 중' : '준비 전' : '연결 끊김'}</span>{!p.connected && g.phase === 'playing' ? <Controls store={store} locked={locked} command={{ type: 'recover', group: g.number, player: p.id }}>복구코드</Controls> : null}{!p.connected && g.phase === 'lobby' ? <Controls store={store} locked={locked} command={{ type: 'remove', group: g.number, player: p.id }}>빈자리로</Controls> : null}</li>)}{Array.from({ length: Math.max(0, 4 - g.players.length) }, (_, i) => <li key={`empty-${i}`} className="empty-seat">학생을 기다리고 있습니다</li>)}</ul>
-      {g.ensemble?.pairs.map(p => <p key={p.number} className="pair-progress"><strong>{p.number}쌍</strong> {p.title}<span>{p.ended ? '체험 마침' : `${g.players.find(m => m.id === p.waitingFor)?.nickname ?? '상대'} 차례`}</span></p>)}
+      <ul className="teacher-roster">{g.players.map((p, i) => <li key={p.id} data-test-player={state.test?.seats.some(seat => seat.player === p.id) || undefined}><span><strong>{p.nickname}</strong><small>{i < 2 ? '첫째' : '둘째'} 쌍</small></span><span className="member-status" data-connected={p.connected}>{p.connected ? p.ready ? '준비됨' : g.phase === 'playing' ? '참여 중' : '준비 전' : '연결 끊김'}</span>{!p.connected && g.phase === 'playing' ? <Controls store={store} locked={locked} command={{ type: 'recover', group: g.number, player: p.id }}>복구코드</Controls> : null}{!p.connected && g.phase === 'lobby' ? <Controls store={store} locked={locked} command={{ type: 'remove', group: g.number, player: p.id }}>빈자리로</Controls> : null}</li>)}{Array.from({ length: Math.max(0, 4 - g.players.length) }, (_, i) => <li key={`empty-${i}`} className="empty-seat">학생을 기다리고 있습니다</li>)}</ul>
+      {g.ensemble?.pairs.map(p => <p key={p.number} className="pair-progress"><strong>{p.number}쌍</strong> {p.title}<span>{pairProgress(g, p)}</span></p>)}
+      <GroupTest state={state} store={store} locked={locked} group={g} studentBase={studentBase} />
       <footer><span>감상 {g.ensemble?.done ?? 0}/4명 제출</span>{g.phase === 'playing' ? <Controls store={store} locked={locked} command={{ type: g.paused ? 'resume' : 'pause', group: g.number }}>{g.paused ? '모둠 계속' : '모둠 멈춤'}</Controls> : null}</footer>
     </section>)}</div>
   </>;
 }
 function WritingPanel({ state, store, locked }: { state: State; store: TeacherStore; locked: boolean }) {
-  const writing = state.writing;
+  const writing = state.writing, group = state.writingGroup;
+  const records = writing?.records.filter(record => group === null || record.group === group) ?? [];
   return <section className="teacher-writing" id="teacher-writing" tabIndex={-1}><div className="teacher-section-heading"><div><p>전한 대사와 원작을 읽고 남긴 생각</p></div><button type="button" data-do="writing-load" disabled={locked} onClick={() => { void store.writingAction('load'); }}>{writing ? '새로 불러오기' : '학생 글 보기'}</button></div>
-    {writing ? writing.deleted ? <p>서버 수집 글을 지웠습니다.</p> : <><div className="footer-actions"><button type="button" data-do="writing-download" disabled={locked} onClick={() => { void store.writingAction('json'); }}>전체 기록 내려받기</button><button type="button" data-do="writing-text" disabled={locked} onClick={() => { void store.writingAction('text'); }}>읽기용 문서 내려받기</button></div>
-      {writing.records.some(r => r.reflections.some(x => x.meaning)) ? <ObservationGuide /> : null}{writing.records.length ? writing.records.map(r => <details key={r.participant} className="student-writing" id={`teacher-writing-${r.participant}`}><summary>{r.group}모둠 {r.pair ? `${r.pair}쌍 · ` : ''}{r.nickname}<span>대사 {r.speeches.length} · 감상 {r.reflections.length}</span></summary>{r.speeches.map((x, i) => <div key={i}><p className="small">{x.meaning}</p><blockquote>{x.text}</blockquote></div>)}{r.reflections.map((x, i) => <div key={i}><h2>{x.title}</h2>{x.lens ? <p className="small">행동을 고른 까닭 · {x.lens}</p> : null}{x.source ? <><p className="small">짚은 말 · {x.source.label}</p><blockquote>{x.source.text}</blockquote></> : null}{x.meaning ? <><p className="small">이 말에서 알 수 있는 것</p><p className="student-text">{x.meaning}</p><p className="small">그래서 이 인물을 어떻게 생각하나요</p></> : null}<p className="student-text">{x.text}</p>{x.extra ? <><p className="small">{x.extra.kind === 'author' ? '더 생각해 보기 · 작가의 뜻' : '더 생각해 보기 · 내 삶과 견주기'}</p><p className="student-text">{x.extra.text}</p></> : null}</div>)}</details>) : <p>아직 제출한 글이 없습니다. 학생이 제출한 뒤 새로 불러오세요.</p>}</> : <p className="small">작성 중인 초안은 수집하지 않습니다.</p>}
+    {writing ? writing.deleted ? <p>서버 수집 글을 지웠습니다.</p> : <>{group === null ? <div className="footer-actions"><button type="button" data-do="writing-download" disabled={locked} onClick={() => { void store.writingAction('json'); }}>전체 기록 내려받기</button><button type="button" data-do="writing-text" disabled={locked} onClick={() => { void store.writingAction('text'); }}>읽기용 문서 내려받기</button></div> : null}
+      {records.some(r => r.reflections.some(x => x.meaning)) ? <ObservationGuide /> : null}{records.length ? records.map(r => <details key={r.participant} className="student-writing" id={`teacher-writing-${r.participant}`}><summary>{r.group}모둠 {r.pair ? `${r.pair}쌍 · ` : ''}{r.nickname}<span>대사 {r.speeches.length} · 감상 {r.reflections.length}</span></summary>{r.speeches.map((x, i) => <div key={i}><p className="small">{x.meaning}</p><blockquote>{x.text}</blockquote></div>)}{r.reflections.map((x, i) => <div key={i}><h2>{x.title}</h2>{x.lens ? <p className="small">행동을 고른 까닭 · {x.lens}</p> : null}{x.source ? <><p className="small">짚은 말 · {x.source.label}</p><blockquote>{x.source.text}</blockquote></> : null}{x.meaning ? <><p className="small">이 말에서 알 수 있는 것</p><p className="student-text">{x.meaning}</p><p className="small">그래서 이 인물을 어떻게 생각하나요</p></> : null}<p className="student-text">{x.text}</p>{x.extra ? <><p className="small">{x.extra.kind === 'author' ? '더 생각해 보기 · 작가의 뜻' : '더 생각해 보기 · 내 삶과 견주기'}</p><p className="student-text">{x.extra.text}</p></> : null}</div>)}</details>) : <p>아직 제출한 글이 없습니다. 학생이 제출한 뒤 새로 불러오세요.</p>}</> : <p className="small">작성 중인 초안은 수집하지 않습니다.</p>}
   </section>;
 }
 type Forms = { episode: WorkId; groups: string; code: string; key: string };
@@ -64,8 +93,9 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
     if (!state.navigationRevision) return;
     const scroller = container.closest('dialog') ? container : document.scrollingElement;
     if (scroller) scroller.scrollTop = 0;
-    const backTarget = state.returnTo ? container.querySelector<HTMLElement>(`[data-teacher-view="${state.returnTo}"]`) : null;
+    const backTarget = state.returnTo ? container.querySelector<HTMLElement>(state.returnTo) : null;
     (backTarget ?? container.querySelector<HTMLElement>('#teacher-view-title'))?.focus({ preventScroll: true });
+    backTarget?.scrollIntoView({ block: 'nearest' });
   }, [container, view, state.navigationRevision, state.returnTo, mode, page]);
   function openPage(next: typeof page) {
     setPage(next);
@@ -137,17 +167,21 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
   let body;
   if (view === 'home') body = <div className="teacher-task-menu"><Task view="before" description="수업 열기·참가 준비" store={store} /><Task view="during" description="모둠 진행·연결 복구" store={store} /><Task view="after" description="제출 글·기록 관리" store={store} /></div>;
   else if (view === 'before') body = <div className="teacher-task-menu">{credentials ? <><Task view="prepare" description="참가 코드와 시작 준비" store={store} /><Task view="key" description="다른 기기에서 이어받기" store={store} /></> : <><Task view="create" description="작품과 모둠 수 정하기" store={store} /><Task view="recover" description="수업 코드와 복구 열쇠 입력" store={store} /></>}</div>;
-  else if (view === 'during') body = credentials ? <div className="teacher-task-menu"><Task view="monitor" description="준비·차례·연결 상태 확인" store={store} /><Task view="writing" description="수업 중 제출한 글 확인" store={store} /></div> : <Unavailable store={store} />;
+  else if (view === 'during' && s) body = <During state={state} store={store} />;
   else if (view === 'after') body = credentials ? <div className="teacher-task-menu"><Task view="writing" description="대사·감상 확인과 내려받기" store={store} /><Task view="storage" description="수집 글 삭제·새 수업 준비" store={store} /></div> : <Unavailable store={store} />;
   else if (view === 'create') body = <form id="create" className="form-grid" onSubmit={event => { event.preventDefault(); void store.create(forms.episode, Number(forms.groups)); }}><label htmlFor="dashboard-episode">함께 읽을 작품</label><select id="dashboard-episode" name="episode" value={forms.episode} onChange={event => setForms({ ...forms, episode: workId(event.currentTarget.value) })}>{works.map(w => <option key={w.id} value={w.id}>{w.title}</option>)}</select><label htmlFor="dashboard-groups">모둠 수 · 모둠마다 4명</label><input id="dashboard-groups" name="groups" type="number" min="1" max="10" required value={forms.groups} onChange={event => setForms({ ...forms, groups: event.currentTarget.value })} /><button type="submit" className="primary" disabled={locked}>수업 열기</button><p className="small">네 명이 두 명씩 인물을 맡습니다. 대사는 같은 쌍의 상대와 교사에게, 감상은 교사에게 보입니다. 제출한 글은 30일 보관합니다.</p></form>;
   else if (view === 'recover') body = <form id="recover-teacher" className="form-grid" onSubmit={event => { event.preventDefault(); void store.recover(forms.code, forms.key); }}><label htmlFor="dashboard-class-code">수업 코드</label><input id="dashboard-class-code" name="class-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={forms.code} onChange={event => setForms({ ...forms, code: event.currentTarget.value })} /><label htmlFor="dashboard-teacher-key">교사 복구 열쇠</label><input id="dashboard-teacher-key" name="teacher-key" autoComplete="off" required value={forms.key} onChange={event => setForms({ ...forms, key: event.currentTarget.value })} /><button type="submit" disabled={locked}>이어받기</button></form>;
   else if (!credentials) body = <Unavailable store={store} />;
   else if (!s) body = <><p>수업에 연결하고 있습니다.</p><button type="button" data-do="teacher-refresh" onClick={() => { void store.refresh(); }}>다시 연결</button></>;
-  else if (view === 'prepare') body = <div className="teacher-preparation-grid"><div><p>{s.groups.filter(g => g.canStart).length}/{s.groups.length}모둠 시작 준비됨</p>{!s.closed ? <Controls store={store} locked={locked} command={{ type: 'start' }} disabled={!s.groups.some(g => g.canStart)}>준비된 모둠 시작</Controls> : <p>마친 수업입니다.</p>}</div><div className="teacher-invite"><span>학생 수업 코드</span><strong className="code">{s.code}</strong><a href={`${studentBase}ensemble.html?class=${s.code}`} target="_blank" rel="noopener">학생 참가 화면 열기</a></div></div>;
+  else if (view === 'prepare') body = <div className="teacher-preparation-grid"><div><p>{s.groups.filter(g => g.canStart).length}/{s.groups.length}모둠 시작 준비됨</p>{!s.closed ? <Controls store={store} locked={locked} command={{ type: 'start' }} disabled={!s.groups.some(g => g.canStart)}>준비된 모둠 시작</Controls> : <p>마친 수업입니다.</p>}</div><div className="teacher-invite"><span>학생 수업 코드</span><strong className="code">{s.code}</strong><a href={`${studentBase}ensemble.html?class=${s.code}`} target="_blank" rel="noopener">학생 참가 화면 열기</a></div>{state.test && !s.closed ? <div className="teacher-test-groups">{s.groups.map(g => <GroupTest key={g.number} state={state} store={store} locked={locked} group={g} studentBase={studentBase} />)}</div> : null}</div>;
   else if (view === 'key') body = <section id="teacher-recovery-key">{credentials.key ? <><p><strong>{credentials.key}</strong></p><p className="small">다른 기기에서 수업을 이어받을 때 필요합니다. 교사만 보관해 주세요.</p></> : <p>복구 열쇠 없이 연 수업입니다. 현재 교사 탭을 유지해 주세요.</p>}</section>;
-  else if (view === 'monitor') body = <Monitor state={state} store={store} locked={locked} />;
+  else if (view === 'monitor') body = <Monitor state={state} store={store} locked={locked} studentBase={studentBase} />;
+  else if (view === 'group') {
+    const group = s.groups.find(item => item.number === state.group);
+    body = group ? <Monitor state={state} store={store} locked={locked} group={group} studentBase={studentBase} /> : <p>모둠을 찾지 못했습니다.</p>;
+  }
   else if (view === 'writing') body = <WritingPanel state={state} store={store} locked={locked} />;
   else if (view === 'storage') body = <section id="teacher-storage">{state.writing?.deleted ? <p role="status">서버 수집 글을 지웠습니다.</p> : null}<p>제출한 글은 30일 보관합니다. 수업을 마친 뒤 내려받고 삭제할 수 있습니다.</p>{s.closed ? <><button type="button" data-do="writing-delete" disabled={locked} onClick={() => { void store.writingAction('delete'); }}>서버 수집 글 삭제</button><button type="button" data-do="teacher-new" disabled={locked} onClick={store.newClass}>새 수업 준비</button></> : null}</section>;
-  else { const exhaustive: never = view; return exhaustive; }
-  return <>{managementHeader}<div className="teacher-view" data-teacher-screen={view}>{parent ? <button type="button" id="teacher-view-back" className="teacher-back" data-teacher-back onClick={store.back}>← {teacherViewLabels[parent]}</button> : null}<h1 id="teacher-view-title" tabIndex={-1}>{view === 'home' ? '수업 운영' : teacherViewLabels[view]}</h1>{s ? <p className="teacher-context">{works.find(w => w.id === s.episode)?.title} · 수업 {s.code} · {s.closed ? '마침' : '진행 중'}</p> : null}{state.session.pending ? <><p className="connection-note" role="status">전송 결과를 확인하지 못했습니다. 같은 요청을 다시 전하면 중복 실행하지 않습니다.</p><button type="button" data-do="teacher-retry" disabled={state.busy} onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button></> : null}<div className="teacher-function-content">{body}</div></div></>;
+  else body = null;
+  return <>{managementHeader}<div className="teacher-view" data-teacher-screen={view}>{parent ? <button type="button" id="teacher-view-back" className="teacher-back" data-teacher-back onClick={store.back}>← {teacherViewLabels[parent]}</button> : null}<h1 id="teacher-view-title" tabIndex={-1}>{view === 'group' ? `${state.group}모둠 진행·연결 복구` : view === 'writing' && state.writingGroup ? `${state.writingGroup}모둠 학생 글` : view === 'home' ? '수업 운영' : teacherViewLabels[view]}</h1>{s ? <p className="teacher-context">{works.find(w => w.id === s.episode)?.title} · 수업 {s.code} · {s.closed ? '마침' : '진행 중'}</p> : null}{state.session.pending ? <><p className="connection-note" role="status">전송 결과를 확인하지 못했습니다. 같은 요청을 다시 전하면 중복 실행하지 않습니다.</p><button type="button" data-do="teacher-retry" disabled={state.busy} onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button></> : null}<div className="teacher-function-content">{body}</div></div></>;
 }

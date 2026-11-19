@@ -1,3 +1,4 @@
+import { openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
@@ -22,9 +23,11 @@ try {
     await page.locator('#reading:modal').waitFor(); await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.activeElement.id === 'open-reading');
     await page.locator('[data-do=read]').click(); await page.locator('#source-scene').selectOption('0');
-    await page.locator('#open-reading').click(); await page.locator('#reading [data-source-pick]').first().click();
-    const marked = await page.locator('#reading [data-source-pick][aria-pressed=true]').getAttribute('data-source-pick'); assert(marked);
-    await page.keyboard.press('Escape'); await page.waitForFunction(() => document.activeElement.id === 'open-reading');
+    await page.locator('#open-reading').click();
+    const pick = page.locator('#reading [data-source-pick]').first();
+    const marked = await pick.getAttribute('data-source-pick'); assert(marked);
+    await pick.click();
+    await page.waitForFunction(() => document.activeElement.id === 'reflection-title' && !document.querySelector('#reading').open);
     // evidence-v1: what the marked line shows is required before the thought.
     await page.locator('#reflection-meaning').fill('짚은 말에서 인물의 처지를 알 수 있다.');
     if (id === 'palace-draft-v4') {
@@ -41,7 +44,7 @@ try {
     assert.equal(await page.locator('#reflection-text').inputValue(), text); assert(await page.evaluate(() => window.qaTextNode === document.querySelector('#reflection-text')));
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1));
     await page.reload(); await page.locator('#reflection-text').waitFor(); assert.equal(await page.locator('#reflection-text').inputValue(), text);
-    assert.equal(await page.locator('#source-scene').inputValue(), '0'); assert((await page.locator('.source-selection').innerText()).includes('내가 짚은 말'));
+    assert((await page.locator('.source-selection').innerText()).includes('내가 짚은 말'));
     await page.locator('#reflection .primary').click(); await page.locator('#submitted-thought').waitFor();
     const quote = await page.locator('.student-text + .small + blockquote').innerText(); assert(quote.length);
     await page.evaluate(({ id, key }) => { const saved = JSON.parse(localStorage.getItem(key)); localStorage.setItem(`ensemble-draft:${saved.id}:end`, JSON.stringify({ text: '다른 기기의 미제출 초안', sourceScene: 2, page: 0 })); }, { id, key });
@@ -56,7 +59,7 @@ try {
   for (const student of students) { const s = store.get(student.snapshot.code, student.token, 9); store.command(s.code, student.token, { protocol: 9, type: 'ready', ready: true, requestId: crypto.randomUUID(), version: s.version, activityVersion: s.activityVersion, instanceId: s.instanceId, contentDigest: s.contentDigest, round: s.round, beat: s.beat, configEpoch: s.configEpoch }); }
   const command = type => classroomCommand(store, teacher.snapshot.code, teacher.token, { type, requestId: crypto.randomUUID() }); command('start');
   const page = await pageFor(); await page.goto(base); await page.evaluate(session => sessionStorage.setItem('iyagi-room-v1', JSON.stringify(session)), { code: students[0].snapshot.code, token: students[0].token, protocol: 9 });
-  await page.goto(base + '/ensemble.html'); await page.locator('[name=action]').first().check(); await page.locator('#write-own summary').click(); await page.locator('#speech').fill('나는 ');
+  await page.goto(base + '/ensemble.html'); await openDecision(page); await page.locator('[name=action]').first().check(); await openSpeech(page); await page.locator('#speech').fill('나는 ');
   await page.evaluate(() => { window.qaSpeechNode = document.querySelector('#speech'); });
   const cdp = await page.context().newCDPSession(page); await cdp.send('Input.imeSetComposition', { text: '한', selectionStart: 1, selectionEnd: 1 });
   const before = await page.locator('#speech').inputValue(); assert(before.includes('한'));
@@ -69,10 +72,12 @@ try {
   assert.equal(await page.locator('#speech').inputValue(), composed);
   let lose = true; const requests = [];
   await page.route('**/api/rooms/*/commands', async route => { const body = route.request().postDataJSON(); if (body.type !== 'ensemble-action') return route.continue(); requests.push(body); if (lose) { lose = false; await route.fetch(); await route.abort(); } else await route.continue(); });
-  await page.locator('#act .primary').click();
-  await page.waitForFunction(async () => { const room = (await import('./room-client.js')).roomClient; return !room.busy && room.snapshot?.current?.revision === 1; });
+  await page.keyboard.press('Escape');
+  await sendAction(page);
+  await page.evaluate(async () => { window.qaRoom = (await import('./room-client.js')).roomClient; });
+  await page.waitForFunction(() => !window.qaRoom.busy && window.qaRoom.snapshot?.current?.revision === 1);
   if (await page.locator('#retry-room').count()) await page.locator('#retry-room').click();
-  await page.waitForFunction(async () => !(await import('./room-client.js')).roomClient.pending);
+  await page.waitForFunction(() => !window.qaRoom.pending);
   const actual = store.get(students[0].snapshot.code, students[0].token, 9).current;
   assert.equal(actual.revision, 1); assert.equal(actual.events[0].speech, composed);
   assert(requests.length >= 1 && requests.length <= 2); if (requests.length === 2) assert.equal(requests[0].requestId, requests[1].requestId);

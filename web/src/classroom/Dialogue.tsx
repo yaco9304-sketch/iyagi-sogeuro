@@ -356,19 +356,22 @@ const lensLabel = (id: string) => {
   return typeof label === "string" ? label : "";
 };
 function EvidenceFields({ state, store }: Props) {
-  const s = state.screen,
-    e = state.evidence;
+  const s = state.screen, e = state.evidence;
   if (s.kind !== "reflection" || !e.form) return null;
+  if (s.marked?.kind !== "source") return (
+    <>
+      <p data-evidence-mark>원작에서 근거가 되는 말을 하나 짚어 주세요. · 필수</p>
+      <Char action="evidence-mark" onClick={() => store.open("support")}>
+        원작에서 말 짚기
+      </Char>
+    </>
+  );
   return (
     <>
-      <p role="status" data-evidence-mark>
-        {s.marked?.kind === "source"
-          ? `짚은 원작의 말 · ${s.marked.text}`
-          : "원작에서 근거가 되는 말을 하나 짚어 주세요. · 필수"}
-      </p>
-      <Char action="evidence-mark" onClick={() => store.open("support")}>
-        {s.marked?.kind === "source" ? "짚은 말 바꾸기" : "원작에서 말 짚기"}
-      </Char>
+      <div data-evidence-mark>
+        <p className="small-note">짚은 원작의 말</p>
+        <blockquote id="class-source-evidence">{s.marked.text}</blockquote>
+      </div>
       <label htmlFor="evidence-meaning">
         ① 짚은 말에서 무엇을 알 수 있나요? · 필수
       </label>
@@ -376,6 +379,7 @@ function EvidenceFields({ state, store }: Props) {
         id="evidence-meaning"
         rows={2}
         maxLength={500}
+        aria-describedby="class-source-evidence"
         value={e.meaning}
         onCompositionStart={() => store.composition(true)}
         onCompositionEnd={() => store.composition(false)}
@@ -388,8 +392,9 @@ function ExtraFields({ state, store }: Props) {
   const e = state.evidence;
   if (!e.form) return null;
   return (
-    <fieldset className="reflection-extra">
-      <legend>더 생각해 보기 · 하나만 골라 써도 되고, 쓰지 않아도 돼요</legend>
+    <details className="reflection-extra">
+      <summary>더 생각해 보기 · 선택</summary>
+      <fieldset><legend>어느 쪽을 더 생각해 볼까요?</legend>
       {e.prompts.author ? (
         <label>
           <input
@@ -438,7 +443,8 @@ function ExtraFields({ state, store }: Props) {
           </Char>
         </>
       ) : null}
-    </fieldset>
+      </fieldset>
+    </details>
   );
 }
 function ReflectionField({ state, store }: Props) {
@@ -464,6 +470,7 @@ function ReflectionField({ state, store }: Props) {
         id="character-reflection"
         rows={2}
         maxLength={1000}
+        aria-describedby={state.evidence.form && state.room.stage === "wrap" ? "class-source-evidence" : undefined}
         value={state.response}
         onCompositionStart={() => store.composition(true)}
         onCompositionEnd={() => store.composition(false)}
@@ -822,6 +829,14 @@ function Reflection({ state, store }: Props) {
       </div>
       {state.room.stage === "wrap" ? (
         <>
+          <EvidenceFields state={state} store={store} />
+          {!state.evidence.form || s.marked?.kind === "source" ? <>
+            <ReflectionField state={state} store={store} />
+            {state.evidence.form ? <Char action="evidence-mark" onClick={() => store.open("support")}>
+              짚은 말 바꾸기
+            </Char> : null}
+            <ExtraFields state={state} store={store} />
+          </> : null}
           <button
             type="button"
             className="story-button"
@@ -830,9 +845,6 @@ function Reflection({ state, store }: Props) {
           >
             토의 전후 내 판단 보기
           </button>
-          <EvidenceFields state={state} store={store} />
-          <ReflectionField state={state} store={store} />
-          <ExtraFields state={state} store={store} />
           {state.learning ? (
             <>
               <fieldset>
@@ -1334,7 +1346,13 @@ export function DialogBody({ state, store }: Props) {
                   s.marked.page === s.source.page &&
                   s.marked.block === b.block
                 }
-                onClick={() => store.markSource(s.source.page, b.block)}
+                onClick={() => {
+                  store.markSource(s.source.page, b.block);
+                  if (state.room.stage === "wrap" && state.evidence.form) {
+                    store.close();
+                    requestAnimationFrame(() => document.getElementById("evidence-meaning")?.focus());
+                  }
+                }}
               >
                 {b.text}
               </button>

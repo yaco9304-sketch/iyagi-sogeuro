@@ -1,3 +1,5 @@
+import { supportsEnsembleEvidence } from './ensemble-content.js';
+
 // Each entry depicts the committed public action only, never the next response.
 const base = "assets/reactions/";
 const question = {
@@ -18,7 +20,7 @@ export function reactionVideoForEvent(view, event) {
   if (
     !view ||
     view.episode !== "happy-prince-v1" ||
-    view.edition !== "ensemble-v3"
+    !supportsEnsembleEvidence(view.edition)
   )
     return null;
   if (!event || event.actor === view.seat || event.private) return null;

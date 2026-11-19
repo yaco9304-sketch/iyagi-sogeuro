@@ -1,3 +1,4 @@
+import { dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium,webkit} from 'playwright-core';
@@ -17,6 +18,7 @@ try{for(const [name,type,launch]of[['chromium',chromium,{executablePath:'/Applic
  const browser=await type.launch({headless:true,...launch});
  try{for(const entry of entries){
   const context=await browser.newContext({viewport:{width:1180,height:820},reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(`${name}: ${e.message}`));
+  await dismissUnexpectedReactionFilms(page);
   await page.goto(`${base}/ensemble.html?solo=${entry.work}&seat=0`);
   await page.locator('[data-first-reading=next]').waitFor();while(await page.locator('[data-first-reading=next]').count())await page.locator('[data-first-reading=next]').click();
   const note=`${entry.work}의 상황을 생각했어요.`;await page.locator('#first-reading-note').fill(note);
@@ -30,8 +32,7 @@ try{for(const [name,type,launch]of[['chromium',chromium,{executablePath:'/Applic
   const image=page.locator('[data-scene-image]');await image.waitFor();await page.waitForFunction(()=>document.querySelector('[data-scene-image]')?.naturalWidth>0);
   const ratio=await image.evaluate(e=>e.getBoundingClientRect().width/e.closest('.stage').getBoundingClientRect().width);assert(ratio>=.4&&ratio<=.52,String(ratio));
   if(entry.work==='happy-prince-v1')await page.screenshot({path:`${out}/${name}-scene.png`,fullPage:true});
-  if(await page.locator('.prince-pilot').count())await page.locator('.prince-phase-nav button').nth(1).click();
-  if(await page.locator('#act').count()){await page.locator('[name=action]').first().check();await page.locator('#act .primary').click();}
+  if(!await page.locator('.turn-handoff').count()){await openDecision(page);await page.locator('[name=action]').first().check();await sendAction(page);}
   if(await page.locator('.turn-handoff').count()){
    assert(await page.locator('.turn-handoff h2').isVisible());assert.equal(await page.locator('.received').count(),0);
    const key=`iyagi-ensemble-solo-v1:${entry.work}:seat0`,revision=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).world.revision,key);

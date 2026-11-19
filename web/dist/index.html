@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/landing-bg-poster.jpg" as="image" media="(aspect-ratio > 3/4)">
   <link rel="preload" href="assets/scene-portrait.png" as="image" media="(max-aspect-ratio: 3/4)">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" type="module"></script>
   <script src="story-app.js" type="module"></script>
@@ -26,7 +27,7 @@
   <link rel="stylesheet" href="work-introduction.css">
   <link rel="stylesheet" href="teacher-dashboard.css">
   <script type="module" src="teacher-panel.js"></script>
-<link rel="stylesheet" href="experience-reading.css"><link rel="stylesheet" href="settings-dialog.css"></head>
+<link rel="stylesheet" href="experience-reading.css"><link rel="stylesheet" href="settings-dialog.css"><link rel="stylesheet" href="ui-components.css"></head>
 <body>
   <a class="skip-link" href="#play-modes">이야기 시작 메뉴로 이동</a>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -91,12 +92,63 @@
 
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">
     <div class="dialog-header"><h2 id="privacy-title">개인정보처리방침</h2><button class="close-button" type="button" data-close aria-label="개인정보처리방침 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div class="dialog-body"><p>정식 개인정보처리방침은 준비 중입니다. 현재 수업 기록의 보관 방식은 아래와 같습니다.</p><h3>교사 수업의 기록</h3><p>별명과 활동 선택을 수업 진행에 사용합니다. 직접 쓴 대사와 감상, 표시한 말, 토의 뒤와 원작을 읽은 뒤의 생각 변화는 학생이 제출할 때 교사 수업 서버에 보관합니다. 원작 근거를 쓰는 새 수업에서는 감상을 제출해야 마칠 수 있습니다. 이전 양식의 수업은 화면에 표시된 방법에 따라 마칠 수 있습니다.</p><p>제출한 내용은 해당 교사와 작성한 학생이 확인합니다. 친구에게 자동 공개하지 않습니다. 수업을 연 날부터 30일간 보관하며, 교사는 수업 종료 뒤 내려받거나 서버 수집 글을 지울 수 있습니다.</p><h3>이 기기에 남는 글</h3><p>작성 중 초안과 혼자 하기 기록은 서버에 자동으로 보내지 않습니다. 내 기록에서 내려받거나 지울 수 있습니다. 이 기기의 기록을 지워도 이미 제출한 교사 수집본은 따로 남습니다.</p></div>
+    <div class="dialog-body">
+      <p class="small-note">초안 · 시행일 [    ]</p>
+      <p>「이야기 속으로」(이하 '서비스')는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 관련 고충을 빠르게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+      <h3>1. 처리하는 개인정보와 목적</h3>
+      <p>회원가입과 로그인이 없습니다. 이름, 연락처, 학교, 학년·반 번호는 받지 않습니다.</p>
+      <p><strong>교사 수업·친구와 함께 하기</strong>: 학생이 입력한 별명, 모둠 번호, 맡은 인물과 고른 선택을 수업 진행에 씁니다.</p>
+      <p><strong>학생이 제출한 글</strong>: 직접 쓴 대사와 감상, 표시한 말, 토의 뒤와 원작을 읽은 뒤의 생각 변화를 학생이 제출할 때만 서버에 보관합니다. 수업을 연 교사가 읽고, 내려받고, 지울 수 있게 하기 위해서입니다.</p>
+      <p><strong>교사 복구 열쇠</strong>: 교사가 정한 경우에만 받으며, 원래 값이 아니라 변환한 값만 보관합니다.</p>
+      <p>별명 칸에는 실명을 쓰지 않도록 안내해 주세요. 글에도 자신이나 친구를 알아볼 수 있는 정보를 쓰지 않도록 안내해 주세요.</p>
+      <h3>2. 보유 기간과 파기</h3>
+      <p>함께 하기 방의 정보는 방을 만든 때부터 24시간 뒤 지웁니다. 교사 수업에서 제출한 글은 수업을 연 날부터 30일간 보관하고 지웁니다. 교사는 그 전에도 수업의 제출 글을 지울 수 있습니다. 기간이 지난 정보는 매일 한 번 데이터베이스에서 삭제합니다.</p>
+      <h3>3. 이 기기에만 남는 정보</h3>
+      <p>혼자 하기 기록, 작성 중인 글, 읽기 설정은 이 브라우저의 저장 공간에만 남고 서버로 자동 전송하지 않습니다. 내 기록에서 내려받거나 지울 수 있습니다. 이 기기의 기록을 지워도 이미 제출한 글은 교사 수업에 따로 남습니다.</p>
+      <h3>4. 제3자 제공</h3>
+      <p>개인정보를 제3자에게 제공하지 않습니다. 법령에 따른 요청이 있는 경우는 예외입니다.</p>
+      <h3>5. 처리 위탁과 국외 이전</h3>
+      <p>서비스 운영을 위해 다음 업체에 처리를 맡깁니다.</p>
+      <p>Vercel Inc.(미국) · 웹 서버 운영 · 처리 지역 싱가포르 · 위 2항의 보유 기간 동안</p>
+      <p>[데이터베이스 업체명(국가)] · 수업 기록 저장 · 처리 지역 [    ] · 위 2항의 보유 기간 동안</p>
+      <p>정보는 서비스를 이용할 때 암호화된 통신으로 전송됩니다.</p>
+      <h3>6. 만 14세 미만 아동</h3>
+      <p>서비스는 초등학교 수업용입니다. 교사 수업에서 학생 글을 수집하기 전에, 학교는 법정대리인 동의 또는 학교의 동의 절차를 거쳐 주세요. 동의하지 않은 학생도 글을 제출하지 않고 체험을 마칠 수 있습니다.</p>
+      <h3>7. 이용자와 법정대리인의 권리</h3>
+      <p>이용자와 법정대리인은 제출한 글의 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다. 담당 교사에게 요청하거나 아래 책임자에게 연락하면 지체 없이 처리합니다.</p>
+      <h3>8. 안전성 확보 조치</h3>
+      <p>통신 구간을 암호화합니다. 제출 글은 수업을 연 교사의 화면에서만 열 수 있도록 접근 열쇠로 제한합니다. 복구 열쇠는 변환한 값만 보관하고, 잘못된 입력이 반복되면 잠시 막습니다.</p>
+      <h3>9. 개인정보 보호책임자</h3>
+      <p>성명 [    ] · 소속 [    ] · 연락처 [    ]</p>
+      <p>개인정보 침해에 대한 상담은 개인정보침해신고센터(국번 없이 118), 개인정보분쟁조정위원회(1833-6972)에도 할 수 있습니다.</p>
+      <h3>10. 방침의 변경</h3>
+      <p>이 방침을 바꾸면 시행 7일 전부터 이 화면에 알립니다.</p>
+    </div>
   </dialog>
 
   <dialog id="terms-dialog" aria-labelledby="terms-title">
     <div class="dialog-header"><h2 id="terms-title">이용약관</h2><button class="close-button" type="button" data-close aria-label="이용약관 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div class="dialog-body"><p>이용약관을 준비하고 있습니다.</p></div>
+    <div class="dialog-body">
+      <p class="small-note">초안 · 시행일 [    ]</p>
+      <h3>1. 목적</h3>
+      <p>이 약관은 「이야기 속으로」(이하 '서비스')를 이용하는 조건과 절차를 정합니다.</p>
+      <h3>2. 서비스 내용</h3>
+      <p>서비스는 초등학교 국어 수업에서 문학 작품의 인물이 되어 선택하고, 원작과 비교하며 읽는 활동을 제공합니다. 별도 가입 없이 무료로 이용할 수 있습니다.</p>
+      <h3>3. 이용자의 의무</h3>
+      <p>이용자는 다른 사람을 괴롭히거나 불쾌하게 하는 글, 다른 사람의 개인정보를 쓰지 않습니다. 수업 코드와 교사 복구 열쇠를 수업과 관계없는 사람에게 알리지 않습니다. 서비스의 정상적인 운영을 방해하지 않습니다.</p>
+      <h3>4. 교사의 역할</h3>
+      <p>수업을 연 교사는 학생에게 별명 사용과 글쓰기 주의점을 안내하고, 제출한 글을 관리합니다. 학생 글을 수집하기 전 학교의 동의 절차를 확인합니다.</p>
+      <h3>5. 저작물과 출처</h3>
+      <p>작품 원문, 그림, 음악, 글꼴의 출처와 이용 조건은 '전체 출처' 화면에 밝힙니다. 체험 장면과 다른 선택의 전개는 수업을 위해 새로 쓴 글이며 원작이 아닙니다. 학생이 쓴 글의 권리는 학생에게 있습니다. 서비스는 그 글을 수업 진행과 교사 열람에만 씁니다.</p>
+      <h3>6. 서비스의 변경과 중단</h3>
+      <p>서버 점검이나 장애로 서비스가 잠시 멈출 수 있습니다. 교사 수업의 제출 글은 보관 기간(수업을 연 날부터 30일)이 지나면 지워지므로, 필요한 글은 미리 내려받아 주세요.</p>
+      <h3>7. 책임의 한계</h3>
+      <p>서비스는 이용자가 쓴 글의 내용에 대해 책임지지 않습니다. 천재지변이나 외부 업체의 장애로 생긴 손해에 대해서도 책임지지 않습니다.</p>
+      <h3>8. 문의</h3>
+      <p>운영자 [    ] · 연락처 [    ]</p>
+      <h3>9. 약관의 변경</h3>
+      <p>약관을 바꾸면 시행 7일 전부터 이 화면에 알립니다.</p>
+    </div>
   </dialog>
 
   <dialog id="sources-dialog" aria-labelledby="sources-title">

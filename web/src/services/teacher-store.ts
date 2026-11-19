@@ -1,17 +1,19 @@
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleReflectionForm } from '../../dist/ensemble-content.js';
 import { newHostKey } from '../../dist/friend-host-key.js';
 import { classCode, parseResult, parseSession, parseWriting, storedSession } from '../contracts/teacher.js';
+import { parseTestMode } from '../contracts/class-teacher.ts';
+import type { TestSeat } from '../contracts/class-teacher.ts';
 import { object, text, workId, workRoles } from '../contracts/common.js';
 import type { WorkId } from '../contracts/common.js';
 import type { ClassroomSnapshot, Command, Pending, Recovery, Session, Writing } from '../contracts/teacher.js';
 
 export const teacherViewLabels = {
-  home: '교사 공간', before: '수업 전', during: '수업 중', after: '수업 후', create: '새 수업 열기', recover: '진행하던 수업 이어받기', prepare: '참가 준비', key: '교사 복구 열쇠', monitor: '모둠 진행·연결 복구', writing: '학생 글', storage: '기록 보관·삭제',
+  home: '교사 공간', before: '수업 전', during: '수업 중', after: '수업 후', create: '새 수업 열기', recover: '진행하던 수업 이어받기', prepare: '참가 준비', key: '교사 복구 열쇠', monitor: '모둠 진행·연결 복구', group: '모둠 상세', writing: '학생 글', storage: '기록 보관·삭제',
 };
 export type TeacherView = keyof typeof teacherViewLabels;
 export const works = Object.entries(ensembleWorks).map(([id, w]) => ({ id: workId(id), title: w.title }));
 export const sessionKey = 'iyagi-ensemble-teacher-v1';
-type State = { session: Session; snapshot: ClassroomSnapshot | null; writing: Writing | null; recovery: Recovery | null; navigation: TeacherView[]; busy: boolean; error: string; navigationRevision: number; returnTo: TeacherView | null };
+type State = { session: Session; snapshot: ClassroomSnapshot | null; test: { seats: TestSeat[] } | null; writing: Writing | null; recovery: Recovery | null; navigation: TeacherView[]; group: number | null; writingGroup: number | null; busy: boolean; error: string; navigationRevision: number; returnTo: string | null };
 class ApiError extends Error { constructor(message: string, readonly status: number) { super(message); } }
 function errorMessage(error: unknown) { return error instanceof Error ? error.message : '다시 연결해 주세요.'; }
 function download(value: unknown, filename: string) {
@@ -23,7 +25,7 @@ export function createTeacherStore() {
   let session: Session = { credentials: null, pending: null }, initialError = '';
   try { const saved = sessionStorage.getItem(sessionKey); if (saved) session = parseSession(JSON.parse(saved)); }
   catch { initialError = '이 탭의 수업 정보를 읽지 못했어요. 수업 코드와 교사 복구 열쇠로 이어받아 주세요.'; }
-  let state: State = { session, snapshot: null, writing: null, recovery: null, navigation: ['home'], busy: false, error: initialError, navigationRevision: 0, returnTo: null };
+  let state: State = { session, snapshot: null, test: null, writing: null, recovery: null, navigation: ['home'], group: null, writingGroup: null, busy: false, error: initialError, navigationRevision: 0, returnTo: null };
   const listeners = new Set<() => void>();
   let active = false, polling = false, mutation = 0, timer: ReturnType<typeof setInterval> | undefined;
   function update(patch: Partial<State>) { state = { ...state, ...patch }; for (const listener of listeners) listener(); }
@@ -32,7 +34,7 @@ export function createTeacherStore() {
     try { sessionStorage.setItem(sessionKey, JSON.stringify(storedSession(session))); }
     catch { update({ error: '교사 복구 열쇠를 적어 두세요. 이 탭에 수업 정보를 보관하지 못했어요.' }); }
   }
-  async function request(path: string, body?: Pending['body'], token = state.session.credentials?.token): Promise<unknown> {
+  async function request(path: string, body?: Pending['body'] | { type: 'test-students'; group: number; requestId: string }, token = state.session.credentials?.token): Promise<unknown> {
     const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 5000);
     try {
       const response = await fetch(path, { method: body ? 'POST' : 'GET', signal: controller.signal, cache: 'no-store', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
@@ -50,9 +52,9 @@ export function createTeacherStore() {
     const startedBefore = mutation;
     polling = true;
     try {
-      const result = parseResult(await request(`/api/classes/${credentials.code}`, undefined, credentials.token));
+      const raw = await request(`/api/classes/${credentials.code}`, undefined, credentials.token), result = parseResult(raw);
       if (state.session.credentials !== credentials || state.busy || mutation !== startedBefore) return;
-      update({ snapshot: result.snapshot });
+      update({ snapshot: result.snapshot, test: parseTestMode(object(object(raw).snapshot).test) });
     } catch (error) { if (active && state.session.credentials === credentials) update({ error: errorMessage(error) }); }
     finally { polling = false; }
   }
@@ -64,14 +66,14 @@ export function createTeacherStore() {
     update({ busy: true, error: '' });
     remember({ ...state.session, pending });
     try {
-      const result = parseResult(await request(pending.path, pending.body));
+      const raw = await request(pending.path, pending.body), result = parseResult(raw);
       let credentials = state.session.credentials;
       if (result.token) {
         if (!result.snapshot || pending.kind !== 'create' && pending.kind !== 'recover') throw new Error('이어받은 수업 정보를 확인해 주세요.');
         credentials = { code: result.snapshot.code, token: result.token, key: pending.body.teacherKey };
       }
       const navigation: TeacherView[] = result.token ? ['home', 'before', 'prepare'] : pending.kind === 'command' && pending.body.type === 'start' ? ['home', 'during', 'monitor'] : pending.kind === 'command' && pending.body.type === 'close' ? ['home', 'after', 'writing'] : state.navigation;
-      update({ snapshot: result.snapshot ?? state.snapshot, recovery: result.recovery, ...(result.deleted ? { writing: { document: { deleted: true, records: [] }, deleted: true, records: [] } } : {}), ...(navigation !== state.navigation ? { navigation, navigationRevision: state.navigationRevision + 1, returnTo: null } : {}) });
+      update({ snapshot: result.snapshot ?? state.snapshot, ...(result.snapshot ? { test: parseTestMode(object(object(raw).snapshot).test) } : {}), recovery: result.recovery, ...(result.token ? { writing: null, group: null } : {}), ...(result.deleted ? { writing: { document: { deleted: true, records: [] }, deleted: true, records: [] } } : {}), ...(navigation !== state.navigation ? { navigation, writingGroup: null, navigationRevision: state.navigationRevision + 1, returnTo: null } : {}) });
       remember({ credentials, pending: null });
     } catch (error) {
       update({ error: errorMessage(error) });
@@ -98,8 +100,16 @@ export function createTeacherStore() {
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     start() { if (active) return; active = true; void poll(); timer = setInterval(() => { void poll(); }, 1500); },
     stop() { active = false; clearInterval(timer); timer = undefined; },
-    navigate(view: TeacherView) { update({ navigation: [...state.navigation, view], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
-    back() { if (state.navigation.length < 2) return; update({ navigation: state.navigation.slice(0, -1), navigationRevision: state.navigationRevision + 1, returnTo: state.navigation.at(-1) ?? null }); },
+    navigate(view: TeacherView, group?: number) {
+      if (state.navigation.at(-1) === view) return;
+      update({ navigation: [...state.navigation, view], ...(view === 'group' ? { group: group ?? null } : {}), ...(view === 'writing' ? { writingGroup: group ?? null } : {}), navigationRevision: state.navigationRevision + 1, returnTo: null });
+    },
+    back() {
+      if (state.navigation.length < 2) return;
+      const current = state.navigation.at(-1);
+      const returnTo = current === 'group' ? `[data-live-group="${state.group}"]` : `[data-teacher-view="${current}"]`;
+      update({ navigation: state.navigation.slice(0, -1), navigationRevision: state.navigationRevision + 1, returnTo });
+    },
     create(episode: WorkId, groups: number) { return send({ kind: 'create', path: '/api/classes', body: { episode, role: workRoles[episode], groups, activityVersion: ensembleVersion, writingVersion: ensembleWritingVersion, reflectionForm: ensembleReflectionForm, teacherKey: newHostKey(), requestId: crypto.randomUUID() } }); },
     async recover(code: string, key: string) { try { await send({ kind: 'recover', path: `/api/classes/${classCode(code)}/teacher`, body: { teacherKey: key, requestId: crypto.randomUUID() } }); } catch (error) { update({ error: errorMessage(error) }); } },
     command(command: Command) {
@@ -107,8 +117,22 @@ export function createTeacherStore() {
       const credentials = state.session.credentials;
       if (credentials) return send({ kind: 'command', path: `/api/classes/${credentials.code}/commands`, body: { ...command, requestId: crypto.randomUUID() } });
     },
+    // Teacher test mode: fills one group's empty seats. Not kept as a pending request, since sending it
+    // again with a new id changes nothing once the group is full.
+    async fillTest(group: number) {
+      const credentials = state.session.credentials;
+      if (!credentials || state.busy || state.session.pending) return;
+      mutation++;
+      update({ busy: true, error: '' });
+      try {
+        const raw = await request(`/api/classes/${credentials.code}/commands`, { type: 'test-students', group, requestId: crypto.randomUUID() }), result = parseResult(raw);
+        if (state.session.credentials === credentials && result.snapshot) update({ snapshot: result.snapshot, test: parseTestMode(object(object(raw).snapshot).test) });
+      } catch (error) { update({ error: errorMessage(error) }); }
+      finally { update({ busy: false }); }
+    },
+    notify(error: string) { update({ error }); },
     retry: () => send(), refresh: poll, writingAction,
-    newClass() { if (state.busy || state.session.pending) return; remember({ credentials: null, pending: null }); update({ snapshot: null, writing: null, recovery: null, navigation: ['home', 'before', 'create'], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
+    newClass() { if (state.busy || state.session.pending) return; remember({ credentials: null, pending: null }); update({ snapshot: null, test: null, writing: null, recovery: null, group: null, writingGroup: null, navigation: ['home', 'before', 'create'], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
   };
 }
 export type TeacherStore = ReturnType<typeof createTeacherStore>;

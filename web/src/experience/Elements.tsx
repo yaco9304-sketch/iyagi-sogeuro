@@ -21,12 +21,12 @@ export function Heading({ scene }: { scene: Scene }) {
   const { view, work, solo, group, closed } = scene;
   return <><div className="stage-head"><div><p className="eyebrow">{work.title} · {solo ? '혼자 하기' : `${group}모둠 ${view.world}쌍`} · 가상 체험</p><h1 id="stage-title" tabIndex={-1}>{view.title}</h1></div><p className="progress">{view.node === 'end' ? '체험 마침' : `${view.scene + 1} / ${work.scenes.length} 사건`} · 나, {view.role}</p></div>{closed ? <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p> : null}</>;
 }
-export function SourceBlocks({ view, page, index, sourceScene, sourceMark, sceneCount, store, prefix = 'inline' }: { view: Current; page: Reading; index: number; sourceScene: number; sourceMark: SourceMark | null; sceneCount: number; store: EnsembleStore; prefix?: string }) {
+export function SourceBlocks({ view, page, index, sourceScene, sourceMark, sceneCount, store, prefix = 'inline', focusAfterMark, afterMark }: { view: Current; page: Reading; index: number; sourceScene: number; sourceMark: SourceMark | null; sceneCount: number; store: EnsembleStore; prefix?: string; focusAfterMark?: string; afterMark?(): void }) {
   const linked = (scene: number) => array(ensembleSourcePages(view.episode, view.edition, scene), linkedPage).some(p => p.index === index);
   const linkedScene = linked(sourceScene) ? sourceScene : Array.from({ length: sceneCount }, (_, i) => i).find(linked);
   return <>{page.text.split(/\n\s*\n/).filter(Boolean).map((text, block) => {
     const mark = { page: index, block }, allowed = !view.reflection && linkedScene !== undefined && Boolean(ensembleEvidence(view.episode, view.edition, linkedScene, mark)), picked = sourceMark?.page === index && sourceMark.block === block;
     const id = `${prefix}-pick-${index}-${block}`;
-    return <Fragment key={block}><p id={`${prefix}-source-${index}-${block}`} className="prose">{text}</p>{allowed && linkedScene !== undefined ? <button id={id} type="button" className="source-pick" data-source-pick={`${index}:${block}`} data-source-scene={linkedScene} aria-pressed={picked} aria-describedby={`${prefix}-source-${index}-${block}`} onClick={() => store.pickSource(linkedScene, mark, '#' + id)}>{picked ? '짚은 말' : '이 말 짚기'}</button> : null}</Fragment>;
+    return <Fragment key={block}><p id={`${prefix}-source-${index}-${block}`} className="prose">{text}</p>{allowed && linkedScene !== undefined ? <button id={id} type="button" className="source-pick" data-source-pick={`${index}:${block}`} data-source-scene={linkedScene} aria-pressed={picked} aria-describedby={`${prefix}-source-${index}-${block}`} onClick={() => { store.pickSource(linkedScene, mark, focusAfterMark ?? '#' + id); afterMark?.(); }}>{picked ? '짚은 말' : '이 말 짚기'}</button> : null}</Fragment>;
   })}</>;
 }

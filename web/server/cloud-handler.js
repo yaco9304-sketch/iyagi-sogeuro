@@ -1,7 +1,7 @@
 import { Readable } from 'node:stream';
 import { requestHandler, writingBodyLimit } from '../server.js';
 import { RoomError } from './room-store.js';
-import { withCloudStore } from './cloud-store.js';
+import { partitionedCloudStore } from './cloud-partitions.js';
 
 async function bufferedRequest(request) {
   const url = new URL(request.url, `https://${request.headers.host}`);
@@ -28,11 +28,18 @@ async function bufferedRequest(request) {
     if (content.length > writingBodyLimit) throw new RoomError(413, '입력한 내용이 너무 길어요.');
   }
   return Object.assign(Readable.from(content.length ? [content] : []), {
-    url: url.pathname + url.search, method: request.method, headers: request.headers,
+    url: url.pathname + url.search, method: request.method, headers: request.headers, content,
   });
 }
 
-export function cloudHandler(transaction = withCloudStore) {
+// What the storage layer needs to find the right partition: method, path and, for a create, its request id.
+function routing(incoming) {
+  let body = null;
+  try { body = incoming.content.length ? JSON.parse(incoming.content.toString('utf8')) : null; } catch {}
+  return { method: incoming.method, pathname: new URL(incoming.url, 'https://app.invalid').pathname, body };
+}
+
+export function cloudHandler(transaction = partitionedCloudStore) {
   return async (request, response) => {
     try {
       const incoming = await bufferedRequest(request);
@@ -51,7 +58,7 @@ export function cloudHandler(transaction = withCloudStore) {
         await requestHandler(store)(incoming, buffered);
         if (result.status >= 500) throw new Error('API failed; cloud transaction rolled back');
         return result;
-      });
+      }, routing(incoming));
       response.writeHead(result.status, result.headers);
       response.end(result.body);
     } catch (error) {

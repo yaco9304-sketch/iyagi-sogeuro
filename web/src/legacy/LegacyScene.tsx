@@ -1,3 +1,5 @@
+import { Button } from '../components/Button.js';
+import { ChapterNav } from '../components/ChapterNav.js';
 import { Action, Illustration, FirstMemory } from './LegacyElements.js';
 import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
@@ -50,7 +52,7 @@ export function LegacyScene({ container, store, utility, notice, dialog, reading
   const attachNotice = useCallback((node: HTMLDivElement | null) => { if (node && notice.parentNode !== node) node.append(notice); }, [notice]);
   useLayoutEffect(() => { container.classList.toggle('conversation-experience', scene.kind === 'conversation'); });
   useLayoutEffect(() => { if (state.focus.revision) (state.focus.selector === '#conversation-current' ? container.querySelector<HTMLElement>('.conversation-mine') ?? document.querySelector<HTMLElement>(state.focus.selector) : document.querySelector<HTMLElement>(state.focus.selector))?.focus({ preventScroll: true }); }, [state.focus]);
-  return <><nav className="chapter-nav" data-react-legacy-nav aria-label="이야기 이동"><a href="#solo">← 책장으로</a><span className="reader-nav-title">{state.workTitle} · 인물 체험</span><button type="button" className="story-button quiet" data-action="read-synopsis" onClick={onSynopsis}>줄거리 읽기</button><span className="book-utilities" ref={attachUtility} /></nav><div className="book-status-slot" ref={attachNotice} /><div className="book-spread book-plain"><div className="book-copy"><SceneBody state={state} store={store} onPerspective={onPerspective} /></div></div><Dialog state={state} store={store} dialog={dialog} /><ReadingDialogs state={state} store={store} shells={readingDialogs} /></>;
+  return <><ChapterNav to="shelf" href="#solo" title={`${state.workTitle} · 인물 체험`} navAttributes={{ 'data-react-legacy-nav': '' }} actionsRef={attachUtility}><Button variant="quiet" data-action="read-synopsis" onClick={onSynopsis}>줄거리 읽기</Button></ChapterNav><div className="book-status-slot" ref={attachNotice} /><div className="book-spread book-plain"><div className="book-copy"><SceneBody state={state} store={store} onPerspective={onPerspective} /></div></div><Dialog state={state} store={store} dialog={dialog} /><ReadingDialogs state={state} store={store} shells={readingDialogs} /></>;
 }
 
 export function SceneBody({state,store,onPerspective}:{state:LegacySceneState;store:LegacySceneStore;onPerspective(work:string,role:string,button:HTMLButtonElement):void}) {

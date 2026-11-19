@@ -1,9 +1,10 @@
+import { openDecision } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
-import {ensembleWorks} from '../dist/ensemble-content.js';
+import {ensembleVersion,ensembleWorks} from '../dist/ensemble-content.js';
 import {ensembleArt} from '../dist/ensemble-art.js';
 import {createEnsembleWorld,ensembleNode,ensembleStep,ensembleWorldView} from '../dist/ensemble-engine.js';
 const out=process.env.IYAGI_QA_OUTPUT;assert(out);await mkdir(out,{recursive:true});
@@ -18,8 +19,8 @@ const cases=[
  ...['allow','listen','question'].map(a=>['everlasting-shirt-v1',['ask','private','private',a],0]),['everlasting-shirt-v1',['ask','private','private','allow','wait'],1],
  ['emperor-clothes-v1',['look','truth'],1],['emperor-clothes-v1',['look','praise','question'],0],['emperor-clothes-v1',['look','truth','delay'],0],['emperor-clothes-v1',['look','praise','inspect','praise','tell','pause'],1]
 ];
-async function enter(p,id,actions,seat){
- let w=createEnsembleWorld(id,seat===0?['me','partner']:['partner','me'],'ensemble-v2');for(const a of actions)w=ensembleStep(w,ensembleNode(w).actor,a);
+async function enter(p,id,actions,seat,edition='ensemble-v2'){
+ let w=createEnsembleWorld(id,seat===0?['me','partner']:['partner','me'],edition);for(const a of actions)w=ensembleStep(w,ensembleNode(w).actor,a);
  await p.goto(base);await p.evaluate(({id,w,seat})=>{localStorage.clear();localStorage.setItem(`iyagi-ensemble-solo-v1:${id}:seat${seat}`,JSON.stringify({id:`art-${id}`,world:w}));},{id,w,seat});
  await p.goto(`${base}/ensemble.html?solo=${id}&seat=${seat}`);
  await p.locator('[data-first-reading=next],[data-first-reading=start],#stage-title').first().waitFor();
@@ -44,7 +45,7 @@ try{
   await p.reload();await p.locator('[data-scene-image]').waitFor();assert.equal(await p.locator('[data-scene-image]').getAttribute('src'),art.small||art.src);await p.locator('[data-scene-image]').evaluate(e=>e.decode());report.cases.push({id,node:w.node,seat,src:art.src,selectionDoesNotPreview:true,zoom:true,reload:true});await c.close();
  }
  for(const id of Object.keys(ensembleWorks)){
-  const c=await browser.newContext({viewport:{width:1024,height:768}}),p=await c.newPage(),seat=id==='everlasting-shirt-v1'?1:0;await enter(p,id,[],seat);
+  const c=await browser.newContext({viewport:{width:1024,height:768}}),p=await c.newPage(),seat=id==='everlasting-shirt-v1'?1:0;await enter(p,id,[],seat,ensembleVersion);await openDecision(p);
   await p.locator('[data-scene-image]').evaluate(e=>e.decode());const art=await p.locator('[data-do=scene]').boundingBox();assert(art.width>=240,`${id}: image too small`);
   const submit=await p.locator('#act .primary').boundingBox();assert(submit.y+submit.height<=769,`${id}: initial decision below tablet viewport ${submit.y+submit.height}`);
   await p.screenshot({path:`${out}/${id}-initial-landscape.png`});await c.close();

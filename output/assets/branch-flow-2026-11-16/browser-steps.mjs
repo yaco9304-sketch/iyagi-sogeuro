@@ -10,7 +10,7 @@ export async function collect(page, id) {
   if (record.status !== 'submitted') throw Error('This item is not awaiting a result; no duplicate download.');
   await page.waitForFunction(() => !/\b\d{1,3}%/.test(document.body.innerText), undefined, { timeout: 45000 });
   const text = await page.evaluate(() => document.body.innerText);
-  if (/생성 실패|문제가 발생|너무 많은 요청|할당량|사용량 제한|사람인지 확인/.test(text)) throw Error('Flow reported a limit or failure; inspect the page before continuing.');
+  if (/생성 실패|문제가 발생|너무 많은 요청|할당량|사용량 (?:제한|한도)|사람인지 확인/.test(text)) throw Error('Flow reported a limit or failure; inspect the page before continuing.');
   const first = await page.evaluate(() => { const image = document.querySelector('flow-image-tile img'); return image ? new URL(image.src).pathname : null; });
   if (!first || first === record.previous_first_tile_asset) throw Error('A new result is not visible; inspect the page instead of downloading an earlier result.');
   await page.hover(tileImage, { label: '생성한 장면 원본 회수' });
@@ -37,7 +37,7 @@ export async function submit(page, id, { reuse = false, existing = false } = {})
     await page.hover(tileImage, { label: '같은 장면의 다음 반응 준비' });
     await page.click("css=flow-image-tile button[aria-label='프롬프트 재사용'] >> nth=0", { label: '기존 참조와 설정 재사용' });
   } else {
-    if (await page.evaluate(() => Boolean(document.querySelector('img.chip-image')))) await page.click("button[aria-label='프롬프트 지우기']", { label: '이전 첨부 참조 초기화' });
+    if (await page.evaluate(() => Boolean(document.querySelector('flow-base-prompt-box img.chip-image')))) await page.click("button[aria-label='프롬프트 지우기']", { label: '이전 첨부 참조 초기화' });
     await page.click("button[aria-label='프롬프트 상자에 소재 추가']", { label: '다음 작품 장면 참조' });
     if (!existing) {
     const pending = page.waitForFileChooser({ timeout: 10000 });
@@ -49,7 +49,8 @@ export async function submit(page, id, { reuse = false, existing = false } = {})
     await page.waitForFunction(name => [...document.querySelectorAll('[role=option]')].some(e => e.textContent.includes(name) && e.querySelector('img')?.naturalWidth > 0), name, { timeout: 20000 });
     await page.click(`loc=role:option[name*="${name}"]`, { label: '업로드 파일을 명시적으로 선택' });
   }
-  const attached = await page.evaluate(() => [...document.querySelectorAll('img.chip-image')].map(i => ({ path: new URL(i.src).pathname, width: i.naturalWidth })));
+  await page.waitForFunction(() => document.querySelectorAll('flow-base-prompt-box img.chip-image').length === 1 && document.querySelector('flow-base-prompt-box img.chip-image').naturalWidth > 0, undefined, { timeout: 10000 });
+  const attached = await page.evaluate(() => [...document.querySelectorAll('flow-base-prompt-box img.chip-image')].map(i => ({ path: new URL(i.src).pathname, width: i.naturalWidth })));
   if (attached.length !== 1) throw Error('Expected exactly one reference attachment; submission stopped.');
   item.actual_reference_ui_asset = attached[0].path;
   item.reference_confirmation = reuse ? 'Reused the previous generation prompt and its single reference' : 'Explicitly selected the intended filename in the picker; exactly one attached chip';

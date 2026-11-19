@@ -2,11 +2,17 @@ import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleEvidence } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
 import { ensembleVersion, ensembleWork, isEnsemble, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, validEnsembleWorld, validReflectionParts } from '../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, ensembleObservedEvent, validEnsembleWorld, validReflectionParts } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 import { choiceLenses } from '../dist/reading-support.js';
 const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',status=409)=>{if(!ok)throw new RoomError(status,text);};
-export const ensembleDigest=(episode, edition=ensembleVersion)=>ensembleWork(episode,edition)?createHash('sha256').update(JSON.stringify({version:edition,work:ensembleWork(episode,edition),readings:ensembleReadings(episode,edition)})).digest('hex'):null;
+// Edition data is fixed for the life of the process; every load and sweep checks it, so hash it once.
+const digests=new Map();
+export const ensembleDigest=(episode, edition=ensembleVersion)=>{
+ const key=`${edition}\u0000${episode}`;
+ if(!digests.has(key))digests.set(key,ensembleWork(episode,edition)?createHash('sha256').update(JSON.stringify({version:edition,work:ensembleWork(episode,edition),readings:ensembleReadings(episode,edition)})).digest('hex'):null);
+ return digests.get(key);
+};
 export function startEnsemble(room){
  need(room.roster.length===4,'역할 분담 활동은 네 명이 준비하면 시작해요.');
  room.worlds=[createEnsembleWorld(room.episode,room.roster.slice(0,2).map(p=>p.id),room.activityVersion),createEnsembleWorld(room.episode,room.roster.slice(2,4).map(p=>p.id),room.activityVersion)];
@@ -24,9 +30,10 @@ export function ensemblePublic(room, player){
  const world=room.worlds?.find(w=>w.members.includes(player.id));
  if(!world)return null;
  const view=ensembleWorldView(world,player.id), partner=world.members.find(id=>id!==player.id);
+ const work=ensembleWork(room.episode,room.activityVersion);
  const allRead=room.worlds.every(w=>w.members.every(id=>w.readers.includes(id)));
- return {...view,...(room.reflectionForm?{form:room.reflectionForm}:{}),world:room.worlds.indexOf(world)+1,partner,scenes:ensembleSceneMap(room.episode,room.activityVersion),question:ensembleWork(room.episode,room.activityVersion).question,
-  comparisons:allRead?room.worlds.map((w,i)=>({pair:i+1,outcome:w.facts.outcome||'체험을 마쳤어요.',events:w.events.filter(e=>!e.private).map(({speech,...e})=>e)})):null};
+ return {...view,...(room.reflectionForm?{form:room.reflectionForm}:{}),world:room.worlds.indexOf(world)+1,partner,scenes:ensembleSceneMap(room.episode,room.activityVersion),question:work.question,
+  comparisons:allRead?room.worlds.map((w,i)=>({pair:i+1,outcome:w.facts.outcome||'체험을 마쳤어요.',events:w.events.filter(e=>!e.private).map(({speech,...e})=>ensembleObservedEvent(work,e))})):null};
 }
 export function ensembleCommand(room,player,input){
  need(room.phase==='playing'&&!room.paused,room.paused?'선생님이 잠시 멈췄어요.':'활동을 시작한 뒤 해 주세요.');

@@ -20,7 +20,8 @@ export type ClassCommand = {
     | "start-three"
     | "exclude"
     | "readmit"
-    | "reading-advance";
+    | "reading-advance"
+    | "test-students";
   group?: number;
   player?: string;
   players?: string[];
@@ -56,6 +57,7 @@ const commands = [
   "exclude",
   "readmit",
   "reading-advance",
+  "test-students",
 ];
 const id = (v: unknown) => typeof v === "string" && /^[\da-f-]{36}$/i.test(v);
 function isCreate(v: unknown): v is CreateBody {
@@ -149,6 +151,7 @@ export function parseClassSnapshot(value: unknown) {
     retentionUntil:
       typeof s.retentionUntil === "number" ? s.retentionUntil : null,
     writingDeleted: s.writingDeleted === true,
+    test: parseTestMode(s.test),
     groups: array(s.groups, (v) => {
       const g = object(v),
         p = g.participation == null ? null : object(g.participation),
@@ -172,9 +175,11 @@ export function parseClassSnapshot(value: unknown) {
             connected: logical(r.connected),
             ready: logical(r.ready),
             facilitator: r.facilitator === true,
+            test: r.test === true,
           };
         }),
         waiting: array(g.waiting ?? [], text),
+        writingSubmitted: typeof g.writingSubmitted === "number" ? g.writingSubmitted : null,
         counts: Object.fromEntries(
           [
             "first",
@@ -208,6 +213,38 @@ export function parseClassSnapshot(value: unknown) {
   };
 }
 export type ClassSnapshot = ReturnType<typeof parseClassSnapshot>;
+// Teacher test mode. The server sends `test` only while IYAGI_TEACHER_TEST is on; without it the
+// teacher screens show no test control. Each seat carries what a student tab needs to open that seat.
+export type TestSeat = {
+  group: number;
+  player: string;
+  nickname: string;
+  room: string;
+  token: string;
+  protocol: number;
+};
+export function parseTestMode(value: unknown): { seats: TestSeat[] } | null {
+  if (value == null) return null;
+  const t = object(value);
+  if (t.enabled !== true) return null;
+  return {
+    seats: array(t.seats, (v) => {
+      const s = object(v),
+        room = text(s.room),
+        token = text(s.token);
+      if (!/^\d{6}$/.test(room) || !/^[a-f0-9]{64}$/.test(token))
+        throw Error("테스트 학생 자리를 확인해 주세요.");
+      return {
+        group: numeric(s.group),
+        player: text(s.player),
+        nickname: text(s.nickname),
+        room,
+        token,
+        protocol: numeric(s.protocol),
+      };
+    }),
+  };
+}
 export function parseClassResult(value: unknown) {
   const v = object(value);
   return {

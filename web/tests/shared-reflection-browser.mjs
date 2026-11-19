@@ -153,11 +153,17 @@ try {
         assert.match(await page.locator('[data-finish-writing-status]').innerText(), /①.*②/);
         await page.locator('[data-character=evidence-mark]').click();
         await page.locator('[data-class-source-mark]').first().click();
-        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => document.activeElement.id === 'evidence-meaning');
+        assert(await page.locator('#class-source-evidence').textContent());
         const meaning = `인물의 처지를 짚은 작품 속 말 ${index + 1}`;
         const interpretation = `다른 인물의 처지와 견준 내 생각 ${index + 1}`;
         await page.locator('#evidence-meaning').fill(meaning);
         await page.locator('#character-reflection').fill(interpretation);
+        await page.getByRole('button', { name: '짚은 말 바꾸기', exact: true }).click();
+        const marks = page.locator('[data-class-source-mark]');
+        await marks.nth(Math.min(1, await marks.count() - 1)).click();
+        assert.equal(await page.locator('#evidence-meaning').inputValue(), meaning);
+        assert.equal(await page.locator('#character-reflection').inputValue(), interpretation);
         await finish.click();
         await page.getByText('활동을 마쳤어요.', { exact: true }).waitFor();
         written.push({ meaning, interpretation });

@@ -1,3 +1,4 @@
+import { openDecision } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium, webkit } from 'playwright-core';
@@ -71,6 +72,7 @@ async function openStudent(browser, student, reducedMotion) {
 }
 
 async function choose(page, action) {
+  await openDecision(page);
   await page.locator(`#act [name=action][value="${action}"]`).check();
   await page.locator('#act button[type=submit]').click();
   const lens = page.locator('#act [data-lens=character]');
@@ -99,7 +101,7 @@ async function assertFits(page) {
 
 async function soloDeliveryStaysText(browser) {
   const page = await browser.newPage();
-  let world = createEnsembleWorld('happy-prince-v1', ['me', 'partner']);
+  let world = createEnsembleWorld('happy-prince-v1', ['me', 'partner'], 'ensemble-v3');
   while (world.node !== 'eye-answer') {
     world = ensembleStep(world, ensembleNode(world).actor, ensembleChoices(world)[0].id);
   }
@@ -134,7 +136,8 @@ try {
       await choose(p, 'ask');
       await p.locator('[data-do=reading]').click();
       await choose(s, 'ask');
-      await p.waitForFunction(async () => (await import('./room-client.js')).roomClient.snapshot.current.revision === 2);
+      await p.evaluate(async () => { window.qaRoom = (await import('./room-client.js')).roomClient; });
+      await p.waitForFunction(() => window.qaRoom.snapshot?.current?.revision === 2);
       assert.equal(await p.locator(openFilm).count(), 0);
       await p.keyboard.press('Escape');
       await p.locator(openFilm).waitFor();
@@ -163,7 +166,7 @@ try {
       await p.locator(openFilm).waitFor({ state: 'hidden' });
       assert.equal(current(prince).revision, 2);
       await p.reload();
-      await p.locator('#act').waitFor();
+      await openDecision(p);
       assert.equal(await p.locator(openFilm).count(), 0);
 
       await p.emulateMedia({ reducedMotion: 'no-preference' });

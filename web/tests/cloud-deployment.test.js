@@ -9,20 +9,28 @@ import { encodeCloudStore, decodeCloudStore, withCloudStore } from '../server/cl
 import { seedLegacyRoom } from './legacy-room.js';
 import { dialogueDefinitions } from '../dist/dialogue-activity.js';
 import { writingVersion } from '../server/class-writing-store.js';
+import { ensembleWritingVersion } from '../dist/ensemble-content.js';
 
-function persistedTransactions() {
+// JSONB emits object keys in increasing UTF-8 byte length and then byte order.
+function jsonbRoundTrip(value) {
+  if (Array.isArray(value)) return value.map(jsonbRoundTrip);
+  if (!value || typeof value !== 'object') return value;
+  const entries = Object.entries(value).sort(([left], [right]) => Buffer.byteLength(left) - Buffer.byteLength(right) || Buffer.compare(Buffer.from(left), Buffer.from(right)));
+  return Object.fromEntries(entries.map(([key, item]) => [key, jsonbRoundTrip(item)]));
+}
+function persistedTransactions(serialize = structuredClone) {
   let payload = null;
   return { transaction: async operation => {
     const store = decodeCloudStore(structuredClone(payload));
     store.sweep();
     const result = await operation(store);
-    payload = structuredClone(encodeCloudStore(store));
+    payload = serialize(encodeCloudStore(store));
     return result;
   }, saved: () => structuredClone(payload) };
 }
 
-async function httpFixture(t) {
-  const persistence = persistedTransactions();
+async function httpFixture(t, serialize) {
+  const persistence = persistedTransactions(serialize);
   const server = http.createServer(cloudHandler(persistence.transaction));
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   t.after(async () => { server.closeAllConnections(); await new Promise(done => server.close(done)); });
@@ -87,6 +95,45 @@ test('cloud requests share classroom state, readiness, submitted writing and del
   assert.equal(deleted.status, 200);
   assert.equal((await f.call(`/api/classes/${code}/writing`, undefined, teacher.token)).body.records.length, 0);
 });
+
+for (const activityVersion of ['ensemble-v3', 'ensemble-v4']) {
+  test(`cloud resumes a playing ${activityVersion} class and validates its persisted event through JSONB key ordering`, async t => {
+    const f = await httpFixture(t, jsonbRoundTrip), protocol = 9;
+    const created = await f.call('/api/classes', { episode: 'palace-draft-v4', role: 'rabbit', groups: 1, activityVersion, writingVersion: ensembleWritingVersion, requestId: randomUUID() });
+    assert.equal(created.status, 201);
+    const { token, snapshot: { code } } = created.body;
+    const students = [];
+    for (let i = 0; i < 4; i++) {
+      const joined = await f.call(`/api/classes/${code}/join`, { group: 1, nickname: `학생${i}`, protocol, requestId: randomUUID() });
+      assert.equal(joined.status, 200);
+      students.push(joined.body);
+    }
+    const room = students[0].snapshot.code;
+    const current = async actor => {
+      const view = await f.call(`/api/rooms/${room}?protocol=${protocol}`, undefined, students[actor].token);
+      assert.equal(view.status, 200, JSON.stringify(view.body));
+      return view.body.snapshot;
+    };
+    const send = async (actor, type, extra) => {
+      const { version, activityVersion, instanceId, contentDigest, round, beat, configEpoch } = await current(actor);
+      const result = await f.call(`/api/rooms/${room}/commands`, { protocol, type, requestId: randomUUID(), version, activityVersion, instanceId, contentDigest, round, beat, configEpoch, ...extra }, students[actor].token);
+      assert.equal(result.status, 200, JSON.stringify(result.body));
+      return result.body.snapshot;
+    };
+    for (let actor = 0; actor < 4; actor++) await send(actor, 'ready', { ready: true });
+    assert.equal((await f.call(`/api/classes/${code}/commands`, { type: 'start', requestId: randomUUID() }, token)).status, 200);
+    const actor = (await current(0)).current.actor;
+    const scene = (await current(actor)).current;
+    const changed = await send(actor, 'ensemble-action', { action: scene.choices[0].id, ensembleRevision: scene.revision });
+    const teacher = await f.call(`/api/classes/${code}`, undefined, token);
+    assert.equal(teacher.status, 200, JSON.stringify(teacher.body));
+    assert.equal((await current(actor)).current.revision, changed.current.revision);
+    assert.equal(teacher.body.snapshot.groups[0].ensemble.pairs.length, 2);
+    const corrupt = f.saved();
+    corrupt.saved.rooms[room].worlds[0].events[0].label = '변조된 기록';
+    assert.throws(() => decodeCloudStore(corrupt), /역할 분담 기록을 읽지 못했어요/);
+  });
+}
 
 test('cloud restoration retains connection timestamps and recovery limits; local restoration still pauses running rooms', () => {
   const store = new RoomStore(), created = seedLegacyRoom(store, { protocol: 3, nickname: '진행자', requestId: randomUUID() });

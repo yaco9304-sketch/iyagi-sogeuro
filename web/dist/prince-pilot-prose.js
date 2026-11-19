@@ -1,3 +1,4 @@
+import { supportsEnsembleEvidence } from './ensemble-content.js';
 import { actionWorks } from './ensemble-content-v3.js';
 
 export const princeProseEdition = 'prince-prose-v1';
@@ -22,7 +23,7 @@ export const princeProse = {
 };
 
 export function princeProseText(view, proseEdition) {
- if (proseEdition !== princeProseEdition || view.episode !== 'happy-prince-v1' || view.edition !== 'ensemble-v3' || !view.myTurn) return view.text;
+ if (proseEdition !== princeProseEdition || view.episode !== 'happy-prince-v1' || !supportsEnsembleEvidence(view.edition) || !view.myTurn) return view.text;
  const base = actionWorks['happy-prince-v1'].nodes[view.node];
  return base && view.text === base.text ? princeProse[view.node] ?? view.text : view.text;
 }

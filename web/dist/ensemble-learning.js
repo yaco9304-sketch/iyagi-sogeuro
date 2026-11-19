@@ -1,9 +1,9 @@
-import { ensembleWork } from './ensemble-content.js';
+import { ensembleWork, supportsEnsembleEvidence } from './ensemble-content.js';
 import { ensembleReadings } from './ensemble-readings.js';
 import { ensembleLiteraryLinks } from './ensemble-literary-data.js';
 
 export function ensembleSourcePages(episode, edition, scene) {
- if(edition!=='ensemble-v3')return [];
+ if(!supportsEnsembleEvidence(edition))return [];
  const link=ensembleLiteraryLinks[episode]?.[scene];
  if(!link)return [];
  const pages=ensembleReadings(episode,edition);
@@ -23,19 +23,24 @@ export function ensembleEvidence(episode, edition, scene, mark) {
 }
 
 export function ensembleLearning(view) {
- if(view?.edition!=='ensemble-v3')return null;
+ if(!supportsEnsembleEvidence(view?.edition))return null;
  const work=ensembleWork(view.episode,view.edition);
  const events=(view.events||[]).filter(event=>!event.private && work.nodes[event.node]?.kind!=='bridge');
+ const isNew=view.edition==='ensemble-v4';
+ const actionQuestion=event=>event && work.nodes[event.node]?.readingQuestions?.[event.action];
+ const latestOwn=events.findLast(event=>event.actor===view.seat);
  let own,reply;
  for(let index=events.length-1;index>=0;index--){
-  if(events[index].actor!==view.seat)continue;
+  if(events[index].actor!==view.seat || (isNew && events[index].scene!==latestOwn?.scene))continue;
   const answer=events.slice(index+1).find(event=>event.actor!==view.seat && event.scene===events[index].scene);
-  if(answer){own=events[index];reply=answer;break;}
+  if(answer || (isNew && actionQuestion(events[index]))){
+   own=events[index];reply=answer;break;
+  }
  }
- own ||= events.findLast(event=>event.actor===view.seat);
+ own ||= latestOwn;
  const received=!own ? events.findLast(event=>event.actor!==view.seat) : null;
  const scene=own?.scene??received?.scene??view.scene;
  const link=ensembleLiteraryLinks[view.episode]?.[scene];
  return {scene,own:own||null,reply:reply||null,received:received||null,
-  question:link?.question||work.question,pages:ensembleSourcePages(view.episode,view.edition,scene)};
+  question:actionQuestion(own)||actionQuestion(reply)||actionQuestion(received)||link?.question||work.question,pages:ensembleSourcePages(view.episode,view.edition,scene)};
 }

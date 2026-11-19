@@ -1,13 +1,20 @@
 import { array, logical, numeric, object, text, workId } from './common.ts';
 import type { WorkId } from './common.js';
+import { ensembleEditions, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import { validEnsembleWorld } from '../../dist/ensemble-engine.js';
 import { validFirstReading } from '../../dist/first-reading.js';
 import { validConnectedReading, connectedEntry } from '../../dist/connected-entry.js';
 
 export type Seat = 0 | 1;
 export function seat(value: unknown): Seat { if (value !== 0 && value !== 1) throw new Error('내 인물의 자리를 확인해 주세요.'); return value; }
-export function edition(value: unknown): 'ensemble-v1' | 'ensemble-v2' | 'ensemble-v3' { if (value !== 'ensemble-v1' && value !== 'ensemble-v2' && value !== 'ensemble-v3') throw new Error('이야기 판본을 확인해 주세요.'); return value; }
-export type Edition = ReturnType<typeof edition>;
+export type Edition = keyof typeof ensembleEditions;
+function isEdition(value: unknown): value is Edition {
+  return typeof value === 'string' && Object.hasOwn(ensembleEditions, value);
+}
+export function edition(value: unknown): Edition {
+  if (!isEdition(value)) throw new Error('이야기 판본을 확인해 주세요.');
+  return value;
+}
 export function mark(value: unknown) { const m = object(value); return { page: numeric(m.page), block: numeric(m.block) }; }
 export type SourceMark = ReturnType<typeof mark>;
 export type LensKind = 'character' | 'self' | 'both';
@@ -48,7 +55,7 @@ export function solo(value: unknown) {
   if (!validEnsembleWorld(s.world)) throw new Error('이전 체험 기록의 판본을 확인해 주세요.');
   const w = world(s.world), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
   if (entry) { const [id, role] = entry.key.split('/'), context = connectedEntry(id, role); if (id !== w.episode || context?.seat !== w.members.indexOf('me')) throw new Error('처음 읽은 대목과 내 인물을 확인해 주세요.'); }
-  if (s.proseEdition !== undefined && (s.proseEdition !== 'prince-prose-v1' || w.episode !== 'happy-prince-v1' || w.edition !== 'ensemble-v3')) throw new Error('이야기 원고 판본을 확인해 주세요.');
+  if (s.proseEdition !== undefined && (s.proseEdition !== 'prince-prose-v1' || w.episode !== 'happy-prince-v1' || !supportsEnsembleEvidence(w.edition))) throw new Error('이야기 원고 판본을 확인해 주세요.');
   return { ...s, ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), ...(typeof s.previousId === 'string' ? { previousId: s.previousId } : {}), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
 }
 export type Solo = ReturnType<typeof solo>;
@@ -59,7 +66,7 @@ export function current(value: unknown) {
 export type Current = ReturnType<typeof current>;
 export function roomSnapshot(value: unknown) {
   const s = object(value);
-  if (!['ensemble-v1', 'ensemble-v2', 'ensemble-v3'].includes(String(s.activityVersion))) return { kind: 'other' } satisfies { kind: 'other' };
+  if (!isEdition(s.activityVersion)) return { kind: 'other' } satisfies { kind: 'other' };
   return { kind: 'ensemble', episode: workId(s.episode), edition: edition(s.activityVersion), code: text(s.code), group: numeric(s.group), round: text(s.round), me: text(s.me), phase: text(s.phase), paused: logical(s.paused), contentChanged: s.contentChanged === true, players: array(s.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: logical(p.ready), connected: p.connected !== false }; }), current: s.current == null ? null : current(s.current) } satisfies { kind: 'ensemble'; episode: WorkId; edition: Edition; code: string; group: number; round: string; me: string; phase: string; paused: boolean; contentChanged: boolean; players: { id: string; nickname: string; ready: boolean; connected: boolean }[]; current: Current | null };
 }
 export type RoomSnapshot = Extract<ReturnType<typeof roomSnapshot>, { kind: 'ensemble' }>;

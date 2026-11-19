@@ -28,15 +28,37 @@ async function pageFor(saved) {
 try {
   // The first module request can still be in flight when the native dialog closes.
   const lazy = fixture(), page = await pageFor({ code: lazy.code, token: lazy.token, key: lazy.key });
-  let release; const gate = new Promise(resolve => { release = resolve; }); let gets = 0, chunks = 0;
-  page.on('request', request => { if (request.url().includes('/react/teacher-workspace.js')) chunks++; if (request.method() === 'GET' && /\/api\/classes\/\d{6}$/.test(request.url())) gets++; });
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  let gets = 0, chunks = 0;
+  const isWorkspace = url => new URL(url).pathname === '/react/teacher-workspace.js';
+  const isClassPoll = request => request.method() === 'GET' && new URL(request.url()).pathname === `/api/classes/${lazy.code}`;
+  page.on('request', request => { if (isWorkspace(request.url())) chunks++; if (isClassPoll(request)) gets++; });
   await page.route('**/react/teacher-workspace.js', async route => { await gate; await route.continue(); });
-  await page.goto(base + '/'); assert.equal(chunks, 0, 'landing does not fetch the teacher React bundle');
-  await page.getByRole('button', { name: '메뉴 모음', exact: true }).click();
-  await page.locator('#teacher-dialog .teacher-return').click(); release();
-  await page.waitForTimeout(1800); assert.equal(gets, 0, 'closing during import must not start the class poll');
-  await page.getByRole('button', { name: '메뉴 모음', exact: true }).click(); await openTeacherTask(page, 'prepare');
-  await page.locator('.code').waitFor(); assert.equal(await page.locator('.code').innerText(), lazy.code);
+  await page.goto(base + '/');
+  assert.equal(chunks, 0, 'landing does not fetch the teacher React bundle');
+  const entry = page.getByRole('button', { name: '메뉴 모음', exact: true });
+  const importPending = page.waitForRequest(request => isWorkspace(request.url()));
+  await entry.click();
+  await importPending;
+  const panel = page.locator('#teacher-dialog');
+  await panel.getByText('메뉴를 불러오고 있어요.', { exact: true }).waitFor();
+  await panel.getByRole('button', { name: '메뉴 모음 닫기' }).click();
+  await panel.waitFor({ state: 'hidden' });
+  assert(await entry.evaluate(button => document.activeElement === button));
+  const loaded = page.waitForResponse(response => isWorkspace(response.url()));
+  release();
+  await (await loaded).finished();
+  // Stay closed for at least one polling interval after the module arrived.
+  await page.waitForTimeout(1800);
+  assert.equal(gets, 0, 'closing during import must not start the class poll');
+  const firstPoll = page.waitForResponse(response => isClassPoll(response.request()));
+  await entry.click();
+  await page.getByRole('button', { name: /수업 관리/ }).waitFor();
+  assert.equal((await firstPoll).status(), 200);
+  await openTeacherTask(page, 'prepare');
+  await page.locator('.code').waitFor();
+  assert.equal(await page.locator('.code').innerText(), lazy.code);
   assert.equal(chunks, 1); checks.push({ lazyTeacherBundle: true, closeDuringImport: true, reopenLegacySession: true }); await page.context().close();
 
   const recovery = fixture(), recovered = await pageFor(); let loseRecovery = true; const bodies = [];

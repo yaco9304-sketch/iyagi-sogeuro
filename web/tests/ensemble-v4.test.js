@@ -1,0 +1,214 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { ensembleVersion, ensembleWorks } from '../dist/ensemble-content.js';
+import {
+  createEnsembleWorld, ensembleChoices, ensembleNode, ensemblePartnerChoice,
+  ensembleStep, ensembleWorldView, validEnsembleWorld
+} from '../dist/ensemble-engine.js';
+import { ensembleEvidence, ensembleLearning } from '../dist/ensemble-learning.js';
+import { ensembleReadings } from '../dist/ensemble-readings.js';
+import { ensembleArt } from '../dist/ensemble-art.js';
+import { ensembleArtCatalog } from '../dist/ensemble-art-catalog.js';
+import { ensembleDigest } from '../server/ensemble-flow.js';
+import { solo as parseSolo } from '../src/contracts/ensemble.ts';
+import { createEnsembleStore } from '../src/services/ensemble-store.ts';
+import { ensembleStateKey } from './ensemble-state-key.js';
+
+const works = Object.keys(ensembleWorks);
+const prince = 'happy-prince-v1';
+const advance = (world, action, speech) => ensembleStep(world, ensembleNode(world).actor, action, speech);
+const play = (work, actions, edition = ensembleVersion) =>
+  actions.reduce((world, action) => advance(world, action), createEnsembleWorld(work, ['me', 'partner'], edition));
+
+test('published v3 manuscript digests and evidence page numbers remain stable for all five works', () => {
+  const expected = JSON.parse(readFileSync(new URL('./fixtures/ensemble-v3-digests.json', import.meta.url)));
+  for (const episode of works) {
+    assert.equal(ensembleDigest(episode, 'ensemble-v3'), expected[episode]);
+    assert.notEqual(ensembleDigest(episode, ensembleVersion), expected[episode]);
+    assert.deepEqual(ensembleReadings(episode), ensembleReadings(episode, 'ensemble-v3'));
+  }
+});
+
+test('early withdrawal leaves the swallow a real choice and the ruby untouched', () => {
+  const initial = createEnsembleWorld(prince, ['me', 'partner']);
+  const after = advance(initial, 'withdraw', '언제 출발하니?');
+  const swallow = ensembleWorldView(after, 'partner');
+  const princeView = ensembleWorldView(after, 'me');
+  assert.equal(after.node, 'ruby-no-request');
+  assert.equal(swallow.myTurn, true);
+  assert.match(swallow.text, /친구들은 먼저 이집트로/);
+  assert.doesNotMatch(swallow.text, /아이|어머니|말없이|쉬어 갈 자리를 내/);
+  assert.deepEqual(swallow.choices.map(choice => choice.id), ['leave', 'rest']);
+  assert.equal(princeView.events[0].label, '이번 부탁을 하지 않기');
+  assert.equal(swallow.events[0].label, '왕자의 칼자루에 루비가 그대로 있다');
+  assert.equal(swallow.events[0].speech, '언제 출발하니?');
+  assert.throws(() => ensembleStep(after, 0, 'leave'));
+  assert.equal(ensembleArt(princeView).src, ensembleArtCatalog['ruby-before'].src);
+  assert.equal(ensembleArt(swallow).src, ensembleArtCatalog.statue.src);
+
+  const afterTalk = play(prince, ['ask', 'tell', 'withdraw']);
+  assert.match(ensembleWorldView(afterTalk, 'partner').text, /왕자와 말을 나누었다/);
+  assert.doesNotMatch(ensembleWorldView(afterTalk, 'partner').text, /아이|어머니|쉬어 갈 자리를 내/);
+  assert.equal(ensemblePartnerChoice(afterTalk), 'leave');
+  assert.equal(ensemblePartnerChoice(after), 'rest');
+
+  const leave = advance(after, 'leave');
+  const rest = advance(after, 'rest');
+  assert.notEqual(leave.facts.outcome, rest.facts.outcome);
+  for (const end of [leave, rest]) {
+    assert.equal(end.node, 'end');
+    assert.match(end.facts.outcome, /루비는 왕자의 칼자루에 남았다/);
+    assert.equal(end.facts.rubyDelivered, undefined);
+    assert(validEnsembleWorld(end));
+    const learning = ensembleLearning(ensembleWorldView(end, 'me'));
+    assert.equal(learning.own.action, 'withdraw');
+    assert.match(learning.question, /루비를 옮기는 일을 맡기지 않았어요/);
+    assert.equal(learning.reply.action, end === leave ? 'leave' : 'rest');
+    assert(learning.pages.some(page => page.title === '하룻밤을 부탁하는 왕자'));
+  }
+  assert.notEqual(ensembleLearning(ensembleWorldView(leave, 'partner')).question,
+    ensembleLearning(ensembleWorldView(rest, 'partner')).question);
+  const old = play(prince, ['withdraw'], 'ensemble-v3');
+  assert.equal(old.node, 'end');
+  assert(validEnsembleWorld(old));
+});
+
+for (const episode of works) {
+  test(`${episode}: both roles take a public choice on every new classroom ending`, () => {
+    const work = ensembleWorks[episode], key = ensembleStateKey(work), seen = new Set();
+    function explore(world, acted = 0) {
+      const state = `${key(world)}/${acted}`;
+      if (seen.has(state)) return;
+      seen.add(state);
+      if (world.node === 'end') {
+        assert.equal(acted, 3, JSON.stringify(world.events.map(event => [event.node, event.action])));
+        return;
+      }
+      const node = ensembleNode(world), choices = ensembleChoices(world);
+      for (const choice of choices) {
+        const next = advance(world, choice.id);
+        const deliberate = choices.length > 1 && node.kind !== 'bridge' && !next.events.at(-1).private;
+        explore(next, deliberate ? acted | (1 << node.actor) : acted);
+      }
+    }
+    explore(createEnsembleWorld(episode, ['me', 'partner']));
+  });
+
+  test(`${episode}: either solo role can reach an ending with authored partner responses`, () => {
+    const work = ensembleWorks[episode];
+    for (const [id, node] of Object.entries(work.nodes)) {
+      assert(node.choices.some(choice => choice.id === node.partner.fallback), id);
+      for (const [key, response] of Object.entries(node.partner.after)) {
+        const [expectedNode, expectedChoice] = key.split('/');
+        assert(work.nodes[expectedNode]?.choices.some(choice => choice.id === expectedChoice), key);
+        assert(node.choices.some(choice => choice.id === response), response);
+      }
+    }
+    for (const seat of [0, 1]) {
+      const sources = new Set();
+      function explore(world) {
+        if (world.node === 'end') {
+          const learning = ensembleLearning(ensembleWorldView(world, world.members[seat]));
+          assert([learning.own, learning.reply, learning.received].some(event =>
+            event && work.nodes[event.node].readingQuestions?.[event.action] === learning.question), learning.question);
+          if (!sources.has(learning.scene)) {
+            const page = learning.pages[0];
+            assert(ensembleEvidence(episode, ensembleVersion, learning.scene, {page:page.index, block:0}));
+            assert(validEnsembleWorld(world));
+            sources.add(learning.scene);
+          }
+          return;
+        }
+        const node = ensembleNode(world), choices = ensembleChoices(world);
+        const partnerChoice = ensemblePartnerChoice(world);
+        assert(choices.some(choice => choice.id === partnerChoice));
+        assert(world.revision < 65);
+        for (const action of node.actor === seat ? choices.map(choice => choice.id) : [partnerChoice])
+          explore(advance(world, action));
+      }
+      explore(createEnsembleWorld(episode, ['me', 'partner']));
+      assert(sources.size > 0);
+    }
+  });
+}
+
+test('the same response turn can react differently to a heard action in every work', () => {
+  const cases = [
+    ['palace-draft-v4', ['liver'], 'check', ['ask'], 'question'],
+    ['honggildong-v3', ['wish'], 'rule', ['hurt'], 'comfort'],
+    [prince, ['request'], 'question', ['ask', 'tell', 'request'], 'limit'],
+    ['everlasting-shirt-v1', ['greet', 'shoes', 'tell'], 'question', ['greet', 'shoes', 'ask'], 'allow'],
+    ['emperor-clothes-v1', ['look', 'truth'], 'inspect', ['ask', 'praise'], 'ask-pressure']
+  ];
+  for (const [episode, actions, expected, otherActions, otherExpected] of cases) {
+    const first = play(episode, actions), second = play(episode, otherActions);
+    assert.equal(first.node, second.node);
+    assert.equal(ensemblePartnerChoice(first), expected);
+    assert.equal(ensemblePartnerChoice(second), otherExpected);
+  }
+  const minister = play('emperor-clothes-v1', ['ask']);
+  assert.equal(ensemblePartnerChoice(minister), 'praise');
+  assert.equal(ensembleWorldView(minister, 'partner').events.length, 0);
+  const old = play(prince, ['request'], 'ensemble-v3');
+  assert.equal(ensemblePartnerChoice(old), 'accept');
+});
+
+test('solo reads a pinned old partner turn and archives it before using the new manuscript', async () => {
+  const stored = new Map();
+  const priorStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)}
+  });
+  try {
+    const key = `iyagi-ensemble-solo-v1:${prince}:seat0`;
+    const seed = {id:'old-prince', proseEdition:'prince-prose-v1', world:play(prince, ['request'], 'ensemble-v3')};
+    parseSolo(seed);
+    stored.set(key, JSON.stringify(seed));
+
+    const store = createEnsembleStore(`?solo=${prince}&seat=0`);
+    await store.npc();
+    const old = JSON.parse(stored.get(key));
+    assert.equal(old.world.edition, 'ensemble-v3');
+    assert.equal(old.world.events.at(-1).action, 'accept');
+    store.restart();
+    assert.deepEqual(JSON.parse(stored.get('iyagi-ensemble-archive:old-prince')), old);
+    store.begin();
+    assert.equal(store.getSnapshot().screen.scene.view.edition, ensembleVersion);
+    store.select('withdraw');
+    await store.submit();
+    await store.npc();
+    const end = store.getSnapshot().screen;
+    assert.equal(end.kind, 'ending');
+    assert.equal(end.learning.reply.action, 'rest');
+    assert.equal(end.question, end.learning.question);
+    await store.readOriginal();
+    const page = end.pages[0];
+    store.pickSource(end.sourceScene, {page:page.index, block:0}, '#reflection-text');
+    store.setMeaning('왕자가 제비에게 부탁한 것은 루비를 가져가는 일이었다.');
+    store.setText('체험에서는 제비가 잠깐 쉬었지만 작품에서는 일을 맡았다.');
+    await store.reflect();
+    const saved = parseSolo(JSON.parse(stored.get(key)));
+    assert.equal(saved.world.reflections.me.sourceMark.page, page.index);
+    assert.equal(saved.world.reflections.me.text, '체험에서는 제비가 잠깐 쉬었지만 작품에서는 일을 맡았다.');
+  } finally {
+    if (priorStorage) Object.defineProperty(globalThis, 'localStorage', priorStorage);
+    else delete globalThis.localStorage;
+  }
+});
+
+test('replay accepts reordered JSON keys and rejects changed or extra values', () => {
+  const world = play(prince, ['ask', 'tell', 'withdraw', 'rest']);
+  const sortKeys = (_, value) => value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.length - b.length || a.localeCompare(b))) : value;
+  const restored = JSON.parse(JSON.stringify(world, sortKeys));
+  assert.notEqual(JSON.stringify(world.facts), JSON.stringify(restored.facts));
+  assert.notEqual(JSON.stringify(world.events), JSON.stringify(restored.events));
+  assert(validEnsembleWorld(restored));
+  const withExtra = structuredClone(restored);
+  withExtra.events[0].invented = {text:'바뀐 말'};
+  assert(!validEnsembleWorld(withExtra));
+  restored.facts.talkedBeforeRest = false;
+  assert(!validEnsembleWorld(restored));
+});
