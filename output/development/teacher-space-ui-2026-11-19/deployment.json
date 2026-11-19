@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "d62e29ffc58e707bda909fde6ec13dda09e152f4",
+  "deployments": {
+    "main": {
+      "alias": "https://iyagi-sogeuro.vercel.app",
+      "id": "dpl_DEueKcig7B7yGp9vQrM58VjGAFsG",
+      "url": "https://iyagi-sogeuro-dhuypnqj2-yaco9304-1355s-projects.vercel.app",
+      "status": "Ready"
+    },
+    "legacy": {
+      "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+      "id": "dpl_GUcSL7oAkub2pkoEk9i46ZwUHeD6",
+      "url": "https://iyagi-sogeuro-teacher-48ptsesno-yaco9304-1355s-projects.vercel.app",
+      "status": "Ready"
+    }
+  },
+  "browser": {
+    "layout": [
+      {
+        "width": 1180,
+        "height": 820,
+        "panelWidth": 464,
+        "threeMenuEntries": true,
+        "bothModes": true,
+        "focusReturned": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "panelWidth": 390,
+        "threeMenuEntries": true,
+        "bothModes": true,
+        "focusReturned": true
+      }
+    ],
+    "canonicalDirectEntry": true,
+    "setupWorks": 5,
+    "legacyLink": true,
+    "pageErrors": []
+  },
+  "scope": "Production Chrome entry and setup only. No production classroom or student record was created."
+}
