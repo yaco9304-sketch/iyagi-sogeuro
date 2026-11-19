@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "326d65ee8bd432fe4ddc7e9c443d1f851f615930",
+  "student": {
+    "id": "dpl_87YhnPv5ToJAPRRgXq6SiGcNeBmv",
+    "alias": "https://iyagi-sogeuro.vercel.app",
+    "status": "Ready"
+  },
+  "teacher": {
+    "id": "dpl_CsMY9s9oxnRp8uQsG6wddTLjNA9Q",
+    "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+    "status": "Ready"
+  },
+  "soloStartAndResume": [
+    {
+      "work": "palace-draft-v4",
+      "readingDraft": true,
+      "resumedActualScene": true
+    },
+    {
+      "work": "honggildong-v3",
+      "readingDraft": true,
+      "resumedActualScene": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "readingDraft": true,
+      "resumedActualScene": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "readingDraft": true,
+      "resumedActualScene": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "readingDraft": true,
+      "resumedActualScene": true
+    }
+  ],
+  "restoredPreDeploySyntheticClass": true,
+  "oldClassFormPreservedAndClassClosed": true,
+  "teacherDashboardFiveWorkSetup": true,
+  "sameCharacterNewSyntheticClass": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "students": 4,
+      "submissions": 4,
+      "txtAndJson": true,
+      "deleted": true
+    }
+  ],
+  "attempts": [
+    "Initial solo smoke expected a resume label before the first action. The deployed app shows the label after a story action; checked again after advancing.",
+    "Initial live same-character smoke timed out before submission. The retry waited for each rendered branch revision. The initial synthetic room may remain until normal expiry; it did not receive reflection submissions."
+  ]
+}

@@ -67,7 +67,14 @@ async function completeBranch(page) {
       await read.click();
       return;
     }
+    const scene = page.locator('[data-dialogue-stage=branch]');
+    const revision = Number(await scene.getAttribute('data-character-revision'));
     await chooseAction(page);
+    await page.waitForFunction(previous => {
+      const stage = document.querySelector('[data-dialogue-stage]');
+      return stage && (stage.dataset.dialogueStage !== 'branch' ||
+        Number(stage.dataset.characterRevision) > previous);
+    }, revision);
     await waitForIdle(page);
   }
   assert.fail('branch did not end');
@@ -182,7 +189,16 @@ try {
       report.push({ work: work.id, role: role.id, students: 4, submissions: 4, txtAndJson: true, deleted: true });
       console.log(JSON.stringify(report.at(-1)));
     } finally {
-      if (live && created && !closed) console.error('The synthetic verification class may still be open.');
+      if (live && created && !closed) {
+        try {
+          const ending = panel.locator('#class-ending');
+          if (!await ending.evaluate(element => element.open)) await ending.locator('summary').click();
+          await ending.locator('[data-class-command=close]').click();
+          await panel.locator('#class-forget').waitFor();
+        } catch {
+          console.error('The synthetic verification class may still be open.');
+        }
+      }
       await Promise.all([...students, teacher].map(page => page.context().close()));
     }
   }
