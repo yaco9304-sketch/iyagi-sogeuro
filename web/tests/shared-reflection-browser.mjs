@@ -100,6 +100,7 @@ try {
     try {
       await teacher.goto(origin + '/');
       await teacher.getByRole('button', { name: '교사 공간', exact: true }).click();
+      await panel.locator('#teacher-management').click();
       await panel.locator('[data-teacher-mode=classroom]').check();
       await panel.locator('[data-class-view=before]').click();
       await panel.locator('[data-class-view=create]').click();

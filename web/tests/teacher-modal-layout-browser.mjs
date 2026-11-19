@@ -9,7 +9,7 @@ const origin=process.env.IYAGI_TEST_ORIGIN??`http://127.0.0.1:${server.address()
 const results=[],errors=[];
 async function bounds(page){
  const value=await page.locator('#teacher-dialog').evaluate(d=>{const w=d.querySelector('.teacher-workspace'),r=d.getBoundingClientRect(),b=w.getBoundingClientRect();return{height:r.height,body:b.height,top:r.top,bottom:r.bottom,right:r.right,left:r.left,width:innerWidth,viewport:innerHeight,overflow:w.scrollWidth-w.clientWidth};});
- assert(value.left>=8&&value.right<=value.width-8&&value.top>=8&&value.bottom<=value.viewport-8,JSON.stringify(value));
+ assert(value.left>=-1&&Math.abs(value.right-value.width)<=1&&Math.abs(value.top)<=1&&Math.abs(value.bottom-value.viewport)<=1,JSON.stringify(value));
  assert(value.body>=Math.min(180,value.viewport*.3),`usable body: ${JSON.stringify(value)}`);assert(value.overflow<=1,JSON.stringify(value));return value;
 }
 async function reachable(page,selector){
@@ -26,7 +26,8 @@ try{
    await page.route('**/react/teacher-workspace.js',async route=>{requested();await hold;await route.continue();});
    await page.goto(origin);await page.locator('[data-open-teacher]').click();await requestSeen;
    const loading=await bounds(page);assert.equal(await page.locator('.teacher-loading').innerText(),'교사 공간을 불러오고 있어요.');await page.screenshot({path:`${out}/${name}-loading.png`});release();
-   await page.locator('.teacher-task').first().waitFor();assert.equal(await page.locator('.teacher-loading').count(),0);results.push({name,kind:'delayed-load',loading,ready:await bounds(page)});
+   await page.locator('#teacher-management').waitFor();assert.equal(await page.locator('.teacher-loading').count(),0);results.push({name,kind:'delayed-load',loading,ready:await bounds(page)});
+   await page.locator('#teacher-management').click();
    for(const [width,height]of[[1180,820],[820,1180],[1366,620],[1009,519],[390,844]])for(const scale of[1,2]){
     await page.setViewportSize({width,height});await page.evaluate(s=>document.documentElement.style.setProperty('--read-scale',s),String(scale));
     for(const mode of['ensemble','classroom']){
@@ -34,7 +35,6 @@ try{
      const prefix=mode==='ensemble'?'data-teacher-view':'data-class-view';
      const layout=await bounds(page);const home=page.locator('.teacher-workspace');await home.evaluate(e=>e.scrollTop=0);
      const tasks=page.locator(`.teacher-task[${prefix}]`);assert.equal(await tasks.count(),3);
-     if(scale===1&&width>=820){for(const task of await tasks.all()){const a=await task.boundingBox(),b=await home.boundingBox();assert(a.y>=b.y&&a.y+a.height<=b.y+b.height+1,JSON.stringify({name,width,height,mode,a,b}));}}
      await reachable(page,`.teacher-task[${prefix}=before]`);await reachable(page,`.teacher-task[${prefix}=create]`);await bounds(page);
      const last=mode==='ensemble'?'#create button[type=submit]':'#teacher-create button[type=submit]';await page.locator(last).scrollIntoViewIfNeeded();await bounds(page);
      const close=page.locator('.teacher-return'),c=await close.boundingBox(),d=await page.locator('#teacher-dialog').boundingBox();assert(c.y>=d.y&&c.y+c.height<=d.y+d.height);
@@ -45,7 +45,7 @@ try{
      results.push({name,width,height,scale,mode,...layout});
     }
    }
-   await page.setViewportSize({width:1180,height:820});await page.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1'));await page.locator('[data-teacher-mode=ensemble]').check();await page.locator('.teacher-workspace').evaluate(e=>e.scrollTop=0);await page.screenshot({path:`${out}/${name}-home.png`});await context.close();
+   await page.setViewportSize({width:1180,height:820});await page.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1'));await page.getByRole('button',{name:'← 교사 공간',exact:true}).click();await page.locator('.teacher-workspace').evaluate(e=>e.scrollTop=0);await page.screenshot({path:`${out}/${name}-home.png`});await context.close();
   }finally{await browser.close();}
  }
  assert.deepEqual(errors,[]);

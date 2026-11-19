@@ -34,7 +34,6 @@ try {
   await page.goto(base + '/'); assert.equal(chunks, 0, 'landing does not fetch the teacher React bundle');
   await page.getByRole('button', { name: '교사 공간', exact: true }).click();
   await page.locator('#teacher-dialog .teacher-return').click(); release();
-  await page.locator('#teacher-dialog .teacher-view').waitFor({ state: 'attached' });
   await page.waitForTimeout(1800); assert.equal(gets, 0, 'closing during import must not start the class poll');
   await page.getByRole('button', { name: '교사 공간', exact: true }).click(); await openTeacherTask(page, 'prepare');
   await page.locator('.code').waitFor(); assert.equal(await page.locator('.code').innerText(), lazy.code);

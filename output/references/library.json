@@ -6,6 +6,101 @@
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
   "records": [
     {
+      "id": "TS-REF-HISTWAR-20261117",
+      "category": "program_reference",
+      "title": "역사전쟁: 삼국시대 (우측 메뉴 드로어, 수업 관리, 사용 설명서, 교사용 안내)",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://history-war.onrender.com/",
+        "https://history-war.onrender.com/manual.html",
+        "https://history-war.onrender.com/teacher-manual.html"
+      ],
+      "accessed_on": "2026-11-17",
+      "read_level": "interactive_execution_and_screenshots",
+      "read_scope": "공개 웹앱 직접 실행. 우상단 3선 버튼으로 우측 세로 드로어('교사용: 수업 관리/학습 현황', '도움말: 사용 설명서') 열기, '수업 관리' 전환 화면, manual.html 및 teacher-manual.html 본문 확인. 실제 학생 반 실시간 운영은 미실행.",
+      "observed_elements": [
+        "우상단 3선 버튼 클릭 시 우측에 좁은 세로 메뉴 드로어 표시",
+        "드로어 내부에서 '교사용(수업 관리·학습 현황)'과 '도움말(사용 설명서)' 구획 분리",
+        "'수업 관리' 선택 시 드로어를 빠져나와 전체 작업 화면('← 돌아가기' + 우상단 '교사용 안내' 링크)으로 전환",
+        "조작·참가 안내(manual.html)와 수업 운영·발문·개인정보 안내(teacher-manual.html)의 2문서 분리"
+      ],
+      "design_use": "우측 세로 메뉴 진입과 넓은 수업 관리 화면 전환의 실제 선례, 그리고 '사용 설명서(조작·접속)' vs '교사용 매뉴얼(수업 이끌기)' 분리의 한국어 명명·정보 경계 참고.",
+      "limitations": "전작의 교과(초5 역사)와 어두운 화면 톤은 본 문학 프로그램의 한지·수채화 톤과 다름. 이미지·코드 복제 금지.",
+      "application_status": "오른쪽 메뉴와 수업 관리·교사용 매뉴얼·사용 설명서의 구성을 참고해 적용했다. 기존 서비스의 화면과 자산은 복제하지 않았다.",
+      "rights": "공개 웹 열람 및 UX 구조 관찰; 이미지·코드 복제 금지.",
+      "evidence_paths": [
+        "output/development/teacher-space-reference-hydrogen-2026-11-17/access-log.md",
+        "output/development/teacher-space-reference-hydrogen-2026-11-17/evidence/history-war-menu.png",
+        "output/development/teacher-space-reference-hydrogen-2026-11-17/evidence/history-war-class-mgmt.png",
+        "output/development/teacher-space-reference-hydrogen-2026-11-17/evidence/history-war-manual.png",
+        "output/development/teacher-space-reference-hydrogen-2026-11-17/evidence/history-war-teacher-manual.png"
+      ]
+    },
+    {
+      "id": "TS-REF-M3-SIDESHEET-20261117",
+      "category": "design_system",
+      "title": "Material Design 3: Side sheets (Guidelines, Specs, Accessibility)",
+      "authors": [
+        "Google Material Design"
+      ],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://m3.material.io/components/side-sheets/guidelines",
+        "https://m3.material.io/components/side-sheets/specs",
+        "https://m3.material.io/components/side-sheets/accessibility"
+      ],
+      "accessed_on": "2026-11-17",
+      "read_level": "official_spec_and_diagrams",
+      "read_scope": "M3 Side sheets Guidelines, Specs 측정표(Standard/Modal), Accessibility 페이지 직접 열람.",
+      "observed_elements": [
+        "Standard(비모달·태블릿/데스크톱 병렬 작업) vs Modal(스크림·소형 화면·집중 전환) 구분",
+        "좌측 탐색/설정과 충돌을 피하기 위해 화면 오른쪽 가장자리에 부착(과도한 여백으로 띄우지 말 것)",
+        "측정 규격: max-width 400dp, 좌우 패딩 24dp(아이콘 포함 시 16dp), 상단 요소 간격 12dp, 하단 액션 영역 72dp",
+        "헤더 패턴: 하위 계층일 때 좌측 Back 아이콘(←) + 제목 + 우측 Close 아이콘(×) 항상 제공, role='dialog'"
+      ],
+      "design_use": "오른쪽 세로 패널의 폭·여백·헤더(`←`·제목·`×`)·적응형 전환(태블릿/데스크톱 vs 모바일)의 핵심 수치 기준.",
+      "limitations": "400dp 상한은 짧은 목록/필터/보조 정보 기준이므로, 4모둠 카드나 긴 학생 글 대조 화면에는 그대로 적용할 수 없어 폭 확장 규칙과 결합해야 함.",
+      "application_status": "오른쪽 패널과 작은 화면의 전체 폭 전환을 적용했다.",
+      "rights": "공식 공개 디자인 시스템 문서 열람.",
+      "evidence_paths": [
+        "output/development/teacher-space-reference-hydrogen-2026-11-17/evidence/m3-side-sheets-guidelines.png"
+      ]
+    },
+    {
+      "id": "TS-REF-PATTERNFLY-DRAWER-20261117",
+      "category": "design_system",
+      "title": "PatternFly 6: Drawer Design Guidelines",
+      "authors": [
+        "PatternFly (Red Hat)"
+      ],
+      "year": null,
+      "doi": null,
+      "uci": null,
+      "urls": [
+        "https://www.patternfly.org/components/drawer/design-guidelines/"
+      ],
+      "accessed_on": "2026-11-17",
+      "read_level": "official_spec_and_diagrams",
+      "read_scope": "PatternFly Drawer design guidelines 본문 전체 열람.",
+      "observed_elements": [
+        "Overlay drawer(배경 위에 겹침) vs Inline drawer(본문을 밀고 나란히 배치)의 명확한 대비",
+        "Right(기본) 배치와 컨테이너 전체 높이(full height) 점유 원칙",
+        "Splitter(가변 폭) 지침: 데이터 밀도에 따라 공간이 달라져야 할 때만 폭 가변을 허용"
+      ],
+      "design_use": "좁은 1열 드로어(메뉴·매뉴얼·설명서 읽기)와 넓은 작업 패널(모둠 진행·학생 글 비교)을 작업 성격에 따라 전환/확장하는 근거.",
+      "limitations": "엔터프라이즈 콘솔 대상 시스템이므로 시각 스타일(다크/고밀도 툴바)은 본 문학 프로그램에 그대로 이식하지 않음.",
+      "application_status": "모둠 진행과 학생 글·기록을 볼 때만 같은 패널의 폭을 넓히는 데 적용했다.",
+      "rights": "공식 공개 디자인 시스템 문서 열람.",
+      "evidence_paths": [
+        "output/development/teacher-space-reference-hydrogen-2026-11-17/evidence/patternfly-drawer.png"
+      ]
+    },
+    {
       "id": "R1",
       "category": "paper",
       "citekey": "Murphy2009Discussion",

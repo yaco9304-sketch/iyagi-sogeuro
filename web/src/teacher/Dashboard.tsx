@@ -46,23 +46,88 @@ function WritingPanel({ state, store, locked }: { state: State; store: TeacherSt
 type Forms = { episode: WorkId; groups: string; code: string; key: string };
 export function Dashboard({ classStore,store, container, errorElement, studentBase, onError }: Props) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const shared = useSyncExternalStore(classStore.subscribe, classStore.getSnapshot);
   const [mode,setMode]=useState<'ensemble'|'classroom'>(()=>classStore.getSnapshot().pending||(classStore.getSnapshot().session&&!state.session.credentials)?'classroom':'ensemble');
+  const [page, setPage] = useState<'menu'|'management'|'manual'|'help'>(() => state.session.pending || shared.pending ? 'management' : 'menu');
   const view = state.navigation.at(-1) ?? 'home', parent = state.navigation.at(-2), s = state.snapshot;
   const credentials = state.session.credentials, locked = state.busy || state.session.pending !== null;
   const [forms, setForms] = useState<Forms>({ episode: 'palace-draft-v4', groups: '1', code: '', key: '' });
   useLayoutEffect(() => { const message=mode==='ensemble'?state.error:'';if(onError)onError(message);else if(errorElement)errorElement.textContent=message; }, [errorElement, state.error, mode, onError]);
   useLayoutEffect(() => {
-    if(mode!=='ensemble')return;
     const modal = container.closest<HTMLElement>('#teacher-dialog');
+    if (page !== 'management') {
+      if (modal) modal.dataset.teacherView = page;
+      return;
+    }
+    if (mode !== 'ensemble') return;
     if (modal) modal.dataset.teacherView = view;
     if (!state.navigationRevision) return;
     const scroller = container.closest('dialog') ? container : document.scrollingElement;
     if (scroller) scroller.scrollTop = 0;
     const backTarget = state.returnTo ? container.querySelector<HTMLElement>(`[data-teacher-view="${state.returnTo}"]`) : null;
     (backTarget ?? container.querySelector<HTMLElement>('#teacher-view-title'))?.focus({ preventScroll: true });
-  }, [container, view, state.navigationRevision, state.returnTo, mode]);
-  const modePicker=<fieldset className="teacher-mode"><legend className="sr-only">수업 방식</legend>{([{id:'ensemble',label:'서로 다른 인물 맡기'},{id:'classroom',label:'같은 인물 맡기'}] satisfies {id:'ensemble'|'classroom';label:string}[]).map(item=><label key={item.id}><input type="radio" name="teacher-mode" value={item.id} checked={mode===item.id} data-teacher-mode={item.id} onChange={()=>setMode(item.id)}/>{item.label}</label>)}</fieldset>;
-  if(mode==='classroom')return <>{modePicker}<ClassTeacher store={classStore} studentBase={studentBase}/></>;
+  }, [container, view, state.navigationRevision, state.returnTo, mode, page]);
+  function openPage(next: typeof page) {
+    setPage(next);
+    requestAnimationFrame(() => {
+      container.scrollTop = 0;
+      container.querySelector<HTMLElement>(next === 'menu' ? '#teacher-management' : '#teacher-section-title')?.focus();
+    });
+  }
+  const modePicker=<fieldset className="teacher-mode"><legend>수업 방식</legend>{([{id:'ensemble',label:'서로 다른 인물 맡기'},{id:'classroom',label:'같은 인물 맡기'}] satisfies {id:'ensemble'|'classroom';label:string}[]).map(item=><label key={item.id}><input type="radio" name="teacher-mode" value={item.id} checked={mode===item.id} data-teacher-mode={item.id} onChange={()=>setMode(item.id)}/>{item.label}</label>)}</fieldset>;
+  const home = mode === 'ensemble' ? view === 'home' : shared.navigation.at(-1) === 'home';
+  const lesson = mode === 'ensemble' ? s : shared.snapshot;
+  const quick = (page === 'menu' || home) && lesson ? (
+    <div className="teacher-lesson-summary">
+      <div>
+        <p>{lesson.closed ? '마친 수업' : '현재 수업'}</p>
+        <strong>{works.find(work => work.id === lesson.episode)?.title} · {lesson.code}</strong>
+      </div>
+      <button type="button" onClick={() => {
+        const task = lesson.closed ? 'writing' : 'monitor';
+        if (mode === 'ensemble') store.navigate(task);
+        else classStore.navigate(task);
+        if (page === 'menu') openPage('management');
+      }}>{lesson.closed ? '학생 글 바로 보기' : '모둠 진행 바로 보기'}</button>
+    </div>
+  ) : null;
+  if (page === 'menu') return (
+    <>{quick}<nav className="teacher-home" aria-label="교사 공간 메뉴">
+      <button id="teacher-management" type="button" onClick={() => openPage('management')}>
+        <strong>수업 관리</strong><span>수업 열기, 모둠 진행, 학생 글 확인</span>
+      </button>
+      <button type="button" onClick={() => openPage('manual')}>
+        <strong>교사용 매뉴얼</strong><span>토의 이끌기와 작품별로 살필 점</span>
+      </button>
+      <button type="button" onClick={() => openPage('help')}>
+        <strong>사용 설명서</strong><span>참가 코드, 자리 복구, 글 내려받기</span>
+      </button>
+    </nav></>
+  );
+  const back = <button type="button" className="teacher-menu-back" onClick={() => openPage('menu')}>← 교사 공간</button>;
+  if (page === 'manual') return (
+    <section className="teacher-help">
+      {back}
+      <h1 id="teacher-section-title" tabIndex={-1}>교사용 매뉴얼</h1>
+      <ol>
+        <li>첫 선택 뒤에는 인물이 어떤 말이나 상황 때문에 그렇게 행동할지 물어보세요.</li>
+        <li>토의 뒤에는 처음 선택을 유지해도 됩니다. 친구의 근거와 자기 근거를 견주어 보게 하세요.</li>
+        <li>마무리에서는 원작의 말을 짚고, 그 말에서 알 수 있는 점과 인물에 대한 생각을 쓰게 하세요.</li>
+      </ol>
+      <a href={`${studentBase}teacher-guide.html#작품별`} target="_blank" rel="noopener">작품별로 살필 점 · 새 탭</a>
+    </section>
+  );
+  if (page === 'help') return (
+    <section className="teacher-help">
+      {back}
+      <h1 id="teacher-section-title" tabIndex={-1}>사용 설명서</h1>
+      <details open><summary>수업 열기와 학생 참가</summary><p>수업 관리에서 방식을 고른 뒤 ‘수업 전’에서 수업을 여세요. 학생에게 참가 코드와 모둠 번호를 알려 주세요.</p></details>
+      <details><summary>연결이 끊겼을 때</summary><p>‘수업 중’의 모둠 진행에서 학생 복구코드를 만들 수 있습니다. 교사 화면을 잃었으면 ‘수업 전’에서 수업 코드와 교사 복구 열쇠로 이어받으세요.</p></details>
+      <details><summary>학생 글 내려받기</summary><p>‘수업 후’에서 제출한 글을 불러와 TXT 또는 JSON으로 내려받으세요. 수업을 마친 뒤 서버의 수집 글을 지울 수 있습니다.</p></details>
+    </section>
+  );
+  const managementHeader = <>{back}<h2 id="teacher-section-title" tabIndex={-1}>수업 관리</h2>{modePicker}{quick}</>;
+  if (mode === 'classroom') return <>{managementHeader}<ClassTeacher store={classStore} studentBase={studentBase} /></>;
   let body;
   if (view === 'home') body = <div className="teacher-task-menu"><Task view="before" description="수업 열기·참가 준비" store={store} /><Task view="during" description="모둠 진행·연결 복구" store={store} /><Task view="after" description="제출 글·기록 관리" store={store} /></div>;
   else if (view === 'before') body = <div className="teacher-task-menu">{credentials ? <><Task view="prepare" description="참가 코드와 시작 준비" store={store} /><Task view="key" description="다른 기기에서 이어받기" store={store} /></> : <><Task view="create" description="작품과 모둠 수 정하기" store={store} /><Task view="recover" description="수업 코드와 복구 열쇠 입력" store={store} /></>}</div>;
@@ -78,5 +143,5 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
   else if (view === 'writing') body = <WritingPanel state={state} store={store} locked={locked} />;
   else if (view === 'storage') body = <section id="teacher-storage">{state.writing?.deleted ? <p role="status">서버 수집 글을 지웠습니다.</p> : null}<p>제출한 글은 30일 보관합니다. 수업을 마친 뒤 내려받고 삭제할 수 있습니다.</p>{s.closed ? <><button type="button" data-do="writing-delete" disabled={locked} onClick={() => { void store.writingAction('delete'); }}>서버 수집 글 삭제</button><button type="button" data-do="teacher-new" disabled={locked} onClick={store.newClass}>새 수업 준비</button></> : null}</section>;
   else { const exhaustive: never = view; return exhaustive; }
-  return <>{modePicker}<div className="teacher-view" data-teacher-screen={view}>{parent ? <button type="button" id="teacher-view-back" className="teacher-back" data-teacher-back onClick={store.back}>← {teacherViewLabels[parent]}</button> : null}<h1 id="teacher-view-title" tabIndex={-1}>{view === 'home' ? '수업 운영' : teacherViewLabels[view]}</h1>{s ? <p className="teacher-context">{works.find(w => w.id === s.episode)?.title} · 수업 {s.code} · {s.closed ? '마침' : '진행 중'}</p> : null}{state.session.pending ? <><p className="connection-note" role="status">전송 결과를 확인하지 못했습니다. 같은 요청을 다시 전하면 중복 실행하지 않습니다.</p><button type="button" data-do="teacher-retry" disabled={state.busy} onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button></> : null}<div className="teacher-function-content">{body}</div></div></>;
+  return <>{managementHeader}<div className="teacher-view" data-teacher-screen={view}>{parent ? <button type="button" id="teacher-view-back" className="teacher-back" data-teacher-back onClick={store.back}>← {teacherViewLabels[parent]}</button> : null}<h1 id="teacher-view-title" tabIndex={-1}>{view === 'home' ? '수업 운영' : teacherViewLabels[view]}</h1>{s ? <p className="teacher-context">{works.find(w => w.id === s.episode)?.title} · 수업 {s.code} · {s.closed ? '마침' : '진행 중'}</p> : null}{state.session.pending ? <><p className="connection-note" role="status">전송 결과를 확인하지 못했습니다. 같은 요청을 다시 전하면 중복 실행하지 않습니다.</p><button type="button" data-do="teacher-retry" disabled={state.busy} onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button></> : null}<div className="teacher-function-content">{body}</div></div></>;
 }

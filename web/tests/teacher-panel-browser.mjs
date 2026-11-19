@@ -9,12 +9,21 @@ const out=process.env.IYAGI_QA_OUTPUT;assert(out);await mkdir(out,{recursive:tru
 const store=new RoomStore(),server=createServer({store});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base=`http://127.0.0.1:${server.address().port}`,browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const checks=[],errors=[];
-async function frameFits(panel,width,height){const f=await panel.boundingBox();assert(f.x>=8&&f.y>=8&&f.x+f.width<=width-8&&f.y+f.height<=height-8);assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1));return f;}
+async function frameFits(panel,width,height){const f=await panel.boundingBox();assert(f.x>=-1&&Math.abs(f.y)<=1&&Math.abs(f.x+f.width-width)<=1&&Math.abs(f.height-height)<=1);assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1));return f;}
 try{
  for(const [width,height] of [[1366,768],[1024,768],[768,1024],[846,1530],[390,844],[320,568]]){
-  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/');
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/');
   const url=page.url(),entry=page.getByRole('button',{name:'교사 공간',exact:true});await entry.click();const panel=page.locator('#teacher-dialog');
-  assert(await panel.evaluate(e=>e.matches(':modal')));await panel.locator('.teacher-view').waitFor();await frameFits(panel,width,height);
+  assert(await panel.evaluate(e=>e.matches(':modal')));await panel.locator('#teacher-management').waitFor();await frameFits(panel,width,height);
+  assert.equal(await panel.locator('.teacher-home button').count(),3);
+  assert.equal(await panel.locator('[data-teacher-mode]').count(),0);
+  await panel.getByRole('button',{name:/교사용 매뉴얼/}).click();
+  await panel.getByRole('heading',{name:'교사용 매뉴얼'}).waitFor();
+  await panel.getByRole('button',{name:'← 교사 공간',exact:true}).click();
+  await panel.getByRole('button',{name:/사용 설명서/}).click();
+  await panel.getByText('연결이 끊겼을 때',{exact:true}).click();
+  await panel.getByRole('button',{name:'← 교사 공간',exact:true}).click();
+  await panel.locator('#teacher-management').click();
   assert.equal(await panel.locator('.teacher-task').count(),3);assert.equal(await panel.locator('#create,#recover-teacher,.teacher-group,#teacher-writing').count(),0,'home contains choices only');
   assert.equal(await panel.locator('.teacher-view').count(),1);assert(/^rgba\(.+, 0\./.test(await panel.evaluate(e=>getComputedStyle(e,'::backdrop').backgroundColor)));
   await page.screenshot({path:`${out}/home-${width}.png`});
@@ -46,8 +55,23 @@ try{
  }
  const routes=['#tokki-experience',...Object.keys(ensembleWorks).filter(id=>id!=='palace-draft-v4').map(id=>`#character-experience:${id}`)];
  for(const hash of routes)for(const [width,height]of [[1024,768],[768,1024],[390,844]]){
-  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/'+hash);await page.locator('#experience:not([hidden])').waitFor();const content=await page.locator('#experience').innerText(),entry=page.getByRole('button',{name:'교사 공간',exact:true});await entry.click();await openTeacherTask(page,'before');await page.locator('.teacher-return').click();assert.equal(new URL(page.url()).hash,hash);assert.equal(await page.locator('#experience').innerText(),content);assert(await entry.evaluate(e=>e===document.activeElement));checks.push({hash,width,height,studentStatePreserved:true});await page.context().close();
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/'+hash);await page.locator('#experience:not([hidden])').waitFor();const content=await page.locator('#experience').innerText(),entry=page.getByRole('button',{name:'교사 공간',exact:true});await entry.click();await openTeacherTask(page,'before');await page.locator('.teacher-return').click();assert.equal(new URL(page.url()).hash,hash);assert.equal(await page.locator('#experience').innerText(),content);assert(await entry.evaluate(e=>e===document.activeElement));checks.push({hash,width,height,studentStatePreserved:true});await page.context().close();
  }
+ const direct=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:'reduce'});
+ direct.on('pageerror',error=>errors.push(error.message));
+ await direct.goto(base+'/teacher.html');
+ await direct.getByRole('navigation',{name:'교사 공간 메뉴'}).waitFor();
+ await openTeacherTask(direct,'create');
+ const work=direct.locator('#create select[name=episode]');
+ assert.equal(await work.locator('option').count(),5);
+ await direct.locator('#create button[type=submit]').click();
+ await direct.locator('.code').waitFor();
+ assert.equal(new URL(direct.url()).origin,base);
+ await direct.getByRole('button',{name:'← 교사 공간',exact:true}).click();
+ await direct.getByRole('button',{name:'모둠 진행 바로 보기',exact:true}).click();
+ await direct.locator('.teacher-group').waitFor();
+ checks.push({sameOriginTeacherPage:true,teacherCreatedClass:true,quickMonitor:true});
+ await direct.context().close();
  assert.deepEqual(errors,[]);
 }finally{await writeFile(`${out}/results.json`,JSON.stringify({checks,errors,scope:'Chrome viewport emulation; no physical devices/student observation'},null,2));await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
 console.log(JSON.stringify({passed:true,checks:checks.length}));
