@@ -21,6 +21,7 @@ page.on('pageerror', error => results.errors.push(error.message));
 async function dimensions(locator, background = false) {
   await locator.scrollIntoViewIfNeeded();
   return locator.evaluate(async (element, background) => {
+    if (!background) await element.decode();
     const style = getComputedStyle(element);
     const src = background ? style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] : element.currentSrc;
     if (!src) throw Error('Image source is missing');

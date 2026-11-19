@@ -1,0 +1,306 @@
+{
+  "sourceCommit": "c7d0165c1e51f4a2bcac2bdc68e8a0d8ffa67026",
+  "deploymentId": "dpl_4KX7EeWhWUj4mE3LSucj8QxE8HZo",
+  "alias": "https://iyagi-sogeuro.vercel.app",
+  "status": "Ready",
+  "ui": {
+    "credits": [
+      {
+        "width": 1024,
+        "height": 768,
+        "works": 5,
+        "links": 22,
+        "keyboardDisclosure": true,
+        "focusRestored": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "works": 5,
+        "links": 22,
+        "keyboardDisclosure": true,
+        "focusRestored": true
+      }
+    ],
+    "portraits": [
+      {
+        "work": "palace-draft-v4",
+        "role": "rabbit",
+        "width": 1024,
+        "file": "rabbit.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "turtle",
+        "width": 1024,
+        "file": "turtle.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "king",
+        "width": 1024,
+        "file": "king.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "gildong",
+        "width": 1024,
+        "file": "gildong.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "father",
+        "width": 1024,
+        "file": "father-scholar-v2.webp",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "happy-prince-v1",
+        "role": "prince-statue",
+        "width": 1024,
+        "file": "prince-statue-v1.webp",
+        "natural": [
+          1254,
+          1254
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "everlasting-shirt-v1",
+        "role": "shirt-changnam",
+        "width": 1024,
+        "file": "shirt-changnam-v1.webp",
+        "natural": [
+          1254,
+          1254
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "emperor-clothes-v1",
+        "role": "emperor-minister",
+        "width": 1024,
+        "file": "emperor-minister-v2.webp",
+        "natural": [
+          1254,
+          1254
+        ],
+        "rendered": [
+          148.03125,
+          148.03125
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "rabbit",
+        "width": 390,
+        "file": "rabbit.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "turtle",
+        "width": 390,
+        "file": "turtle.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "palace-draft-v4",
+        "role": "king",
+        "width": 390,
+        "file": "king.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "gildong",
+        "width": 390,
+        "file": "gildong.jpg",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "honggildong-v3",
+        "role": "father",
+        "width": 390,
+        "file": "father-scholar-v2.webp",
+        "natural": [
+          1024,
+          1024
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "happy-prince-v1",
+        "role": "prince-statue",
+        "width": 390,
+        "file": "prince-statue-v1.webp",
+        "natural": [
+          1254,
+          1254
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "everlasting-shirt-v1",
+        "role": "shirt-changnam",
+        "width": 390,
+        "file": "shirt-changnam-v1.webp",
+        "natural": [
+          1254,
+          1254
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "work": "emperor-clothes-v1",
+        "role": "emperor-minister",
+        "width": 390,
+        "file": "emperor-minister-v2.webp",
+        "natural": [
+          1254,
+          1254
+        ],
+        "rendered": [
+          80,
+          80
+        ],
+        "horizontalOverflow": 0
+      }
+    ],
+    "reading": [
+      {
+        "width": 390,
+        "height": 844,
+        "file": "tokki-turtle-departs-v2.webp",
+        "natural": [
+          1376,
+          768
+        ],
+        "rendered": [
+          366,
+          205.984375
+        ],
+        "horizontalOverflow": 0
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "file": "tokki-turtle-departs-v2.webp",
+        "natural": [
+          1376,
+          768
+        ],
+        "rendered": [
+          357.84375,
+          201.390625
+        ],
+        "horizontalOverflow": 0
+      }
+    ],
+    "errors": [],
+    "passed": true
+  },
+  "reaction": {
+    "passed": true,
+    "cases": 12,
+    "pageAndMedia": "production",
+    "classApi": "disposable local memory server"
+  }
+}

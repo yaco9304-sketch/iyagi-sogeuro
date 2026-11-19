@@ -13,7 +13,8 @@ await mkdir(out, { recursive: true });
 const store = new RoomStore();
 const server = createServer({ store });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const origin = `http://127.0.0.1:${server.address().port}`;
+const memoryOrigin = `http://127.0.0.1:${server.address().port}`;
+const origin = process.env.IYAGI_QA_ORIGIN || memoryOrigin;
 const results = [];
 const openFilm = '.reaction-film[open]';
 const video = '.reaction-film video';
@@ -47,6 +48,17 @@ const current = student => store.get(student.snapshot.code, student.token, 9).cu
 
 async function openStudent(browser, student, reducedMotion) {
   const context = await browser.newContext({ viewport: { width: 1024, height: 578 }, reducedMotion });
+  if (origin !== memoryOrigin) {
+    // Exercise deployed scripts and assets against the disposable class server.
+    await context.route(`${origin}/api/**`, async route => {
+      const request = new URL(route.request().url());
+      const response = await route.fetch({
+        url: memoryOrigin + request.pathname + request.search,
+        headers: { ...route.request().headers(), origin: memoryOrigin },
+      });
+      await route.fulfill({ response });
+    });
+  }
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   await page.goto(origin);
