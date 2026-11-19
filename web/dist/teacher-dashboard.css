@@ -173,7 +173,7 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
   padding:14px 16px;
   border:0;
   border-block-end:1px solid var(--teacher-line);
-  border-radius:0;
+  border-radius:3px;
   background:transparent;
   text-align:start;
 }
@@ -196,37 +196,21 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
   color:var(--teacher-muted);
   font-size:.9em;
 }
-.teacher-dashboard .teacher-home button:hover {
-  background:var(--shell-wash);
+.teacher-dashboard .teacher-home button:focus-visible {
+  outline-color:var(--teacher-ink);
 }
-.teacher-dashboard .teacher-home #teacher-management {
-  min-block-size:92px;
-  margin-block-end:10px;
-  border:1px solid transparent;
-  border-radius:3px;
-  background:#603a30;
-  color:#fffaf0;
-}
-.teacher-dashboard .teacher-home #teacher-management:hover {
-  background:#4c2e26;
-}
-.teacher-home #teacher-management span {
-  color:#f1e0d0;
-}
-
-:root[data-contrast="contrast"] .teacher-dashboard .teacher-home #teacher-management {
-  border-color:currentColor;
-  background:var(--shell-paper);
-  color:var(--shell-ink);
-}
-:root[data-contrast="contrast"] .teacher-home #teacher-management span {
-  color:var(--shell-muted);
-}
-@media (forced-colors:active) {
-  .teacher-dashboard .teacher-home #teacher-management {
-    border-color:ButtonText;
-    background:ButtonFace;
-    color:ButtonText;
+@media (any-hover: hover) and (forced-colors: none) {
+  .teacher-dashboard .teacher-home button:hover {
+    border-block-end-color:transparent;
+    background:#603a30;
+    color:#fffaf0;
+  }
+  .teacher-home button:hover span {
+    color:inherit;
+  }
+  :root[data-contrast="contrast"] .teacher-dashboard .teacher-home button:hover {
+    background:var(--teacher-ink);
+    color:var(--teacher-paper);
   }
 }
 .teacher-help li {

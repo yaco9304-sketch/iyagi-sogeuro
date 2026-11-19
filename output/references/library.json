@@ -6,6 +6,21 @@
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
   "records": [
     {
+      "id": "TS-REF-HISTWAR-SETTINGS-20261119",
+      "category": "program_reference",
+      "title": "역사전쟁: 삼국시대 · 같은 화면의 설정 열기",
+      "authors": [],
+      "year": null,
+      "urls": ["https://history-war.onrender.com/"],
+      "accessed_on": "2026-11-19",
+      "read_level": "interactive_execution",
+      "read_scope": "데스크톱 Chromium에서 공개 첫 화면의 왼쪽 아래 톱니바퀴로 설정을 열고, 위치와 문서 상태 및 바깥 영역·Escape 동작을 확인했다.",
+      "design_use": "톱니바퀴 옆에서 설정을 펼치고 같은 화면의 본문을 보이게 하는 방식을 적용했다. 좁은 화면에서는 아이콘 위에 펼친다.",
+      "limitations": "참조 화면의 휴대폰 동작과 실제 수업 운영은 확인하지 않았다.",
+      "application_status": "같은 화면에서 펼치는 동작을 적용했다.",
+      "evidence_paths": ["output/development/teacher-space-ui-2026-11-19/README.md"]
+    },
+    {
       "id": "TS-REF-HISTWAR-20261117",
       "category": "program_reference",
       "title": "역사전쟁: 삼국시대 (우측 메뉴 드로어, 수업 관리, 사용 설명서, 교사용 안내)",

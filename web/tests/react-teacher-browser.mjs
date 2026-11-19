@@ -32,10 +32,10 @@ try {
   page.on('request', request => { if (request.url().includes('/react/teacher-workspace.js')) chunks++; if (request.method() === 'GET' && /\/api\/classes\/\d{6}$/.test(request.url())) gets++; });
   await page.route('**/react/teacher-workspace.js', async route => { await gate; await route.continue(); });
   await page.goto(base + '/'); assert.equal(chunks, 0, 'landing does not fetch the teacher React bundle');
-  await page.getByRole('button', { name: '교사 공간', exact: true }).click();
+  await page.getByRole('button', { name: '메뉴 모음', exact: true }).click();
   await page.locator('#teacher-dialog .teacher-return').click(); release();
   await page.waitForTimeout(1800); assert.equal(gets, 0, 'closing during import must not start the class poll');
-  await page.getByRole('button', { name: '교사 공간', exact: true }).click(); await openTeacherTask(page, 'prepare');
+  await page.getByRole('button', { name: '메뉴 모음', exact: true }).click(); await openTeacherTask(page, 'prepare');
   await page.locator('.code').waitFor(); assert.equal(await page.locator('.code').innerText(), lazy.code);
   assert.equal(chunks, 1); checks.push({ lazyTeacherBundle: true, closeDuringImport: true, reopenLegacySession: true }); await page.context().close();
 

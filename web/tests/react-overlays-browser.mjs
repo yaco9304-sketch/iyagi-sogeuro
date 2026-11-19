@@ -265,12 +265,12 @@ try {
   if (offline) {
     p = await open();
     await p.goto(base);
-    const trigger = p.getByRole("button", { name: "교사 공간", exact: true });
+    const trigger = p.getByRole("button", { name: "메뉴 모음", exact: true });
     await trigger.click();
     await p.locator("#teacher-dialog [data-teacher-offline]").waitFor();
     assert.equal(await p.locator("#teacher-dialog .teacher-mode").count(), 0);
     await p
-      .getByRole("button", { name: "교사 공간 닫기", exact: true })
+      .getByRole("button", { name: "메뉴 모음 닫기", exact: true })
       .click();
     assert(await trigger.evaluate((el) => el === document.activeElement));
     await p.context().close();
@@ -287,21 +287,21 @@ try {
       } else await route.continue();
     });
     await p.goto(base);
-    const launch = p.getByRole("button", { name: "교사 공간", exact: true });
+    const launch = p.getByRole("button", { name: "메뉴 모음", exact: true });
     await launch.click();
     await p
       .locator("#teacher-dialog .teacher-error")
-      .getByText("교사 공간을 불러오지 못했어요.", { exact: false })
+      .getByText("메뉴를 불러오지 못했어요.", { exact: false })
       .waitFor();
     await p
-      .getByRole("button", { name: "교사 공간 닫기", exact: true })
+      .getByRole("button", { name: "메뉴 모음 닫기", exact: true })
       .click();
     await launch.click();
-    await p.locator("#teacher-dialog .teacher-view").waitFor();
-    assert.equal(await p.locator("#teacher-dialog .teacher-view").count(), 1);
+    await p.locator("#teacher-dialog .teacher-home").waitFor();
+    assert.equal(await p.locator("#teacher-dialog .teacher-home").count(), 1);
     report.teacher.push({ coldFailureRetry: true, loads });
     await p
-      .getByRole("button", { name: "교사 공간 닫기", exact: true })
+      .getByRole("button", { name: "메뉴 모음 닫기", exact: true })
       .click();
     assert(await launch.evaluate((el) => document.activeElement === el));
     await p.context().close();
@@ -319,21 +319,21 @@ try {
       } catch {}
     });
     await p.goto(base);
-    await p.getByRole("button", { name: "교사 공간", exact: true }).click();
+    await p.getByRole("button", { name: "메뉴 모음", exact: true }).click();
     await p.waitForFunction(
       () => document.querySelector("#teacher-dialog")?.open,
     );
     for (let i = 0; i < 100 && !seen; i++) await p.waitForTimeout(10);
     assert(seen);
     await p
-      .getByRole("button", { name: "교사 공간 닫기", exact: true })
+      .getByRole("button", { name: "메뉴 모음 닫기", exact: true })
       .click();
     release();
     await p.waitForTimeout(150);
-    assert.equal(await p.locator("#teacher-dialog .teacher-view").count(), 0);
-    await p.getByRole("button", { name: "교사 공간", exact: true }).click();
-    await p.locator("#teacher-dialog .teacher-view").waitFor();
-    assert.equal(await p.locator("#teacher-dialog .teacher-view").count(), 1);
+    assert.equal(await p.locator("#teacher-dialog .teacher-home").count(), 0);
+    await p.getByRole("button", { name: "메뉴 모음", exact: true }).click();
+    await p.locator("#teacher-dialog .teacher-home").waitFor();
+    assert.equal(await p.locator("#teacher-dialog .teacher-home").count(), 1);
     report.teacher.push({
       lateImportAfterCloseNoMount: true,
       reopenWorks: true,

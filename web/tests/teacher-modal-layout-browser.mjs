@@ -25,7 +25,7 @@ try{
    let release;const hold=new Promise(r=>release=r);let requested;const requestSeen=new Promise(r=>requested=r);
    await page.route('**/react/teacher-workspace.js',async route=>{requested();await hold;await route.continue();});
    await page.goto(origin);await page.locator('[data-open-teacher]').click();await requestSeen;
-   const loading=await bounds(page);assert.equal(await page.locator('.teacher-loading').innerText(),'교사 공간을 불러오고 있어요.');await page.screenshot({path:`${out}/${name}-loading.png`});release();
+   const loading=await bounds(page);assert.equal(await page.locator('.teacher-loading').innerText(),'메뉴를 불러오고 있어요.');await page.screenshot({path:`${out}/${name}-loading.png`});release();
    await page.locator('#teacher-management').waitFor();assert.equal(await page.locator('.teacher-loading').count(),0);results.push({name,kind:'delayed-load',loading,ready:await bounds(page)});
    await page.locator('#teacher-management').click();
    for(const [width,height]of[[1180,820],[820,1180],[1366,620],[1009,519],[390,844]])for(const scale of[1,2]){
@@ -45,7 +45,7 @@ try{
      results.push({name,width,height,scale,mode,...layout});
     }
    }
-   await page.setViewportSize({width:1180,height:820});await page.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1'));await page.getByRole('button',{name:'← 교사 공간',exact:true}).click();await page.locator('.teacher-workspace').evaluate(e=>e.scrollTop=0);await page.screenshot({path:`${out}/${name}-home.png`});await context.close();
+   await page.setViewportSize({width:1180,height:820});await page.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1'));await page.getByRole('button',{name:'← 메뉴 모음',exact:true}).click();await page.locator('.teacher-workspace').evaluate(e=>e.scrollTop=0);await page.screenshot({path:`${out}/${name}-home.png`});await context.close();
   }finally{await browser.close();}
  }
  assert.deepEqual(errors,[]);

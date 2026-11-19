@@ -43,7 +43,7 @@ function Panel({
           if (!alive) return;
           loading = null;
           setLoading(false);
-          setError("교사 공간을 불러오지 못했어요. 닫았다가 다시 열어 주세요.");
+          setError("메뉴를 불러오지 못했어요. 닫았다가 다시 열어 주세요.");
         }
       },
       dispose() {
@@ -65,13 +65,13 @@ function Panel({
     <>
       <header className="teacher-shell-header">
         <h2 id="teacher-panel-title" tabIndex={-1} ref={initialTitleFocus}>
-          교사 공간
+          메뉴 모음
         </h2>
         <form method="dialog">
           <button
             type="submit"
             className="teacher-return"
-            aria-label="교사 공간 닫기"
+            aria-label="메뉴 모음 닫기"
           >
             닫기 <span aria-hidden="true">×</span>
           </button>
@@ -80,7 +80,7 @@ function Panel({
       <p className="teacher-error" role="alert">
         {error}
       </p>
-      {isLoading ? <p className="teacher-loading" role="status">교사 공간을 불러오고 있어요.</p> : null}
+      {isLoading ? <p className="teacher-loading" role="status">메뉴를 불러오고 있어요.</p> : null}
       <div className="teacher-workspace" ref={host} aria-busy={isLoading}>
         {offline ? (
           <p data-teacher-offline>

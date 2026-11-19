@@ -1,8 +1,41 @@
 @import url("interface-theme.css");
-:is(#settings-dialog,#prince-reading-settings) { width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border: 1px solid var(--shell-border); border-radius: 5px; background-color: var(--shell-paper); color: var(--shell-ink); overflow: hidden; }
-:is(#settings-dialog,#prince-reading-settings)[open] { display: flex; flex-direction: column; }
-:is(#settings-dialog,#prince-reading-settings):modal, :is(#settings-dialog,#prince-reading-settings) .dialog-body { overscroll-behavior: contain; }
-:is(#settings-dialog,#prince-reading-settings)::backdrop { overflow: hidden; overscroll-behavior: contain; }
+:is([aria-controls="settings-dialog"],[aria-controls="prince-reading-settings"]) { anchor-name: --settings-trigger; }
+:is(#settings-dialog,#prince-reading-settings)[data-react-settings] {
+  position: fixed;
+  position-anchor: --settings-trigger;
+  z-index: 12;
+  inset: auto auto max(16px, env(safe-area-inset-bottom, 0px)) max(80px, calc(env(safe-area-inset-left, 0px) + 56px));
+  margin: 0;
+  width: min(25rem, calc(100% - 100px));
+  max-height: min(31rem, calc(100dvh - 48px));
+  border: 1px solid var(--shell-border);
+  border-radius: 5px;
+  background-color: var(--shell-paper);
+  color: var(--shell-ink);
+  overflow: hidden;
+}
+:is(#settings-dialog,#prince-reading-settings)[data-react-settings][open] { display: flex; flex-direction: column; animation: none; }
+:is(#settings-dialog,#prince-reading-settings) .dialog-body { overscroll-behavior: contain; }
+@media (max-width: 600px) {
+  :is(#settings-dialog,#prince-reading-settings)[data-react-settings] {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 56px));
+    width: min(25rem, calc(100% - 32px));
+    max-height: min(31rem, calc(100dvh - 100px));
+  }
+}
+@supports (left: anchor(right)) {
+  :is(#settings-dialog,#prince-reading-settings)[data-react-settings] {
+    left: calc(anchor(right, 72px) + 8px);
+    bottom: anchor(bottom, 16px);
+  }
+  @media (max-width: 600px) {
+    :is(#settings-dialog,#prince-reading-settings)[data-react-settings] {
+      left: anchor(left, 12px);
+      bottom: calc(anchor(top, 64px) + 8px);
+    }
+  }
+}
 :is(#settings-dialog,#prince-reading-settings) .dialog-header { flex-shrink: 0; padding: 18px 24px; border-bottom: 1px solid var(--shell-rule); }
 :is(#settings-dialog,#prince-reading-settings) .dialog-header h2 { font: 700 calc(28px * var(--read-scale,1))/1.4 var(--shell-display); letter-spacing: -.03em; }
 :is(#settings-dialog,#prince-reading-settings) .close-button { background: transparent; }
