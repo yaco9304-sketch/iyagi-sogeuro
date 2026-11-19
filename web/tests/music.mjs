@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
-import { commonMusic, landingMusic, workMusic } from '../dist/music-registry.js';
+import { commonMusic, workMusic } from '../dist/music-registry.js';
 
 const run = process.argv[2];
 if (!run) throw Error('Pass a run started by verify/scripts/launch.sh');
@@ -176,29 +176,10 @@ try {
   await page.keyboard.press('Escape');
   await page.goto(origin);
   await sound(page);
-  await page.locator('.music-source summary').click();
-  assert.equal(await page.locator('#music-credit a').nth(0).getAttribute('href'), landingMusic.sourcePage);
-  assert.equal(await page.locator('#music-credit a').nth(1).getAttribute('href'), landingMusic.licenseUrl);
-  assert((await page.locator('#music-credit').innerText()).includes(landingMusic.attribution));
-  assert((await page.locator('#music-credit').innerText()).includes(landingMusic.modification));
-  assert.match(await page.locator('.music-source').innerText(), /국악 음원은 아직/);
+  assert.equal(await page.locator('#settings-dialog [data-settings-section="sound"] a').count(), 0);
   assert.equal(await page.locator('#music-toggle').getAttribute('aria-pressed'), null);
   assert.equal(await page.locator('#music-status').getAttribute('role'), 'status');
   assert(await page.getByText('모둠에서는 한 기기만 켜요.', { exact: true }).isVisible());
-  for (const link of await page.locator('#music-credit a').all()) {
-    assert.equal(await link.getAttribute('target'), '_blank');
-    assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
-    const before = page.url();
-    await page.route(await link.getAttribute('href'), route => route.fulfill({ contentType: 'text/html', body: '<title>External-link target probe</title>' }));
-    const popupPromise = page.waitForEvent('popup');
-    await link.click();
-    const popup = await popupPromise;
-    await popup.waitForLoadState();
-    assert.equal(await popup.evaluate(() => window.opener), null);
-    assert.equal(page.url(), before);
-    await popup.close();
-  }
-  const creditScreenshot = await shot(page, 'music-source');
   const layouts = [];
   for (const width of [360, 390]) for (const scale of [100, 125]) for (const contrast of ['paper', 'contrast']) {
     await page.setViewportSize({ width, height: 844 });
@@ -209,13 +190,13 @@ try {
     const layout = await page.evaluate(() => ({
       width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
       dialogFits: document.querySelector('#settings-dialog').scrollWidth <= document.querySelector('#settings-dialog').clientWidth,
+      soundFits: document.querySelector('#settings-dialog .dialog-body').scrollHeight <= document.querySelector('#settings-dialog .dialog-body').clientHeight + 1,
       label: parseFloat(getComputedStyle(document.querySelector('[for="music-volume"]')).fontSize),
       output: parseFloat(getComputedStyle(document.querySelector('#music-volume-output')).fontSize),
       status: parseFloat(getComputedStyle(document.querySelector('#music-status')).fontSize),
       notices: [...document.querySelectorAll('#settings-dialog .small-note, #settings-dialog .save-notice')].map(el => parseFloat(getComputedStyle(el).fontSize)),
-      credit: parseFloat(getComputedStyle(document.querySelector('#music-credit')).fontSize),
     }));
-    assert(layout.scrollWidth <= width && layout.dialogFits, JSON.stringify(layout));
+    assert(layout.scrollWidth <= width && layout.dialogFits && layout.soundFits, JSON.stringify(layout));
     assert.equal(layout.label, 16 * scale / 100);
     assert.equal(layout.output, layout.label);
     assert.equal(layout.status, 14 * scale / 100);
@@ -225,10 +206,9 @@ try {
       await button.scrollIntoViewIfNeeded();
       assert(await button.evaluate(el => { const r = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
     }
-    await page.locator('.music-source').scrollIntoViewIfNeeded();
     layouts.push({ width, scalePercent: scale, contrast, ...layout, screenshot: await shot(page, `sound-${width}-${scale}-${contrast}`), controlsReachable: true });
   }
-  step('official credit, two safe new-tab links, actual 100/125% settings and paper/contrast layouts', { creditScreenshot, layouts });
+  step('sound controls fit at 100/125% with both reading contrast settings', { layouts });
 
   const blocked = await open(() => {
     window.originalAudioPlay = HTMLAudioElement.prototype.play;

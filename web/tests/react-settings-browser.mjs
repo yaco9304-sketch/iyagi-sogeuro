@@ -10,7 +10,7 @@ const out = process.env.IYAGI_QA_OUTPUT; assert(out); await mkdir(out, { recursi
 const server = createServer({ store: new RoomStore() }); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
-const report = { cases: [], errors: [], scope: 'Actual system Chrome playback, native dialogs, viewport/touch emulation; no physical tablet or listening study' };
+const report = { cases: [], errors: [], scope: 'Actual system Chrome playback, same-page settings, viewport/touch emulation; no physical tablet or listening study' };
 async function fresh(path = '/') { const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true }); const page = await context.newPage(); page.setDefaultTimeout(10000); page.on('pageerror', e => report.errors.push(e.message)); await page.goto(base + path); return page; }
 async function open(page) { await page.getByRole('button', { name: '설정', exact: true }).click(); await page.locator('[data-setting-page=reading]').waitFor(); }
 async function sound(page) { await page.locator('[data-setting-page=sound]').click(); await page.locator('#music-toggle:enabled').waitFor(); }
@@ -20,7 +20,6 @@ try {
     const savedBefore = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key.startsWith('iyagi-ensemble-solo'))));
     await open(page); await page.locator('#text-size').fill('125'); await page.locator('#line-spacing').selectOption('wide');
     await page.locator('#reading-background').selectOption('contrast'); await sound(page);
-    await page.waitForFunction(src => document.querySelector('#music-credit')?.textContent.includes(src), workMusic[id].title);
     if ((await page.locator('#music-toggle').textContent()) === '음악 켜기') await page.locator('#music-toggle').click();
     await page.waitForFunction(src => { const audio = document.querySelector('#background-music'); return audio && !audio.paused && audio.currentTime > 0 && audio.src.endsWith(src); }, workMusic[id].src);
     await page.locator('#music-volume').fill('37'); await page.locator('#effects-volume').fill('41');
@@ -39,13 +38,14 @@ try {
   for (const path of ['/', '/ensemble.html?solo=happy-prince-v1&seat=1', '/prince-three-nights/index.html']) {
     const page = await fresh(path); await open(page); await sound(page);
     const dialog = page.locator('dialog[data-react-settings]');
-    for (const [width, height] of [[1024,768], [768,1024], [1366,600], [390,844]]) {
+    for (const [width, height] of [[1024,768], [768,1024], [1366,600], [390,844], [320,568]]) {
       await page.setViewportSize({ width, height });
       await page.locator('[data-setting-page=reading]').click(); await page.locator('#text-size').fill('125');
+      await page.locator('#line-spacing').selectOption('wide'); await page.locator('#reading-background').selectOption('contrast');
       for (const tab of ['reading', 'screen', 'sound']) {
         await page.locator(`[data-setting-page=${tab}]`).click();
-        const bounds = await dialog.evaluate(e => { const box = e.getBoundingClientRect(), footer = e.querySelector('.dialog-footer').getBoundingClientRect(), body = e.querySelector('.dialog-body'); return { left: box.left, right: box.right, bottom: box.bottom, footer: footer.bottom, overflow: body.scrollWidth - body.clientWidth }; });
-        assert(bounds.left >= 0 && bounds.right <= width + 1 && bounds.bottom <= height + 1 && bounds.footer <= height + 1 && bounds.overflow <= 1, JSON.stringify({ path, bounds }));
+        const bounds = await dialog.evaluate(e => { const box = e.getBoundingClientRect(), footer = e.querySelector('.dialog-footer').getBoundingClientRect(), body = e.querySelector('.dialog-body'); return { left: box.left, right: box.right, bottom: box.bottom, footer: footer.bottom, overflow: body.scrollWidth - body.clientWidth, vertical: body.scrollHeight - body.clientHeight }; });
+        assert(bounds.left >= 0 && bounds.right <= width + 1 && bounds.bottom <= height + 1 && bounds.footer <= height + 1 && bounds.overflow <= 1 && bounds.vertical <= 1, JSON.stringify({ path, tab, width, height, bounds }));
       }
     }
     await page.locator('#music-volume').fill('0'); assert.equal(await page.locator('#music-volume').inputValue(), '0');

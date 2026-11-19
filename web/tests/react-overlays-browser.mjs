@@ -158,6 +158,8 @@ try {
       ...c.works.map((w) => w.source.url),
       ...c.fonts.map((f) => f.url),
       ...c.music.flatMap((m) => [m.sourcePage, m.licenseUrl]),
+      "https://opengameart.org/content/10-book-page-flips",
+      "https://kenney.nl/assets/interface-sounds",
     ],
   );
   assert(

@@ -99,15 +99,8 @@ select { width: 100%; min-height: 50px; padding: 10px 14px; color: var(--ink); b
 .text-button { background: none; border: none; text-decoration: underline; text-underline-offset: 5px; min-height: 48px; padding: 10px 0; color: #536168; }
 .save-notice:empty { display: none; }
 #music-save-notice:empty { display: none; }
-.music-source p { overflow-wrap: anywhere; }
-.music-source a { color: var(--ink); text-underline-offset: 3px; }
 #settings-dialog .settings-pages { flex-wrap: wrap; }
 #settings-dialog .settings-pages button { white-space: nowrap; }
-#settings-dialog [data-settings-section="sound"] p { margin: 6px 0; }
-#settings-dialog [data-settings-section="sound"] .setting-label { margin: 10px 0 4px; }
-#settings-dialog [data-settings-section="sound"] h3 { margin: 10px 0; }
-#settings-dialog [data-settings-section="sound"] details { padding: 8px 0; }
-#settings-dialog [data-settings-section="sound"] hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
 #effects-save-notice:empty { display: none; }
 .save-notice { padding: 0 28px 20px; margin: 0; font-size: 14px; color: #8a3b2a; }
 details { border-bottom: 1px solid var(--border); padding: 18px 0; }

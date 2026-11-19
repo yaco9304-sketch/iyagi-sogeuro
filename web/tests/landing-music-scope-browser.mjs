@@ -44,7 +44,6 @@ try {
   ]) {
     const page = await open({ width: 1180, height: 820 }, storyApp);
     await page.goto(`${origin}/#solo`, { waitUntil: 'commit' }); await ready(page);
-    assert((await page.locator('#music-credit').textContent()).includes('Growing Up'), `${name}: credit names the track that would play`);
     assert.equal(await enable(page), growingUp, `${name}: an inner route never starts Helios`);
     if (later) await page.waitForFunction(value => document.body.dataset.bgmContext === value, later);
     assert.equal(await playedPath(page), growingUp, `${name}: still Growing Up afterwards`);
@@ -53,7 +52,7 @@ try {
   }
   const page = await open({ width: 1180, height: 820 }, async route => { await new Promise(done => setTimeout(done, 1500)); await route.continue(); });
   await page.goto(`${origin}/#play-modes`, { waitUntil: 'commit' }); await ready(page);
-  assert((await page.locator('#music-credit').textContent()).includes('Helios'), '#play-modes is the landing');
+  assert.equal(await enable(page), helios, '#play-modes is the landing');
   checks.push({ name: 'play-modes before story-app', track: helios });
   await page.context().close();
   if (errors.some(e => !/story-app|Failed to fetch dynamically/.test(e))) assert.deepEqual(errors, []);

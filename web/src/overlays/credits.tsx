@@ -80,6 +80,11 @@ function Credits() {
           </section>
         ))}
       </details>
+      <details>
+        <summary>효과음</summary>
+        <p><Link url="https://opengameart.org/content/10-book-page-flips">책장 녹음 — StarNinjas</Link> · CC0 · 음량 조정</p>
+        <p><Link url="https://kenney.nl/assets/interface-sounds">클릭 — Kenney</Link> · CC0 · 음량 조정</p>
+      </details>
     </>
   );
 }

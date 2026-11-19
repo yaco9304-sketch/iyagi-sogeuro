@@ -20,7 +20,7 @@ try{
  await p.goto(origin+'/prince-three-nights/index.html');await enterPrinceScene(p);await p.locator('#stage[data-phase=n1_context]').waitFor();
  await p.getByRole('button',{name:'설정',exact:true}).click();await p.locator('[data-setting-page=sound]').click();assert.equal(await p.locator('#music-volume').inputValue(),'67');
  await p.locator('#music-toggle').click();await p.waitForFunction(()=>{const a=document.querySelector('#background-music');return a&&!a.paused&&a.currentTime>.2;});
- assert.match(await p.locator('#background-music').getAttribute('src'),/\/assets\/music\/prince-gymnopedie.mp3$/);assert.match(await p.locator('#music-credit').textContent(),/CC BY 4.0/);
+ assert.match(await p.locator('#background-music').getAttribute('src'),/\/assets\/music\/prince-gymnopedie.mp3$/);
  await p.locator('#music-volume').fill('42');assert.equal(await p.evaluate(()=>localStorage.getItem('iyagi-music-volume')),'42');
  await p.locator('#music-toggle').click();assert(await p.locator('#background-music').evaluate(a=>a.paused));
  await p.locator('#prince-reset-settings').click();assert.equal(await p.locator('#music-volume').inputValue(),'30');assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-reading-settings')).scale),100);

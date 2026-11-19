@@ -29,7 +29,6 @@ const sound = async () => {
   await page.getByRole('button', { name: '설정', exact: true }).click();
   await page.locator('[data-setting-page="sound"]').click();
   await page.locator('#music-toggle:not([disabled])').waitFor();
-  if (!await page.locator('.music-source').evaluate(el => el.open)) await page.locator('.music-source summary').click();
 };
 const playing = async src => {
   await page.waitForFunction(src => {
@@ -75,7 +74,6 @@ try {
   await page.goto(origin);
   await sound();
   assert.equal(requests.length,0);
-  assert((await page.locator('#music-credit').innerText()).includes(landingMusic.attribution));
   await page.locator('#music-toggle').click();
   await playing(landingMusic.src);
   record('explicit landing enable decodes Solstice; first visit requests no audio', {requests:[...requests]});
@@ -84,8 +82,7 @@ try {
   await page.waitForURL('**/#solo');
   await playing(commonMusic.src);
   await sound();
-  assert((await page.locator('#music-credit').innerText()).includes(commonMusic.attribution));
-  record('solo uses unchanged Growing Up and matching source credit', true);
+  record('solo uses Growing Up', true);
   await page.keyboard.press('Escape');
   await page.locator('.chapter-nav a[href="#"]').click();
   await playing(landingMusic.src);
@@ -98,7 +95,6 @@ try {
   assert.equal(await page.locator('#music-toggle').innerText(),'음악 켜기');
   await page.locator('#music-toggle').click();
   await playing(commonMusic.src);
-  assert((await page.locator('#music-credit').innerText()).includes(commonMusic.attribution));
   record('returning landing restores Solstice; group explicit enable keeps Growing Up', true);
   await page.keyboard.press('Escape');
   await page.goto(origin);

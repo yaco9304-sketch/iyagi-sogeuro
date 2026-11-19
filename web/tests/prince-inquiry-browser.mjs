@@ -22,7 +22,6 @@ try{
   await openSoloBook(p,work);
   await p.waitForFunction(src=>{const a=document.querySelector('#background-music');return a?.getAttribute('src')===src&&!a.paused&&a.currentTime>.15;},track.src);
   const time=await p.locator('#background-music').evaluate(a=>a.currentTime);await p.waitForTimeout(150);assert(await p.locator('#background-music').evaluate((a,t)=>a.currentTime>t,time));
-  assert.match(await p.locator('#music-credit').textContent(),new RegExp(track.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
   proof.checks.push({work,track:track.title,timeAdvances:true});
  }
  await p.goto(origin+'/prince-three-nights/index.html');await enterPrinceScene(p);await p.locator('#stage[data-phase=n1_context]').waitFor();
