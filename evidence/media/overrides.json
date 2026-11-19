@@ -303407,224 +303407,187 @@
   },
   "web/dist/assets/portraits/rabbit.jpg": {
     "category": "ai_image",
-    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자가 output/assets/images에 제공",
-    "source_url": "미확인",
-    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
-    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nThe rabbit from the Korean classic tale Tokkijeon. A gray-brown wild rabbit with soft fur, two long upright ears, small dark eyes, and a calm, alert, slightly curious expression. Head and upper chest, three-quarter view facing left. Keep both ear tips fully visible. Clear natural animal silhouette, no human clothing.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 A 선택. 두 귀 끝이 모두 보이고 머리가 커서 작은 크기에서도 식별됨. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/rabbit.jpg에 보존",
     "evidence": [
-      "output/assets/images/Rabbit_character_illustration_fo…_154288a7.jpg",
-      "output/development/flow-art-production/selection-C01-E02.json",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/rabbit.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C01_토끼.jpg",
-    "original_filename": "Rabbit_character_illustration_fo…_154288a7.jpg",
-    "selection_reason": "가는 선과 절제된 채색, 귀 전체가 보이는 단순한 구도",
-    "sha256": "b8d069bc31fb08511f22d1ddeeb64f532c69c32d408f423c8d5561157dcce4d3",
-    "source_record": "output/assets/flow-selected/C01_토끼.jpg"
+    "sha256": "ed1ff12e8e0cfbfab67aeadedfb7a16f5befbe61b3411fcbd157687c7075551d",
+    "previous_record": {
+      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "b8d069bc31fb08511f22d1ddeeb64f532c69c32d408f423c8d5561157dcce4d3",
+      "identical_to": "output/assets/flow-selected/C01_토끼.jpg"
+    }
   },
   "web/dist/assets/portraits/turtle.jpg": {
     "category": "ai_image",
-    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자가 output/assets/images에 제공",
-    "source_url": "미확인",
-    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
-    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nThe freshwater softshell turtle (jara) from the Korean classic tale Tokkijeon. Olive-gray skin, small head with a short tubular snout and small dark eyes, a moderately extended flexible neck, and part of a low, flat, smooth leathery shell visible behind. No polygonal scutes and no hard domed shell. Keep the neck natural rather than giraffe-like. Earnest, attentive expression, three-quarter view facing left. No human clothing.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 B 선택. 낮고 매끈한 가죽 등판과 앞다리가 보여 자라로 식별됨. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/turtle.jpg에 보존",
     "evidence": [
-      "output/assets/images/Turtle_character_illustration_fo…_4f5244d4.jpg",
-      "output/development/flow-art-production/selection-C01-E02.json",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/turtle.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C02_자라.jpg",
-    "original_filename": "Turtle_character_illustration_fo…_4f5244d4.jpg",
-    "selection_reason": "얼굴이 크게 읽히고 매끈한 등판을 유지",
-    "sha256": "59bfaf542406f30b81311f8b6499d43f2256f79a87d34b832fc6ed2c60a6af70",
-    "source_record": "output/assets/flow-selected/C02_자라.jpg",
-    "subsequent_uses": [
-      {
-        "date": "2026-11-04",
-        "usage": "토끼전 G1 용궁 체험의 현재 대화 상대 초상, 원본 바이트 수정 없음",
-        "evidence": "output/development/intrinsic-g0-g1-2026-11-04/media-and-text-history.json"
-      }
-    ],
-    "additional_usage": [
-      "2026-11-05 토끼전 문학 수용 v2 · 원본 변경 없이 재사용"
-    ]
+    "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc",
+    "previous_record": {
+      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "59bfaf542406f30b81311f8b6499d43f2256f79a87d34b832fc6ed2c60a6af70",
+      "identical_to": "output/assets/flow-selected/C02_자라.jpg"
+    }
   },
   "web/dist/assets/portraits/king.jpg": {
     "category": "ai_image",
-    "tool": "사용자 제공 AI 이미지. Google Flow 표정 수정 프롬프트 안내 후 제공된 결과; 실제 모델 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자 대화에 첨부한 Downloads 파일",
-    "source_url": "/Users/yaco/Downloads/Refining_dragon_king_facial_expr…_fe0a5054_2K.jpg",
-    "prompt": "용왕의 눈썹·눈매·입매를 부드럽게 수정하는 영문 프롬프트를 대화에서 제공. 파일별 실제 입력문은 미확인.",
-    "reference_input": "C03_용왕.jpg를 참조하도록 안내했으나 실제 제출 입력 로그는 미확인",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:46:17.085636+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
-    "edits": "원본 바이트 그대로 복사; 이미지 편집 없음",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nThe Dragon King of the undersea palace from the Korean classic tale Tokkijeon. An anthropomorphic East Asian dragon face with blue-green scales, two branching antler-like horns, long thin whiskers, a small gold royal headpiece, and a subdued crimson royal robe with a white inner collar. Composed, slightly weary and unwell expression, no smirk, no anger, no villainous features. Front view. Keep both horns and the headpiece fully visible. Simplify tiny costume details.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 A 선택. 수염·뿔·관이 화면 안에 있고 표정이 차분함. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/king.jpg에 보존",
     "evidence": [
-      "output/development/flow-art-production/dragon-expression-selection.json",
-      "/Users/yaco/Downloads/Refining_dragon_king_facial_expr…_fe0a5054_2K.jpg",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/king.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C03_용왕.jpg",
-    "selection_reason": "3번: 이마·눈썹 긴장이 줄고 입매가 자연스러워 경청하는 중립 표정에 가장 적합",
-    "supersedes_source": "output/assets/images/Dragon_King_character_illustration_2e94a48c.jpg",
-    "sha256": "c8cedac6db1aaec424beb385730e1a8b1615da0ccc11dbbbb27ffeb8ae4f6f10",
-    "source_record": "output/assets/flow-selected/C03_용왕.jpg",
-    "subsequent_uses": [
-      {
-        "date": "2026-11-04",
-        "usage": "토끼전 G1 용궁 체험의 현재 대화 상대 초상, 원본 바이트 수정 없음",
-        "evidence": "output/development/intrinsic-g0-g1-2026-11-04/media-and-text-history.json"
-      }
-    ],
-    "additional_usage": [
-      "2026-11-05 토끼전 문학 수용 v2 · 원본 변경 없이 재사용"
-    ]
+    "sha256": "c067d473c7386a59db860dec4e816c9bf625031821d0b2a5d34810f3ddc7b68b",
+    "previous_record": {
+      "tool": "사용자 제공 AI 이미지. Google Flow 표정 수정 프롬프트 안내 후 제공된 결과; 실제 모델 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "c8cedac6db1aaec424beb385730e1a8b1615da0ccc11dbbbb27ffeb8ae4f6f10",
+      "identical_to": "output/assets/flow-selected/C03_용왕.jpg"
+    }
   },
   "web/dist/assets/portraits/minister.jpg": {
     "category": "ai_image",
-    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자가 output/assets/images에 제공",
-    "source_url": "미확인",
-    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
-    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nA fish court minister of the undersea palace from the Korean classic tale Tokkijeon. A fish-shaped head with gray-blue scales and a calm attentive expression, wearing a black Joseon official's hat (samo) and a muted blue official robe with a white inner collar. The fish silhouette must be clearly a fish, distinct from a turtle or dragon. Avoid exaggerated round eyes or comic expressions. Three-quarter view. Keep the complete hat visible.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 B 선택. A는 사람 얼굴에 가까워 어색함. B는 물고기 머리가 분명함. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/minister.jpg에 보존",
     "evidence": [
-      "output/assets/images/Character_illustration_for_child…_fa21f7cb.jpg",
-      "output/development/flow-art-production/selection-C01-E02.json",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/minister.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C04_대신.jpg",
-    "original_filename": "Character_illustration_for_child…_fa21f7cb.jpg",
-    "selection_reason": "물고기 얼굴과 관모가 명확하고 다른 인물과 구별됨",
-    "sha256": "27da0d1ef1b2879772a94025d68b7c0076f3cf95d256fd751aae1b42709e0d67",
-    "source_record": "output/assets/flow-selected/C04_대신.jpg"
+    "sha256": "c349bd9bff86720d65bc4678deb2a8f878191fda480cd04b360e32620cb1dded",
+    "previous_record": {
+      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "27da0d1ef1b2879772a94025d68b7c0076f3cf95d256fd751aae1b42709e0d67",
+      "identical_to": "output/assets/flow-selected/C04_대신.jpg"
+    }
   },
   "web/dist/assets/portraits/gildong.jpg": {
     "category": "ai_image",
-    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자가 output/assets/images에 제공",
-    "source_url": "미확인",
-    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
-    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong as a Korean boy of about twelve in the Joseon era, from the classic tale Hong Gildongjeon. Youthful face, center-parted black hair tied back in a single long braid, plain off-white collar, muted gray-green hanbok jeogori. Calm, thoughtful, slightly serious expression, front view. No topknot, no headband, no beard, no glamorous features, no weapons or warrior accessories.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 A 선택. B는 소나무·구름 장식이 들어가 배경 조건 위반. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/gildong.jpg에 보존",
     "evidence": [
-      "output/assets/images/Character_illustration_for_child…_0623d216.jpg",
-      "output/development/flow-art-production/selection-C01-E02.json",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/gildong.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C05_길동.jpg",
-    "original_filename": "Character_illustration_for_child…_0623d216.jpg",
-    "selection_reason": "지나치게 어린 캐릭터화 없이 소년의 나이가 읽힘",
-    "sha256": "c394c93e04575828ddf17124249f682318b130b79a556e52ba9778932265a304",
-    "source_record": "output/assets/flow-selected/C05_길동.jpg"
+    "sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808",
+    "previous_record": {
+      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "c394c93e04575828ddf17124249f682318b130b79a556e52ba9778932265a304",
+      "identical_to": "output/assets/flow-selected/C05_길동.jpg"
+    }
   },
   "web/dist/assets/portraits/father.jpg": {
     "category": "ai_image",
-    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자가 output/assets/images에 제공",
-    "source_url": "미확인",
-    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
-    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong's father, a middle-aged Joseon-era nobleman official, from the classic tale Hong Gildongjeon. Restrained age lines, short neat beard and mustache, simple topknot with a small band, charcoal-blue robe with a white inner collar. Composed, thoughtful expression, neither cruel, angry, saintly, nor foolish. Front three-quarter view. He is clearly older than his sons.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 A 선택. 인물이 화면을 더 크게 채움. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/father.jpg에 보존",
     "evidence": [
-      "output/assets/images/Character_illustration_of_middle…_31610484.jpg",
-      "output/development/flow-art-production/selection-C01-E02.json",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/father.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C06_아버지.jpg",
-    "original_filename": "Character_illustration_of_middle…_31610484.jpg",
-    "selection_reason": "나이·수염·복장이 명확하고 중립적 표정",
-    "sha256": "c9e397940e6affd6f9f48c84b741ca334ab81fec028fd5f44151293d5c88d610",
-    "source_record": "output/assets/flow-selected/C06_아버지.jpg"
+    "sha256": "53fbc6ae27b87892e9590c15646b67f004a7caf8815a0e84fb921789be7dd510",
+    "previous_record": {
+      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "c9e397940e6affd6f9f48c84b741ca334ab81fec028fd5f44151293d5c88d610",
+      "identical_to": "output/assets/flow-selected/C06_아버지.jpg"
+    }
   },
   "web/dist/assets/portraits/mother.jpg": {
     "category": "ai_image",
-    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자가 output/assets/images에 제공",
-    "source_url": "미확인",
-    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
-    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong's mother, a Joseon-era woman in her late thirties, from the classic tale Hong Gildongjeon. Understated age lines, center-parted black hair gathered into a low bun at the nape with a plain wooden hairpin set naturally through the bun, muted rose-gray hanbok with a white collar. Attentive and composed expression, no tears, no sentimental smile, no glamorous makeup. Front three-quarter view.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 A 선택. 나이 표현이 보임. 비녀가 쪽머리를 지나 양쪽으로 보이는 점은 두 후보 공통. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/mother.jpg에 보존",
     "evidence": [
-      "output/assets/images/Character_illustration_for_child…_f7516371.jpg",
-      "output/development/flow-art-production/selection-C01-E02.json",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/mother.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C07_어머니.jpg",
-    "original_filename": "Character_illustration_for_child…_f7516371.jpg",
-    "selection_reason": "과장된 미소 없이 차분한 표정과 일관된 채색",
-    "sha256": "3823ab37583da98f1eda4941d5b8c96593b47aa817b5e8b9b774aceb642fd61a",
-    "source_record": "output/assets/flow-selected/C07_어머니.jpg"
+    "sha256": "7b485d2c1cbcd51a259c1a72adda8c37d8fdd2bf215c7979e82c74c38fdcf441",
+    "previous_record": {
+      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "3823ab37583da98f1eda4941d5b8c96593b47aa817b5e8b9b774aceb642fd61a",
+      "identical_to": "output/assets/flow-selected/C07_어머니.jpg"
+    }
   },
   "web/dist/assets/portraits/brother.jpg": {
     "category": "ai_image",
-    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
-    "model": "미확인",
-    "source_page": "사용자가 output/assets/images에 제공",
-    "source_url": "미확인",
-    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
-    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
-    "created_at": "미확인",
-    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
-    "copyright": "미확인",
-    "license": "미확인",
-    "usage": "싱글 인물 선택 초상; 기존 생성 참조 원본은 별도 보존",
-    "status": "Phase27 프로그램 적용",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong's older half-brother, a young Joseon-era man of about twenty, from the classic tale Hong Gildongjeon. Simple topknot, clean-shaven, muted sage-green hanbok robe with a white collar. Mature young-adult proportions, a faint family resemblance to a younger boy, neutral and attentive expression, no sneer, no exaggerated superiority. Front view.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 A 선택. 길동보다 성숙한 비율이 더 분명함. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/brother.jpg에 보존",
     "evidence": [
-      "output/assets/images/Character_illustration_for_child…_2aab9d66.jpg",
-      "output/development/flow-art-production/selection-C01-E02.json",
-      "output/development/phase-27/implementation/task.txt"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/brother.jpg"
     ],
-    "identical_to": "output/assets/flow-selected/C08_형.jpg",
-    "original_filename": "Character_illustration_for_child…_2aab9d66.jpg",
-    "selection_reason": "길동과 구별되는 성숙한 얼굴·상투",
-    "sha256": "7e0569b42781b8509fd487f289502db53a931fb3f8659689e31aa4731b0fe87f",
-    "source_record": "output/assets/flow-selected/C08_형.jpg"
+    "sha256": "74baada44cf8fc234d869cae02841183f33cc07f3679ea418eccffaa5baa50b0",
+    "previous_record": {
+      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "model": "미확인",
+      "license": "미확인",
+      "sha256": "7e0569b42781b8509fd487f289502db53a931fb3f8659689e31aa4731b0fe87f",
+      "identical_to": "output/assets/flow-selected/C08_형.jpg"
+    }
   },
   "output/development/phase-27/implementation/focus-p27-focus-worker-20261101222932-11254/roles-honggildong-v2-768-1.png": {
     "sha256": "e88b7787fa94b3efd83d65388971bfa76c7376dca0f624598dc546e7a11693b9",
@@ -397785,52 +397748,24 @@
   },
   "web/dist/assets/reading/tokki-turtle-departs-v2.webp": {
     "category": "ai_image",
-    "tool": "Antigravity CLI built-in subagent image-generator -> core built-in tool generate_image",
-    "model": null,
-    "agent_model": "Gemini 4 Argon (High)",
-    "created_at": "2026-11-05",
-    "prompt": "Use case: illustration-story. Full bleed landscape16:9 original storybook illustration for Korean literature ages10–12. Match the FIRST reference's established watercolor and delicate ink/graphite medium, softly weathered teal/grey-green, muted terracotta, cream and natural wood. No cel animation, saturated cyan glow, shiny3D, yellow parchment filter, dense uniform grain or extra ornamental details. Delicate transparent washes, clearer faces/important gesture, loose less-detailed background. This is original-story recap in third person, not first-person interactive play. Animal identity when present must match given project references: slim grey-brown rabbit with cream chest, long pink-lined ears and dark eyes, no clothes; olive-grey softshell turtle with long cream neck, tubular snout and LOW flat leathery shell, natural four short webbed clawed limbs, not a domed hard tortoise or human arms. Exactly requested characters. Fully include ears/horns/feet, coherent contact shadows, body weight and perspective, avoid standing face-on posing. No text, logos, UI, speech balloons, borders, inset panels or white margins. Keep all key action away from frame edges.\nExactly ONE softshell turtle swimming from palace doorway into open seawater. Reference2 is ONLY the doorway architecture, don't copy its rabbit or turtle pose. Side three-quarter view, turtle full silhouette points diagonally toward upper right, palace behind left with same grey-teal wood frame and stone base. Long neck and slender nose, LOW leathery shell, FOUR short webbed clawed legs in a restrained swimming stroke, no seal/sea-turtle flippers. Two near legs clearly rooted at shoulder and rear body, far legs partly visible behind. Direction and depth clear, not floating over dry floor. All surroundings are underwater with gentle light shafts and sparse plants. No rabbit, king, clothes, bags, scrolls, doors hitting the body, extra animals.",
-    "references": [
-      {
-        "path": "output/assets/tokki-immersive-2026-11-05/court-v4.png",
-        "sha256": "f4df9af0e2b621b0b2f5cccd337fc8426ac80fddb1909c447d2e3e48db6fed45",
-        "bytes": 3232287,
-        "format": "png",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "path": "web/dist/assets/reading/tokki-departure-v1.webp",
-        "sha256": "3e518f73d1b2b69239e952b9ccf37e2b690c72379c227eb36b27fa8d4228808e",
-        "bytes": 368188,
-        "format": "webp",
-        "width": 1448,
-        "height": 1086
-      }
-    ],
-    "original_path": {
-      "subagent_conversation_id": "851cb4d2-0918-4599-b7fc-a0d8767687ef",
-      "transcript_jsonl": "/Users/yaco/.gemini/antigravity-cli/brain/851cb4d2-0918-4599-b7fc-a0d8767687ef/.system_generated/logs/transcript_full.jsonl",
-      "path": "/Users/yaco/.gemini/antigravity-cli/brain/32f01ae1-a916-48f1-b402-3db37a015bc8/turtle_departs_v1_1793886821134.jpg",
-      "sha256": "23c0ba3ad45d373cb8855e3020bd4b5e35a8e1ac0dd3d3f8c41bc009a261b934",
-      "bytes": 836426,
-      "format": "jpeg",
-      "width": 1376,
-      "height": 768,
-      "started_at": "2026-11-05T22:53:17+09:00",
-      "completed_at": "2026-11-05T22:53:41+09:00"
-    },
-    "license": "AGY 이미지생성/참조 입력 권리 증빙 별도 확인 필요",
-    "copyright": "AGY Argon 세션 제작, 실제 이미지 합성 모델ID 미반환",
-    "transformation": "cwebp -q90, 원본 크기 유지, 크롭 없음",
-    "usage": "토끼전 시작화면/원작상황/원작비교/복습영상 포스터",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+    "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
+    "prompt": "Create one full-bleed landscape 16:9 storybook illustration for a Korean children's picture book based on the classic tale Tokkijeon, for readers aged 10-12. Draw the illustration directly on the canvas.\n\nScene: exactly one freshwater softshell turtle (jara) swims away from the doorway of the undersea Dragon King's palace into open seawater, setting out on its journey to the land above. Side three-quarter view. On the left, part of a Korean palace building underwater: weathered gray-teal wooden pillars and beams, a latticed wooden door standing open, curved tiled eaves above, and a low stone base. The turtle's whole body points diagonally toward the upper right, away from the palace. Turtle identity: olive-gray skin, long cream-colored neck, short tubular snout, small dark eye, a LOW, flat, smooth leathery shell without scutes, and four short webbed clawed limbs in a restrained swimming stroke, two near legs clearly attached at the shoulder and rear of the body. Not a domed hard tortoise, not sea-turtle flippers, no clothing, no bags.\n\nAll surroundings are underwater: soft light shafts from the surface above, sparse swaying sea plants and a sandy seabed, gentle sense of depth. Keep the turtle and its key action away from the frame edges.\n\nStyle: delicate watercolor washes with fine, slightly irregular ink and graphite lines, softly weathered teal and gray-green with touches of muted terracotta, cream and natural wood. Loose, less-detailed background, clear turtle silhouette. No rabbit, no Dragon King, no other animals, no text, lettering, logo, speech balloons, border, frame, white margin, inset panels, yellow filter, saturated cyan glow, glossy 3D, or cel animation.",
+    "reference_input": "없음(글 프롬프트만)",
+    "created_at": "2026-11-17",
+    "description": "2026-11-17 재생성 적용본. 후보 B 선택. 자라가 가장자리에서 떨어져 있고 네 다리가 몸에 붙어 보임. A는 자라가 문에 너무 가까움. 이전 파일은 output/assets/flow-regen-2026-11-17/replaced/tokki-turtle-departs-v2.webp에 보존",
     "evidence": [
-      "output/assets/tokki-watercolor-argon-2026-11-05/metadata.json",
-      "output/development/watercolor-recap-2026-11-05/argon/report.md",
-      "output/development/watercolor-recap-2026-11-05/image-comparison.md",
-      "output/development/watercolor-recap-2026-11-05/image-deployment.json"
+      "output/assets/flow-regen-2026-11-17/provenance.json",
+      "output/assets/flow-regen-2026-11-17/selected/tokki-turtle-departs.jpg"
     ],
-    "source_path": "output/assets/tokki-watercolor-argon-2026-11-05/turtle-departs-v1.png"
+    "sha256": "a4305333cb73d1686d809944edd6aeb95ae1cbc3f9c11d1e3767b10a23541561",
+    "previous_record": {
+      "tool": "Antigravity CLI built-in subagent image-generator -> core built-in tool generate_image",
+      "license": "AGY 이미지생성/참조 입력 권리 증빙 별도 확인 필요",
+      "agent_model": "Gemini 4 Argon (High)"
+    }
   },
   "web/dist/assets/reading/tokki-rabbit-ride-v2.webp": {
     "category": "ai_image",
@@ -535995,6 +535930,277 @@
       "output/development/ensemble-scene-art-2026-11-16/media-registration.json"
     ]
   },
+  "output/assets/flow-regen-2026-11-17/replaced/rabbit.jpg": {
+    "category": "ai_image",
+    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자가 output/assets/images에 제공",
+    "source_url": "미확인",
+    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
+    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/images/Rabbit_character_illustration_fo…_154288a7.jpg",
+      "output/development/flow-art-production/selection-C01-E02.json",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C01_토끼.jpg",
+    "original_filename": "Rabbit_character_illustration_fo…_154288a7.jpg",
+    "selection_reason": "가는 선과 절제된 채색, 귀 전체가 보이는 단순한 구도",
+    "sha256": "b8d069bc31fb08511f22d1ddeeb64f532c69c32d408f423c8d5561157dcce4d3",
+    "source_record": "output/assets/flow-selected/C01_토끼.jpg",
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/turtle.jpg": {
+    "category": "ai_image",
+    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자가 output/assets/images에 제공",
+    "source_url": "미확인",
+    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
+    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/images/Turtle_character_illustration_fo…_4f5244d4.jpg",
+      "output/development/flow-art-production/selection-C01-E02.json",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C02_자라.jpg",
+    "original_filename": "Turtle_character_illustration_fo…_4f5244d4.jpg",
+    "selection_reason": "얼굴이 크게 읽히고 매끈한 등판을 유지",
+    "sha256": "59bfaf542406f30b81311f8b6499d43f2256f79a87d34b832fc6ed2c60a6af70",
+    "source_record": "output/assets/flow-selected/C02_자라.jpg",
+    "subsequent_uses": [
+      {
+        "date": "2026-11-04",
+        "usage": "토끼전 G1 용궁 체험의 현재 대화 상대 초상, 원본 바이트 수정 없음",
+        "evidence": "output/development/intrinsic-g0-g1-2026-11-04/media-and-text-history.json"
+      }
+    ],
+    "additional_usage": [
+      "2026-11-05 토끼전 문학 수용 v2 · 원본 변경 없이 재사용"
+    ],
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/king.jpg": {
+    "category": "ai_image",
+    "tool": "사용자 제공 AI 이미지. Google Flow 표정 수정 프롬프트 안내 후 제공된 결과; 실제 모델 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자 대화에 첨부한 Downloads 파일",
+    "source_url": "/Users/yaco/Downloads/Refining_dragon_king_facial_expr…_fe0a5054_2K.jpg",
+    "prompt": "용왕의 눈썹·눈매·입매를 부드럽게 수정하는 영문 프롬프트를 대화에서 제공. 파일별 실제 입력문은 미확인.",
+    "reference_input": "C03_용왕.jpg를 참조하도록 안내했으나 실제 제출 입력 로그는 미확인",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:46:17.085636+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "edits": "원본 바이트 그대로 복사; 이미지 편집 없음",
+    "evidence": [
+      "output/development/flow-art-production/dragon-expression-selection.json",
+      "/Users/yaco/Downloads/Refining_dragon_king_facial_expr…_fe0a5054_2K.jpg",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C03_용왕.jpg",
+    "selection_reason": "3번: 이마·눈썹 긴장이 줄고 입매가 자연스러워 경청하는 중립 표정에 가장 적합",
+    "supersedes_source": "output/assets/images/Dragon_King_character_illustration_2e94a48c.jpg",
+    "sha256": "c8cedac6db1aaec424beb385730e1a8b1615da0ccc11dbbbb27ffeb8ae4f6f10",
+    "source_record": "output/assets/flow-selected/C03_용왕.jpg",
+    "subsequent_uses": [
+      {
+        "date": "2026-11-04",
+        "usage": "토끼전 G1 용궁 체험의 현재 대화 상대 초상, 원본 바이트 수정 없음",
+        "evidence": "output/development/intrinsic-g0-g1-2026-11-04/media-and-text-history.json"
+      }
+    ],
+    "additional_usage": [
+      "2026-11-05 토끼전 문학 수용 v2 · 원본 변경 없이 재사용"
+    ],
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/minister.jpg": {
+    "category": "ai_image",
+    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자가 output/assets/images에 제공",
+    "source_url": "미확인",
+    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
+    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/images/Character_illustration_for_child…_fa21f7cb.jpg",
+      "output/development/flow-art-production/selection-C01-E02.json",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C04_대신.jpg",
+    "original_filename": "Character_illustration_for_child…_fa21f7cb.jpg",
+    "selection_reason": "물고기 얼굴과 관모가 명확하고 다른 인물과 구별됨",
+    "sha256": "27da0d1ef1b2879772a94025d68b7c0076f3cf95d256fd751aae1b42709e0d67",
+    "source_record": "output/assets/flow-selected/C04_대신.jpg",
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/gildong.jpg": {
+    "category": "ai_image",
+    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자가 output/assets/images에 제공",
+    "source_url": "미확인",
+    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
+    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/images/Character_illustration_for_child…_0623d216.jpg",
+      "output/development/flow-art-production/selection-C01-E02.json",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C05_길동.jpg",
+    "original_filename": "Character_illustration_for_child…_0623d216.jpg",
+    "selection_reason": "지나치게 어린 캐릭터화 없이 소년의 나이가 읽힘",
+    "sha256": "c394c93e04575828ddf17124249f682318b130b79a556e52ba9778932265a304",
+    "source_record": "output/assets/flow-selected/C05_길동.jpg",
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/father.jpg": {
+    "category": "ai_image",
+    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자가 output/assets/images에 제공",
+    "source_url": "미확인",
+    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
+    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/images/Character_illustration_of_middle…_31610484.jpg",
+      "output/development/flow-art-production/selection-C01-E02.json",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C06_아버지.jpg",
+    "original_filename": "Character_illustration_of_middle…_31610484.jpg",
+    "selection_reason": "나이·수염·복장이 명확하고 중립적 표정",
+    "sha256": "c9e397940e6affd6f9f48c84b741ca334ab81fec028fd5f44151293d5c88d610",
+    "source_record": "output/assets/flow-selected/C06_아버지.jpg",
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/mother.jpg": {
+    "category": "ai_image",
+    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자가 output/assets/images에 제공",
+    "source_url": "미확인",
+    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
+    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/images/Character_illustration_for_child…_f7516371.jpg",
+      "output/development/flow-art-production/selection-C01-E02.json",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C07_어머니.jpg",
+    "original_filename": "Character_illustration_for_child…_f7516371.jpg",
+    "selection_reason": "과장된 미소 없이 차분한 표정과 일관된 채색",
+    "sha256": "3823ab37583da98f1eda4941d5b8c96593b47aa817b5e8b9b774aceb642fd61a",
+    "source_record": "output/assets/flow-selected/C07_어머니.jpg",
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/brother.jpg": {
+    "category": "ai_image",
+    "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+    "model": "미확인",
+    "source_page": "사용자가 output/assets/images에 제공",
+    "source_url": "미확인",
+    "prompt": "프롬프트 묶음 제공 후 수령. 실제 파일별 제출 문구 미확인.",
+    "reference_input": "미확인 — 파일별 실제 참조 입력 로그 미제공",
+    "created_at": "미확인",
+    "recorded_at": "2026-10-31T04:40:59.225086+00:00",
+    "copyright": "미확인",
+    "license": "미확인",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/images/Character_illustration_for_child…_2aab9d66.jpg",
+      "output/development/flow-art-production/selection-C01-E02.json",
+      "output/development/phase-27/implementation/task.txt"
+    ],
+    "identical_to": "output/assets/flow-selected/C08_형.jpg",
+    "original_filename": "Character_illustration_for_child…_2aab9d66.jpg",
+    "selection_reason": "길동과 구별되는 성숙한 얼굴·상투",
+    "sha256": "7e0569b42781b8509fd487f289502db53a931fb3f8659689e31aa4731b0fe87f",
+    "source_record": "output/assets/flow-selected/C08_형.jpg",
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
+  "output/assets/flow-regen-2026-11-17/replaced/tokki-turtle-departs-v2.webp": {
+    "category": "ai_image",
+    "tool": "Antigravity CLI built-in subagent image-generator -> core built-in tool generate_image",
+    "model": null,
+    "agent_model": "Gemini 4 Argon (High)",
+    "created_at": "2026-11-05",
+    "prompt": "Use case: illustration-story. Full bleed landscape16:9 original storybook illustration for Korean literature ages10–12. Match the FIRST reference's established watercolor and delicate ink/graphite medium, softly weathered teal/grey-green, muted terracotta, cream and natural wood. No cel animation, saturated cyan glow, shiny3D, yellow parchment filter, dense uniform grain or extra ornamental details. Delicate transparent washes, clearer faces/important gesture, loose less-detailed background. This is original-story recap in third person, not first-person interactive play. Animal identity when present must match given project references: slim grey-brown rabbit with cream chest, long pink-lined ears and dark eyes, no clothes; olive-grey softshell turtle with long cream neck, tubular snout and LOW flat leathery shell, natural four short webbed clawed limbs, not a domed hard tortoise or human arms. Exactly requested characters. Fully include ears/horns/feet, coherent contact shadows, body weight and perspective, avoid standing face-on posing. No text, logos, UI, speech balloons, borders, inset panels or white margins. Keep all key action away from frame edges.\nExactly ONE softshell turtle swimming from palace doorway into open seawater. Reference2 is ONLY the doorway architecture, don't copy its rabbit or turtle pose. Side three-quarter view, turtle full silhouette points diagonally toward upper right, palace behind left with same grey-teal wood frame and stone base. Long neck and slender nose, LOW leathery shell, FOUR short webbed clawed legs in a restrained swimming stroke, no seal/sea-turtle flippers. Two near legs clearly rooted at shoulder and rear body, far legs partly visible behind. Direction and depth clear, not floating over dry floor. All surroundings are underwater with gentle light shafts and sparse plants. No rabbit, king, clothes, bags, scrolls, doors hitting the body, extra animals.",
+    "references": [
+      {
+        "path": "output/assets/tokki-immersive-2026-11-05/court-v4.png",
+        "sha256": "f4df9af0e2b621b0b2f5cccd337fc8426ac80fddb1909c447d2e3e48db6fed45",
+        "bytes": 3232287,
+        "format": "png",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "path": "web/dist/assets/reading/tokki-departure-v1.webp",
+        "sha256": "3e518f73d1b2b69239e952b9ccf37e2b690c72379c227eb36b27fa8d4228808e",
+        "bytes": 368188,
+        "format": "webp",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "original_path": {
+      "subagent_conversation_id": "851cb4d2-0918-4599-b7fc-a0d8767687ef",
+      "transcript_jsonl": "/Users/yaco/.gemini/antigravity-cli/brain/851cb4d2-0918-4599-b7fc-a0d8767687ef/.system_generated/logs/transcript_full.jsonl",
+      "path": "/Users/yaco/.gemini/antigravity-cli/brain/32f01ae1-a916-48f1-b402-3db37a015bc8/turtle_departs_v1_1793886821134.jpg",
+      "sha256": "23c0ba3ad45d373cb8855e3020bd4b5e35a8e1ac0dd3d3f8c41bc009a261b934",
+      "bytes": 836426,
+      "format": "jpeg",
+      "width": 1376,
+      "height": 768,
+      "started_at": "2026-11-05T22:53:17+09:00",
+      "completed_at": "2026-11-05T22:53:41+09:00"
+    },
+    "license": "AGY 이미지생성/참조 입력 권리 증빙 별도 확인 필요",
+    "copyright": "AGY Argon 세션 제작, 실제 이미지 합성 모델ID 미반환",
+    "transformation": "cwebp -q90, 원본 크기 유지, 크롭 없음",
+    "usage": "미사용(보존)",
+    "evidence": [
+      "output/assets/tokki-watercolor-argon-2026-11-05/metadata.json",
+      "output/development/watercolor-recap-2026-11-05/argon/report.md",
+      "output/development/watercolor-recap-2026-11-05/image-comparison.md",
+      "output/development/watercolor-recap-2026-11-05/image-deployment.json"
+    ],
+    "source_path": "output/assets/tokki-watercolor-argon-2026-11-05/turtle-departs-v1.png",
+    "status": "2026-11-17 교체 전 배포본 보존"
+  },
   "output/assets/prince-action-video-2026-11-17/original-v1.mp4": {
     "origin": "Google Flow via ego-browser",
     "creator": "Google Flow, UI model Veo 3.1 - Fast",
@@ -536040,5 +536246,25 @@
       "output/development/prince-prose-expansion-2026-11-17/README.md"
     ],
     "usage": "layout verification only; not physical tablet testing"
+  },
+  "web/dist/assets/reactions/swallow-question-ruby-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "evidence": [
+      "output/assets/reaction-videos-2026-11-18/production.json"
+    ],
+    "usage": "행복한 왕자 ensemble-v3 왕자 자리의 제비 질문 반응",
+    "license": "미확인 · Flow 원본 출처 이력 승계",
+    "model": "Veo 3.1 - Lite"
+  },
+  "web/dist/assets/reactions/swallow-question-ruby-v2.webp": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "evidence": [
+      "output/assets/reaction-videos-2026-11-18/production.json"
+    ],
+    "usage": "행복한 왕자 ensemble-v3 왕자 자리의 제비 질문 반응",
+    "license": "미확인 · Flow 원본 출처 이력 승계",
+    "model": "Veo 3.1 - Lite"
   }
 }

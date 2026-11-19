@@ -1,0 +1,486 @@
+{
+  "files": [
+    {
+      "path": "web/dist/assets/reactions/swallow-question-ruby-v2.mp4",
+      "sha256": "59cf3aaf070cd6cc204141c7ca3d6275d10c0680e7fce38f26a06f7ca57068fc",
+      "bytes": 438376,
+      "previous": null,
+      "previousSha256": null
+    },
+    {
+      "path": "web/dist/assets/reactions/swallow-question-ruby-v2.vtt",
+      "sha256": "d4b76c5643931938e538883a22350a6db9f86670c50c3f958c50faa207cfc130",
+      "bytes": 128,
+      "previous": null,
+      "previousSha256": null
+    },
+    {
+      "path": "web/dist/assets/reactions/swallow-question-ruby-v2.webp",
+      "sha256": "ff11db1f7c86857863a0e2368806534e71eb7a87fbdbe124323408c6b18463cc",
+      "bytes": 60696,
+      "previous": null,
+      "previousSha256": null
+    },
+    {
+      "path": "web/dist/assets/portraits/rabbit.jpg",
+      "sha256": "ed1ff12e8e0cfbfab67aeadedfb7a16f5befbe61b3411fcbd157687c7075551d",
+      "bytes": 127978,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/rabbit.jpg",
+      "previousSha256": "b8d069bc31fb08511f22d1ddeeb64f532c69c32d408f423c8d5561157dcce4d3"
+    },
+    {
+      "path": "web/dist/assets/portraits/turtle.jpg",
+      "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc",
+      "bytes": 136586,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/turtle.jpg",
+      "previousSha256": "59bfaf542406f30b81311f8b6499d43f2256f79a87d34b832fc6ed2c60a6af70"
+    },
+    {
+      "path": "web/dist/assets/portraits/king.jpg",
+      "sha256": "c067d473c7386a59db860dec4e816c9bf625031821d0b2a5d34810f3ddc7b68b",
+      "bytes": 107921,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/king.jpg",
+      "previousSha256": "c8cedac6db1aaec424beb385730e1a8b1615da0ccc11dbbbb27ffeb8ae4f6f10"
+    },
+    {
+      "path": "web/dist/assets/portraits/minister.jpg",
+      "sha256": "c349bd9bff86720d65bc4678deb2a8f878191fda480cd04b360e32620cb1dded",
+      "bytes": 138373,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/minister.jpg",
+      "previousSha256": "27da0d1ef1b2879772a94025d68b7c0076f3cf95d256fd751aae1b42709e0d67"
+    },
+    {
+      "path": "web/dist/assets/portraits/gildong.jpg",
+      "sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808",
+      "bytes": 113646,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/gildong.jpg",
+      "previousSha256": "c394c93e04575828ddf17124249f682318b130b79a556e52ba9778932265a304"
+    },
+    {
+      "path": "web/dist/assets/portraits/father.jpg",
+      "sha256": "53fbc6ae27b87892e9590c15646b67f004a7caf8815a0e84fb921789be7dd510",
+      "bytes": 141970,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/father.jpg",
+      "previousSha256": "c9e397940e6affd6f9f48c84b741ca334ab81fec028fd5f44151293d5c88d610"
+    },
+    {
+      "path": "web/dist/assets/portraits/mother.jpg",
+      "sha256": "7b485d2c1cbcd51a259c1a72adda8c37d8fdd2bf215c7979e82c74c38fdcf441",
+      "bytes": 102202,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/mother.jpg",
+      "previousSha256": "3823ab37583da98f1eda4941d5b8c96593b47aa817b5e8b9b774aceb642fd61a"
+    },
+    {
+      "path": "web/dist/assets/portraits/brother.jpg",
+      "sha256": "74baada44cf8fc234d869cae02841183f33cc07f3679ea418eccffaa5baa50b0",
+      "bytes": 107899,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/brother.jpg",
+      "previousSha256": "7e0569b42781b8509fd487f289502db53a931fb3f8659689e31aa4731b0fe87f"
+    },
+    {
+      "path": "web/dist/assets/reading/tokki-turtle-departs-v2.webp",
+      "sha256": "a4305333cb73d1686d809944edd6aeb95ae1cbc3f9c11d1e3767b10a23541561",
+      "bytes": 233580,
+      "previous": "output/assets/flow-regen-2026-11-17/replaced/tokki-turtle-departs-v2.webp",
+      "previousSha256": "e39c86bc02b9ec337b7e463c5a859df9a6d623854ee28c9beb22288ccdb2d760"
+    }
+  ],
+  "questionVideoSource": {
+    "path": "output/assets/reaction-videos-2026-11-18/originals/swallow-question-ruby-v1.mp4",
+    "sha256": "70a3adc82b4e3d23e6bfb1d9bfbce534f54bf3a2894267a74145d14c37803d75",
+    "reference": "web/dist/assets/ensemble/p01.webp",
+    "referenceSha256": "94552979d0d5ffc4a7e3757a92957a781602cf6c4d044117141bb8aeee150b1f",
+    "tool": "Google Flow",
+    "displayedModel": "Veo 3.1 - Lite",
+    "apiModelId": null,
+    "durationSeconds": 6,
+    "hasAudioTrack": false
+  },
+  "local": {
+    "unitTests": 1103,
+    "ownership": true,
+    "ui": {
+      "credits": [
+        {
+          "width": 1024,
+          "height": 768,
+          "works": 5,
+          "links": 22,
+          "keyboardDisclosure": true,
+          "focusRestored": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "works": 5,
+          "links": 22,
+          "keyboardDisclosure": true,
+          "focusRestored": true
+        }
+      ],
+      "portraits": [
+        {
+          "work": "palace-draft-v4",
+          "role": "rabbit",
+          "width": 1024,
+          "file": "rabbit.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "palace-draft-v4",
+          "role": "turtle",
+          "width": 1024,
+          "file": "turtle.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "palace-draft-v4",
+          "role": "king",
+          "width": 1024,
+          "file": "king.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "honggildong-v3",
+          "role": "gildong",
+          "width": 1024,
+          "file": "gildong.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "honggildong-v3",
+          "role": "father",
+          "width": 1024,
+          "file": "father-scholar-v2.webp",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "happy-prince-v1",
+          "role": "prince-statue",
+          "width": 1024,
+          "file": "prince-statue-v1.webp",
+          "natural": [
+            1254,
+            1254
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "everlasting-shirt-v1",
+          "role": "shirt-changnam",
+          "width": 1024,
+          "file": "shirt-changnam-v1.webp",
+          "natural": [
+            1254,
+            1254
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "emperor-clothes-v1",
+          "role": "emperor-minister",
+          "width": 1024,
+          "file": "emperor-minister-v2.webp",
+          "natural": [
+            1254,
+            1254
+          ],
+          "rendered": [
+            148.03125,
+            148.03125
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "palace-draft-v4",
+          "role": "rabbit",
+          "width": 390,
+          "file": "rabbit.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "palace-draft-v4",
+          "role": "turtle",
+          "width": 390,
+          "file": "turtle.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "palace-draft-v4",
+          "role": "king",
+          "width": 390,
+          "file": "king.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "honggildong-v3",
+          "role": "gildong",
+          "width": 390,
+          "file": "gildong.jpg",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "honggildong-v3",
+          "role": "father",
+          "width": 390,
+          "file": "father-scholar-v2.webp",
+          "natural": [
+            1024,
+            1024
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "happy-prince-v1",
+          "role": "prince-statue",
+          "width": 390,
+          "file": "prince-statue-v1.webp",
+          "natural": [
+            1254,
+            1254
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "everlasting-shirt-v1",
+          "role": "shirt-changnam",
+          "width": 390,
+          "file": "shirt-changnam-v1.webp",
+          "natural": [
+            1254,
+            1254
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "work": "emperor-clothes-v1",
+          "role": "emperor-minister",
+          "width": 390,
+          "file": "emperor-minister-v2.webp",
+          "natural": [
+            1254,
+            1254
+          ],
+          "rendered": [
+            80,
+            80
+          ],
+          "horizontalOverflow": 0
+        }
+      ],
+      "reading": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "tokki-turtle-departs-v2.webp",
+          "natural": [
+            1376,
+            768
+          ],
+          "rendered": [
+            366,
+            205.984375
+          ],
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "file": "tokki-turtle-departs-v2.webp",
+          "natural": [
+            1376,
+            768
+          ],
+          "rendered": [
+            357.84375,
+            201.390625
+          ],
+          "horizontalOverflow": 0
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    "reaction": [
+      {
+        "name": "chromium",
+        "width": 1024,
+        "height": 578,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "chromium",
+        "width": 1180,
+        "height": 820,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "chromium",
+        "width": 820,
+        "height": 1180,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "chromium",
+        "width": 1366,
+        "height": 620,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "chromium",
+        "width": 392,
+        "height": 852,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "chromium",
+        "pendingUntilDialogCloses": true,
+        "endedStatePreserved": true,
+        "errorStatePreserved": true,
+        "actorAndOtherPairExcluded": true,
+        "noDuplicateCommit": true,
+        "noReplayOnReload": true,
+        "heldSoloDeliveryStaysText": true
+      },
+      {
+        "name": "webkit",
+        "width": 1024,
+        "height": 578,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "webkit",
+        "width": 1180,
+        "height": 820,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "webkit",
+        "width": 820,
+        "height": 1180,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "webkit",
+        "width": 1366,
+        "height": 620,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "webkit",
+        "width": 392,
+        "height": 852,
+        "actualPairPlayback": true
+      },
+      {
+        "name": "webkit",
+        "pendingUntilDialogCloses": true,
+        "endedStatePreserved": true,
+        "errorStatePreserved": true,
+        "actorAndOtherPairExcluded": true,
+        "noDuplicateCommit": true,
+        "noReplayOnReload": true,
+        "heldSoloDeliveryStaysText": true
+      }
+    ]
+  },
+  "sourceLinkStatus": {
+    "tosaeng": 200,
+    "gildong": 200,
+    "happyPrince": 503,
+    "everlastingShirt": 200,
+    "emperorClothes": 200
+  }
+}

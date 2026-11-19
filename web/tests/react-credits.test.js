@@ -11,7 +11,7 @@ import {
 test("published source model preserves every displayed edition, media record, font and complete music attribution", () => {
   const c = creditsModel();
   assert.deepEqual(
-    c.works,
+    c.works.map(({ title, source }) => ({ title, source })),
     episodes.map((e) => ({
       title: e.title,
       source: {
@@ -23,6 +23,10 @@ test("published source model preserves every displayed edition, media record, fo
       },
     })),
   );
+  assert.equal(c.works.length, 5);
+  assert(c.works.every(work => work.readingCredit.includes("프로그램 제작진")));
+  assert.match(c.works.find(work => work.title === "행복한 왕자").readingCredit, /영어 원문/);
+  assert.match(c.works.find(work => work.title === "벌거벗은 임금님").readingCredit, /덴마크어 원문/);
   for (const [group, raw] of [
     [c.illustrations, [...mediaCredits.landing, ...mediaCredits.illustrations]],
     [c.materials, mediaCredits.materials],

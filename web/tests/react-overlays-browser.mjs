@@ -124,6 +124,7 @@ try {
       w.source.title,
       w.source.edition,
       w.source.provider,
+      w.readingCredit,
       w.source.license,
     ])
       assert(content.includes(value));
@@ -141,6 +142,9 @@ try {
       m.attribution,
     ])
       assert(content.includes(value));
+  assert.equal(await p.locator("#all-sources [data-reading-credit]").count(), 5);
+  assert(content.includes("Veo 3.1 - Lite") && content.includes("swallow-question-ruby-v2.mp4"));
+  assert(!/Inherits source status|Undeployed review evidence|개별 실행 로그 미제공/.test(content));
   const links = await p.locator("#all-sources a").evaluateAll((els) =>
     els.map((e) => ({
       url: e.getAttribute("href"),

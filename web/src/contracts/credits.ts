@@ -6,6 +6,13 @@ import {
   workMusic,
 } from "../../dist/music-registry.js";
 import { array, object, text } from "./common.ts";
+const readingCredits: Record<string, string> = {
+  "palace-draft-v4": "필사본을 읽어 현대 표기로 옮김 · 프로그램 제작진",
+  "honggildong-v3": "경판본을 현대 표기로 옮김 · 프로그램 제작진",
+  "happy-prince-v1": "영어 원문을 한국어로 옮김 · 프로그램 제작진",
+  "everlasting-shirt-v1": "전사본의 옛 표기를 오늘날 표기로 옮김 · 프로그램 제작진",
+  "emperor-clothes-v1": "덴마크어 원문을 한국어로 옮김 · 프로그램 제작진",
+};
 const optional = (value: unknown) => (value == null ? "" : text(value));
 function media(value: unknown) {
   const m = object(value);
@@ -37,6 +44,7 @@ export function creditsModel() {
         s = object(e.source);
       return {
         title: text(e.title),
+        readingCredit: readingCredits[text(e.id)],
         source: {
           url: text(s.url),
           title: text(s.title),

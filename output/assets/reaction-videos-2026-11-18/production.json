@@ -1,0 +1,96 @@
+{
+  "tool": "Google Flow via ego-browser",
+  "project_url": "https://flow.google.com/u/0/project/a6167ce1-423d-4748-963e-89836b5edf78",
+  "balance_observed_before": 30,
+  "items": [
+    {
+      "id": "swallow-accept-ruby",
+      "status": "downloaded",
+      "prompt": "Create one 8-second 16:9 hand-painted watercolor and fine charcoal-ink storybook animation using the attached p01.webp as the exact reference. Preserve the same small natural swallow, dark blue back and wings, warm orange throat, cream belly, long forked tail, same stone ledge and moonlit Victorian rooftops. Fixed medium close framing: keep the full bird, head, feet and tail visible with margins, never tiny. The prince is offscreen to the right and is not newly drawn. No new character, no jewel, no flying away, no carrying or delivering anything. Keep two wings and two feet, no morphing. Maintain visible watercolor paper texture rather than 3D/cartoon rendering. No added writing, subtitles, speech, music or emotional sound effects. The swallow listens toward the offscreen prince, gives a small calm affirmative head dip, briefly opens its beak as if replying, then folds its wings and settles firmly on the ledge, showing willingness to stay and take the request. It does not pick up a jewel or start the delivery. Hold the settled pose at the end.",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/p01.webp",
+          "sha256": "94552979d0d5ffc4a7e3757a92957a781602cf6c4d044117141bb8aeee150b1f"
+        }
+      ],
+      "requested_output_count": 1,
+      "model_ui_label": "Veo 3.1 - Lite",
+      "model_api_id": null,
+      "ui_duration_seconds": 8,
+      "ui_resolution": "720p",
+      "ui_aspect_ratio": "16:9",
+      "ui_cost_credits": 10,
+      "actual_references": [
+        {
+          "asset_path": "/image/0509f58e-e324-41cc-a46d-b739f87e3a47",
+          "width": 1248
+        }
+      ],
+      "submitted_at": "2026-11-18T00:58:49.463Z",
+      "original_path": "output/assets/reaction-videos-2026-11-18/originals/swallow-accept-ruby-v1.mp4",
+      "sha256": "456577bb08fd981160d5fa5ac26f365b0be56d98422d1aec706c1128ad0dd237",
+      "downloaded_at": "2026-11-18T01:02:07.384Z",
+      "suggested_filename": "Swallow_listening_on_stone_ledge_76cb8beb.mp4"
+    },
+    {
+      "id": "swallow-refuse-ruby",
+      "status": "downloaded",
+      "prompt": "Create one 8-second 16:9 hand-painted watercolor and fine charcoal-ink storybook animation using the attached p01.webp as the exact reference. Preserve the same small natural swallow, dark blue back and wings, warm orange throat, cream belly, long forked tail, same stone ledge and moonlit Victorian rooftops. Fixed medium close framing: keep the full bird, head, feet and tail visible with margins, never tiny. The prince is offscreen to the right and is not newly drawn. No new character, no jewel, no flying away, no carrying or delivering anything. Keep two wings and two feet, no morphing. Maintain visible watercolor paper texture rather than 3D/cartoon rendering. No added writing, subtitles, speech, music or emotional sound effects. The swallow glances toward the distant travel route and turns back toward the offscreen prince, takes one small step back, makes a restrained gentle side-to-side head movement while briefly opening its beak to decline. It remains on the ledge with closed wings at the end: this is saying no, not actually leaving.",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/p01.webp",
+          "sha256": "94552979d0d5ffc4a7e3757a92957a781602cf6c4d044117141bb8aeee150b1f"
+        }
+      ],
+      "requested_output_count": 1,
+      "model_ui_label": "Veo 3.1 - Lite",
+      "model_api_id": null,
+      "ui_duration_seconds": 8,
+      "ui_resolution": "720p",
+      "ui_aspect_ratio": "16:9",
+      "ui_cost_credits": 10,
+      "actual_references": [
+        {
+          "asset_path": "/image/0509f58e-e324-41cc-a46d-b739f87e3a47",
+          "width": 1248
+        }
+      ],
+      "submitted_at": "2026-11-18T00:59:10.897Z",
+      "original_path": "output/assets/reaction-videos-2026-11-18/originals/swallow-refuse-ruby-v1.mp4",
+      "sha256": "c75a120e0d8b66e660195602f70ed6466dca10a02b804e2ed9f37a6914b8c6cf",
+      "downloaded_at": "2026-11-18T01:02:00.852Z",
+      "suggested_filename": "Swallow_declining_on_stone_ledge_1dab28b8.mp4"
+    },
+    {
+      "id": "swallow-question-ruby",
+      "status": "downloaded",
+      "prompt": "Create one 8-second 16:9 hand-painted watercolor and fine charcoal-ink storybook animation using the attached p01.webp as the exact reference. Preserve the same small natural swallow, dark blue back and wings, warm orange throat, cream belly, long forked tail, same stone ledge and moonlit Victorian rooftops. Fixed medium close framing: keep the full bird, head, feet and tail visible with margins, never tiny. The prince is offscreen to the right and is not newly drawn. No new character, no jewel, no flying away, no carrying or delivering anything. Keep two wings and two feet, no morphing. Maintain visible watercolor paper texture rather than 3D/cartoon rendering. No added writing, subtitles, speech, music or emotional sound effects. The swallow turns attentively toward the offscreen prince, raises its head and tilts it to one side, briefly opens its beak as if asking a question, then pauses and waits for an answer. It does not nod in agreement, take a jewel, or make any delivery. Keep the curious listening pose at the end.",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/p01.webp",
+          "sha256": "94552979d0d5ffc4a7e3757a92957a781602cf6c4d044117141bb8aeee150b1f"
+        }
+      ],
+      "requested_output_count": 1,
+      "model_ui_label": "Veo 3.1 - Lite",
+      "model_api_id": null,
+      "ui_duration_seconds": 8,
+      "ui_resolution": "720p",
+      "ui_aspect_ratio": "16:9",
+      "ui_cost_credits": 10,
+      "actual_references": [
+        {
+          "asset_path": "/image/0509f58e-e324-41cc-a46d-b739f87e3a47",
+          "width": 1248
+        }
+      ],
+      "submitted_at": "2026-11-18T00:59:13.932Z",
+      "original_path": "output/assets/reaction-videos-2026-11-18/originals/swallow-question-ruby-v1.mp4",
+      "sha256": "70a3adc82b4e3d23e6bfb1d9bfbce534f54bf3a2894267a74145d14c37803d75",
+      "downloaded_at": "2026-11-18T01:01:54.723Z",
+      "suggested_filename": "Swallow_turning_toward_offscreen…_88b8dcfe.mp4"
+    }
+  ],
+  "scope": "Happy Prince pilot, pending user scope clarification; all-reaction catalogue prepared separately",
+  "adoption_status": "Candidates require actual frame review; not all reactions completed"
+}

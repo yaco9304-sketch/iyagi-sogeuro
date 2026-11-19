@@ -3,11 +3,14 @@ export const mediaCredits = {
   "illustrations": [
     {
       "label": "인물 그림",
-      "tool": "사용자가 Google Flow용 프롬프트 제작 흐름에서 제공한 AI 이미지. 개별 실행 로그 미제공.",
+      "tool": "Google Flow",
+      "model": "Nano Banana Pro",
+      "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
       "files": [
         "brother.jpg",
         "father.jpg",
         "gildong.jpg",
+        "king.jpg",
         "minister.jpg",
         "mother.jpg",
         "rabbit.jpg",
@@ -16,7 +19,7 @@ export const mediaCredits = {
     },
     {
       "label": "인물 그림",
-      "tool": "OpenAI built-in image_gen.imagegen",
+      "tool": "OpenAI 이미지 생성(Codex 내장 도구)",
       "files": [
         "emperor-child-v1.webp",
         "emperor-king-v1.webp",
@@ -41,15 +44,8 @@ export const mediaCredits = {
       ]
     },
     {
-      "label": "인물 그림",
-      "tool": "사용자 제공 AI 이미지. Google Flow 표정 수정 프롬프트 안내 후 제공된 결과; 실제 모델 실행 로그 미제공.",
-      "files": [
-        "king.jpg"
-      ]
-    },
-    {
       "label": "체험 장면",
-      "tool": "Kling AI MCP image_to_image (MCP 1.3.3)",
+      "tool": "Kling AI",
       "model": "kling-image-o1",
       "files": [
         "S01.webp",
@@ -63,7 +59,7 @@ export const mediaCredits = {
     },
     {
       "label": "체험 장면",
-      "tool": "Kling AI MCP image_to_image (MCP 1.3.3)",
+      "tool": "Kling AI",
       "model": "gemini-3.1-flash-image",
       "files": [
         "S02.webp"
@@ -71,51 +67,45 @@ export const mediaCredits = {
     },
     {
       "label": "체험 장면",
-      "tool": "GPT built-in image_gen.imagegen; Pillow WebP conversion",
+      "tool": "OpenAI 이미지 생성(Codex 내장 도구)",
       "files": [
         "brother-gildong-pov-v2.webp",
+        "child-procession-pov-v1.webp",
+        "emperor-check-v1.webp",
+        "emperor-child-v1.webp",
+        "emperor-report-v1.webp",
         "gildong-father-pov-v1.webp",
+        "gildong-father-pov-v2.webp",
         "gildong-mother-pov-v1.webp",
         "king-rabbit-pov-v1.webp",
+        "mayor-square-winter-pov-v2.webp",
         "minister-court-pov-v1.webp",
         "parent-child-pov-v1.webp",
+        "prince-depart-v1.webp",
+        "prince-listen-v1.webp",
+        "prince-matchgirl-observation-v5.png",
+        "prince-ruby-away-v5.png",
+        "prince-ruby-before-v5.png",
+        "prince-ruby-returned-v5.png",
         "prince-swallow-pov-v1.webp",
+        "prince-window-observation-v3.png",
+        "prince-writer-observation-v1.png",
         "seamstress-arrival-pov-v6.webp",
         "seamstress-departed-pov-v3.webp",
         "seamstress-table-pov-v6.webp",
+        "shirt-class-v1.webp",
+        "shirt-speak-v1.webp",
         "turtle-court-pov-v1.webp"
       ]
     },
     {
       "label": "체험 장면",
-      "tool": "OpenAI built-in image_gen.imagegen",
-      "files": [
-        "child-procession-pov-v1.webp",
-        "emperor-check-v1.webp",
-        "emperor-child-v1.webp",
-        "emperor-report-v1.webp",
-        "gildong-father-pov-v2.webp",
-        "prince-depart-v1.webp",
-        "prince-listen-v1.webp",
-        "shirt-class-v1.webp",
-        "shirt-speak-v1.webp"
-      ]
-    },
-    {
-      "label": "체험 장면",
-      "tool": "Antigravity built-in subagent image-generator -> core built-in tool generate_image",
+      "tool": "Google Antigravity 이미지 생성",
       "files": [
         "emperor-listen-v1.webp",
         "prince-request-v1.webp",
         "shirt-friend-v1.webp",
         "shirt-home-v1.webp"
-      ]
-    },
-    {
-      "label": "체험 장면",
-      "tool": "GPT built-in image_gen__imagegen (edit of v1 candidate)",
-      "files": [
-        "mayor-square-winter-pov-v2.webp"
       ]
     },
     {
@@ -128,7 +118,7 @@ export const mediaCredits = {
     },
     {
       "label": "책장과 책 표지",
-      "tool": "OpenAI built-in image_gen.imagegen",
+      "tool": "OpenAI 이미지 생성(Codex 내장 도구)",
       "files": [
         "binding-emperor-v1.webp",
         "binding-gildong-v1.webp",
@@ -143,7 +133,7 @@ export const mediaCredits = {
     },
     {
       "label": "읽기 장면 그림",
-      "tool": "OpenAI built-in image_gen.imagegen",
+      "tool": "OpenAI 이미지 생성(Codex 내장 도구)",
       "files": [
         "prince-distant-window-v2.webp",
         "prince-pov-v1.webp",
@@ -168,15 +158,16 @@ export const mediaCredits = {
     },
     {
       "label": "읽기 장면 그림",
-      "tool": "Antigravity CLI built-in subagent image-generator -> core built-in tool generate_image",
-      "license": "AGY 이미지생성/참조 입력 권리 증빙 별도 확인 필요",
+      "tool": "Google Flow",
+      "model": "Nano Banana Pro",
+      "license": "Google 서비스 약관(2026-07-30 발효): Google은 생성 콘텐츠의 소유권을 주장하지 않음",
       "files": [
         "tokki-turtle-departs-v2.webp"
       ]
     },
     {
       "label": "1인칭 체험 그림",
-      "tool": "OpenAI built-in image_gen.imagegen",
+      "tool": "OpenAI 이미지 생성(Codex 내장 도구)",
       "files": [
         "chamber-v1.webp",
         "court-immersive-v4.webp",
@@ -185,12 +176,20 @@ export const mediaCredits = {
         "king-v1.webp",
         "turtle-v1.webp"
       ]
+    },
+    {
+      "label": "체험 반응 영상",
+      "tool": "Google Flow · FFmpeg 편집",
+      "model": "Veo 3.1 - Lite",
+      "files": [
+        "swallow-question-ruby-v2.mp4"
+      ]
     }
   ],
   "materials": [
     {
       "label": "배경 재질",
-      "tool": "Codex가 SVG 코드 작성",
+      "tool": "SVG 코드 직접 작성",
       "files": [
         "book-paper.svg",
         "hanji.svg",
@@ -201,15 +200,15 @@ export const mediaCredits = {
   "landing": [
     {
       "label": "세로 배경 그림",
-      "tool": "built-in image_gen"
+      "tool": "OpenAI 이미지 생성(Codex 내장 도구)"
     },
     {
       "label": "가로 배경 그림",
-      "tool": "Google Flow (Frames to Video)"
+      "tool": "Google Flow"
     },
     {
       "label": "가로 배경 움직임",
-      "tool": "Google Flow (Frames to Video)"
+      "tool": "Google Flow"
     }
   ],
   "fonts": [

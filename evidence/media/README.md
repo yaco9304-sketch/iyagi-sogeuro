@@ -375,5 +375,17 @@ ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다�
 
 2026-11-16 본문 확장 후 장면 연결: [원본·프롬프트·참조·채택21장·재사용14장·안전한 컷편집10장과 해시](../../output/assets/branch-scene-adoption-2026-11-16/provenance.json). 별도 GPT 탭의 실제 Google Flow 생성이며 내부 합성 모델ID와 권리 미확인을 구분했다. 원본31장·실패/제외 보존. [합성 QA 캡처 이력](../../output/development/ensemble-scene-art-2026-11-16/media-registration.json). 메인 자체 확인이며 외부 검수·학생 효과 검증 아님.
 
+## 2026-11-17 인물 초상 8종·자라 출발 장면 재생성
+
+평가보고서(2026-11-17)가 지적한 저작권 증빙 문제에 대응했다. 개별 실행 기록이 없던 인물 초상 8종(rabbit·turtle·king·minister·gildong·father·mother·brother.jpg)과 Antigravity로 만든 `tokki-turtle-departs-v2.webp`를 다시 생성했다. Claude Code가 ego lite 브라우저로 사용자의 Google Flow 로그인 세션을 조작했다. 모델은 화면에 표시된 Nano Banana Pro이며, 내부 모델 ID는 확인하지 못했다. 기존 그림은 참조 이미지로 넣지 않고 글 프롬프트만 썼다. 각 그림마다 후보 2장 중 1장을 Claude Code가 직접 골랐다. 별도 Claude 검수와 두 모델 익명 비교는 하지 않았다. 배포 파일 이름은 그대로 두었다.
+
+- [프롬프트·Flow 프로젝트·미디어 ID·선정 이유·해시](../../output/assets/flow-regen-2026-11-17/provenance.json)
+- 후보 원본: `output/assets/flow-regen-2026-11-17/candidates/`
+- 선정본: `output/assets/flow-regen-2026-11-17/selected/`
+- 교체 전 배포본: `output/assets/flow-regen-2026-11-17/replaced/`
+- 약관 확인: Google 서비스 약관(2026-07-30 발효)의 "Google은 해당 콘텐츠에 대해 소유권을 주장하지 않습니다." 조항. 확인일은 2026-11-17이다. 약관 PDF 사본은 아직 보관하지 않았다.
+
 
 2026-11-17 행복한 왕자 행동 영상: Google Flow의 UI 모델 Veo 3.1 - Fast로 약 8초 사파이어 전달 시안 한 편을 생성했다. [실제 입력·참조 해시·원본·확인 한계](../../output/assets/prince-action-video-2026-11-17/production.json)를 보존한다. 프레임 검토만 했고 앱에는 연결하지 않았다. 원문과 다른 창 진입·램프 불빛 및 오디오 미청취를 기록했다. 두 모델 비교나 Claude 검수를 수행했다고 표시하지 않는다.
+
+2026-11-19 출처 화면·미디어 채택: [초상 8장·삽화 1장·제비 질문 영상과 파생본 해시](../../output/development/media-credits-release-2026-11-19/media-release.json). 원본과 미채택 후보는 제작 기록에 보존했다. 제비 질문 영상의 Flow 화면 모델은 Veo 3.1 - Lite이고 합성 모델 API ID는 미확인이다.

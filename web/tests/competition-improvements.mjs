@@ -65,7 +65,7 @@ async function sources(page, label) {
   await page.locator('#sources-dialog[open]').waitFor();
   const text = await page.locator('#all-sources').innerText();
   for (const episode of episodes) assert(text.includes(episode.title));
-  for (const summary of ['AI 생성 삽화·배경 영상', '배경 재질', '글꼴', '음악']) {
+  for (const summary of ['AI 생성 그림·영상', '배경 재질', '글꼴', '음악']) {
     const control = page.locator('#all-sources summary').filter({ hasText: summary });
     if (!await control.locator('..').evaluate(element => element.open)) await control.click();
   }

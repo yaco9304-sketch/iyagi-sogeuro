@@ -8,7 +8,9 @@ export function editorialText(value) {
     .replace(/제작진이 붙였어요/g, '읽기 쉽게 붙였어요')
     .replace(/제작진이 만든/g, '새로 만든')
     .replace(/제작진이 썼어요/g, '이 프로그램을 위해 썼어요')
-    .replace(/제작진(?:이|의)?\s*/g, '');
+    .replace(/제작진(?:이|의)?\s*/g, '')
+    .replace(/토생전 필사본 · 스캔 PDF\s?(?=\d)/g, '토생전 필사본 · 사진 ')
+    .replace(/(?:스캔 )?PDF\s?(?=\d)/g, '필사본 사진 ');
 }
 const views = new WeakMap();
 export function editorialData(value) {

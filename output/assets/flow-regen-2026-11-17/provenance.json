@@ -1,0 +1,344 @@
+{
+ "purpose": "평가보고서(2026-11-17)의 저작권 증빙 지적 대응: 개별 실행 기록이 없던 인물 초상 8종과 Antigravity 생성 장면 1종을 실행 기록이 남는 Google Flow에서 다시 생성",
+ "requested_by": "사용자 2026-11-17 \"ego(lite) 이용해서 그림 다시 만들고\"",
+ "operator": "Claude Code(Opus 5.5)가 ego lite 브라우저로 사용자 로그인 세션의 Google Flow를 조작",
+ "service": "Google Flow (flow.google.com), PRO 등급 계정, 생성 시 0 크레딧 표시",
+ "model_displayed": "Nano Banana Pro (화면 표시 이름. 내부 모델 ID는 화면에 없음)",
+ "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+ "project_title": "이야기속으로 인물 초상 재제작 2026-11-17",
+ "settings": {
+  "portraits": "이미지 · 1:1 · 출력 2장",
+  "departs": "이미지 · 16:9 · 출력 2장"
+ },
+ "reference_input": "없음. 기존 그림을 참조 이미지로 첨부하지 않고 글 프롬프트만 사용 (권리 이력이 불명확한 기존 그림이 입력되지 않도록)",
+ "prompt_source": "output/development/flow-art-production/Flow_이미지제작_프롬프트.md의 C01–C08 문구에서 참조 첨부 문장을 빼고 인물 설명을 보강. 장면은 기존 tokki-turtle-departs-v2 생성 프롬프트를 글만으로 다시 씀",
+ "terms": {
+  "url": "https://policies.google.com/terms?hl=ko",
+  "effective": "2026-07-30",
+  "checked_at": "2026-11-17",
+  "ownership_quote_ko": "귀하는 일부 Google 서비스를 통해 독창적인 콘텐츠를 생성할 수 있습니다. Google은 해당 콘텐츠에 대해 소유권을 주장하지 않습니다.",
+  "ownership_quote_en": "Some of our services allow you to generate original content. Google won't claim ownership over that content.",
+  "note": "Generative AI Additional Terms(2023-08-09)는 2024-05-22부터 일반 사용자에게 적용되지 않는다고 그 페이지에 표시됨. 약관 확인은 Claude Code의 web-fetch로 수행. 약관 원문 PDF 사본은 아직 보관하지 않음"
+ },
+ "watermark": "오른쪽 아래 등 가장자리에 보이는 표시 없음(눈으로 확인). 보이지 않는 SynthID 여부는 확인하지 않음",
+ "runs": [
+  {
+   "name": "rabbit",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nThe rabbit from the Korean classic tale Tokkijeon. A gray-brown wild rabbit with soft fur, two long upright ears, small dark eyes, and a calm, alert, slightly curious expression. Head and upper chest, three-quarter view facing left. Keep both ear tips fully visible. Clear natural animal silhouette, no human clothing.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:18:16.543Z",
+   "saved": [
+    {
+     "id": "1feaaa81-616e-4210-9894-53678178d26b",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/rabbit-A-1feaaa81.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "ed1ff12e8e0cfbfab67aeadedfb7a16f5befbe61b3411fcbd157687c7075551d"
+    },
+    {
+     "id": "41f81855-5ca9-4cdb-a689-edce2872b857",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/rabbit-B-41f81855.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "307f614ea9209b19628863d03f07e4fe2b1fcd8b0ecfcf128448411f6463a509"
+    }
+   ]
+  },
+  {
+   "name": "turtle",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nThe freshwater softshell turtle (jara) from the Korean classic tale Tokkijeon. Olive-gray skin, small head with a short tubular snout and small dark eyes, a moderately extended flexible neck, and part of a low, flat, smooth leathery shell visible behind. No polygonal scutes and no hard domed shell. Keep the neck natural rather than giraffe-like. Earnest, attentive expression, three-quarter view facing left. No human clothing.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:18:45.308Z",
+   "seconds": 24,
+   "saved": [
+    {
+     "id": "f4f2ada2-3fcf-4478-a124-777898dc997b",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/turtle-A-f4f2ada2.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "460e1c0f5279e10fcd61438ab9411eb8e11b5776b3b831cf6dbc63823df3c2f1"
+    },
+    {
+     "id": "bf37e136-14fc-4159-bc49-3928592db167",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/turtle-B-bf37e136.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc"
+    }
+   ]
+  },
+  {
+   "name": "king",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nThe Dragon King of the undersea palace from the Korean classic tale Tokkijeon. An anthropomorphic East Asian dragon face with blue-green scales, two branching antler-like horns, long thin whiskers, a small gold royal headpiece, and a subdued crimson royal robe with a white inner collar. Composed, slightly weary and unwell expression, no smirk, no anger, no villainous features. Front view. Keep both horns and the headpiece fully visible. Simplify tiny costume details.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:19:15.421Z",
+   "seconds": 24,
+   "saved": [
+    {
+     "id": "b249af81-eca2-4712-8dbc-a4df43f6f523",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/king-A-b249af81.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "c067d473c7386a59db860dec4e816c9bf625031821d0b2a5d34810f3ddc7b68b"
+    },
+    {
+     "id": "77508643-a64c-4019-8a5c-3f06fd852173",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/king-B-77508643.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "643b7ec264c82c8dd5e74e44cfee6579c8c33fa79e4eb4b16018417983e353a5"
+    }
+   ]
+  },
+  {
+   "name": "minister",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nA fish court minister of the undersea palace from the Korean classic tale Tokkijeon. A fish-shaped head with gray-blue scales and a calm attentive expression, wearing a black Joseon official's hat (samo) and a muted blue official robe with a white inner collar. The fish silhouette must be clearly a fish, distinct from a turtle or dragon. Avoid exaggerated round eyes or comic expressions. Three-quarter view. Keep the complete hat visible.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:19:41.153Z",
+   "seconds": 24,
+   "saved": [
+    {
+     "id": "6ac688fe-8797-4dda-8a1e-0038bd45b97b",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/minister-A-6ac688fe.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "fb12139dcfeec1c29704f72a2ffae5287cb7c7f70c310fe0b7f5f44097eeffb9"
+    },
+    {
+     "id": "329216de-fe4e-4fb6-ad40-03c203ef42a5",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/minister-B-329216de.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "c349bd9bff86720d65bc4678deb2a8f878191fda480cd04b360e32620cb1dded"
+    }
+   ]
+  },
+  {
+   "name": "gildong",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong as a Korean boy of about twelve in the Joseon era, from the classic tale Hong Gildongjeon. Youthful face, center-parted black hair tied back in a single long braid, plain off-white collar, muted gray-green hanbok jeogori. Calm, thoughtful, slightly serious expression, front view. No topknot, no headband, no beard, no glamorous features, no weapons or warrior accessories.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:20:06.630Z",
+   "seconds": 24,
+   "saved": [
+    {
+     "id": "899dbcac-7abb-4af7-a8f3-7d60984aade5",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/gildong-A-899dbcac.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808"
+    },
+    {
+     "id": "8787bd1b-3018-4e43-a967-c0659aeb59cc",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/gildong-B-8787bd1b.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "68c2c8ab15c731596448f2ae631c3b0a2d781d71f5ade0cdbccb32a652f6dfa7"
+    }
+   ]
+  },
+  {
+   "name": "father",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong's father, a middle-aged Joseon-era nobleman official, from the classic tale Hong Gildongjeon. Restrained age lines, short neat beard and mustache, simple topknot with a small band, charcoal-blue robe with a white inner collar. Composed, thoughtful expression, neither cruel, angry, saintly, nor foolish. Front three-quarter view. He is clearly older than his sons.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:20:34.602Z",
+   "seconds": 24,
+   "saved": [
+    {
+     "id": "2a5d22f5-19b4-4cb0-a1f2-75776d803630",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/father-A-2a5d22f5.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "53fbc6ae27b87892e9590c15646b67f004a7caf8815a0e84fb921789be7dd510"
+    },
+    {
+     "id": "67b109b7-be88-43cc-8bfc-560195d174ce",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/father-B-67b109b7.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "b35069b7d0312612277993400e9f70c37c5e3af14214690051510dfa19f0fd96"
+    }
+   ]
+  },
+  {
+   "name": "mother",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong's mother, a Joseon-era woman in her late thirties, from the classic tale Hong Gildongjeon. Understated age lines, center-parted black hair gathered into a low bun at the nape with a plain wooden hairpin set naturally through the bun, muted rose-gray hanbok with a white collar. Attentive and composed expression, no tears, no sentimental smile, no glamorous makeup. Front three-quarter view.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:21:05.645Z",
+   "seconds": 30,
+   "saved": [
+    {
+     "id": "bf1a0ee7-f00c-4968-9975-c911a619a5b2",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/mother-A-bf1a0ee7.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "7b485d2c1cbcd51a259c1a72adda8c37d8fdd2bf215c7979e82c74c38fdcf441"
+    },
+    {
+     "id": "0afae57a-e1bc-44b5-ac27-4526e53d7d6e",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/mother-B-0afae57a.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "aa03b9dd591af67afedc1242fb1ae128b9ea95329e20755c25fd9e5e2c95b81f"
+    }
+   ]
+  },
+  {
+   "name": "brother",
+   "prompt": "Create one standalone head-and-shoulders character illustration for a Korean children's picture book, in a square composition. Draw the illustration directly on the canvas.\n\nHong Gildong's older half-brother, a young Joseon-era man of about twenty, from the classic tale Hong Gildongjeon. Simple topknot, clean-shaven, muted sage-green hanbok robe with a white collar. Mature young-adult proportions, a faint family resemblance to a younger boy, neutral and attentive expression, no sneer, no exaggerated superiority. Front view.\n\nUse fine, slightly irregular charcoal ink lines, restrained watercolor washes, simplified natural features, and a small consistent palette, in the gentle style of a modern Korean watercolor picture book. Make the head large enough to remain identifiable at small size. The character should occupy roughly 75-85 percent of the canvas height, with a safe margin around ears, horns, hat, or hairstyle. Keep shoulders secondary and avoid excessive empty space. Clean near-white background with barely visible paper texture. No yellow filter, decorative circle, halo, mounted paper, paper edge, frame, cast shadow, lettering, signature, logo, photorealism, glossy 3D, or anime glamour.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:21:30.811Z",
+   "seconds": 24,
+   "saved": [
+    {
+     "id": "561b970c-5f55-42b1-ba9d-b0c16dedd2c9",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/brother-A-561b970c.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "74baada44cf8fc234d869cae02841183f33cc07f3679ea418eccffaa5baa50b0"
+    },
+    {
+     "id": "7e96153d-3240-40f1-aef6-0f73a60df5eb",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/brother-B-7e96153d.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "7afd6ea38c69200ef7eef541616e58571327b86f005bd1db93f1a2fe5011a5af"
+    }
+   ]
+  },
+  {
+   "name": "departs",
+   "prompt": "Create one full-bleed landscape 16:9 storybook illustration for a Korean children's picture book based on the classic tale Tokkijeon, for readers aged 10-12. Draw the illustration directly on the canvas.\n\nScene: exactly one freshwater softshell turtle (jara) swims away from the doorway of the undersea Dragon King's palace into open seawater, setting out on its journey to the land above. Side three-quarter view. On the left, part of a Korean palace building underwater: weathered gray-teal wooden pillars and beams, a latticed wooden door standing open, curved tiled eaves above, and a low stone base. The turtle's whole body points diagonally toward the upper right, away from the palace. Turtle identity: olive-gray skin, long cream-colored neck, short tubular snout, small dark eye, a LOW, flat, smooth leathery shell without scutes, and four short webbed clawed limbs in a restrained swimming stroke, two near legs clearly attached at the shoulder and rear of the body. Not a domed hard tortoise, not sea-turtle flippers, no clothing, no bags.\n\nAll surroundings are underwater: soft light shafts from the surface above, sparse swaying sea plants and a sandy seabed, gentle sense of depth. Keep the turtle and its key action away from the frame edges.\n\nStyle: delicate watercolor washes with fine, slightly irregular ink and graphite lines, softly weathered teal and gray-green with touches of muted terracotta, cream and natural wood. Loose, less-detailed background, clear turtle silhouette. No rabbit, no Dragon King, no other animals, no text, lettering, logo, speech balloons, border, frame, white margin, inset panels, yellow filter, saturated cyan glow, glossy 3D, or cel animation.",
+   "model": "Nano Banana Pro",
+   "tool": "Google Flow",
+   "project": "https://flow.google.com/project/5c9027c9-e331-4bab-8c0d-e03069fdc764",
+   "generatedAt": "2026-11-17T02:22:50.387Z",
+   "seconds": 30,
+   "saved": [
+    {
+     "id": "115ce3ff-0523-413c-898e-efb4172e5539",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/departs-A-115ce3ff.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "be6c75a7fa6d4fcf0bec66a9b1547e8bdde16c41c1a1b100de38ba20eeab9a2b"
+    },
+    {
+     "id": "3e10c2d8-ca5e-4e79-b4a2-3a707fb0b8e7",
+     "path": "output/assets/flow-regen-2026-11-17/candidates/departs-B-3e10c2d8.jpg",
+     "status": 200,
+     "type": "image/jpeg",
+     "sha256": "c656eb4adb22367051852195efd3733437394f1920d5e6209437141f892e135a"
+    }
+   ]
+  }
+ ],
+ "selection": {
+  "rabbit": {
+   "chosen": "A",
+   "reason": "두 귀 끝이 모두 보이고 머리가 커서 작은 크기에서도 식별됨",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/rabbit.jpg",
+   "deployed": "web/dist/assets/portraits/rabbit.jpg",
+   "deployed_sha256": "ed1ff12e8e0cfbfab67aeadedfb7a16f5befbe61b3411fcbd157687c7075551d",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/rabbit.jpg",
+   "replaced_sha256": "b8d069bc31fb08511f22d1ddeeb64f532c69c32d408f423c8d5561157dcce4d3",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "turtle": {
+   "chosen": "B",
+   "reason": "낮고 매끈한 가죽 등판과 앞다리가 보여 자라로 식별됨",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/turtle.jpg",
+   "deployed": "web/dist/assets/portraits/turtle.jpg",
+   "deployed_sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/turtle.jpg",
+   "replaced_sha256": "59bfaf542406f30b81311f8b6499d43f2256f79a87d34b832fc6ed2c60a6af70",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "king": {
+   "chosen": "A",
+   "reason": "수염·뿔·관이 화면 안에 있고 표정이 차분함",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/king.jpg",
+   "deployed": "web/dist/assets/portraits/king.jpg",
+   "deployed_sha256": "c067d473c7386a59db860dec4e816c9bf625031821d0b2a5d34810f3ddc7b68b",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/king.jpg",
+   "replaced_sha256": "c8cedac6db1aaec424beb385730e1a8b1615da0ccc11dbbbb27ffeb8ae4f6f10",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "minister": {
+   "chosen": "B",
+   "reason": "A는 사람 얼굴에 가까워 어색함. B는 물고기 머리가 분명함",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/minister.jpg",
+   "deployed": "web/dist/assets/portraits/minister.jpg",
+   "deployed_sha256": "c349bd9bff86720d65bc4678deb2a8f878191fda480cd04b360e32620cb1dded",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/minister.jpg",
+   "replaced_sha256": "27da0d1ef1b2879772a94025d68b7c0076f3cf95d256fd751aae1b42709e0d67",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "gildong": {
+   "chosen": "A",
+   "reason": "B는 소나무·구름 장식이 들어가 배경 조건 위반",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/gildong.jpg",
+   "deployed": "web/dist/assets/portraits/gildong.jpg",
+   "deployed_sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/gildong.jpg",
+   "replaced_sha256": "c394c93e04575828ddf17124249f682318b130b79a556e52ba9778932265a304",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "father": {
+   "chosen": "A",
+   "reason": "인물이 화면을 더 크게 채움",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/father.jpg",
+   "deployed": "web/dist/assets/portraits/father.jpg",
+   "deployed_sha256": "53fbc6ae27b87892e9590c15646b67f004a7caf8815a0e84fb921789be7dd510",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/father.jpg",
+   "replaced_sha256": "c9e397940e6affd6f9f48c84b741ca334ab81fec028fd5f44151293d5c88d610",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "mother": {
+   "chosen": "A",
+   "reason": "나이 표현이 보임. 비녀가 쪽머리를 지나 양쪽으로 보이는 점은 두 후보 공통",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/mother.jpg",
+   "deployed": "web/dist/assets/portraits/mother.jpg",
+   "deployed_sha256": "7b485d2c1cbcd51a259c1a72adda8c37d8fdd2bf215c7979e82c74c38fdcf441",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/mother.jpg",
+   "replaced_sha256": "3823ab37583da98f1eda4941d5b8c96593b47aa817b5e8b9b774aceb642fd61a",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "brother": {
+   "chosen": "A",
+   "reason": "길동보다 성숙한 비율이 더 분명함",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/brother.jpg",
+   "deployed": "web/dist/assets/portraits/brother.jpg",
+   "deployed_sha256": "74baada44cf8fc234d869cae02841183f33cc07f3679ea418eccffaa5baa50b0",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/brother.jpg",
+   "replaced_sha256": "7e0569b42781b8509fd487f289502db53a931fb3f8659689e31aa4731b0fe87f",
+   "conversion": "JPEG 그대로 복사"
+  },
+  "departs": {
+   "chosen": "B",
+   "reason": "자라가 가장자리에서 떨어져 있고 네 다리가 몸에 붙어 보임. A는 자라가 문에 너무 가까움",
+   "selected_copy": "output/assets/flow-regen-2026-11-17/selected/tokki-turtle-departs.jpg",
+   "deployed": "web/dist/assets/reading/tokki-turtle-departs-v2.webp",
+   "deployed_sha256": "a4305333cb73d1686d809944edd6aeb95ae1cbc3f9c11d1e3767b10a23541561",
+   "replaced_copy": "output/assets/flow-regen-2026-11-17/replaced/tokki-turtle-departs-v2.webp",
+   "replaced_sha256": "e39c86bc02b9ec337b7e463c5a859df9a6d623854ee28c9beb22288ccdb2d760",
+   "conversion": "Pillow WebP quality 88 method 6, 크기 1376x768 유지"
+  }
+ },
+ "review": "Claude Code 자체 선정. 별도 Claude 검수·두 모델 익명 비교는 하지 않음",
+ "recorded_at": "2026-11-17T02:24:31.531201+00:00"
+}

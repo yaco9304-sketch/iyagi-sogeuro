@@ -1,3 +1,4 @@
+import { ReactionFilm } from './ReactionFilm.js';
 import { PrincePassage, PrinceExchange, PrinceDecision, PrinceComposer } from "./PrincePassage.js";
 import { InformationDialog } from "../components/InformationDialog.js";
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react';
@@ -74,5 +75,5 @@ export function Student({ store, dialog, dialogBody, notice, error }: { store: E
   }, [state.screen]);
   useLayoutEffect(() => { if (state.dialog && !dialog.open) dialog.showModal(); else if (!state.dialog && dialog.open) dialog.close(); }, [dialog, state.dialog]);
   useLayoutEffect(() => { if (state.focus.revision) (document.querySelector<HTMLElement>(state.focus.selector) ?? document.querySelector<HTMLElement>('#stage-title'))?.focus({ preventScroll: state.focus.preventScroll }); }, [state.focus]);
-  return <><Body state={state} store={store} />{state.retry ? <button id="retry-room" type="button" onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button> : null}{createPortal(<DialogBody state={state} store={store} />, dialogBody)}</>;
+  return <><Body state={state} store={store} /><ReactionFilm view={state.screen.kind === 'turn' || state.screen.kind === 'ending' || state.screen.kind === 'role-change' ? state.screen.scene.view : null} />{state.retry ? <button id="retry-room" type="button" onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button> : null}{createPortal(<DialogBody state={state} store={store} />, dialogBody)}</>;
 }

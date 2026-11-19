@@ -1,0 +1,82 @@
+[
+  {
+    "name": "chromium",
+    "width": 1024,
+    "height": 578,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 1180,
+    "height": 820,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 820,
+    "height": 1180,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 1366,
+    "height": 620,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 392,
+    "height": 852,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "pendingUntilDialogCloses": true,
+    "endedStatePreserved": true,
+    "errorStatePreserved": true,
+    "actorAndOtherPairExcluded": true,
+    "noDuplicateCommit": true,
+    "noReplayOnReload": true,
+    "heldSoloDeliveryStaysText": true
+  },
+  {
+    "name": "webkit",
+    "width": 1024,
+    "height": 578,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 1180,
+    "height": 820,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 820,
+    "height": 1180,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 1366,
+    "height": 620,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 392,
+    "height": 852,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "pendingUntilDialogCloses": true,
+    "endedStatePreserved": true,
+    "errorStatePreserved": true,
+    "actorAndOtherPairExcluded": true,
+    "noDuplicateCommit": true,
+    "noReplayOnReload": true,
+    "heldSoloDeliveryStaysText": true
+  }
+]

@@ -37,16 +37,16 @@ function Credits() {
               {work.source.edition}
             </p>
             <p>{work.source.provider}</p>
+            <p data-reading-credit>{work.readingCredit}</p>
             <p>{work.source.license}</p>
           </section>
         ))}
         <p>
-          표시 대목은 원전을 현대어로 옮겼어요. 체험 장면과 다른 선택의 전개는
-          체험을 위해 새로 썼어요.
+          체험 장면과 다른 선택의 이야기는 프로그램 제작진이 새로 썼어요.
         </p>
       </details>
       <details>
-        <summary>AI 생성 삽화·배경 영상</summary>
+        <summary>AI 생성 그림·영상</summary>
         {data.illustrations.map((item, index) => (
           <MediaItem key={index} item={item} />
         ))}

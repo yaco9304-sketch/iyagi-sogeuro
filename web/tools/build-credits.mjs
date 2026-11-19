@@ -7,11 +7,25 @@ const root = resolve(web, '..');
 const provenance = JSON.parse(await readFile(resolve(web, 'assets-provenance.json'), 'utf8'));
 const overrides = JSON.parse(await readFile(resolve(root, 'evidence/media/overrides.json'), 'utf8'));
 const downloads = JSON.parse(await readFile(resolve(root, 'evidence/media/downloads.json'), 'utf8'));
-const known = value => value && !/미확인|미기록|미정/.test(value);
+const known = value => value && !/미확인|미기록|미정|미제공|확인 필요|unknown|not returned|no independent/i.test(value);
+const publicTools = [
+  [/^Google Flow/, 'Google Flow'],
+  [/^Local ffmpeg derivative or frame extraction from Google Flow output$/, 'Google Flow · FFmpeg 편집'],
+  [/image_gen/, 'OpenAI 이미지 생성(Codex 내장 도구)'],
+  [/^Kling/, 'Kling AI'],
+  [/Antigravity/, 'Google Antigravity 이미지 생성'],
+  [/SVG 코드/, 'SVG 코드 직접 작성'],
+];
+const publicTool = tool => {
+  const match = publicTools.find(([pattern]) => pattern.test(tool));
+  if (!match) throw Error(`출처 화면에 표시할 도구 이름을 정해 주세요: ${tool}`);
+  return match[1];
+};
 const groups = [];
 const omitted = [];
-for (const [folder, label] of [['portraits', '인물 그림'], ['scenes', '체험 장면'], ['shelf', '책장과 책 표지'], ['reading', '읽기 장면 그림'], ['pov', '1인칭 체험 그림'], ['paper', '배경 재질']]) {
+for (const [folder, label] of [['portraits', '인물 그림'], ['scenes', '체험 장면'], ['shelf', '책장과 책 표지'], ['reading', '읽기 장면 그림'], ['pov', '1인칭 체험 그림'], ['paper', '배경 재질'], ['reactions', '체험 반응 영상']]) {
   for (const file of (await readdir(resolve(web, 'dist/assets', folder))).sort()) {
+    if (folder === 'reactions' && !file.endsWith('.mp4')) continue;
     const path = `web/dist/assets/${folder}/${file}`;
     const record = overrides[path];
     if (!record?.tool) { omitted.push({ path, field: 'tool' }); continue; }
@@ -20,18 +34,19 @@ for (const [folder, label] of [['portraits', '인물 그림'], ['scenes', '체�
     if (!model) omitted.push({ path, field: 'model' });
     const license = known(record.license) ? record.license : undefined;
     if (!license) omitted.push({ path, field: 'license' });
-    const group = groups.find(item => item.label === label && item.tool === record.tool && item.model === model);
+    const tool = publicTool(record.tool);
+    const group = groups.find(item => item.label === label && item.tool === tool && item.model === model && item.license === license);
     if (group) group.files.push(file);
-    else groups.push({ label, tool: record.tool, ...(model ? { model } : {}), ...(license ? { license } : {}), files: [file] });
+    else groups.push({ label, tool, ...(model ? { model } : {}), ...(license ? { license } : {}), files: [file] });
   }
 }
 const media = {
   illustrations: groups.filter(item => item.label !== '배경 재질'),
   materials: groups.filter(item => item.label === '배경 재질'),
   landing: [
-    { label: '세로 배경 그림', tool: provenance.fullscreen_backgrounds.find(item => item.file === 'dist/assets/scene-portrait.png').tool },
-    { label: '가로 배경 그림', tool: overrides['web/dist/assets/landing-bg-poster.jpg'].tool },
-    { label: '가로 배경 움직임', tool: overrides['web/dist/assets/landing-bg.mp4'].tool },
+    { label: '세로 배경 그림', tool: publicTool(provenance.fullscreen_backgrounds.find(item => item.file === 'dist/assets/scene-portrait.png').tool) },
+    { label: '가로 배경 그림', tool: publicTool(overrides['web/dist/assets/landing-bg-poster.jpg'].tool) },
+    { label: '가로 배경 움직임', tool: publicTool(overrides['web/dist/assets/landing-bg.mp4'].tool) },
   ],
   fonts: [
     { name: provenance.font.name, url: provenance.font.source, license: provenance.font.license },
