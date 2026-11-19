@@ -1,0 +1,186 @@
+{
+  "sourceCommit": "dd66398996753ede9a41934cc26463f9201b085d",
+  "deployments": {
+    "main": {
+      "alias": "https://iyagi-sogeuro.vercel.app",
+      "deploymentId": "dpl_2C1pUsPaqp16MHckQu76Tm6UwUJQ",
+      "status": "Ready"
+    },
+    "legacy": {
+      "alias": "https://iyagi-sogeuro-teacher.vercel.app",
+      "deploymentId": "dpl_FGEWJQ9RSmqf7pnDZtFUv7f6PvGh",
+      "status": "Ready"
+    }
+  },
+  "productionVisual": [
+    {
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "contrast": false,
+      "forced": false,
+      "horizontal": 0,
+      "vertical": 0,
+      "panelWidth": 464,
+      "mainColor": "rgb(96, 58, 48)",
+      "descriptionColor": "rgb(241, 224, 208)",
+      "backdrop": "rgba(37, 42, 38, 0.26)",
+      "art": true,
+      "menu": [
+        {
+          "height": 92,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        }
+      ],
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "contrast": false,
+      "forced": false,
+      "horizontal": 0,
+      "vertical": 0,
+      "panelWidth": 390,
+      "mainColor": "rgb(96, 58, 48)",
+      "descriptionColor": "rgb(241, 224, 208)",
+      "backdrop": "rgba(37, 42, 38, 0.26)",
+      "art": true,
+      "menu": [
+        {
+          "height": 92,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        }
+      ],
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scale": 2,
+      "contrast": false,
+      "forced": false,
+      "horizontal": 0,
+      "vertical": 336,
+      "panelWidth": 320,
+      "mainColor": "rgb(96, 58, 48)",
+      "descriptionColor": "rgb(241, 224, 208)",
+      "backdrop": "rgba(37, 42, 38, 0.26)",
+      "art": false,
+      "menu": [
+        {
+          "height": 227.84375,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 237.125,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 226.84375,
+          "titleAboveDescription": true
+        }
+      ],
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "contrast": true,
+      "forced": false,
+      "horizontal": 0,
+      "vertical": 0,
+      "panelWidth": 390,
+      "mainColor": "rgb(255, 255, 255)",
+      "descriptionColor": "rgb(51, 51, 51)",
+      "backdrop": "rgba(37, 42, 38, 0.26)",
+      "art": false,
+      "menu": [
+        {
+          "height": 92,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        }
+      ],
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "contrast": false,
+      "forced": true,
+      "horizontal": 0,
+      "vertical": 0,
+      "panelWidth": 390,
+      "mainColor": "rgb(255, 255, 255)",
+      "descriptionColor": "rgb(0, 0, 0)",
+      "backdrop": "rgb(255, 255, 255)",
+      "art": false,
+      "menu": [
+        {
+          "height": 92,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        },
+        {
+          "height": 84.015625,
+          "titleAboveDescription": true
+        }
+      ],
+      "focusRestored": true
+    }
+  ],
+  "productionRoutes": {
+    "layout": [
+      {
+        "width": 1180,
+        "height": 820,
+        "panelWidth": 464,
+        "threeMenuEntries": true,
+        "bothModes": true,
+        "focusReturned": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "panelWidth": 390,
+        "threeMenuEntries": true,
+        "bothModes": true,
+        "focusReturned": true
+      }
+    ],
+    "canonicalDirectEntry": true,
+    "setupWorks": 5,
+    "legacyLink": true,
+    "pageErrors": []
+  }
+}
