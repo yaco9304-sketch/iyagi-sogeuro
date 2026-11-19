@@ -10,14 +10,18 @@ export function edition(value: unknown): 'ensemble-v1' | 'ensemble-v2' | 'ensemb
 export type Edition = ReturnType<typeof edition>;
 export function mark(value: unknown) { const m = object(value); return { page: numeric(m.page), block: numeric(m.block) }; }
 export type SourceMark = ReturnType<typeof mark>;
+export type LensKind = 'character' | 'self' | 'both';
+export const lensKind = (value: unknown): LensKind | '' => (value === 'character' || value === 'self' || value === 'both' ? value : '');
 export function event(value: unknown) {
   const e = object(value);
-  return { id: numeric(e.id), node: text(e.node), scene: numeric(e.scene), actor: seat(e.actor), action: text(e.action), role: text(e.role), label: text(e.label), ...(e.speech === undefined ? {} : { speech: text(e.speech) }), private: logical(e.private), requestId: e.requestId == null ? null : text(e.requestId) };
+  return { id: numeric(e.id), node: text(e.node), scene: numeric(e.scene), actor: seat(e.actor), action: text(e.action), role: text(e.role), label: text(e.label), ...(e.speech === undefined ? {} : { speech: text(e.speech) }), private: logical(e.private), requestId: e.requestId == null ? null : text(e.requestId), ...(lensKind(e.lens) ? { lens: lensKind(e.lens) } : {}) };
 }
 export type StoryEvent = ReturnType<typeof event>;
+export type ExtraKind = 'author' | 'self';
+export const extraKind = (value: unknown): ExtraKind | '' => (value === 'author' || value === 'self' ? value : '');
 function reflection(value: unknown) {
-  const r = object(value);
-  return { ...r, text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }) };
+  const r = object(value), extra = r.extra == null ? null : object(r.extra), kind = extraKind(extra?.kind);
+  return { ...r, text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }), ...(r.meaning == null ? {} : { meaning: text(r.meaning) }), ...(extra && kind ? { extra: { kind, text: text(extra.text) } } : {}) };
 }
 export type Reflection = ReturnType<typeof reflection>;
 export function world(value: unknown) {
@@ -45,12 +49,12 @@ export function solo(value: unknown) {
   const w = world(s.world), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
   if (entry) { const [id, role] = entry.key.split('/'), context = connectedEntry(id, role); if (id !== w.episode || context?.seat !== w.members.indexOf('me')) throw new Error('처음 읽은 대목과 내 인물을 확인해 주세요.'); }
   if (s.proseEdition !== undefined && (s.proseEdition !== 'prince-prose-v1' || w.episode !== 'happy-prince-v1' || w.edition !== 'ensemble-v3')) throw new Error('이야기 원고 판본을 확인해 주세요.');
-  return { ...s, ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
+  return { ...s, ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), ...(typeof s.previousId === 'string' ? { previousId: s.previousId } : {}), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
 }
 export type Solo = ReturnType<typeof solo>;
 export function current(value: unknown) {
   const v = object(value);
-  return { edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private) }; }), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event) }; }) };
+  return { form: v.form === 'evidence-v1' ? 'evidence-v1' as const : null, edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private) }; }), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event) }; }) };
 }
 export type Current = ReturnType<typeof current>;
 export function roomSnapshot(value: unknown) {
@@ -89,11 +93,11 @@ export function briefing(value: unknown) {
   return { lines: array(b.lines, text), frame: f ? { known: text(f.known), purpose: text(f.purpose), constraint: text(f.constraint), unknown: text(f.unknown) } : null };
 }
 export type Briefing = ReturnType<typeof briefing>;
-export type Draft = { selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null };
+export type Draft = { selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null; meaning: string; extraKind: ExtraKind | ''; extraText: string; lens: LensKind | '' };
 export function draft(value: unknown, defaults: Draft): Draft {
   if (value == null) return defaults;
   const d = object(value);
   let sourceMark: SourceMark | null = null;
   if (d.sourceMark != null) try { sourceMark = mark(d.sourceMark); } catch {}
-  return { selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };
+  return { lens: lensKind(d.lens), meaning: typeof d.meaning === 'string' ? d.meaning : '', extraKind: extraKind(d.extraKind), extraText: typeof d.extraText === 'string' ? d.extraText : '', selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };
 }

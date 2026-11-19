@@ -1,3 +1,9 @@
+// Classes opened with this form require a marked line, its meaning, and the student's thought.
+export const reflectionForm = 'evidence-v1';
+// Why a student chose an action at a key scene. Recorded for reflection, never scored.
+export const choiceLenses = { character: '이 인물이라면 이렇게 할 것 같아서', self: '내가 하고 싶어서', both: '둘 다' };
+// Short button text for the same choices; the question beside them supplies the rest.
+export const choiceLensButtons = { character: '이 인물이라면', self: '내가 하고 싶어서', both: '둘 다' };
 export const thoughtChanges = { same: '생각이 그대로예요', clearer: '생각은 같고, 까닭이 더 분명해졌어요', changed: '생각이 달라졌어요' };
 export const discussionChanges = { same: '처음 생각 그대로예요', clearer: '생각은 같고, 까닭이 더 분명해졌어요', changed: '생각을 바꾸었어요' };
 

@@ -1,7 +1,8 @@
 import { ensembleWritingVersion } from '../dist/ensemble-content.js';
 import { ensembleWritingRecords } from './ensemble-flow.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
-import { readingMark, thoughtChanges, discussionChanges } from '../dist/reading-support.js';
+import { readingMark, thoughtChanges, discussionChanges, choiceLenses, reflectionForm } from '../dist/reading-support.js';
+import { validReflectionParts } from '../dist/ensemble-engine.js';
 import { readingWritingDefinition, normalizeReadingWriting, readingWritingText } from './class-reading-writing.js';
 import { createHash } from 'node:crypto';
 import { RoomError, requestId } from './room-store.js';
@@ -16,7 +17,10 @@ const plain = value => value && typeof value === 'object' && !Array.isArray(valu
 const fields = (value, keys) => need(plain(value) && Object.keys(value).every(k => keys.includes(k)), '제출 형식을 확인해 주세요.', 400);
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export const historyLimit = 10;
-const words = (speeches, reflections) => JSON.stringify([speeches.map(v => [v.requestId, v.text]).sort(), reflections.map(v => [v.passage, v.text, v.interpretation ?? null, v.source ?? null, v.mark ?? null, v.change ?? null, v.discussionChange ?? null, v.discussionReason ?? null]).sort()]);
+const words = (speeches, reflections) => JSON.stringify([speeches.map(v => [v.requestId, v.text]).sort(), reflections.map(v => [
+ v.passage, v.text, v.interpretation ?? null, v.source ?? null, v.mark ?? null, v.change ?? null,
+ v.discussionChange ?? null, v.discussionReason ?? null, v.meaning ?? null, v.lens ?? null, v.extra ?? null
+]).sort()]);
 const sameWords = (old, speeches, reflections) => words(old.speeches, old.reflections) === words(speeches, reflections);
 function lesson(store, code) {
  const c = store.classrooms[code]; need(c && store.clock() < expiresAt(c, store.ttlMs), '수업 기록을 찾을 수 없어요.', 404);
@@ -49,8 +53,10 @@ export function putStudentWriting(store, code, token, input) {
   const index = actions.findIndex(a => a.requestId === value.requestId); need(index >= 0 && !seen.has(value.requestId), '실제로 전한 대사인지 확인해 주세요.', 400); seen.add(value.requestId);
   const h = history[index]; need(h.kind !== 'action', '물건 행동에는 대사를 제출할 수 없어요.', 400); return { requestId: value.requestId, sequence: index, text: value.text, action: h.action, meaning: h.gist, speaker: h.speaker, response: h.response, origin: h.origin };
  });
+ const evidenceForm = room.reflectionForm === reflectionForm && definition.roleLearning;
  reflections = Object.entries(input.reflections).map(([id, value]) => {
-  if (typeof value !== 'string') { need(definition.learningSupport, '이 판본은 글만 제출할 수 있어요.', 400); fields(value, ['text', 'mark', 'change', 'discussionChange', ...(definition.roleLearning ? ['discussionReason'] : [])]); }
+  if (evidenceForm) need(typeof value !== 'string', '작품에서 말을 짚고, 그 말에서 알 수 있는 것과 내 생각을 모두 적어 주세요.', 400);
+  if (typeof value !== 'string') { need(definition.learningSupport, '이 판본은 글만 제출할 수 있어요.', 400); fields(value, ['text', 'mark', 'change', 'discussionChange', ...(definition.roleLearning ? ['discussionReason'] : []), ...(evidenceForm ? ['meaning', 'lens', 'extra'] : [])]); }
   const text = typeof value === 'string' ? value : value.text;
   const reading = definition.work.readings.find(r => (r.id || r.passage) === id); need(reading && typeof text === 'string' && [...text].length <= 1000, '감상 대목과 글 길이를 확인해 주세요.', 400);
   // A student excluded before reading their own story has no reading to reflect on.
@@ -67,7 +73,17 @@ export function putStudentWriting(store, code, token, input) {
    if (value.discussionChange != null) { need(Object.hasOwn(discussionChanges, value.discussionChange), '토의 뒤 생각 선택을 확인해 주세요.', 400); discussionChange = value.discussionChange; }
    if (value.change != null) { need(Object.hasOwn(thoughtChanges, value.change), '생각 변화 선택을 확인해 주세요.', 400); change = value.change; }
   }
-  return { passage: id, text, title: reading.title || id, ...(definition.learningSupport ? { mark, change, discussionChange, ...(definition.roleLearning ? { discussionReason } : {}) } : {}) };
+  // evidence-v1: a written thought needs its marked line and what that line shows; choices alone may be sent.
+  let evidence = {};
+  if (evidenceForm && typeof value !== 'string') {
+   need(value.lens == null || Object.hasOwn(choiceLenses, value.lens), '행동을 고른 까닭을 다시 골라 주세요.', 400);
+   const parts = { ...(value.meaning ? { meaning: value.meaning } : {}), ...(value.extra != null ? { extra: value.extra } : {}) };
+   need((value.meaning === undefined || value.meaning === '' || typeof value.meaning === 'string') && validReflectionParts(parts), '짧은 글은 500자, 더 생각해 본 글은 1,000자 안으로 적어 주세요.', 400);
+   const meaning = parts.meaning?.trim() || '';
+   need(!(text.trim() || meaning || parts.extra) || (text.trim() && meaning && value.mark?.page !== undefined), '작품에서 말을 짚고, 그 말에서 알 수 있는 것과 내 생각을 모두 적어 주세요.', 400);
+   evidence = { meaning, lens: value.lens ?? null, extra: parts.extra ? { kind: parts.extra.kind, text: parts.extra.text.trim() } : null };
+  }
+  return { passage: id, text, title: reading.title || id, ...(definition.learningSupport ? { mark, change, discussionChange, ...(definition.roleLearning ? { discussionReason } : {}) } : {}), ...evidence };
  });
  }
  const next = structuredClone(c), old = c.writings?.[key];
@@ -157,7 +173,11 @@ export function teacherWritingText(store, code, token) {
   for (const r of records) {
    lines.push('', `${r.group}모둠 ${r.pair}쌍 · ${r.nickname} · ${r.role}`);
    for (const speech of r.speeches) lines.push(`[${speech.meaning}]`, speech.text);
-   for (const reflection of r.reflections) lines.push(`[${reflection.title}]`, reflection.text, '함께 읽은 원작 요약', reflection.source.text);
+   for (const reflection of r.reflections) {
+    if (!reflection.meaning) { lines.push(`[${reflection.title}]`, reflection.text, '함께 읽은 원작 요약', reflection.source.text); continue; }
+    lines.push(`[${reflection.title}]`, ...(reflection.lens ? [`행동을 고른 까닭 · ${reflection.lens}`] : []), `짚은 말 · ${reflection.source.label}`, reflection.source.text, '이 말에서 알 수 있는 것', reflection.meaning, '그래서 이 인물을 어떻게 생각하나요', reflection.text);
+    if (reflection.extra) lines.push(reflection.extra.kind === 'author' ? '더 생각해 보기 · 작가의 뜻' : '더 생각해 보기 · 내 삶과 견주기', reflection.extra.text);
+   }
   }
   return {filename:`수업-${c.code}-학생글.txt`, text:lines.join('\n')+'\n'};
  }
@@ -197,6 +217,9 @@ export function teacherWritingText(store, code, token) {
    if (mine?.discussionChange) lines.push(indent(`토의 뒤 내 생각: ${discussionChanges[mine.discussionChange]}`));
    if (mine?.mark) lines.push(indent(`표시한 말: ${mine.mark.text}`));
    if (mine?.change) lines.push(indent(`읽고 난 내 생각: ${thoughtChanges[mine.change]}`));
+   if (mine?.lens) lines.push(indent(`처음 행동을 고른 까닭: ${choiceLenses[mine.lens]}`));
+   if (mine?.meaning) lines.push(indent(`짚은 말에서 알 수 있는 것: ${mine.meaning}`));
+   if (mine?.extra) lines.push(indent(`${mine.extra.kind === 'author' ? '더 생각해 보기 · 작가의 뜻' : '더 생각해 보기 · 내 삶과 견주기'}: ${mine.extra.text}`));
   }
   const teacherNote = c.feedback?.[`${r.round}:${r.participant}`];
   if (teacherNote?.text) lines.push('', `[교사 피드백 · ${teacherNote.writingRevision}회째 제출 글에 대한 의견]`, teacherNote.text);

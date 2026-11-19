@@ -8,7 +8,7 @@ const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r))
 const checks=[],errors=[];
 try{for(const id of Object.keys(ensembleWorks))for(const [width,height]of [[1024,768],[768,1024],[390,844]]){
  const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));await p.goto(`http://127.0.0.1:${server.address().port}/ensemble.html?solo=${id}&seat=0`);
- while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();await p.locator('[data-first-reading=start]').click();while(await p.locator('[data-do=npc]').count())await p.locator('[data-do=npc]').click();await p.locator('[name=action]').first().check();await p.locator('#act .primary').click();
+ while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();await p.locator('[data-first-reading=start]').click();while(await p.locator('[data-do=npc]').count())await p.locator('[data-do=npc]').click();await p.locator('[name=action]').first().check();await p.locator('#act .primary').click();if(await p.locator('[data-lens]').count())await p.locator('[data-lens]').first().click();
  while(await p.locator('[data-do=npc]').count())await p.locator('[data-do=npc]').click();
  if(await p.locator('[data-do=confirm-role]').count())await p.locator('[data-do=confirm-role]').click();
  await p.locator('#write-own summary').click();await p.locator('#speech').fill('도중에 적던 나의 말');

@@ -1,0 +1,218 @@
+{
+  "unitTests": {
+    "passed": 1099,
+    "failed": 0,
+    "reflectionTests": 38
+  },
+  "differentCharacterClasses": [
+    {
+      "id": "palace-draft-v4",
+      "turns": 22,
+      "multiplayer": true,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "honggildong-v3",
+      "turns": 28,
+      "multiplayer": true,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "turns": 34,
+      "multiplayer": true,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "turns": 24,
+      "multiplayer": true,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "turns": 20,
+      "multiplayer": true,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    }
+  ],
+  "soloRoles": 10,
+  "sameCharacterClassReflection": [
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "king",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "father",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-swallow",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "required": true,
+      "reloadAndResize": true,
+      "teacherRecord": true
+    }
+  ],
+  "sameCharacterClassSetup": [
+    {
+      "work": "palace-draft-v4",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": true
+    },
+    {
+      "work": "honggildong-v3",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    },
+    {
+      "work": "happy-prince-v1",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "createdInModal": true,
+      "fourBrowserStudents": true,
+      "pauseResume": true,
+      "noIframeOrNavigation": true,
+      "modeSwitchSessionPreserved": true,
+      "closeStopsPolling": true,
+      "lostCreateExactRetry": false
+    }
+  ],
+  "scope": "Local Chrome emulation with a disposable memory server and synthetic participants.",
+  "releaseCandidateSameCharacterEndToEnd": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "students": 4,
+      "submissions": 4,
+      "txtAndJson": true,
+      "deleted": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "students": 4,
+      "submissions": 4,
+      "txtAndJson": true,
+      "deleted": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "students": 4,
+      "submissions": 4,
+      "txtAndJson": true,
+      "deleted": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "students": 4,
+      "submissions": 4,
+      "txtAndJson": true,
+      "deleted": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "students": 4,
+      "submissions": 4,
+      "txtAndJson": true,
+      "deleted": true
+    }
+  ],
+  "releaseCandidateUiOwnershipPassed": true
+}

@@ -22,7 +22,7 @@ try{
    const first=await signature(p,'.first-reading-passage');while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();await p.locator('[data-first-reading=start]').click();await p.locator('#stage-title').waitFor();
    let steps=0;while(!await p.locator('[data-do=download]').count()){
     assert(++steps<65);if(await p.locator('[data-do=confirm-role]').count()){await p.locator('[data-do=confirm-role]').click();continue;}
-    if(await p.locator('#act').count()){await p.locator('[name=action]').first().check();await p.locator('#act .primary').click();}else await p.locator('[data-do=npc]').click();
+    if(await p.locator('#act').count()){await p.locator('[name=action]').first().check();await p.locator('#act .primary').click();if(await p.locator('[data-lens]').count())await p.locator('[data-lens]').first().click();}else await p.locator('[data-do=npc]').click();
    }
    await p.locator('[data-do=reading]').click();const source=await signature(p,'#reading-body .prose');while(await p.locator('[data-page="1"]').isEnabled())await p.locator('[data-page="1"]').click();await p.locator('#reading form button').click();await p.locator('[data-do=read]').click();await p.locator('#reflection-text').waitFor();
    const reflection=await signature(p,'#reflection-text'),submit=await signature(p,'#reflection .primary');await p.screenshot({path:`${out}/${id}-reflection-${viewport.width}.png`,fullPage:true});

@@ -13,6 +13,7 @@ import { readingWritingVersion } from "../../dist/class-writing-policy.js";
 import {
   thoughtChanges,
   discussionChanges,
+  choiceLenses,
 } from "../../dist/reading-support.js";
 import { object } from "../contracts/common.ts";
 import type {
@@ -597,6 +598,7 @@ function Guidance({ state }: StateProps) {
             다른 기기로 복구하면 고른 행동부터 이어집니다. 완료 표시는 이해
             점수가 아닙니다.
           </p>
+          {s.reflectionForm ? <ObservationGuide /> : null}
         </details>
       ) : s.activityVersion === readingActivity ? (
         <details id="reading-teacher-guide">
@@ -625,15 +627,52 @@ function Guidance({ state }: StateProps) {
     </>
   );
 }
+// Observation points for submitted writing. A guide for reading, not a score sheet.
+export function ObservationGuide() {
+  return (
+    <div data-observation-guide>
+      <p>제출 글을 읽을 때 살펴볼 점 (점수표가 아닙니다)</p>
+      <ul>
+        <li>작품 근거: 짚은 말이 내 생각과 맞닿아 있나요?</li>
+        <li>해석의 설명: ①에서 짚은 말이 보여 주는 것을 자기 말로 풀었나요?</li>
+        <li>다른 관점: 친구의 까닭이나 다른 선택의 근거를 살펴보았나요?</li>
+        <li>삶과의 연결: 인물과 나의 같은 점·다른 점을 구체적으로 말했나요?</li>
+      </ul>
+      <p>‘이 인물이라면’과 ‘내가 하고 싶어서’ 가운데 어느 쪽을 골랐는지는 옳고 그름이 아니라 토의의 출발점입니다.</p>
+    </div>
+  );
+}
 type RecordView = ClassWriting["records"][number];
+const lensLabel = (lens: string) => {
+  const label = object(choiceLenses)[lens];
+  return typeof label === "string" ? label : lens;
+};
 function Reflection({ value }: { value: RecordView["reflections"][number] }) {
   const change = object(thoughtChanges)[value.change],
     discussion = object(discussionChanges)[value.discussionChange];
   return (
     <>
       <p>{value.title}</p>
-      <p className="user-text">{value.text || "글로 남기지 않음"}</p>
+      {value.lens ? <p>고른 까닭 · {lensLabel(value.lens)}</p> : null}
       {value.mark ? <blockquote>표시한 말 · {value.mark}</blockquote> : null}
+      {value.meaning ? (
+        <>
+          <p className="small">이 말에서 알 수 있는 것</p>
+          <p className="user-text">{value.meaning}</p>
+          <p className="small">그래서 이 인물을 어떻게 생각하나요</p>
+        </>
+      ) : null}
+      <p className="user-text">{value.text || "글로 남기지 않음"}</p>
+      {value.extra ? (
+        <>
+          <p className="small">
+            {value.extra.kind === "author"
+              ? "더 생각해 보기 · 작가의 뜻"
+              : "더 생각해 보기 · 내 삶과 견주기"}
+          </p>
+          <p className="user-text">{value.extra.text}</p>
+        </>
+      ) : null}
       {value.change ? (
         <p>
           원작을 읽고 · {typeof change === "string" ? change : value.change}

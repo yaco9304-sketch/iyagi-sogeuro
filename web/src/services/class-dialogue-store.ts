@@ -11,8 +11,13 @@ import {
   readingMark,
   thoughtChanges,
   discussionChanges,
+  choiceLenses,
 } from "../../dist/reading-support.js";
 import { soloMemories } from "../../dist/solo-class-memory.js";
+import {
+  ensembleAuthorQuestions,
+  ensembleSelfQuestion,
+} from "../../dist/ensemble-literary-data.js";
 import { soloThoughts, appendSoloThought } from "../../dist/solo-to-class.js";
 import { characterScene } from "./legacy-scene-store.ts";
 import { reflection, original, sourcePage, history } from "./legacy-reading.ts";
@@ -45,6 +50,8 @@ type Picker = {
   }[];
 };
 const copy = (v: unknown) => (typeof v === "string" ? v : "");
+const lensOrExtra = (v: unknown, allowed: string[]) =>
+  typeof v === "string" && allowed.includes(v) ? v : "";
 const options = (v: unknown) =>
   Object.entries(object(v)).map(([id, label]) => ({ id, label: text(label) }));
 export function classDialogueModel(owner: ClassroomDialogue) {
@@ -121,6 +128,21 @@ export function classDialogueModel(owner: ClassroomDialogue) {
     }),
     opening: array(owner.work.opening, text),
     response: copy(owner.responses[owner.passage().id]),
+    evidence: (() => {
+      const a = object(owner.annotations[owner.passage().id] ?? {}),
+        first = object(owner.annotations[owner.passage(0).id] ?? {});
+      return {
+        form: Boolean(owner.evidenceForm()),
+        meaning: copy(a.meaning),
+        extraKind: lensOrExtra(a.extraKind, ["author", "self"]),
+        extraText: copy(a.extraText),
+        lens: lensOrExtra(first.lens, ["character", "self", "both"]),
+        prompts: {
+          author: copy(object(ensembleAuthorQuestions)[owner.work.episode]),
+          self: ensembleSelfQuestion,
+        },
+      };
+    })(),
     judgment: (() => {
       const a = object(owner.annotations[owner.passage(0).id] ?? {});
       return {
@@ -260,7 +282,12 @@ export function classDialogueModel(owner: ClassroomDialogue) {
       canCommit: Boolean(
         owner.canCommit() &&
           owner.selected &&
-          (!owner.editing || validAuthoredSpeech(owner.draft)),
+          (!owner.editing || validAuthoredSpeech(owner.draft)) &&
+          !(
+            owner.evidenceForm() &&
+            room.stage === "first" &&
+            !object(owner.annotations[owner.passage(0).id] ?? {}).lens
+          ),
       ),
       hasOwn: Boolean(owner.hasOwnDraft()),
     } satisfies { kind: "conversation" } & typeof scene &
@@ -432,6 +459,9 @@ export function createClassDialogueStore(owner: ClassroomDialogue) {
       | { turn: number; part: string }
       | undefined;
     change?: string | undefined;
+    meaning?: string | undefined;
+    extraKind?: string | undefined;
+    extraText?: string | undefined;
   }) {
     if (!owner.readingSupportEnabled()) return;
     const id = owner.passage().id;
@@ -441,7 +471,20 @@ export function createClassDialogueStore(owner: ClassroomDialogue) {
     owner.annotationChanged(id);
     save();
   }
+  // At least one reading carries a marked line, what it shows, and the student's thought.
+  function evidenceComplete() {
+    return owner.work.readings.some((_: unknown, i: number) => {
+      const id = owner.passage(i).id,
+        a = object(owner.annotations[id] ?? {});
+      return Boolean(
+        object(a.mark ?? {}).page !== undefined &&
+          copy(a.meaning).trim() &&
+          copy(owner.responses[id]).trim(),
+      );
+    });
+  }
   async function command(type: string) {
+    if (type === "done-unsent" && owner.evidenceForm()) return;
     if (owner.locked && type !== "ready") return;
     owner.persist();
     if (type === "ready") {
@@ -449,6 +492,12 @@ export function createClassDialogueStore(owner: ClassroomDialogue) {
         return;
       await owner.room.command(type, { ready: !state.room.ready });
     } else if (type === "done" && state.room.writing) {
+      if (owner.evidenceForm() && !evidenceComplete()) {
+        owner.writingStatus =
+          "원작에서 말을 짚고, ① 그 말에서 알 수 있는 것과 ② 내 생각을 모두 적은 뒤 마칠 수 있어요.";
+        refresh();
+        return;
+      }
       const context = owner.recordId;
       const pending = owner.submitWriting();
       refresh();
@@ -543,7 +592,10 @@ export function createClassDialogueStore(owner: ClassroomDialogue) {
         !owner.canCommit() ||
         !owner.selected ||
         (owner.editing && !validAuthoredSpeech(owner.draft)) ||
-        owner.composing
+        owner.composing ||
+        (owner.evidenceForm() &&
+          state.room.stage === "first" &&
+          !state.evidence.lens)
       )
         return;
       owner.commitAction(owner.attempt.state.revision);
@@ -600,6 +652,26 @@ export function createClassDialogueStore(owner: ClassroomDialogue) {
         discussionChange: value || undefined,
       };
       if (!value) delete owner.annotations[id].discussionChange;
+      owner.annotationChanged(id);
+      save();
+    },
+    meaning(value: string) {
+      if (!owner.evidenceForm() || value.length > 500) return;
+      annotate({ meaning: value || undefined });
+    },
+    extraKind(value: string) {
+      if (!owner.evidenceForm() || (value && !["author", "self"].includes(value))) return;
+      annotate({ extraKind: value || undefined });
+    },
+    extraText(value: string) {
+      if (!owner.evidenceForm() || value.length > 1000) return;
+      annotate({ extraText: value || undefined });
+    },
+    lens(value: string) {
+      if (!owner.evidenceForm() || (value && !Object.hasOwn(choiceLenses, value))) return;
+      const id = owner.passage(0).id;
+      owner.annotations[id] = { ...owner.annotations[id], lens: value || undefined };
+      if (!value) delete owner.annotations[id].lens;
       owner.annotationChanged(id);
       save();
     },

@@ -25,6 +25,8 @@ try {
     await page.locator('#open-reading').click(); await page.locator('#reading [data-source-pick]').first().click();
     const marked = await page.locator('#reading [data-source-pick][aria-pressed=true]').getAttribute('data-source-pick'); assert(marked);
     await page.keyboard.press('Escape'); await page.waitForFunction(() => document.activeElement.id === 'open-reading');
+    // evidence-v1: what the marked line shows is required before the thought.
+    await page.locator('#reflection-meaning').fill('짚은 말에서 인물의 처지를 알 수 있다.');
     if (id === 'palace-draft-v4') {
       await page.locator('#reflection-text').fill('   '); await page.locator('#reflection .primary').click();
       assert.equal(await page.locator('#submitted-thought').count(), 0);

@@ -9,7 +9,13 @@ export const classroomForgottenKey = 'iyagi-class-dialogue-forgotten-v1';
 // so a lost reply or a reload never makes a second revision or loses the words. Keyed by record id.
 export const classWritingPendingKey = 'iyagi-class-writing-pending-v1';
 const markPosition = mark => mark.turn === undefined ? { page: mark.page, block: mark.block } : { turn: mark.turn, part: mark.part };
-const reflectionValue = (r, supported, roleLearning = false) => supported ? { text: r.text, mark: r.mark ? markPosition(r.mark) : null, change: r.change || null, discussionChange: r.discussionChange || null, ...(roleLearning ? { discussionReason: r.discussionReason || '' } : {}) } : r.text;
+// evidence-v1 adds what the marked line shows, why the first action was chosen, and one optional further thought.
+// Local annotations keep extraKind/extraText; server records keep extra. Both map to the same request.
+const evidenceValue = r => {
+ const extra = r.extra ?? (r.extraKind && r.extraText?.trim() ? { kind: r.extraKind, text: r.extraText } : null);
+ return { meaning: r.meaning || '', lens: r.lens || null, extra: extra ? { kind: extra.kind, text: extra.text } : null };
+};
+const reflectionValue = (r, supported, roleLearning = false, evidence = false) => supported ? { text: r.text, mark: r.mark ? markPosition(r.mark) : null, change: r.change || null, discussionChange: r.discussionChange || null, ...(roleLearning ? { discussionReason: r.discussionReason || '' } : {}), ...(evidence ? evidenceValue(r) : {}) } : r.text;
 const wordsKey = (speeches, reflections) => JSON.stringify([speeches.map(v => [v.requestId, v.text]).sort(), Object.entries(reflections).sort()]);
 const startLabel = (work, id) => work.nodes[work.start].choices.find(c => c.id === id)?.label || '';
 const sameContext = (a, b) => Boolean(a && b) && a.instance === b.instance && a.round === b.round && a.participant === b.participant;
@@ -27,6 +33,7 @@ export class ClassroomDialogue extends CharacterExperience {
     try { const saved = JSON.parse(storage?.getItem(classroomForgottenKey) || '[]'); if (Array.isArray(saved)) saved.filter(id => typeof id === 'string').forEach(id => this.forgottenIds.add(id)); } catch {}
   }
   forgotten(id) { return this.forgottenIds.has(id); }
+  evidenceForm() { return this.room.snapshot?.reflectionForm === 'evidence-v1' && this.readingSupportEnabled() && Boolean(this.definition?.roleLearning); }
   // The forgotten list is kept first so polling cannot write the record back after a reload.
   // If either write fails, both go back and the record stays readable.
   forget(id) {
@@ -207,7 +214,7 @@ export class ClassroomDialogue extends CharacterExperience {
     let filled = false;
     for (const r of record.reflections) if (!(this.touched ||= new Set()).has(r.passage)) {
       if (r.text && !this.responses[r.passage]?.trim()) { this.responses[r.passage] = r.text; filled = true; }
-      if (this.readingSupportEnabled()) { this.annotations[r.passage] = { ...(r.mark ? { mark: markPosition(r.mark) } : {}), ...(r.change ? { change: r.change } : {}), ...(r.discussionChange ? { discussionChange: r.discussionChange } : {}), ...(this.definition?.roleLearning && r.discussionReason ? { discussionReason: r.discussionReason } : {}) }; filled = true; }
+      if (this.readingSupportEnabled()) { this.annotations[r.passage] = { ...(r.mark ? { mark: markPosition(r.mark) } : {}), ...(r.change ? { change: r.change } : {}), ...(r.discussionChange ? { discussionChange: r.discussionChange } : {}), ...(this.definition?.roleLearning && r.discussionReason ? { discussionReason: r.discussionReason } : {}), ...(r.meaning ? { meaning: r.meaning } : {}), ...(r.lens ? { lens: r.lens } : {}), ...(r.extra ? { extraKind: r.extra.kind, extraText: r.extra.text } : {}) }; filled = true; }
     }
     if (filled) this.persist();
     return filled;
@@ -223,7 +230,7 @@ export class ClassroomDialogue extends CharacterExperience {
     return { round: s.round, contentDigest: s.contentDigest,
       speeches: this.attempt.state.history.filter(h => h.source === 'authored').map(h => ({ requestId: h.requestId, text: h.speech })),
       // Written text is sent; an empty field only when the student emptied it on this device.
-      reflections: Object.fromEntries([...readings].filter(id => this.responses[id]?.trim() || this.touched?.has(id) || Object.keys(this.annotations[id] || {}).length).map(id => [id, reflectionValue({ text: this.responses[id] || '', ...this.annotations[id] }, this.readingSupportEnabled(), this.definition?.roleLearning)])) };
+      reflections: Object.fromEntries([...readings].filter(id => this.responses[id]?.trim() || this.touched?.has(id) || Object.keys(this.annotations[id] || {}).length).map(id => [id, reflectionValue({ text: this.responses[id] || '', ...this.annotations[id] }, this.readingSupportEnabled(), this.definition?.roleLearning, this.evidenceForm())])) };
   }
   async submitWriting({ resendOnly = false } = {}) {
     const s = this.room.snapshot, session = this.room.session, slot = this.slotFor(s);
@@ -243,8 +250,8 @@ export class ClassroomDialogue extends CharacterExperience {
       const body = this.writingBody(s);
       const byRequest = new Map((current.record?.speeches || []).map(v => [v.requestId, { requestId: v.requestId, text: v.text }])); for (const v of body.speeches) byRequest.set(v.requestId, v);
       body.speeches = [...byRequest.values()];
-      body.reflections = { ...Object.fromEntries((current.record?.reflections || []).map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled(), this.definition?.roleLearning)])), ...body.reflections };
-      if (current.record && wordsKey(current.record.speeches, Object.fromEntries(current.record.reflections.map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled(), this.definition?.roleLearning)]))) === wordsKey(body.speeches, body.reflections)) { settled(current); return this.room.session === session; }
+      body.reflections = { ...Object.fromEntries((current.record?.reflections || []).map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled(), this.definition?.roleLearning, this.evidenceForm())])), ...body.reflections };
+      if (current.record && wordsKey(current.record.speeches, Object.fromEntries(current.record.reflections.map(v => [v.passage, reflectionValue(v, this.readingSupportEnabled(), this.definition?.roleLearning, this.evidenceForm())]))) === wordsKey(body.speeches, body.reflections)) { settled(current); return this.room.session === session; }
       const entry = { code: slot.code, round: slot.round, body: { ...body, requestId: crypto.randomUUID(), expectedRevision: current.revision } };
       const kept = this.keepPending(slot.id, entry);
       const result = await post(entry.body);

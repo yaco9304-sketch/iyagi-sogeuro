@@ -69,7 +69,7 @@ export function parseWriting(value: unknown) {
       return {
         participant: text(r.participant), group: number(r.group), pair: r.pair == null ? null : number(r.pair), nickname: text(r.nickname),
         speeches: list(r.speeches, item => { const s = object(item); return { meaning: text(s.meaning), text: text(s.text) }; }),
-        reflections: list(r.reflections, item => { const f = object(item); return { title: text(f.title), text: text(f.text) }; }),
+        reflections: list(r.reflections, item => { const f = object(item), extra = f.extra == null ? null : object(f.extra), source = f.source == null ? null : object(f.source); return { title: text(f.title), text: text(f.text), meaning: typeof f.meaning === 'string' ? f.meaning : '', lens: typeof f.lens === 'string' ? f.lens : '', extra: extra ? { kind: text(extra.kind), text: text(extra.text) } : null, source: source && typeof f.meaning === 'string' ? { label: text(source.label), text: text(source.text) } : null }; }),
       };
     }),
   };
@@ -77,7 +77,7 @@ export function parseWriting(value: unknown) {
 export type Writing = ReturnType<typeof parseWriting>;
 export type Credentials = { code: ClassCode; token: TeacherToken; key: string };
 
-export type CreateBody = { episode: WorkId; role: string; groups: number; activityVersion: string; writingVersion: string; teacherKey: string; requestId: string };
+export type CreateBody = { episode: WorkId; role: string; groups: number; activityVersion: string; writingVersion: string; reflectionForm?: string; teacherKey: string; requestId: string };
 export type RecoverBody = { teacherKey: string; requestId: string };
 export type CommandBody = { type: 'start' | 'pause' | 'resume' | 'close' | 'recover' | 'remove'; group?: number; player?: string; requestId: string };
 export type Pending =
@@ -89,7 +89,7 @@ export type Session = { credentials: Credentials | null; pending: Pending | null
 export type Command = Omit<CommandBody, 'requestId'>;
 function requestId(value: unknown): boolean { return typeof value === 'string' && /^[\da-f-]{36}$/i.test(value); }
 function isCreateBody(v: Record<string, unknown>): v is CreateBody {
-  return typeof v.episode === 'string' && isWorkId(v.episode) && typeof v.role === 'string' && typeof v.groups === 'number' && Number.isInteger(v.groups) && v.groups >= 1 && v.groups <= 10 && typeof v.activityVersion === 'string' && typeof v.writingVersion === 'string' && typeof v.teacherKey === 'string' && requestId(v.requestId);
+  return typeof v.episode === 'string' && isWorkId(v.episode) && typeof v.role === 'string' && typeof v.groups === 'number' && Number.isInteger(v.groups) && v.groups >= 1 && v.groups <= 10 && typeof v.activityVersion === 'string' && typeof v.writingVersion === 'string' && (v.reflectionForm === undefined || typeof v.reflectionForm === 'string') && typeof v.teacherKey === 'string' && requestId(v.requestId);
 }
 function isRecoverBody(v: Record<string, unknown>): v is RecoverBody { return typeof v.teacherKey === 'string' && requestId(v.requestId); }
 function isCommandBody(v: Record<string, unknown>): v is CommandBody {

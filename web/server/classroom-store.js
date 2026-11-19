@@ -1,4 +1,4 @@
-import { isEnsemble, ensembleWorks, ensembleWritingVersion } from '../dist/ensemble-content.js';
+import { isEnsemble, ensembleWorks, ensembleWritingVersion, ensembleVersion, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
 import { ensembleDigest, ensembleTeacherProgress } from './ensemble-flow.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
 import { readingWritingDefinition } from './class-reading-writing.js';
@@ -64,7 +64,7 @@ export function classroomInfo(store, code) {
   return { ...(value.writingVersion ? {writingVersion:value.writingVersion,retentionUntil:value.retentionUntil} : {}), ...(value.rosterVersion ? { rosterVersion: value.rosterVersion } : {}), code, episode: value.episode, role: value.role, ...(value.activityVersion ? { activityVersion: value.activityVersion } : {}), groups: childRooms(store, value).map(room => ({ number: room.group, count: live(room).length, open: room.phase === 'lobby' && live(room).length < groupSize })) };
 }
 export function classroomView(store, value) {
-  return { ...(value.writingVersion ? {writingVersion:value.writingVersion,retentionUntil:value.retentionUntil,writingDeleted:Boolean(value.writingDeleted)} : {}), ...(value.rosterVersion ? { rosterVersion: value.rosterVersion } : {}), code: value.code, episode: value.episode, role: value.role, ...(value.activityVersion ? { activityVersion: value.activityVersion } : {}), closed: value.closed, version: value.version,
+  return { ...(value.reflectionForm ? { reflectionForm: value.reflectionForm } : {}), ...(value.writingVersion ? {writingVersion:value.writingVersion,retentionUntil:value.retentionUntil,writingDeleted:Boolean(value.writingDeleted)} : {}), ...(value.rosterVersion ? { rosterVersion: value.rosterVersion } : {}), code: value.code, episode: value.episode, role: value.role, ...(value.activityVersion ? { activityVersion: value.activityVersion } : {}), closed: value.closed, version: value.version,
     groups: childRooms(store, value).map(room => ({ number: room.group, phase: room.phase, stage: room.stage, paused: room.paused, pauseReason: room.pauseReason, ...(isEnsemble(room) ? {ensemble:ensembleTeacherProgress(room)} : {}), canStart: ready(store, room), ...rosterSummary(store, room), ...(isReadingActivity(room) ? { canAdvance: canAdvanceReading(room), initialCount: room.readers ? activeRoster(room).filter(p => room.readers[p.id]?.choices.initial).length : 0 } : {}),
       players: live(room).map(p => ({ id: p.id, nickname: p.nickname, ready: p.ready, connected: store.connected(p), facilitator: p.id === room.hostId, ...(room.rosterVersion && isExcluded(room, p.id) ? { excluded: true } : {}) })),
       ...(isDialogueActivity(room) ? { waiting: dialogueWaiting(room) } : {}),
@@ -72,7 +72,8 @@ export function classroomView(store, value) {
 }
 export function getClassroom(store, code, token) { const value = classroom(store, code); authorize(value, token); store.sweep(); return classroomView(store, classroom(store, code)); }
 export function createClassroom(store, input) {
-  fields(input, ['episode', 'role', 'groups', 'requestId', 'activityVersion', 'teacherKey', 'writingVersion', 'rosterVersion']); requestId(input.requestId);
+  fields(input, ['episode', 'role', 'groups', 'requestId', 'activityVersion', 'teacherKey', 'writingVersion', 'rosterVersion', 'reflectionForm']); requestId(input.requestId);
+  need(input.reflectionForm === undefined || (input.reflectionForm === reflectionForm && ((isEnsemble(input) && input.activityVersion === ensembleVersion) || Boolean(dialogueDefinitionFor(input)?.roleLearning && input.writingVersion === writingVersion))), '마무리 글 판본을 확인해 주세요.', 400);
   need(input.rosterVersion === undefined || input.rosterVersion === rosterVersion, '모둠 인원 판본을 확인해 주세요.', 400);
   need(!isEnsemble(input) || (input.rosterVersion === undefined && input.writingVersion === ensembleWritingVersion),'역할 분담 활동은 네 명·별도 글 수집 판본으로 열어요.',400);
   // Optional: a class opened without a key keeps working the old way, from the tab that opened it.
@@ -93,13 +94,14 @@ export function createClassroom(store, input) {
     const value = { ...(input.activityVersion ? { activityVersion: input.activityVersion } : {}), code, episode: episode.id, role: input.role, groups, createdAt: store.clock(), token: randomBytes(32).toString('hex'), ...(keyHash ? { teacherKeyHash: keyHash } : {}), createKey: input.requestId, createStamp: stamp(signed), closed: false, version: 1, receipts: {} };
     if(input.writingVersion){value.writingVersion=input.writingVersion;value.retentionUntil=store.clock()+writingRetentionMs;value.writings={};value.writingReceipts={};}
     if (input.rosterVersion) value.rosterVersion = rosterVersion;
+    if (input.reflectionForm) value.reflectionForm = input.reflectionForm;
     draft.classrooms[code] = value;
     for (let i = 1; i <= input.groups; i++) {
       const roomCode = availableCode(draft);
       const room = newDiscussion(draft, { episode, code: roomCode, key: randomUUID() });
-      if (isEnsemble(input)) { room.activityVersion=input.activityVersion; room.contentDigest=ensembleDigest(input.episode,input.activityVersion); }
+      if (isEnsemble(input)) { room.activityVersion=input.activityVersion; room.contentDigest=ensembleDigest(input.episode,input.activityVersion); if (input.reflectionForm) room.reflectionForm=input.reflectionForm; }
       if (input.activityVersion === readingActivity) { room.activityVersion = readingActivity; room.contentDigest = readingDigest; }
-      if (dialogueDefinitionFor(input)) { room.activityVersion = input.activityVersion; room.contentDigest = dialogueDefinitionFor(input).digest; }
+      if (dialogueDefinitionFor(input)) { room.activityVersion = input.activityVersion; room.contentDigest = dialogueDefinitionFor(input).digest; if (input.reflectionForm) room.reflectionForm = input.reflectionForm; }
       if(input.writingVersion){room.writingVersion=input.writingVersion;room.retentionUntil=value.retentionUntil;}
       if (input.rosterVersion) room.rosterVersion = rosterVersion;
       room.classroom = code; room.group = i; room.sharedRole = input.role;

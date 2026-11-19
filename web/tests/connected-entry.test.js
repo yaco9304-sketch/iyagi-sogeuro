@@ -37,7 +37,7 @@ for (const entry of Object.values(connectedEntriesV1)) {
     for (let i = 0; i < 80 && store.getSnapshot().screen.kind !== 'ending'; i++) {
       const s = store.getSnapshot().screen;
       if (s.kind === 'role-change') store.confirmRole(s.roleKey, s.scene.view.role);
-      else { assert.equal(s.kind, 'turn'); if (s.scene.view.myTurn) { store.select(s.scene.view.choices[0].id); await store.submit(); } else await store.npc(); }
+      else { assert.equal(s.kind, 'turn'); if (s.scene.view.myTurn) { store.select(s.scene.view.choices[0].id); if (s.askLens) store.setLens('character'); await store.submit(); } else await store.npc(); }
     }
     assert.equal(store.getSnapshot().screen.kind, 'ending');
     assert.equal(store.getSnapshot().screen.firstThought, '처음 읽고 쓴 내 생각');
@@ -46,6 +46,19 @@ for (const entry of Object.values(connectedEntriesV1)) {
     assert.equal(store.getSnapshot().screen.kind, 'first-reading');
     assert.equal(read(key).entryReading.note, '');
     assert.notEqual(read(key).id, previous.id);
+    assert.equal(read(key).previousId, previous.id);
+    // The new attempt's ending shows the archived attempt beside it.
+    for (let i = 0; i < entry.config.pages.length; i++) store.firstPage(1);
+    store.begin();
+    for (let i = 0; i < 80 && store.getSnapshot().screen.kind !== 'ending'; i++) {
+      const s = store.getSnapshot().screen;
+      if (s.kind === 'role-change') store.confirmRole(s.roleKey, s.scene.view.role);
+      else if (s.scene.view.myTurn) { store.select(s.scene.view.choices.at(-1).id); if (s.askLens) store.setLens('self'); await store.submit(); } else await store.npc();
+    }
+    const ending = store.getSnapshot().screen;
+    assert.equal(ending.kind, 'ending');
+    assert.deepEqual(ending.previous.events, previous.world.events.filter(e => !e.private));
+    assert.equal(ending.previous.outcome, previous.world.facts.outcome ?? '');
   });
 
   test(`${entry.work}/${entry.role}: old and mixed UI records retain their own excerpts and metadata`, () => {

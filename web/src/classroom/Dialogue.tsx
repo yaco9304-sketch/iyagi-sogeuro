@@ -19,6 +19,7 @@ import {
   closeKeepsNote,
 } from "../../dist/experience-records.js";
 import { SourceText, Receipt } from "../legacy/ReadingCycle.tsx";
+import { choiceLenses } from "../../dist/reading-support.js";
 
 type Props = { state: ClassDialogueState; store: ClassDialogueStore };
 function Heading({ children }: { children: ReactNode }) {
@@ -289,9 +290,14 @@ function Actions({ state, store }: Props) {
             <>
               <Choices state={state} store={store} />
               {state.room.stage === "first" ? (
-                <p className="palace-write-note">
-                  {state.labels.firstSpeaker}의 대답은 토의 뒤에 나와요.
-                </p>
+                <>
+                  <p className="palace-write-note">
+                    {state.labels.firstSpeaker}의 대답은 토의 뒤에 나와요.
+                  </p>
+                  {state.evidence.form ? (
+                    <LensChoice state={state} store={store} />
+                  ) : null}
+                </>
               ) : selected && !selected.action ? (
                 <Char
                   action="edit"
@@ -321,6 +327,120 @@ function Actions({ state, store }: Props) {
     </section>
   );
 }
+function LensChoice({ state, store }: Props) {
+  return (
+    <fieldset className="lens-choice">
+      <legend>
+        이 행동을 고른 까닭은? <span>정답은 없어요 · 토의 때 말해 보세요</span>
+      </legend>
+      <div>
+        {lensOptions.map(([id, label]) => (
+          <label key={id}>
+            <input
+              type="radio"
+              name="lens"
+              value={id}
+              checked={state.evidence.lens === id}
+              onChange={() => store.lens(id)}
+            />
+            {label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+const lensOptions = Object.entries(choiceLenses);
+const lensLabel = (id: string) => {
+  const label = lensOptions.find(([key]) => key === id)?.[1];
+  return typeof label === "string" ? label : "";
+};
+function EvidenceFields({ state, store }: Props) {
+  const s = state.screen,
+    e = state.evidence;
+  if (s.kind !== "reflection" || !e.form) return null;
+  return (
+    <>
+      <p role="status" data-evidence-mark>
+        {s.marked?.kind === "source"
+          ? `짚은 원작의 말 · ${s.marked.text}`
+          : "원작에서 근거가 되는 말을 하나 짚어 주세요. · 필수"}
+      </p>
+      <Char action="evidence-mark" onClick={() => store.open("support")}>
+        {s.marked?.kind === "source" ? "짚은 말 바꾸기" : "원작에서 말 짚기"}
+      </Char>
+      <label htmlFor="evidence-meaning">
+        ① 짚은 말에서 무엇을 알 수 있나요? · 필수
+      </label>
+      <textarea
+        id="evidence-meaning"
+        rows={2}
+        maxLength={500}
+        value={e.meaning}
+        onCompositionStart={() => store.composition(true)}
+        onCompositionEnd={() => store.composition(false)}
+        onChange={(ev) => store.meaning(ev.currentTarget.value)}
+      />
+    </>
+  );
+}
+function ExtraFields({ state, store }: Props) {
+  const e = state.evidence;
+  if (!e.form) return null;
+  return (
+    <fieldset className="reflection-extra">
+      <legend>더 생각해 보기 · 하나만 골라 써도 되고, 쓰지 않아도 돼요</legend>
+      {e.prompts.author ? (
+        <label>
+          <input
+            type="radio"
+            name="extra-kind"
+            value="author"
+            checked={e.extraKind === "author"}
+            onChange={() => store.extraKind("author")}
+          />
+          작가의 뜻 · {e.prompts.author}
+        </label>
+      ) : null}
+      <label>
+        <input
+          type="radio"
+          name="extra-kind"
+          value="self"
+          checked={e.extraKind === "self"}
+          onChange={() => store.extraKind("self")}
+        />
+        내 삶과 견주기 · {e.prompts.self}
+      </label>
+      {e.extraKind ? (
+        <>
+          <label htmlFor="evidence-extra">
+            {e.extraKind === "author"
+              ? "더 생각해 보기 · 작가의 뜻"
+              : "더 생각해 보기 · 내 삶과 견주기"}
+          </label>
+          <textarea
+            id="evidence-extra"
+            rows={2}
+            maxLength={1000}
+            value={e.extraText}
+            onCompositionStart={() => store.composition(true)}
+            onCompositionEnd={() => store.composition(false)}
+            onChange={(ev) => store.extraText(ev.currentTarget.value)}
+          />
+          <p className="palace-write-note">
+            {e.extraKind === "self"
+              ? "선생님이 읽어요. 쓰기 싫으면 비워 두어도 돼요."
+              : "비워 두어도 제출할 수 있어요."}
+          </p>
+          <Char action="clear-extra" onClick={() => store.extraKind("")}>
+            고르지 않기
+          </Char>
+        </>
+      ) : null}
+    </fieldset>
+  );
+}
 function ReflectionField({ state, store }: Props) {
   const field = useRef<HTMLTextAreaElement>(null);
   useLayoutEffect(() => {
@@ -335,7 +455,9 @@ function ReflectionField({ state, store }: Props) {
   return (
     <>
       <label htmlFor="character-reflection">
-        내 느낌과 그 까닭 · 말로 이야기해도 좋아요.
+        {state.evidence.form && state.room.stage === "wrap"
+          ? "② 그래서 이 인물을 어떻게 생각하나요? · 필수"
+          : "내 느낌과 그 까닭 · 말로 이야기해도 좋아요."}
       </label>
       <textarea
         ref={field}
@@ -708,7 +830,9 @@ function Reflection({ state, store }: Props) {
           >
             토의 전후 내 판단 보기
           </button>
+          <EvidenceFields state={state} store={store} />
           <ReflectionField state={state} store={store} />
+          <ExtraFields state={state} store={store} />
           {state.learning ? (
             <>
               <fieldset>
@@ -735,6 +859,11 @@ function Reflection({ state, store }: Props) {
             </>
           ) : null}
         </>
+      ) : null}
+      {state.room.stage === "wrap" && !state.room.done && state.writing.status ? (
+        <p role="status" className="small-note" data-finish-writing-status>
+          {state.writing.status}
+        </p>
       ) : null}
       <div className="experience-finish">
         {state.learning ? (
@@ -764,7 +893,7 @@ function Reflection({ state, store }: Props) {
                   : "제출하고 활동 마치기"
                 : "활동 마치기"}
             </Command>
-            {state.room.writing ? (
+            {state.room.writing && !state.evidence.form ? (
               <Command state={state} store={store} type="done-unsent">
                 제출하지 않고 마치기
               </Command>
@@ -1044,6 +1173,12 @@ export function DialogueContent({ state, store }: Props) {
               </li>
             ))}
           </ul>
+          {state.evidence.lens ? (
+            <p data-my-lens>
+              내가 고른 까닭 · {lensLabel(state.evidence.lens)} — 친구에게 작품의
+              어느 말이나 모습 때문인지 말해 보세요.
+            </p>
+          ) : null}
           <p>
             같은 행동이라도 까닭은 다를 수 있어요. {state.labels.firstSpeaker}의
             대답은 토의 뒤에 나와요.

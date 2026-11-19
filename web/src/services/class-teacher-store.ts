@@ -1,4 +1,5 @@
 import { episodes, getEpisode } from "../../dist/episode-registry.js";
+import { reflectionForm } from "../../dist/reading-support.js";
 import {
   dialogueForRole,
   dialogueDefinitionFor,
@@ -724,6 +725,7 @@ export function createClassTeacherStore({
             ? {
                 activityVersion: d.activityVersion,
                 writingVersion: "class-writing-v1",
+                ...(d.roleLearning ? { reflectionForm } : {}),
               }
             : { writingVersion: readingWritingVersion }),
           rosterVersion,

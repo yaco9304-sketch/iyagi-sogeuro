@@ -47,3 +47,25 @@ export const ensembleLiteraryReadings = {
   text:'“그런데 아무것도 안 입었잖아요.” 작은 아이가 말했다.\n\n“세상에, 순진한 아이의 말을 들어 보세요.” 아버지가 말했다. 사람들은 아이가 한 말을 서로 속삭였다.\n\n“그런데 아무것도 안 입었잖아!” 마침내 온 사람들이 외쳤다.\n\n임금은 몸이 움찔했다. 사람들이 옳은 것 같았기 때문이다. 그러나 임금은 속으로 생각했다.\n\n‘이제 이 행진을 끝까지 계속해야 해.’\n\n시종들은 실제로는 없는 옷자락을 계속 들고 갔다.'
  }]
 };
+
+// Ending prompts for the evidence-v1 reflection form. They ask about the
+// original's construction or the reader's own life; neither has a model answer.
+export const ensembleCritiqueQuestion='결과가 좋았던 선택과 인물을 잘 읽은 선택은 같을까요? 다른 선택에도 작품 속 근거가 있는지 찾아보세요.';
+export const ensembleSelfQuestion='이 인물의 처지와 비슷하거나 다른 내 경험이 있나요? 무엇이 같고 무엇이 다른지 써 보세요.';
+export const ensembleAuthorQuestions = {
+ 'palace-draft-v4':'작가는 왜 토끼가 육지에 내려 자라를 놀리며 웃는 장면을 넣었을까요? 이 장면이 없다면 토끼는 어떻게 보일까요?',
+ 'honggildong-v3':'작가는 왜 길동이 아버지를 아버지라 부르지 못하는 장면을 앞에 두었을까요? 이 장면이 뒤의 길동을 어떻게 보이게 하나요?',
+ 'happy-prince-v1':'작가는 왜 제비가 떠나지 않고 왕자 곁에 남는 쪽으로 이야기를 썼을까요? 제비가 떠났다면 이야기의 뜻은 어떻게 달라질까요?',
+ 'everlasting-shirt-v1':'작가는 왜 창남이의 집안 사정을 이야기 끝 무렵에야 알려 줄까요? 앞의 웃음과 뒤의 침묵은 어떻게 달라 보이나요?',
+ 'emperor-clothes-v1':'작가는 왜 아이의 말이 나온 뒤에도 임금이 행렬을 계속하는 것으로 이야기를 끝냈을까요?'
+};
+
+// Key conflict scenes where the evidence-v1 form asks why the student chose an
+// action: as this character would, as the student wants, or both.
+export const ensembleLensScenes = {
+ 'palace-draft-v4':[0,2],
+ 'honggildong-v3':[0,2],
+ 'happy-prince-v1':[1,2],
+ 'everlasting-shirt-v1':[1,2],
+ 'emperor-clothes-v1':[0,2]
+};

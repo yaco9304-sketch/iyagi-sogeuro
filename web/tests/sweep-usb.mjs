@@ -37,7 +37,7 @@ try {
         if (await p.locator('[data-do=confirm-role]').count()) await p.locator('[data-do=confirm-role]').click();
         else await p.locator('[data-do=npc]').click();
       }
-      await p.locator('[name=action]').first().check(); await p.locator('#act .primary').click();
+      await p.locator('[name=action]').first().check(); await p.locator('#act .primary').click();if(await p.locator('[data-lens]').count())await p.locator('[data-lens]').first().click();
       await p.locator('.scene-figure img, .portrait img').first().evaluate(image => image.decode());
       const text = await p.locator('#ensemble').innerText(); assert(text.length > 50);
       await p.reload(); await p.locator('#stage-title').waitFor(); assert.equal(await p.locator('#ensemble').innerText(), text);

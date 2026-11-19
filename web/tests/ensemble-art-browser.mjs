@@ -51,7 +51,7 @@ try{
  }
  // An unavailable optional illustration must not stop writing or sending an action.
  const c=await browser.newContext({viewport:{width:1024,height:768}}),p=await c.newPage();await p.route(/\/assets\/(?:pov\/court-immersive-v4|ensemble\/base-court-640)\.webp$/,r=>r.abort());await enter(p,'palace-draft-v4',[],0);
- await p.locator('.scene-image-fallback').waitFor();assert(await p.locator('[data-do=scene]').isDisabled());await p.locator('[name=action]').first().check();await p.locator('#act .primary').click();await p.locator('[data-do=npc]').waitFor();await c.close();report.failedImageContinues=true;
+ await p.locator('.scene-image-fallback').waitFor();assert(await p.locator('[data-do=scene]').isDisabled());await p.locator('[name=action]').first().check();await p.locator('#act .primary').click();if(await p.locator('[data-lens]').count())await p.locator('[data-lens]').first().click();await p.locator('[data-do=npc]').waitFor();await c.close();report.failedImageContinues=true;
  assert.deepEqual(report.errors,[]);report.passed=true;
 }finally{await writeFile(`${out}/art-browser.json`,JSON.stringify(report,null,2));await browser.close();await new Promise(r=>server.close(r));}
 console.log(JSON.stringify({passed:report.passed,cases:report.cases.length,errors:report.errors}));

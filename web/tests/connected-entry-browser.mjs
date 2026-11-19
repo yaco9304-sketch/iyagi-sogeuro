@@ -19,7 +19,7 @@ try {
   for (const entry of Object.values(connectedEntriesV1)) {
     const page = await pageFor(); await page.goto(base + '/#solo'); await openSoloBook(page, entry.work); await selectSoloRole(page, entry.role);
     assert.equal(await page.locator('[data-role-briefing] dd').first().innerText(), entry.briefing.frame.known);
-    assert((await page.locator('#solo-role-dialog .chapter-eyebrow').innerText()).includes('연결 사건'));
+    assert((await page.locator('#solo-role-dialog .chapter-eyebrow').innerText()).includes('이어지는 장면'));
     await page.locator('[data-action=start-solo]').click(); await page.waitForURL(/ensemble.html/);
     await page.locator('[data-first-reading=next]').waitFor();
     assert.equal(await page.locator('.first-reading-passage > h2').innerText(), entry.config.pages[0].title);

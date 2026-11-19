@@ -1,4 +1,4 @@
-import { ensembleWorks, ensembleVersion, ensembleWritingVersion } from '../../dist/ensemble-content.js';
+import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleReflectionForm } from '../../dist/ensemble-content.js';
 import { newHostKey } from '../../dist/friend-host-key.js';
 import { classCode, parseResult, parseSession, parseWriting, storedSession } from '../contracts/teacher.js';
 import { object, text, workId, workRoles } from '../contracts/common.js';
@@ -100,7 +100,7 @@ export function createTeacherStore() {
     stop() { active = false; clearInterval(timer); timer = undefined; },
     navigate(view: TeacherView) { update({ navigation: [...state.navigation, view], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
     back() { if (state.navigation.length < 2) return; update({ navigation: state.navigation.slice(0, -1), navigationRevision: state.navigationRevision + 1, returnTo: state.navigation.at(-1) ?? null }); },
-    create(episode: WorkId, groups: number) { return send({ kind: 'create', path: '/api/classes', body: { episode, role: workRoles[episode], groups, activityVersion: ensembleVersion, writingVersion: ensembleWritingVersion, teacherKey: newHostKey(), requestId: crypto.randomUUID() } }); },
+    create(episode: WorkId, groups: number) { return send({ kind: 'create', path: '/api/classes', body: { episode, role: workRoles[episode], groups, activityVersion: ensembleVersion, writingVersion: ensembleWritingVersion, reflectionForm: ensembleReflectionForm, teacherKey: newHostKey(), requestId: crypto.randomUUID() } }); },
     async recover(code: string, key: string) { try { await send({ kind: 'recover', path: `/api/classes/${classCode(code)}/teacher`, body: { teacherKey: key, requestId: crypto.randomUUID() } }); } catch (error) { update({ error: errorMessage(error) }); } },
     command(command: Command) {
       if (command.type === 'close' && !confirm('진행 중인 활동도 마칩니다. 수업을 마칠까요?')) return;

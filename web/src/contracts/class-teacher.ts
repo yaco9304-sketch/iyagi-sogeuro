@@ -34,6 +34,7 @@ export type CreateBody = {
   activityVersion?: string;
   writingVersion?: string;
   rosterVersion?: string;
+  reflectionForm?: string;
 };
 type CommandBody = ClassCommand & { requestId: string };
 export type ClassPending =
@@ -69,7 +70,7 @@ function isCreate(v: unknown): v is CreateBody {
     b.groups >= 1 &&
     b.groups <= 10 &&
     id(b.requestId) &&
-    ["teacherKey", "activityVersion", "writingVersion", "rosterVersion"].every(
+    ["teacherKey", "activityVersion", "writingVersion", "rosterVersion", "reflectionForm"].every(
       (k) => b[k] === undefined || typeof b[k] === "string",
     )
   );
@@ -142,6 +143,7 @@ export function parseClassSnapshot(value: unknown) {
     activityVersion: optional(s.activityVersion),
     writingVersion: optional(s.writingVersion),
     rosterVersion: optional(s.rosterVersion),
+    reflectionForm: optional(s.reflectionForm),
     closed: logical(s.closed),
     version: numeric(s.version),
     retentionUntil:
@@ -264,10 +266,14 @@ function isFeedbackRecord(value: unknown): value is FeedbackRecord {
 function reflection(value: unknown) {
   const r = object(value),
     source = r.source == null ? null : object(r.source),
-    mark = r.mark == null ? null : object(r.mark);
+    mark = r.mark == null ? null : object(r.mark),
+    extra = r.extra == null ? null : object(r.extra);
   return {
     title: text(r.title),
     text: text(r.text),
+    meaning: optional(r.meaning),
+    lens: optional(r.lens),
+    extra: extra ? { kind: text(extra.kind), text: text(extra.text) } : null,
     mark: mark ? text(mark.text) : "",
     change: optional(r.change),
     discussionChange: optional(r.discussionChange),
