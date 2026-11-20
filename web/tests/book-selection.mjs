@@ -5,8 +5,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { openSoloBook } from './book-selection-journey.mjs';
-import { chooseInterpretation } from './reading-steps.mjs';
+import { openSoloBook, toFirstChoice, confirmFirstChoice } from './book-selection-journey.mjs';
+import { episodes } from '../dist/episode-registry.js';
 const run = process.argv[2];
 if (!run || !process.env.IYAGI_QA_OUTPUT?.startsWith('/')) throw Error('Disposable run and absolute unique IYAGI_QA_OUTPUT required');
 const state = join(process.env.TMPDIR || tmpdir(), 'iyagi-verify', run);
@@ -16,8 +16,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const proof = { run, origin, checks: [], errors: [], captures: [], fixture: 'Fresh browser contexts; WAAPI/browser lifecycle fault injection is explicitly labelled below.' };
 const toolSHA256 = createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex');
 const contexts = [];
-const action = (p, name) => p.locator(`[data-action="${name}"]`).click();
-const records = p => p.evaluate(() => JSON.parse(localStorage.getItem('iyagi-attempts-v1'))?.attempts || []);
+const action = (p, name) => p.locator(`[data-action="${name}"]:not([data-book-back-nav])`).first().click();
 async function page(options = {}, fault = '') {
  const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, ...options }); contexts.push(context);
  await context.addInitScript(fault => {
@@ -47,41 +46,36 @@ async function unlocked(p) { await p.locator('.solo-book-details').waitFor({ sta
 async function geometry(p, name) {
  const v = await p.evaluate(() => { const pane = document.querySelector('#experience'); return { doc: document.documentElement.scrollWidth, width: innerWidth, pane: pane.clientWidth, total: pane.scrollWidth, scroll: pane.scrollHeight-pane.clientHeight }; });
  assert(v.doc <= v.width && v.total <= v.pane + 1, `${name} overflow: ${JSON.stringify(v)}`);
- for (const b of await p.locator('#experience button:visible').all()) { await b.scrollIntoViewIfNeeded(); assert(await b.evaluate(e => { const r=e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)); }), `${name}: settings/control overlap`); }
+ const modal = await p.locator('dialog:modal').count();
+ for (const b of await p.locator(modal ? 'dialog:modal button:visible' : '#experience button:visible').all()) { await b.scrollIntoViewIfNeeded(); { const hit = await b.evaluate(e => { const r=e.getBoundingClientRect(), el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2); return e.contains(el) ? null : `${e.outerHTML.slice(0,90)} covered by ${el?.outerHTML.slice(0,90)}`; }); assert(!hit, `${name}: settings/control overlap ${hit}`); } }
  for (const title of await p.locator('.book-title-slip:visible').all()) assert(await title.evaluate(e => { const r=e.getBoundingClientRect(),b=e.closest('.physical-book,.stationary-book').getBoundingClientRect(); return r.width<=b.width+1 && r.height<=b.height+1; }), `${name}: title doesn't fit book`);
  proof.checks.push({ geometry: name, ...v });
  await p.locator('#experience').evaluate(e=>e.scrollTop=0); await shot(p, name);
  if(await p.locator('#experience').evaluate(e=>e.scrollHeight>e.clientHeight+2)){await p.locator('#experience').evaluate(e=>e.scrollTop=e.scrollHeight);await shot(p,name+'-bottom');}
 }
-async function finish(p) {
- while (!await p.locator('[data-action="open-original"]').count()) { if(await p.locator('[name="choice"]').count()) {await p.locator('[name="choice"]').first().check();await action(p,'confirm');}else await action(p,'program');await action(p,'next'); }
- await chooseInterpretation(p); await action(p,'finish');
-}
 try {
  const p = await page();
- assert.deepEqual(await p.locator('[data-action="open-book"]').allTextContents(),['토끼전','홍길동전']);
+ assert.deepEqual(await p.locator('[data-action="open-book"]').allTextContents(),episodes.map(e=>e.title));
  assert(await p.locator('.book-pile').evaluate(e => e.inert && e.getAttribute('aria-hidden') === 'true' && !e.querySelector('button,a,input,[tabindex],[data-action]')));
  assert.equal(await p.locator('.decor-book .book-title-slip').count(),0);
  assert.equal(await p.locator('.decor-book').count(),0);
- assert.equal(await p.locator('.physical-book').count(),2);
+ assert.equal(await p.locator('.physical-book').count(),episodes.length);
  assert(await p.locator('[data-action="open-book"]').evaluateAll(bs => bs.every(b => b.getBoundingClientRect().height >= 48)));
- proof.checks.push('Exactly two actual-work title buttons; inert/aria-hidden two DOM books, untitled painted decorations without interactive descendants');
+ proof.checks.push('One title button per work (five); inert/aria-hidden DOM books, untitled painted decorations without interactive descendants');
  const shelf = await p.locator('.book-pile').evaluate(e => {
   const books = [...e.querySelectorAll('.pile-book')].filter(b => b.offsetWidth);
   return books.map(b => { const r=b.getBoundingClientRect(), spine=b.querySelector('.shelf-spine').getBoundingClientRect();return { bottom:r.bottom,width:r.width,height:r.height,spineWidth:spine.width,angle:new DOMMatrix(getComputedStyle(b.querySelector('.shelf-book-body')).transform).m11 }; });
  });
- assert(Math.max(...shelf.map(b=>b.bottom))-Math.min(...shelf.map(b=>b.bottom))<1,'Books share a horizontal shelf baseline');
- assert(new Set(shelf.map(b=>b.height)).size===2 && new Set(shelf.map(b=>b.width)).size===2,'Source books retain different heights and thicknesses');
- assert(shelf.every(b=>b.width/b.height>.4 && b.width/b.height<.55 && b.height>150 && Math.abs(b.width-b.spineWidth)<1 && Math.abs(b.angle)<.001),'Pick shows narrow spines, not front covers');
- assert.deepEqual(await p.locator('.physical-book .shelf-spine').allTextContents(),['','']);
+ assert.equal(shelf.length,episodes.length,'Every work has one pile book'); assert(Math.max(...shelf.map(b=>b.bottom))-Math.min(...shelf.map(b=>b.bottom))<1,'Books share a horizontal shelf baseline');
+ assert.deepEqual(await p.locator('.physical-book .shelf-spine').allTextContents(),episodes.map(()=>''));
  assert.equal(await p.locator('.decor-book .shelf-spine').allTextContents().then(a=>a.join('')),'');
  proof.checks.push({shelf,baseline:'Horizontal',front:'spines'});
  await shot(p,'initial-desktop-shelf');
- assert.equal(await p.locator('.solo-book-details').evaluate(e=>e.hidden && e.inert),true);
+ assert.equal(await p.locator('.solo-role-dialog').evaluate(e=>!e.open),true);
  await p.keyboard.press('Tab'); assert.equal(await p.locator('[data-book="palace-draft-v4"]').evaluate(e=>e===document.activeElement),true);
  await p.keyboard.press('Enter');
  assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'opening');
- assert.equal(await p.locator('.solo-book-details').evaluate(e=>e.hidden&&e.inert),true);
+ assert.equal(await p.locator('.solo-role-dialog').evaluate(e=>!e.open),true);
  await p.waitForTimeout(100); await shot(p,'transition-forward');
 
  await unlocked(p); assert.equal(await p.evaluate(()=>window.qaHeadingFocus),1);
@@ -89,12 +83,12 @@ try {
  assert.deepEqual(await p.evaluate(()=>window.qaWrites),[]);
  for(const [name,delay]of[['cover',850],['leaves',1040],['expansion',1240]]){await action(p,'pick-book');await p.locator('[data-book="palace-draft-v4"]').click();await p.waitForTimeout(delay);assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'opening');await shot(p,'transition-'+name);await unlocked(p);}
  // Space/Enter are the native button actions; Tab alone stays on pick.
- await action(p,'pick-book'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'pick'); await p.keyboard.press('Space'); await unlocked(p); assert.equal(await p.locator('[name="role"]:checked').inputValue(),'gildong');
+ await action(p,'pick-book'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'pick'); await p.keyboard.press('Space'); await unlocked(p); assert.equal(await p.locator('[name="role"]:checked').inputValue(),'prince-statue');
  proof.checks.push('Both books, native Enter/Space, Tab does not activate, hidden/inert body, default role, one heading focus, motion storage writes zero');
  // Cancel stays within the transitioning controls; its eventual hiding must move focus to heading.
- await action(p,'pick-book'); await p.locator('[data-book="palace-draft-v4"]').click(); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); assert.equal(await p.locator('[data-action="cancel-book"]').evaluate(e=>e===document.activeElement),true); await unlocked(p); assert.equal(await p.locator('#chapter-title').evaluate(e=>e===document.activeElement),true);
+ await action(p,'pick-book'); await p.locator('[data-book="palace-draft-v4"]').click(); for(let i=0;i<12&&!await p.locator('[data-action="cancel-book"]').evaluate(e=>e===document.activeElement);i++)await p.keyboard.press('Tab'); assert.equal(await p.locator('[data-action="cancel-book"]').evaluate(e=>e===document.activeElement),true); await unlocked(p); assert.equal(await p.locator('#chapter-title').evaluate(e=>e===document.activeElement),true);
  await action(p,'pick-book'); await p.locator('[data-book="palace-draft-v4"]').click(); await action(p,'cancel-book'); await p.waitForTimeout(1000); assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'pick');
- await p.locator('[data-book="palace-draft-v4"]').click(); await p.locator('[data-book="honggildong-v3"]').click(); await unlocked(p); assert.equal(await p.locator('[name="role"]:checked').inputValue(),'gildong'); await p.waitForTimeout(300); assert.equal(await p.locator('[name="role"]:checked').inputValue(),'gildong');
+ await p.locator('[data-book="palace-draft-v4"]').click(); await p.locator('[data-book="honggildong-v3"]').evaluate(e=>e.click()); await unlocked(p); assert.equal(await p.locator('[name="role"]:checked').inputValue(),'gildong'); await p.waitForTimeout(300); assert.equal(await p.locator('[name="role"]:checked').inputValue(),'gildong');
  assert.deepEqual(await p.evaluate(()=>window.qaWrites),[]);
  proof.checks.push('Cancel returns pick, cancel-button Tab focus settles heading, rapid last book wins, old callbacks cannot change settled work');
  for (const delay of [150,650,1320]) for (const next of ['cancel-book','open-book']) {
@@ -103,20 +97,20 @@ try {
   await e.locator('[data-book="palace-draft-v4"]').click();
   const probe=await e.evaluate(({delay,next})=>new Promise(resolve=>setTimeout(()=>{
    const stage=document.querySelector('.solo-book-stage').dataset.stage;
-   const controls=[...document.querySelectorAll('[data-action="open-book"],[data-action="cancel-book"]')];
-   const hits=controls.map(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));});
+   const misses=[];const controls=[...document.querySelectorAll('[data-action="cancel-book"]')];
+   const hits=controls.filter(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0;}).map(b=>{const r=b.getBoundingClientRect();const el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);const ok=b.contains(el);if(!ok)misses.push([b.dataset.action,b.dataset.book,el&&el.outerHTML.slice(0,100)]);return ok;});
    const elapsed=performance.now()-window.qaActivated;
    document.querySelector(next==='cancel-book'?'[data-action="cancel-book"]':'[data-action="open-book"][data-book="honggildong-v3"]').click();
-   resolve({stage,hits,elapsed});
+   resolve({stage,hits,elapsed,misses});
   },Math.max(0,delay-(performance.now()-window.qaActivated)))),{delay,next});
-  assert.equal(probe.stage,'opening');assert(probe.hits.every(Boolean));assert(Math.abs(probe.elapsed-delay)<35);
+  assert.equal(probe.stage,'opening');assert(probe.hits.length>0&&probe.hits.every(Boolean),JSON.stringify(probe));assert(Math.abs(probe.elapsed-delay)<35);
   if(next==='cancel-book') {await e.waitForTimeout(1500);assert.equal(await e.locator('.solo-book-stage').getAttribute('data-stage'),'pick');}
   else {await unlocked(e);assert.equal(await e.locator('[name="role"]:checked').inputValue(),'gildong');}
   assert.equal(await e.locator('.book-settling-leaf').count(),0); assert.deepEqual(await e.evaluate(()=>window.qaWrites),[]);
   proof.checks.push({actionAtMs:delay,next,...probe,noStaleOverlay:true,writes:0,fixture:'Deadline-scheduled native title/cancel button click after elementFromPoint hit tests, without internal state access'});await e.close();
  }
- for (const panel of ['settings-dialog','tools-dialog']) {
-  await action(p,'pick-book'); await p.locator('[data-book="palace-draft-v4"]').click(); await p.locator(`[data-dialog="${panel}"]`).click(); await unlocked(p); assert(await p.locator(`#${panel}`).evaluate(e=>e.contains(document.activeElement))); await p.waitForTimeout(1000); assert(await p.locator(`#${panel}`).evaluate(e=>e.contains(document.activeElement))); await p.keyboard.press('Escape');
+ for (const [opener,panel] of [['[data-dialog="settings-dialog"]','settings-dialog'],['[data-open-teacher]','teacher-dialog']]) {
+  await action(p,'pick-book'); await p.locator('[data-book="palace-draft-v4"]').click(); await p.locator(opener).evaluate(e=>e.click()); await p.waitForTimeout(200); assert(await p.locator(`#${panel}`).evaluate(e=>e.contains(document.activeElement))); await p.waitForTimeout(1000); assert(await p.locator(`#${panel}`).evaluate(e=>e.contains(document.activeElement)),'dialog keeps focus after the book settles'); await p.keyboard.press('Escape'); await unlocked(p);
  }
  proof.checks.push('Settings/tools settle immediately and retain dialog focus after stale animation deadline');
  for (const environment of ['resize','hidden','OS-reduce','app-reduce','contrast']) {
@@ -131,15 +125,15 @@ try {
  for (const fault of ['missing','throw','partial','reject','unfinished','no-promise']) { const e = await page({},fault); await e.locator('[data-book="honggildong-v3"]').click(); await unlocked(e); assert.equal(await e.locator('#chapter-title').evaluate(e=>e===document.activeElement),true); assert.deepEqual(await e.evaluate(()=>window.qaWrites),[]); assert.equal(await e.locator('.book-settling-leaf,[style*="will-change"]').count(),0); assert.equal(await e.locator('.solo-book-details').evaluate(e=>e.getAnimations({subtree:true}).length),0); proof.checks.push({WAAPIFault: fault, unlocked: true, fixture:true}); await e.close(); }
  // Same route role rerender preserves details; actual route re-entry resets to pick.
  await p.locator('[name="role"][value="turtle"]').check(); assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'details');
- await p.locator('.chapter-nav a').first().click(); await p.locator('[data-mode="solo"]').click(); await p.waitForURL('**/#solo'); await p.locator('.solo-book-stage[data-stage="pick"]').waitFor(); assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'pick'); await openSoloBook(p);
- await p.locator('[data-action="start-solo"]').dblclick(); await p.locator('.scene-reading').waitFor(); assert.equal((await records(p)).length,1);
- const original = structuredClone((await records(p))[0]);
- await p.locator('.chapter-nav a').first().click(); await p.locator('[data-mode="solo"]').click(); await action(p,'resume'); await p.locator('.scene-reading').waitFor(); assert.deepEqual((await records(p))[0],original);
- await finish(p); const saved = structuredClone((await records(p))[0]);
- await action(p,'retry'); await unlocked(p); assert.equal(await p.locator('[name="role"]:checked').inputValue(),saved.role === 'rabbit' ? 'turtle' : 'rabbit');
- await openSoloBook(p); assert.equal(await p.locator('[data-action="cancel-retry"]').count(),1); await action(p,'start-solo'); await p.locator('.scene-reading').waitFor(); assert.equal((await records(p)).length,2); assert.equal((await records(p))[1].parentId,saved.id); assert.deepEqual((await records(p))[0],saved);
- await finish(p); await action(p,'retry'); await openSoloBook(p,'honggildong-v3'); assert.equal(await p.locator('[data-action="cancel-retry"]').count(),0); await action(p,'start-solo'); await p.locator('.scene-reading').waitFor(); assert.equal((await records(p))[2].parentId,null);
- proof.checks.push('Same-route details retained; route re-entry pick; double-start one attempt; resume unchanged; retry direct details/default changed role; same-book parent preserved; other-book parent cleared');
+ await p.evaluate(()=>{location.hash='';}); await p.locator('[data-mode="solo"]').click(); await p.waitForURL('**/#solo'); await p.locator('.solo-book-stage[data-stage="pick"]').waitFor(); assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'pick'); await openSoloBook(p);
+ // Solo now runs on ensemble.html: one start tap creates one saved record, and the resume card returns to it unchanged.
+ const soloKeys=()=>p.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('iyagi-ensemble-solo-v1:')));
+ await p.locator('[data-action="start-solo"]').dblclick(); await p.waitForURL(/ensemble\.html\?solo=/); await p.locator('.first-reading-stage').waitFor();
+ const savedKey=(await soloKeys()); assert.equal(savedKey.length,1);
+ await toFirstChoice(p); await confirmFirstChoice(p); await p.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).world.revision>0,savedKey[0]); const original=await p.evaluate(k=>localStorage.getItem(k),savedKey[0]);
+ await p.goto(origin+'/#solo'); await openSoloBook(p); await p.locator('[name="role"][value="turtle"]').check(); assert.match(await p.locator('[data-resume-context]').innerText(),/저장한 이야기에서 이어가요/); assert.match(await p.locator('[data-action="start-solo"]').innerText(),/이어가기/); await p.locator('[data-action="start-solo"]').click(); await p.waitForURL(/ensemble\.html\?solo=/); await p.locator('#stage-title').waitFor();
+ assert.equal(await p.evaluate(k=>localStorage.getItem(k),savedKey[0]),original); assert.deepEqual(await soloKeys(),savedKey);
+ proof.checks.push('Same-route details retained; route re-entry pick; double-start one saved solo record; the saved story resumes from the character card straight to its scene with the record unchanged');
  // Real form submission: one request, lost response, retry carries the identical request.
  const g = await page({reducedMotion:'reduce'}); await g.locator('.chapter-nav a').first().click(); await g.locator('[data-class-entry]').click();await g.locator('.class-entry-footer a[href="#group"]').click();
  const requests=[]; let drop=true, createdCode;

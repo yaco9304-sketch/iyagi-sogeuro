@@ -12,6 +12,7 @@ import { choiceLensButtons } from '../../dist/reading-support.js';
 import { Button, Heading, SceneImage, SourceBlocks } from './Elements.js';
 import { FirstReading } from './FirstReading.js';
 import { Ending } from './Ending.js';
+import { StateBoard, signed } from '../components/StateBoard.js';
 
 export type ExtractScreen<K extends Screen['kind']> = Extract<Screen, { kind: K }>;
 export type ScreenProps<S extends Screen> = { screen: S; store: EnsembleStore; state: State };
@@ -91,11 +92,12 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
           <button type="button" aria-pressed={!choosing} onClick={read}>장면 읽기</button>
           <button type="button" aria-pressed={choosing} onClick={choose}>행동 고르기</button>
         </nav> : null}
+        <StateBoard board={view.board} motionKey={String(view.revision)} compact={staged && choosing && view.myTurn} />
         {staged && choosing && view.myTurn && view.events.length ? <details className="decision-exchange"><summary>방금 오간 말과 행동</summary><RecentExchange view={view} /></details> : <RecentExchange view={view} />}
         {view.myTurn && (staged ? !choosing && <ScenePassage pages={pages} index={page} turnPage={index => updatePosition({ page: index, choosing: false }, 'scene-passage')} onChoose={choose} /> : <p className="prose">{view.text}</p>)}
         {view.myTurn ? (!staged || choosing) && <form id="act" onSubmit={event => { event.preventDefault(); if (screen.askLens) setLensFor(view.revision); else void store.submit(); }}>
           <fieldset className="actions"><legend id="action-title" tabIndex={-1}>어떻게 할까요?</legend>
-            {view.choices.map(choice => <label key={choice.id} htmlFor={`choice-${choice.id}`}><input id={`choice-${choice.id}`} type="radio" name="action" value={choice.id} checked={draft.selected === choice.id} required disabled={blocked} onChange={() => { store.setLens(''); store.select(choice.id); setLensFor(-1); }} />{choice.label}</label>)}
+            {view.choices.map(choice => <label key={choice.id} htmlFor={`choice-${choice.id}`}><input id={`choice-${choice.id}`} type="radio" name="action" value={choice.id} checked={draft.selected === choice.id} required disabled={blocked} onChange={() => { store.setLens(''); store.select(choice.id); setLensFor(-1); }} />{choice.costs?.length ? <span className="choice-with-costs">{choice.label}<span className="choice-costs">{choice.costs.map(cost => `${cost.label} ${signed(cost.change)}`).join(' · ')}</span></span> : choice.label}</label>)}
           </fieldset>
           <SceneComposer modal={staged} filled={Boolean(draft.text.trim())}>
             <label htmlFor="speech">상대에게 전할 말 · 선택</label>

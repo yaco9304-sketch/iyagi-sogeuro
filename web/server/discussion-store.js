@@ -26,7 +26,7 @@ export function guardDiscussion(room) { need(discussionContentMatches(room), '�
 export const recoveryError = () => new RoomError(400, '방과 복구코드를 확인해 주세요.');
 const seat = (name, key) => ({ id: randomUUID(), nickname: name, token: randomBytes(32).toString('hex'), joinKey: key, ready: false, left: false });
 const fields = {
-  'ensemble-action': ['action', 'ensembleRevision', 'speech', 'sourceScene', 'sourceMark', 'meaning', 'extra', 'lens'],
+  'ensemble-action': ['action', 'ensembleRevision', 'speech', 'sourceScene', 'sourceMark', 'meaning', 'extra', 'lens', 'lensEvent'],
   'dialogue-action': ['action', 'dialogueRevision'],
   'reading-action': ['action', 'value', 'page', 'capacity', 'readingRevision'], 'reading-advance': [],
   'set-role': ['role'], ready: ['ready'], start: [], first: ['action'], 'discussion-done': [], 'open-final': [], final: ['action'], read: [],

@@ -1,0 +1,210 @@
+/*
+ * State board (ensemble-v5 meters and key facts). Uses tokens.css only.
+ * Meters are a character's cost: every mark is the same ink, with no good/bad colours.
+ */
+.state-board {
+  margin-block: 0 var(--ui-space-4);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-paper-raised);
+  color: var(--ui-ink);
+  font-family: var(--ui-font-control);
+  min-inline-size: 0;
+}
+.state-board__title {
+  margin: 0 0 var(--ui-space-2);
+  font-size: var(--ui-text-sm);
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--ui-ink-muted);
+}
+.state-board__meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--ui-space-3) var(--ui-space-5);
+}
+.state-board__meter { min-inline-size: 0; }
+.state-board__meter-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ui-space-2);
+}
+.state-board__label { font-size: var(--ui-text-sm); font-weight: 600; }
+.state-board__value {
+  font-size: var(--ui-text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.state-board__change {
+  padding: 0 var(--ui-space-2);
+  border: 1px solid var(--ui-ink);
+  border-radius: 999px;
+  font-size: var(--ui-text-xs);
+  font-weight: 700;
+  line-height: 1.6;
+  animation: state-board-change 1.6s ease-out both;
+}
+.state-board__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2);
+  margin-block: var(--ui-space-1);
+  min-block-size: 14px;
+}
+.state-board__marks:empty { display: none; }
+.state-board__mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.state-board__pip {
+  inline-size: 14px;
+  block-size: 14px;
+  border: 2px solid var(--ui-ink);
+  border-radius: 50%;
+  background: var(--ui-ink);
+}
+.state-board__mark[data-held="false"] .state-board__pip {
+  background: transparent;
+  border-color: var(--ui-line);
+  border-style: dashed;
+}
+.state-board__unit {
+  font-size: var(--ui-text-xs);
+  line-height: 1.3;
+  color: var(--ui-ink-muted);
+}
+.state-board__mark[data-held="false"] .state-board__unit { text-decoration: line-through; }
+.state-board__mark[data-held="true"][data-moving] .state-board__pip { animation: state-board-gain .9s ease-out both; }
+.state-board__mark[data-held="false"][data-moving] .state-board__pip { animation: state-board-lose 1.2s ease-out both; }
+.state-board__meaning {
+  margin: 0;
+  font-size: var(--ui-text-xs);
+  line-height: 1.5;
+  color: var(--ui-ink-muted);
+}
+.state-board__facts {
+  display: grid;
+  gap: var(--ui-space-1);
+  margin: var(--ui-space-3) 0 0;
+  padding-block-start: var(--ui-space-2);
+  border-block-start: 1px solid var(--ui-line);
+}
+.state-board__fact {
+  display: grid;
+  grid-template-columns: minmax(6.5em, max-content) 1fr;
+  gap: var(--ui-space-3);
+  padding: 2px var(--ui-space-1);
+  border-radius: var(--ui-radius-sm);
+  font-size: var(--ui-text-sm);
+  line-height: 1.5;
+}
+.state-board__fact dt { font-weight: 600; color: var(--ui-ink-muted); }
+.state-board__fact dd { margin: 0; }
+.state-board__fact[data-changed] { animation: state-board-fact 2s ease-out both; }
+.state-board__fact[data-changed] dt::after { content: ' · 바뀜'; font-weight: 400; }
+.state-board__live {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "수치의 뜻" repeats the meanings for narrow screens, where each meter hides its own line. */
+/* ensemble.css gives every details a 20px block margin; the board keeps its own spacing. */
+.state-board .state-board__about { display: none; margin: 0; }
+.state-board__about summary { cursor: pointer; padding-block: 6px; font-size: var(--ui-text-xs); color: var(--ui-ink-muted); }
+.state-board__about p { margin: 0 0 var(--ui-space-1); font-size: var(--ui-text-xs); line-height: 1.5; color: var(--ui-ink-muted); }
+.state-board__about strong { color: var(--ui-ink); }
+
+/* Choice costs shown before choosing, and the ending card. */
+.choice-with-costs { display: flex; flex-direction: column; min-inline-size: 0; }
+.choice-costs {
+  display: block;
+  margin-block-start: 2px;
+  font-family: var(--ui-font-control);
+  font-size: var(--ui-text-xs);
+  color: var(--ui-ink-muted);
+}
+.ending-card {
+  margin-block: var(--ui-space-3);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-inline-start: 3px solid var(--ui-ink);
+  background: var(--ui-wash);
+}
+.ending-card h2 { margin: 0 0 var(--ui-space-1); font-size: var(--ui-text-md); }
+.ending-card p { margin: 0; }
+.ending-lens { margin-block: var(--ui-space-3); }
+.ending-lens p { margin: 0 0 var(--ui-space-2); font-weight: 600; }
+.ending-lens .ending-lens__options { display: flex; flex-wrap: wrap; gap: var(--ui-space-2); }
+.ending-lens button { min-block-size: var(--ui-touch); }
+.ending-lens button[aria-pressed="true"] { outline: 3px solid var(--ui-ink); outline-offset: 1px; font-weight: 700; }
+.state-board__pair {
+  display: grid;
+  gap: var(--ui-space-1);
+  margin: var(--ui-space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.state-board__pair li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2); }
+.state-board__pair .state-board__value { font-size: var(--ui-text-md); }
+.pair-ending { margin: var(--ui-space-1) 0; font-weight: 700; }
+
+@keyframes state-board-change {
+  0% { opacity: 0; transform: translateY(6px); }
+  20% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; }
+}
+@keyframes state-board-gain {
+  0% { transform: scale(.2); opacity: 0; }
+  60% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes state-board-lose {
+  0% { background: var(--ui-ink); border-style: solid; border-color: var(--ui-ink); transform: scale(1.3); }
+  100% { background: transparent; transform: scale(1); }
+}
+@keyframes state-board-fact {
+  0% { background: var(--ui-wash); box-shadow: inset 3px 0 var(--ui-ink); }
+  100% { background: transparent; box-shadow: inset 3px 0 transparent; }
+}
+
+/* Decision step: one row of meters; meanings and facts fold into "지금 상황 자세히". */
+.state-board--compact { padding-block: var(--ui-space-2); }
+.state-board--compact .state-board__title { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.state-board--compact .state-board__meters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--ui-space-1) var(--ui-space-4); }
+.state-board--compact .state-board__meter { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--ui-space-2); }
+.state-board--compact .state-board__meaning,
+.state-board--compact .state-board__unit { display: none; }
+.state-board--compact .state-board__marks { margin-block: 0; }
+.state-board .state-board__more { margin: var(--ui-space-1) 0 0; }
+.state-board__more summary { cursor: pointer; padding-block: 4px; font-size: var(--ui-text-xs); color: var(--ui-ink-muted); }
+.state-board__more p { margin: 0 0 var(--ui-space-1); font-size: var(--ui-text-xs); line-height: 1.5; color: var(--ui-ink-muted); }
+
+#ensemble .ending-overview + .state-board { margin-block-start: var(--ui-space-4); }
+
+@media (max-width: 600px) {
+  .state-board { padding: var(--ui-space-2) var(--ui-space-3); }
+  .state-board__title { margin-block-end: var(--ui-space-1); }
+  .state-board__meters { gap: var(--ui-space-2); }
+  .state-board__meter .state-board__meaning { display: none; }
+  .state-board .state-board__about { display: block; }
+  .state-board__facts { margin-block-start: var(--ui-space-1); padding-block-start: var(--ui-space-1); }
+  .state-board__fact { display: block; font-size: var(--ui-text-xs); }
+  .state-board__fact :is(dt, dd) { display: inline; }
+  .state-board__fact dt::after { content: ' · '; white-space: pre; }
+  .state-board__fact[data-changed] dt::after { content: ' · 바뀜 · '; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .state-board__change,
+  .state-board__mark[data-moving] .state-board__pip,
+  .state-board__fact[data-changed] { animation: none; }
+}
+@media (forced-colors: active) {
+  .state-board__pip { background: CanvasText; border-color: CanvasText; }
+  .state-board__mark[data-held="false"] .state-board__pip { background: Canvas; }
+}

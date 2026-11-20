@@ -27,10 +27,27 @@ export type StoryEvent = ReturnType<typeof event>;
 export type ExtraKind = 'author' | 'self';
 export const extraKind = (value: unknown): ExtraKind | '' => (value === 'author' || value === 'self' ? value : '');
 function reflection(value: unknown) {
-  const r = object(value), extra = r.extra == null ? null : object(r.extra), kind = extraKind(extra?.kind);
-  return { ...r, text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }), ...(r.meaning == null ? {} : { meaning: text(r.meaning) }), ...(extra && kind ? { extra: { kind, text: text(extra.text) } } : {}) };
+  const r = object(value), extra = r.extra == null ? null : object(r.extra), kind = extraKind(extra?.kind), lens = lensKind(r.lens);
+  return { ...r, text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }), ...(r.meaning == null ? {} : { meaning: text(r.meaning) }), ...(extra && kind ? { extra: { kind, text: text(extra.text) } } : {}), ...(lens ? { lens, lensEvent: numeric(r.lensEvent) } : {}) };
 }
 export type Reflection = ReturnType<typeof reflection>;
+// Meters and key facts (ensemble-v5). A meter is a character's cost, not a score.
+function meter(value: unknown) {
+  const m = object(value);
+  return { label: text(m.label), value: numeric(m.value), min: numeric(m.min), max: numeric(m.max), ...(m.units == null ? {} : { units: array(m.units, text) }) };
+}
+export function board(value: unknown) {
+  if (value == null) return null;
+  const b = object(value);
+  return {
+    meters: array(b.meters, item => { const m = object(item); return { ...meter(m), key: text(m.key), meaning: text(m.meaning), change: numeric(m.change) }; }),
+    facts: array(b.facts, item => { const f = object(item); return { label: text(f.label), text: text(f.text), changed: logical(f.changed) }; }),
+  };
+}
+export type Board = NonNullable<ReturnType<typeof board>>;
+function ending(value: unknown) { if (value == null) return null; const e = object(value); return { id: text(e.id), title: text(e.title), text: text(e.text) }; }
+export type Ending = NonNullable<ReturnType<typeof ending>>;
+const cost = (value: unknown) => { const c = object(value); return { label: text(c.label), change: numeric(c.change) }; };
 export function world(value: unknown) {
   const w = object(value), members = array(w.members, text);
   if (members.length !== 2 || members[0] === undefined || members[1] === undefined) throw new Error('인물 두 명을 확인해 주세요.');
@@ -61,7 +78,7 @@ export function solo(value: unknown) {
 export type Solo = ReturnType<typeof solo>;
 export function current(value: unknown) {
   const v = object(value);
-  return { form: v.form === 'evidence-v1' ? 'evidence-v1' as const : null, edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private) }; }), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event) }; }) };
+  return { form: v.form === 'evidence-v1' ? 'evidence-v1' as const : null, edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private), ...(c.costs == null ? {} : { costs: array(c.costs, cost) }) }; }), board: board(v.board), ending: ending(v.ending), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event), ...(p.meters == null ? {} : { meters: array(p.meters, meter) }), ...(p.ending == null ? {} : { ending: ending(p.ending) }) }; }) };
 }
 export type Current = ReturnType<typeof current>;
 export function roomSnapshot(value: unknown) {

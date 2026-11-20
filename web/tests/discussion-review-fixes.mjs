@@ -150,7 +150,7 @@ async function abort(phase) {
   proof.checks.push({ abortPhase: phase, cancelledPosts: 0, acceptedPosts: 1, archived: true, donePreserved: phase === 'wrap' });
 }
 async function memo(p) {
-  await p.getByRole('button', { name: '도구모음', exact: true }).click();
+  await p.getByRole('button', { name: '활동 기록·도움', exact: true }).click();
   const summary = p.getByText('내 메모', { exact: true });
   if (!await summary.evaluate(e => e.closest('details').open)) await summary.click();
   await p.locator('#private-memo').waitFor({ state: 'visible' });

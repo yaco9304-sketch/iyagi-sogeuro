@@ -1,4 +1,4 @@
-import { ensembleWork, supportsEnsembleEvidence } from './ensemble-content.js';
+import { ensembleWork, supportsEnsembleEvidence, hasPartnerResponses } from './ensemble-content.js';
 import { ensembleReadings } from './ensemble-readings.js';
 import { ensembleLiteraryLinks } from './ensemble-literary-data.js';
 
@@ -26,7 +26,7 @@ export function ensembleLearning(view) {
  if(!supportsEnsembleEvidence(view?.edition))return null;
  const work=ensembleWork(view.episode,view.edition);
  const events=(view.events||[]).filter(event=>!event.private && work.nodes[event.node]?.kind!=='bridge');
- const isNew=view.edition==='ensemble-v4';
+ const isNew=hasPartnerResponses(view.edition);
  const actionQuestion=event=>event && work.nodes[event.node]?.readingQuestions?.[event.action];
  const latestOwn=events.findLast(event=>event.actor===view.seat);
  let own,reply;

@@ -5,7 +5,7 @@ import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { ensembleWorks } from '../dist/ensemble-content.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
-import { dismissUnexpectedReactionFilms, openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
+import { answerEndingLens, dismissUnexpectedReactionFilms, openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
 
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out);
@@ -88,6 +88,7 @@ async function writeReflection(page, index, isSolo = false) {
   assert.equal(await page.locator('#reflection-meaning').inputValue(), meaning);
   assert.equal(await page.locator('#reflection-text').inputValue(), thought);
   assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1));
+  await answerEndingLens(page);
   await page.locator('#reflection .primary').click();
   await page.locator('#submitted-thought').waitFor();
   assert.equal(await page.locator('#submitted-thought ~ blockquote').first().textContent(), newQuote);

@@ -1,4 +1,4 @@
-import { openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
+import { answerEndingLens, openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
@@ -45,7 +45,7 @@ try {
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1));
     await page.reload(); await page.locator('#reflection-text').waitFor(); assert.equal(await page.locator('#reflection-text').inputValue(), text);
     assert((await page.locator('.source-selection').innerText()).includes('내가 짚은 말'));
-    await page.locator('#reflection .primary').click(); await page.locator('#submitted-thought').waitFor();
+    await answerEndingLens(page); await page.locator('#reflection .primary').click(); await page.locator('#submitted-thought').waitFor();
     const quote = await page.locator('.student-text + .small + blockquote').innerText(); assert(quote.length);
     await page.evaluate(({ id, key }) => { const saved = JSON.parse(localStorage.getItem(key)); localStorage.setItem(`ensemble-draft:${saved.id}:end`, JSON.stringify({ text: '다른 기기의 미제출 초안', sourceScene: 2, page: 0 })); }, { id, key });
     await page.reload(); await page.locator('#submitted-thought').waitFor(); assert.equal(await page.locator('.student-text + .small + blockquote').innerText(), quote);

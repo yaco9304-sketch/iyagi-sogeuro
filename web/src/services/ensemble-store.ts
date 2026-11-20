@@ -1,6 +1,6 @@
 import { princeProseEdition, princeProseText } from '../../dist/prince-pilot-prose.js';
-import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensemblePartnerChoice, ensembleObservedEvent, lensScene } from '../../dist/ensemble-engine.js';
+import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding } from '../../dist/ensemble-content.js';
+import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
 import { ensembleArt } from '../../dist/ensemble-art.js';
 import { ensembleLearning, ensembleSourcePages, ensembleEvidence } from '../../dist/ensemble-learning.js';
@@ -29,7 +29,7 @@ export type Screen =
   | { kind: 'lobby'; snapshot: RoomSnapshot; work: Work }
   | { kind: 'role-change'; scene: Scene; roleKey: string }
   | { kind: 'turn'; scene: Scene; askLens: boolean }
-  | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { outcome: string; events: Current['events'] } | null };
+  | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { outcome: string; events: Current['events'] } | null; lensEvent: number | null };
 export type OpenDialog =
   | { kind: 'reading'; view: Current; page: Reading; index: number; count: number; sourceScene: number; sceneCount: number }
   | { kind: 'history'; view: Current }
@@ -94,7 +94,9 @@ export function createEnsembleStore(search: string) {
         comparisons: world.readers.includes('me') ? [{
           pair: 1,
           outcome: world.facts.outcome ?? '',
-          events: world.events.filter(event => !event.private).map(event => ensembleObservedEvent(work, event))
+          events: world.events.filter(event => !event.private).map(event => ensembleObservedEvent(work, event)),
+          ...(work.meters ? { meters: ensembleBoard(world).meters } : {}),
+          ...(work.endings ? { ending: ensembleEnding(world) } : {}),
         }] : null,
       });
     }
@@ -112,7 +114,9 @@ export function createEnsembleStore(search: string) {
     if (!ensembleEvidence(v.episode, v.edition, draft.sourceScene, draft.sourceMark)) draft = { ...draft, sourceMark: null };
   }
   // Ask once per key scene, on the student's first action there.
-  const askLens = (v: Current) => v.form === 'evidence-v1' && v.myTurn && lensScene(v.episode, v.scene) && !v.events.some(e => e.actor === v.seat && e.scene === v.scene && e.lens);
+  const askLens = (v: Current) => v.form === 'evidence-v1' && !asksLensAtEnding(v.edition) && v.myTurn && lensScene(v.episode, v.scene) && !v.events.some(e => e.actor === v.seat && e.scene === v.scene && e.lens);
+  // From v5 the same question waits for the ending and asks about the student's own key action.
+  const endingLensEvent = (v: Current, learning: Learning) => v.form === 'evidence-v1' && asksLensAtEnding(v.edition) && learning?.own?.actor === v.seat ? learning.own.id : null;
   // The attempt this one restarted from, read from its archive. Missing or unreadable archives show nothing.
   function previousAttempt() {
     const id = solo?.previousId ?? '';
@@ -147,7 +151,7 @@ export function createEnsembleStore(search: string) {
     if (v.node !== 'end') return { kind: 'turn', scene, askLens: askLens(v) };
     const sourceScene = v.reflection?.scene ?? draft.sourceScene, learning = parse.learning(ensembleLearning(v));
     const links = array(object(ensembleLiteraryLinks)[v.episode], object), question = links[sourceScene]?.question;
-    return { kind: 'ending', scene, learning, sourceScene, pages: array(ensembleSourcePages(v.episode, v.edition, sourceScene), parse.linkedPage), question: learning?.scene === sourceScene ? learning.question : typeof question === 'string' ? question : work.question, evidence: parse.evidence(ensembleEvidence(v.episode, v.edition, sourceScene, v.reflection?.sourceMark ?? draft.sourceMark)), firstThought: solo?.entryReading?.entered ? solo.entryReading.note : solo?.firstReading?.note ?? solo?.entryReading?.note ?? '', prompts: { author: text(object(ensembleAuthorQuestions)[v.episode] ?? ''), self: ensembleSelfQuestion, critique: ensembleCritiqueQuestion }, previous: previousAttempt() };
+    return { kind: 'ending', scene, learning, sourceScene, pages: array(ensembleSourcePages(v.episode, v.edition, sourceScene), parse.linkedPage), question: learning?.scene === sourceScene ? learning.question : typeof question === 'string' ? question : work.question, evidence: parse.evidence(ensembleEvidence(v.episode, v.edition, sourceScene, v.reflection?.sourceMark ?? draft.sourceMark)), firstThought: solo?.entryReading?.entered ? solo.entryReading.note : solo?.firstReading?.note ?? solo?.entryReading?.note ?? '', prompts: { author: text(object(ensembleAuthorQuestions)[v.episode] ?? ''), self: ensembleSelfQuestion, critique: ensembleCritiqueQuestion }, previous: previousAttempt(), lensEvent: endingLensEvent(v, learning) };
   }
   let state: State = { screen: { kind: 'entry', classCode: '' }, draft, dialog: null, error: '', notice: '', busy: false, blocked: false, retry: false, focus };
   function refresh() {
@@ -168,7 +172,7 @@ export function createEnsembleStore(search: string) {
     draft = { ...draft, page: index, originalFinished: draft.originalFinished || read }; saveDraft();
     opened = { kind: 'reading', view: v, page, index, count: pages.length, sourceScene: draft.sourceScene, sceneCount: parse.work(ensembleWork(v.episode, v.edition)).scenes.length };
   }
-  type Parts = { meaning?: string; extra?: { kind: ExtraKind; text: string }; lens?: LensKind };
+  type Parts = { meaning?: string; extra?: { kind: ExtraKind; text: string }; lens?: LensKind; lensEvent?: number };
   async function act(action: string, speech?: string, sourceScene?: number, sourceMark?: SourceMark, parts: Parts = {}) {
     const v = view(); if (!v) return;
     if (solo) {
@@ -211,11 +215,12 @@ export function createEnsembleStore(search: string) {
       return act(draft.selected, draft.text.trim() || undefined, undefined, undefined, ask && draft.lens ? { lens: draft.lens } : {});
     }); },
     reflect() { return run(() => {
-      const form = view()?.form === 'evidence-v1';
+      const v = view(), form = v?.form === 'evidence-v1', lensEvent = v ? endingLensEvent(v, parse.learning(ensembleLearning(v))) : null;
       if (form && !draft.sourceMark) throw new Error('작품에서 내 생각의 근거가 되는 말을 하나 짚어 주세요.');
       if (form && !draft.meaning.trim()) throw new Error('짚은 말에서 알 수 있는 것을 적어 주세요.');
       if (!draft.text.trim()) throw new Error(form ? '그래서 이 인물에 대한 생각을 적어 주세요.' : '작품과 함께 읽은 생각을 적어 주세요.');
-      const parts: Parts = form ? { meaning: draft.meaning.trim(), ...(draft.extraKind && draft.extraText.trim() ? { extra: { kind: draft.extraKind, text: draft.extraText.trim() } } : {}) } : {};
+      if (lensEvent !== null && !draft.lens) { focusOn('#ending-lens-question'); throw new Error('내가 한 행동을 고른 까닭을 하나 골라 주세요.'); }
+      const parts: Parts = form ? { meaning: draft.meaning.trim(), ...(draft.extraKind && draft.extraText.trim() ? { extra: { kind: draft.extraKind, text: draft.extraText.trim() } } : {}), ...(lensEvent !== null && draft.lens ? { lens: draft.lens, lensEvent } : {}) } : {};
       return act('reflect', draft.text, draft.sourceScene, draft.sourceMark ?? undefined, parts);
     }); },
     readOriginal() { return run(() => act('read-original')); },

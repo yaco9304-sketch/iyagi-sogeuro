@@ -2,7 +2,7 @@ import { books } from '../contracts/books.js';
 import type { Book, BookActions, BookConfig, Role } from '../contracts/books.js';
 import { isShelfReady, subscribeShelfReady } from '../../dist/book-selection.js';
 import { playEffect } from '../../dist/sound-effects.js';
-type Phase = { kind: 'pick' } | { kind: 'opening'; lift: number } | { kind: 'details'; entry: 'intro' | 'recap' | 'roles' | 'briefing' | 'scene-briefing' };
+type Phase = { kind: 'pick' } | { kind: 'opening'; lift: number } | { kind: 'details'; entry: 'recap' | 'roles' | 'scene-briefing' };
 export type BookState = { phase: Phase; work: Book; role: Role; parent: BookConfig['parent']; resume: BookConfig['resume']; shelfReady: boolean; started: boolean; error: string; focus: { revision: number; selector: string } };
 
 function selected(config: Pick<BookConfig, 'work' | 'role'>) {
@@ -36,7 +36,7 @@ export function createBookStore({ config, actions }: { config: BookConfig; actio
       update({ work, role, parent: same ? state.parent : null, phase: { kind: 'opening', lift }, started: false, error: '' });
       actions.select(work.id, role.id);
     },
-    settle(takeFocus = true) { if (state.phase.kind === 'opening') update({ phase: { kind: 'details', entry: state.parent ? 'roles' : 'intro' }, ...(takeFocus ? { focus: focus('#chapter-title') } : {}) }); },
+    settle(takeFocus = true) { if (state.phase.kind === 'opening') update({ phase: { kind: 'details', entry: 'roles' }, ...(takeFocus ? { focus: focus('#chapter-title') } : {}) }); },
     pick() { playEffect('stop'); update({ phase: { kind: 'pick' }, started: false, focus: focus(`[data-book="${state.work.id}"]`) }); },
     entry(entry: Extract<Phase, { kind: 'details' }>['entry']) {
       if (state.phase.kind !== 'details') return;
@@ -48,7 +48,7 @@ export function createBookStore({ config, actions }: { config: BookConfig; actio
       const announcement = document.querySelector('#role-announcement'); if (announcement) announcement.textContent = `${role.name} 선택`;
     },
     start(mode: 'story' | 'scene') {
-      if (state.phase.kind !== 'details' || !['briefing', 'scene-briefing'].includes(state.phase.entry) || state.started) return;
+      if (state.phase.kind !== 'details' || state.phase.entry !== 'roles' && state.phase.entry !== 'scene-briefing' || state.started) return;
       update({ started: true });
       try { actions.start(state.work.id, state.role.id, mode); }
       catch (error) { update({ started: false, error: error instanceof Error ? error.message : '다시 시작해 주세요.' }); }

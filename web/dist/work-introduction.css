@@ -1,30 +1,4 @@
 @import url("information-dialog.css");
-/* The introduction occupies the scene only after the book has settled. */
-.solo-book-details:not([hidden]) .work-introduction {
-  position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column;
-  height: 100dvh; overflow: hidden; box-sizing: border-box; color: #fffdf5;
-  background: linear-gradient(90deg,#101f24ed,#101f24a8),var(--introduction-art) center / cover;
-  padding: max(92px,env(safe-area-inset-top)) max(7vw,24px) max(24px,env(safe-area-inset-bottom));
-  font-family: var(--book-reading-font); overscroll-behavior: contain;
-}
-.solo-book-stage:has(.work-introduction) { isolation: auto; }
-body:has(.solo-book-details:not([hidden]) .work-introduction) .chapter-nav,
-body:has(.solo-book-details:not([hidden]) .work-introduction) .resume-card { visibility: hidden; }
-.solo-book-stage .solo-book-details:not([hidden]):has(.work-introduction) > .book-back {
-  display: block; position: fixed; inset: 20px auto auto 24px; z-index: 94;
-  margin: 0; padding: 10px 16px; min-height: 48px; color: #fffdf5; background: #152526;
-}
-.work-introduction .introduction-heading { flex: none; text-align: center; }
-.experience .work-introduction h1 { color: inherit; font-size: calc(clamp(26px,3.5vw,42px) * var(--read-scale,1)); line-height: 1.3; margin: 0 0 16px; }
-.work-introduction .introduction-source { font-size: calc(16px * var(--read-scale,1)); margin: 0 0 8px; }
-.work-introduction .introduction-viewport { flex: 1; min-height: 0; overflow: hidden; width: min(100%,760px); margin-inline: auto; mask-image: linear-gradient(transparent,#000 5%,#000 94%,transparent); }
-.work-introduction .introduction-viewport:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.work-introduction .introduction-crawl { display: flex; flex-direction: column; gap: calc(2rem * var(--read-scale,1)); padding: 12px 8px; }
-.work-introduction .introduction-part { flex: none; }
-.experience .work-introduction h2 { color: inherit; font-size: calc(clamp(23px,2.4vw,30px) * var(--read-scale,1)); line-height: 1.5; margin: 0 0 16px; }
-.work-introduction .introduction-line { font-size: calc(clamp(21px,2.2vw,28px) * var(--read-scale,1)); line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; margin: 0; }
-.work-introduction.introduction-still .introduction-viewport { overflow: auto; mask-image: none; }
-.work-introduction button:disabled { opacity: .5; cursor: default; text-decoration: none; }
 .solo-role-dialog .role-detail .role-briefing-title { font-size: calc(21px * var(--read-scale,1)); line-height: 1.5; margin: 0 0 10px; }
 .role-briefing-facts { margin: 12px 0; }
 .role-briefing-facts > div { display: grid; grid-template-columns: 8em minmax(0,1fr); gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--book-border,#b0b4a9); }
@@ -38,17 +12,11 @@ body:has(.solo-book-details:not([hidden]) .work-introduction) .resume-card { vis
 .solo-role-dialog .role-selection-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 24px; }
 .solo-role-dialog .role-detail { max-width: none; }
 .solo-role-dialog .chapter-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.solo-role-dialog :is([data-action="show-role-situation"],[data-action="start-solo"]) { margin-left: auto; }
+.solo-role-dialog [data-action="start-solo"] { margin-left: auto; }
 
 @media (max-width:600px) {
  .role-briefing-facts > div { grid-template-columns: minmax(0,1fr); gap: 4px; }
 }
-.work-introduction .introduction-controls { display: flex; gap: 24px; align-items: end; justify-content: space-between; padding-top: 24px; }
-.work-introduction .introduction-reading { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.work-introduction button { font: inherit; font-size: calc(17px * var(--read-scale,1)); min-height: 48px; padding: 10px 12px; border: 0; color: inherit; background: transparent; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
-.work-introduction .introduction-continue { flex-shrink: 0; background: #f3eee1; color: #21332f; padding: 16px 24px; text-decoration: none; }
-.work-introduction button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.work-introduction [hidden] { display: none !important; }
 .work-synopsis { margin: auto; width: min(850px,calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid #8d958b; color: #24352f; background: var(--book-paper,#fffdf7); font-family: var(--book-reading-font,serif); overflow: auto; overscroll-behavior: contain; }
 .work-synopsis::backdrop { background: #152526b3; }
 .work-synopsis header { position: sticky; top: 0; display: flex; align-items: start; gap: 20px; justify-content: space-between; padding: 20px 28px; background: var(--book-paper,#fffdf7); border-bottom: 1px solid #b0b4a9; z-index: 1; }
@@ -59,23 +27,13 @@ body:has(.solo-book-details:not([hidden]) .work-introduction) .resume-card { vis
 .work-synopsis p { font-size: calc(20px * var(--read-scale,1)); line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; margin: 12px 0; }
 .work-synopsis :is(.synopsis-scope, footer p) { font-size: calc(16px * var(--read-scale,1)); }
 .work-synopsis footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #b0b4a9; }
-html[data-contrast="contrast"] .work-introduction { color: #000; background: #fff; }
-html[data-contrast="contrast"] .work-introduction .introduction-continue { color: #fff; background: #000; }
 html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .work-synopsis header { color: #000; background: #fff; }
 @media (max-width:600px) {
- .work-introduction .introduction-controls { flex-direction: column; align-items: stretch; }
- .work-introduction .introduction-copy { padding-block: 12px; }
  .work-synopsis header { padding: 16px; }
 }
 
-@media (max-height:600px) {
- .solo-book-details:not([hidden]) .work-introduction { padding-top: 72px; }
- .experience .work-introduction h1 { margin-bottom: 8px; }
- .work-introduction .introduction-controls { padding-top: 8px; }
-}
 
 
-.work-introduction .introduction-heading .introduction-source { text-align: center; }
 
 
 .solo-role-dialog > .book-back { align-self: flex-start; }
@@ -94,7 +52,7 @@ html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .wo
 .solo-role-dialog .role-briefing-reading { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .solo-role-dialog .role-briefing-reading :is(a,button) { min-height: 48px; display: inline-flex; align-items: center; font-size: calc(16px * var(--read-scale,1)); padding: 8px 0; }
 .solo-role-dialog:has(.role-briefing-layout) > .chapter-actions { padding-top: 16px; border-top: 1px solid var(--book-border,#b0b4a9); justify-content: space-between; }
-.solo-role-dialog :is([data-action="start-solo"],[data-action="show-role-situation"]) { background: #24352f; color: #fffdf7; min-height: 52px; padding: 12px 22px; }
+.solo-role-dialog [data-action="start-solo"] { background: #24352f; color: #fffdf7; min-height: 52px; padding: 12px 22px; }
 .solo-role-dialog:modal, .perspective-reader:modal { overscroll-behavior: contain; }
 .solo-role-dialog::backdrop, .perspective-reader::backdrop { overflow: hidden; overscroll-behavior: contain; }
 @media (max-width: 700px) {
@@ -105,7 +63,7 @@ html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .wo
  .solo-role-dialog .role-briefing-facts > div { grid-template-columns: minmax(0,1fr); gap: 4px; }
  .solo-role-dialog .chapter-actions { align-items: stretch; }
  .solo-role-dialog:has(.role-briefing-layout) > .chapter-actions { flex-direction: column; }
- .solo-role-dialog :is([data-action="start-solo"],[data-action="show-role-situation"]) { margin-left: 0; width: 100%; }
+ .solo-role-dialog [data-action="start-solo"] { margin-left: 0; width: 100%; }
 }
 
 .solo-role-dialog .role-briefing-layout { align-items: start; grid-template-columns: minmax(100px,.45fr) minmax(0,2fr); }
@@ -123,6 +81,28 @@ html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .wo
 .short-experience { margin-block: 8px; font-size: calc(.9rem * var(--read-scale)); color: var(--book-ink); }
 .short-experience summary { min-block-size: 44px; padding-block: 8px; cursor: pointer; }
 
-.work-introduction:has(.introduction-viewport:focus-visible) { outline: 3px solid currentColor; outline-offset: -8px; }
 .solo-role-dialog:modal, .work-synopsis:modal, .perspective-reader:modal { overscroll-behavior: contain; }
 :is(.solo-role-dialog,.work-synopsis,.perspective-reader)::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+/* Character card: role choice, what the character knows, and the start button share one view. */
+.solo-role-dialog .role-card-hook { margin: 0; font-size: calc(17px * var(--read-scale,1)); line-height: 1.6; color: var(--ui-ink-muted,#4e5853); word-break: keep-all; }
+.solo-role-dialog .role-card-options { grid-template-columns: repeat(auto-fit,minmax(84px,1fr)); gap: 4px 12px; }
+.solo-role-dialog .role-card-options .portrait-stamp { width: clamp(56px,11dvh,96px); }
+.solo-role-dialog .role-card-options .role-option { padding: 0 4px 8px; }
+.solo-role-dialog .role-card-detail { padding-top: 8px; border-top: 1px solid var(--book-border,#b0b4a9); min-width: 0; }
+.solo-role-dialog .role-card-name { margin: 0 0 4px; font-size: calc(19px * var(--read-scale,1)); line-height: 1.4; }
+.solo-role-dialog .role-card-detail .role-briefing-facts { margin: 0; font-size: calc(17px * var(--read-scale,1)); line-height: 1.55; }
+.solo-role-dialog .role-card-detail .role-briefing-facts > div { padding-block: 7px; }
+.solo-role-dialog .role-card-detail .role-briefing-facts > div:first-child { padding-top: 0; }
+.solo-role-dialog .role-card-detail .role-briefing-inline { margin-top: 10px; font-size: calc(17px * var(--read-scale,1)); line-height: 1.55; }
+.solo-role-dialog:has(.role-card-detail) > .chapter-actions { position: sticky; bottom: 0; z-index: 2; align-items: center; justify-content: flex-end; padding-block: 12px; border-top: 1px solid var(--book-border,#b0b4a9); background: var(--book-paper,#fffdf7); }
+.solo-role-dialog .role-card-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
+.solo-role-dialog .role-card-links .role-briefing-others { margin-top: 0; }
+@media (max-width: 700px) {
+ .solo-role-dialog .role-card-options { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px 6px; }
+ .solo-role-dialog .role-card-options .portrait-stamp { width: 52px; }
+ .solo-role-dialog:has(.role-card-detail) > .chapter-actions { flex-direction: column-reverse; align-items: stretch; inset-block-end: -16px; padding-block-end: 16px; }
+ .solo-role-dialog .role-card-links { row-gap: 0; }
+}
+.solo-role-dialog:has(.role-card-detail) { scroll-padding-block-end: calc(88px * var(--read-scale,1)); }
+.solo-book-stage[data-large="true"] .solo-role-dialog:has(.role-card-detail) > .chapter-actions { position: static; }

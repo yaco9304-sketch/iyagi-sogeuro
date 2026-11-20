@@ -1,0 +1,113 @@
+{
+ "note": "Seeded replays recorded with the engine before ensemble-v5 numeric meters (2026-11-19). Regenerate only for a deliberate, reviewed change to a published edition.",
+ "editions": {
+  "ensemble-v1": {
+   "palace-draft-v4": {
+    "walks": 120,
+    "steps": 631,
+    "sha256": "46f8a80f9aee7c2a83f4d6da0db2b7ea0b8e1525e248f9de67e0a391f2cf26bb"
+   },
+   "honggildong-v3": {
+    "walks": 120,
+    "steps": 1080,
+    "sha256": "677e2edd39d5c3e57c9d152be513bb75d88b006509423e8f3ca8d361b54f99c5"
+   },
+   "happy-prince-v1": {
+    "walks": 120,
+    "steps": 378,
+    "sha256": "058c953488bacc2c8c9dde554eb1c05985813d726a9910e9ec865d79c7cf0e07"
+   },
+   "everlasting-shirt-v1": {
+    "walks": 120,
+    "steps": 960,
+    "sha256": "6ae558c7a4c319d7c49c301758689a5dba22a914d27f732bfdde4fbd90e5a9f2"
+   },
+   "emperor-clothes-v1": {
+    "walks": 120,
+    "steps": 572,
+    "sha256": "58f76e740aefbb1271af2e964bbe9883ea94a6a0b3fbbc521fe0d742404bfc54"
+   }
+  },
+  "ensemble-v2": {
+   "palace-draft-v4": {
+    "walks": 120,
+    "steps": 631,
+    "sha256": "4ec72c530f2485daf07cad210bfe79c66c0e2d883040a3f18f1d9c714f6b6357"
+   },
+   "honggildong-v3": {
+    "walks": 120,
+    "steps": 1080,
+    "sha256": "4bbf927d729fa61a322ba89a2bd9c3be58a7c22d27222cc02f70afb7bb692353"
+   },
+   "happy-prince-v1": {
+    "walks": 120,
+    "steps": 378,
+    "sha256": "cf8e8bd4e8f32e4b34f6094c63fe85912aa9d109588d46c4860879dad8ae9aca"
+   },
+   "everlasting-shirt-v1": {
+    "walks": 120,
+    "steps": 960,
+    "sha256": "4405d1c951ff6b362e9e5cf8aa79511e77b6c6b393db68472df2ddbc355f774d"
+   },
+   "emperor-clothes-v1": {
+    "walks": 120,
+    "steps": 572,
+    "sha256": "11092f5ce9dea6a489b70625ea596be1c9fa39fd28bd70fb7ee47755337e8b3c"
+   }
+  },
+  "ensemble-v3": {
+   "palace-draft-v4": {
+    "walks": 120,
+    "steps": 702,
+    "sha256": "2f111d76038210bb66a00b64ecbcc953a7c637491bcac73c4c2732abd1028d8c"
+   },
+   "honggildong-v3": {
+    "walks": 120,
+    "steps": 1403,
+    "sha256": "dc0e70f943672925817279a3863ee92c42651be312c549157b459e340621aab5"
+   },
+   "happy-prince-v1": {
+    "walks": 120,
+    "steps": 399,
+    "sha256": "329a067ad0c9d1fbba2a138e29dfe5b5f73d1eddf077b2588be9b914f192c958"
+   },
+   "everlasting-shirt-v1": {
+    "walks": 120,
+    "steps": 1271,
+    "sha256": "06cdfd444b24286278b405ede2f9afea71aefcb19f2a114c3aae357ff2a84662"
+   },
+   "emperor-clothes-v1": {
+    "walks": 120,
+    "steps": 670,
+    "sha256": "16fff88a52ee806609dbb1c4b92195c30ff7bd97d5af1e9721eb4e4434d70405"
+   }
+  },
+  "ensemble-v4": {
+   "palace-draft-v4": {
+    "walks": 120,
+    "steps": 702,
+    "sha256": "24fafd605200b759f4b1a695f3d89bf92df82b5b564e42fe876c3241e51f6300"
+   },
+   "honggildong-v3": {
+    "walks": 120,
+    "steps": 1403,
+    "sha256": "bbeebbc165686de7ceb2c703c9a3e745cd562ad6c7b9a0b2c27fb1886e93f9a5"
+   },
+   "happy-prince-v1": {
+    "walks": 120,
+    "steps": 452,
+    "sha256": "eba71221aa41ef717171185ff411078007d8d09b72ce1d7513a4f17ea7e65dd8"
+   },
+   "everlasting-shirt-v1": {
+    "walks": 120,
+    "steps": 1271,
+    "sha256": "e6ac246ce40530b2406a27b1c94c5729973d638c96899eba8e68a6437383c06d"
+   },
+   "emperor-clothes-v1": {
+    "walks": 120,
+    "steps": 670,
+    "sha256": "373fb83c4dc9abf80b54412232bc1e48005b6db2d488bd23bad039a06b5317c3"
+   }
+  }
+ }
+}

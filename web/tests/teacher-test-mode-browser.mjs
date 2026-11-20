@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
-import { dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
+import { answerEndingLens, dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
 
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out, 'Set IYAGI_QA_OUTPUT to the screenshot folder');
@@ -44,6 +44,7 @@ async function reflect(page, index) {
   await source.locator('[data-source-pick]').first().click();
   await page.locator('#reflection-meaning').fill(`테스트 학생 ${index + 1}이 짚은 말에서 알 수 있는 것`);
   await page.locator('#reflection-text').fill(`테스트 감상 ${index + 1}: 원작의 말과 내 행동을 견주었다.`);
+  await answerEndingLens(page);
   await page.locator('#reflection .primary').click();
   await page.locator('#submitted-thought').waitFor();
 }

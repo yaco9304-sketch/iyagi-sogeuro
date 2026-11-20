@@ -25,5 +25,22 @@ export async function selectSoloRole(page, role) {
   const input = page.locator(`[name="role"][value="${role}"]`);
   if (await input.count() && !await input.isVisible()) await page.locator('.role-alternatives > summary').click();
   await input.check();
-  await page.locator('[data-action=show-role-situation]').click();
+}
+
+// Solo on ensemble.html: from the original-reading page to the first in-character choice screen.
+// The reading is one page now (`[data-first-reading=start]`); a first turn played by the program, as in 만년 샤쓰, shows 반응 보기 first.
+export async function toFirstChoice(page) {
+  const start = page.locator('[data-first-reading="start"]');
+  if (await start.isVisible()) await start.click();
+  await page.locator('#stage-title').waitFor();
+  for (let i = 0; i < 6; i++) {
+    if (await page.locator('input[name="action"]:visible').count()) return;
+    await page.locator('button:visible').filter({ hasText: /반응 보기|행동 고르기/ }).first().click();
+    await page.waitForTimeout(350);
+  }
+  throw new Error('first choice never appeared');
+}
+export async function confirmFirstChoice(page) {
+  await page.locator('input[name="action"]').first().check();
+  await page.getByRole('button', { name: '이 행동 전하기' }).click();
 }

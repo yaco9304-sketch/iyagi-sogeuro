@@ -13,8 +13,8 @@ const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince
 const clean=o=>JSON.parse(JSON.stringify(o));
 
 // Play both pairs to the end and let everyone read, so reflections are accepted.
-function finished(episode,form,lens){
- const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:ensembleVersion,writingVersion:ensembleWritingVersion,...(form?{reflectionForm:form}:{}),requestId:randomUUID()});
+function finished(episode,form,lens,edition=ensembleVersion){
+ const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:edition,writingVersion:ensembleWritingVersion,...(form?{reflectionForm:form}:{}),requestId:randomUUID()});
  const students=Array.from({length:4},(_,i)=>joinClassroom(store,t.snapshot.code,{group:1,nickname:`학생${i+1}`,protocol:9,requestId:randomUUID()}));
  const state=i=>store.get(students[i].snapshot.code,students[i].token,9);
  const body=(i,extra)=>{const s=state(i);return clean({type:'ensemble-action',ensembleRevision:s.current?.revision,protocol:9,activityVersion:s.activityVersion,instanceId:s.instanceId,contentDigest:s.contentDigest,version:s.version,round:s.round,beat:s.beat,configEpoch:s.configEpoch,requestId:randomUUID(),...extra});};
@@ -23,7 +23,7 @@ function finished(episode,form,lens){
  classroomCommand(store,t.snapshot.code,t.token,{type:'start',requestId:randomUUID()});
  for(let pair=0;pair<2;pair++)for(let n=0;state(pair*2).current.node!=='end';n++){assert(n<60);const i=pair*2+state(pair*2).current.actor,c=state(i).current;const ask=lens&&lensScene(episode,c.scene)&&!c.events.some(e=>e.actor===c.seat&&e.scene===c.scene&&e.lens);cmd(i,body(i,{action:c.choices[0].id,...(ask?{lens}:{})}));}
  for(let i=0;i<4;i++)cmd(i,body(i,{action:'read-original'}));
- const page=ensembleSourcePages(episode,ensembleVersion,0)[0], block=page.blocks.findIndex(b=>b!=='……'&&!b.startsWith('‘……’은'));
+ const page=ensembleSourcePages(episode,edition,0)[0], block=page.blocks.findIndex(b=>b!=='……'&&!b.startsWith('‘……’은'));
  return {store,t,state,body,cmd,mark:{page:page.index,block}};
 }
 
@@ -74,8 +74,8 @@ test('reflectionForm only opens current-edition role-sharing classes',()=>{
 });
 
 for(const episode of Object.keys(ensembleWorks)){
- test(`${episode}: lens is recorded at key scenes in evidence-v1 classes only`,()=>{
-  const f=finished(episode,ensembleReflectionForm,'self');
+ test(`${episode}: v4 lens is recorded at key scenes in evidence-v1 classes only`,()=>{
+  const f=finished(episode,ensembleReflectionForm,'self','ensemble-v4');
   const lensed=f.state(0).current.events.filter(e=>e.lens);
   assert(lensed.length>=1);assert(lensed.every(e=>lensScene(episode,e.scene)&&e.lens==='self'));
   for(const room of Object.values(f.store.rooms))for(const w of room.worlds||[])assert(validEnsembleWorld(w));
@@ -83,10 +83,10 @@ for(const episode of Object.keys(ensembleWorks)){
   const record=getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.find(r=>r.nickname==='학생1');
   assert.match(record.reflections[0].lens,/내가 하고 싶어서/);
   assert.match(teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text,/행동을 고른 까닭 · .+내가 하고 싶어서/);
-  assert.throws(()=>finished(episode,undefined,'self'),/요청 형식/);
+  assert.throws(()=>finished(episode,undefined,'self','ensemble-v4'),/요청 형식/);
  });
- test(`${episode}: engine rejects lens outside key scenes, unknown lens, and old editions`,()=>{
-  let w=createEnsembleWorld(episode,['a','b']);
+ test(`${episode}: v4 engine rejects lens outside key scenes, unknown lens, and old editions`,()=>{
+  let w=createEnsembleWorld(episode,['a','b'],'ensemble-v4');
   for(let n=0;w.node!=='end';n++){assert(n<60);const node=ensembleNode(w),c=ensembleChoices(w)[0];
    if(!lensScene(episode,node.scene))assert.throws(()=>ensembleStep(w,node.actor,c.id,undefined,w.revision,null,'both'),/까닭/);
    assert.throws(()=>ensembleStep(w,node.actor,c.id,undefined,w.revision,null,'brave'),/까닭/);
@@ -98,5 +98,29 @@ for(const episode of Object.keys(ensembleWorks)){
   assert.equal(validEnsembleWorld(tampered),lensScene(episode,tampered.events[0].scene));
   const old=createEnsembleWorld(episode,['a','b'],'ensemble-v2'),node=ensembleNode(old);
   assert.throws(()=>ensembleStep(old,node.actor,ensembleChoices(old)[0].id,undefined,0,null,'self'),/까닭/);
+ });
+}
+
+// ensemble-v5 moves the lens question from each key action to the ending.
+for(const episode of Object.keys(ensembleWorks)){
+ test(`${episode}: v5 asks the lens once at the ending, about the student's own action`,()=>{
+  assert.throws(()=>finished(episode,ensembleReflectionForm,'self'),/까닭/);
+  const f=finished(episode,ensembleReflectionForm), mine=f.state(0).current, partner=f.state(1).current;
+  assert.equal(mine.edition,'ensemble-v5');
+  assert(mine.events.every(e=>e.lens===undefined));
+  const own=mine.events.findLast(e=>e.actor===mine.seat), other=partner.events.findLast(e=>e.actor===partner.seat);
+  const reflect=(i,extra)=>f.body(i,{action:'reflect',speech:'생각',sourceScene:0,sourceMark:f.mark,meaning:'뜻',...extra});
+  assert.throws(()=>f.cmd(0,reflect(0,{lens:'brave',lensEvent:own.id})),/까닭/);
+  if(other)assert.throws(()=>f.cmd(0,reflect(0,{lens:'self',lensEvent:other.id})),/까닭/);
+  assert.throws(()=>f.cmd(0,reflect(0,{lens:'self'})),/까닭/);
+  f.cmd(0,reflect(0,{lens:'self',lensEvent:own.id}));
+  assert.deepEqual([f.state(0).current.reflection.lens,f.state(0).current.reflection.lensEvent],['self',own.id]);
+  for(const room of Object.values(f.store.rooms))for(const w of room.worlds||[])assert(validEnsembleWorld(w));
+  const tampered=structuredClone(Object.values(f.store.rooms).flatMap(room=>room.worlds||[])[0]);
+  tampered.reflections[tampered.members[0]].lensEvent=9999;
+  assert.equal(validEnsembleWorld(tampered),false);
+  const record=getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.find(r=>r.nickname==='학생1');
+  assert.match(record.reflections[0].lens,/내가 하고 싶어서/);
+  assert.match(teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text,/행동을 고른 까닭 · .+내가 하고 싶어서/);
  });
 }

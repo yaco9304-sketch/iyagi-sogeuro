@@ -28,7 +28,7 @@ function book(value: unknown) {
       const r = object(value), roleId = text(r.id), situation = object(roleActivityInfo(id, roleId)).situation;
       return { id: roleId, name: text(r.name), connected: array(object(object(ensembleWorks)[id]).roles, text).includes(text(r.name)), situation: text(situation ?? r.situation), activity: roleId === main || contrast.includes(roleId), reading: reading.includes(roleId), briefing: briefing(editorialData(soloRoleBriefing(id, roleId))), connectedBriefing: briefing(editorialData(connectedEntry(id, roleId)?.briefing)), passages: perspective(editorialData(perspectiveReadings(id, roleId))) };
     }),
-    intro: { title: text(intro.title), art: text(intro.art), scope: text(intro.scope), source: text(intro.source), parts: array(intro.parts, value => { const p = object(value); return { title: text(p.title), text: text(p.text) }; }) },
+    intro: { title: text(intro.title), hook: array(intro.intro, text), art: text(intro.art), scope: text(intro.scope), source: text(intro.source), parts: array(intro.parts, value => { const p = object(value); return { title: text(p.title), text: text(p.text) }; }) },
     route: { next: text(route.next), book: text(route.book), bookNote: text(route.bookNote), sourceNote: text(route.sourceNote), url: text(route.url), sourceLabel: text(route.sourceLabel) },
   };
 }

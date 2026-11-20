@@ -1,8 +1,8 @@
 import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleEvidence } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
-import { ensembleVersion, ensembleWork, isEnsemble, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, ensembleObservedEvent, validEnsembleWorld, validReflectionParts } from '../dist/ensemble-engine.js';
+import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
+import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 import { choiceLenses } from '../dist/reading-support.js';
 const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',status=409)=>{if(!ok)throw new RoomError(status,text);};
@@ -26,6 +26,8 @@ export function validEnsembleRoom(room){
  const ids=room.worlds.flatMap(w=>w.members||[]);
  return ids.length===4 && new Set(ids).size===4 && ids.every(id=>room.roster.some(p=>p.id===id)) && room.worlds.every(w=>w.episode===room.episode && w.edition===room.activityVersion && validEnsembleWorld(w));
 }
+// Pairs compare where their meters ended and which ending that made (ensemble-v5 works with meters).
+const pairResult=(work,w)=>({...(work.meters?{meters:ensembleBoard(w).meters.map(({label,value,min,max,units})=>({label,value,min,max,...(units?{units}:{})}))}:{}),...(work.endings?{ending:ensembleEnding(w)}:{})});
 export function ensemblePublic(room, player){
  const world=room.worlds?.find(w=>w.members.includes(player.id));
  if(!world)return null;
@@ -33,7 +35,7 @@ export function ensemblePublic(room, player){
  const work=ensembleWork(room.episode,room.activityVersion);
  const allRead=room.worlds.every(w=>w.members.every(id=>w.readers.includes(id)));
  return {...view,...(room.reflectionForm?{form:room.reflectionForm}:{}),world:room.worlds.indexOf(world)+1,partner,scenes:ensembleSceneMap(room.episode,room.activityVersion),question:work.question,
-  comparisons:allRead?room.worlds.map((w,i)=>({pair:i+1,outcome:w.facts.outcome||'체험을 마쳤어요.',events:w.events.filter(e=>!e.private).map(({speech,...e})=>ensembleObservedEvent(work,e))})):null};
+  comparisons:allRead?room.worlds.map((w,i)=>({pair:i+1,outcome:w.facts.outcome||'체험을 마쳤어요.',events:w.events.filter(e=>!e.private).map(({speech,...e})=>ensembleObservedEvent(work,e)),...pairResult(work,w)})):null};
 }
 export function ensembleCommand(room,player,input){
  need(room.phase==='playing'&&!room.paused,room.paused?'선생님이 잠시 멈췄어요.':'활동을 시작한 뒤 해 주세요.');
@@ -41,10 +43,10 @@ export function ensembleCommand(room,player,input){
  const world=room.worlds[index];
  need(input.ensembleRevision===world.revision,'상대의 응답이 도착했어요. 현재 상황을 확인해 주세요.');
  if(input.action==='read-original'){
-  need(input.speech===undefined&&input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined&&input.lens===undefined,'요청 형식을 확인해 주세요.',400);
+  need(input.speech===undefined&&input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined&&input.lens===undefined&&input.lensEvent===undefined,'요청 형식을 확인해 주세요.',400);
   need(world.node==='end');if(!world.readers.includes(player.id))world.readers.push(player.id);
  }else if(input.action==='reflect'){
-  need(input.lens===undefined,'요청 형식을 확인해 주세요.',400);
+  need((input.lens===undefined&&input.lensEvent===undefined) || (asksLensAtEnding(room.activityVersion)&&validEndingLens(world,player.id,input)),'행동을 고른 까닭을 다시 골라 주세요.',400);
   need(world.node==='end' && room.worlds.every(w=>w.members.every(id=>w.readers.includes(id))),'모두 원작을 읽고 두 쌍의 결과를 비교한 뒤 마무리해요.');
   need(typeof input.speech==='string'&&input.speech.trim().length>0&&[...input.speech].length<=2000,'근거와 내 생각을 2,000자 안으로 적어 주세요.',400);
   need(Number.isInteger(input.sourceScene)&&input.sourceScene>=0&&input.sourceScene<ensembleWork(room.episode,room.activityVersion).scenes.length,'함께 읽은 대목을 골라 주세요.',400);
@@ -53,9 +55,9 @@ export function ensembleCommand(room,player,input){
   need(room.reflectionForm!==reflectionForm || (input.sourceMark!==undefined && input.meaning!==undefined),'작품에서 말을 짚고, 그 말에서 알 수 있는 것을 적어 주세요.',400);
   need(room.reflectionForm===reflectionForm || (input.meaning===undefined && input.extra===undefined),'요청 형식을 확인해 주세요.',400);
   need(!world.reflections[player.id],'이미 제출한 생각이에요. 내 기록에서 확인해 주세요.');
-  world.reflections[player.id]={text:input.speech.trim(),scene:input.sourceScene,...(input.sourceMark===undefined?{}:{sourceMark:structuredClone(input.sourceMark)}),...(input.meaning===undefined?{}:{meaning:input.meaning.trim()}),...(input.extra===undefined?{}:{extra:{kind:input.extra.kind,text:input.extra.text.trim()}}),requestId:input.requestId};room.acks.done[player.id]=true;
+  world.reflections[player.id]={text:input.speech.trim(),scene:input.sourceScene,...(input.sourceMark===undefined?{}:{sourceMark:structuredClone(input.sourceMark)}),...(input.meaning===undefined?{}:{meaning:input.meaning.trim()}),...(input.extra===undefined?{}:{extra:{kind:input.extra.kind,text:input.extra.text.trim()}}),...(input.lens===undefined?{}:{lens:input.lens,lensEvent:input.lensEvent}),requestId:input.requestId};room.acks.done[player.id]=true;
  }else{
-  need(input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined,'요청 형식을 확인해 주세요.',400);
+  need(input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined&&input.lensEvent===undefined,'요청 형식을 확인해 주세요.',400);
   need(input.lens===undefined||room.reflectionForm===reflectionForm,'요청 형식을 확인해 주세요.',400);
   try{room.worlds[index]=ensembleStep(world,world.members.indexOf(player.id),input.action,input.speech,input.ensembleRevision,input.requestId,input.lens);}catch(e){throw new RoomError(409,e.message);}
  }
@@ -65,7 +67,8 @@ export function ensembleCommand(room,player,input){
 export function ensembleTeacherProgress(room){
  return {pairs:(room.worlds||[]).map((w,i)=>({number:i+1,title:ensembleWork(room.episode,room.activityVersion).scenes[ensembleNode(w)?.scene??w.events.at(-1)?.scene??0].title,ended:w.node==='end',waitingFor:ensembleNode(w)?w.members[ensembleNode(w).actor]:null})),done:room.roster.filter(p=>room.acks.done[p.id]).length};
 }
-const lensSummary=(room,w,seat)=>{const lenses=w.events.filter(e=>e.actor===seat&&e.lens).map(e=>`${ensembleWork(room.episode,room.activityVersion).scenes[e.scene].title}: ${choiceLenses[e.lens]}`);return lenses.length?{lens:lenses.join(' / ')}:{};};
+// v1–v4 keep the lens on each event; from v5 the reflection names the one action it asks about.
+const lensSummary=(room,w,seat)=>{const scenes=ensembleWork(room.episode,room.activityVersion).scenes,ending=w.reflections[w.members[seat]],chosen=ending?.lens?w.events.filter(e=>e.id===ending.lensEvent).map(e=>({...e,lens:ending.lens})):[];const lenses=[...w.events.filter(e=>e.actor===seat&&e.lens),...chosen].map(e=>`${scenes[e.scene].title}: ${choiceLenses[e.lens]}`);return lenses.length?{lens:lenses.join(' / ')}:{};};
 export function ensembleWritingRecords(store,c){
  return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.map((id,seat)=>({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWork(room.episode,room.activityVersion).roles[seat],episode:room.episode,round:room.round,revision:1,
  speeches:w.events.filter(e=>e.actor===seat&&e.speech).map(e=>({text:e.speech,meaning:e.label,speaker:e.role,response:(()=>{const reply=w.events.find(next=>next.id>e.id&&next.actor!==seat&&!next.private);return reply?[reply.label,reply.speech].filter(Boolean).join(' · '):'이후 상대의 응답 없음';})(),requestId:e.requestId})),

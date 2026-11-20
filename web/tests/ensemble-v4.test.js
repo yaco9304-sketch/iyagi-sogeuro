@@ -189,9 +189,14 @@ test('solo reads a pinned old partner turn and archives it before using the new 
     store.setMeaning('왕자가 제비에게 부탁한 것은 루비를 가져가는 일이었다.');
     store.setText('체험에서는 제비가 잠깐 쉬었지만 작품에서는 일을 맡았다.');
     await store.reflect();
+    assert.match(store.getSnapshot().error, /까닭/);
+    assert.equal(end.lensEvent, end.learning.own.id);
+    store.setLens('both');
+    await store.reflect();
     const saved = parseSolo(JSON.parse(stored.get(key)));
     assert.equal(saved.world.reflections.me.sourceMark.page, page.index);
     assert.equal(saved.world.reflections.me.text, '체험에서는 제비가 잠깐 쉬었지만 작품에서는 일을 맡았다.');
+    assert.deepEqual([saved.world.reflections.me.lens, saved.world.reflections.me.lensEvent], ['both', end.learning.own.id]);
   } finally {
     if (priorStorage) Object.defineProperty(globalThis, 'localStorage', priorStorage);
     else delete globalThis.localStorage;

@@ -3,11 +3,20 @@
 /* Shared reading and decision rules for every work and both solo entry lengths. */
 .first-reading-stage { font-size: calc(1.1rem * var(--read-scale, 1)); max-inline-size: 48rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
 .first-reading-stage h1 { font-size: clamp(1.6rem, 1rem + 2vw, 2.3rem); }
-.first-reading-passage { font-size: calc(1.2rem * var(--read-scale, 1)); line-height: 1.85; }
 .first-reading-passage blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid currentColor; }
 .first-reading-passage .palace-speaker { display: block; margin-block-end: .25em; font-size: .85em; font-weight: 700; }
-.first-reading-passage h2 { font-size: 1.2em; }
-.first-reading-stage textarea { display: block; box-sizing: border-box; inline-size: 100%; min-block-size: 7rem; font: inherit; line-height: 1.7; resize: vertical; margin-block: .5rem 1rem; }
+.first-reading-passage h2 { font-size: 1.2em; margin-block: .25em; }
+.first-reading-stage h1 { margin-block: .15em .35em; }
+.first-reading-passage { font-size: calc(1.1rem * var(--read-scale, 1)); line-height: 1.75; }
+.first-reading-passage > p, .first-reading-passage > blockquote { margin-block: .4em; }
+.first-reading-more { margin-block: .5rem; }
+.first-reading-more > summary { cursor: pointer; min-block-size: 44px; display: flex; align-items: center; font-family: var(--ui-font-control, system-ui, sans-serif); font-weight: 700; }
+.first-reading-more > summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.first-reading-question { margin-block: .5rem; font-weight: 700; }
+.first-reading-actions { position: sticky; inset-block-end: 0; z-index: 1; display: flex; justify-content: flex-end; padding-block: 10px; background: var(--ui-paper, #faf8f0); border-block-start: 1px solid var(--ui-line, #92988b); }
+.first-reading-more > summary::before { content: '▸'; margin-inline-end: .5em; }
+.first-reading-more[open] > summary::before { content: '▾'; }
+.first-reading-stage textarea { display: block; box-sizing: border-box; inline-size: 100%; min-block-size: 4.5rem; font: inherit; line-height: 1.7; resize: vertical; margin-block: .5rem 1rem; }
 .first-reading-stage .story-button { min-block-size: 48px; }
 .first-reading-stage .palace-turns { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-block-start: 20px; }
 .first-reading-memory { margin-block: 1rem; }
