@@ -58,7 +58,7 @@ try {
   const a = await page(390, 844), dPage = await page(390, 844), e = await page(390, 844);
   await enter(a, code, '가람', 1); await enter(dPage, code, '다온', 1); await enter(e, code, '이슬', 2);
   await e.locator('[data-dialogue=ready]').waitFor();
-  assert.match(await e.locator('article').innerText(), /기본 4명, 선생님이 정하면 3명도 시작해요/);
+  assert.match(await e.locator('article').innerText(), /\d모둠 · \d명/);
   const b = await join(code, 1, '보람'), c = await join(code, 1, '찬솔'), e2 = await join(code, 2, '윤슬'), e3 = await join(code, 2, '하늘');
   const stop = keepAlive([b, c, e2, e3]);
   for (const p of [a, dPage, e]) await p.locator('[data-dialogue=ready]').click();
@@ -160,7 +160,7 @@ try {
   const code2 = (await t2.locator('.join-code').innerText()).trim();
   const r = await page(390, 844); await enter(r, code2, '미르', 1);
   await r.locator('[data-reading-room=ready]').waitFor();
-  assert.match(await r.locator('.reader-sheet').innerText(), /기본 4명, 선생님이 정하면 3명도 시작해요/);
+  assert.match(await r.locator('.reader-sheet').innerText(), /\d모둠 · \d명/);
   const r2 = await join(code2, 1, '나래'), r3 = await join(code2, 1, '누리'); const stop2 = keepAlive([r2, r3]);
   await r.locator('[data-reading-room=ready]').click(); for (const s of [r2, r3]) await act(s, 'ready', { ready: true });
   await card(t2, 1).locator('[data-class-command=start-three]:not([disabled])').click();

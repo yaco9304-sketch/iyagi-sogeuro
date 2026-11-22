@@ -1,0 +1,11 @@
+/* The teacher's stage timer on a student's class screen (src/room/ClassTimer.tsx). */
+.class-timer-host:empty { display: none; }
+.class-timer-chip {
+  position: fixed; z-index: 40; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  margin: 0; max-width: calc(100vw - 32px); box-sizing: border-box; padding: var(--ui-space-2) var(--ui-space-4);
+  border: 1px solid var(--ui-line-strong); border-radius: 999px; background: var(--ui-paper-raised); color: var(--ui-ink);
+  box-shadow: var(--ui-shadow-raised); font: var(--ui-text-sm)/1.4 var(--ui-font-control); text-align: center; pointer-events: none;
+}
+.class-timer-chip strong { font-variant-numeric: tabular-nums; }
+.class-timer-chip.is-over { border-color: var(--ui-accent); }
+@media print { .class-timer-chip { display: none; } }

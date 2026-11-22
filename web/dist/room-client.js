@@ -14,6 +14,8 @@ export class RoomClient {
     this.pending = pending && ['entry', 'command'].includes(pending.kind) && pending.body?.requestId && (pending.kind === 'entry' || pending.code === this.session?.code) ? pending : null;
     this.snapshot = null; this.connected = false; this.busy = false; this.error = ''; this.storageWarning = ''; this.unavailable = false;
     this.listeners = new Set(); this.polling = false; this.errorKind = ''; this.generation = 0;
+    // Server clock minus this device's clock, from the HTTP Date header (one-second resolution).
+    this.clockOffset = 0;
   }
   subscribe(listener) { this.listeners.add(listener); return () => this.listeners.delete(listener); }
   emit(reason) { for (const listener of this.listeners) listener(reason); }
@@ -27,6 +29,8 @@ export class RoomClient {
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 5000);
     try {
       const response = await fetch(path, { method, signal: controller.signal, cache: 'no-store', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+      const date = Date.parse(response.headers.get('date') || '');
+      if (Number.isFinite(date) && Math.abs(date + 500 - Date.now() - this.clockOffset) > 1500) this.clockOffset = date + 500 - Date.now();
       const value = await response.json();
       if (!response.ok) { const error = new Error(value.message || '다시 전해 주세요.'); error.status = response.status; throw error; }
       return value;
@@ -131,6 +135,8 @@ export class RoomClient {
     try {
       const value = await this.request(`/api/rooms/${session.code}?protocol=${knownProtocols.includes(session.protocol) ? session.protocol : 4}`, { token: session.token });
       if (this.session !== session) return;
+      // The teacher moved this student to another group of the class; keep polling that group's room.
+      if (value.snapshot.classroom && value.snapshot.code !== session.code && /^\d{6}$/.test(value.snapshot.code) && !this.pending) { this.session = { ...session, code: value.snapshot.code }; this.remember(); }
       if (this.errorKind === 'network') this.error = this.pending ? '선택을 다시 전해 주세요.' : '';
       this.accept(value.snapshot);
     } catch (error) {

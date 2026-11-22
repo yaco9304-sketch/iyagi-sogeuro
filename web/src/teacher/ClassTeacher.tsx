@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { LiveGroups } from "./LiveGroups.tsx";
 import { TestSeats } from "./TestSeats.tsx";
+import { MoveStudent, GroupingTools, Assignments, TimerNotice, ClassProgress, OpsReport } from "./ClassOps.tsx";
 import { getEpisode } from "../../dist/episode-registry.js";
 import {
   isDialogueActivity,
@@ -361,6 +362,7 @@ function During({ state, store }: StateProps) {
           progress: playing ? [{ label: activity, detail }].filter(item => item.label || item.detail) : [],
           disconnected: group.phase === "closed" ? [] : group.players.filter(player => !player.connected && !group.participation?.excluded.some(seat => seat.id === player.id)).map(player => player.nickname),
           writing: !snapshot.writingVersion ? "학생 기기에 글 보관" : group.writingSubmitted === null ? "학생 글 보기에서 제출 확인" : `학생 글 ${group.writingSubmitted}명 제출`,
+          insight: group.insight,
         };
       })} openGroup={group => store.navigate("group", group)} />
       <div className="teacher-task-menu">
@@ -510,6 +512,7 @@ function GroupCard({ g, scoped = false, ...props }: { g: Group; scoped?: boolean
                       : "준비 전"
                     : "참가 중"}
               {p.facilitator && !reading && !dialogue ? " · 쪽 넘김" : ""}
+              {g.phase === "lobby" ? <MoveStudent group={g} player={p} {...props} /> : null}
             </li>
           );
         })}
@@ -596,8 +599,8 @@ function GroupCard({ g, scoped = false, ...props }: { g: Group; scoped?: boolean
             </p>
             <ul className="small">
               <li>
-                다른 모둠에 빈자리가 있으면, 학생이 ‘함께 하기’ 화면에서 방을
-                나간 뒤 같은 수업 코드로 그 모둠을 골라 참가합니다.
+                다른 모둠에 빈자리가 있으면 학생 이름 옆 ‘옮길 모둠’에서 그
+                모둠으로 옮겨 주세요.
               </li>
               <li>함께할 모둠이 없으면 혼자 하기로 같은 작품을 읽게 합니다.</li>
               <li>시작하지 않은 모둠은 수업을 마칠 때 함께 끝납니다.</li>
@@ -1116,12 +1119,14 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
           학생들에게 위 수업 코드 하나를 알려 주세요. 참가와 준비 상태는 모둠
           진행에서 확인합니다.
         </p>
+        <Assignments {...props} />
         <Task store={store} view="monitor" />
       </>
     );
   else if (view === "monitor")
     body = (
       <>
+        <GroupingTools {...props} />
         <div className="class-groups">
           {s.groups.map((g) => (
             <GroupCard key={g.number} g={g} {...props} />
@@ -1183,6 +1188,8 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
           {state.error}
         </p>
       ) : null}
+      {state.session && !state.revoked ? <TimerNotice {...props} /> : null}
+      {state.session && !state.revoked ? <OpsReport {...props} /> : null}
       {state.pending ? (
         <button
           type="button"
@@ -1295,8 +1302,9 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
                 전체 잠시 멈추기
               </Command>
               <Command {...props} command={{ type: "resume" }}>
-                멈춘 모둠 계속하기
+                전체 계속하기
               </Command>
+              <ClassProgress {...props} />
             </div>
           )}
         </>

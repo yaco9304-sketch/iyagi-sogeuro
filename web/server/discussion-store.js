@@ -56,12 +56,15 @@ function publicRound(room, player) {
   if (room.hostId === player.id) result.waiting = Object.fromEntries([...Object.keys(room.acks), 'first', 'final'].map(kind => [kind, active.filter(item => ['first', 'final'].includes(kind) ? !room.submissions[item.id]?.[kind] : !room.acks[kind][item.id]).map(item => item.nickname)]));
   return result;
 }
+// The teacher's stage timer, shown to students of a playing class group. Only the deadline is stored.
+const classTimer = (store, room) => { const deadline = room.classroom && room.phase === 'playing' ? store.classrooms?.[room.classroom]?.deadline : null; return deadline ? { timer: { deadline } } : {}; };
 export function discussionView(store, room, player) {
   if (!discussionContentMatches(room)) return { activityVersion: room.activityVersion, protocol: roomProtocol(room), instanceId: room.instanceId, contentDigest: room.contentDigest, code: room.code, episode: room.episode, version: room.version, phase: room.phase, round: room.round, host: room.hostId === player.id, me: player.id, contentChanged: true, current: null, records: [], prelude: null, players: [] };
   return { activityVersion: room.activityVersion, protocol: roomProtocol(room), instanceId: room.instanceId, contentDigest: room.contentDigest, code: room.code, episode: room.episode, version: room.version,
     ...(room.hostRecovery ? { hostRecoveryVersion: room.hostRecovery.version } : {}),
     ...(room.writingVersion ? {writingVersion:room.writingVersion,retentionUntil:room.retentionUntil} : {}), ...(room.reflectionForm ? {reflectionForm:room.reflectionForm} : {}), ...(room.rosterVersion ? { rosterVersion: room.rosterVersion, participation: participationView(room, player) } : {}), classroom: room.classroom || null, group: room.group || null, phase: room.phase, stage: room.stage, round: room.round, beat: room.beat, configEpoch: room.configEpoch, sharedRole: room.sharedRole,
     paused: room.paused, pauseReason: room.pauseReason, host: room.hostId === player.id, me: player.id,
+    ...classTimer(store, room),
     players: livePlayers(room).map(item => ({ id: item.id, nickname: item.nickname, ready: item.ready, connected: store.connected(item), host: item.id === room.hostId, role: isEnsemble(room) ? ensemblePublic(room, item)?.role || null : room.sharedRole, done: Boolean(room.acks.done[item.id]) })),
     current: isEnsemble(room) ? ensemblePublic(room, player) : isDialogueActivity(room) ? room.roster.length ? publicDialogueRound(room, player) : null : isReadingActivity(room) ? readingPublic(room, player) : room.roster.length ? publicRound(room, player) : null,
     records: isEnsemble(room) ? [] : isDialogueActivity(room) ? [] : isReadingActivity(room) ? [] : [...room.archivedRounds, ...(room.roster.length ? [room] : [])].filter(item => item.roster.some(member => member.id === player.id)).map(item => roundRecord(item, player)),

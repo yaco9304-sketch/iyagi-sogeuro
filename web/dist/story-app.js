@@ -11,7 +11,7 @@ import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.j
 import { mountArchiveStory, mountArchiveNotice, openSynopsis } from './react/archive-story.js';
 import { mountBookWorkspace } from './react/book-workspace.js';
 import { mountRecordWorkspace, recordsRoute, mountActivityTools } from './react/record-workspace.js';
-import { mountRoomWorkspace, supportsRoom } from './react/room-workspace.js';
+import { mountRoomWorkspace, supportsRoom, mountClassTimer } from './react/room-workspace.js';
 import { mountDeepReading } from './react/deep-reading.js';
 import { mountClassDialogue } from './react/class-dialogue.js';
 import { mountLegacyScene, supportsLegacyScene } from './react/legacy-scene.js';
@@ -44,6 +44,14 @@ let selectedEpisodeId = defaultEpisode.id;
 const roleById = (id, attempt) => (attempt ? episodeFor(attempt) : episode).roles.find(role => role.id === id);
 import { roomClient as room } from './room-client.js';
 const readingWriting = new ClassReadingWriting(room);
+// The teacher's stage timer, shown on every class activity screen (src/room/ClassTimer.tsx).
+const classTimerHost = Object.assign(document.createElement('div'), { className: 'class-timer-host' });
+document.body.append(classTimerHost);
+mountClassTimer(classTimerHost, {
+  deadline: () => (location.hash === '#room' && room.snapshot?.classroom && room.snapshot.timer?.deadline) || null,
+  subscribe(listener) { const stop = room.subscribe(listener); window.addEventListener('hashchange', listener); return () => { stop(); window.removeEventListener('hashchange', listener); }; },
+  now: () => Date.now() + room.clockOffset,
+});
 const readingRoom = new ReadingRoom(room, readingWriting);
 const classroomDialogue = new ClassroomDialogue(room);
 const experienceOwner = id => classroomDialogue.store.get(id) ? classroomDialogue.store : experienceRecords;

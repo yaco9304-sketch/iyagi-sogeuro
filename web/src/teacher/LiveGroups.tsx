@@ -1,9 +1,13 @@
+import { ChoiceDistribution } from "./ChoiceDistribution.tsx";
+import type { ClassInsight } from "../contracts/class-insight.ts";
+
 type GroupSummary = {
   number: number;
   status: string;
   progress: { label: string; detail: string }[];
   disconnected: string[];
   writing: string;
+  insight?: ClassInsight | null;
 };
 
 export function LiveGroups({ groups, openGroup }: { groups: GroupSummary[]; openGroup: (number: number) => void }) {
@@ -24,6 +28,7 @@ export function LiveGroups({ groups, openGroup }: { groups: GroupSummary[]; open
           </li>
         ))}
       </ul>
+      <ChoiceDistribution groups={groups} />
     </section>
   );
 }

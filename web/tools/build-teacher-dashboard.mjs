@@ -19,7 +19,7 @@ async function moduleFile(file) {
  for(const match of text.matchAll(/\b(?:from|import)\s*['"](\.[^'"]+\.js)['"]/g))await moduleFile(relative(source,resolve(dirname(full),match[1])));
 }
 await moduleFile('teacher-entry.js');
-for(const file of ['ensemble.css','teacher-dashboard.css','class-teacher.css','interface-theme.css','assets/fonts/title.woff2','assets/fonts/OFL.txt','assets/paper/book-paper.svg','assets/landing-bg-poster.jpg','assets/book.svg','assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf','assets/fonts/nanummyeongjo/OFL.txt']) {
+for(const file of ['ensemble.css','teacher-dashboard.css','class-teacher.css','class-insights.css','interface-theme.css','assets/fonts/title.woff2','assets/fonts/OFL.txt','assets/paper/book-paper.svg','assets/landing-bg-poster.jpg','assets/book.svg','assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf','assets/fonts/nanummyeongjo/OFL.txt']) {
  await mkdir(dirname(resolve(output,file)),{recursive:true});await copyFile(resolve(source,file),resolve(output,file));copied.add(file);
 }
 const html=(await readFile(resolve(source,'teacher.html'),'utf8'))

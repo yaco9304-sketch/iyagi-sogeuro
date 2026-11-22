@@ -69,3 +69,21 @@
 .teacher-dashboard .teacher-mode label:has(:checked){border-color:var(--shell-accent);background:var(--shell-wash);box-shadow:inset 3px 0 var(--shell-accent);color:var(--teacher-ink)}
 @media(max-width:480px){.teacher-dashboard .teacher-mode{grid-template-columns:1fr}}
 @media(forced-colors:active){.teacher-dashboard .teacher-mode label:has(:checked){border:2px solid Highlight;box-shadow:none}}
+
+/* Teacher class operations: grouping, whole-class progress, stage timer (src/teacher/ClassOps.tsx). */
+.class-teacher select{font:inherit;min-height:48px;max-width:100%;border:1px solid var(--shell-border);border-radius:4px;color:inherit;background:var(--shell-paper-raised);padding:0 10px}
+.class-teacher .move-student{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin-inline-start:8px;vertical-align:middle}
+.class-teacher .group-members li:has(.move-student){display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-right:0;padding-right:0;flex-basis:100%}
+.class-teacher .class-grouping{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-block:8px 14px}
+.class-teacher .class-grouping p{margin:0;flex:1 1 18em}
+.class-teacher .class-timer-setter{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.class-teacher .class-timer{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-left:3px solid var(--teacher-action,#27685b);background:var(--shell-wash);padding:10px 14px;margin-block:12px}
+.class-teacher .class-timer p{margin:0;flex:1 1 14em}
+.class-teacher .class-timer strong{font-variant-numeric:tabular-nums}
+.class-teacher .class-timer.is-over{border-left-color:#934832;background:#fbf2ed}
+.class-teacher .class-ops-report{border:1px solid var(--teacher-line,#ced0c2);border-radius:4px;padding:12px 16px;margin-block:12px}
+.class-teacher .class-ops-report h2{font-size:1.05em;margin:0 0 6px}
+.class-teacher .class-ops-report ul{margin:0 0 10px;padding-inline-start:1.2em}
+.class-teacher .assignment-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:8px 16px;margin-block:10px}
+.class-teacher .assignment-rows label{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:8px}
+@media(max-width:480px){.class-teacher .move-student{margin-inline-start:0}.class-teacher .assignment-rows{grid-template-columns:1fr}}

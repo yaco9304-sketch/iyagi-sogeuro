@@ -24,6 +24,8 @@ import type {
   ClassPending,
   Credentials,
   ClassCommand,
+  GroupResult,
+  MoveResult,
 } from "../contracts/class-teacher.ts";
 import { array, object, text, workId, numeric } from "../contracts/common.ts";
 import type { WorkId } from "../contracts/common.ts";
@@ -80,6 +82,8 @@ type State = {
   revoked: boolean;
   notice: string;
   stageNotice: string;
+  // What the last whole-class or grouping command did, group by group.
+  report: { type: string; results: GroupResult[]; moves: MoveResult[] } | null;
 };
 class ApiError extends Error {
   readonly status: number;
@@ -178,6 +182,7 @@ export function createClassTeacherStore({
     revoked: false,
     notice: "",
     stageNotice: "",
+    report: null,
   };
   const listeners = new Set<() => void>(),
     reads = new Set<AbortController>(),
@@ -189,7 +194,9 @@ export function createClassTeacherStore({
     timer: ReturnType<typeof setInterval> | undefined,
     life = 0,
     mutation = 0,
-    writingEpoch = 0;
+    writingEpoch = 0,
+    // Server clock minus this device's clock, from the HTTP Date header (one-second resolution).
+    clockOffset = 0;
   const context = () =>
     state.session && !state.revoked
       ? {
@@ -290,6 +297,11 @@ export function createClassTeacherStore({
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
+      const date = Date.parse(response.headers?.get?.("date") ?? "");
+      if (Number.isFinite(date)) {
+        const offset = date + 500 - Date.now();
+        if (Math.abs(offset - clockOffset) > 1500) clockOffset = offset;
+      }
       const value: unknown = await response.json();
       if (!response.ok) {
         const e = object(value);
@@ -435,6 +447,15 @@ export function createClassTeacherStore({
         pending: null,
         unavailable: false,
         revoked: false,
+        ...(sent.kind === "command" && (value.results || value.moves)
+          ? {
+              report: {
+                type: sent.body.type,
+                results: value.results ?? [],
+                moves: value.moves ?? [],
+              },
+            }
+          : {}),
         ...(changed
           ? {
               writing: null,
@@ -486,7 +507,7 @@ export function createClassTeacherStore({
       recovery: null,
       group: null,
       writingGroup: null,
-      stageNotice:'',notice:'',
+      stageNotice:'',notice:'',report:null,
       error: "",
       revoked: false,
       unavailable: false,
@@ -794,6 +815,13 @@ export function createClassTeacherStore({
       )
         return;
       if (
+        command.type === "arrange" &&
+        !confirmAction(
+          "기다리는 학생을 4명·3명 모둠으로 고르게 나눌까요? 시작한 모둠은 그대로예요.",
+        )
+      )
+        return;
+      if (
         command.type === "exclude" &&
         !confirmAction(
           "이 학생을 이번 활동에서 뺄까요? 남은 학생끼리 이어 가고, 이 학생은 이번 활동을 읽기만 해요. 단계가 넘어가면 다시 넣을 수 없어요.",
@@ -808,6 +836,10 @@ export function createClassTeacherStore({
     },
     retry: () => send(),
     forget: clearContext,
+    serverNow: () => Date.now() + clockOffset,
+    clearReport() {
+      publish({ report: null });
+    },
     hideRecovery() {
       publish({ recovery: null });
     },

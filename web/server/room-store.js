@@ -136,11 +136,17 @@ export class RoomStore {
       attempt: room.attempt, rounds: room.rounds,
     };
   }
+  // A class student the teacher moved to another group keeps their token; the old room code finds them.
+  seatRoom(code, token) {
+    const room = this.room(code), holds = item => item?.players.some(p => !p.left && !p.npc && p.token === token);
+    if (!room.classroom || !token || holds(room)) return room;
+    return this.classrooms[room.classroom]?.groups.map(c => this.rooms[c]).find(holds) ?? room;
+  }
   get(code, token, protocol) {
-    let room = this.room(code);
+    let room = this.seatRoom(code, token);
     requireState(!room.activityVersion || acceptsDialogueProtocol(room, protocol), '화면을 새로고침한 뒤 다시 참가해 주세요.');
     const player = this.auth(room, token);
-    this.sweep(); room = this.room(code);
+    this.sweep(); room = this.room(room.code);
     return this.view(room, player);
   }
   create(input) {
@@ -186,10 +192,10 @@ export class RoomStore {
     next.attempt = null; next.roundRoles = null; next.round = randomUUID(); next.phase = 'lobby'; next.paused = false; next.pauseReason = '';
   }
   command(code, token, input) {
-    let room = this.room(code);
+    let room = this.seatRoom(code, token);
     if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room))) guardDiscussion(room);
     const player = this.auth(room, token);
-    this.sweep(); room = this.room(code);
+    this.sweep(); room = this.room(room.code);
     if ((room.activityVersion === activityVersion || isReadingActivity(room) || isDialogueActivity(room) || isEnsemble(room))) return discussionCommand(this, room, player, input);
     const id = requestId(input.requestId), key = `${player.id}:${id}`, hash = fingerprint(input);
     if (room.receipts[key]) {

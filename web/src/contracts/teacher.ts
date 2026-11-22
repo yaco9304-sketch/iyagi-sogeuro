@@ -1,4 +1,5 @@
 import { isWorkId, object, text, workId } from './common.ts';
+import { parseClassInsight } from './class-insight.ts';
 import type { WorkId } from './common.js';
 export type ClassCode = string & { readonly __brand: 'ClassCode' };
 export type TeacherToken = string & { readonly __brand: 'TeacherToken' };
@@ -45,6 +46,7 @@ export function parseSnapshot(value: unknown) {
           done: number(ensemble.done),
           pairs: list(ensemble.pairs, item => { const p = object(item); return { number: number(p.number), title: text(p.title), ended: boolean(p.ended), waitingFor: p.waitingFor == null ? null : text(p.waitingFor) }; }),
         } : null,
+        insight: parseClassInsight(g.insight),
       };
     }),
   };

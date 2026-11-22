@@ -28,7 +28,7 @@ function lesson(store, code) {
  need([writingVersion, readingWritingVersion, ensembleWritingVersion].includes(c.writingVersion), '이 수업은 글을 서버에 모으지 않아요.', 409); return c;
 }
 function student(store, code, token) {
- const room = store.room(code), player = store.auth(room, token), c = lesson(store, room.classroom);
+ const room = store.seatRoom(code, token), player = store.auth(room, token), c = lesson(store, room.classroom);
  need(!c.writingDeleted, '선생님이 이 수업의 수집 글을 지웠어요.', 410);
  return { room, player, c, key: `${room.round}:${player.id}` };
 }

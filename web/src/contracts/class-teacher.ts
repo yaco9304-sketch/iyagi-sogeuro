@@ -1,5 +1,6 @@
 import { array, object, text, numeric, logical, workId, isWorkId } from "./common.ts";
 import { classCode, teacherToken } from "./teacher.ts";
+import { parseClassInsight } from "./class-insight.ts";
 export const classTeacherSessionKey = "iyagi-teacher-class-v1";
 export const teacherKeyPattern =
   /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/;
@@ -21,10 +22,17 @@ export type ClassCommand = {
     | "exclude"
     | "readmit"
     | "reading-advance"
-    | "test-students";
+    | "test-students"
+    | "move"
+    | "arrange"
+    | "assign"
+    | "advance"
+    | "timer";
   group?: number;
   player?: string;
   players?: string[];
+  assignments?: string[][];
+  minutes?: number;
 };
 export type CreateBody = {
   episode: ReturnType<typeof workId>;
@@ -58,6 +66,11 @@ const commands = [
   "readmit",
   "reading-advance",
   "test-students",
+  "move",
+  "arrange",
+  "assign",
+  "advance",
+  "timer",
 ];
 const id = (v: unknown) => typeof v === "string" && /^[\da-f-]{36}$/i.test(v);
 function isCreate(v: unknown): v is CreateBody {
@@ -96,7 +109,15 @@ function isCommand(v: unknown): v is CommandBody {
     (b.player === undefined || typeof b.player === "string") &&
     (b.players === undefined ||
       (Array.isArray(b.players) &&
-        b.players.every((v) => typeof v === "string")))
+        b.players.every((v) => typeof v === "string"))) &&
+    (b.assignments === undefined ||
+      (Array.isArray(b.assignments) &&
+        b.assignments.every(
+          (list) =>
+            Array.isArray(list) && list.every((v) => typeof v === "string"),
+        ))) &&
+    (b.minutes === undefined ||
+      (typeof b.minutes === "number" && Number.isInteger(b.minutes)))
   );
 }
 export function parseClassSession(value: unknown) {
@@ -152,6 +173,11 @@ export function parseClassSnapshot(value: unknown) {
       typeof s.retentionUntil === "number" ? s.retentionUntil : null,
     writingDeleted: s.writingDeleted === true,
     test: parseTestMode(s.test),
+    deadline: typeof s.deadline === "number" ? s.deadline : null,
+    assignments:
+      s.assignments == null
+        ? null
+        : array(s.assignments, (list) => array(list, text)),
     groups: array(s.groups, (v) => {
       const g = object(v),
         p = g.participation == null ? null : object(g.participation),
@@ -166,6 +192,7 @@ export function parseClassSnapshot(value: unknown) {
         rosterVersion: optional(g.rosterVersion),
         canStartThree: g.canStartThree === true,
         canAdvance: g.canAdvance === true,
+        canOpenNext: g.canOpenNext === true,
         initialCount: typeof g.initialCount === "number" ? g.initialCount : 0,
         players: array(g.players, (v) => {
           const r = object(v);
@@ -180,6 +207,7 @@ export function parseClassSnapshot(value: unknown) {
         }),
         waiting: array(g.waiting ?? [], text),
         writingSubmitted: typeof g.writingSubmitted === "number" ? g.writingSubmitted : null,
+        insight: parseClassInsight(g.insight),
         counts: Object.fromEntries(
           [
             "first",
@@ -245,9 +273,48 @@ export function parseTestMode(value: unknown): { seats: TestSeat[] } | null {
     }),
   };
 }
+// Per-group report of a whole-class command, and the students a grouping command moved.
+export type GroupResult = {
+  group: number;
+  outcome: string;
+  reason: string;
+  stage: string;
+};
+export type MoveResult = {
+  nickname: string;
+  from: number;
+  to: number;
+  moved: boolean;
+  reason: string;
+};
 export function parseClassResult(value: unknown) {
   const v = object(value);
   return {
+    results:
+      v.results == null
+        ? null
+        : array(v.results, (item): GroupResult => {
+            const r = object(item);
+            return {
+              group: numeric(r.group),
+              outcome: text(r.outcome),
+              reason: optional(r.reason),
+              stage: optional(r.stage),
+            };
+          }),
+    moves:
+      v.moves == null
+        ? null
+        : array(v.moves, (item): MoveResult => {
+            const m = object(item);
+            return {
+              nickname: text(m.nickname),
+              from: numeric(m.from),
+              to: numeric(m.to),
+              moved: m.moved === true,
+              reason: optional(m.reason),
+            };
+          }),
     snapshot: parseClassSnapshot(v.snapshot),
     token: v.token == null ? null : teacherToken(v.token),
     recovery:

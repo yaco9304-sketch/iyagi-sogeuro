@@ -1,0 +1,63 @@
+/* Teacher-only choice panel (src/teacher/ChoiceDistribution.tsx). One ink for every bar:
+   no colour says a choice is better. Loaded through teacher-dashboard.css. */
+.class-insight {
+  margin: 0 0 var(--ui-space-5, 24px);
+  border-block-start: 1px solid var(--ui-line, #92988b);
+  padding-block-start: var(--ui-space-4, 16px);
+}
+.class-insight-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ui-space-2, 8px) var(--ui-space-4, 16px); margin-block-end: var(--ui-space-3, 12px); }
+.class-insight-heading h2 { margin: 0; font-size: var(--ui-text-lg, 20px); }
+.class-insight-heading p { margin: 0; color: var(--ui-ink-muted, #4e5853); font-size: var(--ui-text-sm, 15px); }
+.class-insight h3 { margin: 0 0 var(--ui-space-2, 8px); font-size: var(--ui-text-md, 17px); }
+.class-insight h3 span { margin-inline-start: var(--ui-space-2, 8px); font-weight: 400; color: var(--ui-ink-muted, #4e5853); font-size: var(--ui-text-sm, 15px); }
+.class-insight h4 { margin: 0; font-size: var(--ui-text-sm, 15px); }
+.class-insight p { margin: var(--ui-space-1, 4px) 0; }
+
+.class-insight-class {
+  margin-block-end: var(--ui-space-4, 16px);
+  border: 1px solid var(--ui-line, #92988b);
+  border-radius: var(--ui-radius-sm, 2px);
+  background: var(--ui-wash, #e8ece3);
+  padding: var(--ui-space-3, 12px);
+}
+.class-insight-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--ui-space-3, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.class-insight-group {
+  min-width: 0;
+  border: 1px solid var(--ui-line, #92988b);
+  border-radius: var(--ui-radius-sm, 2px);
+  background: var(--ui-paper-raised, #fffdf7);
+  padding: var(--ui-space-3, 12px);
+}
+
+.class-insight-table { inline-size: 100%; border-collapse: collapse; font-size: var(--ui-text-sm, 15px); }
+.class-insight-table th, .class-insight-table td { padding: var(--ui-space-1, 4px) var(--ui-space-2, 8px) var(--ui-space-1, 4px) 0; text-align: start; vertical-align: middle; }
+.class-insight-table thead th { color: var(--ui-ink-muted, #4e5853); font-weight: 400; border-block-end: 1px solid var(--ui-line, #92988b); }
+.class-insight-table tbody th { font-weight: 400; }
+.class-insight-table td { inline-size: 6.5rem; white-space: nowrap; }
+.class-insight-count { display: inline-block; min-inline-size: 1.5em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.class-insight-bar { display: inline-block; inline-size: 4rem; block-size: 8px; vertical-align: middle; background: var(--ui-paper, #faf8f0); border: 1px solid var(--ui-line, #92988b); }
+.class-insight-bar span { display: block; block-size: 100%; background: var(--ui-ink, #24352f); }
+.class-insight-bar[data-kind=first] span { background: var(--ui-line-strong, #738077); }
+
+.class-insight-original { display: flex; flex-wrap: wrap; gap: 0 var(--ui-space-4, 16px); color: var(--ui-ink-muted, #4e5853); font-size: var(--ui-text-sm, 15px); }
+.class-insight-original strong { color: var(--ui-ink, #24352f); }
+.class-insight details { margin-block-start: var(--ui-space-2, 8px); }
+.class-insight summary { display: list-item; min-block-size: var(--ui-touch, 44px); box-sizing: border-box; padding-block: var(--ui-space-2, 8px); font-weight: 700; cursor: pointer; }
+.class-insight-students { margin: 0; padding-inline-start: var(--ui-space-5, 24px); font-size: var(--ui-text-sm, 15px); }
+.class-insight-students li { padding-block: 2px; }
+.class-insight-students strong { margin-inline-end: var(--ui-space-2, 8px); }
+
+.class-insight-pair { padding-block: var(--ui-space-2, 8px); border-block-end: 1px solid var(--ui-line, #92988b); }
+.class-insight-pair:last-of-type { border-block-end: 0; }
+.class-insight-meters { display: grid; gap: var(--ui-space-1, 4px); margin: var(--ui-space-1, 4px) 0 0; padding: 0; list-style: none; font-size: var(--ui-text-sm, 15px); }
+.class-insight-meters li { display: grid; grid-template-columns: minmax(0, 1fr) auto 1.5em; align-items: center; gap: var(--ui-space-2, 8px); }
+.class-insight-pips { display: inline-flex; gap: 3px; }
+.class-insight-pips span { inline-size: 10px; block-size: 10px; border: 1px solid var(--ui-ink, #24352f); border-radius: 50%; }
+.class-insight-pips span[data-held=true] { background: var(--ui-ink, #24352f); }

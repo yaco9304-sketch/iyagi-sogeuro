@@ -1,5 +1,6 @@
 @import url("interface-theme.css");
 @import url('class-teacher.css');
+@import url('class-insights.css');
 .teacher-dashboard{--teacher-paper:var(--shell-paper);--teacher-ink:var(--shell-ink);--teacher-muted:var(--shell-muted);--teacher-line:var(--shell-rule);--teacher-action:var(--shell-ink);box-sizing:border-box;background:var(--teacher-paper);color:var(--teacher-ink);font:calc(17px * var(--read-scale,1))/1.65 var(--shell-body);text-align:start}
 .teacher-dashboard *,.teacher-dashboard *::before,.teacher-dashboard *::after{box-sizing:border-box}
 body.teacher-dashboard{margin:0}

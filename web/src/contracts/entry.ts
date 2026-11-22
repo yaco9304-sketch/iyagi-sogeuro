@@ -9,7 +9,7 @@ export function classInformation(value:unknown) {
   const role=text(c.role),roles=array(work.roles,r=>{const x=object(r);return{id:text(x.id),name:text(x.name)};}),person=roles.find(r=>r.id===role);
   if(!person)throw new Error('수업의 인물을 확인하지 못했어요.');
   const code=text(c.code);if(!/^\d{6}$/.test(code))throw new Error('수업 코드를 확인하지 못했어요.');
-  return {code,episode,role,title:text(work.title),roleName:person.name,ensemble:isEnsemble(c),activityVersion:optionalText(c.activityVersion),writingVersion:optionalText(c.writingVersion),rosterVersion:optionalText(c.rosterVersion),groups:array(c.groups,item=>{const g=object(item),number=numeric(g.number),count=numeric(g.count);if(!Number.isInteger(number)||number<1||!Number.isInteger(count)||count<0||typeof g.open!=='boolean')throw new Error('모둠 정보를 확인하지 못했어요.');return{number,count,open:g.open};})};
+  return {code,episode,role,title:text(work.title),roleName:person.name,ensemble:isEnsemble(c),activityVersion:optionalText(c.activityVersion),writingVersion:optionalText(c.writingVersion),rosterVersion:optionalText(c.rosterVersion),assigned:c.assigned===true,groups:array(c.groups,item=>{const g=object(item),number=numeric(g.number),count=numeric(g.count);if(!Number.isInteger(number)||number<1||!Number.isInteger(count)||count<0||typeof g.open!=='boolean')throw new Error('모둠 정보를 확인하지 못했어요.');return{number,count,open:g.open};})};
 }
 export type ClassInformation=ReturnType<typeof classInformation>;
 export function entryRoom(value:unknown) {

@@ -36,6 +36,7 @@ function During({ state, store }: { state: State; store: TeacherStore }) {
       progress: group.ensemble?.pairs.map(pair => ({ label: `${pair.number}쌍 · ${pair.title}`, detail: pairProgress(group, pair) })) ?? [],
       disconnected: group.phase === 'closed' ? [] : group.players.filter(player => !player.connected).map(player => player.nickname),
       writing: `감상 ${group.ensemble?.done ?? 0}/4명 제출`,
+      insight: group.insight,
     }))} openGroup={group => store.navigate('group', group)} />
     <div className="teacher-task-menu"><Task view="monitor" description="전체 수업 운영" store={store} /><Task view="writing" description="전체 모둠의 제출 글 확인" store={store} /></div>
   </>;
