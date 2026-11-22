@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { LiveGroups } from "./LiveGroups.tsx";
+import { ChoiceDistribution } from "./ChoiceDistribution.tsx";
 import { TestSeats } from "./TestSeats.tsx";
 import { MoveStudent, GroupingTools, Assignments, TimerNotice, ClassProgress, OpsReport } from "./ClassOps.tsx";
 import { getEpisode } from "../../dist/episode-registry.js";
@@ -1097,6 +1098,7 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
       {s.writingVersion ? <button type="button" data-class-view="writing" onClick={() => { void store.openWriting(group.number); }}>{group.number}모둠 학생 글 확인</button> : null}
       {state.recovery?.group === group.number ? <RecoveryCode {...props} /> : null}
       <GroupCard g={group} scoped {...props} />
+      <ChoiceDistribution groups={[group]} scoped />
     </> : <p>모둠을 찾지 못했습니다.</p>;
   }
   else if (view === "writing") body = <WritingPanel {...props} />;

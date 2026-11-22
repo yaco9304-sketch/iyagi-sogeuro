@@ -26,7 +26,10 @@ body.teacher-dashboard{margin:0}
 .teacher-task-menu{display:grid;gap:0}
 .teacher-dashboard .teacher-task{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding:16px 4px;border:0;border-bottom:1px solid var(--teacher-line);border-radius:0;background:transparent;text-align:start}
 .teacher-dashboard .teacher-task:hover{background:var(--shell-wash)}
-.teacher-task>span:first-child{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;align-items:baseline}
+.teacher-task>span:first-child{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;align-items:baseline}
+/* A task with no description keeps its whole name on one line instead of the 6.5em label column. */
+.teacher-task>span:first-child:has(>strong:only-child){display:block}
+.teacher-task strong{word-break:keep-all}
 .teacher-task strong{font-family:var(--shell-display);font-weight:700}
 .teacher-dashboard .teacher-task:first-child{border-top:1px solid var(--teacher-line)}
 .teacher-task strong{display:block;font-size:1.12em;font-weight:600}
@@ -265,10 +268,30 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 }
 .teacher-dashboard .live-group p {
   margin:0;
+  word-break:keep-all;
   padding:6px 12px;
 }
 .live-group p span {display:block}
 .live-group-disconnected {font-weight:700}
+/* The choice cue on the card: the split is visible above the fold, the button jumps to that group's table. */
+.teacher-dashboard .live-group p.live-group-insight {padding:0}
+.teacher-dashboard .live-group-insight button {
+  display:flex;
+  width:100%;
+  min-height:44px;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  border:0;
+  border-block-start:1px solid var(--teacher-line);
+  border-radius:0;
+  background:transparent;
+  padding:8px 12px;
+  text-align:start;
+  font-weight:700;
+}
+.teacher-dashboard .live-group-insight button:hover {background:var(--shell-wash)}
+.live-group p.live-group-insight span {display:inline;color:var(--teacher-action)}
 .live-group-writing {
   color:var(--teacher-muted);
   border-block-start:1px solid var(--teacher-line);

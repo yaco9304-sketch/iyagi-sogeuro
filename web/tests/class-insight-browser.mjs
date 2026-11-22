@@ -67,6 +67,13 @@ async function shoot(page, name) {
   await page.setViewportSize({ width: 1440, height: 900 });
 }
 const panelText = page => page.locator('[data-class-insight]').innerText();
+// Every task name in the menu below the panel stays on one line at laptop width.
+async function assertTaskNamesOneLine(page) {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const lines = await page.locator('.teacher-task strong').evaluateAll(es => es.map(e => [e.textContent, Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))]));
+  assert(lines.length > 0, 'the task menu is on screen');
+  for (const [name, count] of lines) assert.equal(count, 1, `"${name}" fits on one line`);
+}
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
@@ -117,6 +124,7 @@ try {
   const details = teacher.locator('[data-insight-group="1"] [data-insight-pair="1"] details');
   assert.equal(await details.evaluate(e => e.open), false, 'per-student actions start folded');
   await shoot(teacher, '01-ensemble');
+  await assertTaskNamesOneLine(teacher);
   await details.locator('summary').click();
   await details.locator('li').first().waitFor();
   await details.screenshot({ path: `${out}/02-ensemble-steps-open.png` });
@@ -182,6 +190,34 @@ try {
   await shoot(teacher, '06-dialogue-final');
   await assertStudentsBlind(classSeats);
   step('after talking: 3·1, one student changed; nickname and choice open only on request; student snapshots stay clean', { cue });
+
+  // Laptop height: each card already says how its group chose, before any scrolling, and jumps to that table.
+  await teacher.setViewportSize({ width: 1024, height: 768 });
+  await teacher.evaluate(() => scrollTo(0, 0));
+  const cardCue = teacher.locator('[data-live-insight="1"]');
+  assert.match(await cardCue.innerText(), /^다시 고른 선택 3·1로 나뉨 · 1명 생각 바꿈/);
+  const cueBox = await cardCue.boundingBox();
+  assert(cueBox && cueBox.y + cueBox.height <= 768, `group 1 cue sits above the fold at 1024×768 (bottom ${cueBox && cueBox.y + cueBox.height})`);
+  await teacher.screenshot({ path: `${out}/07-card-cue-1024.png` });
+  await cardCue.click();
+  await teacher.waitForFunction(() => document.activeElement?.matches('[data-insight-group="1"]'));
+  const tableBox = await teacher.locator('[data-insight-group="1"]').boundingBox();
+  assert(tableBox && tableBox.y >= 0 && tableBox.y < 768, `the cue brings group 1's table into view (top ${tableBox && tableBox.y})`);
+  await assertTaskNamesOneLine(teacher);
+  step('1024×768: card cue above the fold, jump focuses that group\'s table, task names on one line');
+
+  // One group's detail screen carries that group's choices, without the class totals.
+  await teacher.evaluate(() => scrollTo(0, 0));
+  await teacher.locator('[data-live-group="1"]').click();
+  await teacher.locator('#class-view-title', { hasText: '1모둠' }).waitFor();
+  const scoped = teacher.locator('[data-class-insight]');
+  await scoped.waitFor();
+  assert.equal(await scoped.locator('h2').innerText(), '1모둠 선택');
+  assert.equal(await scoped.locator('[data-insight-class]').count(), 0, 'no class totals on one group\'s screen');
+  assert.deepEqual(await scoped.locator('[data-insight-group]').evaluateAll(es => es.map(e => e.dataset.insightGroup)), ['1']);
+  assert.match(await scoped.locator('[data-insight-cue]').innerText(), /3·1로 나뉨/);
+  await teacher.screenshot({ path: `${out}/08-group-detail-1024.png`, fullPage: true });
+  step('group 1 detail: its own choice table, no class totals, no other group');
 
   assert.deepEqual(report.errors, []);
   report.passed = true;

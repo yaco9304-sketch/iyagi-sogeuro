@@ -1,4 +1,4 @@
-import { ChoiceDistribution } from "./ChoiceDistribution.tsx";
+import { ChoiceDistribution, insightCue, showInsightGroup } from "./ChoiceDistribution.tsx";
 import type { ClassInsight } from "../contracts/class-insight.ts";
 
 type GroupSummary = {
@@ -24,6 +24,7 @@ export function LiveGroups({ groups, openGroup }: { groups: GroupSummary[]; open
             <p className="live-group-status">{group.status}</p>
             {group.disconnected.length ? <p className="live-group-disconnected">연결 끊김 · {group.disconnected.join(', ')}</p> : null}
             {group.progress.map(item => <p key={item.label}><strong>{item.label}</strong>{item.detail ? <span>{item.detail}</span> : null}</p>)}
+            {group.insight ? <p className="live-group-insight"><button type="button" data-live-insight={group.number} onClick={() => showInsightGroup(group.number)}>{insightCue(group.insight)} <span aria-hidden="true">↓</span></button></p> : null}
             <p className="live-group-writing">{group.writing}</p>
           </li>
         ))}

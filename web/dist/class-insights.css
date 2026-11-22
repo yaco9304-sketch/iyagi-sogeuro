@@ -1,6 +1,7 @@
 /* Teacher-only choice panel (src/teacher/ChoiceDistribution.tsx). One ink for every bar:
    no colour says a choice is better. Loaded through teacher-dashboard.css. */
 .class-insight {
+  word-break: keep-all;
   margin: 0 0 var(--ui-space-5, 24px);
   border-block-start: 1px solid var(--ui-line, #92988b);
   padding-block-start: var(--ui-space-4, 16px);
@@ -61,3 +62,5 @@
 .class-insight-pips { display: inline-flex; gap: 3px; }
 .class-insight-pips span { inline-size: 10px; block-size: 10px; border: 1px solid var(--ui-ink, #24352f); border-radius: 50%; }
 .class-insight-pips span[data-held=true] { background: var(--ui-ink, #24352f); }
+.class-insight-group:focus-visible, .class-insight-group:focus { outline: var(--ui-focus-ring, 3px solid #1f5f8b); outline-offset: var(--ui-focus-offset, 3px); }
+.class-insight-group { scroll-margin-block-start: var(--ui-space-4, 16px); }

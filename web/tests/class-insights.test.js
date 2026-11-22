@@ -11,6 +11,7 @@ import { choiceScene } from '../dist/discussion-engine.js';
 import { characterWorkFor } from '../dist/character-experience-data.js';
 import { readingActivity } from '../dist/reading-activity.js';
 import { ensembleWork, ensembleWritingVersion } from '../dist/ensemble-content.js';
+import { rosterVersion } from '../dist/dialogue-activity.js';
 
 // Fields left undefined still count in direct store calls; send what an HTTP body would carry.
 const clean = value => JSON.parse(JSON.stringify(value));
@@ -187,4 +188,33 @@ test('a room whose manuscript no longer matches gives no insight instead of fail
   const room = structuredClone(f.store.rooms[f.store.classrooms[f.code].groups[0]]);
   room.episode = 'missing-work';
   assert.equal(classInsight(room, f.store.classrooms[f.code]), null);
+});
+
+test('an excluded student keeps their choice on the list but leaves the counts', () => {
+  const episode = episodes[1], role = episode.roles[0].id, choices = choiceScene(episode.id, role).choices;
+  let now = Date.now();
+  const store = new RoomStore({ clock: () => now });
+  const teacher = createClassroom(store, { episode: episode.id, role, rosterVersion, groups: 1, requestId: randomUUID() }), code = teacher.snapshot.code;
+  const students = Array.from({ length: 4 }, (_, i) => joinClassroom(store, code, { group: 1, nickname: `학생${i + 1}`, protocol: 8, requestId: randomUUID() }));
+  const state = i => store.get(students[i].snapshot.code, students[i].token, 8);
+  const send = (i, type, fields = {}) => { const s = state(i); return store.command(s.code, students[i].token, clean({ protocol: 8, type, requestId: randomUUID(), activityVersion: s.activityVersion, instanceId: s.instanceId, contentDigest: s.contentDigest, round: s.round, beat: s.beat, configEpoch: s.configEpoch, version: s.version, ...fields })); };
+  const command = (type, fields = {}) => classroomCommand(store, code, teacher.token, { type, requestId: randomUUID(), ...fields });
+  const insight = () => getClassroom(store, code, teacher.token).groups[0].insight;
+  for (let i = 0; i < 4; i++) send(i, 'ready', { ready: true });
+  command('start');
+  send(0, 'first', { action: choices[0].id });
+  // Student 1 chose, then lost the connection; the others keep polling and the teacher excludes them.
+  now += 13000; for (const i of [1, 2, 3]) state(i);
+  command('exclude', { group: 1, player: state(1).players.find(p => p.nickname === '학생1').id });
+  if (state(1).paused) command('resume', { group: 1 });
+  let g = insight();
+  assert.equal(g.total, 3, 'the excluded student is not counted');
+  assert.equal(g.first, 0, 'nor is the choice they made before leaving');
+  assert(g.options.every(o => o.first === 0));
+  assert.deepEqual(g.students[0], { nickname: '학생1', first: choices[0].label, final: null, excluded: true }, 'their choice stays visible, marked');
+  assert(g.students.slice(1).every(s => !s.excluded));
+  for (const i of [1, 2, 3]) send(i, 'first', { action: choices[1].id });
+  g = insight();
+  assert.equal(g.first, 3, 'the three who stayed fill the step');
+  assert.deepEqual(g.options.map(o => o.first), choices.map((_, n) => (n === 1 ? 3 : 0)));
 });

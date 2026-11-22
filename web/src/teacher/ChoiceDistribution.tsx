@@ -14,13 +14,24 @@ function Original({ items, total }: { items: { label: string; count: number }[];
 }
 
 // One line a teacher can act on: still choosing, all the same, or split and how.
-function cue(g: ChoiceInsight) {
+function choiceCue(g: ChoiceInsight) {
   const step = g.final ? "final" : "first", name = step === "final" ? "다시 고른 선택" : "처음 선택";
   if (g[step] < g.total) return `${name} ${g[step]}/${g.total}명`;
   const split = g.options.map((o) => o[step]).filter(Boolean).sort((a, b) => b - a);
   const changed = step === "final" && g.changed ? ` · ${g.changed}명 생각 바꿈` : step === "final" ? " · 모두 처음과 같음" : "";
   return `${name} ${split.length === 1 ? "모두 같음" : `${split.join("·")}로 나뉨`}${changed}`;
 }
+const ensembleCue = (g: EnsembleInsight) => `체험 마친 쌍 ${g.pairs.filter((p) => p.ended).length}/${g.pairs.length}`;
+// The same line on the group card, so the teacher sees where to step in before scrolling to the panel.
+export const insightCue = (g: ClassInsight) => (g.kind === "choice" ? choiceCue(g) : ensembleCue(g));
+const groupAnchor = (number: number) => `class-insight-group-${number}`;
+export function showInsightGroup(number: number) {
+  const target = document.getElementById(groupAnchor(number));
+  if (!target) return;
+  target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  target.focus({ preventScroll: true });
+}
+
 function Options({ options, total }: { options: ChoiceInsight["options"]; total: number }) {
   return (
     <table className="class-insight-table">
@@ -39,8 +50,8 @@ function Options({ options, total }: { options: ChoiceInsight["options"]; total:
 }
 function ChoiceGroup({ number, g }: { number: number; g: ChoiceInsight }) {
   return (
-    <li className="class-insight-group" data-insight-group={number}>
-      <h3>{number}모둠 <span data-insight-cue>{cue(g)}</span></h3>
+    <li className="class-insight-group" id={groupAnchor(number)} tabIndex={-1} data-insight-group={number}>
+      <h3>{number}모둠 <span data-insight-cue>{choiceCue(g)}</span></h3>
       <Options options={g.options} total={g.total} />
       <Original items={g.original} total={g.total} />
       <details>
@@ -84,7 +95,7 @@ function Meters({ meters }: { meters: EnsembleInsight["pairs"][number]["meters"]
 }
 function EnsembleGroup({ number, g }: { number: number; g: EnsembleInsight }) {
   return (
-    <li className="class-insight-group" data-insight-group={number}>
+    <li className="class-insight-group" id={groupAnchor(number)} tabIndex={-1} data-insight-group={number}>
       <h3>{number}모둠</h3>
       {g.pairs.map((p) => (
         <section key={p.number} className="class-insight-pair" data-insight-pair={p.number}>
@@ -123,7 +134,8 @@ function EnsembleClass({ groups }: { groups: { number: number; insight: Ensemble
   );
 }
 
-export function ChoiceDistribution({ groups }: { groups: GroupInsight[] }) {
+// `scoped`: one group's detail screen. The class totals would repeat that group's own table there.
+export function ChoiceDistribution({ groups, scoped = false }: { groups: GroupInsight[]; scoped?: boolean }) {
   const live = groups.flatMap((g) => (g.insight ? [{ number: g.number, insight: g.insight }] : []));
   if (!live.length) return null;
   const choice = live.flatMap((g) => (g.insight.kind === "choice" ? [{ number: g.number, insight: g.insight }] : []));
@@ -131,10 +143,10 @@ export function ChoiceDistribution({ groups }: { groups: GroupInsight[] }) {
   return (
     <section className="class-insight" aria-labelledby="class-insight-title" data-class-insight>
       <div className="class-insight-heading">
-        <h2 id="class-insight-title">모둠별 선택</h2>
+        <h2 id="class-insight-title">{scoped ? `${live[0]?.number}모둠 선택` : "모둠별 선택"}</h2>
         <p>선생님 화면에만 보여요. 순위가 아니라 토의를 돕는 자료예요.</p>
       </div>
-      {choice.length ? <ChoiceClass groups={choice} /> : <EnsembleClass groups={ensemble} />}
+      {scoped ? null : choice.length ? <ChoiceClass groups={choice} /> : <EnsembleClass groups={ensemble} />}
       <ul className="class-insight-groups">
         {choice.map((g) => <ChoiceGroup key={g.number} number={g.number} g={g.insight} />)}
         {ensemble.map((g) => <EnsembleGroup key={g.number} number={g.number} g={g.insight} />)}
