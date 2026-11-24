@@ -92,6 +92,26 @@ test('an ending before my turn shows only the received action and does not inven
  assert.equal(received.own,null);assert.equal(received.reply,null);assert.equal(received.received.role,work.roles[0]);
 });
 
+test('the prince rereads the original request after seeing the swallow leave or rest',()=>{
+ const id='happy-prince-v1',edition='ensemble-v5';
+ for(const [actions,observed,original] of [
+  [['withdraw','leave'],'지붕 너머로 날아갔어요.','하룻밤만'],
+  [['ask','tell','withdraw','rest'],'발치에 앉아 날개를 접었어요.','하룻밤은 머물면서']
+ ]){
+  const world=play(id,actions,edition);
+  assert.equal(world.node,'end');
+  const prince=ensembleLearning(ensembleWorldView(world,'a'));
+  const swallow=ensembleLearning(ensembleWorldView(world,'b'));
+  assert.equal(prince.own.action,'withdraw');
+  assert.equal(prince.reply.node,'ruby-no-request');
+  assert.equal(prince.reply.action,actions.at(-1));
+  assert(prince.question.includes(observed));
+  assert(prince.question.includes('“'+original+'”'));
+  assert.equal(swallow.question,ensembleWork(id,edition).nodes['ruby-no-request'].readingQuestions[actions.at(-1)]);
+  assert(prince.pages.some(page=>page.text.includes(original)));
+ }
+});
+
 test('new explanation and deferred-disclosure actions have artwork without changing scene facts',()=>{
  const father=play('honggildong-v3',['wish','explain-fear']);
  assert(ensembleArt(ensembleWorldView(father,'a')));assert.equal(father.node,'gildong-rule-answer');

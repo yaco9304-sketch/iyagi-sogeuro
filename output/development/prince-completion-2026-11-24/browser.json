@@ -1,0 +1,68 @@
+{
+  "scope": "Chrome emulation; no physical devices or student observation",
+  "works": [
+    {
+      "id": "happy-prince-v1",
+      "discussion": "unasked",
+      "turns": 20,
+      "primaryBottom": 638.734375,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "delivered",
+      "turns": 14,
+      "primaryBottom": 638.734375,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "writer",
+      "turns": 28,
+      "primaryBottom": 638.734375,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "last-sapphire",
+      "turns": 34,
+      "primaryBottom": 638.734375,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "gold",
+      "turns": 37,
+      "primaryBottom": 638.734375,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    }
+  ],
+  "solo": [
+    {
+      "id": "happy-prince-v1",
+      "seat": 0,
+      "turns": 22,
+      "primaryBottom": 638.734375,
+      "readingPosition": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "seat": 1,
+      "turns": 18,
+      "primaryBottom": 690.734375,
+      "readingPosition": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

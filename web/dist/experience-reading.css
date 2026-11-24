@@ -1,5 +1,5 @@
 @import url("information-dialog.css");
-@font-face { font-family: 'Experience Reading'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Experience Reading'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 /* Shared reading and decision rules for every work and both solo entry lengths. */
 .first-reading-stage { font-size: calc(1.1rem * var(--read-scale, 1)); max-inline-size: 48rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
 .first-reading-stage h1 { font-size: clamp(1.6rem, 1rem + 2vw, 2.3rem); }

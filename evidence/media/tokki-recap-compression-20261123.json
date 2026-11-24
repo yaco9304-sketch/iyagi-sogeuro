@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-23",
+  "source": {
+    "path": "web/dist/assets/video/tokki-recap-v2.mp4",
+    "bytes": 29430053,
+    "sha256": "9a1182be3a37d9f52193b3099f4114721f6c0101f993dce9f035a3eeba77ad7f"
+  },
+  "previous_delivery_archive": {
+    "path": "output/assets/tokki-delivery-2026-11-14/tokki-recap-seek-v4.mp4",
+    "bytes": 29656989,
+    "sha256": "dc8d4f56bf9219193021014ab8ab17397a1f50234fb1c6ff6b1c875e3ad1bc80"
+  },
+  "current_delivery": {
+    "path": "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+    "bytes": 21589152,
+    "sha256": "3cfe7d1b477fc2b3ea3cfc841d34cff78b4610d315776ad3cc6ce6ed9c84139e"
+  },
+  "source_evidence": "output/assets/tokki-delivery-2026-11-14/provenance.json",
+  "command": "ffmpeg -i INPUT -map 0:v:0 -c:v libx264 -threads 4 -preset slow -crf 23 -profile:v high -level:v 3.1 -pix_fmt yuv420p -g 48 -keyint_min 48 -sc_threshold 0 -maxrate 2800k -bufsize 4200k -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart -an OUTPUT",
+  "stream": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "avg_frame_rate": "24/1",
+    "duration": "84.375000",
+    "nb_frames": "2025"
+  },
+  "previous_frame_timestamps_and_keyframes_match": true,
+  "VMAF_reference": "web/dist/assets/video/tokki-recap-v2.mp4",
+  "candidates": {
+    "q21": {
+      "bytes": 27269684,
+      "mean": 95.6076,
+      "p05": 93.1208,
+      "min": 88.1661,
+      "frames": 2025
+    },
+    "q23": {
+      "bytes": 21589152,
+      "mean": 94.4581,
+      "p05": 92.0694,
+      "min": 87.3193,
+      "frames": 2025
+    },
+    "q25": {
+      "bytes": 16522810,
+      "mean": 92.8102,
+      "p05": 90.4879,
+      "min": 84.6072,
+      "frames": 2025
+    },
+    "previous_delivery": {
+      "bytes": 29656989,
+      "mean": 95.8812,
+      "p05": 93.4831,
+      "min": 89.3612,
+      "frames": 2025
+    }
+  },
+  "visual_review": {
+    "selected": "q23",
+    "frames_compared": [
+      241,
+      565,
+      998,
+      1540
+    ],
+    "detail": "기존 전송본과 전경·원배율 부분 확대를 대조했다. 자라의 눈과 등껍질, 용왕과 두 인물의 윤곽, 기둥·난간 선과 수채화 농담이 읽힌다. 프레임 565의 먼 물결 질감에는 미세한 차이가 있다."
+  },
+  "playback_checks": [
+    {
+      "engine": "Chrome",
+      "protocol": "http:",
+      "positions": [
+        55.5,
+        10.5,
+        83.9
+      ],
+      "cues": 20,
+      "width": 1280,
+      "height": 720,
+      "continuesToRoles": true
+    },
+    {
+      "engine": "WebKit",
+      "protocol": "http:",
+      "positions": [
+        55.5,
+        10.5,
+        83.9
+      ],
+      "cues": 20,
+      "width": 1280,
+      "height": 720,
+      "continuesToRoles": true
+    },
+    {
+      "engine": "Chrome",
+      "protocol": "file:",
+      "positions": [
+        55.5,
+        10.5,
+        83.9
+      ],
+      "cues": 20,
+      "width": 1280,
+      "height": 720,
+      "continuesToRoles": true
+    },
+    {
+      "engine": "WebKit",
+      "protocol": "file:",
+      "positions": [
+        55.5,
+        10.5,
+        83.9
+      ],
+      "cues": 20,
+      "width": 1280,
+      "height": 720,
+      "continuesToRoles": true
+    }
+  ],
+  "landing_encodes_reviewed": [
+    {
+      "type": "mp4",
+      "baseline_bytes": 2463938,
+      "trial_bytes": 3846122,
+      "baseline_vs_trial_mean_vmaf": 96.490858,
+      "adopted": false,
+      "reason": "새 인코딩의 용량이 기존 전송본을 초과했다."
+    },
+    {
+      "type": "webm",
+      "baseline_bytes": 2413409,
+      "trial_bytes": 3697317,
+      "baseline_vs_trial_mean_vmaf": 96.626076,
+      "adopted": false,
+      "reason": "새 인코딩의 용량이 기존 전송본을 초과했다."
+    }
+  ]
+}

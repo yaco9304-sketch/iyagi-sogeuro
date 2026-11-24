@@ -1,0 +1,60 @@
+{
+  "work": "행복한 왕자",
+  "scope": [
+    "eye-answer/deliver",
+    "eye-final/deliver"
+  ],
+  "date": "2026-11-22",
+  "tool": "Higgsfield",
+  "editor": "https://higgsfield.ai/ko/ai/video",
+  "rights": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+  "frame": {
+    "model": "GPT Image 2",
+    "reference": {
+      "path": "web/dist/assets/scenes/prince-writer-observation-v1.png",
+      "sha256": "4bf9201ab563bb9f5334711e8a9a7b430e4ae10b0ee63b11be78bb21ef9036d4"
+    },
+    "output": {
+      "path": "output/assets/higgsfield-prince-next-2026-11-22/inputs/generated-start-roof-v1.png",
+      "sha256": "0ef67e3973e6a8e4fc203c10feb6d7c5a064b3d08e5c40ae790e267ebb3afc2b"
+    },
+    "submission_evidence": "output/assets/higgsfield-prince-next-2026-11-22/evidence/05-img1-before-submit.png",
+    "generation_file_id": "hf_20261122_044832_a94e1112-a260-42eb-8be7-78b431b6f460",
+    "cost_shown": 7,
+    "prompt_sent": "New illustration in the same soft night watercolor style with fine ink outlines as the reference image: deep blue night, blue slate rooftops, moonlight. Viewpoint: high up, from the top of a tall statue in the city square, looking across the street at one old house roof opposite. Composition: the right third of the frame is filled by one steep blue slate roof of a poor attic house, seen only from the outside, with one small dark ragged hole in the roof tiles near its ridge; the broken edge (lip) of the hole is clearly visible and the hole is dark inside, nothing visible inside, no light from it. The roof has no open window, no person, no dormer window with a person. The left two thirds of the frame show open night sky and distant rooftops at a lower level, empty, with room for a small bird to fly in from the left. No birds, no people, no statue visible, no lamps, no glowing objects, no text."
+  },
+  "video": {
+    "model": "Kling 4.0",
+    "source_frame": "output/assets/higgsfield-prince-next-2026-11-22/inputs/generated-start-roof-v1.png",
+    "output": {
+      "path": "output/assets/higgsfield-prince-next-2026-11-22/originals/sapphire-roof-v2.mp4",
+      "sha256": "5b7964243be56105d462bc29f87a3e63426aacd9c371d5568b7839245732800c"
+    },
+    "submission_evidence": "output/assets/higgsfield-prince-next-2026-11-22/evidence/12-clip1-before-submit.png",
+    "generation_file_id": "hf_20261122_045211_708293ec-42f9-4d09-bc03-c39a90acf368",
+    "cost_shown": 18.75,
+    "prompt_sent": "Start from this exact frame. The camera stays completely fixed for the whole shot, seen from the Prince's high place across the street. The roof with the small dark hole stays at the right of the frame. A small blue-black swallow with an ochre throat and a forked tail flies in from the left edge of the frame, carrying one small matte dark-blue sapphire in its beak, glides across the night sky toward the roof, and lands on the broken edge of the dark hole in the roof. The shot ends the moment the swallow lands on the edge, still outside, with the sapphire still in its beak. Soft night watercolor with fine ink outlines. The sapphire does not glow or sparkle. The bird does not enter the hole, does not put the gem down, and does not fly back. No interior, no people, no light from the hole, no lamp, no red gem, no text, no speech. One continuous shot, no cuts."
+  },
+  "balance": {
+    "before": 213,
+    "after_image": 206,
+    "after_video": 188
+  },
+  "review": "고정된 바깥 시점. 제비가 무광의 푸른 보석을 문 채 지붕 구멍 가장자리에 앉는다. 방 안에서 보석을 내려놓는 장면은 없다. 도착할 때 제비의 색이 기존 삽화보다 어둡다.",
+  "edits": "FFmpeg · 시작부터 4.000초, 오디오 제거, H.264 1280×720 24fps, faststart. 첫 프레임을 WebP로 저장했다.",
+  "outputs": [
+    {
+      "path": "web/dist/assets/reactions/sapphire-roof-v2.mp4",
+      "sha256": "2dba41ff2758ce62a353e79053fd21b44cdedfb49b1ffd695de10a8585f6d8cc"
+    },
+    {
+      "path": "web/dist/assets/reactions/sapphire-roof-v2.webp",
+      "sha256": "6671572618afcc9aaeb10733952287bdbbb62dbb2904893e1ba07cf71631b9ba"
+    },
+    {
+      "path": "web/dist/assets/reactions/sapphire-roof-v2.vtt",
+      "sha256": "f5d2147795a34a6f22fb1b8f78efc9ec0df0184cf97cd9e5e0205ca4009f2040"
+    }
+  ],
+  "browser_verification": "output/assets/higgsfield-prince-next-2026-11-22/sapphire-integration-check.json"
+}

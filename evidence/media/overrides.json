@@ -526970,22 +526970,23 @@
   },
   "web/dist/assets/video/tokki-recap-seek-v4.mp4": {
     "category": "edited_video",
-    "created_at": "2026-11-14",
+    "created_at": "2026-11-23",
     "tool": "ffmpeg libx264; no new AI generation",
     "derived_from": [
       "web/dist/assets/video/tokki-recap-v2.mp4"
     ],
-    "transformation": "Same 1280x720/24fps/2025frames/84.375s/silent; GOP and encoding only, no crop/resize/retime. Lossy, not pixel identical. Exact command in provenance.",
+    "transformation": "1280×720, 24fps, 2025프레임과 기존 2초 탐색 간격을 유지한 무음 CRF 23 H.264 전송본.",
     "license": "미확인: 기존 Kling/참조 그림 권리 이력 유지; 새 확인 없음",
-    "usage": "실제 Opus 검수 후 로컬 제품 연결; 공개 배포 미실행",
+    "usage": "토끼전 복습 영상 · 웹 및 USB 전송본",
     "evidence": [
       "output/assets/tokki-delivery-2026-11-14/provenance.json",
       "output/development/video-delivery-policy-2026-11-14/candidate-review.md",
       "output/development/watercolor-recap-2026-11-05/video/delivery.json",
       "output/development/video-delivery-policy-2026-11-14/opus-final-candidate-review/verdict.json",
-      "output/development/video-delivery-policy-2026-11-14/application.json"
+      "output/development/video-delivery-policy-2026-11-14/application.json",
+      "evidence/media/tokki-recap-compression-20261123.json"
     ],
-    "identical_to": "output/assets/tokki-delivery-2026-11-14/tokki-recap-seek-v4.mp4"
+    "derivative_tool": "FFmpeg 9.0.1 / libx264"
   },
   "output/development/video-delivery-policy-2026-11-14/test-current-ui-check/tokki-entry-browser/entry-laptop.png": {
     "category": "screenshot",
@@ -536266,5 +536267,826 @@
     "usage": "행복한 왕자 ensemble-v3 왕자 자리의 제비 질문 반응",
     "license": "미확인 · Flow 원본 출처 이력 승계",
     "model": "Veo 3.1 - Lite"
+  },
+  "output/assets/higgsfield-reactions-2026-11-22/originals/sapphire-approach-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0 (화면 표시명)",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 공개 배포 권한은 별도 확인 대상",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-ruby-returned-v5.png"
+    ],
+    "prompt": "Start from this exact frame: a high view from a still statue made entirely of gilded metal, looking down past its pedestal at the night city of blue slate rooftops. Soft night watercolor with fine ink outlines. The small blue-black swallow with an ochre throat and a forked tail, holding one small dark-blue sapphire in its beak, takes off from the pedestal and glides away over the blue slate rooftops, growing smaller, toward the dark roof of a distant attic with a small opening in the roof. The shot ends while the swallow is still outside, just before the roof opening. The camera stays fixed at the statue and does not follow the bird. The statue does not move. One continuous shot, no cuts. The sapphire is matte and does not glow or sparkle. No interior, no people, no lamp, no red gem, no dog, no text, no speech.",
+    "evidence": [
+      "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+      "output/assets/higgsfield-reactions-2026-11-22/status-round2.md"
+    ],
+    "usage": "행복한 왕자 반응 영상 후보 · 전달 장면 채택 보류"
+  },
+  "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-accept-ruby-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0 (화면 표시명)",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 공개 배포 권한은 별도 확인 대상",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+    ],
+    "prompt": "Start from this exact frame and keep the camera completely still, at eye level from the statue's view. Soft night watercolor with fine ink outlines. The small blue-black swallow with an ochre throat and a forked tail stays standing on the stone ledge with its wings folded. It turns its head calmly toward the viewer, makes one small, gentle movement of its beak, then settles quietly and stays still, calm and accepting. It does not fly, does not pick anything up, does not leave, and does not nod strongly. The city, the moon and the stone stay unchanged. One continuous shot, no cuts. No people, no human face or skin, no gem, no glow, no text, no speech.",
+    "evidence": [
+      "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+      "output/assets/higgsfield-reactions-2026-11-22/status-round2.md"
+    ],
+    "usage": "행복한 왕자 반응 영상 후보 · 수업 적용 전 무음 재생 필요"
+  },
+  "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-refuse-ruby-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0 (화면 표시명)",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 공개 배포 권한은 별도 확인 대상",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+    ],
+    "prompt": "Start from this exact frame and keep the camera completely still, at eye level from the statue's view. Soft night watercolor with fine ink outlines. The small blue-black swallow with an ochre throat and a forked tail stays standing on the stone ledge with its wings folded. It pauses, then slowly turns its head away from the viewer and gazes out over the open city toward the far horizon, as if thinking of a long journey. It keeps looking away and stays on the ledge. It does not fly, does not spread its wings, does not pick anything up and does not leave. The city, the moon and the stone stay unchanged. One continuous shot, no cuts. No people, no human face or skin, no gem, no glow, no text, no speech.",
+    "evidence": [
+      "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+      "output/assets/higgsfield-reactions-2026-11-22/status-round2.md"
+    ],
+    "usage": "행복한 왕자 반응 영상 후보 · 수업 적용 전 무음 재생 필요"
+  },
+  "web/dist/assets/reactions/swallow-accept-ruby-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-accept-ruby-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+      "evidence/media/prince-ruby-reactions-20261122.json"
+    ],
+    "usage": "행복한 왕자 왕자 시점 · 제비의 루비 부탁 응답 무음 영상"
+  },
+  "web/dist/assets/reactions/swallow-accept-ruby-v2.webp": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-accept-ruby-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+      "evidence/media/prince-ruby-reactions-20261122.json"
+    ],
+    "usage": "행복한 왕자 왕자 시점 · 제비의 루비 부탁 응답 재생 전 표지"
+  },
+  "web/dist/assets/reactions/swallow-refuse-ruby-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-refuse-ruby-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+      "evidence/media/prince-ruby-reactions-20261122.json"
+    ],
+    "usage": "행복한 왕자 왕자 시점 · 제비의 루비 부탁 응답 무음 영상"
+  },
+  "web/dist/assets/reactions/swallow-refuse-ruby-v2.webp": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-refuse-ruby-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+      "evidence/media/prince-ruby-reactions-20261122.json"
+    ],
+    "usage": "행복한 왕자 왕자 시점 · 제비의 루비 부탁 응답 재생 전 표지"
+  },
+  "web/dist/assets/reactions/sapphire-roof-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-next-2026-11-22/originals/sapphire-roof-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-roof-reaction-20261122.json"
+    ],
+    "usage": "행복한 왕자 왕자 시점 · 제비가 다락 지붕에 닿는 무음 영상"
+  },
+  "web/dist/assets/reactions/sapphire-roof-v2.webp": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-next-2026-11-22/originals/sapphire-roof-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-roof-reaction-20261122.json"
+    ],
+    "usage": "행복한 왕자 왕자 시점 · 제비가 다락 지붕에 닿는 영상 표지"
+  },
+  "output/assets/higgsfield-prince-next-2026-11-22/inputs/generated-start-roof-v1.png": {
+    "category": "ai_image",
+    "source_page": "https://higgsfield.ai",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-roof-reaction-20261122.json"
+    ],
+    "tool": "Higgsfield · 지붕 시작 프레임 생성",
+    "model": "GPT Image 2",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-writer-observation-v1.png"
+    ],
+    "usage": "사파이어 영상 시작 프레임"
+  },
+  "output/assets/higgsfield-prince-next-2026-11-22/originals/sapphire-roof-v2.mp4": {
+    "category": "ai_image",
+    "source_page": "https://higgsfield.ai",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-roof-reaction-20261122.json"
+    ],
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0",
+    "reference_input": [
+      "output/assets/higgsfield-prince-next-2026-11-22/inputs/generated-start-roof-v1.png"
+    ],
+    "usage": "사파이어 지붕 도착 편집 전 원본"
+  },
+  "web/dist/assets/reactions/ruby-departure-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-next-2026-11-22/originals/ruby-departure-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-ruby-departure-20261122.json"
+    ],
+    "usage": "루비를 문 제비가 떠나는 반응 영상"
+  },
+  "web/dist/assets/reactions/ruby-departure-v1.webp": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-next-2026-11-22/originals/ruby-departure-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-ruby-departure-20261122.json"
+    ],
+    "usage": "루비를 문 제비가 떠나는 재생 전 표지"
+  },
+  "output/assets/higgsfield-prince-next-2026-11-22/originals/ruby-departure-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "usage": "루비 출발 장면 편집 전 원본",
+    "evidence": [
+      "evidence/media/prince-ruby-departure-20261122.json",
+      "output/assets/higgsfield-prince-next-2026-11-22/evidence/19-clip2-before-submit.png"
+    ]
+  },
+  "output/assets/higgsfield-prince-next-2026-11-22/originals/prince-ruby-request-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "usage": "왕자의 루비 부탁 시작 프레임 기반 영상 원본",
+    "evidence": [
+      "evidence/media/prince-ruby-request-20261122.json"
+    ],
+    "reference_input": [
+      "web/dist/assets/reading/prince-pov-v2.webp"
+    ],
+    "prompt": "Start from this exact frame: the swallow's low view looking up at the tall Prince statue on its stone pedestal at night. The statue is made entirely of gilded metal and stays completely still the whole time: its face, mouth, eyes, hands and cape do not move, and it has no skin. Soft night watercolor with fine ink outlines. The camera slowly and smoothly pushes in and up toward the red ruby set in the hilt of the sword held by the statue's hands, ending in a close view of the hilt with the ruby still in place. The ruby stays on the hilt and is matte, without glow or sparkle. One continuous shot, no cuts. No bird, no people, no human prince, no moving lips, no other gems moving, no text, no speech."
+  },
+  "web/dist/assets/reactions/prince-ruby-request-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/reaction-compression-2026-11-23/previous/prince-ruby-request-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-ruby-request-20261122.json",
+      "evidence/media/reaction-compression-20261123.json"
+    ],
+    "usage": "제비 시점의 왕자와 칼자루 루비 무음 영상",
+    "modification": "FFmpeg libx264 slow CRF 21, 해상도·프레임 표시 시각을 유지한 전송본."
+  },
+  "web/dist/assets/reactions/prince-ruby-request-v1.webp": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-next-2026-11-22/originals/prince-ruby-request-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-ruby-request-20261122.json"
+    ],
+    "usage": "제비 시점의 왕자와 칼자루 루비 재생 전 표지"
+  },
+  "output/assets/higgsfield-prince-eyes-gold-2026-11-22/inputs/generated-start-one-eye-v1.png": {
+    "category": "ai_image",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-last-sapphire-request-20261122.json"
+    ],
+    "source_page": "https://higgsfield.ai",
+    "tool": "Higgsfield · 시작 프레임 생성",
+    "model": "GPT Image 2",
+    "reference_input": [
+      "web/dist/assets/reading/prince-pov-v2.webp"
+    ],
+    "usage": "남은 사파이어 부탁 영상 시작 프레임"
+  },
+  "output/assets/higgsfield-prince-eyes-gold-2026-11-22/originals/last-sapphire-request-v1.mp4": {
+    "category": "ai_image",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-last-sapphire-request-20261122.json"
+    ],
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0",
+    "reference_input": [
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/inputs/generated-start-one-eye-v1.png"
+    ],
+    "usage": "남은 사파이어 부탁 편집 전 원본"
+  },
+  "web/dist/assets/reactions/last-sapphire-request-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/reaction-compression-2026-11-23/previous/last-sapphire-request-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-last-sapphire-request-20261122.json",
+      "evidence/media/reaction-compression-20261123.json"
+    ],
+    "usage": "제비가 보는 왕자의 마지막 사파이어 무음 영상",
+    "modification": "FFmpeg libx264 slow CRF 21, 해상도·프레임 표시 시각을 유지한 전송본."
+  },
+  "web/dist/assets/reactions/last-sapphire-request-v1.webp": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/originals/last-sapphire-request-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-last-sapphire-request-20261122.json"
+    ],
+    "usage": "제비가 보는 왕자의 마지막 사파이어 표지"
+  },
+  "output/assets/higgsfield-prince-eyes-gold-2026-11-22/inputs/generated-start-gold-leaf-v1.png": {
+    "category": "ai_image",
+    "tool": "Higgsfield",
+    "model": "GPT Image 2",
+    "source_page": "https://higgsfield.ai",
+    "prompt": "New illustration of the same gilded statue as in the reference image, in the same soft moonlit night watercolor style with fine ink outlines. Close-up view from a small bird's position right beside the statue's shoulder: the frame is filled by the gold metal cape at the shoulder and upper arm, seen up close, with a little deep-blue night sky at one edge. The cape surface is covered with thin overlapping sheets of fine gold leaf, still firmly attached, like scales; one sheet in the center has a clearly visible thin edge slightly lifted at its corner, with fine ink outlines tracing the sheet edges. All gold leaf is still on the statue; nothing is peeling off, falling or flying. No face, no head, no eyes, no sword and no hilt in the frame. No bird, no people, no glow, no sparkle, no text.",
+    "reference_input": [
+      "web/dist/assets/reading/prince-pov-v2.webp"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "usage": "금박 부탁 장면 미채택 후보",
+    "evidence": [
+      "evidence/media/prince-gold-leaf-review-20261122.json",
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/production.json"
+    ]
+  },
+  "output/assets/higgsfield-prince-eyes-gold-2026-11-22/originals/gold-leaf-request-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai",
+    "prompt": "Start from this exact frame: a close view of the gold metal cape at the shoulder of the statue of the Happy Prince at night, seen from a small bird's position beside it. The statue is made entirely of gilded metal and does not move at all. Soft moonlit watercolor with fine ink outlines. The camera alone drifts very slowly and gently closer to the overlapping sheets of thin gold leaf on the cape, so that one sheet's thin edge and its fine ink outline become clearer. Moonlight shifts softly across the surface. All the gold leaf stays firmly attached for the whole shot: nothing peels off, falls, flies away or is carried. No face, no head, no eyes, no sword or hilt come into view. One continuous shot, no cuts. No bird, no people, no street, no sparkle, no text, no speech.",
+    "reference_input": [
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/inputs/generated-start-gold-leaf-v1.png"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "usage": "금박 부탁 장면 미채택 후보",
+    "evidence": [
+      "evidence/media/prince-gold-leaf-review-20261122.json",
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/production.json"
+    ]
+  },
+  "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/inputs/generated-start-gold-retake-v1.png": {
+    "category": "ai_image",
+    "source_page": "https://higgsfield.ai",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-gold-leaf-review-20261122.json",
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/production.json"
+    ],
+    "tool": "Higgsfield · 시작 프레임 생성",
+    "model": "GPT Image 2",
+    "reference_input": [
+      "web/dist/assets/reading/prince-pov-v2.webp",
+      "swallow portrait (Higgsfield upload 8c2dbb2d-cd93-452e-bb2b-b52bd3f55911.webp)"
+    ],
+    "usage": "금박 부탁 재제작 시작 프레임",
+    "prompt": "New illustration in the same soft moonlit night watercolor style with fine ink outlines as the first reference image, showing the same gilded statue of the Happy Prince and the same small swallow as the second reference image. Wide three-quarter side view at night: the tall statue stands on its stone pedestal, seen from the side so that its crown, side of the face, neck and one shoulder are clearly visible, with the moon and deep-blue sky behind. The statue is made entirely of smooth metal covered with a thin bright gold plating, no skin color. Both eyes have already been given away: the eye sockets are flat, plain gold metal, with no blue sapphires; the sword hilt has no red ruby. The shoulder surface is smooth, continuous bright gold, with only one small, fine, thin rectangular seam line on the shoulder hinting at a thin layer of gold leaf; no plates, no scales, no overlapping sheets, no lifted fragments. In the lower part of the frame, the small blue-black swallow with an ochre throat and a forked tail sits on a stone ledge of the pedestal and looks up at the statue, which is many times larger than the bird. Everything is still and attached. No people, no glow, no sparkle, no text."
+  },
+  "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/originals/gold-leaf-request-v2.mp4": {
+    "category": "ai_image",
+    "source_page": "https://higgsfield.ai",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-gold-leaf-review-20261122.json",
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/production.json"
+    ],
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "model": "Kling 4.0",
+    "reference_input": [
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/inputs/generated-start-gold-retake-v1.png"
+    ],
+    "prompt": "Start from this exact frame: a moonlit night in soft watercolor with fine ink outlines. A small swallow sits on the stone ledge of the pedestal and looks up at the tall gilded statue of the Happy Prince, which is many times larger than the bird. The statue is smooth metal covered with a thin, bright gold plating; it has no skin and stays completely still for the whole shot: the head, face, closed metal eyes, hands, sword and cape do not move. The swallow also stays still on the ledge. Only the camera moves, slowly and smoothly: it starts on this wide view of the swallow and the statue, then gently rises and pushes in toward the statue's bright gold shoulder beside the neck, on the right side of the picture. At the end, the neck, the outline of that shoulder and a little night sky are still in view, and the smooth gold shoulder fills much of the frame. The gold plating stays smooth, bright and firmly attached the whole time: nothing peels, lifts, cracks, falls, flies, fades or is carried away. The colors and moonlight stay the same; the gold does not darken or turn grey. No gems in the eyes and no gem on the sword hilt. One continuous shot, no cuts. No people, no other birds, no sparkle, no glow, no text, no speech.",
+    "usage": "금박 부탁 재제작 원본"
+  },
+  "web/dist/assets/reactions/gold-leaf-request-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/originals/gold-leaf-request-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-gold-leaf-review-20261122.json"
+    ],
+    "usage": "금박을 부탁하는 장면 무음 영상"
+  },
+  "web/dist/assets/reactions/gold-leaf-request-v2.webp": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/originals/gold-leaf-request-v2.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-gold-leaf-review-20261122.json"
+    ],
+    "usage": "금박을 부탁하는 장면 표지"
+  },
+  "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-leave-empty-v1.mp4": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "evidence": [
+      "evidence/media/prince-unasked-departure-20261122.json",
+      "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/02-leave-before-submit.png",
+      "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/03-leave-after-submit.png",
+      "output/assets/higgsfield-prince-unasked-2026-11-22/production.json"
+    ],
+    "usage": "루비 부탁을 받지 않은 제비의 출발 원본",
+    "prompt": "Start from this exact frame and keep the camera completely fixed for the whole shot: the frame, the stone ledge, the stone column at the left, the moon and the night city of blue slate rooftops do not move. Soft night watercolor with fine ink outlines; the colors and moonlight stay the same. The small blue-black swallow with an ochre throat and a forked tail stands on the stone ledge with an empty beak. It briefly turns its head back toward the viewer for a moment, then turns away, spreads its wings, lifts off from the stone ledge and flies out over the night rooftops, getting smaller and smaller until it is a tiny dark shape far away above the roofs. Its beak stays empty the whole time; it carries nothing, delivers nothing and does not come back. The empty stone ledge remains at the end. One continuous shot, no cuts. No people, no other birds, no gems, no sword, no statue face, no glow, no sparkle, no text, no speech.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+    ]
+  },
+  "web/dist/assets/reactions/swallow-leave-empty-v1.mp4": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "reference_input": [
+      "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-leave-empty-v1.mp4"
+    ],
+    "evidence": [
+      "evidence/media/prince-unasked-departure-20261122.json"
+    ],
+    "usage": "왕자 화면의 보석 없는 출발 무음 영상"
+  },
+  "web/dist/assets/reactions/swallow-leave-empty-v1.webp": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "reference_input": [
+      "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-leave-empty-v1.mp4"
+    ],
+    "evidence": [
+      "evidence/media/prince-unasked-departure-20261122.json"
+    ],
+    "usage": "보석 없는 출발 영상 표지"
+  },
+  "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-rest-ledge-v1.mp4": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "prompt": "Start from this exact frame and keep the camera completely fixed for the whole shot: the frame, the stone ledge, the stone column at the left, the moon and the night city of blue slate rooftops do not move. Soft night watercolor with fine ink outlines; the colors and moonlight stay the same. The small blue-black swallow with an ochre throat and a forked tail stays on the same spot of the stone ledge with an empty beak, facing the same direction, and its feet keep gripping the stone. It slowly settles down to rest: it tucks its wings close against its body, bends its legs so that its white belly and chest sink low onto the stone, and fluffs its feathers slightly. Its body, folded wings, feet and the ledge stay clearly visible. It stays awake with its eyes open, resting quietly in place for the rest of the shot. It does not fly, open its wings, leave, turn its head to face the viewer, nod or bow. It does not fall asleep and the sky does not change. One continuous shot, no cuts. No people, no other birds, no gems, no sword, no statue face, no glow, no sparkle, no text, no speech.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/prince-unasked-rest-20261122.json",
+      "output/assets/higgsfield-prince-unasked-2026-11-22/production.json",
+      "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/04-rest-before-submit-credits.png",
+      "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/05-rest-after-submit.png"
+    ],
+    "usage": "루비 부탁을 받지 않은 제비의 휴식 원본"
+  },
+  "web/dist/assets/reactions/swallow-rest-ledge-v1.mp4": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "reference_input": [
+      "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-rest-ledge-v1.mp4"
+    ],
+    "evidence": [
+      "evidence/media/prince-unasked-rest-20261122.json"
+    ],
+    "usage": "왕자 화면의 제비 휴식 무음 영상"
+  },
+  "web/dist/assets/reactions/swallow-rest-ledge-v1.webp": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "reference_input": [
+      "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-rest-ledge-v1.mp4"
+    ],
+    "evidence": [
+      "evidence/media/prince-unasked-rest-20261122.json"
+    ],
+    "usage": "제비 휴식 영상 표지"
+  },
+  "output/assets/higgsfield-prince-first-sapphire-2026-11-22/inputs/first-eye-ref-crop-640x360.png": {
+    "category": "ai_image",
+    "tool": "FFmpeg 9.0.1 · 기존 OpenAI 이미지 자르기",
+    "reference_input": [
+      "web/dist/assets/reading/prince-pov-v2.webp"
+    ],
+    "modification": "crop=640:360:496:0 · 크기 변경 없음",
+    "evidence": [
+      "evidence/media/prince-first-sapphire-request-20261122.json",
+      "output/assets/higgsfield-prince-first-sapphire-2026-11-22/production.json"
+    ],
+    "usage": "왕자의 첫 사파이어 부탁 시작 프레임"
+  },
+  "output/assets/higgsfield-prince-first-sapphire-2026-11-22/originals/first-sapphire-request-v1.mp4": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · 시작 프레임으로 영상 생성",
+    "prompt": "Start from this exact frame: a soft moonlit night watercolor with fine ink outlines, seen from a small bird's position looking up at the statue of the Happy Prince. The statue is made entirely of gilded metal and stays completely still for the whole shot: the crown, face, mouth, both eyes, the tear lines on the cheeks, the hands and the cape do not move, and no new tears appear. Both eyes are matte deep-blue sapphires; both stay in place and clearly visible for the entire shot. Only the camera moves: a slow, small push-in toward the sapphire eye on the right side of the picture, ending on a slightly closer view of the face where both blue sapphire eyes are still fully visible. No gem is removed, touched or carried; nothing is given away. The lower edge of the frame stays on the hands and cape; no red ruby and no sword-hilt gem come into view. One continuous shot, no cuts. The colors and moonlight stay the same. No bird, no people, no writer, no subtitles, no text, no speech, no glow, no sparkle.",
+    "reference_input": [
+      "output/assets/higgsfield-prince-first-sapphire-2026-11-22/inputs/first-eye-ref-crop-640x360.png"
+    ],
+    "evidence": [
+      "evidence/media/prince-first-sapphire-request-20261122.json",
+      "output/assets/higgsfield-prince-first-sapphire-2026-11-22/production.json"
+    ],
+    "usage": "첫 사파이어 부탁 편집 전 원본"
+  },
+  "web/dist/assets/reactions/first-sapphire-request-v1.mp4": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "reference_input": [
+      "output/assets/reaction-compression-2026-11-23/previous/first-sapphire-request-v1.mp4"
+    ],
+    "evidence": [
+      "evidence/media/prince-first-sapphire-request-20261122.json",
+      "evidence/media/reaction-compression-20261123.json"
+    ],
+    "usage": "제비가 보는 첫 사파이어 부탁 무음 영상",
+    "modification": "FFmpeg libx264 slow CRF 22, 해상도·프레임 표시 시각을 유지한 전송본."
+  },
+  "web/dist/assets/reactions/first-sapphire-request-v1.webp": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "reference_input": [
+      "output/assets/higgsfield-prince-first-sapphire-2026-11-22/originals/first-sapphire-request-v1.mp4"
+    ],
+    "evidence": [
+      "evidence/media/prince-first-sapphire-request-20261122.json"
+    ],
+    "usage": "첫 사파이어 부탁 영상 표지"
+  },
+  "web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.woff2": {
+    "category": "download_font",
+    "source_page": "https://github.com/google/fonts/tree/main/ofl/nanummyeongjo",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+    "tool": "FontTools 4.63.0 · Brotli 1.2.0",
+    "reference_input": [
+      "web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf"
+    ],
+    "copyright": "Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),\nwith Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, \nNaver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen",
+    "license": "SIL Open Font License 1.1",
+    "evidence": [
+      "web/dist/assets/fonts/nanummyeongjo/OFL.txt",
+      "evidence/media/korean-reading-woff2-20261123.json"
+    ],
+    "modification": "로컬 TTF를 WOFF2로 포장. 표 전처리·글자 부분집합 없음. 빈 DSIG 표와 head의 형식 관련 값만 달라짐.",
+    "usage": "앱 및 오프라인 읽기 글꼴"
+  },
+  "web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.woff2": {
+    "category": "download_font",
+    "source_page": "https://github.com/google/fonts/tree/main/ofl/nanummyeongjo",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanummyeongjo/NanumMyeongjo-Bold.ttf",
+    "tool": "FontTools 4.63.0 · Brotli 1.2.0",
+    "reference_input": [
+      "web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.ttf"
+    ],
+    "copyright": "Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),\nwith Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, \nNaver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen",
+    "license": "SIL Open Font License 1.1",
+    "evidence": [
+      "web/dist/assets/fonts/nanummyeongjo/OFL.txt",
+      "evidence/media/korean-reading-woff2-20261123.json"
+    ],
+    "modification": "로컬 TTF를 WOFF2로 포장. 표 전처리·글자 부분집합 없음. 빈 DSIG 표와 head의 형식 관련 값만 달라짐.",
+    "usage": "앱 및 오프라인 읽기 글꼴"
+  },
+  "web/dist/assets/fonts/hahmlet/Hahmlet[wght].woff2": {
+    "category": "download_font",
+    "source_page": "https://github.com/google/fonts/tree/main/ofl/hahmlet",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+    "tool": "FontTools 4.63.0 · Brotli 1.2.0",
+    "reference_input": [
+      "web/dist/assets/fonts/hahmlet/Hahmlet[wght].ttf"
+    ],
+    "copyright": "Copyright 2020 The Hahmlet Project Authors (https://github.com/hyper-type/hahmlet)",
+    "license": "SIL Open Font License 1.1",
+    "evidence": [
+      "web/dist/assets/fonts/hahmlet/OFL.txt",
+      "evidence/media/korean-reading-woff2-20261123.json"
+    ],
+    "modification": "로컬 TTF를 WOFF2로 포장. 표 전처리·글자 부분집합 없음. 빈 DSIG 표와 head의 형식 관련 값만 달라짐.",
+    "usage": "앱 및 오프라인 읽기 글꼴"
+  },
+  "web/dist/assets/scene-portrait.webp": {
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "note": "AI 생성 출처의 도구·모델·프롬프트는 web/assets-provenance.json 기록을 유지한다. 모델명은 그 파일에 없어 추정하지 않는다. Phase 18은 이 파일을 CSS로만 다시 가리킨다.",
+    "evidence": [
+      "web/assets-provenance.json",
+      "web/dist/book-presentation.css",
+      "web/dist/index.html",
+      "evidence/media/landing-portrait-webp-20261123.json"
+    ],
+    "phase18_reuse": "기존 파일 CSS 재사용. 새 비트맵 없음.",
+    "source_file": "web/dist/assets/scene-portrait.png",
+    "derived_from": [
+      "web/dist/assets/scene-portrait.png"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp",
+    "category": "ai_image",
+    "license": "미확인",
+    "copyright": "미확인 — 출처 표기만으로 사용 허락을 뜻하지 않음",
+    "reference_input": "dist/assets/story-hero.png",
+    "source_url": "/Users/yaco/Library/Application Support/orca/codex-accounts/efd192ea-90f2-4ae0-978e-166808353f31/home/generated_images/01a17c4b-6f06-7dd0-82ea-cd4994c4aea8/exec-9e3474a4-86dd-43d8-9731-29d6ec54121e.png",
+    "model": "미기록·미확인",
+    "tool": "built-in image_gen",
+    "prompt": "Edit the provided illustration into a true edge-to-edge game title-screen BACKGROUND, not a hero illustration or a UI screenshot. Preserve the same Korean literary watercolor/ink style, the same rust-vest young reader with dark ponytail seen from behind, large open book whose pages lead into Korean mountains, misty river, small village, and distant literary figures. Keep the warm ivory, muted olive and rust palette and fine ink/gouache craftsmanship. This must be scenery across the ENTIRE canvas; no plain blank paper border, no rectangular illustration inset, no faded-to-white edges, no vignette, no text or lettering or logos or interface controls. Extend the same world naturally into every edge using soft sky, mist, layered landscapes and foreground botanical forms. Key characters, faces and the open book's central spine must be comfortably inside safe margins, so responsive backgrounds will not cut heads or the book center. Outer edges can contain only expendable scenery. Portrait canvas 9:16, target 1080x1920, for a mobile game title screen. Recompose the existing same scene vertically. Put the seated reader, large open book and principal landscape in the middle and lower half, all faces safely at least 18 percent from the left/right edge. The top 35 percent is softly painted bright sky and distant misty peaks with gentle low-contrast detail, offering space for a dark title. The bottom 20 percent is a calm riverbank and paper/foliage textures with no faces, providing space for menu overlays. Important figures and book spine stay in the central 60 percent width, middle 55 percent height. No dominant objects at the very top or bottom. This is a full-screen background that remains an unbroken artwork behind overlaid HTML. No writing, letters, UI or labels."
+  },
+  "web/dist/assets/landing-bg-poster.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow (Frames to Video)",
+    "model": "Veo — 정확한 모델·버전 미기록·미확인",
+    "reference_input": "output/video-background/story-background-landscape.png (= web/dist/assets/scene-landscape.png)",
+    "prompt": "Claude가 2026-10-30 대화에서 제안한 Frames to Video 프롬프트(정지 카메라·꽃잎·안개·물결·머리카락 등 미세한 움직임, 시작·끝 프레임에 같은 이미지). 사용자가 Flow에 실제로 입력한 최종 문구와 일치하는지는 미확인.",
+    "created_at": "미확인 (다운로드 파일 수정시각 2026-10-30)",
+    "copyright": "Google 생성형 AI 약관에 따름 — 공개 배포 조건 확인 전",
+    "license": "미확인",
+    "evidence": [
+      "output/video-background/README.md",
+      "web/dist/book-presentation.css",
+      "web/dist/index.html",
+      "evidence/media/landing-landscape-webp-20261123.json"
+    ],
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "modification": "채택 원본에서 우측 226px 크롭(워터마크 x≈1700–1780 제거, 1694×1080), 마지막 1초를 처음 1초와 크로스페이드해 이음새 없는 6.96초 루프로 재구성, 오디오 제거. ffmpeg로 가공.",
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "phase18_reuse": "기존 파일 CSS 재사용. 새 비트맵 없음.",
+    "source_file": "web/dist/assets/landing-bg-poster.jpg",
+    "derived_from": [
+      "web/dist/assets/landing-bg-poster.jpg"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 83 -m 6 -sharp_yuv -metadata all web/dist/assets/landing-bg-poster.jpg -o web/dist/assets/landing-bg-poster.webp"
+  },
+  "web/dist/assets/scenes/prince-ruby-away-v5.webp": {
+    "category": "ai_image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested project reference edit",
+    "source_file": "web/dist/assets/scenes/prince-ruby-away-v5.png",
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/still-state-application/implementation.md",
+      "output/development/prince-first-request-media-2026-11-14/later-nights/implementation.md",
+      "evidence/media/prince-still-webp-20261123.json"
+    ],
+    "derived_from": [
+      "web/dist/assets/scenes/prince-ruby-away-v5.png"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp"
+  },
+  "web/dist/assets/scenes/prince-ruby-before-v5.webp": {
+    "category": "ai_image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested generation using project references",
+    "source_file": "web/dist/assets/scenes/prince-ruby-before-v5.png",
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/revision-4/application.md",
+      "evidence/media/prince-still-webp-20261123.json"
+    ],
+    "derived_from": [
+      "web/dist/assets/scenes/prince-ruby-before-v5.png"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp"
+  },
+  "web/dist/assets/scenes/prince-ruby-returned-v5.webp": {
+    "category": "ai_image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested project reference edit",
+    "source_file": "web/dist/assets/scenes/prince-ruby-returned-v5.png",
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/still-state-application/implementation.md",
+      "output/development/prince-first-request-media-2026-11-14/later-nights/implementation.md",
+      "evidence/media/prince-still-webp-20261123.json"
+    ],
+    "derived_from": [
+      "web/dist/assets/scenes/prince-ruby-returned-v5.png"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp"
+  },
+  "web/dist/assets/scenes/prince-matchgirl-observation-v5.webp": {
+    "category": "ai_image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested generation using project references",
+    "source_file": "web/dist/assets/scenes/prince-matchgirl-observation-v5.png",
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/revision-4/application.md",
+      "evidence/media/prince-still-webp-20261123.json"
+    ],
+    "derived_from": [
+      "web/dist/assets/scenes/prince-matchgirl-observation-v5.png"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp"
+  },
+  "web/dist/assets/scenes/prince-window-observation-v3.webp": {
+    "category": "ai_image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned by tool; unknown",
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "license": "No independent service-terms clearance recorded",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/revision-2/opus-review/report.md",
+      "evidence/media/prince-still-webp-20261123.json"
+    ],
+    "source_file": "web/dist/assets/scenes/prince-window-observation-v3.png",
+    "derived_from": [
+      "web/dist/assets/scenes/prince-window-observation-v3.png"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp"
+  },
+  "web/dist/assets/scenes/prince-writer-observation-v1.webp": {
+    "category": "ai_image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned by tool; unknown",
+    "usage": "같은 삽화의 원해상도 WebP 전송본",
+    "license": "No independent service-terms clearance recorded",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/opus-review/report.md",
+      "evidence/media/prince-still-webp-20261123.json"
+    ],
+    "source_file": "web/dist/assets/scenes/prince-writer-observation-v1.png",
+    "derived_from": [
+      "web/dist/assets/scenes/prince-writer-observation-v1.png"
+    ],
+    "derivative_tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "encoding": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp"
+  },
+  "output/assets/reaction-compression-2026-11-23/previous/first-sapphire-request-v1.mp4": {
+    "category": "ai_image",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "reference_input": [
+      "output/assets/higgsfield-prince-first-sapphire-2026-11-22/originals/first-sapphire-request-v1.mp4"
+    ],
+    "evidence": [
+      "evidence/media/prince-first-sapphire-request-20261122.json",
+      "evidence/media/reaction-compression-20261123.json"
+    ],
+    "usage": "압축 전 검수된 반응 영상 보존본"
+  },
+  "output/assets/reaction-compression-2026-11-23/previous/last-sapphire-request-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-eyes-gold-2026-11-22/originals/last-sapphire-request-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-last-sapphire-request-20261122.json",
+      "evidence/media/reaction-compression-20261123.json"
+    ],
+    "usage": "압축 전 검수된 반응 영상 보존본"
+  },
+  "output/assets/reaction-compression-2026-11-23/previous/prince-ruby-request-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Higgsfield · FFmpeg 편집",
+    "model": "Kling 4.0",
+    "source_page": "https://higgsfield.ai/ko/ai/video",
+    "reference_input": [
+      "output/assets/higgsfield-prince-next-2026-11-22/originals/prince-ruby-request-v1.mp4"
+    ],
+    "license": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+    "evidence": [
+      "evidence/media/prince-ruby-request-20261122.json",
+      "evidence/media/reaction-compression-20261123.json"
+    ],
+    "usage": "압축 전 검수된 반응 영상 보존본"
+  },
+  "output/development/loading-media-2026-11-23/tokki-frame-comparison.jpg": {
+    "category": "edited_video",
+    "tool": "FFmpeg 프레임 추출 · Pillow 배열",
+    "derived_from": [
+      "output/assets/tokki-delivery-2026-11-14/tokki-recap-seek-v4.mp4",
+      "web/dist/assets/video/tokki-recap-seek-v4.mp4"
+    ],
+    "evidence": [
+      "evidence/media/tokki-recap-compression-20261123.json"
+    ],
+    "usage": "기존·채택본 4장면의 전체 축소와 1:1 부분 비교. 검증용 정지 화면.",
+    "license": "기존 토끼전 영상 권리 이력 승계"
   }
 }

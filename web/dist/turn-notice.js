@@ -1,8 +1,10 @@
-import { roomClient } from './room-client.js';
-import { getEpisode } from './episode-registry.js';
+let roomClient;
+let getEpisode;
+const listeners = new Set();
 
 export function currentTurnNotice() {
-  const state = roomClient.snapshot;
+  const state = roomClient?.snapshot;
+  if (!state) return '';
   const role = state?.players.find(player => player.id === state.me)?.role;
   const actor = getEpisode(state?.episode)?.scenes[state?.attempt?.actions.length]?.actor;
   const myTurn = location.hash === '#room' && roomClient.connected && state?.phase === 'playing' &&
@@ -11,9 +13,8 @@ export function currentTurnNotice() {
   return message;
 }
 export function subscribeTurnNotice(listener) {
-  const unsubscribe = roomClient.subscribe(listener);
-  window.addEventListener('hashchange', listener);
-  return () => { unsubscribe(); window.removeEventListener('hashchange', listener); };
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 function updateTurnNotice() {
   const message = currentTurnNotice();
@@ -23,6 +24,14 @@ function updateTurnNotice() {
   });
 }
 
-roomClient.subscribe(updateTurnNotice);
-window.addEventListener('hashchange', updateTurnNotice);
-updateTurnNotice();
+function notifyTurn() {
+  updateTurnNotice();
+  listeners.forEach(listener => listener());
+}
+export function attachRoomTurnNotice(room, episodeLookup) {
+  roomClient = room;
+  getEpisode = episodeLookup;
+  roomClient.subscribe(notifyTurn);
+  notifyTurn();
+}
+window.addEventListener('hashchange', notifyTurn);

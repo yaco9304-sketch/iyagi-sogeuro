@@ -10,7 +10,9 @@ await mkdir(output, { recursive: true });
 const result = await build({
   absWorkingDir: web,
   entryPoints: {
-    "auxiliary-workspace": "src/overlays/mount.tsx",
+    "perspective-panel": "src/overlays/perspective.tsx",
+    "teacher-panel": "src/overlays/TeacherPanel.tsx",
+    "credits-panel": "src/overlays/credits.tsx",
     "archive-story": "src/archive/mount.tsx",
     "prince-workspace": "src/prince/mount.tsx",
     "class-teacher": "src/teacher/class-mount.tsx",
@@ -79,7 +81,7 @@ const generated = new Set(
 );
 for (const name of await readdir(output))
   if (
-    /^shared-[A-Z0-9]+\.js$/.test(name) &&
+    (name === "auxiliary-workspace.js" || /^shared-[A-Z0-9]+\.js$/.test(name)) &&
     !generated.has(resolve(output, name))
   )
     await rm(resolve(output, name));

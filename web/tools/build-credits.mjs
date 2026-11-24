@@ -11,6 +11,7 @@ const known = value => value && !/미확인|미기록|미정|미제공|확인 �
 const publicTools = [
   [/^Google Flow/, 'Google Flow'],
   [/^Local ffmpeg derivative or frame extraction from Google Flow output$/, 'Google Flow · FFmpeg 편집'],
+  [/^Higgsfield · FFmpeg 편집$/, 'Higgsfield · FFmpeg 편집'],
   [/image_gen/, 'OpenAI 이미지 생성(Codex 내장 도구)'],
   [/^Kling/, 'Kling AI'],
   [/Antigravity/, 'Google Antigravity 이미지 생성'],
@@ -27,6 +28,8 @@ for (const [folder, label] of [['portraits', '인물 그림'], ['scenes', '체�
   for (const file of (await readdir(resolve(web, 'dist/assets', folder))).sort()) {
     if (folder === 'reactions' && !file.endsWith('.mp4')) continue;
     const path = `web/dist/assets/${folder}/${file}`;
+    // Count the illustration once when the PNG is kept as a fallback for its WebP.
+    if (file.endsWith('.png') && overrides[path.replace(/\.png$/, '.webp')]?.source_file === path) continue;
     const record = overrides[path];
     if (!record?.tool) { omitted.push({ path, field: 'tool' }); continue; }
     const recordedModel = record.model?.split(' — ')[0];

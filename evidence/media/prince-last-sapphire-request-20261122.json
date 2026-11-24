@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-22",
+  "work": "행복한 왕자",
+  "event": "last-request/request",
+  "viewer": "제비",
+  "reference": {
+    "path": "web/dist/assets/reading/prince-pov-v2.webp",
+    "sha256": "7337b29bb545b35a1e5a2757e06c389f5e28db527a8aa019d12955f0b03a0773"
+  },
+  "start_frame": {
+    "path": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/inputs/generated-start-one-eye-v1.png",
+    "sha256": "ce7436e8b8a26f837be735b61ba51dee8beb88cc9f72244d6c3b67bdd84852e7",
+    "model": "GPT Image 2",
+    "submission": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/evidence/03-img1-before-submit.png",
+    "generation_file_id": "hf_20261122_051508_4ba38378-c7ba-4457-bc57-afc508f03fc0",
+    "prompt_sent": "New illustration of the same statue of the Happy Prince as in the reference image, in the same soft moonlit night watercolor style with fine ink outlines. The statue is made entirely of gilded metal: face, hair, crown and cape are all gold metal, no skin color. Viewpoint: a small bird's eye level, close and slightly below, looking up at the statue's face and upper chest, with the night sky behind. Important detail: the statue's left eye (on the right side of the picture) still holds one matte deep-blue sapphire. The statue's right eye (on the left side of the picture) is an empty, smooth, shallow concave hollow of gold metal where a gem was removed, with no gem, no blue, no hole into darkness. Exactly one sapphire is visible in the whole image. The face is calm and still, mouth closed. The top of the sword hilt, if visible, is empty with no gem. No bird, no people, no tears glowing, no text."
+  },
+  "original": {
+    "path": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/originals/last-sapphire-request-v1.mp4",
+    "sha256": "fd5a17ccbc1539d931166b7b5b4fea8780fa3b0bbd0eb436b4ae3554da5231fe",
+    "model": "Kling 4.0",
+    "submission": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/evidence/07-clip1-before-submit.png",
+    "generation_file_id": "hf_20261122_051809_28fc207d-52f6-4ecb-8063-0eee0f48c612",
+    "prompt_sent": "Start from this exact frame: a small bird's eye-level view looking up at the statue of the Happy Prince at night. The statue is made entirely of gilded metal and stays completely still for the whole shot: the face, mouth, eyes, head, hands and cape do not move, and it has no skin. Soft moonlit watercolor with fine ink outlines. The camera alone slowly and smoothly pushes in toward the one remaining matte deep-blue sapphire eye, ending in a close view of the face where the remaining sapphire eye and the empty smooth gold socket of the other eye are both visible. Exactly one sapphire the whole time; the empty socket stays empty. No gem is removed, nothing is carried away. One continuous shot, no cuts. No bird, no people, no glow, no sparkle, no tears appearing, no text, no speech."
+  },
+  "balance": {
+    "before": 150,
+    "after_start_frame": 143,
+    "after_video": 124
+  },
+  "review": "화면 오른쪽에 푸른 사파이어가 한 개 남아 있고 반대편 눈은 금빛이다. 반대쪽은 눈꺼풀처럼 보이기도 한다. 카메라가 얼굴로 다가가는 동안 보석은 그대로 있다.",
+  "edit": {
+    "tool": "FFmpeg",
+    "temporal_trim": false,
+    "duration_s": 5.041667,
+    "audio_tracks": 0,
+    "resolution": [
+      1280,
+      720
+    ],
+    "poster": "편집본 첫 프레임 · WebP",
+    "caption": "WebVTT · 한국어"
+  },
+  "outputs": [
+    {
+      "path": "web/dist/assets/reactions/last-sapphire-request-v1.mp4",
+      "sha256": "f42c5264a05b781cfcf03afff64328a378c47ba1515228082d27277b8b6f339c"
+    },
+    {
+      "path": "web/dist/assets/reactions/last-sapphire-request-v1.webp",
+      "sha256": "cf96542a7ef1694ce6e49dd94cfa6661e7460c6dbe402718c9d557aecd041314"
+    },
+    {
+      "path": "web/dist/assets/reactions/last-sapphire-request-v1.vtt",
+      "sha256": "af79d0008982de6451d986867667d8298d1018780da769c9596ec0ea307ead05"
+    }
+  ],
+  "production": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/production.json"
+}

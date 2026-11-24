@@ -1,6 +1,6 @@
-@font-face { font-family: 'Story Myeongjo'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Story Myeongjo'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Story Hahmlet'; src: url('assets/fonts/hahmlet/Hahmlet[wght].ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Story Myeongjo'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Story Myeongjo'; src: url('assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Story Hahmlet'; src: url('assets/fonts/hahmlet/Hahmlet[wght].woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 [data-book-theme] { --book-accent: var(--ui-accent); --book-muted: var(--ui-ink-muted); --book-ink: var(--ui-ink); --book-line: var(--ui-line); --book-wash: var(--ui-wash); --book-reading-font: 'Story Myeongjo', serif; --book-paper: var(--ui-paper); --book-texture: var(--ui-texture); }
 /* Work paper and texture now live in tokens.css (--ui-paper, --ui-texture per data-book-theme). */
 

@@ -71,6 +71,32 @@ test('a class and its group rooms live in one partition; polling reads take no w
   assert(f.transactions() > before);
 });
 
+test('a classroom create can read its request again after a code reservation conflict', async t => {
+  const memory = memoryPartitions();
+  let claims = 0;
+  const backend = {
+    ...memory,
+    transaction(work) {
+      return memory.transaction(tx => work({
+        ...tx,
+        async claim(codes, id) {
+          claims++;
+          return claims === 1 ? false : tx.claim(codes, id);
+        },
+      }));
+    },
+  };
+  const f = await fixture(t, backend);
+  const body = classBody(2);
+  const created = await f.call('/api/classes', body);
+  assert.equal(created.status, 201, JSON.stringify(created.body));
+  assert.equal(f.transactions(), 2);
+  assert.equal(claims, 2);
+  assert.equal(created.body.snapshot.groups.length, 2);
+  assert.equal(backend.db.partitions.size, 1);
+  assert.equal(backend.db.codes.get(`class-req:${body.requestId}`), created.body.snapshot.code);
+});
+
 test('the room cap is per class: thirty ten-group classes open, and a class code never collides', async t => {
   const f = await fixture(t);
   const codes = [];

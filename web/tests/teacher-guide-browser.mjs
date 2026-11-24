@@ -29,21 +29,47 @@ try {
       if (scale === 125) await page.screenshot({ path: `${out}/landing-${width}-125.png`, fullPage: true });
       checks.push({ width, scale, gradeVisible: true, geometry });
     }
-    // Reach the guide through the actual tools dialog, then follow its teacher link.
-    await page.locator('[data-dialog=tools-dialog]').click();
-    await page.locator('#tools-dialog details').filter({ has: page.locator('summary', { hasText: '수업 도움' }) }).locator('summary').click();
-    const popupReady = page.waitForEvent('popup'); await page.locator('a[href="teacher-guide.html"]').click();
+    // Reach the guide through the teacher manual, then follow its teacher link.
+    await page.goto(origin + '/teacher.html');
+    await page.getByRole('button', { name: /^교사용 매뉴얼/ }).click();
+    await page.locator('summary', { hasText: '토의 이끌기와 원작 읽기' }).click();
+    const popupReady = page.waitForEvent('popup');
+    await page.getByRole('link', { name: /^작품별로 살필 점/ }).click();
     const guide = await popupReady; await guide.waitForLoadState();
-    assert.equal(await guide.title(), '교사용 읽기·대화 안내 · 이야기 속으로');
+    assert.equal(await guide.title(), '교사용 읽기와 대화 안내 | 이야기 속으로');
     const text = await guide.locator('main').innerText();
     assert(text.includes('교사 복구 열쇠') && text.includes('30일') && text.includes('3명으로 시작'));
     assert(!text.includes('새 인물 그림은 아직') && !text.includes('사용자 제공'));
+    assert.doesNotMatch(text, /[·ㆍ・‧∙]/);
     const overflow = await guide.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert(overflow <= 1);
     await guide.locator('details > summary').click(); assert.equal(await guide.locator('details a').count(), 5);
     if (width === 390) await guide.screenshot({ path: `${out}/teacher-guide-390.png`, fullPage: true });
-    await guide.getByRole('link', { name: '교사 수업 열기', exact: true }).click(); await guide.locator('#teacher-create').waitFor();
-    await guide.locator('#reclaim-open').click(); await guide.locator('#teacher-reclaim-form').waitFor();
-    checks.push({ width, guideFromTools: true, teacherSetupAndRecoveryReachable: true, guideHorizontalOverflow: overflow });
+    const readingGuideLink = guide.getByRole('link', { name: '다섯 작품의 읽기 범위와 4차시 시간 배분', exact: true });
+    await readingGuideLink.click();
+    await guide.waitForURL('**/reading-guide.html');
+    assert.equal(await guide.locator('nav[aria-label="작품별 운영안"] a').count(), 5);
+    await guide.getByRole('link', { name: '행복한 왕자', exact: true }).click();
+    const princePlan = guide.locator('#happy-prince-v1');
+    const lessons = princePlan.locator(':scope > section');
+    assert.equal(await lessons.count(), 4);
+    const groupLesson = lessons.nth(2);
+    const groupLessonText = await groupLesson.innerText();
+    assert.match(groupLessonText, /같은 인물 맡기.*첫 선택.*다시 고르고/s);
+    assert.match(groupLessonText, /서로 다른 인물 맡기.*네 명은 두 쌍/s);
+    const budget = await groupLesson.locator('.budget').innerText();
+    assert.match(budget, /수업 참가 5분, 인물 선택과 대화 읽기 20분, 결과와 원작 읽기 10분, 토의와 정리 5분.*총 40분/);
+    assert.doesNotMatch(await princePlan.innerText(), /[·ㆍ・‧∙]/);
+    await guide.goBack();
+    await guide.goBack();
+    await guide.getByRole('link', { name: '교사 공간', exact: true }).click();
+    await guide.getByRole('button', { name: /^수업 관리/ }).click();
+    await guide.getByRole('radio', { name: '같은 인물 맡기', exact: true }).check();
+    await guide.locator('[data-class-view=before]').click();
+    await guide.locator('[data-class-view=create]').click();
+    await guide.locator('#teacher-create').waitFor();
+    await guide.locator('#reclaim-open').click();
+    await guide.locator('#teacher-reclaim-form').waitFor();
+    checks.push({ width, guideFromManual: true, teacherSetupAndRecoveryReachable: true, guideHorizontalOverflow: overflow });
     await context.close();
   }
   assert.deepEqual(errors, []);

@@ -33,7 +33,7 @@ const sound = async () => {
 const playing = async src => {
   await page.waitForFunction(src => {
     const a = document.querySelector('#background-music');
-    return a?.getAttribute('src') === src && !a.paused && a.currentTime > .1;
+    return a?.src === new URL(src, document.baseURI).href && !a.paused && a.currentTime > .1;
   }, src);
 };
 try {
@@ -49,7 +49,7 @@ try {
       return { width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,image:img.currentSrc, imageDimensions:[img.naturalWidth,img.naturalHeight],videoPaused:document.querySelector('.story-video').paused,controls:buttons.map(e => { const r=e.getBoundingClientRect();return {text:e.textContent.trim(),x:r.x,y:r.y,width:r.width,height:r.height,reachable:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}; }) };
     });
     assert(layout.scrollWidth <= width);
-    assert(layout.image.includes(width / height <= .75 ? 'scene-portrait.png' : 'landing-bg-poster.jpg'), layout.image);
+    assert(layout.image.includes(width / height <= .75 ? 'scene-portrait.webp' : 'landing-bg-poster.webp'), layout.image);
     assert(layout.videoPaused);
     assert(layout.controls.length >= 2 && layout.controls.every(c => c.reachable));
     await shot(name);
@@ -65,18 +65,17 @@ try {
   await shot('landscape-video');
   await page.setViewportSize({ width:820,height:1180 });
   await page.waitForFunction(() => document.querySelector('.story-video').paused);
-  assert((await page.locator('.story-illustration').evaluate(i=>i.currentSrc)).includes('scene-portrait.png'));
+  assert((await page.locator('.story-illustration').evaluate(i=>i.currentSrc)).includes('scene-portrait.webp'));
   record('orientation changes use portrait still and stop wide video', true);
   await page.setViewportSize({ width:1180,height:820 });
   await page.emulateMedia({ reducedMotion:'reduce' });
   const requests=[];
   page.on('request', r=>{ if(r.url().endsWith('.mp3'))requests.push(r.url()); });
   await page.goto(origin);
-  await sound();
   assert.equal(requests.length,0);
-  await page.locator('#music-toggle').click();
+  await page.getByRole('button', { name: '설정', exact: true }).click();
   await playing(landingMusic.src);
-  record('explicit landing enable decodes Solstice; first visit requests no audio', {requests:[...requests]});
+  record('the first trusted gesture starts landing music after a silent load', {requests:[...requests]});
   await page.keyboard.press('Escape');
   await page.locator('[data-mode="solo"]').click();
   await page.waitForURL('**/#solo');
@@ -95,7 +94,7 @@ try {
   assert.equal(await page.locator('#music-toggle').innerText(),'음악 켜기');
   await page.locator('#music-toggle').click();
   await playing(commonMusic.src);
-  record('returning landing restores Solstice; group explicit enable keeps Growing Up', true);
+  record('returning landing restores its music; group explicit enable keeps Growing Up', true);
   await page.keyboard.press('Escape');
   await page.goto(origin);
   await page.locator('[data-dialog="sources-dialog"]').click();
@@ -116,7 +115,7 @@ try {
   record('video error keeps restored still and working entry control', true);
   const response=await fetch(`${origin}/${landingMusic.src}`,{headers:{Range:'bytes=0-1023'}});
   assert.equal(response.status,206); assert.equal((await response.arrayBuffer()).byteLength,1024);
-  record('Solstice bundled audio supports range delivery',{status:response.status,type:response.headers.get('content-type')});
+  record('bundled landing audio supports range delivery',{status:response.status,type:response.headers.get('content-type')});
   assert.deepEqual(proof.errors,[]);
   proof.result='pass';
 } catch(error) {

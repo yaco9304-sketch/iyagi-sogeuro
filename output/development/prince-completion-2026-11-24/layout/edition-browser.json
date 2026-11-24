@@ -1,0 +1,564 @@
+{
+  "scope": "Chrome emulation, not physical devices or observed students",
+  "legacyUpgrades": [
+    {
+      "id": "palace-draft-v4",
+      "continuedLegacy": true,
+      "archiveExact": true,
+      "newEdition": "ensemble-v5",
+      "reload": true
+    },
+    {
+      "id": "honggildong-v3",
+      "continuedLegacy": true,
+      "archiveExact": true,
+      "newEdition": "ensemble-v5",
+      "reload": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "continuedLegacy": true,
+      "archiveExact": true,
+      "newEdition": "ensemble-v5",
+      "reload": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "continuedLegacy": true,
+      "archiveExact": true,
+      "newEdition": "ensemble-v5",
+      "reload": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "continuedLegacy": true,
+      "archiveExact": true,
+      "newEdition": "ensemble-v5",
+      "reload": true
+    }
+  ],
+  "layouts": [
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "palace-draft-v4",
+      "node": "alone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "honggildong-v3",
+      "node": "mother-reply",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "happy-prince-v1",
+      "node": "capacity",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "node": "last",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 1,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "node": "truth-response",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scale": 2,
+      "fullText": true,
+      "keptReadingPage": true,
+      "actionReachable": true,
+      "horizontalOverflow": false
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

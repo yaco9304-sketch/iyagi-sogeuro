@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-22",
+  "work": "행복한 왕자",
+  "model": "Kling 4.0 (picker label; URL model=kling4_0), 프레임 mode (first frame = start frame), 5s, 1080p, SDR, 1 output",
+  "production": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/production.json",
+  "rights": "Generated on Higgsfield under the account terms accepted by the user on 2026-11-22. The worker did not read or record the terms text. No public third-party visuals were used.",
+  "decision": "앱 적용 보류",
+  "reason": "금박이 붙어 있지만 두꺼운 판처럼 보인다. 어깨를 식별하기 어렵고 뒤쪽에서 색이 어두워진다.",
+  "reference": {
+    "path": "web/dist/assets/reading/prince-pov-v2.webp",
+    "sha256": "7337b29bb545b35a1e5a2757e06c389f5e28db527a8aa019d12955f0b03a0773",
+    "size_px": "1536x1024",
+    "provenance": "OpenAI built-in image_gen.imagegen; model not returned"
+  },
+  "outputs": {
+    "start_frame": {
+      "path": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/inputs/generated-start-gold-leaf-v1.png",
+      "sha256": "b6d31eb06f3931c698d8c27f22e507abacc4fbc4c454f7a9f329e66a109d25d3",
+      "prompt_sent": "New illustration of the same gilded statue as in the reference image, in the same soft moonlit night watercolor style with fine ink outlines. Close-up view from a small bird's position right beside the statue's shoulder: the frame is filled by the gold metal cape at the shoulder and upper arm, seen up close, with a little deep-blue night sky at one edge. The cape surface is covered with thin overlapping sheets of fine gold leaf, still firmly attached, like scales; one sheet in the center has a clearly visible thin edge slightly lifted at its corner, with fine ink outlines tracing the sheet edges. All gold leaf is still on the statue; nothing is peeling off, falling or flying. No face, no head, no eyes, no sword and no hilt in the frame. No bird, no people, no glow, no sparkle, no text.",
+      "generation_file_id": "hf_20261122_052428_90eadb68-1e57-4df0-a576-4eae9c3ebf0d",
+      "model": "GPT Image 2"
+    },
+    "video": {
+      "path": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/originals/gold-leaf-request-v1.mp4",
+      "sha256": "f6183157194f07175452f620ba8d83bd1d84686300f06d82bf48ffbc8461635e",
+      "prompt_sent": "Start from this exact frame: a close view of the gold metal cape at the shoulder of the statue of the Happy Prince at night, seen from a small bird's position beside it. The statue is made entirely of gilded metal and does not move at all. Soft moonlit watercolor with fine ink outlines. The camera alone drifts very slowly and gently closer to the overlapping sheets of thin gold leaf on the cape, so that one sheet's thin edge and its fine ink outline become clearer. Moonlight shifts softly across the surface. All the gold leaf stays firmly attached for the whole shot: nothing peels off, falls, flies away or is carried. No face, no head, no eyes, no sword or hilt come into view. One continuous shot, no cuts. No bird, no people, no street, no sparkle, no text, no speech.",
+      "generation_file_id": "hf_20261122_052746_53fd433e-fa8d-4949-ae7f-b9041da64051",
+      "model": "Kling 4.0"
+    }
+  },
+  "credits": {
+    "before": 124,
+    "after_start_frame": 117,
+    "after_video": 99
+  },
+  "retake_start_frame": {
+    "path": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/inputs/generated-start-gold-retake-v1.png",
+    "sha256": "57ad3aa892f8dda3f3344914dff3b46d58adf2f3d6849bb2082776f896b52c17",
+    "references": [
+      {
+        "path": "web/dist/assets/reading/prince-pov-v2.webp",
+        "sha256": "7337b29bb545b35a1e5a2757e06c389f5e28db527a8aa019d12955f0b03a0773",
+        "note": "reused from Higgsfield uploads"
+      },
+      {
+        "path": "swallow portrait (Higgsfield upload 8c2dbb2d-cd93-452e-bb2b-b52bd3f55911.webp)",
+        "sha256": null,
+        "note": "local source file not identified in this session"
+      }
+    ],
+    "before_submit": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/evidence/02-before-submit.png",
+    "after_image": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/evidence/03-after-image.png",
+    "review": "왕관을 쓴 금빛 동상과 돌 위의 제비가 한 장면에서 보인다. 눈과 칼자루에 보석이 보이지 않는다. 새 영상의 시작 그림으로 채택했다.",
+    "model": "GPT Image 2, 16:9, 높음, 2K, 1 output (evidence/02-before-submit.png)",
+    "generation_id": "hf_20261122_053555_99299d48-452b-4117-b0bb-150b671d937d",
+    "prompt_sent": "New illustration in the same soft moonlit night watercolor style with fine ink outlines as the first reference image, showing the same gilded statue of the Happy Prince and the same small swallow as the second reference image. Wide three-quarter side view at night: the tall statue stands on its stone pedestal, seen from the side so that its crown, side of the face, neck and one shoulder are clearly visible, with the moon and deep-blue sky behind. The statue is made entirely of smooth metal covered with a thin bright gold plating, no skin color. Both eyes have already been given away: the eye sockets are flat, plain gold metal, with no blue sapphires; the sword hilt has no red ruby. The shoulder surface is smooth, continuous bright gold, with only one small, fine, thin rectangular seam line on the shoulder hinting at a thin layer of gold leaf; no plates, no scales, no overlapping sheets, no lifted fragments. In the lower part of the frame, the small blue-black swallow with an ochre throat and a forked tail sits on a stone ledge of the pedestal and looks up at the statue, which is many times larger than the bird. Everything is still and attached. No people, no glow, no sparkle, no text.",
+    "prompt_evidence": {
+      "dispatch": "ctx_80f4c0380559",
+      "source": "Orca supervised worker transcript · image editor input command",
+      "screenshot": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/evidence/02-before-submit.png",
+      "method": "이전 세션 입력 명령의 앞부분과 기존 화면 전사의 뒷부분을 연속 일치 구간에서 연결했다."
+    }
+  },
+  "retake_adoption": {
+    "decision": "왕자의 부탁 세 분기에 사용. 제비가 금박을 직접 떼는 행동은 보여주지 않는다.",
+    "limits": "어깨의 금빛 표면은 분명하고 얇은 막의 경계는 희미하다. 부탁 내용은 선택 문구에서 읽는다.",
+    "scope": [
+      "gold/request",
+      "gold/report-back",
+      "gold-request/request"
+    ],
+    "production": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/production.json",
+    "credits": {
+      "before_retake_start_frame": 99,
+      "after_retake_start_frame": 92,
+      "after_video": 73,
+      "used_this_retake": 26,
+      "note": "GPT Image 2 start frame cost 7 (balance 99 to 92, shown in evidence/03-after-image.png by the earlier session). Kling 4.0 showed 18.75; balance went 92 to 73 (19). 73 read from the account menu text after the video finished."
+    },
+    "model": "Kling 4.0 (URL model=kling4_0), 프레임 mode, start frame only, 5s, 1080p, SDR, 1 output",
+    "source": {
+      "path": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/originals/gold-leaf-request-v2.mp4",
+      "sha256": "e18a3d09d0ca40a57be7fed2e2a5b276f50fb42d285518e19f8890ace524efff",
+      "generation_id": "hf_20261122_055316_c4223a14-7603-4738-a433-47915820219a",
+      "prompt": "Start from this exact frame: a moonlit night in soft watercolor with fine ink outlines. A small swallow sits on the stone ledge of the pedestal and looks up at the tall gilded statue of the Happy Prince, which is many times larger than the bird. The statue is smooth metal covered with a thin, bright gold plating; it has no skin and stays completely still for the whole shot: the head, face, closed metal eyes, hands, sword and cape do not move. The swallow also stays still on the ledge. Only the camera moves, slowly and smoothly: it starts on this wide view of the swallow and the statue, then gently rises and pushes in toward the statue's bright gold shoulder beside the neck, on the right side of the picture. At the end, the neck, the outline of that shoulder and a little night sky are still in view, and the smooth gold shoulder fills much of the frame. The gold plating stays smooth, bright and firmly attached the whole time: nothing peels, lifts, cracks, falls, flies, fades or is carried away. The colors and moonlight stay the same; the gold does not darken or turn grey. No gems in the eyes and no gem on the sword hilt. One continuous shot, no cuts. No people, no other birds, no sparkle, no glow, no text, no speech."
+    },
+    "edit": {
+      "tool": "FFmpeg",
+      "temporal_trim": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "duration_s": 5.041667,
+      "audio_tracks": 0,
+      "fps": "24/1",
+      "faststart": true,
+      "poster": "첫 프레임 WebP",
+      "captions": "한국어 WebVTT"
+    },
+    "outputs": [
+      {
+        "path": "web/dist/assets/reactions/gold-leaf-request-v2.mp4",
+        "sha256": "f8d41447f7e55112d8c0a6d919f2c77d0004f1ba8e15e92f6e709095570dea63"
+      },
+      {
+        "path": "web/dist/assets/reactions/gold-leaf-request-v2.webp",
+        "sha256": "3879c7c20205fd14a5f6465238538c752e96836ad47398e54fc3aae30a636553"
+      },
+      {
+        "path": "web/dist/assets/reactions/gold-leaf-request-v2.vtt",
+        "sha256": "97716874786d718ee8db3e0c24b9b99dfe07c77d255cbbd44a5e83d1a5da0839"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-22",
+  "work": "행복한 왕자",
+  "events": [
+    "ruby-no-request/leave"
+  ],
+  "viewer": "왕자",
+  "model": "Kling 4.0",
+  "tool": "Higgsfield",
+  "editor": "https://higgsfield.ai/ko/ai/video",
+  "original": {
+    "path": "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-leave-empty-v1.mp4",
+    "sha256": "3060bfac76a23b6219f5fb3393364f219e2a49eeb613609af55e1d2c842c1571"
+  },
+  "review": "제비가 부리에 아무것도 물지 않고 돌턱에서 이륙해 지붕 너머로 멀어진다.",
+  "rights": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+  "generation_evidence": [
+    "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/02-leave-before-submit.png",
+    "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/03-leave-after-submit.png"
+  ],
+  "edit": {
+    "tool": "FFmpeg 9.0.1 및 cwebp 1.6.0",
+    "temporal_trim": false,
+    "duration_s": 5.041667,
+    "audio_tracks": 0,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": "24/1",
+    "aspect_ratio": "16:9",
+    "crop": false,
+    "faststart": true,
+    "poster": "편집본 첫 프레임 WebP",
+    "ffmpeg_options": "-map 0:v:0 -an -map_metadata -1 -vf scale=1280:720:flags=lanczos,setsar=1 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart",
+    "poster_quality": 84
+  },
+  "outputs": [
+    {
+      "path": "web/dist/assets/reactions/swallow-leave-empty-v1.mp4",
+      "sha256": "f95fd1fb2a106bc0bbf48afb95549efe81ded79777c6356ed9b381f77ce6e5ca"
+    },
+    {
+      "path": "web/dist/assets/reactions/swallow-leave-empty-v1.webp",
+      "sha256": "97e1afe223fb283e00d8f535e94c1e95b4de176b4b699b80d1f78cee69c812e2"
+    },
+    {
+      "path": "web/dist/assets/reactions/swallow-leave-empty-v1.vtt",
+      "sha256": "ef1a4597f15467cd61ba171dc3e183c1b289cbdb06c701f30d5e615f13782eaf"
+    }
+  ],
+  "reference": {
+    "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+    "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+  },
+  "production": "output/assets/higgsfield-prince-unasked-2026-11-22/production.json",
+  "prompt_sent": "Start from this exact frame and keep the camera completely fixed for the whole shot: the frame, the stone ledge, the stone column at the left, the moon and the night city of blue slate rooftops do not move. Soft night watercolor with fine ink outlines; the colors and moonlight stay the same. The small blue-black swallow with an ochre throat and a forked tail stands on the stone ledge with an empty beak. It briefly turns its head back toward the viewer for a moment, then turns away, spreads its wings, lifts off from the stone ledge and flies out over the night rooftops, getting smaller and smaller until it is a tiny dark shape far away above the roofs. Its beak stays empty the whole time; it carries nothing, delivers nothing and does not come back. The empty stone ledge remains at the end. One continuous shot, no cuts. No people, no other birds, no gems, no sword, no statue face, no glow, no sparkle, no text, no speech.",
+  "generation_file_id": "hf_20261122_093245_e6d2fb11-832d-4d3d-98a4-efab33ac2819",
+  "review_limits": [
+    "이륙 구간 약 1.7~2.2초에서 날개 움직임이 흐릿함"
+  ],
+  "browser_evidence": "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/leave-browser-results.json"
+}

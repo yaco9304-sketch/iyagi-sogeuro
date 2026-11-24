@@ -47,7 +47,7 @@ export function Synopsis({ book, close }: { book: Book; close(): void }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {book.route.sourceLabel} 보기 · 새 탭
+                새 탭에서 {book.route.sourceLabel} 보기
               </a>
               <p>
                 인터넷 연결이 필요해요. 자료를 열었다고 독서를 마친 것으로

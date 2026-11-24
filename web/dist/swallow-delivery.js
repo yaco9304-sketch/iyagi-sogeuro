@@ -31,7 +31,7 @@ export function createSwallowDelivery(previous) {
   };
   work.nodes.garret = {
     title: '보석은 아직 내게 있다.', location: '작가의 다락방',
-    image: { src: 'assets/scenes/prince-writer-observation-v1.png', width: 1672, height: 941,
+    image: { src: 'assets/scenes/prince-writer-observation-v1.webp', width: 1672, height: 941,
       alt: '작가의 다락방으로 다가가며 바라본 밤의 지붕과 책상에 고개를 묻은 작가' },
     observation: '왕자에게는 눈 하나가 남아 있다. 나는 사파이어를 물고 있다. 작가는 아직 고개를 들지 않았다.',
     question: '사파이어를 어떻게 할까?',

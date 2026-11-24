@@ -1,2 +1,2 @@
-import {mountCredits} from './react/auxiliary-workspace.js';
+import {mountCredits} from './react/credits-panel.js';
 mountCredits(document.querySelector('#all-sources'));

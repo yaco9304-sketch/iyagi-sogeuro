@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-statue",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-mother",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-swallow",
+      "localFile": true,
+      "connectedExperience": true,
+      "actualAction": true,
+      "imageLoaded": true,
+      "reload": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "role": "prince-mayor",
+      "localFile": true,
+      "originalPerspectiveReading": true
+    },
+    {
+      "embeddedReader": true
+    },
+    {
+      "route": "#group",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "#class",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "ensemble.html?class=123456",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "ensemble.html?teacher=1",
+      "serverNeededGuard": true
+    },
+    {
+      "route": "teacher.html",
+      "serverNeededGuard": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

@@ -83,13 +83,13 @@ export const mediaCredits = {
         "parent-child-pov-v1.webp",
         "prince-depart-v1.webp",
         "prince-listen-v1.webp",
-        "prince-matchgirl-observation-v5.png",
-        "prince-ruby-away-v5.png",
-        "prince-ruby-before-v5.png",
-        "prince-ruby-returned-v5.png",
+        "prince-matchgirl-observation-v5.webp",
+        "prince-ruby-away-v5.webp",
+        "prince-ruby-before-v5.webp",
+        "prince-ruby-returned-v5.webp",
         "prince-swallow-pov-v1.webp",
-        "prince-window-observation-v3.png",
-        "prince-writer-observation-v1.png",
+        "prince-window-observation-v3.webp",
+        "prince-writer-observation-v1.webp",
         "seamstress-arrival-pov-v6.webp",
         "seamstress-departed-pov-v3.webp",
         "seamstress-table-pov-v6.webp",
@@ -175,6 +175,23 @@ export const mediaCredits = {
         "foyer-v1.webp",
         "king-v1.webp",
         "turtle-v1.webp"
+      ]
+    },
+    {
+      "label": "체험 반응 영상",
+      "tool": "Higgsfield · FFmpeg 편집",
+      "model": "Kling 4.0",
+      "files": [
+        "first-sapphire-request-v1.mp4",
+        "gold-leaf-request-v2.mp4",
+        "last-sapphire-request-v1.mp4",
+        "prince-ruby-request-v1.mp4",
+        "ruby-departure-v1.mp4",
+        "sapphire-roof-v2.mp4",
+        "swallow-accept-ruby-v2.mp4",
+        "swallow-leave-empty-v1.mp4",
+        "swallow-refuse-ruby-v2.mp4",
+        "swallow-rest-ledge-v1.mp4"
       ]
     },
     {

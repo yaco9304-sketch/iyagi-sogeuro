@@ -189,21 +189,21 @@ export const ensembleArtCatalog = {
     "small": "assets/ensemble/base-gildong-mother-640.webp"
   },
   "ruby-before": {
-    "src": "assets/scenes/prince-ruby-before-v5.png",
+    "src": "assets/scenes/prince-ruby-before-v5.webp",
     "width": 1672,
     "height": 941,
     "alt": "왕자의 칼자루에 루비가 있고 제비가 곁에 있다.",
     "small": "assets/ensemble/base-ruby-before-640.webp"
   },
   "ruby-away": {
-    "src": "assets/scenes/prince-ruby-away-v5.png",
+    "src": "assets/scenes/prince-ruby-away-v5.webp",
     "width": 1672,
     "height": 941,
     "alt": "왕자의 칼자루에 루비가 없고 제비도 곁을 떠나 있다.",
     "small": "assets/ensemble/base-ruby-away-640.webp"
   },
   "ruby-returned": {
-    "src": "assets/scenes/prince-ruby-returned-v5.png",
+    "src": "assets/scenes/prince-ruby-returned-v5.webp",
     "width": 1672,
     "height": 941,
     "alt": "루비가 없는 칼자루 곁으로 제비가 돌아왔다.",

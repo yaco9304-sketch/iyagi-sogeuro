@@ -3,7 +3,6 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
-import {openSoloBook,selectSoloRole} from './book-selection-journey.mjs';
 const out=process.env.IYAGI_QA_OUTPUT;assert(out);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
@@ -29,7 +28,7 @@ async function finishReading(){
 try{
   for(const [width,height] of [[1024,768],[1366,768],[390,844]])for(const ending of ['delivered','holding','waiting-eye']){
     const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});page=await context.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>results.errors.push(e.message));
-    await page.goto(`http://127.0.0.1:${server.address().port}/#solo`);await openSoloBook(page,'happy-prince-v1');await selectSoloRole(page,'prince-swallow');await page.locator('[data-action=start-solo]').click();
+    await page.goto(`http://127.0.0.1:${server.address().port}/#character-experience:happy-prince-v1/prince-swallow`);
     for(let i=0;i<8&&!await page.locator('.first-reading-stage').count();i++){
       if(await clickVisible('[data-conversation=next]'))continue;
       if(await clickVisible('[data-character=begin]'))continue;
@@ -42,7 +41,9 @@ try{
     if(ending==='waiting-eye')await choose('sw-wait-eye',true);
     else{
       await choose('sw-carry-eye',true);await readToChoices();
-      assert(await page.locator('.conversation-art img[src$="prince-writer-observation-v1.png"]').isVisible());
+      const writerArt = page.locator('.conversation-art img[src$="prince-writer-observation-v1.webp"]');
+      await writerArt.waitFor();
+      assert(await writerArt.evaluate(async image => { await image.decode(); return image.naturalWidth === 1672; }));
       // Resume after taking the eye, before deciding whether to place it.
       await page.reload();await page.locator('[data-record-action=resume]').waitFor();await page.locator('[data-record-action=resume]').click();await readToChoices();
       const active=await page.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-experience-records-v1')).records.find(r=>r.status==='active'));

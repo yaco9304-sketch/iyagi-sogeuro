@@ -1,0 +1,209 @@
+{
+  "recorded_date": "2026-11-23",
+  "description": "행복한 왕자 삽화 여섯 장의 원해상도 WebP 파생본.",
+  "rights": "원본의 권리와 기존 이력 승계. 추가 생성·다운로드·공개 권리 확인 없음.",
+  "existing_generation_evidence": [
+    "output/assets/prince-first-request-2026-11-14/generation.json"
+  ],
+  "encoder": {
+    "tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "command": "cwebp -q 93 -m 6 -sharp_yuv -metadata all INPUT.png -o OUTPUT.webp",
+    "changes": "같은 픽셀 크기의 WebP 인코딩. 자르기·재배치·리사이즈 없음.",
+    "new_ai_generation": false
+  },
+  "measurement": {
+    "tool": "FFmpeg 9.0.1",
+    "command": "ffmpeg -i INPUT.png -i OUTPUT.webp -an -lavfi '[0:v]format=yuv444p[ref];[1:v]format=yuv444p[test];[ref][test]ssim' -f null -",
+    "basis": "전체 디코딩 프레임의 Y/U/V 구조 유사도. 1은 동일."
+  },
+  "active_use": [
+    "web/dist/ensemble-art-catalog.js",
+    "web/experiments/prince-preview-content.js",
+    "web/dist/swallow-delivery.js"
+  ],
+  "compatibility": "원본 PNG와 기존 정적 URL 보존. 현재 앱은 같은 장면 ID와 확대 영역으로 WebP를 읽는다.",
+  "assets": [
+    {
+      "source": {
+        "path": "web/dist/assets/scenes/prince-ruby-away-v5.png",
+        "sha256": "08069ea63d2379c46b153365b8177263e3b902d48a5185fcc8c62cd5ceb5c474",
+        "bytes": 2962598,
+        "width": 1672,
+        "height": 941
+      },
+      "derived": {
+        "path": "web/dist/assets/scenes/prince-ruby-away-v5.webp",
+        "sha256": "72c5931c06e1acb1f5f7edac968cacda5817d2b29aa33e948dd67f3f6a15ec2b",
+        "bytes": 512622,
+        "width": 1672,
+        "height": 941
+      },
+      "ssim": {
+        "Y": 0.99219,
+        "U": 0.967255,
+        "V": 0.97007,
+        "All": 0.976505
+      },
+      "retained_generation_original": {
+        "path": "output/assets/prince-first-request-2026-11-14/gpt/ruby-away-v5.png",
+        "sha256": "08069ea63d2379c46b153365b8177263e3b902d48a5185fcc8c62cd5ceb5c474",
+        "bytes": 2962598,
+        "width": 1672,
+        "height": 941
+      },
+      "visual_check": "전체 그림과 앱의 동일한 확대 영역을 원본과 나란히 직접 열람. 제비가 떠난 빈 받침대와 루비 없는 금 장식, 칼자루 선 확인."
+    },
+    {
+      "source": {
+        "path": "web/dist/assets/scenes/prince-ruby-before-v5.png",
+        "sha256": "6ff34c74b48dc44422133110a9ce606fd59fbf15fc0320b4f7129f01a4122f0e",
+        "bytes": 3121487,
+        "width": 1672,
+        "height": 941
+      },
+      "derived": {
+        "path": "web/dist/assets/scenes/prince-ruby-before-v5.webp",
+        "sha256": "fd35a15bab38e86c45dcbe1ee50bfa3fb7090e3259267cd5fd9d9d0e0639eec2",
+        "bytes": 578508,
+        "width": 1672,
+        "height": 941
+      },
+      "ssim": {
+        "Y": 0.993231,
+        "U": 0.966045,
+        "V": 0.970427,
+        "All": 0.976568
+      },
+      "retained_generation_original": {
+        "path": "output/assets/prince-first-request-2026-11-14/gpt/ruby-before-v5.png",
+        "sha256": "6ff34c74b48dc44422133110a9ce606fd59fbf15fc0320b4f7129f01a4122f0e",
+        "bytes": 3121487,
+        "width": 1672,
+        "height": 941
+      },
+      "visual_check": "전체 그림과 앱의 동일한 확대 영역을 원본과 나란히 직접 열람. 붉은 루비 각면, 칼자루의 장식선과 제비 확인."
+    },
+    {
+      "source": {
+        "path": "web/dist/assets/scenes/prince-ruby-returned-v5.png",
+        "sha256": "3051b457a25d677bd3db3c8e6fbc22d527223e7ee06e3cc3db4cfbd11fa084f1",
+        "bytes": 3036488,
+        "width": 1672,
+        "height": 941
+      },
+      "derived": {
+        "path": "web/dist/assets/scenes/prince-ruby-returned-v5.webp",
+        "sha256": "dc4584196fc742d8742f69a1b946e8af195ac9e5d6c3621cef5fb8271a157a08",
+        "bytes": 525220,
+        "width": 1672,
+        "height": 941
+      },
+      "ssim": {
+        "Y": 0.992784,
+        "U": 0.968386,
+        "V": 0.970628,
+        "All": 0.977266
+      },
+      "retained_generation_original": {
+        "path": "output/assets/prince-first-request-2026-11-14/gpt/ruby-returned-v5.png",
+        "sha256": "3051b457a25d677bd3db3c8e6fbc22d527223e7ee06e3cc3db4cfbd11fa084f1",
+        "bytes": 3036488,
+        "width": 1672,
+        "height": 941
+      },
+      "visual_check": "전체 그림과 앱의 동일한 확대 영역을 원본과 나란히 직접 열람. 제비가 돌아온 모습과 빈 부리, 루비가 없는 금 장식 확인."
+    },
+    {
+      "source": {
+        "path": "web/dist/assets/scenes/prince-matchgirl-observation-v5.png",
+        "sha256": "2b2c93d067203076f2a4e748c65eea1846a56686b1f51b2020481a865c8589ac",
+        "bytes": 2950821,
+        "width": 1672,
+        "height": 941
+      },
+      "derived": {
+        "path": "web/dist/assets/scenes/prince-matchgirl-observation-v5.webp",
+        "sha256": "ec9cb449ff41018175d3cafbc768da7f018a9614795d087e60931ffe0d8c956d",
+        "bytes": 534746,
+        "width": 1672,
+        "height": 941
+      },
+      "ssim": {
+        "Y": 0.992946,
+        "U": 0.969494,
+        "V": 0.973186,
+        "All": 0.978542
+      },
+      "retained_generation_original": {
+        "path": "output/assets/prince-first-request-2026-11-14/gpt/matchgirl-observation-v5.png",
+        "sha256": "2b2c93d067203076f2a4e748c65eea1846a56686b1f51b2020481a865c8589ac",
+        "bytes": 2950821,
+        "width": 1672,
+        "height": 941
+      },
+      "visual_check": "전체 그림과 앱의 동일한 확대 영역을 원본과 나란히 직접 열람. 아이의 손과 맨발, 젖은 길 위 성냥 확인."
+    },
+    {
+      "source": {
+        "path": "web/dist/assets/scenes/prince-window-observation-v3.png",
+        "sha256": "7941c94bb305ef9ce6dc5d05c1cc1a8ad368dc3191a01c3c142df85aae191560",
+        "bytes": 3271995,
+        "width": 1672,
+        "height": 941
+      },
+      "derived": {
+        "path": "web/dist/assets/scenes/prince-window-observation-v3.webp",
+        "sha256": "495b34c7787f0416d631797ca008d816614d18026168605830f3b03b20274d60",
+        "bytes": 576124,
+        "width": 1672,
+        "height": 941
+      },
+      "ssim": {
+        "Y": 0.992213,
+        "U": 0.979805,
+        "V": 0.983701,
+        "All": 0.98524
+      },
+      "retained_generation_original": {
+        "path": "output/assets/prince-first-request-2026-11-14/gpt/window-v3.png",
+        "sha256": "7941c94bb305ef9ce6dc5d05c1cc1a8ad368dc3191a01c3c142df85aae191560",
+        "bytes": 3271995,
+        "width": 1672,
+        "height": 941
+      },
+      "visual_check": "전체 그림과 앱의 동일한 확대 영역을 원본과 나란히 직접 열람. 창문 속 어머니의 바느질 손과 누운 아이 확인."
+    },
+    {
+      "source": {
+        "path": "web/dist/assets/scenes/prince-writer-observation-v1.png",
+        "sha256": "4bf9201ab563bb9f5334711e8a9a7b430e4ae10b0ee63b11be78bb21ef9036d4",
+        "bytes": 2877446,
+        "width": 1672,
+        "height": 941
+      },
+      "derived": {
+        "path": "web/dist/assets/scenes/prince-writer-observation-v1.webp",
+        "sha256": "77d63c3e8122020477e16ca907688bb28ca982b1c1c4e3e2138e6f86ece32332",
+        "bytes": 469278,
+        "width": 1672,
+        "height": 941
+      },
+      "ssim": {
+        "Y": 0.986132,
+        "U": 0.980608,
+        "V": 0.984873,
+        "All": 0.983871
+      },
+      "retained_generation_original": {
+        "path": "output/assets/prince-first-request-2026-11-14/gpt/writer-observation-v1.png",
+        "sha256": "4bf9201ab563bb9f5334711e8a9a7b430e4ae10b0ee63b11be78bb21ef9036d4",
+        "bytes": 2877446,
+        "width": 1672,
+        "height": 941
+      },
+      "visual_check": "전체 그림과 앱의 동일한 확대 영역을 원본과 나란히 직접 열람. 청년의 접은 손과 종이의 펜, 창틀, 시든 꽃 확인."
+    }
+  ],
+  "total_source_bytes": 18220835,
+  "total_derived_bytes": 3196498
+}

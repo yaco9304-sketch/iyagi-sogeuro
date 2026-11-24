@@ -1,0 +1,368 @@
+[
+  {
+    "name": "chromium",
+    "width": 1024,
+    "height": 578,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 1180,
+    "height": 820,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 820,
+    "height": 1180,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 1366,
+    "height": 620,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "width": 392,
+    "height": 852,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "chromium",
+    "unaskedEnding": "leave",
+    "soloPlayback": true,
+    "pairedPlayback": true,
+    "actorFilmExcluded": true,
+    "noReplayAfterReflectionOrReload": true
+  },
+  {
+    "name": "chromium",
+    "unaskedEnding": "rest",
+    "soloPlayback": true,
+    "pairedPlayback": true,
+    "actorFilmExcluded": true,
+    "noReplayAfterReflectionOrReload": true
+  },
+  {
+    "name": "chromium",
+    "rubyRequest": {
+      "requestNode": "ruby-request",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "accept"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": false,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "deliver",
+      "actorFilmExcluded": true
+    },
+    "gold": {
+      "requestNode": "gold",
+      "action": "request",
+      "response": "give",
+      "actorFilmExcluded": true
+    },
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-answer",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "chromium",
+    "rubyRequest": {
+      "requestNode": "ruby-again",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "decline"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": true,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "deliver",
+      "actorFilmExcluded": true
+    },
+    "gold": {
+      "requestNode": "gold",
+      "action": "report-back",
+      "response": "rest",
+      "actorFilmExcluded": true
+    },
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-final",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "chromium",
+    "rubyRequest": {
+      "requestNode": "ruby-request",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "accept"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": false,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "deliver",
+      "actorFilmExcluded": true
+    },
+    "gold": {
+      "requestNode": "gold-request",
+      "action": "request",
+      "response": "rest",
+      "actorFilmExcluded": true
+    },
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-answer",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "chromium",
+    "rubyRequest": {
+      "requestNode": "ruby-again",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "decline"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": true,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "decline",
+      "actorFilmExcluded": true
+    },
+    "gold": null,
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-final",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "chromium",
+    "pendingUntilDialogCloses": true,
+    "endedStatePreserved": true,
+    "errorStatePreserved": true,
+    "actorAndOtherPairExcluded": true,
+    "noDuplicateCommit": true,
+    "noReplayOnReload": true,
+    "soloSapphireFlight": true
+  },
+  {
+    "name": "webkit",
+    "width": 1024,
+    "height": 578,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 1180,
+    "height": 820,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 820,
+    "height": 1180,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 1366,
+    "height": 620,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "width": 392,
+    "height": 852,
+    "actualPairPlayback": true
+  },
+  {
+    "name": "webkit",
+    "unaskedEnding": "leave",
+    "soloPlayback": true,
+    "pairedPlayback": true,
+    "actorFilmExcluded": true,
+    "noReplayAfterReflectionOrReload": true
+  },
+  {
+    "name": "webkit",
+    "unaskedEnding": "rest",
+    "soloPlayback": true,
+    "pairedPlayback": true,
+    "actorFilmExcluded": true,
+    "noReplayAfterReflectionOrReload": true
+  },
+  {
+    "name": "webkit",
+    "rubyRequest": {
+      "requestNode": "ruby-request",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "accept"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": false,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "deliver",
+      "actorFilmExcluded": true
+    },
+    "gold": {
+      "requestNode": "gold",
+      "action": "request",
+      "response": "give",
+      "actorFilmExcluded": true
+    },
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-answer",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "webkit",
+    "rubyRequest": {
+      "requestNode": "ruby-again",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "decline"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": true,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "deliver",
+      "actorFilmExcluded": true
+    },
+    "gold": {
+      "requestNode": "gold",
+      "action": "report-back",
+      "response": "rest",
+      "actorFilmExcluded": true
+    },
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-final",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "webkit",
+    "rubyRequest": {
+      "requestNode": "ruby-request",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "accept"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": false,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "deliver",
+      "actorFilmExcluded": true
+    },
+    "gold": {
+      "requestNode": "gold-request",
+      "action": "request",
+      "response": "rest",
+      "actorFilmExcluded": true
+    },
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-answer",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "webkit",
+    "rubyRequest": {
+      "requestNode": "ruby-again",
+      "frame": {
+        "width": 1080,
+        "height": 720,
+        "playerWidth": 1080,
+        "playerHeight": 720,
+        "objectFit": "contain"
+      },
+      "firstResponse": "decline"
+    },
+    "firstSapphire": {
+      "initialPlayback": true,
+      "renewedPlayback": true,
+      "actorFilmExcluded": true
+    },
+    "lastSapphire": {
+      "playback": true,
+      "response": "decline",
+      "actorFilmExcluded": true
+    },
+    "gold": null,
+    "rubyDeparturePlayback": true,
+    "sapphireDelivery": "eye-final",
+    "privateWriterLookHidden": true
+  },
+  {
+    "name": "webkit",
+    "pendingUntilDialogCloses": true,
+    "endedStatePreserved": true,
+    "errorStatePreserved": true,
+    "actorAndOtherPairExcluded": true,
+    "noDuplicateCommit": true,
+    "noReplayOnReload": true,
+    "soloSapphireFlight": true
+  }
+]

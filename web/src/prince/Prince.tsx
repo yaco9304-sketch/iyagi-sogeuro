@@ -852,7 +852,7 @@ function ReadingStage(props: Props) {
           target="_blank"
           rel="noopener"
         >
-          영어 원작 전체 보기 · 새 탭
+          새 탭에서 영어 원작 전체 보기
         </a>
       </details>
     </>
@@ -1041,7 +1041,7 @@ function ReadingRoute() {
         <summary>앱이 참고한 원문 자료</summary>
         <p>{r.sourceNote}</p>
         <a href={r.url} target="_blank" rel="noopener noreferrer">
-          {r.sourceLabel} 보기 · 새 탭
+          새 탭에서 {r.sourceLabel} 보기
         </a>
         <p>
           인터넷 연결이 필요해요. 자료를 열었다고 독서를 마친 것으로 기록하지

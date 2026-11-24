@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-22",
+  "work": "행복한 왕자",
+  "events": [
+    "ruby-no-request/rest"
+  ],
+  "viewer": "왕자",
+  "model": "Kling 4.0",
+  "tool": "Higgsfield",
+  "editor": "https://higgsfield.ai/ko/ai/video",
+  "original": {
+    "path": "output/assets/higgsfield-prince-unasked-2026-11-22/originals/swallow-rest-ledge-v1.mp4",
+    "sha256": "cd88887d67db66f0a29b22e88c0a918e87b73fe55b1fa98ced2446c8ffd56888"
+  },
+  "review": "제비가 돌턱에서 날개를 접고 몸을 낮춰 같은 자리에 쉬며 눈을 뜨고 있다.",
+  "review_limits": [
+    "약 0.8~1.3초 자세를 고치며 날개가 살짝 들리고 끝 자세에서는 가슴 깃이 발을 가린다."
+  ],
+  "rights": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+  "prompt_sent": "Start from this exact frame and keep the camera completely fixed for the whole shot: the frame, the stone ledge, the stone column at the left, the moon and the night city of blue slate rooftops do not move. Soft night watercolor with fine ink outlines; the colors and moonlight stay the same. The small blue-black swallow with an ochre throat and a forked tail stays on the same spot of the stone ledge with an empty beak, facing the same direction, and its feet keep gripping the stone. It slowly settles down to rest: it tucks its wings close against its body, bends its legs so that its white belly and chest sink low onto the stone, and fluffs its feathers slightly. Its body, folded wings, feet and the ledge stay clearly visible. It stays awake with its eyes open, resting quietly in place for the rest of the shot. It does not fly, open its wings, leave, turn its head to face the viewer, nod or bow. It does not fall asleep and the sky does not change. One continuous shot, no cuts. No people, no other birds, no gems, no sword, no statue face, no glow, no sparkle, no text, no speech.",
+  "generation_file_id": "hf_20261122_093949_a0d73493-d428-46ca-8fc9-6fd3730d498e",
+  "reference": {
+    "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+    "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+  },
+  "production": "output/assets/higgsfield-prince-unasked-2026-11-22/production.json",
+  "generation_evidence": [
+    "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/04-rest-before-submit-credits.png",
+    "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/05-rest-after-submit.png"
+  ],
+  "edit": {
+    "tool": "FFmpeg 9.0.1 및 cwebp 1.6.0",
+    "temporal_trim": false,
+    "duration_s": 5.041667,
+    "audio_tracks": 0,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": "24/1",
+    "aspect_ratio": "16:9",
+    "crop": false,
+    "faststart": true,
+    "poster": "편집본 첫 프레임 WebP",
+    "ffmpeg_options": "-map 0:v:0 -an -map_metadata -1 -vf scale=1280:720:flags=lanczos,setsar=1 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart",
+    "poster_quality": 84
+  },
+  "outputs": [
+    {
+      "path": "web/dist/assets/reactions/swallow-rest-ledge-v1.mp4",
+      "sha256": "2666f869e1930cd0177173c7c45638a1bc083511e85421b7bd1fb026ef5fedda"
+    },
+    {
+      "path": "web/dist/assets/reactions/swallow-rest-ledge-v1.webp",
+      "sha256": "2ec717e968d4015abf8058037433d4e9697b64dbc5e22e755f8c4832d1106f83"
+    },
+    {
+      "path": "web/dist/assets/reactions/swallow-rest-ledge-v1.vtt",
+      "sha256": "c236d1d99044b21551e1769bdebfc2321d83c4f2f9e169751a998d407c6a593e"
+    }
+  ],
+  "browser_evidence": "output/assets/higgsfield-prince-unasked-2026-11-22/evidence/rest-browser-results.json"
+}

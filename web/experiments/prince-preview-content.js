@@ -29,27 +29,27 @@ export function observationArt(state, beatIndex, view) {
   if (state.night === 1 && state.ruby === 1 && (
     (state.phase === 'n1_context' && view?.scene === 'swallow') || ['n1_reply', 'acceptance', 'delivery_pending'].includes(state.phase)
   )) return {
-    file: 'prince-ruby-before-v5.png',
+    file: 'prince-ruby-before-v5.webp',
     detailLabel: '같은 그림에서 내 칼자루에 남아 있는 루비를 확대한 모습이에요.',
     alt: '왕자의 눈으로 내려다본 금빛 몸과 칼자루의 붉은 루비. 발 앞 받침대에 작은 제비가 앉아 있다.',
     detail: [0.34, 0.24, 0.40, 0.40],
   };
   if (state.phase === 'n1_context' && view?.scene === 'window') return {
-    file: 'prince-window-observation-v3.png',
+    file: 'prince-window-observation-v3.webp',
     detailLabel: '같은 그림에서 어머니와 아이가 있는 창문을 확대한 모습이에요.',
     alt: '높은 곳에서 지붕들 너머로 바라본 창문. 어머니가 바느질하고 아이는 침대에 누워 있다.',
     detail: [0.46, 0.28, 0.21, 0.29],
   };
   const writerAlreadyHelped = state.deliveries.some(delivery => delivery.recipient === 'writer');
   if (!writerAlreadyHelped && beatIndex === 1 && (state.phase === 'n2_context' || (state.phase === 'n3_context' && state.eyes === 2))) return {
-    file: 'prince-writer-observation-v1.png',
+    file: 'prince-writer-observation-v1.webp',
     detailLabel: '같은 그림에서 청년이 있는 다락방을 확대한 모습이에요.',
     alt: '지붕들 너머 다락방. 청년은 책상에 엎드려 있고 펜을 놓았다. 꽃은 시들었고 난로에는 불이 없다.',
     detail: [0.28, 0.43, 0.20, 0.27],
   };
   const matchgirlAlreadyHelped = state.deliveries.some(delivery => delivery.recipient === 'matchgirl');
   if (!matchgirlAlreadyHelped && state.phase === 'n3_context' && beatIndex === (state.eyes === 1 ? 1 : 2)) return {
-    file: 'prince-matchgirl-observation-v5.png',
+    file: 'prince-matchgirl-observation-v5.webp',
     detailLabel: '같은 그림에서 맨발인 아이와 물가에 떨어진 성냥을 확대한 모습이에요.',
     alt: '높은 곳에서 내려다본 젖은 거리. 맨발인 아이가 얼굴에 손을 대고 서 있고, 발치 물가에 성냥이 떨어져 있다.',
     detail: [0.47, 0.27, 0.50, 0.58],
@@ -57,7 +57,7 @@ export function observationArt(state, beatIndex, view) {
   if (state.ruby === 0 && view && (state.night > 1 || state.phase === 'return_response')) {
     const away = view.scene === 'away';
     return {
-      file: away ? 'prince-ruby-away-v5.png' : 'prince-ruby-returned-v5.png',
+      file: away ? 'prince-ruby-away-v5.webp' : 'prince-ruby-returned-v5.webp',
       detailLabel: '같은 그림에서 루비를 보낸 뒤의 빈 칼자루 장식을 확대한 모습이에요.',
       alt: away
         ? '왕자의 눈으로 내려다본 빈 받침대와 칼자루. 제비는 떠났고 둥근 금 장식 안의 루비는 없다.'

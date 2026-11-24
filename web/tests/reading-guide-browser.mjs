@@ -14,8 +14,11 @@ try{
   const context=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>result.errors.push(e.message));
   await page.goto(origin+'/classroom.html');await page.locator(`[name=episode][value="${id}"]`).check();await page.locator(`[name=role][value="${rolePaths[id].main}"]`).check();await page.fill('#teacher-groups','1');await page.locator('#teacher-create button[type=submit]').click();await page.locator('.join-code').waitFor();
   const code=await page.locator('.join-code').innerText(),before=JSON.stringify(store.classrooms[code.trim()]);
-  await page.locator('#four-lesson-guide > summary').click();const link=page.locator('#four-lesson-guide a');assert.equal(await link.getAttribute('href'),'reading-guide.html#'+id);
-  const opened=context.waitForEvent('page');await link.focus();await page.keyboard.press('Enter');const guide=await opened;await guide.waitForLoadState();assert(guide.url().endsWith('#'+id));assert.equal(await guide.locator(`#${id} > section`).count(),4);
+  const help=page.locator('.teacher-nav a[href="teacher-guide.html"]');
+  const opened=context.waitForEvent('page');await help.focus();await page.keyboard.press('Enter');const guide=await opened;await guide.waitForLoadState();
+  await guide.locator('a[href="reading-guide.html"]').click();
+  await guide.locator(`nav[aria-label="작품별 운영안"] a[href="#${id}"]`).click();
+  assert(guide.url().endsWith('#'+id));assert.equal(await guide.locator(`#${id} > section`).count(),4);
   for(const [width,height] of [[1024,768],[1366,768],[390,844]]){await guide.setViewportSize({width,height});await guide.locator('#'+id).scrollIntoViewIfNeeded();assert(await guide.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));if(width===1024)await guide.screenshot({path:fileURLToPath(new URL(id+'.png',out))});}
   assert(lessonBudgets.every(parts=>parts.reduce((total,[,minutes])=>total+minutes,0)===40));
   await guide.close();assert.equal(await page.locator('.join-code').innerText(),code);assert.equal(JSON.stringify(store.classrooms[code.trim()]),before);

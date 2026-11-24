@@ -1,4 +1,4 @@
-import { openDecision } from './ensemble-student-journey.mjs';
+import { answerEndingLens, openDecision } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium, webkit } from 'playwright-core';
@@ -22,10 +22,10 @@ const video = '.reaction-film video';
 const continueButton = '장면 계속 읽기';
 const failedText = '영상을 불러오지 못했어요. 글로 이어서 읽을 수 있어요.';
 
-function startClass() {
+function startClass(activityVersion = 'ensemble-v3') {
   const teacher = createClassroom(store, {
     episode: 'happy-prince-v1', role: 'prince-statue', groups: 1,
-    activityVersion: 'ensemble-v3', writingVersion: 'ensemble-writing-v1', reflectionForm: 'evidence-v1',
+    activityVersion, writingVersion: 'ensemble-writing-v1', reflectionForm: 'evidence-v1',
     requestId: crypto.randomUUID(),
   });
   const students = Array.from({ length: 4 }, (_, i) => joinClassroom(store, teacher.snapshot.code, {
@@ -73,10 +73,22 @@ async function openStudent(browser, student, reducedMotion) {
 
 async function choose(page, action) {
   await openDecision(page);
+  const revision = await page.evaluate(async () => {
+    const { roomClient } = await import('./room-client.js');
+    return roomClient.snapshot.current.revision;
+  });
   await page.locator(`#act [name=action][value="${action}"]`).check();
   await page.locator('#act button[type=submit]').click();
   const lens = page.locator('#act [data-lens=character]');
   if (await lens.count()) await lens.click();
+  await waitForRevision(page, revision + 1);
+}
+
+async function waitForRevision(page, revision) {
+  await page.waitForFunction(async expected => {
+    const { roomClient } = await import('./room-client.js');
+    return roomClient.snapshot?.current?.revision === expected;
+  }, revision);
 }
 
 async function dismissNestedDialog(page) {
@@ -99,7 +111,7 @@ async function assertFits(page) {
     frame.right <= frame.width + 1 && frame.scroll <= frame.client + 1, JSON.stringify(frame));
 }
 
-async function soloDeliveryStaysText(browser) {
+async function soloDeliveryShowsFlight(browser) {
   const page = await browser.newPage();
   let world = createEnsembleWorld('happy-prince-v1', ['me', 'partner'], 'ensemble-v3');
   while (world.node !== 'eye-answer') {
@@ -110,15 +122,268 @@ async function soloDeliveryStaysText(browser) {
   const key = 'iyagi-ensemble-solo-v1:happy-prince-v1:seat0';
   await page.goto(origin);
   await page.evaluate(({ key, record }) => localStorage.setItem(key, JSON.stringify(record)), {
-    key, record: { id: 'held-sapphire', world, entryReading },
+    key, record: { id: 'sapphire-check', world, entryReading },
   });
   await page.goto(origin + '/ensemble.html?solo=happy-prince-v1&seat=0');
   await page.getByRole('button', { name: '제비의 반응 보기', exact: true }).click();
   const after = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).world, key);
   assert.equal(after.revision, world.revision + 1);
   assert.equal(after.node, 'writer-look');
-  assert.equal(await page.locator(openFilm).count(), 0);
+  await page.locator(openFilm).waitFor();
+  assert.match(await page.locator(video).getAttribute('src'), /\/sapphire-roof-v2\.mp4$/);
   await page.context().close();
+}
+
+async function playPartnerFilm(page, clip, duration) {
+  const player = page.locator(video);
+  await page.locator(openFilm).waitFor();
+  assert.equal(await player.getAttribute('src'), `assets/reactions/${clip}.mp4`);
+  assert.equal(await player.locator('track').getAttribute('src'), `assets/reactions/${clip}.vtt`);
+  assert(await player.evaluate(element => element.paused));
+  await player.evaluate(element => element.play());
+  await page.waitForFunction(selector => document.querySelector(selector).currentTime > .1, video);
+  assert(Math.abs(await player.evaluate(element => element.duration) - duration) < .001);
+  await assertFits(page);
+}
+
+async function seeFirstSapphireRequest(prince, p, s) {
+  await playPartnerFilm(s, 'first-sapphire-request-v1', 5.041667);
+  const dialog = s.locator(openFilm);
+  assert(await dialog.getByText('왕자의 두 눈에 박힌 푸른 보석이 가까이 보인다.', { exact: true }).isVisible());
+  assert(await dialog.getByText(current(prince).events.at(-1).label, { exact: true }).isVisible());
+  assert.equal(await p.locator(openFilm).count(), 0);
+  await s.getByRole('button', { name: '영상 닫기', exact: true }).click();
+  await openDecision(s);
+}
+
+async function finishUnaskedEnding(page, solo = false) {
+  await page.getByRole('button', { name: '영상 닫기', exact: true }).click();
+  await page.locator('#open-reading').click();
+  while (await page.locator('[data-page="1"]').isEnabled()) {
+    await page.locator('[data-page="1"]').click();
+  }
+  await page.locator('#reading form button').click();
+  await page.locator('[data-do=read]').click();
+  const ending = page.locator(solo ? '#submitted-thought' : '.learning-bridge');
+  if (solo) {
+    const source = page.locator('.learning-source details').filter({
+      has: page.locator('[data-source-pick]'),
+    }).first();
+    await source.locator('summary').click();
+    await source.locator('[data-source-pick]').first().click();
+    await answerEndingLens(page);
+    await page.locator('#reflection-meaning').fill('왕자의 부탁과 제비의 선택을 살폈어요.');
+    await page.locator('#reflection-text').fill('제비가 그 자리에서 자기 뜻을 정했어요.');
+    await page.locator('#reflection .primary').click();
+    await ending.waitFor();
+  } else {
+    await page.getByText('다른 쌍도 원작을 읽으면 결과를 함께 비교해요.').waitFor();
+  }
+  assert.equal(await page.locator(openFilm).count(), 0);
+  await page.reload();
+  await ending.waitFor();
+  assert.equal(await page.locator(openFilm).count(), 0);
+}
+
+async function unaskedEnding(browser, action, clip) {
+  const [prince, swallow] = startClass('ensemble-v5');
+  const p = await openStudent(browser, prince, 'reduce');
+  const s = await openStudent(browser, swallow, 'reduce');
+  try {
+    await choose(p, 'withdraw');
+    assert.equal(current(swallow).node, 'ruby-no-request');
+    assert.equal(await p.locator(openFilm).count(), 0);
+    await choose(s, action);
+    await playPartnerFilm(p, clip, 5.041667);
+    assert.equal(current(prince).node, 'end');
+    assert.equal(current(swallow).node, 'end');
+    assert.equal(await s.locator(openFilm).count(), 0);
+    await finishUnaskedEnding(p);
+  } finally {
+    await Promise.all([p.context().close(), s.context().close()]);
+  }
+
+  const solo = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    let world = createEnsembleWorld('happy-prince-v1', ['me', 'partner'], 'ensemble-v5');
+    const soloActions = action === 'leave' ? ['ask', 'tell', 'withdraw'] : ['withdraw'];
+    for (const choice of soloActions) {
+      world = ensembleStep(world, ensembleNode(world).actor, choice);
+    }
+    assert.equal(world.node, 'ruby-no-request');
+    const entryReading = newConnectedReading('happy-prince-v1', 'prince-statue');
+    entryReading.entered = true;
+    const key = 'iyagi-ensemble-solo-v1:happy-prince-v1:seat0';
+    await solo.goto(origin);
+    await solo.evaluate(({ key, record }) => localStorage.setItem(key, JSON.stringify(record)), {
+      key, record: { id: `unasked-${action}`, world, entryReading },
+    });
+    await solo.goto(origin + '/ensemble.html?solo=happy-prince-v1&seat=0');
+    await solo.getByRole('button', { name: '제비의 반응 보기', exact: true }).click();
+    await playPartnerFilm(solo, clip, 5.041667);
+    const after = await solo.evaluate(key => JSON.parse(localStorage.getItem(key)).world, key);
+    assert.equal(after.node, 'end');
+    assert.equal(after.events.at(-1).action, action);
+    await finishUnaskedEnding(solo, true);
+  } finally {
+    await solo.context().close();
+  }
+}
+
+async function partnerGoldRequest(prince, swallow, p, s, request, response) {
+  await choose(s, 'tell');
+  if (request === 'after-capacity') {
+    await choose(p, 'ask');
+    await choose(s, 'able');
+  }
+  const requestNode = request === 'after-capacity' ? 'gold-request' : 'gold';
+  assert.equal(current(prince).node, requestNode);
+  const action = request === 'report-back' ? 'report-back' : 'request';
+  const label = current(prince).choices.find(choice => choice.id === action).label;
+  await choose(p, action);
+  await playPartnerFilm(s, 'gold-leaf-request-v2', 5.041667);
+  const dialog = s.locator(openFilm);
+  assert(await dialog.getByText(label, { exact: true }).isVisible());
+  assert(await dialog.getByText('왕자 동상의 금빛 어깨가 점점 가까이 보인다.', { exact: true }).isVisible());
+  assert.equal(await p.locator(openFilm).count(), 0);
+  await s.getByRole('button', { name: '영상 닫기', exact: true }).click();
+  await openDecision(s);
+  for (const choice of ['give', 'rest']) {
+    assert(await s.locator(`#act [name=action][value="${choice}"]`).isEnabled());
+  }
+  await choose(s, response);
+  await waitForRevision(p, current(swallow).revision);
+  assert.equal(current(prince).node, response === 'give' ? 'gold-observe' : 'end');
+  assert.equal(await p.locator(openFilm).count(), 0);
+  assert.equal(await s.locator(openFilm).count(), 0);
+  if (response === 'give') {
+    const privateWords = '아이들이 먹을 것이 생겼다고 말하며';
+    await s.getByText(privateWords, { exact: false }).first().waitFor();
+    assert.equal(await p.getByText(privateWords, { exact: false }).count(), 0);
+    await choose(s, 'return');
+    await waitForRevision(p, current(swallow).revision);
+    assert(!current(prince).events.some(event => event.node === 'gold-observe'));
+    assert(current(swallow).events.some(event => event.node === 'gold-observe' && event.private));
+    assert.equal(await p.locator(openFilm).count(), 0);
+  }
+  return { requestNode, action, response, actorFilmExcluded: true };
+}
+
+async function partnerDeliveries(browser, { reconsidered, goldRequest, goldResponse }) {
+  const [prince, swallow] = startClass();
+  const p = await openStudent(browser, prince, 'reduce');
+  const s = await openStudent(browser, swallow, 'reduce');
+  try {
+    if (reconsidered) {
+      await choose(p, 'ask');
+      await choose(s, 'tell');
+    }
+    const requestNode = reconsidered ? 'ruby-again' : 'ruby-request';
+    assert.equal(current(prince).node, requestNode);
+    await choose(p, 'request');
+    await playPartnerFilm(s, 'prince-ruby-request-v1', 5.041667);
+    const frame = await s.locator(video).evaluate(element => ({
+      width: element.videoWidth,
+      height: element.videoHeight,
+      playerWidth: element.width,
+      playerHeight: element.height,
+      objectFit: getComputedStyle(element).objectFit,
+    }));
+    assert.deepEqual(frame, { width: 1080, height: 720, playerWidth: 1080, playerHeight: 720, objectFit: 'contain' });
+    assert.equal(await p.locator(openFilm).count(), 0);
+    await s.getByRole('button', { name: '영상 닫기', exact: true }).click();
+    await openDecision(s);
+    for (const action of ['accept', 'decline']) {
+      assert(await s.locator(`#act [name=action][value="${action}"]`).isEnabled());
+    }
+    const closeFilm = p.getByRole('button', { name: '영상 닫기', exact: true });
+    if (reconsidered) {
+      await choose(s, 'decline');
+      await p.locator(openFilm).waitFor();
+      assert.equal(current(prince).node, 'ruby-decline-reply');
+      await closeFilm.click();
+      await choose(p, 'ask-scope');
+      await choose(s, 'one-delivery');
+      await choose(p, 'accept-scope');
+    }
+    await choose(s, 'accept');
+    await closeFilm.click();
+    await choose(s, 'deliver');
+    await playPartnerFilm(p, 'ruby-departure-v1', 2);
+    assert.equal(await s.locator(openFilm).count(), 0);
+    assert.equal(current(prince).node, 'ruby-observe');
+    await closeFilm.click();
+    for (const [page, action] of [
+      [s, 'fan'],
+      [s, 'report'],
+      [s, 'stay'],
+      [p, 'request'],
+    ]) await choose(page, action);
+    await seeFirstSapphireRequest(prince, p, s);
+    for (const action of ['deliver', 'object', 'leave', 'ask-purpose']) {
+      assert(await s.locator(`#act [name=action][value="${action}"]`).isEnabled());
+    }
+    if (reconsidered) {
+      await choose(s, 'object');
+      await choose(p, 'ask');
+      await seeFirstSapphireRequest(prince, p, s);
+      assert(await s.locator('#act [name=action][value="decline"]').isEnabled());
+    }
+    assert.equal(current(prince).node, reconsidered ? 'eye-final' : 'eye-answer');
+    assert.equal(await p.locator(openFilm).count(), 0);
+    await choose(s, 'deliver');
+    await playPartnerFilm(p, 'sapphire-roof-v2', 4);
+    assert.equal(await s.locator(openFilm).count(), 0);
+    assert.equal(current(prince).node, 'writer-look');
+    const writerWords = '누군가 자신의 작품을 알아봐 준 것';
+    await s.getByText(writerWords, { exact: false }).first().waitFor();
+    assert.equal(await p.getByText(writerWords, { exact: false }).count(), 0);
+    assert.equal(await p.locator('#act [value="wait"]').count(), 0);
+    await closeFilm.click();
+    const revision = current(prince).revision;
+    await choose(s, 'wait');
+    await waitForRevision(p, revision + 1);
+    assert.equal(await p.locator(openFilm).count(), 0);
+    assert.equal(await s.locator(openFilm).count(), 0);
+    assert.equal(await p.getByText(writerWords, { exact: false }).count(), 0);
+    assert(!current(prince).events.some(event => event.node === 'writer-look'));
+    assert(current(swallow).events.some(event => event.node === 'writer-look' && event.private));
+    await choose(s, 'brief');
+    await choose(p, 'heard');
+    assert.equal(current(prince).node, 'last-request');
+    assert.equal(await s.locator(openFilm).count(), 0);
+    await choose(p, 'request');
+    await playPartnerFilm(s, 'last-sapphire-request-v1', 5.041667);
+    const description = '왕자의 한쪽 눈에 박힌 푸른 보석이 가까이 보인다.';
+    assert(await s.locator(openFilm).getByText(description, { exact: true }).isVisible());
+    const track = await s.locator(video).locator('track').getAttribute('src');
+    const captions = await s.request.get(new URL(track, s.url()).href);
+    assert(captions.ok());
+    assert((await captions.text()).includes(description));
+    assert.equal(await p.locator(openFilm).count(), 0);
+    await s.getByRole('button', { name: '영상 닫기', exact: true }).click();
+    await openDecision(s);
+    for (const action of ['deliver', 'decline']) {
+      assert(await s.locator(`#act [name=action][value="${action}"]`).isEnabled());
+    }
+    const lastResponse = goldRequest ? 'deliver' : 'decline';
+    await choose(s, lastResponse);
+    await waitForRevision(p, current(swallow).revision);
+    assert.equal(current(prince).node, lastResponse === 'decline' ? 'end' : 'city');
+    assert.equal(await p.locator(openFilm).count(), 0);
+    assert.equal(await s.locator(openFilm).count(), 0);
+    const gold = goldRequest
+      ? await partnerGoldRequest(prince, swallow, p, s, goldRequest, goldResponse)
+      : null;
+    return {
+      rubyRequest: { requestNode, frame, firstResponse: reconsidered ? 'decline' : 'accept' },
+      firstSapphire: { initialPlayback: true, renewedPlayback: reconsidered, actorFilmExcluded: true },
+      lastSapphire: { playback: true, response: lastResponse, actorFilmExcluded: true },
+      gold,
+    };
+  } finally {
+    await Promise.all([p.context().close(), s.context().close()]);
+  }
 }
 
 try {
@@ -172,6 +437,7 @@ try {
       await p.emulateMedia({ reducedMotion: 'no-preference' });
       await p.route('**/assets/reactions/*.mp4', route => route.abort());
       await choose(p, 'request');
+      await s.getByRole('button', { name: '영상 닫기', exact: true }).click();
       await choose(s, 'question');
       await p.locator('.reaction-film [role=status]').getByText(failedText, { exact: true }).waitFor();
       await dismissNestedDialog(p);
@@ -180,10 +446,31 @@ try {
       await p.getByRole('button', { name: continueButton, exact: true }).click();
       assert.equal(current(prince).revision, 4);
       assert.equal(current(prince).node, 'ruby-explain');
-      await soloDeliveryStaysText(browser);
+      await soloDeliveryShowsFlight(browser);
+      for (const [action, clip] of [
+        ['leave', 'swallow-leave-empty-v1'],
+        ['rest', 'swallow-rest-ledge-v1'],
+      ]) {
+        await unaskedEnding(browser, action, clip);
+        results.push({ name, unaskedEnding: action, soloPlayback: true, pairedPlayback: true, actorFilmExcluded: true, noReplayAfterReflectionOrReload: true });
+      }
+      const paths = [
+        { reconsidered: false, goldRequest: 'request', goldResponse: 'give' },
+        { reconsidered: true, goldRequest: 'report-back', goldResponse: 'rest' },
+        { reconsidered: false, goldRequest: 'after-capacity', goldResponse: 'rest' },
+        { reconsidered: true },
+      ];
+      const played = await Promise.all(paths.map(async path => ({
+        name,
+        ...await partnerDeliveries(browser, path),
+        rubyDeparturePlayback: true,
+        sapphireDelivery: path.reconsidered ? 'eye-final' : 'eye-answer',
+        privateWriterLookHidden: true,
+      })));
+      results.push(...played);
       results.push({ name, pendingUntilDialogCloses: true, endedStatePreserved: true,
         errorStatePreserved: true, actorAndOtherPairExcluded: true, noDuplicateCommit: true,
-        noReplayOnReload: true, heldSoloDeliveryStaysText: true });
+        noReplayOnReload: true, soloSapphireFlight: true });
     } finally {
       await browser.close();
     }

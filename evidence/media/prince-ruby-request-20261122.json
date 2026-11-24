@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-22",
+  "work": "행복한 왕자",
+  "events": [
+    "ruby-request/request",
+    "ruby-again/request"
+  ],
+  "viewer": "제비",
+  "model": "Kling 4.0",
+  "tool": "Higgsfield",
+  "editor": "https://higgsfield.ai/ko/ai/video",
+  "original": {
+    "path": "output/assets/higgsfield-prince-next-2026-11-22/originals/prince-ruby-request-v1.mp4",
+    "sha256": "5f898301d8658284ffbc29235904809fbb8778afa74e4cac9a906444d26af3fa"
+  },
+  "review": "금속 왕자 동상에서 칼자루의 붉은 돌로 천천히 다가간다. 보석은 칼자루에 남고 동상은 움직이지 않는다.",
+  "rights": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+  "prompt_sent": "Start from this exact frame: the swallow's low view looking up at the tall Prince statue on its stone pedestal at night. The statue is made entirely of gilded metal and stays completely still the whole time: its face, mouth, eyes, hands and cape do not move, and it has no skin. Soft night watercolor with fine ink outlines. The camera slowly and smoothly pushes in and up toward the red ruby set in the hilt of the sword held by the statue's hands, ending in a close view of the hilt with the ruby still in place. The ruby stays on the hilt and is matte, without glow or sparkle. One continuous shot, no cuts. No bird, no people, no human prince, no moving lips, no other gems moving, no text, no speech.",
+  "generation_file_id": "hf_20261122_050441_497be590-f509-40f6-898f-a80d69d802d7",
+  "reference": {
+    "path": "web/dist/assets/reading/prince-pov-v2.webp",
+    "sha256": "7337b29bb545b35a1e5a2757e06c389f5e28db527a8aa019d12955f0b03a0773"
+  },
+  "production": "output/assets/higgsfield-prince-next-2026-11-22/production.json",
+  "edit": {
+    "tool": "FFmpeg",
+    "temporal_trim": false,
+    "duration_s": 5.041667,
+    "audio_tracks": 0,
+    "resolution": [
+      1080,
+      720
+    ],
+    "fps": "24/1",
+    "aspect_ratio": "3:2",
+    "crop": false,
+    "faststart": true,
+    "poster": "편집본 첫 프레임 WebP"
+  },
+  "outputs": [
+    {
+      "path": "web/dist/assets/reactions/prince-ruby-request-v1.mp4",
+      "sha256": "ea19535f2f177b9697991a2af3960bc755e2afc51fcd03aa23033d0e4dc39d1c"
+    },
+    {
+      "path": "web/dist/assets/reactions/prince-ruby-request-v1.webp",
+      "sha256": "1fea394812bc35b72208d92721fd3908a3811dd02565c4202c287dff783998e6"
+    },
+    {
+      "path": "web/dist/assets/reactions/prince-ruby-request-v1.vtt",
+      "sha256": "6f772f5f686c82044aa2f56c8f96ed34790b9795aa8108028b612d366d2aff95"
+    }
+  ]
+}

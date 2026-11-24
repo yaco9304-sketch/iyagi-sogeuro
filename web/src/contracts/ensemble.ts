@@ -100,7 +100,8 @@ export function evidence(value: unknown) { if (value == null) return null; const
 export function learning(value: unknown) {
   if (value == null) return null;
   const l = object(value);
-  return { scene: numeric(l.scene), own: l.own == null ? null : event(l.own), reply: l.reply == null ? null : event(l.reply), received: l.received == null ? null : event(l.received), question: text(l.question) };
+  const aftermath = l.aftermath === undefined ? '' : text(l.aftermath);
+  return { scene: numeric(l.scene), own: l.own == null ? null : event(l.own), reply: l.reply == null ? null : event(l.reply), received: l.received == null ? null : event(l.received), question: text(l.question), ...(aftermath ? { aftermath } : {}) };
 }
 export type Learning = ReturnType<typeof learning>;
 export function art(value: unknown) { if (value == null) return null; const a = object(value); return { src: text(a.src), small: a.small == null ? null : text(a.small), width: numeric(a.width), height: numeric(a.height), alt: text(a.alt) }; }

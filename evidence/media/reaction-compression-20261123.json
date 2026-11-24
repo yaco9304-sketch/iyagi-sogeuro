@@ -1,0 +1,1787 @@
+{
+  "date": "2026-11-23",
+  "scope": "기존 반응 영상 11편 중 기준을 충족한 세 편의 전송용 MP4만 교체",
+  "toolchain": {
+    "ffmpeg": "9.0.1",
+    "codec": "libx264",
+    "quality_model": "libvmaf vmaf_v0.6.1, float_ssim, PSNR Y/Cb/Cr"
+  },
+  "method": "승인받은 직전 편집본을 대조 기준으로 삼았다. libx264 slow CRF 20, 21, 22 각각 한 번 인코딩해 크기를 비교했다. 교체 후보는 전체 프레임의 동일 시각을 대조했다. 인코딩 시간이나 네트워크 속도는 측정하지 않았다.",
+  "criteria": {
+    "min_bytes_saved": 24000,
+    "min_fraction_saved": 0.08,
+    "min_vmaf": 94.5,
+    "min_mean_vmaf": 95.5,
+    "min_ssim": 0.995,
+    "min_psnr_y": 42,
+    "min_psnr_cb_cr": 43,
+    "unchanged": "해상도, 화면비, 프레임 수와 전 프레임 표시 시각, 길이, 색 특성, 무음, VTT·포스터·파일 URL",
+    "selection": "모든 기준을 충족하는 후보 가운데 낮은 CRF를 선택한 뒤 장면별 세부 시각 대조"
+  },
+  "extra_gold_source_trial": {
+    "source": {
+      "path": "output/assets/higgsfield-prince-eyes-gold-2026-11-22/retake/originals/gold-leaf-request-v2.mp4",
+      "bytes": 11366367,
+      "sha256": "e18a3d09d0ca40a57be7fed2e2a5b276f50fb42d285518e19f8890ace524efff"
+    },
+    "options": "-map 0:v:0 -an -map_metadata -1 -vf scale=1280:720:flags=lanczos,setsar=1 -c:v libx264 -threads 2 -preset slow -crf 21 -pix_fmt yuv420p -fps_mode passthrough -movflags +faststart",
+    "trial_output": {
+      "bytes": 1344423,
+      "sha256": "e99a3ecd7b75e7d68995c7037dfbaffd2f27b403af408894be5a798034e5e42f"
+    },
+    "frames": 121,
+    "metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/source-21-gold-leaf-request-v2.json",
+    "result": "직전 편집본 대비 절감량 8% 미만, 최소 VMAF 및 SSIM 기준 미달"
+  },
+  "total_before_bytes": 9027225,
+  "total_after_bytes": 8613117,
+  "files": [
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/first-sapphire-request-v1.mp4",
+        "bytes": 790368,
+        "sha256": "38c54c183c14cd25a219e326e857a663677a328370608a9f89d59a4773a1892b"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/first-sapphire-request-v1.mp4",
+        "sha256": "5063a6a437a8e3e25f45fcd2f1ca994eb4bc4943d24c554ab7b61a26d6ca65d8",
+        "bytes": 659187
+      },
+      "tested": [
+        {
+          "file": "first-sapphire-request-v1.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 790368,
+          "after_bytes": 806158,
+          "savings_fraction": -0.01998,
+          "before_sha256": "38c54c183c14cd25a219e326e857a663677a328370608a9f89d59a4773a1892b",
+          "after_sha256": "e931486293c413fe76c45a75e21ff2f01ce3d57eb569491d375088edcac1cdd9",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "first-sapphire-request-v1.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 790368,
+          "after_bytes": 730278,
+          "savings_fraction": 0.07603,
+          "before_sha256": "38c54c183c14cd25a219e326e857a663677a328370608a9f89d59a4773a1892b",
+          "after_sha256": "78ce67e70a1a1089cadc7009072da6c8f0aa3b53605aed0c6a0d79ea0eee835b",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "first-sapphire-request-v1.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 790368,
+          "after_bytes": 659187,
+          "savings_fraction": 0.16597,
+          "before_sha256": "38c54c183c14cd25a219e326e857a663677a328370608a9f89d59a4773a1892b",
+          "after_sha256": "5063a6a437a8e3e25f45fcd2f1ca994eb4bc4943d24c554ab7b61a26d6ca65d8",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 120,
+          "metrics": {
+            "vmaf": {
+              "min": 95.107145,
+              "max": 97.496781,
+              "mean": 96.916495,
+              "harmonic_mean": 96.915199
+            },
+            "float_ssim": {
+              "min": 0.995342,
+              "max": 0.998575,
+              "mean": 0.996845,
+              "harmonic_mean": 0.996845
+            },
+            "psnr_y": {
+              "min": 43.900131,
+              "max": 48.90999,
+              "mean": 45.664961,
+              "harmonic_mean": 45.654999
+            },
+            "psnr_cb": {
+              "min": 50.477197,
+              "max": 53.510205,
+              "mean": 51.615489,
+              "harmonic_mean": 51.605267
+            },
+            "psnr_cr": {
+              "min": 51.232422,
+              "max": 54.177949,
+              "mean": 52.332871,
+              "harmonic_mean": 52.32166
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-first-sapphire-request-v1.json",
+          "passes_all_numeric_gates": true
+        }
+      ],
+      "prior_reviewed_copy": {
+        "path": "output/assets/reaction-compression-2026-11-23/previous/first-sapphire-request-v1.mp4",
+        "bytes": 790368,
+        "sha256": "38c54c183c14cd25a219e326e857a663677a328370608a9f89d59a4773a1892b"
+      },
+      "encoding_input": "output/assets/reaction-compression-2026-11-23/previous/first-sapphire-request-v1.mp4",
+      "accepted_crf": 22,
+      "result": "채택",
+      "visual_review": {
+        "comparison": "output/assets/reaction-compression-2026-11-23/frames/first-sapphire-request-v1.png",
+        "frame_indices": [
+          0,
+          60,
+          111,
+          120
+        ],
+        "worst_vmaf_frame": 120,
+        "peak_motion_frame": 111,
+        "details": "두 눈의 사파이어 테두리와 면, 양쪽 눈물 자국 확인"
+      }
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/gold-leaf-request-v2.mp4",
+        "bytes": 1424664,
+        "sha256": "f8d41447f7e55112d8c0a6d919f2c77d0004f1ba8e15e92f6e709095570dea63"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/gold-leaf-request-v2.mp4",
+        "bytes": 1424664,
+        "sha256": "f8d41447f7e55112d8c0a6d919f2c77d0004f1ba8e15e92f6e709095570dea63"
+      },
+      "tested": [
+        {
+          "file": "gold-leaf-request-v2.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1424664,
+          "after_bytes": 1447639,
+          "savings_fraction": -0.01613,
+          "before_sha256": "f8d41447f7e55112d8c0a6d919f2c77d0004f1ba8e15e92f6e709095570dea63",
+          "after_sha256": "c558c0b9554afaaca76a3ec844dabf98a4a94e8bfaefcfe80658b94cd488ae13",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "gold-leaf-request-v2.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1424664,
+          "after_bytes": 1293132,
+          "savings_fraction": 0.09232,
+          "before_sha256": "f8d41447f7e55112d8c0a6d919f2c77d0004f1ba8e15e92f6e709095570dea63",
+          "after_sha256": "0a8326d34932fdc14f0308a33c98d03b8fc2e70273df060e308e116b8b9c5630",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 120,
+          "metrics": {
+            "vmaf": {
+              "min": 91.697596,
+              "max": 100.0,
+              "mean": 98.795804,
+              "harmonic_mean": 98.768912
+            },
+            "float_ssim": {
+              "min": 0.994031,
+              "max": 0.999028,
+              "mean": 0.996382,
+              "harmonic_mean": 0.996381
+            },
+            "psnr_y": {
+              "min": 42.415543,
+              "max": 51.596763,
+              "mean": 45.499635,
+              "harmonic_mean": 45.428507
+            },
+            "psnr_cb": {
+              "min": 46.14545,
+              "max": 56.819236,
+              "mean": 50.839201,
+              "harmonic_mean": 50.650996
+            },
+            "psnr_cr": {
+              "min": 48.095604,
+              "max": 57.799394,
+              "mean": 52.158417,
+              "harmonic_mean": 51.987821
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-21-gold-leaf-request-v2.json",
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "gold-leaf-request-v2.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1424664,
+          "after_bytes": 1147921,
+          "savings_fraction": 0.19425,
+          "before_sha256": "f8d41447f7e55112d8c0a6d919f2c77d0004f1ba8e15e92f6e709095570dea63",
+          "after_sha256": "63d2808b56dd28468e07555f6073c786855df65f2cda99add89f2757580e38c4",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 120,
+          "metrics": {
+            "vmaf": {
+              "min": 91.181543,
+              "max": 100.0,
+              "mean": 98.41239,
+              "harmonic_mean": 98.377317
+            },
+            "float_ssim": {
+              "min": 0.993014,
+              "max": 0.998662,
+              "mean": 0.99563,
+              "harmonic_mean": 0.995629
+            },
+            "psnr_y": {
+              "min": 41.884449,
+              "max": 49.24838,
+              "mean": 44.595611,
+              "harmonic_mean": 44.549545
+            },
+            "psnr_cb": {
+              "min": 45.604275,
+              "max": 54.766102,
+              "mean": 49.928968,
+              "harmonic_mean": 49.779837
+            },
+            "psnr_cr": {
+              "min": 47.687843,
+              "max": 55.821992,
+              "mean": 51.37618,
+              "harmonic_mean": 51.243066
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-gold-leaf-request-v2.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "전체 프레임 품질 기준을 통과하지 못함"
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/last-sapphire-request-v1.mp4",
+        "bytes": 1399649,
+        "sha256": "f42c5264a05b781cfcf03afff64328a378c47ba1515228082d27277b8b6f339c"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/last-sapphire-request-v1.mp4",
+        "sha256": "e79d8feb60d00ebe58d43fb3140fe350a05e384019d7e8119d290b2e5ef57cd0",
+        "bytes": 1238100
+      },
+      "tested": [
+        {
+          "file": "last-sapphire-request-v1.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1399649,
+          "after_bytes": 1364399,
+          "savings_fraction": 0.02518,
+          "before_sha256": "f42c5264a05b781cfcf03afff64328a378c47ba1515228082d27277b8b6f339c",
+          "after_sha256": "46efc38c9a0db8cd13952912163753df3344d29f6a47b3fe3be5291877fec244",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "last-sapphire-request-v1.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1399649,
+          "after_bytes": 1238100,
+          "savings_fraction": 0.11542,
+          "before_sha256": "f42c5264a05b781cfcf03afff64328a378c47ba1515228082d27277b8b6f339c",
+          "after_sha256": "e79d8feb60d00ebe58d43fb3140fe350a05e384019d7e8119d290b2e5ef57cd0",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 0,
+          "metrics": {
+            "vmaf": {
+              "min": 96.610329,
+              "max": 100.0,
+              "mean": 99.34571,
+              "harmonic_mean": 99.33686
+            },
+            "float_ssim": {
+              "min": 0.995619,
+              "max": 0.999097,
+              "mean": 0.99733,
+              "harmonic_mean": 0.997329
+            },
+            "psnr_y": {
+              "min": 42.828769,
+              "max": 50.808324,
+              "mean": 45.314312,
+              "harmonic_mean": 45.275441
+            },
+            "psnr_cb": {
+              "min": 49.675571,
+              "max": 54.813702,
+              "mean": 51.479669,
+              "harmonic_mean": 51.438856
+            },
+            "psnr_cr": {
+              "min": 50.937332,
+              "max": 55.705489,
+              "mean": 52.628404,
+              "harmonic_mean": 52.589403
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-21-last-sapphire-request-v1.json",
+          "passes_all_numeric_gates": true
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "last-sapphire-request-v1.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1399649,
+          "after_bytes": 1107955,
+          "savings_fraction": 0.20841,
+          "before_sha256": "f42c5264a05b781cfcf03afff64328a378c47ba1515228082d27277b8b6f339c",
+          "after_sha256": "a6752f61f31ca55c6888a67e23cad500b4dd1f86b549d6195a586d652df87698",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 0,
+          "metrics": {
+            "vmaf": {
+              "min": 95.889589,
+              "max": 100.0,
+              "mean": 98.996579,
+              "harmonic_mean": 98.980741
+            },
+            "float_ssim": {
+              "min": 0.994617,
+              "max": 0.998692,
+              "mean": 0.996669,
+              "harmonic_mean": 0.996669
+            },
+            "psnr_y": {
+              "min": 41.790198,
+              "max": 47.825952,
+              "mean": 44.120254,
+              "harmonic_mean": 44.098425
+            },
+            "psnr_cb": {
+              "min": 48.538588,
+              "max": 53.067363,
+              "mean": 50.326577,
+              "harmonic_mean": 50.295962
+            },
+            "psnr_cr": {
+              "min": 50.146593,
+              "max": 53.997559,
+              "mean": 51.652844,
+              "harmonic_mean": 51.626466
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-last-sapphire-request-v1.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "prior_reviewed_copy": {
+        "path": "output/assets/reaction-compression-2026-11-23/previous/last-sapphire-request-v1.mp4",
+        "bytes": 1399649,
+        "sha256": "f42c5264a05b781cfcf03afff64328a378c47ba1515228082d27277b8b6f339c"
+      },
+      "encoding_input": "output/assets/reaction-compression-2026-11-23/previous/last-sapphire-request-v1.mp4",
+      "accepted_crf": 21,
+      "result": "채택",
+      "visual_review": {
+        "comparison": "output/assets/reaction-compression-2026-11-23/frames/last-sapphire-request-v1.png",
+        "frame_indices": [
+          0,
+          60,
+          94,
+          120
+        ],
+        "worst_vmaf_frame": 0,
+        "peak_motion_frame": 94,
+        "details": "남은 사파이어의 테두리와 면, 빈 금빛 눈자리 확인"
+      }
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/prince-ruby-request-v1.mp4",
+        "bytes": 1083198,
+        "sha256": "ea19535f2f177b9697991a2af3960bc755e2afc51fcd03aa23033d0e4dc39d1c"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/prince-ruby-request-v1.mp4",
+        "sha256": "1af13c148a7675bdd8e366e08520ceaa07e3604a536857f2e6ae3dcfca080915",
+        "bytes": 961820
+      },
+      "tested": [
+        {
+          "file": "prince-ruby-request-v1.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1083198,
+          "after_bytes": 1059537,
+          "savings_fraction": 0.02184,
+          "before_sha256": "ea19535f2f177b9697991a2af3960bc755e2afc51fcd03aa23033d0e4dc39d1c",
+          "after_sha256": "e7bf759a4750d93620eb92eeb441631439283dc7187fafa1aae497a47db2bcfd",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "prince-ruby-request-v1.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1083198,
+          "after_bytes": 961820,
+          "savings_fraction": 0.11206,
+          "before_sha256": "ea19535f2f177b9697991a2af3960bc755e2afc51fcd03aa23033d0e4dc39d1c",
+          "after_sha256": "1af13c148a7675bdd8e366e08520ceaa07e3604a536857f2e6ae3dcfca080915",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 119,
+          "metrics": {
+            "vmaf": {
+              "min": 94.592997,
+              "max": 100.0,
+              "mean": 98.504958,
+              "harmonic_mean": 98.473099
+            },
+            "float_ssim": {
+              "min": 0.996942,
+              "max": 0.999249,
+              "mean": 0.997821,
+              "harmonic_mean": 0.997821
+            },
+            "psnr_y": {
+              "min": 44.443593,
+              "max": 51.404374,
+              "mean": 45.704817,
+              "harmonic_mean": 45.658132
+            },
+            "psnr_cb": {
+              "min": 49.00415,
+              "max": 55.736959,
+              "mean": 51.479895,
+              "harmonic_mean": 51.403962
+            },
+            "psnr_cr": {
+              "min": 49.799083,
+              "max": 56.45107,
+              "mean": 52.404901,
+              "harmonic_mean": 52.325337
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-21-prince-ruby-request-v1.json",
+          "passes_all_numeric_gates": true
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "prince-ruby-request-v1.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 1083198,
+          "after_bytes": 866008,
+          "savings_fraction": 0.20051,
+          "before_sha256": "ea19535f2f177b9697991a2af3960bc755e2afc51fcd03aa23033d0e4dc39d1c",
+          "after_sha256": "990131a11b410a5b3e6cb7e740f7ca97fa184d2c29c05b7f9c79a4702600eca6",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 119,
+          "metrics": {
+            "vmaf": {
+              "min": 94.040682,
+              "max": 100.0,
+              "mean": 98.112308,
+              "harmonic_mean": 98.07259
+            },
+            "float_ssim": {
+              "min": 0.996176,
+              "max": 0.998902,
+              "mean": 0.997271,
+              "harmonic_mean": 0.997271
+            },
+            "psnr_y": {
+              "min": 43.412288,
+              "max": 48.810894,
+              "mean": 44.608614,
+              "harmonic_mean": 44.579086
+            },
+            "psnr_cb": {
+              "min": 48.215125,
+              "max": 53.7177,
+              "mean": 50.435854,
+              "harmonic_mean": 50.379366
+            },
+            "psnr_cr": {
+              "min": 49.263547,
+              "max": 54.715827,
+              "mean": 51.563036,
+              "harmonic_mean": 51.502944
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-prince-ruby-request-v1.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "prior_reviewed_copy": {
+        "path": "output/assets/reaction-compression-2026-11-23/previous/prince-ruby-request-v1.mp4",
+        "bytes": 1083198,
+        "sha256": "ea19535f2f177b9697991a2af3960bc755e2afc51fcd03aa23033d0e4dc39d1c"
+      },
+      "encoding_input": "output/assets/reaction-compression-2026-11-23/previous/prince-ruby-request-v1.mp4",
+      "accepted_crf": 21,
+      "result": "채택",
+      "visual_review": {
+        "comparison": "output/assets/reaction-compression-2026-11-23/frames/prince-ruby-request-v1.png",
+        "frame_indices": [
+          0,
+          60,
+          79,
+          119,
+          120
+        ],
+        "worst_vmaf_frame": 119,
+        "peak_motion_frame": 79,
+        "details": "칼자루 붉은 루비의 면, 금속 장식과 손 윤곽 확인"
+      }
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/ruby-departure-v1.mp4",
+        "bytes": 464563,
+        "sha256": "b94ca8f415d29b63e26baa2d508f54ab8959d755ace25fc61c32ea0600ef07a7"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/ruby-departure-v1.mp4",
+        "bytes": 464563,
+        "sha256": "b94ca8f415d29b63e26baa2d508f54ab8959d755ace25fc61c32ea0600ef07a7"
+      },
+      "tested": [
+        {
+          "file": "ruby-departure-v1.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 464563,
+          "after_bytes": 485777,
+          "savings_fraction": -0.04566,
+          "before_sha256": "b94ca8f415d29b63e26baa2d508f54ab8959d755ace25fc61c32ea0600ef07a7",
+          "after_sha256": "5177eeee18b951013b132905a959e2891788f2ed24a8788bad829fc9f06b59df",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "ruby-departure-v1.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 464563,
+          "after_bytes": 455852,
+          "savings_fraction": 0.01875,
+          "before_sha256": "b94ca8f415d29b63e26baa2d508f54ab8959d755ace25fc61c32ea0600ef07a7",
+          "after_sha256": "dfc1799bb68cd489492d03ee0dda9535cee09bebbd4ff1a3651fcd8bc64be711",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "ruby-departure-v1.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 464563,
+          "after_bytes": 427439,
+          "savings_fraction": 0.07991,
+          "before_sha256": "b94ca8f415d29b63e26baa2d508f54ab8959d755ace25fc61c32ea0600ef07a7",
+          "after_sha256": "cc4ffbc0c9c1f795bfdc27d8bc29a6e526b69b75a3d801272c38044038152327",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "시험한 설정의 절감량이 기준 미만"
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/sapphire-roof-v2.mp4",
+        "bytes": 497295,
+        "sha256": "2dba41ff2758ce62a353e79053fd21b44cdedfb49b1ffd695de10a8585f6d8cc"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/sapphire-roof-v2.mp4",
+        "bytes": 497295,
+        "sha256": "2dba41ff2758ce62a353e79053fd21b44cdedfb49b1ffd695de10a8585f6d8cc"
+      },
+      "tested": [
+        {
+          "file": "sapphire-roof-v2.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 497295,
+          "after_bytes": 534017,
+          "savings_fraction": -0.07384,
+          "before_sha256": "2dba41ff2758ce62a353e79053fd21b44cdedfb49b1ffd695de10a8585f6d8cc",
+          "after_sha256": "14759efca3a65ed697a33b9597ff561e24afaafb6f7bcd7db5823c01cf792bea",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "sapphire-roof-v2.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 497295,
+          "after_bytes": 491308,
+          "savings_fraction": 0.01204,
+          "before_sha256": "2dba41ff2758ce62a353e79053fd21b44cdedfb49b1ffd695de10a8585f6d8cc",
+          "after_sha256": "98c79b1cd81f7cf76b8ab697b9286f5528ad433e4421ec72268750fee9ea3ea9",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "sapphire-roof-v2.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 497295,
+          "after_bytes": 448244,
+          "savings_fraction": 0.09864,
+          "before_sha256": "2dba41ff2758ce62a353e79053fd21b44cdedfb49b1ffd695de10a8585f6d8cc",
+          "after_sha256": "f91982d592b497afd2da6d1c6772ad36000c816a66d1f83b8c175452add1391e",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 96,
+          "worst_vmaf_frame": 95,
+          "metrics": {
+            "vmaf": {
+              "min": 93.849501,
+              "max": 95.935402,
+              "mean": 94.771334,
+              "harmonic_mean": 94.768563
+            },
+            "float_ssim": {
+              "min": 0.99789,
+              "max": 0.999151,
+              "mean": 0.998415,
+              "harmonic_mean": 0.998415
+            },
+            "psnr_y": {
+              "min": 46.883757,
+              "max": 50.870989,
+              "mean": 48.140806,
+              "harmonic_mean": 48.12096
+            },
+            "psnr_cb": {
+              "min": 53.32542,
+              "max": 57.150108,
+              "mean": 54.593446,
+              "harmonic_mean": 54.57814
+            },
+            "psnr_cr": {
+              "min": 55.253039,
+              "max": 59.013357,
+              "mean": 56.505788,
+              "harmonic_mean": 56.492169
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-sapphire-roof-v2.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "전체 프레임 품질 기준을 통과하지 못함"
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/swallow-accept-ruby-v2.mp4",
+        "bytes": 769571,
+        "sha256": "5a097609477efa214599f736e8b730741a7758beaaef7a532f3156852bb00003"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/swallow-accept-ruby-v2.mp4",
+        "bytes": 769571,
+        "sha256": "5a097609477efa214599f736e8b730741a7758beaaef7a532f3156852bb00003"
+      },
+      "tested": [
+        {
+          "file": "swallow-accept-ruby-v2.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 769571,
+          "after_bytes": 851707,
+          "savings_fraction": -0.10673,
+          "before_sha256": "5a097609477efa214599f736e8b730741a7758beaaef7a532f3156852bb00003",
+          "after_sha256": "f9cb429474611d84c9eacf4955cc50623ae2543163f3044dfedd45e5ee7cf006",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "swallow-accept-ruby-v2.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 769571,
+          "after_bytes": 767553,
+          "savings_fraction": 0.00262,
+          "before_sha256": "5a097609477efa214599f736e8b730741a7758beaaef7a532f3156852bb00003",
+          "after_sha256": "27d5f88d6358ec862af74902f4a55f4fec339fc307ae94682c59362dc93a08de",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "swallow-accept-ruby-v2.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 769571,
+          "after_bytes": 690791,
+          "savings_fraction": 0.10237,
+          "before_sha256": "5a097609477efa214599f736e8b730741a7758beaaef7a532f3156852bb00003",
+          "after_sha256": "ae7680d88e4150b65ca2229eb4dad6f70220c013ace659a0b716358c95e0dd7e",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 67,
+          "metrics": {
+            "vmaf": {
+              "min": 93.732444,
+              "max": 96.368939,
+              "mean": 94.721344,
+              "harmonic_mean": 94.718646
+            },
+            "float_ssim": {
+              "min": 0.998201,
+              "max": 0.999168,
+              "mean": 0.998568,
+              "harmonic_mean": 0.998568
+            },
+            "psnr_y": {
+              "min": 43.781635,
+              "max": 49.919322,
+              "mean": 45.300346,
+              "harmonic_mean": 45.27187
+            },
+            "psnr_cb": {
+              "min": 51.328653,
+              "max": 55.291983,
+              "mean": 52.652028,
+              "harmonic_mean": 52.640697
+            },
+            "psnr_cr": {
+              "min": 53.372869,
+              "max": 56.693556,
+              "mean": 54.523679,
+              "harmonic_mean": 54.511254
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-swallow-accept-ruby-v2.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "전체 프레임 품질 기준을 통과하지 못함"
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/swallow-leave-empty-v1.mp4",
+        "bytes": 729989,
+        "sha256": "f95fd1fb2a106bc0bbf48afb95549efe81ded79777c6356ed9b381f77ce6e5ca"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/swallow-leave-empty-v1.mp4",
+        "bytes": 729989,
+        "sha256": "f95fd1fb2a106bc0bbf48afb95549efe81ded79777c6356ed9b381f77ce6e5ca"
+      },
+      "tested": [
+        {
+          "file": "swallow-leave-empty-v1.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 729989,
+          "after_bytes": 777783,
+          "savings_fraction": -0.06547,
+          "before_sha256": "f95fd1fb2a106bc0bbf48afb95549efe81ded79777c6356ed9b381f77ce6e5ca",
+          "after_sha256": "b2ad688bf413f38f93d48c98dee21233f82635effd419667044fdeddafb1f290",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "swallow-leave-empty-v1.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 729989,
+          "after_bytes": 715918,
+          "savings_fraction": 0.01928,
+          "before_sha256": "f95fd1fb2a106bc0bbf48afb95549efe81ded79777c6356ed9b381f77ce6e5ca",
+          "after_sha256": "efb8471d448da5c98734416a55b85e55e11c614a7c10a136d13c96f2b7a328f5",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "swallow-leave-empty-v1.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 729989,
+          "after_bytes": 654044,
+          "savings_fraction": 0.10404,
+          "before_sha256": "f95fd1fb2a106bc0bbf48afb95549efe81ded79777c6356ed9b381f77ce6e5ca",
+          "after_sha256": "9c2078e7f4fc18efb68036689861544e4d998186095c9c750a9f22e39386a9f5",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 34,
+          "metrics": {
+            "vmaf": {
+              "min": 93.901855,
+              "max": 100.0,
+              "mean": 95.879927,
+              "harmonic_mean": 95.866852
+            },
+            "float_ssim": {
+              "min": 0.997865,
+              "max": 0.999352,
+              "mean": 0.998638,
+              "harmonic_mean": 0.998638
+            },
+            "psnr_y": {
+              "min": 44.416577,
+              "max": 49.467526,
+              "mean": 46.763172,
+              "harmonic_mean": 46.746355
+            },
+            "psnr_cb": {
+              "min": 51.698119,
+              "max": 54.740639,
+              "mean": 53.730266,
+              "harmonic_mean": 53.722376
+            },
+            "psnr_cr": {
+              "min": 53.27269,
+              "max": 55.843201,
+              "mean": 55.159508,
+              "harmonic_mean": 55.152804
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-swallow-leave-empty-v1.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "전체 프레임 품질 기준을 통과하지 못함"
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/swallow-question-ruby-v2.mp4",
+        "bytes": 438376,
+        "sha256": "59cf3aaf070cd6cc204141c7ca3d6275d10c0680e7fce38f26a06f7ca57068fc"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/swallow-question-ruby-v2.mp4",
+        "bytes": 438376,
+        "sha256": "59cf3aaf070cd6cc204141c7ca3d6275d10c0680e7fce38f26a06f7ca57068fc"
+      },
+      "tested": [
+        {
+          "file": "swallow-question-ruby-v2.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 438376,
+          "after_bytes": 649350,
+          "savings_fraction": -0.48126,
+          "before_sha256": "59cf3aaf070cd6cc204141c7ca3d6275d10c0680e7fce38f26a06f7ca57068fc",
+          "after_sha256": "c171fdd84d64b7b929355c4fe25b0410a900d6ff5fff55a2a7b7a682452eadf4",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "swallow-question-ruby-v2.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 438376,
+          "after_bytes": 593724,
+          "savings_fraction": -0.35437,
+          "before_sha256": "59cf3aaf070cd6cc204141c7ca3d6275d10c0680e7fce38f26a06f7ca57068fc",
+          "after_sha256": "fb8637850b32a407b0d30d748c2d9bf7fc41aaad6762cb51e6b6fa9ffd7b7652",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "swallow-question-ruby-v2.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 438376,
+          "after_bytes": 540936,
+          "savings_fraction": -0.23395,
+          "before_sha256": "59cf3aaf070cd6cc204141c7ca3d6275d10c0680e7fce38f26a06f7ca57068fc",
+          "after_sha256": "e24aaa9947ee332eedfd6fc79d1086442f6a03f6288a7d2d7cfe1371d043d314",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "시험한 설정의 절감량이 기준 미만"
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/swallow-refuse-ruby-v2.mp4",
+        "bytes": 744467,
+        "sha256": "9fb5fd3c903c12b658f1bdf4f30927810587d099fa9f19786b6f327c1163bdb3"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/swallow-refuse-ruby-v2.mp4",
+        "bytes": 744467,
+        "sha256": "9fb5fd3c903c12b658f1bdf4f30927810587d099fa9f19786b6f327c1163bdb3"
+      },
+      "tested": [
+        {
+          "file": "swallow-refuse-ruby-v2.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 744467,
+          "after_bytes": 814276,
+          "savings_fraction": -0.09377,
+          "before_sha256": "9fb5fd3c903c12b658f1bdf4f30927810587d099fa9f19786b6f327c1163bdb3",
+          "after_sha256": "0c0aceec99c097522ba69dbe8fcc1ff67c3817c68a8cab51c8097dbf4bef04d5",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "swallow-refuse-ruby-v2.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 744467,
+          "after_bytes": 738344,
+          "savings_fraction": 0.00822,
+          "before_sha256": "9fb5fd3c903c12b658f1bdf4f30927810587d099fa9f19786b6f327c1163bdb3",
+          "after_sha256": "49a78e3ee5e0dad7df72cc5b92d2038afc352bfe1e530073724105f31dd7e6ea",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "swallow-refuse-ruby-v2.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 744467,
+          "after_bytes": 670272,
+          "savings_fraction": 0.09966,
+          "before_sha256": "9fb5fd3c903c12b658f1bdf4f30927810587d099fa9f19786b6f327c1163bdb3",
+          "after_sha256": "c34c0b98555d46a105c83672111a48e2bc89232c0e552bf959e0de0c556c0839",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 5,
+          "metrics": {
+            "vmaf": {
+              "min": 94.350498,
+              "max": 96.317891,
+              "mean": 95.112284,
+              "harmonic_mean": 95.110884
+            },
+            "float_ssim": {
+              "min": 0.998443,
+              "max": 0.999363,
+              "mean": 0.998722,
+              "harmonic_mean": 0.998722
+            },
+            "psnr_y": {
+              "min": 44.228717,
+              "max": 49.944849,
+              "mean": 45.453486,
+              "harmonic_mean": 45.444958
+            },
+            "psnr_cb": {
+              "min": 51.834558,
+              "max": 55.186601,
+              "mean": 53.156868,
+              "harmonic_mean": 53.151941
+            },
+            "psnr_cr": {
+              "min": 53.544884,
+              "max": 56.4594,
+              "mean": 54.785049,
+              "harmonic_mean": 54.781926
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-swallow-refuse-ruby-v2.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "전체 프레임 품질 기준을 통과하지 못함"
+    },
+    {
+      "before": {
+        "path": "web/dist/assets/reactions/swallow-rest-ledge-v1.mp4",
+        "bytes": 685085,
+        "sha256": "2666f869e1930cd0177173c7c45638a1bc083511e85421b7bd1fb026ef5fedda"
+      },
+      "after": {
+        "path": "web/dist/assets/reactions/swallow-rest-ledge-v1.mp4",
+        "bytes": 685085,
+        "sha256": "2666f869e1930cd0177173c7c45638a1bc083511e85421b7bd1fb026ef5fedda"
+      },
+      "tested": [
+        {
+          "file": "swallow-rest-ledge-v1.mp4",
+          "crf": 20,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 685085,
+          "after_bytes": 724101,
+          "savings_fraction": -0.05695,
+          "before_sha256": "2666f869e1930cd0177173c7c45638a1bc083511e85421b7bd1fb026ef5fedda",
+          "after_sha256": "7c335c4f29d341d82c6ec53b97806b5814cb3a8b6c7d029c7ee795766d8683bd",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "file": "swallow-rest-ledge-v1.mp4",
+          "crf": 21,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 685085,
+          "after_bytes": 658390,
+          "savings_fraction": 0.03897,
+          "before_sha256": "2666f869e1930cd0177173c7c45638a1bc083511e85421b7bd1fb026ef5fedda",
+          "after_sha256": "c46255c6d4c028d6d1430f517a348cc9bc416f07df6cfab3f058515219ae5090",
+          "eligible_for_quality_test": false,
+          "passes_all_numeric_gates": false
+        },
+        {
+          "eligible_for_quality_test": true,
+          "file": "swallow-rest-ledge-v1.mp4",
+          "crf": 22,
+          "encode_options": [
+            "-map",
+            "0:v:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "slow",
+            "-crf",
+            "22",
+            "-pix_fmt",
+            "yuv420p",
+            "-fps_mode",
+            "passthrough",
+            "-map_metadata",
+            "-1",
+            "-movflags",
+            "+faststart"
+          ],
+          "before_bytes": 685085,
+          "after_bytes": 596297,
+          "savings_fraction": 0.1296,
+          "before_sha256": "2666f869e1930cd0177173c7c45638a1bc083511e85421b7bd1fb026ef5fedda",
+          "after_sha256": "626f45a419b21eb33cb7af39f2a6b782ff149f412a8f8db7a36cc5b22460ceb6",
+          "stream_properties_match": true,
+          "stream_difference": [],
+          "all_frame_timestamps_equal": true,
+          "frames_compared": 121,
+          "worst_vmaf_frame": 42,
+          "metrics": {
+            "vmaf": {
+              "min": 93.888192,
+              "max": 96.284693,
+              "mean": 94.810985,
+              "harmonic_mean": 94.809325
+            },
+            "float_ssim": {
+              "min": 0.998239,
+              "max": 0.999343,
+              "mean": 0.998692,
+              "harmonic_mean": 0.998692
+            },
+            "psnr_y": {
+              "min": 44.709965,
+              "max": 49.719793,
+              "mean": 46.159148,
+              "harmonic_mean": 46.144231
+            },
+            "psnr_cb": {
+              "min": 52.442576,
+              "max": 55.130033,
+              "mean": 53.397387,
+              "harmonic_mean": 53.390847
+            },
+            "psnr_cr": {
+              "min": 54.061338,
+              "max": 56.495468,
+              "mean": 54.949342,
+              "harmonic_mean": 54.94383
+            }
+          },
+          "frame_metrics_path": "output/assets/reaction-compression-2026-11-23/metrics/crf-22-swallow-rest-ledge-v1.json",
+          "passes_all_numeric_gates": false
+        }
+      ],
+      "result": "기존 편집본 유지",
+      "reason": "전체 프레임 품질 기준을 통과하지 못함"
+    }
+  ],
+  "browser_verification": {
+    "evidence": "output/assets/reaction-compression-2026-11-23/browser-results.json",
+    "checks_passed": 22
+  }
+}

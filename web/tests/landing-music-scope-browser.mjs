@@ -1,4 +1,4 @@
-// Helios stays landing-only after restoring the original art. The legacy video poster may load in portrait.
+// Helios stays landing-only after restoring the original art. The still image should be the only background request in each orientation.
 // Synthetic Chrome, in-memory store, port 0, stubbed play(). Usage: IYAGI_QA_OUTPUT=<dir> node tests/landing-music-scope-browser.mjs
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -24,9 +24,9 @@ const playedPath = async page => new URL(await page.evaluate(() => window.__play
 const enable = async page => { await page.evaluate(() => document.querySelector('#music-toggle').click()); await page.waitForFunction(() => window.__played); return playedPath(page); };
 try {
   for (const [name, viewport, shown, hidden] of [
-    ['tablet-landscape', { width: 1180, height: 820 }, '/assets/landing-bg-poster.jpg', ['/assets/scene-portrait.png', '/assets/landing-worlds-wide-v1.webp', '/assets/landing-atmosphere-tablet-v1.webp']],
-    ['laptop', { width: 1366, height: 768 }, '/assets/landing-bg-poster.jpg', ['/assets/scene-portrait.png', '/assets/landing-worlds-wide-v1.webp', '/assets/landing-atmosphere-wide-v1.webp']],
-    ['portrait', { width: 820, height: 1180 }, '/assets/scene-portrait.png', ['/assets/landing-worlds-portrait-v1.webp', '/assets/landing-atmosphere-portrait-v1.webp']],
+    ['tablet-landscape', { width: 1180, height: 820 }, '/assets/landing-bg-poster.webp', ['/assets/landing-bg-poster.jpg', '/assets/scene-portrait.png', '/assets/scene-portrait.webp', '/assets/landing-worlds-wide-v1.webp', '/assets/landing-atmosphere-tablet-v1.webp']],
+    ['laptop', { width: 1366, height: 768 }, '/assets/landing-bg-poster.webp', ['/assets/landing-bg-poster.jpg', '/assets/scene-portrait.png', '/assets/scene-portrait.webp', '/assets/landing-worlds-wide-v1.webp', '/assets/landing-atmosphere-wide-v1.webp']],
+    ['portrait', { width: 820, height: 1180 }, '/assets/scene-portrait.webp', ['/assets/scene-portrait.png', '/assets/landing-bg-poster.jpg', '/assets/landing-bg-poster.webp', '/assets/landing-worlds-portrait-v1.webp', '/assets/landing-atmosphere-portrait-v1.webp']],
   ]) {
     const page = await open(viewport), requested = new Set();
     page.on('request', r => requested.add(new URL(r.url()).pathname));

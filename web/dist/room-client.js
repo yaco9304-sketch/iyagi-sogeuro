@@ -1,8 +1,8 @@
 import { roomProtocol } from './dialogue-activity.js';
 import { friendHostRecoveryVersion, newHostKey, normalizeHostKey } from './friend-host-key.js';
+import { roomSessionKey as sessionKey, roomPendingKey as pendingKey } from './story-storage-keys.js';
 // Protocols a saved session polls with. A room answers with its own protocol, which the session keeps.
 const knownProtocols = [5, 6, 7, 8, 9];
-const sessionKey = 'iyagi-room-v1', pendingKey = 'iyagi-room-pending-v1';
 const read = key => { try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; } };
 const validSession = value => value && /^\d{6}$/.test(value.code) && /^[a-f0-9]{64}$/.test(value.token);
 

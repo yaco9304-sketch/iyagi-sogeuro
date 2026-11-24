@@ -4,7 +4,10 @@ import { createAttempt, validAttempt, episodeFor } from './story-engine.js';
 import { applyPresentation } from './book-presentation.js';
 import { ensembleWorks, isEnsemble } from './ensemble-content.js';
 import { experienceComparisonRoute, experienceComparisonIds } from './experience-comparison.js';
-import { openPerspectiveReading } from './react/auxiliary-workspace.js';
+import { openPerspectiveReading } from './react/perspective-panel.js';
+import { prepareShelfArt } from './book-selection.js';
+import { attemptStorageKey as storageKey } from './story-storage-keys.js';
+import { attachRoomTurnNotice } from './turn-notice.js';
 import { ClassReadingWriting } from './class-reading-writing.js';
 import { ClassroomDialogue } from './classroom-dialogue.js';
 import { isDialogueActivity, dialogueRecordCurrent } from './dialogue-activity.js';
@@ -43,6 +46,7 @@ let episode = defaultEpisode;
 let selectedEpisodeId = defaultEpisode.id;
 const roleById = (id, attempt) => (attempt ? episodeFor(attempt) : episode).roles.find(role => role.id === id);
 import { roomClient as room } from './room-client.js';
+attachRoomTurnNotice(room, getEpisode);
 const readingWriting = new ClassReadingWriting(room);
 // The teacher's stage timer, shown on every class activity screen (src/room/ClassTimer.tsx).
 const classTimerHost = Object.assign(document.createElement('div'), { className: 'class-timer-host' });
@@ -69,7 +73,6 @@ let bookBackAt = -Infinity;
 
 const container = document.querySelector('#experience');
 const landing = document.querySelector('.landing');
-const storageKey = 'iyagi-attempts-v1';
 const notice = document.querySelector('#story-save-status');
 const utilityNav = document.querySelector('.utility-nav');
 let library = { version: 1, activeId: null, attempts: [] };
@@ -90,6 +93,7 @@ const entryStore = createEntryStore({
 });
 function disposeEntry() { entryWorkspace?.dispose(); entryWorkspace = null; }
 function renderEntry() {
+  if (location.hash === '#group') prepareShelfArt();
   disposeBooks(); disposeLegacyScene(); disposeRecords();
   container.classList.remove('preparation-page'); container.classList.toggle('group-entry-page', location.hash !== '#lobby'); container.classList.toggle('class-entry-page', location.hash.startsWith('#class'));
   if (!entryWorkspace) { utilityNav.remove(); notice.remove(); container.replaceChildren(); entryWorkspace = mountEntryWorkspace(container, { store:entryStore, utility:utilityNav, notice, offline:location.protocol==='file:' }); }
@@ -274,6 +278,7 @@ function startBook(work, role, mode) {
   } else start('solo', role);
 }
 function renderBooks() {
+  prepareShelfArt();
   container.classList.add('preparation-page'); container.classList.remove('group-entry-page', 'class-entry-page');
   if (!bookWorkspace) {
     utilityNav.remove(); notice.remove(); container.replaceChildren();
@@ -482,11 +487,6 @@ function render() {
   }
   renderBooks();
 }
-
-document.querySelectorAll('[data-mode]').forEach(element => element.addEventListener('click', () => {
-  pendingParent = null;
-  go(element.dataset.mode === 'solo' ? '#solo' : '#group');
-}));
 
 // The shelf puts the home link where book-back was. A repeated tap stays on the shelf.
 container.addEventListener('click',event=>{if(event.target.closest('.chapter-nav a[href="#"]')&&performance.now()-bookBackAt<600)event.preventDefault();});

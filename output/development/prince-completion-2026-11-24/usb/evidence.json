@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "classic file origin boot",
+    "second-night replay and local scene image decode",
+    "source/reflection paging keeps same textarea",
+    "synopsis native focus",
+    "shared settings preserve thought",
+    "two separate attempts and private text download"
+  ],
+  "network": [],
+  "errors": [],
+  "scope": "Chrome file URI/touch emulation; no HTTP, server or physical USB device observation"
+}

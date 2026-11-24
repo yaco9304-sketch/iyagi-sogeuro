@@ -33,7 +33,10 @@ const shelfListeners = new Set();
 export const isShelfReady = () => shelfReady;
 export function subscribeShelfReady(listener) { shelfListeners.add(listener); return () => shelfListeners.delete(listener); }
 export const shelfArtAttribute = () => `data-binding-shelf data-shelf-art="${shelfReady}" data-large="${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--read-scale')) > 1.2}"`;
-{
+let shelfRequested = false;
+export function prepareShelfArt() {
+  if (shelfRequested) return;
+  shelfRequested = true;
   Promise.all(['study-room-empty-v2.webp', ...Object.values(bindings).map(name => `binding-${name}-v1.webp`)].map(file => {
     const image = new Image();
     image.src = new URL(`./assets/shelf/${file}`, import.meta.url).href;

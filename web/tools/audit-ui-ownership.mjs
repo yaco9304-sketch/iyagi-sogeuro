@@ -46,6 +46,7 @@ const used = new Set(
 );
 const migrated = [
   "dist/app.js",
+  "dist/story-startup.js",
   "dist/story-app.js",
   "dist/classroom.js",
   "dist/ensemble-ui.js",

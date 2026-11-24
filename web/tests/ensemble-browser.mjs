@@ -96,7 +96,11 @@ async function writeReflection(page, index, isSolo = false) {
 }
 
 try {
-  for (const id of Object.keys(ensembleWorks)) {
+  const prince = 'happy-prince-v1';
+  const classroomScenarios = Object.keys(ensembleWorks).map(id => ({ id, discussion: id === prince ? 'unasked' : null }));
+  for (const discussion of ['delivered', 'writer', 'last-sapphire', 'gold']) classroomScenarios.push({ id: prince, discussion });
+  for (const { id, discussion } of classroomScenarios) {
+    const captureName = discussion && discussion !== 'unasked' ? `${id}-${discussion}` : id;
     const teacher = await pageFor({ width: 1366, height: 768 });
     await teacher.goto(`${base}/teacher.html`);
     await openTeacherTask(teacher, 'create');
@@ -136,11 +140,38 @@ try {
         }
         await confirmRole(page);
         await openDecision(page);
-        const choiceIndex = id === 'happy-prince-v1' && pair === 1 && current.revision === 0 ? 1 : 0;
-        await page.locator('[name=action]').nth(choiceIndex).check();
+        let action;
+        if (discussion === 'unasked' && pair === 0) {
+          if (current.node === 'ruby-request') action = 'withdraw';
+          if (current.node === 'ruby-no-request') action = 'leave';
+        }
+        if (discussion === 'delivered') {
+          if (pair === 0 && current.node === 'ruby-report') action = 'brief';
+          if (pair === 1 && current.node === 'ruby-deliver') action = 'return';
+        }
+        if (discussion === 'writer' && pair === 1) {
+          if (current.node === 'eye-answer') action = 'object';
+          if (current.node === 'writer-look') action = 'wait';
+          if (current.node === 'writer-return') action = 'brief';
+        }
+        if (discussion === 'delivered') {
+          if (current.node === 'writer-prince-reply') action = 'travel';
+          if (current.node === 'eye-travel-choice') action = 'leave';
+        }
+        if (discussion === 'writer') {
+          if (pair === 0 && current.node === 'last-request') action = 'keep';
+          if (pair === 1 && current.node === 'last-answer') action = 'decline';
+        }
+        if (discussion === 'last-sapphire' && pair === 1 && current.node === 'gold-answer') action = 'rest';
+        if (discussion === 'gold' && pair === 1) {
+          if (current.node === 'gold-observe') action = 'return';
+          if (current.node === 'gold-return') action = 'brief';
+        }
+        const choice = action ? page.locator(`[name=action][value=${action}]`) : page.locator('[name=action]').first();
+        await choice.check();
         if (turns === 1) {
           primaryBottom = await checkDecisionGeometry(page, id);
-          await page.screenshot({ path: `${out}/${id}-active-tablet.png` });
+          await page.screenshot({ path: `${out}/${captureName}-active-tablet.png` });
           await openSpeech(page);
           await page.locator('#speech').fill('첫째 쌍의 개인 대사');
           await page.reload();
@@ -150,21 +181,63 @@ try {
           assert.equal(await page.locator('#speech').inputValue(), '첫째 쌍의 개인 대사');
           await page.keyboard.press('Escape');
           assert(await page.locator('#write-own .story-info-trigger').evaluate(button => document.activeElement === button));
-          assert(await page.locator('[name=action]').first().isChecked());
+          assert(await choice.isChecked());
         }
         await sendAction(page);
         await first.waitForFunction(revision => window.qaRoom.snapshot?.current?.revision > revision, current.revision);
         ({ current } = await snapshot(first));
       }
     }
-    for (const page of students) await openOriginal(page);
+    await openOriginal(students[0]);
+    assert.equal(await students[0].locator('.learning-comparisons').count(), 0);
+    for (const page of students.slice(1)) await openOriginal(page);
     for (const [index, page] of students.entries()) {
       await page.locator('.learning-comparisons > summary').click();
-      assert.equal(await page.locator('.pair-discussion').count(), id === 'happy-prince-v1' ? 1 : 0);
-      if (id === 'happy-prince-v1') {
-        const labels = await page.locator('.pair-discussion li').allTextContents();
-        assert.equal(labels.length, 2);
-        assert.notEqual(labels[0].slice(5), labels[1].slice(5));
+      assert.equal(await page.locator('.pair-discussion').count(), discussion ? 1 : 0);
+      if (discussion) {
+        assert.equal(await page.locator('.learning-comparisons > summary').textContent(), '두 쌍의 결과를 보고 모둠에서 이야기하기');
+        const [witness, reading] = await page.locator('.pair-discussion li').allTextContents();
+        assert.equal(await page.locator('.pair-discussion li').count(), 2);
+        assert.equal(await page.locator('.learning-comparisons .critique-question').count(), 0);
+        const results = page.locator('.learning-comparisons .compare');
+        assert(await results.getByRole('heading', { name: '1쌍의 결과' }).isVisible());
+        assert(await results.getByRole('heading', { name: '2쌍의 결과' }).isVisible());
+        if (discussion === 'gold') {
+          assert.match(witness, /제비는 거리에서 무엇을 보거나 들었나요\? 왕자는 제비에게 어디까지 들었나요\?/);
+          assert.equal(witness.includes('제비가 거리에서 보거나 들은 일도 전해 들었어요.'), index < 2);
+          assert.equal(witness.includes('금박을 나눠 준 결과만 들었어요.'), index >= 2);
+          assert.match(reading, /이제 우리에게 빵이 있어!/);
+          assert.match(reading, /이제 아름답지 않으니 더는 쓸모가 없군\./);
+          assert.match(await results.textContent(), /금박을 나누어 주겠다고 답하고 전하기/);
+          assert.doesNotMatch(await results.textContent(), /본 일을 생각하며 먼저 왕자 곁으로 돌아가기/);
+        } else if (discussion === 'last-sapphire') {
+          assert.match(witness, /하룻밤은 머물면서 왕자님의 심부름을 할게요\./);
+          assert.match(witness, /늘 곁에 있을게요\./);
+          assert.match(reading, /그렇게 들린 까닭을 이야기 속 장면을 들어/);
+          assert.match(await results.textContent(), /지금은 쉬어야 한다고 답하기/);
+          assert.match(await results.textContent(), /금박을 나누어 주겠다고 답하고 전하기/);
+        } else if (discussion === 'writer') {
+          assert.match(witness, /제비는 작가의 방에서 무엇을 보거나 들었나요\? 왕자는 제비에게 무엇을 전해 들었나요\?/);
+          assert.equal(witness.includes('작가가 한 말도 전해 들었어요.'), index < 2);
+          assert.equal(witness.includes('보석을 전했다는 말만 들었어요.'), index >= 2);
+          assert.match(reading, /대단한 누군가가 내 글을 좋아해서 보냈나 봐\./);
+          assert.match(reading, /작가는 왜 그렇게 생각했을까요\? 우리는 작가가 모르는 어떤 일을 알고 있나요\?/);
+          assert.match(await results.textContent(), /작가가 한 말과 보석을 놓은 일을 함께 전하기/);
+          assert.match(await results.textContent(), /이번에는 전달을 마쳤다는 말까지만 하기/);
+          assert.doesNotMatch(await results.textContent(), /현장에서 들은 말은 마음에 두고/);
+          assert.match(await results.textContent(), /남은 눈의 보석을 지키기/);
+          assert.match(await results.textContent(), /더는 눈의 보석을 떼지 않겠다고 답하기/);
+        } else if (discussion === 'delivered') {
+          assert.match(witness, /제비는 아이의 방에서 무엇을 봤나요\? 왕자는 돌아온 제비에게 어떤 이야기를 들었나요\?/);
+          assert.match(reading, /이상해요\. 이렇게 추운데도 몸이 아주 따뜻하게 느껴져요\./);
+          assert.match(await results.textContent(), /제비는 작가에게 보석을 전한 뒤/);
+          assert.match(await results.textContent(), /루비를 받은 사람은 없다/);
+        } else {
+          assert.match(witness, /처음 루비가 나왔을 때.*내가 맡은 인물은 무엇을 보거나 들었나요/);
+          assert.equal(witness.includes('우리 쌍에서 제비는 지붕 너머로 날아갔어요.'), index < 2);
+          assert.match(reading, /하룻밤만 내 곁에 머물며 심부름을 해 주지 않겠니\?/);
+          assert.match(await results.textContent(), /지붕 너머로 날아갔다/);
+        }
       }
       await page.locator('.learning-comparisons > summary').click();
       await writeReflection(page, index);
@@ -175,14 +248,14 @@ try {
     await teacher.locator('[data-do=writing-load]').click();
     await teacher.getByText('학생4', { exact: false }).first().waitFor();
     assert((await teacher.locator('body').textContent()).includes('내 해석 3'));
-    await students[0].screenshot({ path: `${out}/${id}-finish-mobile.png`, fullPage: true });
+    await students[0].screenshot({ path: `${out}/${captureName}-finish-mobile.png`, fullPage: true });
     teacher.on('dialog', dialog => dialog.accept());
     await openTeacherTask(teacher, 'monitor');
     await teacher.locator('[data-command=close]').click();
     await openTeacherTask(teacher, 'storage');
     await teacher.locator('[data-do=writing-delete]').click();
     await teacher.getByText('서버 수집 글을 지웠습니다.').waitFor();
-    report.works.push({ id, turns, primaryBottom, authoredDraftReload: true, privateReflection: true, deletion: true });
+    report.works.push({ id, ...(discussion ? { discussion } : {}), turns, primaryBottom, authoredDraftReload: true, privateReflection: true, deletion: true });
     for (const page of [...students, teacher]) await page.context().close();
   }
 

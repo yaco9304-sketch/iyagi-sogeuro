@@ -10,7 +10,7 @@ import { ensembleEvidence, ensembleLearning } from '../dist/ensemble-learning.js
 import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleArt } from '../dist/ensemble-art.js';
 import { ensembleArtCatalog } from '../dist/ensemble-art-catalog.js';
-import { ensembleDigest } from '../server/ensemble-flow.js';
+import { ensembleDigest, ensemblePublic } from '../server/ensemble-flow.js';
 import { solo as parseSolo } from '../src/contracts/ensemble.ts';
 import { createEnsembleStore } from '../src/services/ensemble-store.ts';
 import { ensembleStateKey } from './ensemble-state-key.js';
@@ -63,7 +63,7 @@ test('early withdrawal leaves the swallow a real choice and the ruby untouched',
     assert(validEnsembleWorld(end));
     const learning = ensembleLearning(ensembleWorldView(end, 'me'));
     assert.equal(learning.own.action, 'withdraw');
-    assert.match(learning.question, /루비를 옮기는 일을 맡기지 않았어요/);
+    assert.match(learning.question, end === leave ? /“하룻밤만”/ : /“하룻밤은 머물면서”/);
     assert.equal(learning.reply.action, end === leave ? 'leave' : 'rest');
     assert(learning.pages.some(page => page.title === '하룻밤을 부탁하는 왕자'));
   }
@@ -110,8 +110,12 @@ for (const episode of works) {
       function explore(world) {
         if (world.node === 'end') {
           const learning = ensembleLearning(ensembleWorldView(world, world.members[seat]));
-          assert([learning.own, learning.reply, learning.received].some(event =>
-            event && work.nodes[event.node].readingQuestions?.[event.action] === learning.question), learning.question);
+          if (episode === prince && learning.own?.action === 'withdraw' && learning.reply?.node === 'ruby-no-request') {
+            assert.match(learning.question, learning.reply.action === 'leave' ? /“하룻밤만”/ : /“하룻밤은 머물면서”/);
+          } else {
+            assert([learning.own, learning.reply, learning.received].some(event =>
+              event && work.nodes[event.node].readingQuestions?.[event.action] === learning.question), learning.question);
+          }
           if (!sources.has(learning.scene)) {
             const page = learning.pages[0];
             assert(ensembleEvidence(episode, ensembleVersion, learning.scene, {page:page.index, block:0}));
@@ -182,6 +186,7 @@ test('solo reads a pinned old partner turn and archives it before using the new 
     const end = store.getSnapshot().screen;
     assert.equal(end.kind, 'ending');
     assert.equal(end.learning.reply.action, 'rest');
+    assert.match(end.learning.aftermath, /내 발치에 앉아 날개를 접었다/);
     assert.equal(end.question, end.learning.question);
     await store.readOriginal();
     const page = end.pages[0];
@@ -197,6 +202,58 @@ test('solo reads a pinned old partner turn and archives it before using the new 
     assert.equal(saved.world.reflections.me.sourceMark.page, page.index);
     assert.equal(saved.world.reflections.me.text, '체험에서는 제비가 잠깐 쉬었지만 작품에서는 일을 맡았다.');
     assert.deepEqual([saved.world.reflections.me.lens, saved.world.reflections.me.lensEvent], ['both', end.learning.own.id]);
+  } finally {
+    if (priorStorage) Object.defineProperty(globalThis, 'localStorage', priorStorage);
+    else delete globalThis.localStorage;
+  }
+});
+
+test('early prince endings use each role’s public aftermath in class and after reopening solo', () => {
+  const stored = new Map();
+  const priorStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)}
+  });
+  try {
+    const cases = [
+      [['withdraw', 'leave'], /제비가 지붕 너머로 날아가는/, /나는 루비를 옮기지 않고 지붕 너머로 날아갔다/, '하룻밤을 부탁하는 왕자'],
+      [['ask', 'tell', 'withdraw', 'rest'], /제비는 내 발치에 앉아/, /나는 왕자 발치에서 날개를 접고/, '하룻밤을 부탁하는 왕자'],
+      [['request', 'decline', 'release'], /나는 제비를 보내 주었고/, /왕자는 나를 보내 주었고/, '하룻밤을 부탁하는 왕자'],
+      [['request', 'accept', 'return'], /제비는 보석을 전하기 전에 돌아와/, /왕자에게 맡을 수 없다고 알렸다/, '추운 밤에 따뜻하다는 말']
+    ];
+    for (const [actions, princeLine, swallowLine, title] of cases) {
+      const speech = '내 말은 이대로 남겨 둘게요.';
+      const world = actions.reduce((w, action) => advance(w, action, speech), createEnsembleWorld(prince, ['me', 'partner'], 'ensemble-v5'));
+      assert.equal(world.node, 'end');
+      assert.equal(world.facts.rubyDelivered, undefined);
+      const room = { episode: prince, activityVersion: 'ensemble-v5', worlds: [world] };
+      for (const [seat, expected] of [princeLine, swallowLine].entries()) {
+        const member = world.members[seat];
+        const view = ensemblePublic(room, {id:member});
+        const learning = ensembleLearning(view);
+        assert.match(learning.aftermath, expected);
+        assert.match(learning.aftermath, /원작/);
+        assert(learning.pages.some(page => page.title === title));
+        assert(view.events.every(event => event.speech === speech));
+        const soloWorld = seat === 0 ? world : {...world, members: world.members.toReversed()};
+        const id = `prince-aftermath-${actions.at(-1)}-${seat}`;
+        stored.set(`iyagi-ensemble-solo-v1:${prince}:seat${seat}`, JSON.stringify({id, world:soloWorld}));
+        const store = createEnsembleStore(`?solo=${prince}&seat=${seat}`);
+        const end = store.getSnapshot().screen;
+        assert.equal(end.kind, 'ending');
+        assert.equal(end.learning.aftermath, learning.aftermath);
+        assert(end.scene.view.events.every(event => event.speech === speech));
+        store.setText('내가 쓰던 감상');
+        assert.equal(createEnsembleStore(`?solo=${prince}&seat=${seat}`).getSnapshot().draft.text, '내가 쓰던 감상');
+      }
+      const old = play(prince, actions, 'ensemble-v4');
+      assert.equal(ensembleLearning(ensembleWorldView(old, 'me')).aftermath, undefined);
+      stored.set(`iyagi-ensemble-solo-v1:${prince}:seat0`, JSON.stringify({id:'old-ending', world:old}));
+      const oldEnd = createEnsembleStore(`?solo=${prince}&seat=0`).getSnapshot().screen;
+      assert.equal(oldEnd.kind, 'ending');
+      assert.equal(oldEnd.learning.aftermath, undefined);
+    }
   } finally {
     if (priorStorage) Object.defineProperty(globalThis, 'localStorage', priorStorage);
     else delete globalThis.localStorage;

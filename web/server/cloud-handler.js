@@ -27,9 +27,7 @@ async function bufferedRequest(request) {
     }
     if (content.length > writingBodyLimit) throw new RoomError(413, '입력한 내용이 너무 길어요.');
   }
-  return Object.assign(Readable.from(content.length ? [content] : []), {
-    url: url.pathname + url.search, method: request.method, headers: request.headers, content,
-  });
+  return { url: url.pathname + url.search, method: request.method, headers: request.headers, content };
 }
 
 // What the storage layer needs to find the right partition: method, path and, for a create, its request id.
@@ -55,7 +53,8 @@ export function cloudHandler(transaction = partitionedCloudStore) {
           writeHead(status, headers) { result = { status, headers }; },
           end(body) { result.body = body; },
         };
-        await requestHandler(store)(incoming, buffered);
+        const attempt = Object.assign(Readable.from(incoming.content.length ? [incoming.content] : []), incoming);
+        await requestHandler(store)(attempt, buffered);
         if (result.status >= 500) throw new Error('API failed; cloud transaction rolled back');
         return result;
       }, routing(incoming));

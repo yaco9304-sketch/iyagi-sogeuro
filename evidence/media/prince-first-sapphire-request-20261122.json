@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-22",
+  "work": "행복한 왕자",
+  "events": [
+    "eye-request/request",
+    "eye-reply/ask"
+  ],
+  "viewer": "제비",
+  "model": "Kling 4.0",
+  "tool": "Higgsfield",
+  "editor": "https://higgsfield.ai/ko/ai/video",
+  "original": {
+    "path": "output/assets/higgsfield-prince-first-sapphire-2026-11-22/originals/first-sapphire-request-v1.mp4",
+    "sha256": "22d595bee4fbcfa8a3cb45bdb7da533e04b73f20d11d50dcff865365b58244a9"
+  },
+  "review": "금속 동상의 얼굴에 천천히 다가간다. 두 눈에 박힌 푸른 보석과 얼굴에 그려진 눈물 자국은 그대로 남는다.",
+  "review_limits": [
+    "화면이 가까워지는 폭이 작고 시작 프레임의 640×360 잘라낸 부분이 다른 컷보다 부드럽게 보인다."
+  ],
+  "rights": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+  "prompt_sent": "Start from this exact frame: a soft moonlit night watercolor with fine ink outlines, seen from a small bird's position looking up at the statue of the Happy Prince. The statue is made entirely of gilded metal and stays completely still for the whole shot: the crown, face, mouth, both eyes, the tear lines on the cheeks, the hands and the cape do not move, and no new tears appear. Both eyes are matte deep-blue sapphires; both stay in place and clearly visible for the entire shot. Only the camera moves: a slow, small push-in toward the sapphire eye on the right side of the picture, ending on a slightly closer view of the face where both blue sapphire eyes are still fully visible. No gem is removed, touched or carried; nothing is given away. The lower edge of the frame stays on the hands and cape; no red ruby and no sword-hilt gem come into view. One continuous shot, no cuts. The colors and moonlight stay the same. No bird, no people, no writer, no subtitles, no text, no speech, no glow, no sparkle.",
+  "generation_file_id": "hf_20261122_095001_ef3d58bf-5c07-481d-b916-44c576aef3ee",
+  "reference": {
+    "source": {
+      "path": "web/dist/assets/reading/prince-pov-v2.webp",
+      "sha256": "7337b29bb545b35a1e5a2757e06c389f5e28db527a8aa019d12955f0b03a0773"
+    },
+    "crop": {
+      "path": "output/assets/higgsfield-prince-first-sapphire-2026-11-22/inputs/first-eye-ref-crop-640x360.png",
+      "sha256": "9d4ea7b9ef7b420a9426c92c53bc6bafa41a48732bfcef7e573a0a93863e7d5f",
+      "filter": "crop=640:360:496:0",
+      "tool": "FFmpeg 9.0.1",
+      "scaled": false
+    }
+  },
+  "production": "output/assets/higgsfield-prince-first-sapphire-2026-11-22/production.json",
+  "generation_evidence": [
+    "output/assets/higgsfield-prince-first-sapphire-2026-11-22/evidence/02-before-submit-credits.png",
+    "output/assets/higgsfield-prince-first-sapphire-2026-11-22/evidence/03-after-submit.png",
+    "output/assets/higgsfield-prince-first-sapphire-2026-11-22/evidence/frames-first-sapphire-request-v1/face-compare-0.1-vs-4.9.png"
+  ],
+  "browser_evidence": "output/assets/higgsfield-prince-first-sapphire-2026-11-22/evidence/first-sapphire-browser-results.json",
+  "edit": {
+    "tool": "FFmpeg 9.0.1 및 cwebp 1.6.0",
+    "temporal_trim": false,
+    "duration_s": 5.041667,
+    "audio_tracks": 0,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": "24/1",
+    "aspect_ratio": "16:9",
+    "crop": false,
+    "faststart": true,
+    "poster": "편집본 첫 프레임 WebP",
+    "ffmpeg_options": "-map 0:v:0 -an -map_metadata -1 -vf scale=1280:720:flags=lanczos,setsar=1 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart",
+    "poster_quality": 84
+  },
+  "outputs": [
+    {
+      "path": "web/dist/assets/reactions/first-sapphire-request-v1.mp4",
+      "sha256": "38c54c183c14cd25a219e326e857a663677a328370608a9f89d59a4773a1892b"
+    },
+    {
+      "path": "web/dist/assets/reactions/first-sapphire-request-v1.webp",
+      "sha256": "1d8fe81b2f771d20b29327a89a31354ca74eb20fb51f92bd822f5fc765933b66"
+    },
+    {
+      "path": "web/dist/assets/reactions/first-sapphire-request-v1.vtt",
+      "sha256": "132d7df512ea72582727fb48f60683e2714f6a0077cf3ed14bf30526e55b9ed0"
+    }
+  ]
+}

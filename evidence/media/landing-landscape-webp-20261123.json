@@ -1,0 +1,45 @@
+{
+  "recorded_date": "2026-11-23",
+  "description": "기존 랜딩 가로 포스터의 동일 해상도 WebP.",
+  "rights": "원본의 권리와 기존 이력 승계. 추가 생성·다운로드·공개 권리 확인 없음.",
+  "existing_generation_evidence": [
+    "evidence/media/overrides.json#web/dist/assets/landing-bg-poster.jpg",
+    "evidence/media/overrides.json#web/dist/assets/landing-bg.mp4"
+  ],
+  "encoder": {
+    "tool": "cwebp 1.6.0 (libsharpyuv 0.4.2)",
+    "command": "cwebp -q 83 -m 6 -sharp_yuv -metadata all web/dist/assets/landing-bg-poster.jpg -o web/dist/assets/landing-bg-poster.webp",
+    "changes": "같은 픽셀 크기의 WebP 인코딩. 자르기·재배치·리사이즈 없음.",
+    "new_ai_generation": false
+  },
+  "measurement": {
+    "tool": "FFmpeg 9.0.1",
+    "command": "ffmpeg -i INPUT.jpg -i OUTPUT.webp -an -lavfi '[0:v]format=yuv444p[ref];[1:v]format=yuv444p[test];[ref][test]ssim' -f null -",
+    "basis": "전체 디코딩 프레임의 Y/U/V 구조 유사도. 1은 동일."
+  },
+  "asset": {
+    "source": {
+      "path": "web/dist/assets/landing-bg-poster.jpg",
+      "sha256": "14504309907f088571edea3e795a284a1920fcf36784c7b1a73e98618811997a",
+      "bytes": 412159,
+      "width": 1694,
+      "height": 1080
+    },
+    "derived": {
+      "path": "web/dist/assets/landing-bg-poster.webp",
+      "sha256": "82c9b1558d4c991687ec1d8c3f1cada6e72f61fef653ad7aa317005754df2d0b",
+      "bytes": 310300,
+      "width": 1694,
+      "height": 1080
+    },
+    "ssim": {
+      "Y": 0.981792,
+      "U": 0.988843,
+      "V": 0.988914,
+      "All": 0.986516
+    }
+  },
+  "active_use": "web/dist/index.html 가로 picture와 가로 조건의 preload. JPG는 형식 미지원 브라우저용 fallback이며 기존 JPG URL 보존.",
+  "visual_confirmation": "Chrome 1366×768, 움직임 줄이기를 사용한 원본과 파생본 실제 랜딩에서 인물 윤곽, 책 가장자리와 종이, 지붕과 나무의 선, 물가 색을 대조했다. 같은 구도와 단서를 확인했다.",
+  "cold_network_confirmation": "Chrome 및 Playwright WebKit에서 가로 움직임 줄이기/데이터 절약 상태의 새 브라우저 컨텍스트는 WebP 하나만 내려받았다. 실제 화면에서 WebP 디코딩까지 확인했다."
+}

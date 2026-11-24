@@ -16,39 +16,87 @@ async function noDuplicates(p){assert.deepEqual(await p.evaluate(()=>{const ids=
 try{
  for(const episode of episodes){
   const p=await pageFor();await p.goto(base+'/#solo');await p.getByRole('button',{name:episode.title,exact:true}).waitFor();const before=await history(p);
-  await openSoloBook(p,episode.id);await p.locator('.work-introduction').waitFor();
-  assert.equal(await p.locator('.introduction-part').count()>3,true);assert.equal(await p.locator('.introduction-still').count(),1);
-  await p.locator('[data-introduction=synopsis]').click();await p.locator('#work-synopsis:modal').waitFor();await p.keyboard.press('Escape');
-  assert(await p.locator('[data-introduction=synopsis]').evaluate(e=>e===document.activeElement));
-  await p.locator('[data-introduction=continue]').click();await p.locator('#solo-role-dialog:modal').waitFor();
-  assert.equal(await p.locator('.role-picker [name=role]').count(),1+rolePaths[episode.id].contrast.length);
-  for(const id of [rolePaths[episode.id].main,...rolePaths[episode.id].contrast]){
-   await selectSoloRole(p,id);await p.locator('.role-briefing-layout').waitFor();assert.equal(await p.locator('.role-picker').count(),0);await noDuplicates(p);
-   const read=rolePaths[episode.id].reading[0];await p.locator(`[data-action=perspective-reading][data-role="${read}"]`).click();await p.locator('.perspective-reader:modal').waitFor();assert((await p.locator('.perspective-reader article').innerText()).length>25);
-   if(await p.locator('[data-perspective=next]:enabled').count())await p.locator('[data-perspective=next]').click();
-   await p.keyboard.press('Escape');assert(await p.locator(`[data-role="${read}"][data-action=perspective-reading]`).evaluate(e=>e===document.activeElement));
-   await p.locator('#solo-role-dialog [data-action=read-synopsis]').click();await p.locator('#work-synopsis:modal').waitFor();await p.locator('[data-synopsis-close]').click();await p.locator('#work-synopsis:modal').waitFor({state:'hidden'});
-   await p.keyboard.press('Escape');await p.locator('.role-picker').waitFor();assert(await p.locator(`[name=role][value="${id}"]`).isChecked());
+  await openSoloBook(p,episode.id);
+  const sheet=p.locator('#solo-role-dialog:modal');
+  await sheet.getByRole('heading',{name:'누가 되어 볼까요?'}).waitFor();
+  const paths=rolePaths[episode.id];
+  const selectable=[paths.main,...paths.contrast];
+  assert.deepEqual(await sheet.locator('.role-picker [name=role]').evaluateAll(inputs=>inputs.map(input=>input.value).sort()),selectable.toSorted());
+  for(const id of selectable){
+   await selectSoloRole(p,id);
+   assert(await sheet.locator(`[name=role][value="${id}"]`).isChecked());
+   const role=episode.roles.find(role=>role.id===id);
+   await sheet.getByRole('heading',{name:`지금, 나 · ${role.name}`}).waitFor();
+   assert((await sheet.locator('.role-card-detail').innerText()).length>role.name.length);
+   await noDuplicates(p);
+   const synopsis=sheet.locator('[data-action=read-synopsis]');
+   await synopsis.click();
+   const summary=p.locator('#work-synopsis:modal');
+   await summary.getByRole('heading',{name:`${episode.title} · 줄거리`}).waitFor();
+   assert(await summary.locator('article > section').count()>3);
+   await summary.getByRole('button',{name:'줄거리 닫기'}).click();
+   await summary.waitFor({state:'hidden'});
+   assert(await synopsis.evaluate(e=>e===document.activeElement));
+   for(const read of paths.reading){
+    const trigger=sheet.locator(`[data-action=perspective-reading][data-role="${read}"]`);
+    await trigger.click();
+    const perspective=p.locator('.perspective-reader:modal'), article=perspective.locator('article');
+    await article.waitFor();
+    const first=await article.innerText();
+    assert(first.length>25);
+    if(await perspective.locator('[data-perspective=next]:enabled').count()){
+     await perspective.locator('[data-perspective=next]').click();
+     await p.waitForFunction(first=>document.querySelector('.perspective-reader article').innerText!==first,first);
+    }
+    await p.keyboard.press('Escape');await perspective.waitFor({state:'hidden'});
+    assert(await trigger.evaluate(e=>e===document.activeElement));
+    assert(await sheet.isVisible());
+    assert(await sheet.locator(`[name=role][value="${id}"]`).isChecked());
+   }
   }
+  await p.keyboard.press('Escape');
+  const shelfWork=p.getByRole('button',{name:episode.title,exact:true});
+  await shelfWork.waitFor();
+  assert(await shelfWork.evaluate(e=>e===document.activeElement));
+  await shelfWork.press('Enter');
+  await sheet.waitFor();
   assert.deepEqual(await history(p),before,'Book/role/reading must not create an attempt');
   await p.screenshot({path:`${out}/${episode.id}-roles.png`});
-  await selectSoloRole(p,rolePaths[episode.id].main);await p.locator('[data-action=start-solo]').click();await p.waitForURL(/ensemble.html/);await p.locator('[data-first-reading=next]').waitFor();
+  await selectSoloRole(p,rolePaths[episode.id].main);await p.locator('[data-action=start-solo]').click();await p.waitForURL(/ensemble.html/);await p.locator('[data-first-reading=start]').waitFor();
   assert.equal(new URL(p.url()).searchParams.get('solo'),episode.id);assert.equal(new URL(p.url()).searchParams.get('seat'),'0');
   report.cases.push({work:episode.id,allSelectableRoles:1+rolePaths[episode.id].contrast.length,summaryAndPerspectiveModals:true,nativeFocusReturn:true,oneStepEscape:true,selectionCreatesNoAttempt:true,correctConnectedEntry:true});await p.context().close();
  }
  const p=await pageFor('no-preference');await p.goto(base+'/#solo');await p.locator('.solo-book-stage[data-shelf-art=true]').waitFor();
  await p.locator('[data-book="honggildong-v3"]').click();await p.locator('.solo-book-stage[data-stage=opening]').waitFor();
- await p.setViewportSize({width:1180,height:820});await p.locator('.solo-book-stage[data-stage=details]').waitFor();
- await p.locator('[data-introduction=pause]').click();const progress=await p.locator('.introduction-crawl').evaluate(e=>e.getAnimations()[0].currentTime);await p.setViewportSize({width:768,height:1024});
- await p.waitForFunction(()=>document.querySelector('.introduction-crawl').getAnimations()[0]?.playState==='paused');const after=await p.locator('.introduction-crawl').evaluate(e=>e.getAnimations()[0].currentTime);assert(Math.abs(after-progress)<1500);
- await p.locator('[data-introduction=pause]').click();await p.locator('[data-introduction=synopsis]').click();await p.keyboard.press('Escape');assert.equal(await p.locator('[data-introduction=pause]').textContent(),'계속 보기');
- await p.locator('[data-introduction=continue]').click();await p.locator('[name=role][value=father]').check();await p.locator('[data-action=show-role-situation]').click();
- await p.evaluate(()=>{window.qaRoleNode=document.querySelector('#chapter-title');});await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1.25'));await p.waitForFunction(()=>document.querySelector('.solo-book-stage').dataset.large==='true');
+ await p.setViewportSize({width:1180,height:820});
+ const sheet=p.locator('#solo-role-dialog:modal');
+ await sheet.waitFor();
+ assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'details');
+ await sheet.locator('[name=role][value=father]').check();
+ await sheet.getByRole('heading',{name:'지금, 나 · 아버지'}).waitFor();
+ await p.setViewportSize({width:768,height:1024});
+ assert(await sheet.locator('[name=role][value=father]').isChecked());
+ const read=sheet.locator('[data-action=perspective-reading][data-role=mother]');
+ await read.click();
+ const article=p.locator('.perspective-reader:modal article');
+ await article.waitFor();
+ const reading=await article.innerText();
+ await p.setViewportSize({width:1180,height:820});
+ assert.equal(await article.innerText(),reading);
+ await p.keyboard.press('Escape');
+ assert(await read.evaluate(e=>e===document.activeElement));
+ await sheet.locator('.short-experience summary').click();
+ await sheet.locator('[data-action=show-scene-situation]').click();
+ await sheet.locator('.role-briefing-layout').waitFor();
+ await p.evaluate(()=>{window.qaRoleNode=document.querySelector('#chapter-title');document.documentElement.style.setProperty('--read-scale','1.25');});
+ await p.waitForFunction(()=>document.querySelector('.solo-book-stage').dataset.large==='true');
  assert(await p.evaluate(()=>window.qaRoleNode===document.querySelector('#chapter-title')));
- for(const [width,height]of [[1024,768],[768,1024],[1366,600],[390,844]]){await p.setViewportSize({width,height});await p.evaluate(()=>document.documentElement.style.setProperty('--read-scale','1.25'));assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));await p.locator('#solo-role-dialog [data-action=start-solo]').scrollIntoViewIfNeeded();const box=await p.locator('#solo-role-dialog').boundingBox();assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=height+1);}
+ for(const [width,height]of [[1024,768],[768,1024],[1366,600],[390,844]]){await p.setViewportSize({width,height});assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));await sheet.locator('[data-action=start-scene]').scrollIntoViewIfNeeded();const box=await sheet.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=height+1);}
+ await p.keyboard.press('Escape');
+ await sheet.locator('[name=role][value=father]:checked').waitFor();
  await p.locator('#solo-role-dialog [data-action=pick-book]').click();await p.locator('.solo-book-stage[data-stage=pick]').waitFor();await noDuplicates(p);
  await p.getByRole('button',{name:'설정',exact:true}).click();await p.locator('#settings-dialog[open]').waitFor();await p.keyboard.press('Escape');await p.getByRole('button',{name:'메뉴 모음',exact:true}).click();await p.locator('#teacher-dialog:modal').waitFor();await p.keyboard.press('Escape');
- report.cases.push({openingSettlesOnResize:true,settingsAndTeacherControlsWork:true,crawlPauseAndRotatePreservesProgress:true,synopsisPausesMotion:true,roleDomStable:true,tabletAndLowLaptop125:true});await p.context().close();
+ report.cases.push({openingSettlesOnResize:true,settingsAndTeacherControlsWork:true,readingAndRolePreservedOnRotate:true,sceneEscapePreservesRole:true,roleDomStable:true,tabletAndLowLaptop125:true});await p.context().close();
  const video=await pageFor();await video.goto(base+'/#solo');await openSoloBook(video);await video.locator('[data-action=watch-tokki-recap]').click();await video.locator('#palace-recap').waitFor();
  await video.locator('.recap-start').click();await video.waitForFunction(()=>document.querySelector('#palace-recap video').currentTime>.4);await video.locator('.recap-controls [data-recap-control=play]').click();
  assert(await video.locator('#palace-recap video').evaluate(v=>v.paused));await video.locator('#palace-recap video').evaluate(v=>{v.currentTime=5;});await video.waitForFunction(()=>document.querySelector('.palace-recap-caption').textContent.includes('토끼의 간'));

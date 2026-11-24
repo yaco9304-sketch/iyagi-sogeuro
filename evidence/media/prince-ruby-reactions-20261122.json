@@ -1,0 +1,67 @@
+{
+  "work": "행복한 왕자",
+  "source": "https://higgsfield.ai/ko/ai/video",
+  "model": "Kling 4.0 (생성 화면 표시명)",
+  "date": "2026-11-22",
+  "scope": "루비 부탁 수락·거절 영상",
+  "original_record": "output/assets/higgsfield-reactions-2026-11-22/production-round2.json",
+  "terms": "https://higgsfield.ai/terms-of-use-agreement",
+  "rights_note": "Higgsfield 계정에서 생성. 재배포 권리 범위 미확인.",
+  "transforms": {
+    "video": "ffmpeg 9.0.1 -i INPUT -map 0:v:0 -an -map_metadata -1 -vf scale=1280:720:flags=lanczos,setsar=1 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart OUTPUT.mp4",
+    "poster": "MP4 첫 프레임 PNG 추출 후 cwebp 1.6.0 -q 84",
+    "captions": "영상의 움직임을 관찰한 한국어 WebVTT"
+  },
+  "clips": [
+    {
+      "start_frame": {
+        "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+        "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af",
+        "size_px": "1672x941",
+        "provenance": "GPT built-in image_gen.imagegen; Pillow WebP; source output/assets/first-person-coverage-2026-11-09/candidates/prince_pov-v1.png"
+      },
+      "original": "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-accept-ruby-v2.mp4",
+      "original_sha256": "8a79e2bb290115713fa5f7f43a25b293bcce234a51c9da843f8ee8ea3210a717",
+      "generation_id": "hf_20261122_040856_b1ca3b71-152c-400e-bff9-c226fe94bde4",
+      "prompt": "Start from this exact frame and keep the camera completely still, at eye level from the statue's view. Soft night watercolor with fine ink outlines. The small blue-black swallow with an ochre throat and a forked tail stays standing on the stone ledge with its wings folded. It turns its head calmly toward the viewer, makes one small, gentle movement of its beak, then settles quietly and stays still, calm and accepting. It does not fly, does not pick anything up, does not leave, and does not nod strongly. The city, the moon and the stone stay unchanged. One continuous shot, no cuts. No people, no human face or skin, no gem, no glow, no text, no speech.",
+      "outputs": [
+        {
+          "path": "web/dist/assets/reactions/swallow-accept-ruby-v2.mp4",
+          "sha256": "5a097609477efa214599f736e8b730741a7758beaaef7a532f3156852bb00003"
+        },
+        {
+          "path": "web/dist/assets/reactions/swallow-accept-ruby-v2.webp",
+          "sha256": "1e6993a032193f640f972cdd27a226e1d15b7f528f344cd43d4bff7fe209c824"
+        },
+        {
+          "path": "web/dist/assets/reactions/swallow-accept-ruby-v2.vtt",
+          "sha256": "0957bbb48b2482adf007e32478e2ba9df096a80a50073949b706ead823004d8f"
+        }
+      ]
+    },
+    {
+      "start_frame": {
+        "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+        "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+      },
+      "original": "output/assets/higgsfield-reactions-2026-11-22/originals/swallow-refuse-ruby-v2.mp4",
+      "original_sha256": "224e0f2b62023475201ecd36df5381d4f89825bcd36725272c643200c7fbad9b",
+      "generation_id": "hf_20261122_041346_829cf72a-93dd-4da4-ba47-f8b0fbc311b6",
+      "prompt": "Start from this exact frame and keep the camera completely still, at eye level from the statue's view. Soft night watercolor with fine ink outlines. The small blue-black swallow with an ochre throat and a forked tail stays standing on the stone ledge with its wings folded. It pauses, then slowly turns its head away from the viewer and gazes out over the open city toward the far horizon, as if thinking of a long journey. It keeps looking away and stays on the ledge. It does not fly, does not spread its wings, does not pick anything up and does not leave. The city, the moon and the stone stay unchanged. One continuous shot, no cuts. No people, no human face or skin, no gem, no glow, no text, no speech.",
+      "outputs": [
+        {
+          "path": "web/dist/assets/reactions/swallow-refuse-ruby-v2.mp4",
+          "sha256": "9fb5fd3c903c12b658f1bdf4f30927810587d099fa9f19786b6f327c1163bdb3"
+        },
+        {
+          "path": "web/dist/assets/reactions/swallow-refuse-ruby-v2.webp",
+          "sha256": "924622920d4431c3afddaff5e010b922375f4ab876098fa9840af0fa2c035ed1"
+        },
+        {
+          "path": "web/dist/assets/reactions/swallow-refuse-ruby-v2.vtt",
+          "sha256": "a3cd18a34c99678e18ea4dc9d4a498eac411bb12186beaeea23e428388ead857"
+        }
+      ]
+    }
+  ]
+}

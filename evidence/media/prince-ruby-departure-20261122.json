@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-22",
+  "work": "행복한 왕자",
+  "event": "ruby-deliver/deliver",
+  "viewer": "왕자",
+  "tool": "Higgsfield",
+  "model": "Kling 4.0",
+  "editor": "https://higgsfield.ai/ko/ai/video",
+  "rights": "Higgsfield 계정 약관 적용 · 재배포 범위 미확인",
+  "original": {
+    "path": "output/assets/higgsfield-prince-next-2026-11-22/originals/ruby-departure-v1.mp4",
+    "sha256": "26f35a83dd4bf222212f0a9f334128c2755aaee3c50340fea8331ed1bfd55a75"
+  },
+  "submission_evidence": "output/assets/higgsfield-prince-next-2026-11-22/evidence/19-clip2-before-submit.png",
+  "result_evidence": "output/assets/higgsfield-prince-next-2026-11-22/evidence/21-clip2-result.png",
+  "review": "제비가 부리에 붉은 루비를 문 채 동상에서 날아간다. 제비의 부리에 보석이 닿기 전 공중에 나타나는 앞부분과 제비가 떠난 뒤 빈 지붕만 보이는 뒷부분을 제외했다.",
+  "edit": {
+    "tool": "FFmpeg",
+    "start_s": 0.875,
+    "duration_s": 2.0,
+    "audio_tracks": 0,
+    "resolution": [
+      1280,
+      720
+    ],
+    "video_codec": "H.264",
+    "fps": 24,
+    "faststart": true,
+    "poster": "편집본 첫 프레임, WebP"
+  },
+  "outputs": [
+    {
+      "path": "web/dist/assets/reactions/ruby-departure-v1.mp4",
+      "sha256": "b94ca8f415d29b63e26baa2d508f54ab8959d755ace25fc61c32ea0600ef07a7"
+    },
+    {
+      "path": "web/dist/assets/reactions/ruby-departure-v1.webp",
+      "sha256": "61493d08ff4f6bfc8c440a36e7ba5e078c0f6c5e276ac3dae042f406d0b40898"
+    },
+    {
+      "path": "web/dist/assets/reactions/ruby-departure-v1.vtt",
+      "sha256": "fbc8da69daf8d4c02e8c5de959753500173a5a2c3fd9e8a6333f2f3476b73577"
+    }
+  ],
+  "prompt_sent": "Start from this exact frame and keep the camera completely fixed, looking down from the Prince's high place. The still statue made entirely of gilded metal does not move. Soft night watercolor with fine ink outlines. The small blue-black swallow with an ochre throat and a forked tail is holding one small red ruby in its beak. It takes off from the stone pedestal and flies down and away over the blue slate rooftops toward the houses of the city, growing smaller. One continuous shot, no cuts. The ruby is matte and does not glow or sparkle. The empty sword hilt stays empty. No blue sapphire, no eyes removed, no interior of any room, no people, no lamp, no text, no speech, and the bird does not come back.",
+  "generation_file_id": "hf_20261122_045849_9cc0e335-5529-4250-a703-55a70f9ba45d",
+  "reference": {
+    "path": "web/dist/assets/scenes/prince-ruby-returned-v5.png",
+    "sha256": "3051b457a25d677bd3db3c8e6fbc22d527223e7ee06e3cc3db4cfbd11fa084f1"
+  },
+  "production": "output/assets/higgsfield-prince-next-2026-11-22/production.json"
+}

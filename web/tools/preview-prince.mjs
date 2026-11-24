@@ -10,7 +10,7 @@ const files = new Map([
  ['/dist/work-introduction.css',['web/dist/work-introduction.css','text/css; charset=utf-8']],
  ['/prince-preview.css',['web/experiments/prince-preview.css','text/css; charset=utf-8']],
  ...['dialogue-draft','reading-pages'].map(name=>['/'+name+'.json',['output/development/numeric-game-review-2026-11-12/manuscript/'+name+'.json','application/json; charset=utf-8']]),
- ...['prince-ruby-away-v5.png','prince-ruby-returned-v5.png','prince-window-observation-v3.png','prince-writer-observation-v1.png','prince-ruby-before-v5.png','prince-matchgirl-observation-v5.png'].map(name=>['/assets/scenes/'+name,['web/dist/assets/scenes/'+name,'image/png']]),
+ ...['prince-ruby-away-v5','prince-ruby-returned-v5','prince-window-observation-v3','prince-writer-observation-v1','prince-ruby-before-v5','prince-matchgirl-observation-v5'].flatMap(name=>['webp','png'].map(format=>['/assets/scenes/'+name+'.'+format,['web/dist/assets/scenes/'+name+'.'+format,'image/'+format]])),
  ['/scene.webp',['web/dist/assets/scenes/prince-swallow-pov-v1.webp','image/webp']],
 ]);
 export function createPreviewServer() {

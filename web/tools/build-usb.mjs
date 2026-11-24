@@ -32,7 +32,18 @@ await mkdir(source, { recursive: true });
 for (const name of ['dist', 'src', 'experiments', 'tsconfig.json', 'server', 'server.js', 'package.json', 'package-lock.json', 'tools', 'assets-provenance.json', 'README.md']) {
   await cp(join(web, name), join(source, name), { recursive: true });
 }
-await cp(join(source, 'dist'), usb, { recursive: true });
+const sourceDist = join(source, 'dist');
+// Keep the encoding sources in the rebuildable snapshot; the offline player uses the delivery copies.
+const sourceOnlyAssets = new Set([
+  join('assets', 'video', 'tokki-recap-v2.mp4'),
+  join('assets', 'fonts', 'nanummyeongjo', 'NanumMyeongjo-Regular.ttf'),
+  join('assets', 'fonts', 'nanummyeongjo', 'NanumMyeongjo-Bold.ttf'),
+  join('assets', 'fonts', 'hahmlet', 'Hahmlet[wght].ttf'),
+]);
+await cp(sourceDist, usb, {
+  recursive: true,
+  filter: file => !sourceOnlyAssets.has(relative(sourceDist, file)),
+});
 const readerData = JSON.parse(await readFile(join(source, 'dist/literary-reader-data.json'), 'utf8'));
 const originalIndex = await readFile(join(usb, 'index.html'), 'utf8');
 const entries = moduleScriptSources(originalIndex).map(entry => `import './${entry}';`).join('\n');
