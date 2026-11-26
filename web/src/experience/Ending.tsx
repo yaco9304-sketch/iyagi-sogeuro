@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { canReflectIndividually, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 import { Button, SceneImage, SourceBlocks } from './Elements.js';
@@ -18,20 +18,32 @@ const extraTitles = { author: '작가의 뜻을 생각하며 쓴 글', self: '�
 export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'ending'>>) {
   const { scene, learning, pages, question, evidence, sourceScene, firstThought, prompts, lensEvent } = screen, { view, work, solo, art, closed } = scene, { draft, blocked } = state;
   const connected = supportsEnsembleEvidence(view.edition), evidenceForm = view.form === 'evidence-v1', focus = learning?.own ?? learning?.received;
+  const princeEnding = canReflectIndividually(view.episode, view.edition);
   const princeDiscussion = princeDiscussionFor(view, solo);
   const reflection = view.reflection;
   const [changingMark, setChangingMark] = useState(false);
   const sourcePicker = useRef<HTMLSelectElement>(null);
+  const lastReflectionFocus = useRef(0);
   useLayoutEffect(() => {
     if (changingMark) sourcePicker.current?.focus();
   }, [changingMark]);
   useLayoutEffect(() => {
-    if (state.focus.selector === '#reflection-title' && state.focus.revision) {
+    if (state.dialog === null && state.focus.selector === '#reflection-title' && state.focus.revision > lastReflectionFocus.current) {
+      lastReflectionFocus.current = state.focus.revision;
       setChangingMark(false);
-      const frame = requestAnimationFrame(() => document.getElementById('reflection-title')?.focus());
+      const frame = requestAnimationFrame(() => {
+        const title = document.getElementById('reflection-title');
+        if (title) {
+          const reduced = document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+          title.focus({ preventScroll: true });
+          title.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+          return;
+        }
+        document.getElementById('source-picker-title')?.focus({ preventScroll: state.focus.preventScroll });
+      });
       return () => cancelAnimationFrame(frame);
     }
-  }, [state.focus]);
+  }, [state.focus, state.dialog]);
   const submission = reflection ? <><h2 id="submitted-thought" tabIndex={-1}>내가 제출한 생각</h2>
     {evidence ? <><p className="small">{reflection.meaning ? '내가 짚은 말' : '함께 짚은 말'} (〈{evidence.title}〉)</p><blockquote>{evidence.text}</blockquote></> : null}
     {reflection.meaning ? <><p className="small">이 말에서 알 수 있는 것</p><blockquote className="student-text">{reflection.meaning}</blockquote><p className="small">이 인물에 대한 내 생각</p></> : null}
@@ -41,6 +53,8 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const sceneSelect = <><label htmlFor="source-scene">{connected ? '함께 읽을 장면' : '근거로 삼을 대목'}</label><select ref={sourcePicker} id="source-scene" name="sourceScene" value={sourceScene} onChange={event => store.sourceScene(Number(event.currentTarget.value))}>{work.scenes.map((scene, index) => <option key={index} value={index}>{scene.title}</option>)}</select></>;
   const submit = <button type="submit" className="primary" disabled={blocked}>{solo ? '내 생각 보관하기' : '선생님에게 제출하기'}</button>;
   const onSubmit = (event: { preventDefault(): void }) => { event.preventDefault(); void store.reflect(); };
+  const lensAction = view.events.find(event => event.id === lensEvent);
+  const lens = lensEvent !== null && !reflection ? <div className="ending-lens" role="group" aria-labelledby="ending-lens-question"><p id="ending-lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</p>{princeEnding && lensAction ? <p className="small">{lensAction.label}</p> : null}<div className="ending-lens__options">{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} aria-pressed={draft.lens === id} disabled={blocked} onClick={() => store.setLens(id)}>{label}</button>)}</div></div> : null;
   const form = evidenceForm
     ? <form id="reflection" aria-labelledby="reflection-title" onSubmit={onSubmit}>
         <h2 id="reflection-title" tabIndex={-1}>작품을 보며 내 생각 쓰기</h2>
@@ -50,8 +64,9 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
         </div> : null}
         <p id="reflection-question">{question}</p>
         <label htmlFor="reflection-meaning">이 말에서 무엇을 알 수 있나요? (필수)</label>
-        <textarea id="reflection-meaning" name="meaning" maxLength={500} rows={3} required aria-describedby="reflection-evidence-title reflection-evidence reflection-question" value={draft.meaning} onChange={event => store.setMeaning(event.currentTarget.value)} />
-        <label htmlFor="reflection-text">이 말을 읽고 인물을 어떻게 보게 됐나요? (필수)</label>
+        {princeEnding ? <p id="reflection-meaning-hint" className="small">한 문장으로 가볍게 써 보세요.</p> : null}
+        <textarea id="reflection-meaning" name="meaning" className={princeEnding ? 'reflection-meaning--brief' : undefined} maxLength={500} rows={princeEnding ? 2 : 3} required aria-describedby={princeEnding ? 'reflection-evidence-title reflection-evidence reflection-question reflection-meaning-hint' : 'reflection-evidence-title reflection-evidence reflection-question'} value={draft.meaning} onChange={event => store.setMeaning(event.currentTarget.value)} />
+        <label htmlFor="reflection-text">{princeEnding ? '이 표현을 근거로 인물에 대한 내 생각 쓰기 (필수)' : '이 말을 읽고 인물을 어떻게 보게 됐나요? (필수)'}</label>
         <textarea id="reflection-text" name="reflection" maxLength={2000} required aria-describedby="reflection-evidence reflection-question" value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />
         <button type="button" className="source-change" onClick={() => setChangingMark(true)}>짚은 말 바꾸기</button>
         <details className="reflection-more"><summary>더 생각해 보기 (선택)</summary><fieldset className="reflection-extra">
@@ -65,6 +80,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
             <button type="button" className="text-button" onClick={() => store.setExtraKind('')}>고르지 않기</button>
           </> : null}
         </fieldset></details>
+        {princeEnding ? lens : null}
         <p className="small">{solo ? '이 기기에 보관해요.' : '제출하면 선생님에게만 보여요.'}</p>
         {submit}
       </form>
@@ -73,18 +89,56 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
       <blockquote>{evidence.text}</blockquote>
       <Button action="clear-source-mark" store={store}>표시 지우기</Button>
     </div> : null}</> : null}<label htmlFor="reflection-text">{connected ? '내 생각과 그 근거가 된 대목 (필수)' : '내 생각과 작품 속 근거'}</label><textarea id="reflection-text" name="reflection" maxLength={2000} required aria-describedby={connected ? 'reflection-question reflection-hint' : undefined} value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />{connected ? <p className="small">{solo ? '이 기기에 보관해요.' : '제출하면 선생님에게만 보여요.'}</p> : null}{submit}</form>;
+  const board = <StateBoard board={view.board} motionKey={princeEnding ? undefined : String(view.revision)} title="이야기가 끝났을 때" />;
+  const readingTitle = princeEnding && !view.read && pages[0] ? `원작에서 〈${pages[0].title}〉 읽기`
+    : princeEnding && view.read ? '원작 다시 읽기'
+    : connected ? '관련 원작 대목 읽기' : '원작 이어 읽기';
+  const readingActions = <>
+    <Button action="reading" store={store} primary>{readingTitle}</Button>
+    {draft.originalFinished && !view.read ? <Button action="read" store={store} disabled={blocked}>{connected ? '이 대목을 읽었어요' : '원작을 읽었어요'}</Button> : null}
+  </>;
+  const exchange = focus ? <dl className="learning-exchange"><Exchange title={learning?.own ? '내가 한 행동' : '상대가 한 행동'} event={focus} lens={reflection?.lensEvent === focus.id ? reflection.lens : undefined} /><Exchange title="그 뒤 상대의 행동" event={learning?.reply ?? null} /></dl> : null;
+  const initialThought = firstThought ? <details id="initial-thought"><summary>체험 전 내 생각</summary><p className="student-text">{firstThought}</p></details> : null;
   return <>
-    <div className={connected ? 'ending-overview' : undefined}><div className="ending-art"><SceneImage key={art?.src} art={art} store={store} /></div><div><p className="prose">{view.text}</p>{view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}><p className="small">이 쌍의 결말</p><h2 id="ending-card-title">{view.ending.title}</h2><p>{view.ending.text}</p></section> : null}</div></div>
-    <StateBoard board={view.board} motionKey={String(view.revision)} title="이야기가 끝났을 때" />
-    <section className={connected ? 'learning-bridge' : undefined}>{connected ? <><h2>이 장면을 원작과 함께 읽기</h2>{learning?.aftermath ? <p className="prose">{learning.aftermath}</p> : null}{focus ? <dl className="learning-exchange"><Exchange title={learning?.own ? '내가 한 행동' : '상대가 한 행동'} event={focus} lens={reflection?.lensEvent === focus.id ? reflection.lens : undefined} /><Exchange title="그 뒤 상대의 행동" event={learning?.reply ?? null} /></dl> : null}{lensEvent !== null && !reflection ? <div className="ending-lens" role="group" aria-labelledby="ending-lens-question"><p id="ending-lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</p><div className="ending-lens__options">{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} aria-pressed={draft.lens === id} disabled={blocked} onClick={() => store.setLens(id)}>{label}</button>)}</div></div> : null}<p className="prose">{learning?.question}</p></> : null}{firstThought ? <details id="initial-thought"><summary>체험 전 내 생각</summary><p className="student-text">{firstThought}</p></details> : null}<div className="footer-actions"><Button action="reading" store={store} primary>{connected ? '관련 원작 대목 읽기' : '원작 이어 읽기'}</Button>{draft.originalFinished && !view.read ? <Button action="read" store={store} disabled={blocked}>{connected ? '이 대목을 읽었어요' : '원작을 읽었어요'}</Button> : null}<Button action="history" store={store}>우리의 말 돌아보기</Button></div></section>
-    {view.read && !view.comparisons ? <p className="waiting">다른 쌍도 원작을 읽으면 결과를 함께 비교해요.</p> : null}
-    {view.comparisons ? <>
-      {connected ? <details className="learning-comparisons">
-        <summary>{solo ? (evidenceForm && screen.previous ? '지난 시도와 이번 시도 견주기' : '내 선택과 남은 일') : princeDiscussion ? '두 쌍의 결과를 보고 모둠에서 이야기하기' : '두 쌍의 선택과 결과'}</summary>
-        {princeDiscussion ? <PrinceDiscussion turns={princeDiscussion} /> : null}
-        <Comparisons screen={screen} showDifference={!princeDiscussion} />
-        {evidenceForm && !princeDiscussion ? <p className="prose critique-question">{prompts.critique}</p> : null}
-      </details> : <><h2>{solo ? '내 선택과 남은 일' : '두 쌍의 선택과 결과'}</h2><Comparisons screen={screen} /><p className="prose">{view.question}</p></>}
+    {princeEnding ? <>
+      <div className="ending-overview ending-overview--prince">
+        <div className="ending-main">
+          <p className="prose">{learning?.aftermath ?? view.text}</p>
+          <div className="footer-actions">{readingActions}</div>
+        </div>
+        <div className="ending-art"><SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} /></div>
+      </div>
+      <details className="learning-bridge"><summary>결말과 체험 기록 보기</summary>
+        {view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}>
+          <h2 id="ending-card-title">{view.ending.title}</h2><p>{view.ending.text}</p>
+        </section> : null}
+        {board}{exchange}{initialThought}<Button action="history" store={store}>체험에서 오간 말 보기</Button>
+      </details>
+    </> : <>
+      <div className={connected ? 'ending-overview' : undefined}><div className="ending-art"><SceneImage key={art?.src} art={art} store={store} /></div><div>
+        <p className="prose">{view.text}</p>
+        {view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}><p className="small">이 쌍의 결말</p><h2 id="ending-card-title">{view.ending.title}</h2><p>{view.ending.text}</p></section> : null}
+      </div></div>
+      {board}
+      <section className={connected ? 'learning-bridge' : undefined}>{connected ? <><h2>이 장면을 원작과 함께 읽기</h2>{learning?.aftermath ? <p className="prose">{learning.aftermath}</p> : null}{exchange}{lens}<p className="prose">{learning?.question}</p></> : null}{initialThought}
+        <div className="footer-actions">{readingActions}<Button action="history" store={store}>우리의 말 돌아보기</Button></div>
+      </section>
+    </>}
+    {view.read && !view.comparisons ? <p className="waiting">{princeEnding ? '모두 원작을 읽으면 모둠에서 이야기할 질문이 열려요.' : '다른 쌍도 원작을 읽으면 결과를 함께 비교해요.'}</p> : null}
+    {view.comparisons ? (
+      connected ? <>
+        {princeEnding && !solo ? <section aria-labelledby="pair-discussion-title">
+          <h2 id="pair-discussion-title">모둠에서 이야기하기</h2>
+          {princeDiscussion ? <PrinceDiscussion turns={princeDiscussion} /> : <><PairDifference pairs={view.comparisons} />{evidenceForm ? <p className="prose critique-question">{prompts.critique}</p> : null}</>}
+        </section> : null}
+        <details className="learning-comparisons">
+          <summary>{solo ? (evidenceForm && screen.previous ? '지난 시도와 이번 시도 견주기' : '내 선택과 남은 일') : '두 쌍의 선택과 결과'}</summary>
+          <Comparisons screen={screen} showDifference={!princeEnding} foldHistory={princeEnding} />
+          {evidenceForm && !princeEnding ? <p className="prose critique-question">{prompts.critique}</p> : null}
+        </details>
+      </> : <><h2>{solo ? '내 선택과 남은 일' : '두 쌍의 선택과 결과'}</h2><Comparisons screen={screen} /><p className="prose">{view.question}</p></>
+    ) : null}
+    {view.comparisons || (princeEnding && view.read) ? <>
       {submission ?? (connected ? (
         evidenceForm && evidence && !changingMark ? form :
         <div className={evidenceForm ? 'learning-picker' : 'learning-workspace'}>
@@ -95,7 +149,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
                 {...(evidenceForm ? { focusAfterMark: '#reflection-title', afterMark: () => setChangingMark(false) } : {})} />
               <p className="small">{page.source}</p>
             </details>)}
-            {changingMark && evidence ? <button type="button" onClick={() => { setChangingMark(false); requestAnimationFrame(() => document.getElementById('reflection-title')?.focus()); }}>짚어 둔 말로 계속 쓰기</button> : null}
+            {changingMark && evidence ? <button type="button" onClick={() => { if (princeEnding) store.cancelSourceBrowse(); setChangingMark(false); requestAnimationFrame(() => document.getElementById('reflection-title')?.focus()); }}>짚어 둔 말로 계속 쓰기</button> : null}
           </section>
           {evidenceForm ? null : form}
         </div>
@@ -120,7 +174,29 @@ function PairDifference({ pairs }: { pairs: NonNullable<ExtractScreen<'ending'>[
   }
   return null;
 }
-function Comparisons({ screen, showDifference = true }: { screen: ExtractScreen<'ending'>; showDifference?: boolean }) {
-  const { view, solo } = screen.scene, previous = solo && view.form === 'evidence-v1' ? screen.previous : null;
-  return <>{showDifference && !solo && supportsEnsembleEvidence(view.edition) && view.comparisons ? <PairDifference pairs={view.comparisons} /> : null}<div className="compare">{previous ? <section data-previous-attempt><h3>지난 시도의 결과</h3><p>{previous.outcome || '체험을 마쳤어요.'}</p>{previous.events.map(event => <p key={event.id}><strong>{event.role}</strong> {event.label}</p>)}</section> : null}{view.comparisons?.map(pair => <section key={pair.pair}><h3>{solo ? (previous ? '이번 시도의 결과' : '내 선택의 결과') : `${pair.pair}쌍의 결과`}</h3>{pair.ending ? <p className="pair-ending">〈{pair.ending.title}〉</p> : null}{pair.meters ? <PairMeters meters={pair.meters} /> : null}<p>{pair.outcome}</p>{supportsEnsembleEvidence(view.edition) ? pair.events.map(event => <p key={event.id}><strong>{event.role}</strong> {event.label}</p>) : <details><summary>선택한 행동 보기</summary>{pair.events.map(event => <p key={event.id}><strong>{event.role}</strong> {event.label}</p>)}</details>}</section>)}</div></>;
+function ComparisonHistory({ events, folded }: { events: StoryEvent[]; folded: boolean }) {
+  if (!events.length) return null;
+  const history = events.map(event => <p key={event.id}><strong>{event.role}</strong> {event.label}</p>);
+  return folded ? <details><summary>선택한 행동 보기</summary>{history}</details> : history;
+}
+
+function Comparisons({ screen, showDifference = true, foldHistory = false }: { screen: ExtractScreen<'ending'>; showDifference?: boolean; foldHistory?: boolean }) {
+  const { view, solo } = screen.scene;
+  const connected = supportsEnsembleEvidence(view.edition), previous = solo && view.form === 'evidence-v1' ? screen.previous : null;
+  return <>
+    {showDifference && !solo && connected && view.comparisons ? <PairDifference pairs={view.comparisons} /> : null}
+    <div className="compare">
+      {previous ? <section data-previous-attempt>
+        <h3>지난 시도의 결과</h3><p>{previous.outcome || '체험을 마쳤어요.'}</p>
+        <ComparisonHistory events={previous.events} folded={foldHistory} />
+      </section> : null}
+      {view.comparisons?.map(pair => <section key={pair.pair}>
+        <h3>{solo ? (previous ? '이번 시도의 결과' : '내 선택의 결과') : `${pair.pair}쌍의 결과`}</h3>
+        {pair.ending ? <p className="pair-ending">〈{pair.ending.title}〉</p> : null}
+        {pair.meters ? <PairMeters meters={pair.meters} /> : null}
+        <p>{pair.outcome}</p>
+        <ComparisonHistory events={pair.events} folded={!connected || foldHistory} />
+      </section>)}
+    </div>
+  </>;
 }

@@ -132,7 +132,7 @@ export function createTeacherStore() {
     },
     notify(error: string) { update({ error }); },
     retry: () => send(), refresh: poll, writingAction,
-    newClass() { if (state.busy || state.session.pending) return; remember({ credentials: null, pending: null }); update({ snapshot: null, test: null, writing: null, recovery: null, group: null, writingGroup: null, navigation: ['home', 'before', 'create'], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
+    newClass() { if (state.busy || state.session.pending) return; remember({ credentials: null, pending: null }); update({ snapshot: null, test: null, writing: null, recovery: null, group: null, writingGroup: null, navigation: ['home', 'before'], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
   };
 }
 export type TeacherStore = ReturnType<typeof createTeacherStore>;

@@ -50,3 +50,7 @@ a{color:inherit;text-underline-offset:7px}button,a,input,select,textarea{touch-a
 
 /* evidence-v1: why this action, asked once at a key scene. One compact row so the action button stays in view. */
 .lens-choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:2px 0 8px;max-width:800px}.lens-choice>span:first-child{font-weight:600;font-size:17px}.lens-choice .small{font-size:15px;margin:0}.lens-choice{justify-content:flex-end}.lens-choice button[data-lens]{min-height:48px;padding:8px 16px;border-radius:999px;font-size:17px}.lens-choice button[data-lens]:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.lens-choice .text-button{min-height:44px;border:0;background:none;text-decoration:underline;padding:8px}.lens-recall{margin:4px 0 0}.reflection-extra{margin:18px 0}.reflection-extra legend{font-size:17px}.reflection-extra>label:not([for]){display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0}.reflection-extra>label:not([for]) input{margin-top:5px;flex-shrink:0}.reflection-extra>label[for]{margin-top:16px;font-weight:600}.critique-question{margin-top:12px}
+.leave-class-dialog{max-width:480px}
+.leave-class-dialog:modal{overscroll-behavior:contain}
+.leave-class-dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
+.leave-class-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}

@@ -25,6 +25,24 @@ try {
     await p.goto(base + '#solo'); await openSoloBook(p, episode.id);
     if (rolePaths[episode.id].reading.includes(role.id)) {
       await selectSoloRole(p, rolePaths[episode.id].main);
+      if (episode.id === 'happy-prince-v1') {
+        await p.locator('[data-action=start-solo]').click();
+        await p.waitForURL(/ensemble\.html/);
+        await p.locator('[data-first-reading=start], #stage-title').first().waitFor();
+        await readEntry();
+        const confirm = p.locator('[data-do=confirm-role]');
+        if (await confirm.count()) await confirm.click();
+        const original = p.locator('#reading');
+        await p.locator('#open-reading').click();
+        await original.locator('.prince-original-more > summary').click();
+        await original.locator(`[data-action=perspective-reading][data-role="${role.id}"]`).click();
+        assert((await original.locator('article:visible').innerText()).length > 50);
+        await original.getByRole('button', { name: '읽던 대목으로 돌아가기' }).click();
+        await p.keyboard.press('Escape');
+        await original.waitFor({ state: 'hidden' });
+        checks.push({ episode: episode.id, role: role.id, localFile: true, originalPerspectiveFromStoryReader: true });
+        continue;
+      }
       await p.locator(`[data-action=perspective-reading][data-role="${role.id}"]`).click();
       await p.locator('.perspective-reader:modal').waitFor(); assert((await p.locator('.perspective-reader:modal').innerText()).length > 50);
       checks.push({ episode: episode.id, role: role.id, localFile: true, originalPerspectiveReading: true });

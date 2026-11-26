@@ -44,7 +44,17 @@ export function parseSnapshot(value: unknown) {
         players: list(g.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: boolean(p.ready), connected: boolean(p.connected) }; }),
         ensemble: ensemble ? {
           done: number(ensemble.done),
-          pairs: list(ensemble.pairs, item => { const p = object(item); return { number: number(p.number), title: text(p.title), ended: boolean(p.ended), waitingFor: p.waitingFor == null ? null : text(p.waitingFor) }; }),
+          pairs: list(ensemble.pairs, item => {
+            const p = object(item);
+            return {
+              number: number(p.number), title: text(p.title), ended: boolean(p.ended),
+              waitingFor: p.waitingFor == null ? null : text(p.waitingFor),
+              members: p.members == null ? [] : list(p.members, item => {
+                const member = object(item);
+                return { id: text(member.id), read: boolean(member.read), submitted: boolean(member.submitted) };
+              }),
+            };
+          }),
         } : null,
         insight: parseClassInsight(g.insight),
       };

@@ -1,19 +1,20 @@
 import type { Book } from "../contracts/books.js";
-export function Synopsis({ book, close }: { book: Book; close(): void }) {
+type SynopsisBook = Pick<Book, "title" | "route"> & { intro: Pick<Book["intro"], "scope" | "parts" | "source"> };
+export function Synopsis({ book, close, headingId = "work-synopsis-title", backLabel }: { book: SynopsisBook; close(): void; headingId?: string; backLabel?: string }) {
   return (
     <>
       <header>
-        <h2 id="work-synopsis-title" tabIndex={-1}>
+        <h2 id={headingId} tabIndex={-1}>
           {book.title} · 줄거리
         </h2>
         <button
           type="button"
           data-synopsis-close
-          aria-label="줄거리 닫기"
+          aria-label={backLabel ?? "줄거리 닫기"}
           autoFocus
           onClick={close}
         >
-          닫기 ×
+          {backLabel ?? "닫기"}
         </button>
       </header>
       <article>

@@ -159,26 +159,41 @@ async function seeFirstSapphireRequest(prince, p, s) {
 async function finishUnaskedEnding(page, solo = false) {
   await page.getByRole('button', { name: '영상 닫기', exact: true }).click();
   await page.locator('#open-reading').click();
-  while (await page.locator('[data-page="1"]').isEnabled()) {
-    await page.locator('[data-page="1"]').click();
+  const reading = page.locator('#reading:modal');
+  const continueToWriting = reading.getByRole('button', { name: '읽기를 마치고 글 쓰기', exact: true });
+  assert.equal(await continueToWriting.count(), 0);
+  const sourcePick = reading.locator('[data-source-pick]').first();
+  await sourcePick.click();
+  assert(await reading.isVisible());
+  assert.equal(await sourcePick.getAttribute('aria-pressed'), 'true');
+  await continueToWriting.waitFor();
+  const pendingReads = [];
+  if (!solo) {
+    await page.route('**/api/rooms/*/commands', async route => {
+      const command = route.request().postDataJSON();
+      if (command?.action !== 'read-original') return route.continue();
+      pendingReads.push(command.requestId);
+      if (pendingReads.length === 1) return route.abort();
+      return route.continue();
+    });
+    await continueToWriting.click();
+    await reading.getByRole('alert').waitFor();
+    assert(await continueToWriting.isEnabled());
   }
-  await page.locator('#reading form button').click();
-  await page.locator('[data-do=read]').click();
-  const ending = page.locator(solo ? '#submitted-thought' : '.learning-bridge');
-  if (solo) {
-    const source = page.locator('.learning-source details').filter({
-      has: page.locator('[data-source-pick]'),
-    }).first();
-    await source.locator('summary').click();
-    await source.locator('[data-source-pick]').first().click();
-    await answerEndingLens(page);
-    await page.locator('#reflection-meaning').fill('왕자의 부탁과 제비의 선택을 살폈어요.');
-    await page.locator('#reflection-text').fill('제비가 그 자리에서 자기 뜻을 정했어요.');
-    await page.locator('#reflection .primary').click();
-    await ending.waitFor();
-  } else {
-    await page.getByText('다른 쌍도 원작을 읽으면 결과를 함께 비교해요.').waitFor();
+  await continueToWriting.click();
+  await reading.waitFor({ state: 'hidden' });
+  if (!solo) {
+    assert.equal(pendingReads.length, 2);
+    assert(pendingReads[0]);
+    assert.equal(pendingReads[0], pendingReads[1]);
   }
+  await page.waitForFunction(() => document.activeElement.id === 'reflection-title');
+  await answerEndingLens(page);
+  await page.locator('#reflection-meaning').fill('왕자의 부탁과 제비의 선택을 살폈어요.');
+  await page.locator('#reflection-text').fill('제비가 그 자리에서 자기 뜻을 정했어요.');
+  await page.locator('#reflection .primary').click();
+  const ending = page.locator('#submitted-thought');
+  await ending.waitFor();
   assert.equal(await page.locator(openFilm).count(), 0);
   await page.reload();
   await ending.waitFor();

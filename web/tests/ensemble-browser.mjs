@@ -36,12 +36,19 @@ const confirmRole = async page => {
   if (await button.count()) await button.click();
 };
 
-async function openOriginal(page) {
-  await page.locator('.learning-bridge').waitFor();
+async function openOriginal(page, markAndWrite = false) {
   await page.locator('#open-reading').click();
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.activeElement.id === 'open-reading');
   await page.locator('#open-reading').click();
+  if (markAndWrite) {
+    const firstQuote = page.locator('#reading [data-source-pick]').first();
+    await firstQuote.click();
+    assert(await page.locator('#reading').isVisible());
+    await page.getByRole('button', { name: '읽기를 마치고 글 쓰기' }).click();
+    await page.waitForFunction(() => document.activeElement.id === 'reflection-title');
+    return;
+  }
   while (await page.locator('[data-page="1"]').isEnabled()) await page.locator('[data-page="1"]').click();
   await page.locator('#reading form button').click();
   await page.locator('[data-do=read]').click();
@@ -74,14 +81,25 @@ async function chooseSourceInline(page, option = '1', oldQuote = '') {
   assert.fail('linked source scene has no available quote');
 }
 
-async function writeReflection(page, index, isSolo = false) {
-  const quote = await chooseSourceInline(page);
+async function writeReflection(page, index, isSolo = false, prince = false) {
+  const quote = await page.locator('#reflection-evidence').count()
+    ? await page.locator('#reflection-evidence').textContent() : await chooseSourceInline(page);
   const meaning = `짚은 말에서 알 수 있는 것 ${index}`;
   const thought = `내 해석 ${index}: 원작의 말과 내 행동을 견주었다.`;
   await page.locator('#reflection-meaning').fill(meaning);
   await page.locator('#reflection-text').fill(thought);
   assert(!await page.locator('.reflection-more').evaluate(element => element.open));
   await page.getByRole('button', { name: '짚은 말 바꾸기', exact: true }).click();
+  if (prince) {
+    const otherScene = await page.locator('#source-scene').inputValue() === '0' ? '1' : '0';
+    await page.locator('#source-scene').selectOption(otherScene);
+    await page.getByRole('button', { name: '짚어 둔 말로 계속 쓰기' }).click();
+    assert.equal(await page.locator('#reflection-evidence').textContent(), quote);
+    assert.equal(await page.locator('#reflection-meaning').inputValue(), meaning);
+    assert.equal(await page.locator('#reflection-text').inputValue(), thought);
+    assert.equal(await page.locator('#reflection .ending-lens').count(), await page.locator('.ending-lens').count());
+    await page.getByRole('button', { name: '짚은 말 바꾸기', exact: true }).click();
+  }
   const newQuote = await chooseSourceInline(page, '0', quote);
   assert.notEqual(newQuote, quote);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -188,20 +206,41 @@ try {
         ({ current } = await snapshot(first));
       }
     }
-    await openOriginal(students[0]);
+    if (discussion) {
+      for (const [width, height] of [[1024, 768], [390, 844]]) {
+        await students[0].setViewportSize({ width, height });
+        const cta = students[0].locator('#open-reading');
+        await cta.waitFor();
+        await students[0].evaluate(() => scrollTo(0, 0));
+        const box = await cta.boundingBox();
+        assert(box && box.y >= 0 && box.y + box.height <= height, `ending reading action outside ${width}×${height}`);
+      }
+      await students[0].setViewportSize({ width: 1024, height: 768 });
+    }
+    await openOriginal(students[0], discussion === 'unasked');
     assert.equal(await students[0].locator('.learning-comparisons').count(), 0);
+    if (discussion) {
+      await writeReflection(students[0], 0, false, true);
+      assert.equal(await students[0].locator('.pair-discussion').count(), 0);
+    }
     for (const page of students.slice(1)) await openOriginal(page);
     for (const [index, page] of students.entries()) {
+      if (discussion) {
+        await page.locator('.pair-discussion').waitFor();
+        assert.equal(await page.locator('.learning-comparisons').evaluate(element => element.open), false);
+        if (index === 0) assert(await page.locator('#submitted-thought').isVisible());
+      }
       await page.locator('.learning-comparisons > summary').click();
       assert.equal(await page.locator('.pair-discussion').count(), discussion ? 1 : 0);
       if (discussion) {
-        assert.equal(await page.locator('.learning-comparisons > summary').textContent(), '두 쌍의 결과를 보고 모둠에서 이야기하기');
+        assert.equal(await page.locator('.learning-comparisons > summary').textContent(), '두 쌍의 선택과 결과');
         const [witness, reading] = await page.locator('.pair-discussion li').allTextContents();
         assert.equal(await page.locator('.pair-discussion li').count(), 2);
         assert.equal(await page.locator('.learning-comparisons .critique-question').count(), 0);
         const results = page.locator('.learning-comparisons .compare');
         assert(await results.getByRole('heading', { name: '1쌍의 결과' }).isVisible());
         assert(await results.getByRole('heading', { name: '2쌍의 결과' }).isVisible());
+        for (const history of await results.locator('details').all()) assert.equal(await history.evaluate(element => element.open), false);
         if (discussion === 'gold') {
           assert.match(witness, /제비는 거리에서 무엇을 보거나 들었나요\? 왕자는 제비에게 어디까지 들었나요\?/);
           assert.equal(witness.includes('제비가 거리에서 보거나 들은 일도 전해 들었어요.'), index < 2);
@@ -240,7 +279,7 @@ try {
         }
       }
       await page.locator('.learning-comparisons > summary').click();
-      await writeReflection(page, index);
+      if (!discussion || index !== 0) await writeReflection(page, index, false, Boolean(discussion));
     }
     for (const page of students.slice(2)) assert(!(await page.locator('body').textContent()).includes('첫째 쌍의 개인 대사'));
 
@@ -294,7 +333,8 @@ try {
       }
     }
     await openOriginal(page);
-    await writeReflection(page, seat, true);
+    if (id === prince) assert.doesNotMatch(await page.locator('.ending-overview').textContent(), /이 쌍/);
+    await writeReflection(page, seat, true, id === prince);
     await page.reload();
     await page.locator('#submitted-thought').waitFor();
     report.solo.push({ id, seat, turns, primaryBottom, readingPosition });

@@ -28,9 +28,9 @@ function Marks({ meter, change, motionKey }: { meter: PairMeter; change: number;
   </span>;
 }
 
-function MeterRow({ meter, motionKey }: { meter: BoardMeter; motionKey: string | undefined }) {
+function MeterRow({ meter, motionKey, includeKey = true }: { meter: BoardMeter; motionKey: string | undefined; includeKey?: boolean }) {
   const change = motionKey === undefined ? 0 : meter.change;
-  return <div className="state-board__meter" data-meter={meter.key} role="group" aria-label={spoken(meter, change)}>
+  return <div className="state-board__meter" data-meter={includeKey ? meter.key : undefined} role="group" aria-label={spoken(meter, change)}>
     <div className="state-board__meter-head">
       <span className="state-board__label">{meter.label}</span>
       <span className="state-board__value" aria-hidden="true">{meter.value}</span>
@@ -46,8 +46,10 @@ function MeterRow({ meter, motionKey }: { meter: BoardMeter; motionKey: string |
  * facts both characters can see. Pass `motionKey` (the world revision) to show the latest change.
  * `compact` keeps only the meters in view (for the decision step, where the choices must stay on screen)
  * and folds the meanings and facts away.
+ * `folded` collapses the entire board to a single neutral summary line (for reading turns so story prose
+ * comes first) while keeping meter values and changes visible and expandable on demand.
  */
-export function StateBoard({ board, motionKey, title = '지금 상황', compact = false }: { board: Board | null; motionKey?: string | undefined; title?: string; compact?: boolean }) {
+export function StateBoard({ board, motionKey, title = '지금 상황', compact = false, folded = false }: { board: Board | null; motionKey?: string | undefined; title?: string; compact?: boolean; folded?: boolean }) {
   if (!board || (!board.meters.length && !board.facts.length)) return null;
   const changes = board.meters.filter(meter => meter.change).map(meter => spoken(meter, meter.change));
   const changedFacts = board.facts.filter(fact => fact.changed).map(fact => `${fact.label}: ${fact.text}`);
@@ -56,6 +58,29 @@ export function StateBoard({ board, motionKey, title = '지금 상황', compact 
     <div key={motionKey === undefined ? fact.label : `${motionKey}-${fact.label}`} className="state-board__fact" data-changed={(motionKey !== undefined && fact.changed) || undefined}>
       <dt>{fact.label}</dt><dd>{fact.text}</dd>
     </div>)}</dl> : null;
+  if (folded) {
+    return <section className="state-board state-board--folded" aria-labelledby="state-board-title" data-state-board="folded">
+      <h2 id="state-board-title" className="state-board__title">{title}</h2>
+      <details className="state-board__fold">
+        <summary className="state-board__fold-summary">
+          <span className="state-board__fold-label">{title}</span>
+          {board.meters.length ? <span className="state-board__fold-chips">{board.meters.map(meter => {
+            const change = motionKey === undefined ? 0 : meter.change;
+            return <span key={meter.key} className="state-board__chip" data-meter={meter.key} aria-label={spoken(meter, change)}>
+              <span className="state-board__label">{meter.label}</span>
+              <span className="state-board__value" aria-hidden="true">{meter.value}</span>
+              {change ? <span key={motionKey} className="state-board__change" aria-hidden="true">{signed(change)}</span> : null}
+            </span>;
+          })}</span> : null}
+        </summary>
+        <div className="state-board__fold-body">
+          {board.meters.length ? <div className="state-board__meters">{board.meters.map(meter => <MeterRow key={meter.key} meter={meter} motionKey={motionKey} includeKey={false} />)}</div> : null}
+          {facts}
+        </div>
+      </details>
+      {motionKey !== undefined ? <p className="state-board__live" aria-live="polite">{[...changes, ...changedFacts].length ? `방금 바뀐 것: ${[...changes, ...changedFacts].join(', ')}` : ''}</p> : null}
+    </section>;
+  }
   return <section className={compact ? 'state-board state-board--compact' : 'state-board'} aria-labelledby="state-board-title" data-state-board={compact ? 'compact' : 'full'}>
     <h2 id="state-board-title" className="state-board__title">{title}</h2>
     {board.meters.length ? <div className="state-board__meters">{board.meters.map(meter => <MeterRow key={meter.key} meter={meter} motionKey={motionKey} />)}</div> : null}
@@ -65,6 +90,17 @@ export function StateBoard({ board, motionKey, title = '지금 상황', compact 
     </>}
     {motionKey !== undefined ? <p className="state-board__live" aria-live="polite">{[...changes, ...changedFacts].length ? `방금 바뀐 것: ${[...changes, ...changedFacts].join(', ')}` : ''}</p> : null}
   </section>;
+}
+
+/** Short, neutral one-line change note for reading turns when state just shifted. */
+export function StateChangeNote({ board, motionKey }: { board: Board | null; motionKey?: string | undefined }) {
+  if (!board || motionKey === undefined) return null;
+  const parts = [
+    ...board.meters.filter(meter => meter.change).map(meter => `${meter.label} ${meter.value} (${signed(meter.change)})`),
+    ...board.facts.filter(fact => fact.changed).map(fact => `${fact.label}: ${fact.text}`),
+  ];
+  if (!parts.length) return null;
+  return <p key={motionKey} className="state-change-note" data-state-change-note>{parts.join(' · ')}</p>;
 }
 
 /** Compact meters for comparing two pairs' endings side by side. */

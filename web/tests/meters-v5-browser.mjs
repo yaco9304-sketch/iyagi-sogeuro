@@ -128,12 +128,11 @@ try {
   for (const world of [1, 2]) {
     const { tag } = viewports[world], prince = tabFor(world, 0);
     await prince.bringToFront();
-    await prince.locator('.ending-card').waitFor();
+    await prince.locator('.ending-card').waitFor({ state: 'attached' });
     endings[world] = await prince.locator('.ending-card').getAttribute('data-ending');
-    await prince.locator('.ending-lens').waitFor();
     await prince.screenshot({ path: `${out}/${tag}-03-ending.png`, fullPage: true });
     const comparisons = prince.locator('.learning-comparisons');
-    if (!await comparisons.evaluate(element => element.open)) await comparisons.locator('summary').click();
+    if (!await comparisons.evaluate(element => element.open)) await comparisons.locator(':scope > summary').click();
     await prince.locator('.state-board__pair').nth(1).waitFor();
     await comparisons.scrollIntoViewIfNeeded();
     await prince.screenshot({ path: `${out}/${tag}-04-pair-comparison.png` });
@@ -147,6 +146,7 @@ try {
     const source = tab.locator('.learning-source details').first();
     if (!await source.evaluate(element => element.open)) await source.locator('summary').click();
     await source.locator('[data-source-pick]').first().click();
+    await tab.locator('#reflection .ending-lens').waitFor();
     await tab.locator('#reflection-meaning').fill(`테스트 학생 ${index + 1}이 짚은 말에서 알 수 있는 것`);
     await tab.locator('#reflection-text').fill(`테스트 감상 ${index + 1}: 왕자와 제비가 치른 대가를 원작과 견주었다.`);
     await tab.locator('#reflection .primary').click();
@@ -154,7 +154,8 @@ try {
     await tab.locator('.ending-lens [data-lens=both]').click();
     await tab.locator('#reflection .primary').click();
     await tab.locator('#submitted-thought').waitFor();
-    assert.match(await tab.locator('.learning-exchange').innerText(), /이 행동을 고른 까닭/);
+    await tab.locator('.learning-bridge > summary').click();
+    assert.match(await tab.locator('.learning-exchange').innerText(), /고른 까닭은/);
   }
   await tabs[0].screenshot({ path: `${out}/${viewports[places[0].world].tag}-05-submitted.png`, fullPage: true });
   step('each test student answered the lens question at the ending and submitted');

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Art, Current, Reading, SourceMark } from '../contracts/ensemble.js';
 import { array } from '../contracts/common.ts';
@@ -12,10 +12,43 @@ export function Button({ action, store, children, primary = false, disabled = fa
   const target = id ?? (action === 'reading' ? 'open-reading' : action === 'history' ? 'open-history' : undefined);
   return <button id={target} type="button" className={primary ? 'primary' : undefined} data-do={action} aria-haspopup={['reading', 'history', 'scene'].includes(action) ? 'dialog' : undefined} aria-controls={['reading', 'history', 'scene'].includes(action) ? 'reading' : undefined} disabled={disabled} onClick={() => { void commands[action](); }}>{children}</button>;
 }
-export function SceneImage({ art, role = '', store }: { art: Art | null; role?: string; store: EnsembleStore }) {
+let lastLoadedArt: { scopeKey: string; art: Art } | null = null;
+export function SceneImage({ art, role = '', store, scopeKey = '' }: { art: Art | null; role?: string; store: EnsembleStore; scopeKey?: string }) {
   const [failed, setFailed] = useState(false);
+  const [shown, setShown] = useState<{ scopeKey: string; art: Art } | null>(() => {
+    if (!art) return null;
+    if (scopeKey && lastLoadedArt?.scopeKey === scopeKey) return lastLoadedArt;
+    return { scopeKey, art };
+  });
+  useEffect(() => {
+    setFailed(false);
+    if (!art) {
+      setShown(null);
+      return;
+    }
+    setShown(current => {
+      if (current && current.scopeKey === scopeKey && current.art.src === art.src) return current;
+      if (scopeKey && current && current.scopeKey === scopeKey) return current;
+      if (scopeKey && lastLoadedArt?.scopeKey === scopeKey) return lastLoadedArt;
+      return { scopeKey, art };
+    });
+  }, [art, scopeKey]);
   if (!art) return null;
-  return <figure className="scene-figure"><button id="open-scene" type="button" className="scene-open" data-do="scene" aria-label={`장면 크게 보기: ${art.alt}`} aria-haspopup="dialog" disabled={failed} onClick={() => store.open('scene')}><img data-scene-image src={art.small ?? art.src} srcSet={art.small ? `${art.small} 640w, ${art.src} ${art.width}w` : undefined} sizes={art.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} width={art.width} height={art.height} alt={art.alt} fetchPriority="high" decoding="async" hidden={failed} onError={() => setFailed(true)} /><span className="scene-image-fallback" hidden={!failed}>장면 그림을 불러오지 못했어요.</span><span className="scene-expand" aria-hidden="true" hidden={failed}>⤢</span></button>{role ? <figcaption>나, {role}</figcaption> : null}</figure>;
+  const active = shown && shown.scopeKey === scopeKey ? shown.art : art;
+  const pending = active.src !== art.src ? art : null;
+  return <figure className="scene-figure">
+    <button id="open-scene" type="button" className="scene-open" data-do="scene" aria-label={`장면 크게 보기: ${art.alt}`} aria-haspopup="dialog" disabled={failed} onClick={() => store.open('scene')}>
+      <img data-scene-image src={active.small ?? active.src} srcSet={active.small ? `${active.small} 640w, ${active.src} ${active.width}w` : undefined} sizes={active.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} width={active.width} height={active.height} alt={active.alt} fetchPriority="high" hidden={failed}
+        onLoad={() => { if (scopeKey) lastLoadedArt = { scopeKey, art: active }; setShown({ scopeKey, art: active }); }}
+        onError={() => setFailed(true)} />
+      {pending ? <img key={pending.src} className="scene-image-preload" src={pending.small ?? pending.src} srcSet={pending.small ? `${pending.small} 640w, ${pending.src} ${pending.width}w` : undefined} sizes={pending.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} alt="" aria-hidden="true"
+        onLoad={() => { if (scopeKey) lastLoadedArt = { scopeKey, art: pending }; setFailed(false); setShown({ scopeKey, art: pending }); }}
+        onError={() => { setShown({ scopeKey, art: pending }); setFailed(true); }} /> : null}
+      <span className="scene-image-fallback" hidden={!failed}>장면 그림을 불러오지 못했어요.</span>
+      <span className="scene-expand" aria-hidden="true" hidden={failed}>⤢</span>
+    </button>
+    {role ? <figcaption>나, {role}</figcaption> : null}
+  </figure>;
 }
 export function Heading({ scene }: { scene: Scene }) {
   const { view, work, solo, group, closed } = scene;

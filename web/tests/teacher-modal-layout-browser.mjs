@@ -35,7 +35,7 @@ try{
      const prefix=mode==='ensemble'?'data-teacher-view':'data-class-view';
      const layout=await bounds(page);const home=page.locator('.teacher-workspace');await home.evaluate(e=>e.scrollTop=0);
      const tasks=page.locator(`.teacher-task[${prefix}]`);assert.equal(await tasks.count(),3);
-     await reachable(page,`.teacher-task[${prefix}=before]`);await reachable(page,`.teacher-task[${prefix}=create]`);await bounds(page);
+     await reachable(page,`.teacher-task[${prefix}=before]`);if(mode==='classroom')await reachable(page,`.teacher-task[${prefix}=create]`);await bounds(page);
      const last=mode==='ensemble'?'#create button[type=submit]':'#teacher-create button[type=submit]';await page.locator(last).scrollIntoViewIfNeeded();await bounds(page);
      const close=page.locator('.teacher-return'),c=await close.boundingBox(),d=await page.locator('#teacher-dialog').boundingBox();assert(c.y>=d.y&&c.y+c.height<=d.y+d.height);
      if(width===1180&&scale===1&&mode==='ensemble')await page.screenshot({path:`${out}/${name}-create.png`});

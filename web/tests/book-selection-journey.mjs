@@ -27,6 +27,22 @@ export async function selectSoloRole(page, role) {
   await input.check();
 }
 
+export async function startLegacyScene(page, work, role) {
+  if (work === 'happy-prince-v1') {
+    // The fresh Prince picker starts the connected story. Legacy scenes still have direct routes.
+    await page.goto(new URL(`#character-experience:${work}/${role}`, page.url()).href);
+    return;
+  }
+  const short = page.locator('.short-experience > summary');
+  if (await short.count()) {
+    await short.click();
+    await page.locator('[data-action=show-scene-situation]').click();
+    await page.locator('[data-action=start-scene]').click();
+    return;
+  }
+  await page.locator('[data-action=start-solo]').click();
+}
+
 // Solo on ensemble.html: from the original-reading page to the first in-character choice screen.
 // The reading is one page now (`[data-first-reading=start]`); a first turn played by the program, as in 만년 샤쓰, shows 반응 보기 first.
 export async function toFirstChoice(page) {

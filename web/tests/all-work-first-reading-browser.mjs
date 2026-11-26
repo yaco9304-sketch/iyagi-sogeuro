@@ -6,7 +6,7 @@ import {createServer} from '../server.js';
 import {RoomStore} from '../server/room-store.js';
 import {rolePaths} from '../dist/role-paths.js';
 import {firstReadingFor} from '../dist/first-reading.js';
-import {openSoloBook,selectSoloRole} from './book-selection-journey.mjs';
+import {openSoloBook,selectSoloRole,startLegacyScene} from './book-selection-journey.mjs';
 const focused=process.env.IYAGI_FIRST_READING_FOCUS==='1';
 const out=process.env.IYAGI_QA_OUTPUT?pathToFileURL(process.env.IYAGI_QA_OUTPUT+'/'):new URL(`../../output/development/all-work-learning-2026-11-15/${focused?'expanded':'browser'}/`,import.meta.url);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -19,7 +19,7 @@ async function enterFirstReading(){
  for(let i=0;i<12;i++){
  if(await page.locator('.first-reading-stage').count()||await page.locator('#stage[data-phase=entry_reading]').count())return;
  if(await visibleClick('[data-conversation=next]'))continue;
- if(await visibleClick('[data-character=begin], [data-palace=opening-next]'))continue;
+ if(await visibleClick('[data-character=begin], [data-palace=begin], [data-palace=opening-next]'))continue;
  throw Error('Could not enter first reading '+await page.locator('body').innerText());
  }throw Error('Entry loop');
 }
@@ -39,7 +39,7 @@ try{
  for(const [width,height] of (focused?[[1024,768]]:[[1024,768],[1366,768],[390,844]]))for(const [work,roles] of Object.entries(rolePaths))for(const role of [roles.main,...roles.contrast]){
   if(focused&&role!==roles.main)continue;
   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});page=await context.newPage();page.setDefaultTimeout(9000);page.on('pageerror',e=>result.errors.push(e.message));
-  await page.goto(origin+'/#solo');await openSoloBook(page,work);await selectSoloRole(page,role);if(await page.locator('.short-experience').count()){await page.locator('.short-experience > summary').click();await page.locator('[data-action=show-scene-situation]').click();await page.locator('[data-action=start-scene]').click();}else await page.locator('[data-action=start-solo]').click();await enterFirstReading();
+  await page.goto(origin+'/#solo');await openSoloBook(page,work);await selectSoloRole(page,role);await startLegacyScene(page,work,role);await enterFirstReading();
   if(focused){
    await page.getByRole('button',{name:'설정',exact:true}).click();
    await page.locator('#text-size').fill('125');await page.locator('#text-size').dispatchEvent('input');await page.keyboard.press('Escape');
@@ -48,8 +48,10 @@ try{
   }
   while(await page.locator('[data-first-reading=next]').count())await page.locator('[data-first-reading=next]').click();
   const field=page.locator('#first-reading-note'),note=`${role} 처음 눈에 들어온 말과 궁금한 점`;
-  await field.fill(note);await page.locator('[data-first-reading=previous]').click();
-  await page.locator('[data-first-reading=next]').click();assert.equal(await field.inputValue(),note);
+  await field.fill(note);
+  const more=page.locator('.first-reading-passage ~ .first-reading-more > summary');
+  if(await more.count()){await more.click();assert.equal(await field.inputValue(),note);await more.click();}
+  assert.equal(await field.inputValue(),note);
   await page.reload();await page.locator('[data-record-action=resume], #first-reading-note').first().waitFor();
   if(await page.locator('[data-record-action=resume]').count())await page.locator('[data-record-action=resume]').click();
   assert.equal(await field.inputValue(),note);
@@ -77,7 +79,7 @@ try{
    }
    const raw=await page.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-experience-records-v1')));assert(raw.records.some(r=>r.status==='retried'&&r.ui.firstReading?.note===note));
   }
-  result.checks.push({work,role,width,height,entry:true,noteBackReloadRotation:true,keyboardStart:true,reflection:true,retry:true});console.log(JSON.stringify(result.checks.at(-1)));await context.close();
+  result.checks.push({work,role,width,height,entry:true,noteReloadAndRotation:true,keyboardStart:true,reflection:true,retry:true});console.log(JSON.stringify(result.checks.at(-1)));await context.close();
  }
  assert.equal(result.checks.length,focused?5:33);assert.deepEqual(result.errors,[]);result.pass=true;
 }catch(error){result.failure=error.stack;process.exitCode=1;if(page)await page.screenshot({path:fileURLToPath(new URL('failure.png',out)),fullPage:true});}

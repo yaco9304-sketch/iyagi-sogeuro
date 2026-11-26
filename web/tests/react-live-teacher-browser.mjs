@@ -48,6 +48,19 @@ function fixture(mode, width, definition) {
   if (pairMode) {
     const actor = teams[0][snapshot(teams[0][0]).current.actor], current = snapshot(actor).current;
     send(actor, 'ensemble-action', { action: current.choices[0].id, ensembleRevision: current.revision, speech: privateText });
+    if (definition.episode === 'happy-prince-v1') {
+      const [prince, swallow] = teams[0].slice(2);
+      const act = (pupil, action, fields = {}) => {
+        send(pupil, 'ensemble-action', { action, ensembleRevision: snapshot(pupil).current.revision, ...fields });
+      };
+      act(prince, 'withdraw');
+      act(swallow, 'leave');
+      act(prince, 'read-original');
+      act(prince, 'reflect', { speech: '끝낸 학생 개인 감상', sourceScene: 0 });
+      // Submission metadata belongs to the authorized teacher view only.
+      assert.equal(snapshot(swallow).current.reflection, null);
+      assert(!JSON.stringify(snapshot(swallow)).includes('끝낸 학생 개인 감상'));
+    }
   } else {
     const action = definition.work.nodes[definition.work.start].choices[0].id;
     for (const type of ['first', 'discussion-done', 'final']) {
@@ -93,7 +106,8 @@ try {
       await team2.getByText(f.event, { exact: !pairMode }).first().waitFor();
       await team2.getByText(pairMode ? `${f.nickname} 차례 · 연결 끊김` : /^다음 행동 · 확인/, { exact: pairMode }).waitFor();
       assert.match(await list.innerText(), /연결 확인이 필요한 모둠 · 2모둠/);
-      assert.match(await list.innerText(), pairMode ? /감상 0\/4명 제출/ : /학생 글 1명 제출/);
+      const submitted = pairMode && episode === 'happy-prince-v1' ? 1 : 0;
+      assert((await list.innerText()).includes(pairMode ? `감상 ${submitted}/4명 제출` : '학생 글 1명 제출'));
       assert(!(await list.innerText()).includes(privateText));
       assert(await panel.locator('.teacher-workspace').evaluate(element => element.scrollWidth <= element.clientWidth + 1));
       await page.screenshot({ path: `${out}/${mode}-${episode}-${width}-overview.png` });
@@ -122,6 +136,16 @@ try {
       assert(await open2.evaluate(button => button === document.activeElement));
 
       await list.getByRole('button', { name: '1모둠', exact: true }).click();
+      if (pairMode && episode === 'happy-prince-v1') {
+        const completed = panel.getByRole('list', { name: '2쌍 읽기와 제출 상태' });
+        const rows = completed.getByRole('listitem');
+        assert.equal(await rows.count(), 2);
+        assert.match(await rows.nth(0).innerText(), /확인1024-1-3.*원작 읽음, 감상 제출/s);
+        assert.match(await rows.nth(1).innerText(), /확인1024-1-4.*원작 읽기 전, 감상 미제출/s);
+        assert.equal(await completed.getByRole('button').count(), 0);
+        assert(!((await completed.innerText()).includes('끝낸 학생 개인 감상')));
+        assert.equal(await panel.getByRole('list', { name: '1쌍 읽기와 제출 상태' }).count(), 0);
+      }
       await panel.getByRole('button', { name: '1모둠 학생 글 확인', exact: true }).click();
       const excerpt = panel.locator('#teacher-writing').getByText(privateText, { exact: true });
       await excerpt.locator('xpath=ancestor::details[1]/summary').click();

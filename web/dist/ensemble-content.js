@@ -17,4 +17,5 @@ export const supportsEnsembleEvidence = edition => edition === 'ensemble-v3' || 
 export const hasPartnerResponses = edition => edition === 'ensemble-v4' || edition === 'ensemble-v5';
 // v5 asks why a student chose an action once, at the ending, instead of right after the action.
 export const asksLensAtEnding = edition => edition === 'ensemble-v5';
+export const canReflectIndividually = (episode, edition) => episode === 'happy-prince-v1' && edition === 'ensemble-v5';
 export const ensembleFor = value => isEnsemble(value) ? ensembleWork(value.episode, value.activityVersion) : null;

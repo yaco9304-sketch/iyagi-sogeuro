@@ -20,12 +20,20 @@ try{
   const sheet=p.locator('#solo-role-dialog:modal');
   await sheet.getByRole('heading',{name:'누가 되어 볼까요?'}).waitFor();
   const paths=rolePaths[episode.id];
+  const prince=episode.id==='happy-prince-v1';
   const selectable=[paths.main,...paths.contrast];
   assert.deepEqual(await sheet.locator('.role-picker [name=role]').evaluateAll(inputs=>inputs.map(input=>input.value).sort()),selectable.toSorted());
   for(const id of selectable){
    await selectSoloRole(p,id);
    assert(await sheet.locator(`[name=role][value="${id}"]`).isChecked());
    const role=episode.roles.find(role=>role.id===id);
+   if(prince){
+    assert(await sheet.locator('.prince-role-stakes').isVisible());
+    assert.equal(await sheet.locator('[data-role-briefing], .prince-role-context, [data-action=read-synopsis], [data-action=perspective-reading], .short-experience').count(),0);
+    assert(await sheet.locator('[data-action=start-solo]').isVisible());
+    await noDuplicates(p);
+    continue;
+   }
    await sheet.getByRole('heading',{name:`지금, 나 · ${role.name}`}).waitFor();
    assert((await sheet.locator('.role-card-detail').innerText()).length>role.name.length);
    await noDuplicates(p);
@@ -64,7 +72,7 @@ try{
   await p.screenshot({path:`${out}/${episode.id}-roles.png`});
   await selectSoloRole(p,rolePaths[episode.id].main);await p.locator('[data-action=start-solo]').click();await p.waitForURL(/ensemble.html/);await p.locator('[data-first-reading=start]').waitFor();
   assert.equal(new URL(p.url()).searchParams.get('solo'),episode.id);assert.equal(new URL(p.url()).searchParams.get('seat'),'0');
-  report.cases.push({work:episode.id,allSelectableRoles:1+rolePaths[episode.id].contrast.length,summaryAndPerspectiveModals:true,nativeFocusReturn:true,oneStepEscape:true,selectionCreatesNoAttempt:true,correctConnectedEntry:true});await p.context().close();
+  report.cases.push({work:episode.id,allSelectableRoles:1+rolePaths[episode.id].contrast.length,summaryAndPerspectiveModals:!prince,focusedPrincePicker:prince,nativeFocusReturn:true,oneStepEscape:true,selectionCreatesNoAttempt:true,correctConnectedEntry:true});await p.context().close();
  }
  const p=await pageFor('no-preference');await p.goto(base+'/#solo');await p.locator('.solo-book-stage[data-shelf-art=true]').waitFor();
  await p.locator('[data-book="honggildong-v3"]').click();await p.locator('.solo-book-stage[data-stage=opening]').waitFor();

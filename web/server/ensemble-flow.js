@@ -1,7 +1,7 @@
 import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleEvidence } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
-import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
+import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, canReflectIndividually, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 import { choiceLenses } from '../dist/reading-support.js';
@@ -47,7 +47,11 @@ export function ensembleCommand(room,player,input){
   need(world.node==='end');if(!world.readers.includes(player.id))world.readers.push(player.id);
  }else if(input.action==='reflect'){
   need((input.lens===undefined&&input.lensEvent===undefined) || (asksLensAtEnding(room.activityVersion)&&validEndingLens(world,player.id,input)),'행동을 고른 까닭을 다시 골라 주세요.',400);
-  need(world.node==='end' && room.worlds.every(w=>w.members.every(id=>w.readers.includes(id))),'모두 원작을 읽고 두 쌍의 결과를 비교한 뒤 마무리해요.');
+  if(canReflectIndividually(room.episode,room.activityVersion)){
+   need(world.node==='end' && world.readers.includes(player.id),'원작을 읽은 뒤 내 생각을 제출할 수 있어요.');
+  }else{
+   need(world.node==='end' && room.worlds.every(w=>w.members.every(id=>w.readers.includes(id))),'모두 원작을 읽고 두 쌍의 결과를 비교한 뒤 마무리해요.');
+  }
   need(typeof input.speech==='string'&&input.speech.trim().length>0&&[...input.speech].length<=2000,'근거와 내 생각을 2,000자 안으로 적어 주세요.',400);
   need(Number.isInteger(input.sourceScene)&&input.sourceScene>=0&&input.sourceScene<ensembleWork(room.episode,room.activityVersion).scenes.length,'함께 읽은 대목을 골라 주세요.',400);
   need(input.sourceMark===undefined || ensembleEvidence(room.episode,room.activityVersion,input.sourceScene,input.sourceMark),'작품에서 짚은 말을 다시 확인해 주세요.',400);
@@ -65,7 +69,21 @@ export function ensembleCommand(room,player,input){
  if(room.roster.every(p=>room.acks.done[p.id]))room.stage='wrap';
 }
 export function ensembleTeacherProgress(room){
- return {pairs:(room.worlds||[]).map((w,i)=>({number:i+1,title:ensembleWork(room.episode,room.activityVersion).scenes[ensembleNode(w)?.scene??w.events.at(-1)?.scene??0].title,ended:w.node==='end',waitingFor:ensembleNode(w)?w.members[ensembleNode(w).actor]:null})),done:room.roster.filter(p=>room.acks.done[p.id]).length};
+ const work = ensembleWork(room.episode, room.activityVersion);
+ const pairs = (room.worlds || []).map((world, index) => {
+  const node = ensembleNode(world);
+  const ended = world.node === 'end';
+  return {
+   number: index + 1,
+   title: work.scenes[node?.scene ?? world.events.at(-1)?.scene ?? 0].title,
+   ended,
+   waitingFor: node ? world.members[node.actor] : null,
+   ...(ended ? { members: world.members.map(id => ({
+    id, read: world.readers.includes(id), submitted: Boolean(room.acks.done[id]),
+   })) } : {}),
+  };
+ });
+ return { pairs, done: room.roster.filter(p => room.acks.done[p.id]).length };
 }
 // v1–v4 keep the lens on each event; from v5 the reflection names the one action it asks about.
 const lensSummary=(room,w,seat)=>{const scenes=ensembleWork(room.episode,room.activityVersion).scenes,ending=w.reflections[w.members[seat]],chosen=ending?.lens?w.events.filter(e=>e.id===ending.lensEvent).map(e=>({...e,lens:ending.lens})):[];const lenses=[...w.events.filter(e=>e.actor===seat&&e.lens),...chosen].map(e=>`${scenes[e.scene].title}: ${choiceLenses[e.lens]}`);return lenses.length?{lens:lenses.join(' / ')}:{};};

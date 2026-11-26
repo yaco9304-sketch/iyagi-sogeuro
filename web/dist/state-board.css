@@ -187,6 +187,36 @@
 
 #ensemble .ending-overview + .state-board { margin-block-start: var(--ui-space-4); }
 
+/* Folded state board (reading turn): one neutral summary line so story prose comes first. */
+.state-board--folded { padding: 0 var(--ui-space-3); margin-block: var(--ui-space-2) var(--ui-space-3); }
+.state-board--folded .state-board__title { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.state-board--folded .state-board__fold { margin: 0; }
+.state-board__fold-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--ui-space-3);
+  min-block-size: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+  font-size: var(--ui-text-sm);
+}
+.state-board__fold-label { font-weight: 700; color: var(--ui-ink-muted); }
+.state-board__fold-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--ui-space-3); }
+.state-board__chip { display: inline-flex; align-items: baseline; gap: 4px; }
+.state-board__chip .state-board__value { font-size: var(--ui-text-md); }
+.state-board__fold-body { padding-block: var(--ui-space-2) var(--ui-space-3); border-block-start: 1px solid var(--ui-line); }
+.state-change-note {
+  margin: 0 0 var(--ui-space-3);
+  padding: 6px 10px;
+  border-inline-start: 3px solid var(--ui-ink);
+  background: var(--ui-wash);
+  font-family: var(--ui-font-control);
+  font-size: var(--ui-text-sm);
+  line-height: 1.45;
+  color: var(--ui-ink);
+}
+
 @media (max-width: 600px) {
   .state-board { padding: var(--ui-space-2) var(--ui-space-3); }
   .state-board__title { margin-block-end: var(--ui-space-1); }

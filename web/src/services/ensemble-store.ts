@@ -1,9 +1,9 @@
 import { princeProseEdition, princeProseText } from '../../dist/prince-pilot-prose.js';
-import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding } from '../../dist/ensemble-content.js';
+import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding, canReflectIndividually } from '../../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
 import { ensembleArt } from '../../dist/ensemble-art.js';
-import { ensembleLearning, ensembleSourcePages, ensembleEvidence } from '../../dist/ensemble-learning.js';
+import { ensembleLearning, ensembleSourcePages, ensembleEvidence, princeReflectionQuestion } from '../../dist/ensemble-learning.js';
 import { ensembleLiteraryLinks, ensembleAuthorQuestions, ensembleSelfQuestion, ensembleCritiqueQuestion } from '../../dist/ensemble-literary-data.js';
 import { connectedReadingConfig } from '../../dist/ensemble-entry-reading.js';
 import { soloRoleBriefing } from '../../dist/solo-role-briefing.js';
@@ -31,7 +31,7 @@ export type Screen =
   | { kind: 'turn'; scene: Scene; askLens: boolean }
   | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { outcome: string; events: Current['events'] } | null; lensEvent: number | null };
 export type OpenDialog =
-  | { kind: 'reading'; view: Current; page: Reading; index: number; count: number; sourceScene: number; sceneCount: number }
+  | { kind: 'reading'; view: Current; page: Reading; index: number; pageIndex: number; count: number; totalCount: number; scope: 'scene' | 'all'; sourceScene: number; sceneCount: number; canContinueToWriting: boolean }
   | { kind: 'history'; view: Current }
   | { kind: 'scene'; art: Art };
 export type State = { screen: Screen; draft: Draft; dialog: OpenDialog | null; error: string; notice: string; busy: boolean; blocked: boolean; retry: boolean; focus: { revision: number; selector: string; preventScroll: boolean } };
@@ -48,6 +48,8 @@ export function createEnsembleStore(search: string) {
   const oldSoloKey = `iyagi-ensemble-solo-v1:${soloId}`, soloKey = requestedSeat === null ? oldSoloKey : `${oldSoloKey}:seat${requestedSeat}`;
   let localWarning = '', actionError = '', solo: Solo | null = null, config: FirstConfig | null = null;
   let currentKey = '', draft = emptyDraft(), opened: OpenDialog | null = null, returnId = 'open-reading';
+  let browseSourceScene: number | null = null;
+  let readingScope: 'scene' | 'all' = 'all';
   let focus = { revision: 0, selector: '', preventScroll: true }, active = false, unsubscribe: (() => void) | null = null;
   const listeners = new Set<() => void>();
   function freshSolo(members: [string, string]): Solo {
@@ -106,7 +108,7 @@ export function createEnsembleStore(search: string) {
   function loadDraft(v: Current, snapshot: RoomSnapshot | null) {
     const key = solo ? `${solo.id}:${v.node}` : `${snapshot?.round}:${snapshot?.me}:${v.node}`;
     if (key === currentKey) return;
-    currentKey = key; const learning = v.node === 'end' ? parse.learning(ensembleLearning(v)) : null;
+    currentKey = key; browseSourceScene = null; const learning = v.node === 'end' ? parse.learning(ensembleLearning(v)) : null;
     const defaults = { ...emptyDraft(), page: array(ensembleSourcePages(v.episode, v.edition, learning?.scene ?? v.scene), parse.linkedPage)[0]?.index ?? 0, sourceScene: learning?.scene ?? 0 };
     try { draft = parse.draft(read(`ensemble-draft:${key}`), defaults); } catch { draft = defaults; }
     const count = parse.work(ensembleWork(v.episode, v.edition)).scenes.length;
@@ -149,9 +151,14 @@ export function createEnsembleStore(search: string) {
     if (!previousRole) keep(roleKey, v.role);
     if (previousRole && previousRole !== v.role && v.node !== 'end') return { kind: 'role-change', scene, roleKey };
     if (v.node !== 'end') return { kind: 'turn', scene, askLens: askLens(v) };
-    const sourceScene = v.reflection?.scene ?? draft.sourceScene, learning = parse.learning(ensembleLearning(v));
-    const links = array(object(ensembleLiteraryLinks)[v.episode], object), question = links[sourceScene]?.question;
-    return { kind: 'ending', scene, learning, sourceScene, pages: array(ensembleSourcePages(v.episode, v.edition, sourceScene), parse.linkedPage), question: learning?.scene === sourceScene ? learning.question : typeof question === 'string' ? question : work.question, evidence: parse.evidence(ensembleEvidence(v.episode, v.edition, sourceScene, v.reflection?.sourceMark ?? draft.sourceMark)), firstThought: solo?.entryReading?.entered ? solo.entryReading.note : solo?.firstReading?.note ?? solo?.entryReading?.note ?? '', prompts: { author: text(object(ensembleAuthorQuestions)[v.episode] ?? ''), self: ensembleSelfQuestion, critique: ensembleCritiqueQuestion }, previous: previousAttempt(), lensEvent: endingLensEvent(v, learning) };
+    const markedScene = v.reflection?.scene ?? draft.sourceScene, sourceScene = v.reflection ? markedScene : browseSourceScene ?? markedScene;
+    const learning = parse.learning(ensembleLearning(v));
+    const links = array(object(ensembleLiteraryLinks)[v.episode], object), question = links[markedScene]?.question;
+    const evidence = parse.evidence(ensembleEvidence(v.episode, v.edition, markedScene, v.reflection?.sourceMark ?? draft.sourceMark));
+    const resolvedQuestion = canReflectIndividually(v.episode, v.edition)
+      ? princeReflectionQuestion(v, learning, evidence, markedScene) || (typeof question === 'string' ? question : work.question)
+      : learning?.scene === markedScene ? learning.question : typeof question === 'string' ? question : work.question;
+    return { kind: 'ending', scene, learning, sourceScene, pages: array(ensembleSourcePages(v.episode, v.edition, sourceScene), parse.linkedPage), question: resolvedQuestion, evidence, firstThought: solo?.entryReading?.entered ? solo.entryReading.note : solo?.firstReading?.note ?? solo?.entryReading?.note ?? '', prompts: { author: text(object(ensembleAuthorQuestions)[v.episode] ?? ''), self: ensembleSelfQuestion, critique: ensembleCritiqueQuestion }, previous: previousAttempt(), lensEvent: endingLensEvent(v, learning) };
   }
   let state: State = { screen: { kind: 'entry', classCode: '' }, draft, dialog: null, error: '', notice: '', busy: false, blocked: false, retry: false, focus };
   function refresh() {
@@ -164,13 +171,27 @@ export function createEnsembleStore(search: string) {
   function focusOn(selector: string, preventScroll = false) { focus = { revision: focus.revision + 1, selector, preventScroll }; }
   async function run(action: () => unknown | Promise<unknown>) { actionError = ''; try { await action(); } catch (error) { actionError = message(error); } refresh(); }
   function persistSolo() { if (solo) keep(soloKey, solo); }
+  const canContinueToWriting = (v: Current) => v.node === 'end' && !v.reflection && canReflectIndividually(v.episode, v.edition) && Boolean(ensembleEvidence(v.episode, v.edition, draft.sourceScene, draft.sourceMark));
+  const isPrinceScopedEnding = (v: Current) => v.node === 'end' && canReflectIndividually(v.episode, v.edition);
+  const scopedEndingPages = (v: Current) => array(ensembleSourcePages(v.episode, v.edition, browseSourceScene ?? draft.sourceScene), parse.linkedPage);
   function readingDialog() {
     const v = view(); if (!v) return;
-    const pages = array(ensembleReadings(v.episode, v.edition), parse.reading), index = Math.max(0, Math.min(draft.page, pages.length - 1)), page = pages[index]; if (!page) return;
+    const allPages = array(ensembleReadings(v.episode, v.edition), parse.reading);
+    const sceneCount = parse.work(ensembleWork(v.episode, v.edition)).scenes.length;
+    const scoped = isPrinceScopedEnding(v) && readingScope === 'scene' ? scopedEndingPages(v) : [];
+    if (scoped.length) {
+      const scopeIndex = Math.max(0, scoped.findIndex(item => item.index === draft.page));
+      const entry = scoped[scopeIndex];
+      if (!entry) return;
+      draft = { ...draft, page: entry.index, originalFinished: true }; saveDraft();
+      opened = { kind: 'reading', view: v, page: entry, index: scopeIndex, pageIndex: entry.index, count: scoped.length, totalCount: allPages.length, scope: 'scene', sourceScene: draft.sourceScene, sceneCount, canContinueToWriting: canContinueToWriting(v) };
+      return;
+    }
+    const index = Math.max(0, Math.min(draft.page, allPages.length - 1)), page = allPages[index]; if (!page) return;
     const connected = v.node === 'end' && supportsEnsembleEvidence(v.edition);
-    const read = connected ? array(ensembleSourcePages(v.episode, v.edition, draft.sourceScene), parse.linkedPage).some(p => p.index === index) : index === pages.length - 1;
+    const read = connected ? array(ensembleSourcePages(v.episode, v.edition, draft.sourceScene), parse.linkedPage).some(p => p.index === index) : index === allPages.length - 1;
     draft = { ...draft, page: index, originalFinished: draft.originalFinished || read }; saveDraft();
-    opened = { kind: 'reading', view: v, page, index, count: pages.length, sourceScene: draft.sourceScene, sceneCount: parse.work(ensembleWork(v.episode, v.edition)).scenes.length };
+    opened = { kind: 'reading', view: v, page, index, pageIndex: index, count: allPages.length, totalCount: allPages.length, scope: 'all', sourceScene: draft.sourceScene, sceneCount, canContinueToWriting: canContinueToWriting(v) };
   }
   type Parts = { meaning?: string; extra?: { kind: ExtraKind; text: string }; lens?: LensKind; lensEvent?: number };
   async function act(action: string, speech?: string, sourceScene?: number, sourceMark?: SourceMark, parts: Parts = {}) {
@@ -180,8 +201,9 @@ export function createEnsembleStore(search: string) {
       else if (action === 'reflect') { if (sourceScene === undefined || speech === undefined) return; solo = { ...solo, world: { ...solo.world, reflections: { ...solo.world.reflections, me: { text: speech, scene: sourceScene, ...(sourceMark ? { sourceMark } : {}), ...parts } } } }; }
       else solo = { ...solo, world: parse.world(ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, speech, solo.world.revision, null, parts.lens)) };
       persistSolo();
-    } else await roomClient.command('ensemble-action', { action, ensembleRevision: v.revision, ...(speech === undefined ? {} : { speech }), ...(sourceScene === undefined ? {} : { sourceScene }), ...(sourceMark ? { sourceMark } : {}), ...parts });
-    focusOn(action === 'read-original' ? '#reflection-title' : action === 'reflect' ? '#submitted-thought' : '#stage-title');
+    } else if (!await roomClient.command('ensemble-action', { action, ensembleRevision: v.revision, ...(speech === undefined ? {} : { speech }), ...(sourceScene === undefined ? {} : { sourceScene }), ...(sourceMark ? { sourceMark } : {}), ...parts })) return;
+    const sourcePicker = canReflectIndividually(v.episode, v.edition) && v.form === 'evidence-v1' && !draft.sourceMark;
+    focusOn(action === 'read-original' ? (sourcePicker ? '#source-picker-title' : '#reflection-title') : action === 'reflect' ? '#submitted-thought' : '#stage-title');
   }
   refresh();
   return {
@@ -194,9 +216,25 @@ export function createEnsembleStore(search: string) {
     setExtraKind(value: ExtraKind | '') { draft = { ...draft, extraKind: value }; saveDraft(); refresh(); },
     setExtraText(value: string) { draft = { ...draft, extraText: value }; saveDraft(); refresh(); },
     select(value: string) { draft = { ...draft, selected: value }; saveDraft(); refresh(); },
-    sourceScene(value: number) { const v = view(); if (!v) return; draft = { ...draft, sourceScene: value }; if (supportsEnsembleEvidence(v.edition)) { if (!ensembleEvidence(v.episode, v.edition, value, draft.sourceMark)) draft.sourceMark = null; draft.page = array(ensembleSourcePages(v.episode, v.edition, value), parse.linkedPage)[0]?.index ?? draft.page; } saveDraft(); refresh(); },
-    pickSource(scene: number, mark: SourceMark, selector: string) { const v = view(); if (!v || v.node !== 'end' || v.reflection || !ensembleEvidence(v.episode, v.edition, scene, mark)) return; draft = { ...draft, sourceScene: scene, sourceMark: mark }; saveDraft(); if (opened?.kind === 'reading') readingDialog(); focusOn(selector, true); refresh(); },
-    clearMark() { draft = { ...draft, sourceMark: null }; saveDraft(); focusOn('#reflection-text', true); refresh(); },
+    sourceScene(value: number) {
+      const v = view(); if (!v) return;
+      if (canReflectIndividually(v.episode, v.edition) && draft.sourceMark) {
+        browseSourceScene = value === draft.sourceScene ? null : value;
+      } else {
+        draft = { ...draft, sourceScene: value };
+        if (supportsEnsembleEvidence(v.edition) && !ensembleEvidence(v.episode, v.edition, value, draft.sourceMark)) draft.sourceMark = null;
+      }
+      if (supportsEnsembleEvidence(v.edition)) draft.page = array(ensembleSourcePages(v.episode, v.edition, value), parse.linkedPage)[0]?.index ?? draft.page;
+      saveDraft(); refresh();
+    },
+    cancelSourceBrowse() {
+      if (browseSourceScene === null) return;
+      browseSourceScene = null;
+      draft = { ...draft, page: draft.sourceMark?.page ?? draft.page };
+      saveDraft(); refresh();
+    },
+    pickSource(scene: number, mark: SourceMark, selector: string) { const v = view(); if (!v || v.node !== 'end' || v.reflection || !ensembleEvidence(v.episode, v.edition, scene, mark)) return; browseSourceScene = null; draft = { ...draft, sourceScene: scene, sourceMark: mark }; saveDraft(); if (opened?.kind === 'reading') readingDialog(); focusOn(selector, true); refresh(); },
+    clearMark() { draft = { ...draft, sourceScene: browseSourceScene ?? draft.sourceScene, sourceMark: null }; browseSourceScene = null; saveDraft(); focusOn('#reflection-text', true); refresh(); },
     chooseSeat(seat: Seat) { if (!soloId) return; solo = freshSolo(seat === 0 ? ['me', 'partner'] : ['partner', 'me']); prepare(); persistSolo(); refresh(); },
     firstNote(note: string) { if (!solo || !firstReading()) return; solo = solo.entryReading ? { ...solo, entryReading: { ...solo.entryReading, note } } : solo.firstReading ? { ...solo, firstReading: { ...solo.firstReading, note } } : solo; persistSolo(); refresh(); },
     firstPage(delta: number) { const reading = firstReading(); if (!solo || !reading || !config) return; const position = Math.max(0, Math.min(config.pages.length, reading.position + delta)); if (position !== reading.position) playEffect('page'); solo = solo.entryReading ? { ...solo, entryReading: { ...solo.entryReading, position } } : solo.firstReading ? { ...solo, firstReading: { ...solo.firstReading, position } } : solo; persistSolo(); focusOn('#chapter-title'); refresh(); },
@@ -216,6 +254,7 @@ export function createEnsembleStore(search: string) {
     }); },
     reflect() { return run(() => {
       const v = view(), form = v?.form === 'evidence-v1', lensEvent = v ? endingLensEvent(v, parse.learning(ensembleLearning(v))) : null;
+      if (v && canReflectIndividually(v.episode, v.edition) && !v.read) throw new Error('원작을 읽은 뒤 내 생각을 쓸 수 있어요.');
       if (form && !draft.sourceMark) throw new Error('작품에서 내 생각의 근거가 되는 말을 하나 짚어 주세요.');
       if (form && !draft.meaning.trim()) throw new Error('짚은 말에서 알 수 있는 것을 적어 주세요.');
       if (!draft.text.trim()) throw new Error(form ? '그래서 이 인물에 대한 생각을 적어 주세요.' : '작품과 함께 읽은 생각을 적어 주세요.');
@@ -224,15 +263,69 @@ export function createEnsembleStore(search: string) {
       return act('reflect', draft.text, draft.sourceScene, draft.sourceMark ?? undefined, parts);
     }); },
     readOriginal() { return run(() => act('read-original')); },
+    continueToWriting() { return run(async () => {
+      const v = view(), dialog = opened, key = currentKey;
+      if (!v || dialog?.kind !== 'reading' || !canContinueToWriting(v)) return;
+      if (!solo && roomClient.pending?.kind === 'command' && roomClient.pending.body.action === 'read-original') await roomClient.retry();
+      else if (!v.read) await act('read-original');
+      if (currentKey !== key || opened !== dialog || (!solo && roomClient.pending) || !view()?.read) return;
+      opened = null;
+      focusOn('#reflection-title');
+    }); },
     npc() { return run(() => {
       const v = view();
       if (!solo || !v || v.myTurn) return;
       const action = ensemblePartnerChoice(solo.world);
       if (action) return act(action);
     }); },
-    open(kind: OpenDialog['kind']) { const v = view(); if (!v) return; returnId = kind === 'history' ? 'open-history' : kind === 'scene' ? 'open-scene' : 'open-reading'; if (kind === 'reading') readingDialog(); else if (kind === 'history') opened = { kind, view: v }; else { const art = parse.art(ensembleArt(v)); if (art) opened = { kind, art }; } refresh(); },
+    open(kind: OpenDialog['kind']) {
+      const v = view(); if (!v) return;
+      returnId = kind === 'history' ? 'open-history' : kind === 'scene' ? 'open-scene' : 'open-reading';
+      if (kind === 'reading') {
+        if (isPrinceScopedEnding(v)) {
+          readingScope = 'scene';
+          const scoped = scopedEndingPages(v);
+          if (scoped.length && !scoped.some(item => item.index === draft.page)) {
+            draft = { ...draft, page: scoped[0]?.index ?? draft.page };
+          }
+        } else {
+          readingScope = 'all';
+        }
+        readingDialog();
+      } else if (kind === 'history') opened = { kind, view: v };
+      else { const art = parse.art(ensembleArt(v)); if (art) opened = { kind, art }; }
+      refresh();
+    },
+    setReadingScope(scope: 'scene' | 'all') {
+      const v = view();
+      if (!v || opened?.kind !== 'reading') return;
+      readingScope = scope;
+      if (scope === 'scene') {
+        const scoped = scopedEndingPages(v);
+        if (scoped.length && !scoped.some(item => item.index === draft.page)) {
+          draft = { ...draft, page: scoped[0]?.index ?? draft.page };
+        }
+      }
+      readingDialog();
+      focusOn('#reading-title', true);
+      refresh();
+    },
     closeDialog(selector?: string) { if (!opened) return; opened = null; focusOn(selector ?? '#' + returnId, true); refresh(); },
-    page(delta: number) { if (opened?.kind !== 'reading') return; draft = { ...draft, page: draft.page + delta }; readingDialog(); focusOn('#reading [data-page="1"]:not(:disabled), #reading form button'); refresh(); },
+    page(delta: number) {
+      if (opened?.kind !== 'reading') return;
+      if (opened.scope === 'scene') {
+        const v = view(); if (!v) return;
+        const scoped = scopedEndingPages(v);
+        const nextIndex = Math.max(0, Math.min(scoped.length - 1, opened.index + delta));
+        const nextPage = scoped[nextIndex];
+        if (nextPage) draft = { ...draft, page: nextPage.index };
+      } else {
+        draft = { ...draft, page: draft.page + delta };
+      }
+      readingDialog();
+      focusOn('#reading [data-page="1"]:not(:disabled), #reading form button');
+      refresh();
+    },
     download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },
     restart() { if (!solo || !soloId || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; } solo = { ...freshSolo(solo.world.members), previousId: solo.id }; currentKey = ''; prepare(); persistSolo(); refresh(); },
   };

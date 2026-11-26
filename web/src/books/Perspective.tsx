@@ -4,10 +4,14 @@ export function Perspective({
   reading,
   close,
   turn,
+  headingId = "perspective-title",
+  backLabel,
 }: {
   book: Book;
   reading: { kind: "perspective"; role: Role; index: number };
   close(): void;
+  headingId?: string;
+  backLabel?: string;
   turn(index: number): void;
 }) {
   const pages = reading.role.passages.flatMap((r) =>
@@ -27,14 +31,14 @@ export function Perspective({
         <button
           type="button"
           data-perspective="close"
-          aria-label="관점 읽기 닫기"
+          aria-label={backLabel ?? "관점 읽기 닫기"}
           autoFocus
           onClick={close}
         >
-          닫기
+          {backLabel ?? "닫기"}
         </button>
       </header>
-      <h2 id="perspective-title" tabIndex={-1}>
+      <h2 id={headingId} tabIndex={-1}>
         {r.title}
       </h2>
       <p className="perspective-time">{time}</p>

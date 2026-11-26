@@ -7,7 +7,7 @@ import {episodes} from '../dist/episode-registry.js';
 import {rolePaths} from '../dist/role-paths.js';
 import {ensembleWorks} from '../dist/ensemble-content.js';
 import {createAttempt,submitAction,advance,validAttempt} from '../dist/story-engine.js';
-import {openSoloBook,selectSoloRole} from './book-selection-journey.mjs';
+import {openSoloBook,selectSoloRole,startLegacyScene} from './book-selection-journey.mjs';
 const out=process.env.IYAGI_QA_OUTPUT;assert(out);await mkdir(out,{recursive:true});
 const server=createServer({store:new RoomStore()});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base=`http://127.0.0.1:${server.address().port}`,browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
@@ -18,18 +18,34 @@ try{
   for(const role of [rolePaths[work.id].main,...rolePaths[work.id].contrast]){
    const page=await fresh(base+'/#solo');await openSoloBook(page,work.id);await selectSoloRole(page,role);
    const name=work.roles.find(r=>r.id===role).name,connected=ensembleWorks[work.id].roles.includes(name);
-   if(connected){await page.locator('.short-experience > summary').click();await page.locator('[data-action=show-scene-situation]').click();assert((await page.locator('#solo-role-dialog .chapter-eyebrow').innerText()).includes('한 장면'));await page.locator('[data-action=start-scene]').click();}
-   else await page.locator('[data-action=start-solo]').click();
+   const prince=work.id==='happy-prince-v1';
+   if(connected&&!prince){
+    await page.locator('.short-experience > summary').click();await page.locator('[data-action=show-scene-situation]').click();
+    assert((await page.locator('#solo-role-dialog .chapter-eyebrow').innerText()).includes('한 장면'));
+    await page.locator('[data-action=start-scene]').click();
+   }else await startLegacyScene(page,work.id,role);
    await page.waitForFunction(()=>location.hash==='#tokki-experience'||location.hash.startsWith('#character-experience:'));
    await page.locator('[data-first-reading=next],[data-first-reading=start],[data-character=begin],[data-conversation=next],[data-palace=opening-next]').first().waitFor();
    const hash=new URL(page.url()).hash;assert(hash.includes(work.id)||hash==='#tokki-experience');if(role!=='rabbit'&&role!==rolePaths[work.id].main)assert(hash.includes(role));
-   report.cases.push({work:work.id,role,legacySceneRoute:true,optionalShortScene:connected});await page.context().close();
+   report.cases.push({work:work.id,role,legacySceneRoute:true,optionalShortScene:connected&&!prince,directLegacyRoute:prince});await page.context().close();
   }
   let parent=createAttempt('solo',rolePaths[work.id].main,null,work.id);
   for(const scene of work.scenes)parent=advance(submitAction(parent,scene.choices[0].id));
   parent={...parent,stage:'finish',memo:'구판 메모 유지',reflection:'구판 감상 유지',futureMetadata:{value:42}};assert(validAttempt(parent));
   const page=await fresh(base);await page.evaluate(parent=>localStorage.setItem('iyagi-attempts-v1',JSON.stringify({version:1,activeId:parent.id,attempts:[parent]})),parent);
   await page.goto(base+'/?fixture='+parent.id+'#story');await page.locator('[data-action=retry]').click();await page.locator('#solo-role-dialog:modal').waitFor();assert.equal(await page.locator('.role-picker [name=role]').count(),work.roles.length);
+  if(work.id==='happy-prince-v1'){
+   const stakes=page.locator('#solo-role-dialog .prince-role-stakes');
+   for(const [role,expected] of [['prince-mother',/아픈 아이.*바느질/],['prince-mayor',/광장.*동상.*초라/]]){
+    await selectSoloRole(page,role);
+    const text=await stakes.innerText();
+    assert.match(text,expected);
+    assert.doesNotMatch(text,/이집트/);
+   }
+   const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-attempts-v1')));
+   assert.deepEqual(stored.attempts,[parent]);
+   report.cases.push({work:work.id,archivedSeamstressAndMayorHaveOwnStakes:true,selectingWithoutStartPreservesArchivedRecord:true});
+  }
   const next=work.roles.find(r=>r.id!==parent.role);await selectSoloRole(page,next.id);await page.locator('[data-action=start-solo]').evaluate(button=>{button.click();button.click();});await page.waitForURL(/#story$/);await page.locator('#chapter-title').waitFor();
   const library=await page.evaluate(()=>JSON.parse(localStorage.getItem('iyagi-attempts-v1')));assert.equal(library.attempts.length,2);assert.deepEqual(library.attempts.find(a=>a.id===parent.id),parent);const child=library.attempts.find(a=>a.id!==parent.id);assert.equal(child.parentId,parent.id);assert.equal(child.role,next.id);assert.equal(child.episode,work.id);
   report.cases.push({work:work.id,historicParentAndMetadataIntact:true,allHistoricRolesAvailable:true,correctParentChild:true,duplicateStartSingleAttempt:true});await page.context().close();

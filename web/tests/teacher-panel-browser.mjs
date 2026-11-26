@@ -32,10 +32,21 @@ try{
   assert.equal(await panel.locator('.teacher-task').count(),3);assert.equal(await panel.locator('#create,#recover-teacher,.teacher-group,#teacher-writing').count(),0,'home contains choices only');
   assert.equal(await panel.locator('.teacher-view').count(),1);assert(/^rgba\(.+, 0\./.test(await panel.evaluate(e=>getComputedStyle(e,'::backdrop').backgroundColor)));
   await page.screenshot({path:`${out}/home-${width}.png`});
-  await panel.locator('[data-teacher-view=before]').click();assert.equal(await panel.locator('.teacher-task').count(),2);await page.screenshot({path:`${out}/before-${width}.png`});
-  await panel.locator('[data-teacher-view=create]').click();assert.equal(await panel.locator('#recover-teacher').count(),0);await panel.locator('select[name=episode]').selectOption('honggildong-v3');await panel.locator('[name=groups]').fill('2');
-  await panel.locator('[data-teacher-back]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'teacher-open-create');
-  await panel.locator('[data-teacher-view=create]').focus();await page.keyboard.press('Enter');assert.equal(await panel.locator('[name=episode]').inputValue(),'honggildong-v3');assert.equal(await panel.locator('[name=groups]').inputValue(),'2');
+  const before=panel.locator('[data-teacher-view=before]');
+  await before.click();
+  await panel.locator('#create').waitFor();
+  assert.equal(await panel.locator('[data-teacher-view=create]').count(),0);
+  await panel.locator('select[name=episode]').selectOption('honggildong-v3');
+  await panel.locator('[name=groups]').fill('2');
+  await panel.locator('[data-teacher-view=recover]').click();
+  await panel.locator('#recover-teacher').waitFor();
+  await panel.locator('[data-teacher-back]').click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'teacher-open-recover');
+  await panel.locator('[data-teacher-back]').click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'teacher-open-before');
+  await page.keyboard.press('Enter');
+  assert.equal(await panel.locator('[name=episode]').inputValue(),'honggildong-v3');
+  assert.equal(await panel.locator('[name=groups]').inputValue(),'2');
   const background=await page.evaluate(()=>({x:scrollX,y:scrollY}));await panel.locator('.teacher-workspace').evaluate(e=>e.scrollTop=e.scrollHeight);const f=await frameFits(panel,width,height),close=panel.getByRole('button',{name:'메뉴 모음 닫기',exact:true}),box=await close.boundingBox();assert(box.y>=f.y&&box.y+box.height<=f.y+f.height);assert.deepEqual(await page.evaluate(()=>({x:scrollX,y:scrollY})),background);
   await page.screenshot({path:`${out}/create-${width}.png`});await close.click();assert(await entry.evaluate(e=>e===document.activeElement));assert.equal(await page.locator('#teacher-dialog[open]').count(),0);
   await entry.click();assert.equal(await panel.locator('[name=episode]').inputValue(),'honggildong-v3');await page.keyboard.press('Escape');assert.equal(page.url(),url);assert.equal(page.context().pages().length,1);
@@ -50,6 +61,7 @@ try{
   const work=Object.keys(ensembleWorks)[i];await panel.locator('[name=episode]').selectOption(work);await panel.locator('#create button').click();
   if(i===0){await panel.locator('[data-do=teacher-retry]').waitFor();assert.equal(Object.keys(store.classrooms).length,1);await panel.locator('[data-do=teacher-retry]').click();await panel.locator('.code').waitFor();assert.equal(requests.length,2);assert.equal(requests[0].requestId,requests[1].requestId);assert.equal(Object.keys(store.classrooms).length,1);}
   await panel.locator('.code').waitFor();const code=await panel.locator('.code').innerText();assert((await panel.locator('.teacher-context').innerText()).includes(ensembleWorks[work].title));assert.equal(await panel.locator('.teacher-group').count(),0);
+  assert.match(await panel.getByRole('link',{name:'학생 참가 화면 열기',exact:true}).getAttribute('href'),/ensemble\.html\?class=\d{6}$/);
   await openTeacherTask(page,'monitor');assert.equal(await panel.locator('.teacher-group').count(),1);assert.equal(await panel.locator('#create,#recover-teacher,#teacher-storage').count(),0);await panel.locator('#teacher-live-writing').click();assert.equal(await panel.locator('[data-teacher-screen=writing]').count(),1);await panel.locator('[data-teacher-back]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'teacher-live-writing');
   await openTeacherTask(page,'key');const key=await panel.locator('#teacher-recovery-key strong').innerText();assert(key);await openTeacherTask(page,'storage');assert.equal(await panel.locator('[data-do=writing-delete]').count(),0);
   await openTeacherTask(page,'monitor');await frameFits(panel,width,height);await page.screenshot({path:`${out}/monitor-${width}.png`});assert.equal(new URL(page.url()).hash,'#solo');assert.equal(context.pages().length,1);
@@ -60,22 +72,41 @@ try{
  }
  const routes=['#tokki-experience',...Object.keys(ensembleWorks).filter(id=>id!=='palace-draft-v4').map(id=>`#character-experience:${id}`)];
  for(const hash of routes)for(const [width,height]of [[1024,768],[768,1024],[390,844]]){
-  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/'+hash);await page.locator('#experience:not([hidden])').waitFor();const content=await page.locator('#experience').innerText(),entry=page.getByRole('button',{name:'메뉴 모음',exact:true});await entry.click();await openTeacherTask(page,'before');await page.locator('.teacher-return').click();assert.equal(new URL(page.url()).hash,hash);assert.equal(await page.locator('#experience').innerText(),content);assert(await entry.evaluate(e=>e===document.activeElement));checks.push({hash,width,height,studentStatePreserved:true});await page.context().close();
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/'+hash);await page.locator('#experience:not([hidden]) h1').first().waitFor();const content=await page.locator('#experience').innerText(),entry=page.getByRole('button',{name:'메뉴 모음',exact:true});await entry.click();await openTeacherTask(page,'before');await page.locator('.teacher-return').click();assert.equal(new URL(page.url()).hash,hash);assert.equal(await page.locator('#experience').innerText(),content);assert(await entry.evaluate(e=>e===document.activeElement));checks.push({hash,width,height,studentStatePreserved:true});await page.context().close();
  }
  const direct=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:'reduce'});
+ direct.setDefaultTimeout(12000);
  direct.on('pageerror',error=>errors.push(error.message));
  await direct.goto(base+'/teacher.html');
  await direct.getByRole('navigation',{name:'메뉴 모음'}).waitFor();
  await openTeacherTask(direct,'create');
  const work=direct.locator('#create select[name=episode]');
  assert.equal(await work.locator('option').count(),5);
+ await direct.locator('#create input[name=groups]').fill('2');
  await direct.locator('#create button[type=submit]').click();
- await direct.locator('.code').waitFor();
- assert.equal(new URL(direct.url()).origin,base);
+ const directCode=await direct.locator('.code').innerText();
+ const invite=direct.getByRole('link',{name:'학생 참가 화면 열기',exact:true});
+ const studentPopup=direct.waitForEvent('popup');
+ await invite.click();
+ const student=await studentPopup;
+ assert.equal(new URL(student.url()).origin,base);
+ assert.equal(await student.locator('#class-code-input').inputValue(),directCode);
+ await student.locator('#class-code button').click();
+ const groups=student.locator('#class-group');
+ assert.equal(await groups.inputValue(),'');
+ await student.locator('#class-name').fill('둘째모둠');
+ await groups.selectOption('2');
+ await student.getByRole('button',{name:'참가',exact:true}).click();
+ await student.waitForURL('**/ensemble.html');
+ assert(await student.waitForFunction(async()=> {
+   const {roomClient}=await import('/room-client.js');
+   return roomClient.snapshot?.group===2;
+ }));
+ await student.close();
  await direct.getByRole('button',{name:'← 메뉴 모음',exact:true}).click();
  await direct.getByRole('button',{name:'모둠 진행 바로 보기',exact:true}).click();
- await direct.locator('.teacher-group').waitFor();
- checks.push({sameOriginTeacherPage:true,teacherCreatedClass:true,quickMonitor:true});
+ assert.equal(await direct.locator('.teacher-group').count(),2);
+ checks.push({sameOriginTeacherPage:true,teacherCreatedClass:true,explicitGroupInvite:true,quickMonitor:true});
  await direct.context().close();
  assert.deepEqual(errors,[]);
 }finally{await writeFile(`${out}/results.json`,JSON.stringify({checks,errors,scope:'Chrome viewport emulation; no physical devices/student observation'},null,2));await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { LiveGroups } from "./LiveGroups.tsx";
 import { ChoiceDistribution } from "./ChoiceDistribution.tsx";
+import { TeacherPrinceSynopsis } from "./TeacherPrinceSynopsis.tsx";
 import { TestSeats } from "./TestSeats.tsx";
 import { MoveStudent, GroupingTools, Assignments, TimerNotice, ClassProgress, OpsReport } from "./ClassOps.tsx";
 import { getEpisode } from "../../dist/episode-registry.js";
@@ -192,6 +193,7 @@ function Setup({ state: s, store }: StateProps) {
             {m.description}
           </p>
         ) : null}
+        {f.episode === "happy-prince-v1" ? <TeacherPrinceSynopsis /> : null}
       </div>
       <div className="group-count">
         <label htmlFor="teacher-groups">모둠 수</label>
@@ -651,6 +653,7 @@ function Guidance({ state }: StateProps) {
             점수가 아닙니다.
           </p>
           {s.reflectionForm ? <ObservationGuide /> : null}
+          {s.episode === "happy-prince-v1" ? <TeacherPrinceSynopsis /> : null}
         </details>
       ) : s.activityVersion === readingActivity ? (
         <details id="reading-teacher-guide">
@@ -674,6 +677,7 @@ function Guidance({ state }: StateProps) {
             </li>
           </ol>
           <p>한 번에 한 질문만 제시하세요. ‘마침’은 이해 점수가 아닙니다.</p>
+          {s.episode === "happy-prince-v1" ? <TeacherPrinceSynopsis /> : null}
         </details>
       ) : null}
     </>

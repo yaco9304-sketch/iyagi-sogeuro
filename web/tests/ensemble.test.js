@@ -60,6 +60,38 @@ test('Prince refusal does not deliver ruby; out-of-turn actions and stale revisi
  assert.throws(()=>f.cmd(1,old));
  const w=f.store.room(f.students[0].snapshot.code).worlds[0];assert.equal(w.facts.rubyDelivered,undefined);assert.equal(w.node,'end');
 });
+test('the current prince activity accepts an individual submission without opening the pair comparison',()=>{
+ for(const edition of ['ensemble-v4','ensemble-v5']){
+  const f=fixture('happy-prince-v1',edition,ensembleReflectionForm);
+  f.cmd(0,f.body(0,'withdraw'));
+  f.cmd(1,f.body(1,'rest'));
+  const {scene:sourceScene,pages}=ensembleLearning(f.state(0).current);
+  const text='루비가 남았고 제비가 잠시 쉬었다.';
+  const submit={speech:text,meaning:'왕자는 제비에게 심부름을 부탁했다.',sourceScene,sourceMark:{page:pages[0].index,block:0}};
+  assert.throws(()=>f.cmd(0,f.body(0,'reflect',submit)));
+  f.cmd(0,f.body(0,'read-original'));
+  if(edition==='ensemble-v4'){
+   assert.throws(()=>f.cmd(0,f.body(0,'reflect',submit)),/모두 원작/);
+   continue;
+  }
+  const request=f.body(0,'reflect',submit);
+  f.cmd(0,request);f.cmd(0,request);
+  assert.equal(f.state(0).current.reflection.text,text);
+  assert.equal(f.state(0).current.comparisons,null);
+  for(const i of [1,2,3]){
+   assert.equal(f.state(i).current.read,false);
+   assert.equal(f.state(i).current.reflection,null);
+   assert(!JSON.stringify(f.state(i)).includes(text));
+  }
+  assert(getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.some(record=>record.reflections.some(reflection=>reflection.text===text)));
+  const restored=new RoomStore({snapshot:{version:3,rooms:f.store.rooms,classrooms:f.store.classrooms},pauseOnRestore:false});
+  assert.equal(restored.get(f.students[0].snapshot.code,f.students[0].token,9).current.reflection.text,text);
+  f.cmd(2,f.body(2,'withdraw'));f.cmd(3,f.body(3,'leave'));
+  for(const i of [1,2,3])f.cmd(i,f.body(i,'read-original'));
+  assert.equal(f.state(0).current.comparisons.length,2);
+  assert(!JSON.stringify(f.state(1).current.comparisons).includes(text));
+ }
+});
 test('private observation stays with swallow until an explicit report',()=>{
  const f=fixture('happy-prince-v1');for(const [i,id] of [[0,'request'],[1,'accept'],[1,'deliver'],[1,'fan']])f.cmd(i,f.body(i,id));
  assert(!f.state(0).current.events.some(e=>e.label.includes('바람')));

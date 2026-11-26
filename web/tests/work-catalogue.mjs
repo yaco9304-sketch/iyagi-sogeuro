@@ -29,7 +29,12 @@ try{
   const context=await browser.newContext({viewport:{width,height:width<500?740:900},reducedMotion:'reduce'});
   const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));
   for(const mode of ['solo','group']){
-   await p.goto(origin);await p.locator(`[data-mode="${mode}"]`).click();
+   await p.goto(origin);
+   if(mode==='solo') await p.locator('[data-mode="solo"]').click();
+   else {
+    await p.locator('[data-class-entry]').click();
+    await p.locator('.class-entry-footer a[href="#group"]').click();
+   }
    await p.locator('.book-title-button').first().waitFor({state:'visible'});
    assert.equal(await p.locator('.book-title-button:visible').count(),episodes.length);
    assert.equal(await p.locator('.shelf-pagination, [data-action="shelf-page"]').count(),0);
@@ -46,7 +51,7 @@ try{
      await openRoomCreate(p,episode.id);assert((await p.locator('#room-dialog-title').innerText()).includes(episode.title));
      await p.keyboard.press('Escape');assert(await p.locator(`[data-work="${episode.id}"]`).evaluate(e=>e===document.activeElement));
     }else{
-     await openSoloBook(p,episode.id);assert.equal(await p.locator('.role-option').count(),1+rolePaths[episode.id].contrast.length);assert.equal(await p.locator('[data-action=perspective-reading]').count(),rolePaths[episode.id].reading.length);
+     await openSoloBook(p,episode.id);assert.equal(await p.locator('.role-option').count(),1+rolePaths[episode.id].contrast.length);assert.equal(await p.locator('#solo-role-dialog [data-action=perspective-reading]').count(),episode.id==='happy-prince-v1'?0:rolePaths[episode.id].reading.length);
      assert((await p.locator('.solo-book-details').innerText()).includes(episode.title));
      await p.locator('[data-action="pick-book"]:not([data-book-back-nav])').click();assert.equal(await p.locator('.book-title-button:visible').count(),5);
     }

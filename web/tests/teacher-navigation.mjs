@@ -7,5 +7,6 @@ export async function openTeacherTask(page,task){
  for(let i=0;i<8 && await page.locator('[data-teacher-back]').count();i++)await page.locator('[data-teacher-back]').click();
  if(task==='home')return;
  await page.locator(`[data-teacher-view="${stages[task]||task}"]`).click();
+ if (task === 'create' && await page.locator('#create').isVisible()) return;
  if(stages[task])await page.locator(`[data-teacher-view="${task}"]`).click();
 }

@@ -154,3 +154,14 @@ body:not(.teacher-dashboard) .staged-turn .decision-exchange { margin-block: 0 8
 @media (forced-colors: active) {
  .staged-turn .scene-phase-nav button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+#reflection-title { scroll-margin-top: 16px; }
+#reflection-meaning-hint { margin: -4px 0 0; }
+body:not(.teacher-dashboard) #reflection textarea.reflection-meaning--brief { min-height: 72px; }
+.scene-image-preload { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+@media (max-width: 600px) {
+ body:not(.teacher-dashboard) #ensemble {
+  padding-inline-start: 72px;
+  padding-inline-end: 16px;
+  padding-block-end: calc(88px + env(safe-area-inset-bottom, 0px));
+ }
+}

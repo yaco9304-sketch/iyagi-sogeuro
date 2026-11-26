@@ -39,10 +39,12 @@ try{
  for(const [work,roles] of Object.entries(rolePaths))for(const role of [roles.main,...roles.contrast]){
   const context=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'});page=await context.newPage();page.setDefaultTimeout(9000);page.on('pageerror',e=>result.errors.push(e.message));
   await page.goto(origin+'/#solo');await openSoloBook(page,work);
-  const openSynopsis=page.locator('[data-action=read-synopsis]');
-  await openSynopsis.click();
-  const synopsis=page.locator('#work-synopsis .work-reading-route');await synopsis.locator(':scope > summary').focus();await page.keyboard.press('Enter');assert(await synopsis.evaluate(el=>el.open));assert((await synopsis.innerText()).includes(workReadingRoutes[work].next));
-  await page.keyboard.press('Escape');assert(await openSynopsis.evaluate(el=>el===document.activeElement));
+  if(work!=='happy-prince-v1'){
+   const openSynopsis=page.locator('[data-action=read-synopsis]');
+   await openSynopsis.click();
+   const synopsis=page.locator('#work-synopsis .work-reading-route');await synopsis.locator(':scope > summary').focus();await page.keyboard.press('Enter');assert(await synopsis.evaluate(el=>el.open));assert((await synopsis.innerText()).includes(workReadingRoutes[work].next));
+   await page.keyboard.press('Escape');assert(await openSynopsis.evaluate(el=>el===document.activeElement));
+  }
   await selectSoloRole(page,role);
   // Shelf starts now use the connected edition. Open the standalone editions directly to exercise their retained work guides and drafts.
   const prince=role==='prince-statue';

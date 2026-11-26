@@ -106,3 +106,7 @@ html[data-contrast="contrast"] .work-synopsis,html[data-contrast="contrast"] .wo
 }
 .solo-role-dialog:has(.role-card-detail) { scroll-padding-block-end: calc(88px * var(--read-scale,1)); }
 .solo-book-stage[data-large="true"] .solo-role-dialog:has(.role-card-detail) > .chapter-actions { position: static; }
+
+.solo-role-dialog .prince-role-stakes { margin-block: 0 .25rem; line-height: 1.55; }
+.solo-role-dialog:has(.prince-role-stakes) .role-card-options { grid-template-columns: repeat(auto-fit,minmax(84px,1fr)); }
+.solo-role-dialog:has(.prince-role-stakes) > p[role="status"]:empty { margin: 0; }

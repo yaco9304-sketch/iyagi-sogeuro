@@ -14,8 +14,9 @@ const report = { scope: 'Chrome emulation; real JSX, current and historic routes
 async function fresh() { const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' }), p = await context.newPage(); p.setDefaultTimeout(10000); p.on('pageerror', e => report.errors.push(e.message)); p.on('request', r => { if (r.method() === 'POST') report.writes.push(r.url()); if (offline && /^https?:/.test(r.url())) report.externalRequests.push(r.url()); }); return p; }
 async function read(p) { for (let n = 0; n < 12 && await p.locator('[data-conversation=next]:visible').count(); n++) await p.locator('[data-conversation=next]').click(); }
 async function entry(p) {
+  await p.locator('[data-react-legacy-scene]').waitFor();
   if (await p.locator('[data-palace=begin]').count()) await p.locator('[data-palace=begin]').click();
-  await p.locator('[data-react-legacy-scene]').waitFor(); await read(p);
+  await read(p);
   await p.locator('[data-character=begin], [data-palace=opening-next]').click();
   while (await p.locator('[data-first-reading=next]').count()) await p.locator('[data-first-reading=next]').click();
   if (await p.locator('[data-first-reading=start]').count()) { await p.locator('#first-reading-note').fill('체험 전 원작에서 눈에 들어온 말'); await p.locator('[data-first-reading=start]').click(); }
@@ -61,8 +62,20 @@ try {
   }
   for (const work of episodes) for (const name of ensembleWorks[work.id].roles) {
     const role = work.roles.find(r => r.name === name), p = await fresh(); await p.goto(base + '#solo'); await openSoloBook(p, work.id); await selectSoloRole(p, role.id);
-    await p.locator('.short-experience > summary').click(); await p.locator('[data-action=show-scene-situation]').click(); await p.locator('[data-action=start-scene]').click();
-    await p.locator('[data-react-legacy-scene]').waitFor(); report.bookRoutes.push({ work: work.id, role: role.id, actualBookRouteToReactScene: true }); await p.context().close();
+    if(work.id==='happy-prince-v1'){
+      assert.equal(await p.locator('.short-experience').count(),0);
+      await p.locator('[data-action=start-solo]').click();
+      await p.waitForURL(/ensemble\.html/);
+      await p.locator('.first-reading-stage').waitFor();
+      report.bookRoutes.push({work:work.id,role:role.id,actualBookRouteToConnectedStory:true});
+    }else{
+      await p.locator('.short-experience > summary').click();
+      await p.locator('[data-action=show-scene-situation]').click();
+      await p.locator('[data-action=start-scene]').click();
+      await p.locator('[data-react-legacy-scene]').waitFor();
+      report.bookRoutes.push({work:work.id,role:role.id,actualBookRouteToReactScene:true});
+    }
+    await p.context().close();
   }
   assert.deepEqual(report.errors, []); assert.deepEqual(report.writes, []); assert.deepEqual(report.externalRequests, []); report.passed = true;
 } catch (error) { report.failure = error.stack; process.exitCode = 1; } finally { await writeFile(`${out}/results.json`, JSON.stringify(report, null, 2)); console.log(JSON.stringify(report)); await browser.close(); server.closeAllConnections(); await new Promise(r => server.close(r)); }

@@ -35,6 +35,7 @@ try{
   const c=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'}),p=await c.newPage();p.on('pageerror',e=>result.errors.push(e.message));
   await p.goto(`${base}/ensemble.html?solo=${id}&seat=${seat}`);await p.locator('.first-reading-stage').waitFor();
   while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();
+  if (await p.locator('#first-reading-note-summary').count()) await p.locator('#first-reading-note-summary').click();
   await p.locator('#first-reading-note').fill('처음 떠오른 생각');await p.locator('[data-first-reading=start]').click();await p.locator('#stage-title').waitFor();
   const before=await p.locator('#stage-title').innerText();await p.getByRole('button',{name:'설정',exact:true}).click();await p.locator('#experience-text-size').selectOption('125');await p.locator('#experience-spacing').selectOption('wide');await p.keyboard.press('Escape');
   assert.equal(await p.locator('#stage-title').innerText(),before);await p.reload();assert.equal(await p.evaluate(()=>document.documentElement.style.getPropertyValue('--read-scale')),'1.25');

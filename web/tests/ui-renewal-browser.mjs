@@ -43,6 +43,7 @@ try {
   await p.goto(`${base}/ensemble.html?solo=${id}&seat=${seat}`);
   await p.locator('.first-reading-stage').waitFor();
   while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();
+  if (await p.locator('#first-reading-note-summary').count()) await p.locator('#first-reading-note-summary').click();
   const thought=`${id}/${seat}: 처음 생각`;await p.locator('#first-reading-note').fill(thought);await p.reload();assert.equal(await p.locator('#first-reading-note').inputValue(),thought);
   await p.locator('[data-first-reading=start]').click();await p.locator('#stage-title').waitFor();assert((await p.locator('.progress').innerText()).includes(ensembleWorks[id].roles[seat]));
   assert(!(await p.locator('body').innerText()).includes('제작진'));

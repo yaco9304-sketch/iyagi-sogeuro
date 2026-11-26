@@ -66,7 +66,7 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
 }
 
 export function PrinceDiscussion({ turns }: { turns: Turns }) {
-  return <section className="pair-discussion" aria-label="모둠에서 이야기하기">
+  return <div className="pair-discussion">
     <ol><li>{turns[0]}</li><li>{turns[1]}</li></ol>
-  </section>;
+  </div>;
 }

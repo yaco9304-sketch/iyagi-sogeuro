@@ -11,6 +11,12 @@ import { animateBook } from './opening.js';
 import { Recap } from './Recap.js';
 
 const positions = new Map<string, number>();
+const princeStakes: Record<string, string> = {
+  'prince-statue': '아픈 아이를 돕고 싶지만, 동상이라 직접 갈 수 없어요.',
+  'prince-swallow': '따뜻한 이집트로 가는 길에 눈물 흘리는 왕자를 만났어요.',
+  'prince-mother': '아픈 아이 곁에서 바느질로 생계를 이어가요.',
+  'prince-mayor': '광장의 왕자 동상이 초라해진 모습을 보았어요.',
+};
 type Reading = { kind: 'synopsis' } | { kind: 'perspective'; role: Role; index: number };
 const particle = (name: string) => (name.charCodeAt(name.length - 1) - 0xAC00) % 28 ? '이' : '가';
 function StoryButton({ action, children, onClick, quiet = true, disabled = false, variant }: { action: string; children: ReactNode; onClick(): void; quiet?: boolean; disabled?: boolean; variant?: 'primary' | 'secondary' | 'quiet' }) {
@@ -32,6 +38,7 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
   const displayRole = preview ? work.roles.find(item => item.name === preview.role) ?? role : role;
   const briefing = parent ? null : isScene || !role.connected ? role.briefing : role.connectedBriefing;
   const available = work.roles.filter(r => parent || r.activity);
+  const princePicker = work.id === 'happy-prince-v1' && !isScene;
   const readingLinks = <><StoryButton action="read-synopsis" onClick={onSynopsis}>줄거리 읽기</StoryButton>{work.id === 'palace-draft-v4' ? <StoryButton action="watch-tokki-recap" onClick={() => store.entry('recap')}>영상 다시 보기</StoryButton> : null}</>;
   const others = !parent && work.roles.some(item => item.reading) ? <nav className="role-briefing-others" aria-label="다른 인물 원작 읽기"><span>다른 인물은 원작에서 읽기</span>{work.roles.filter(item => item.reading).map(item => <button type="button" key={item.id} className="story-button quiet" data-action="perspective-reading" data-role={item.id} data-episode={work.id} aria-haspopup="dialog" onClick={() => onPerspective(item)}>{item.name} 읽기 →</button>)}</nav> : null;
   const heading = isScene ? `지금, 나 · ${role.name}` : parent ? `지난번에는 ${parent.name}${particle(parent.name) === '이' ? '이었어요' : '였어요'}` : '누가 되어 볼까요?';
@@ -42,11 +49,17 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
     <div className="role-briefing-layout"><div className="role-briefing-portrait" aria-hidden="true"><span className="portrait-stamp" data-portrait={role.id}>{role.name[0]}</span><span>{role.name}</span></div><section className="role-detail" aria-label="인물의 처지"><Facts facts={briefing?.frame} role={role} preview={null} lines={briefing?.lines ?? []} />{others}</section></div>
     <nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav><div className="chapter-actions" data-ui-layer="start"><StoryButton action="choose-role" variant="secondary" onClick={() => store.entry('roles')}>← 인물 다시 고르기</StoryButton>{start}</div><p role="status">{state.error}</p></>;
   return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1></header>
-    {!parent && work.intro.hook.length ? <p className="role-card-hook">{work.intro.hook.join(' ')}</p> : null}
+    {!parent && !princePicker && work.intro.hook.length ? <p className="role-card-hook">{work.intro.hook.join(' ')}</p> : null}
     <fieldset className="role-picker"><legend className="sr-only">내 인물</legend><div className="role-options role-selection-options role-card-options">{available.map(item => <label key={item.id} className="role-option"><input type="radio" name="role" value={item.id} checked={item.id === role.id} onChange={() => store.chooseRole(item.id)} /><span className="portrait-stamp" data-portrait={item.id} aria-hidden="true">{item.name[0]}</span><span className="choice-title">{item.name}</span></label>)}</div></fieldset>
-    <section className="role-detail role-card-detail" aria-label={`${displayRole.name}의 처지`}><h2 className="role-card-name">지금, 나 · {displayRole.name}</h2><Facts facts={briefing?.frame} role={role} preview={preview} lines={briefing?.lines ?? []} /><div className="role-card-links"><nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav>{others}</div></section>
+    <section className="role-detail role-card-detail" aria-label={`${displayRole.name}의 처지`}>
+      {princePicker
+        ? <p className="prince-role-stakes">{princeStakes[role.id] ?? role.situation}</p>
+        : <><h2 className="role-card-name">지금, 나 · {displayRole.name}</h2>
+          <Facts facts={briefing?.frame} role={role} preview={preview} lines={briefing?.lines ?? []} />
+          <div className="role-card-links"><nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav>{others}</div></>}
+    </section>
     <div className="chapter-actions" data-ui-layer="start">{parent ? <StoryButton action="cancel-retry" variant="secondary" onClick={store.cancelRetry}>취소</StoryButton> : null}{start}</div>
-    {!parent && role.connected ? <details className="short-experience"><summary>한 장면만 체험하려면</summary><StoryButton action="show-scene-situation" onClick={() => store.entry('scene-briefing')}>한 장면의 상황 보기</StoryButton></details> : null}<p role="status">{state.error}</p></>;
+    {!parent && !princePicker && role.connected ? <details className="short-experience"><summary>한 장면만 체험하려면</summary><StoryButton action="show-scene-situation" onClick={() => store.entry('scene-briefing')}>한 장면의 상황 보기</StoryButton></details> : null}<p role="status">{state.error}</p></>;
 }
 function Synopsis({ book, close }: { book: Book; close(): void }) {
   return <><header><h2 id="work-synopsis-title" tabIndex={-1}>{book.title} · 줄거리</h2><button type="button" data-synopsis-close aria-label="줄거리 닫기" autoFocus onClick={close}>닫기 ×</button></header><article><p>줄거리는 체험을 마친 뒤 읽어도 좋아요.</p><p className="synopsis-scope">{book.intro.scope}</p>{book.intro.parts.map(part => <section key={part.title}><h3>{part.title}</h3><p>{part.text}</p></section>)}<footer><p>원작 요약</p><p>{book.intro.source}</p><details className="work-reading-route"><summary>책으로 더 읽고 싶다면</summary><p>이 앱에서는 전체 줄거리와 고른 대목을 읽어요. 작품 전문을 모두 싣지는 않았어요.</p><p>{book.route.next}</p><p>학교나 도서관에서 <strong>{book.route.book}</strong>을 찾아보세요. {book.route.bookNote}</p><details><summary>앱이 참고한 원문 자료</summary><p>{book.route.sourceNote}</p><a href={book.route.url} target="_blank" rel="noopener noreferrer">새 탭에서 {book.route.sourceLabel} 보기</a><p>인터넷 연결이 필요해요. 자료를 열었다고 독서를 마친 것으로 기록하지 않아요.</p></details></details></footer></article></>;
