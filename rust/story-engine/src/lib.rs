@@ -1,0 +1,276 @@
+//! Replay the event history of the role-pair activity against its original manuscript.
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::BTreeMap;
+
+type Fields = BTreeMap<String, Value>;
+
+#[derive(Deserialize)]
+pub struct Manuscript {
+    start: String,
+    nodes: BTreeMap<String, Node>,
+    #[serde(default)]
+    meters: Vec<Meter>,
+}
+
+#[derive(Deserialize)]
+struct Node {
+    actor: u8,
+    choices: Vec<Choice>,
+    #[serde(default)]
+    private: bool,
+    partner: Option<Partner>,
+}
+
+#[derive(Deserialize)]
+struct Meter {
+    key: String,
+    start: i64,
+}
+
+#[derive(Deserialize)]
+struct Partner {
+    fallback: String,
+    after: BTreeMap<String, String>,
+}
+
+#[derive(Deserialize)]
+struct Choice {
+    id: String,
+    next: String,
+    #[serde(default)]
+    when: Fields,
+    #[serde(default)]
+    set: Fields,
+    #[serde(default)]
+    public: bool,
+}
+
+#[derive(Deserialize)]
+pub struct Action {
+    actor: u8,
+    node: String,
+    action: String,
+}
+
+struct Played<'a> {
+    action: &'a Action,
+    private: bool,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct State {
+    pub node: String,
+    facts: Fields,
+    pub choices: Vec<String>,
+    partner_choice: Option<String>,
+}
+
+fn matches(fact: Option<&Value>, condition: &Value) -> bool {
+    let Some(bounds) = condition.as_object() else {
+        return fact == Some(condition);
+    };
+    let Some(number) = fact.and_then(Value::as_f64) else {
+        return false;
+    };
+    bounds
+        .get("gte")
+        .is_none_or(|v| v.as_f64().is_some_and(|lo| number >= lo))
+        && bounds
+            .get("lte")
+            .is_none_or(|v| v.as_f64().is_some_and(|hi| number <= hi))
+}
+
+impl Choice {
+    fn available(&self, facts: &Fields) -> bool {
+        self.when
+            .iter()
+            .all(|(key, condition)| matches(facts.get(key), condition))
+    }
+
+    fn apply(&self, facts: &mut Fields) -> Result<(), String> {
+        for (key, effect) in &self.set {
+            let next = if effect.is_object() {
+                let delta = effect
+                    .get("add")
+                    .and_then(Value::as_i64)
+                    .ok_or_else(|| format!("invalid increment for {key}"))?;
+                let old = match facts.get(key) {
+                    None | Some(Value::Null) => 0,
+                    Some(value) => value
+                        .as_i64()
+                        .ok_or_else(|| format!("invalid meter {key}"))?,
+                };
+                Value::from(
+                    old.checked_add(delta)
+                        .ok_or_else(|| format!("meter overflow: {key}"))?,
+                )
+            } else {
+                effect.clone()
+            };
+            facts.insert(key.clone(), next);
+        }
+        Ok(())
+    }
+}
+
+impl Manuscript {
+    pub fn replay(&self, edition: &str, actions: &[Action]) -> Result<State, String> {
+        let responses = match edition {
+            "ensemble-v1" | "ensemble-v2" | "ensemble-v3" => false,
+            "ensemble-v4" | "ensemble-v5" => true,
+            _ => return Err(format!("unknown edition: {edition}")),
+        };
+        let mut facts = Fields::from([
+            ("liverClaim".to_string(), Value::Bool(false)),
+            ("returnAsked".to_string(), Value::Bool(false)),
+        ]);
+        for meter in &self.meters {
+            facts.insert(meter.key.clone(), Value::from(meter.start));
+        }
+        let mut node = self.start.as_str();
+        let mut history = Vec::with_capacity(actions.len());
+        for (index, action) in actions.iter().enumerate() {
+            let turn = self
+                .nodes
+                .get(node)
+                .ok_or_else(|| format!("no turn at action {index}"))?;
+            if action.node != node || action.actor != turn.actor {
+                return Err(format!("unexpected turn at action {index}"));
+            }
+            let choice = turn
+                .choices
+                .iter()
+                .find(|c| c.id == action.action && c.available(&facts))
+                .ok_or_else(|| format!("unavailable action at {index}"))?;
+            choice.apply(&mut facts)?;
+            history.push(Played {
+                action,
+                private: turn.private && !choice.public,
+            });
+            node = &choice.next;
+        }
+        let mut choices = Vec::new();
+        let mut partner_choice = None;
+        if node != "end" {
+            let turn = self
+                .nodes
+                .get(node)
+                .ok_or_else(|| format!("unknown node: {node}"))?;
+            choices = turn
+                .choices
+                .iter()
+                .filter(|c| c.available(&facts))
+                .map(|c| c.id.clone())
+                .collect();
+            if !choices.is_empty() {
+                partner_choice = if responses {
+                    let rule = turn.partner.as_ref().ok_or("missing partner rule")?;
+                    let reply = history
+                        .iter()
+                        .rev()
+                        .filter(|e| !e.private || e.action.actor == turn.actor)
+                        .filter_map(|e| {
+                            rule.after
+                                .get(&format!("{}/{}", e.action.node, e.action.action))
+                        })
+                        .find(|reply| choices.contains(reply))
+                        .or_else(|| choices.contains(&rule.fallback).then_some(&rule.fallback))
+                        .ok_or("no available partner response")?;
+                    Some(reply.clone())
+                } else {
+                    choices.first().cloned()
+                };
+            }
+        }
+        Ok(State {
+            node: node.to_string(),
+            facts,
+            choices,
+            partner_choice,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+    #[test]
+    fn both_range_bounds_are_inclusive() {
+        let range = json!({"gte": 1, "lte": 3});
+        for n in 0..=4 {
+            assert_eq!(matches(Some(&json!(n)), &range), (1..=3).contains(&n));
+        }
+        assert!(!matches(None, &range));
+        assert!(!matches(Some(&json!("2")), &range));
+    }
+
+    #[test]
+    fn partner_cannot_answer_a_private_observation() {
+        let mut manuscript: Manuscript = serde_json::from_value(json!({
+            "start": "look",
+            "nodes": {
+                "look": {"actor": 1, "private": true, "choices": [
+                    {"id": "observe", "next": "reply"}
+                ]},
+                "reply": {"actor": 0, "choices": [
+                    {"id":"describe","next":"end"}, {"id":"ask","next":"end"}
+                ], "partner":{"after":{"look/observe":"describe"},"fallback":"ask"}}
+            }
+        }))
+        .unwrap();
+        let actions = [Action {
+            actor: 1,
+            node: "look".into(),
+            action: "observe".into(),
+        }];
+        assert_eq!(
+            manuscript
+                .replay("ensemble-v5", &actions)
+                .unwrap()
+                .partner_choice
+                .as_deref(),
+            Some("ask")
+        );
+        manuscript.nodes.get_mut("look").unwrap().choices[0].public = true;
+        assert_eq!(
+            manuscript
+                .replay("ensemble-v5", &actions)
+                .unwrap()
+                .partner_choice
+                .as_deref(),
+            Some("describe")
+        );
+        assert!(manuscript.replay("unpublished", &actions).is_err());
+    }
+
+    #[test]
+    fn replay_rejects_another_seat_wrong_scene_or_unavailable_choice() {
+        let manuscript: Manuscript = serde_json::from_value(json!({
+            "start":"request",
+            "nodes":{"request":{"actor":0,"choices":[
+                {"id":"give","next":"end","when":{"hasRuby":true}},
+                {"id":"stay","next":"end"}
+            ]}}
+        }))
+        .unwrap();
+        for (actor, node, action) in [
+            (1, "request", "stay"),
+            (0, "later", "stay"),
+            (0, "request", "give"),
+        ] {
+            assert!(manuscript
+                .replay(
+                    "ensemble-v1",
+                    &[Action {
+                        actor,
+                        node: node.into(),
+                        action: action.into()
+                    }]
+                )
+                .is_err());
+        }
+    }
+}

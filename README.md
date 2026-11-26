@@ -21,6 +21,17 @@ npm test
 
 단위 테스트에는 구판 호환성 자료가 필요하므로 `web`만 따로 복사하지 말고 저장소 전체를 받습니다. 브라우저 검사는 별도 Chrome 설치와 실행 환경이 필요합니다.
 
+## Rust 사건 엔진 전환
+
+Rust 엔진은 역할 분담 사건에서 학생이 고른 행동을 순서대로 재생한다. 같은 원고와 행동 이력을 기존 엔진과 Rust에 보내 현재 장면, 사건 상태, 가능한 행동 목록과 자동 상대역의 응답을 비교한다. 비교에는 합성 이력을 쓰며 학생 대사, 감상, 수업 코드는 읽지 않는다. 학생 화면, USB판, 수업 API는 현재 JavaScript 엔진을 사용한다.
+
+저장소 루트에서 Rust와 Cargo로 확인할 수 있다.
+
+```sh
+cargo test --locked --manifest-path rust/story-engine/Cargo.toml
+npm --prefix web run test:rust-replay
+```
+
 ## 폴더 안내
 
 | 위치 | 내용 |
