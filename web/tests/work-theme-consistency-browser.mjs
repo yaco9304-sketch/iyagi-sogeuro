@@ -1,4 +1,4 @@
-import { dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
+import { openDecision, sendAction } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
@@ -17,7 +17,6 @@ try{
   let reference;
   for(const [index,id]of Object.keys(ensembleWorks).entries()){
    const c=await browser.newContext({viewport,reducedMotion:'reduce'}),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.message));
-   await dismissUnexpectedReactionFilms(p);
    await p.goto(base+'/#solo');await openSoloBook(p,id);await p.locator('.work-introduction').waitFor();await p.evaluate(()=>document.fonts.ready);
    const intro=await signature(p,'.introduction-line');await p.screenshot({path:`${out}/${id}-intro-${viewport.width}.png`});
    await selectSoloRole(p,roles[index]);const briefing=await signature(p,'.role-detail');const start=await signature(p,'[data-action=start-solo]');await p.locator('[data-action=start-solo]').click();await p.locator('.first-reading-stage').waitFor();

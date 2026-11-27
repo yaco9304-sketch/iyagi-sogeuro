@@ -1,4 +1,4 @@
-import { dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
+import { openDecision, sendAction } from './ensemble-student-journey.mjs';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -20,7 +20,6 @@ async function readEntry() {
   for (let n = 0; n < 15 && await p.locator('[data-conversation=next]:visible').count(); n++) await p.locator('[data-conversation=next]').click();
 }
 try {
-  await dismissUnexpectedReactionFilms(p);
   for (const episode of episodes) for (const role of episode.roles) {
     await p.goto(base + '#solo'); await openSoloBook(p, episode.id);
     if (rolePaths[episode.id].reading.includes(role.id)) {

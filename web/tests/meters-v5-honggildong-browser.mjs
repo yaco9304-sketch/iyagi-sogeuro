@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
-import { dismissUnexpectedReactionFilms, openDecision } from './ensemble-student-journey.mjs';
+import { openDecision } from './ensemble-student-journey.mjs';
 
 const base = process.argv[2], out = process.env.IYAGI_QA_OUTPUT;
 assert(base && out, 'usage: IYAGI_QA_OUTPUT=<dir> node meters-v5-honggildong-browser.mjs <base-url>');
@@ -38,7 +38,6 @@ try {
     current = { page, tag };
     page.setDefaultTimeout(15000);
     page.on('pageerror', error => report.errors.push(`${tag} ${error.message}`));
-    await dismissUnexpectedReactionFilms(page);
     await page.goto(`${base}/ensemble.html?solo=honggildong-v3&seat=${seat}`);
     await page.locator('[data-first-reading=start], #stage-title').first().waitFor();
     if (await page.locator('[data-first-reading=start]').isVisible()) await page.locator('[data-first-reading=start]').click();

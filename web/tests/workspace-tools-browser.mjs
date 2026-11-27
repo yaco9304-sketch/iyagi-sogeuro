@@ -1,4 +1,4 @@
-import { dismissUnexpectedReactionFilms, openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
+import { openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
@@ -8,7 +8,7 @@ const out=process.env.IYAGI_QA_OUTPUT;assert(out);await mkdir(out,{recursive:tru
 const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const checks=[],errors=[];
 try{for(const id of Object.keys(ensembleWorks))for(const [width,height]of [[1024,768],[768,1024],[390,844]]){
- const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));await dismissUnexpectedReactionFilms(p);await p.goto(`http://127.0.0.1:${server.address().port}/ensemble.html?solo=${id}&seat=0`);
+ const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));await p.goto(`http://127.0.0.1:${server.address().port}/ensemble.html?solo=${id}&seat=0`);
  while(await p.locator('[data-first-reading=next]').count())await p.locator('[data-first-reading=next]').click();await p.locator('[data-first-reading=start]').click();while(await p.locator('[data-do=npc]').count()){await p.locator('[data-do=npc]').click();}await openDecision(p);await p.locator('[name=action]').first().check();await sendAction(p);
  while(await p.locator('[data-do=npc]').count()){await p.locator('[data-do=npc]').click();}
  if(await p.locator('[data-do=confirm-role]').count())await p.locator('[data-do=confirm-role]').click();

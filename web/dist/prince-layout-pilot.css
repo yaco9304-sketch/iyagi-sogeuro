@@ -1,13 +1,9 @@
-.reaction-film{inline-size:min(960px,calc(100vw - 32px));max-block-size:calc(100dvh - 24px);padding:18px 24px;border:1px solid var(--line);background:var(--paper,#faf8ef);color:var(--ink);overflow-y:auto}
-.reaction-film:modal{overscroll-behavior:contain}
-.reaction-film[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;block-size:min(760px,calc(100dvh - 24px))}
-.reaction-film::backdrop{background:#101b1bd9;overflow:hidden;overscroll-behavior:contain}
-.reaction-film header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block-end:10px}
-.reaction-film header h2{font-size:1.2rem;margin:0}
-.reaction-film header button{min-block-size:44px;background:transparent;border:0;color:inherit;padding:8px 12px}
-.reaction-film video{display:block;inline-size:100%;block-size:100%;min-block-size:0;max-block-size:none;object-fit:contain;background:#121c20}
-.reaction-film p{margin-block:10px 0;font:1rem/1.6 system-ui,sans-serif}
-.reaction-film .small{font-size:.85rem}
-.reaction-film footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding-block-start:12px}
-.reaction-film footer button:first-child:not(:only-child){margin-inline-end:auto}
-.reaction-film footer button{min-block-size:48px;padding:8px 20px}
+.reaction-film{margin:0;min-inline-size:0}
+.reaction-film video{display:block;inline-size:100%;block-size:auto;max-block-size:52dvh;object-fit:contain;background:#121c20}
+.reaction-film figcaption{display:grid;gap:.25rem;margin-block:.65rem .25rem}
+.reaction-film figcaption strong,.reaction-film figcaption small{font:inherit;font-size:.88rem;color:var(--muted)}
+.reaction-film figcaption span{white-space:pre-wrap;overflow-wrap:anywhere}
+.reaction-film .text-button{min-block-size:44px}
+.ending-overview--reaction .ending-art{max-inline-size:none}
+@media(min-width:1000px) and (orientation:landscape){.ending-overview--reaction{grid-template-columns:minmax(0,3fr) minmax(0,4fr);align-items:start}}
+@media(max-width:999px),(orientation:portrait){.ending-overview--reaction{grid-template-columns:minmax(0,1fr)}}

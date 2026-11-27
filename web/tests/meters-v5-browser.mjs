@@ -11,7 +11,7 @@ import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { ensembleVersion } from '../dist/ensemble-content.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
-import { dismissUnexpectedReactionFilms, openDecision } from './ensemble-student-journey.mjs';
+import { openDecision } from './ensemble-student-journey.mjs';
 
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out, 'Set IYAGI_QA_OUTPUT to the screenshot folder');
@@ -58,7 +58,6 @@ try {
   for (let i = 0; i < 4; i++) {
     const [tab] = await Promise.all([context.waitForEvent('page'), teacher.locator('[data-test-group="1"] [data-test-seat]').nth(i).click()]);
     watch(tab);
-    await dismissUnexpectedReactionFilms(tab);
     await tab.waitForURL(/ensemble\.html$/);
     await tab.waitForFunction(async () => (await import('./room-client.js')).roomClient.snapshot?.phase === 'lobby');
     tabs.push(tab);

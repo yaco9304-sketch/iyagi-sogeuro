@@ -69,7 +69,7 @@ try {
         for (const reopened of [false, true]) {
           if (reopened) {
             await page.locator('.turn-handoff [data-do=npc]').click();
-            await page.getByRole('button', { name: '영상 닫기' }).click();
+            assert.equal(await page.locator('dialog:modal').count(), 0);
             await page.locator('[data-turn-phase=reading]').waitFor();
             stored = await page.evaluate(key => localStorage.getItem(key), attemptKey);
             await page.goto(origin + '/#solo');
