@@ -8,5 +8,6 @@
 .reaction-film video{display:block;inline-size:100%;block-size:100%;min-block-size:0;max-block-size:none;object-fit:contain;background:#121c20}
 .reaction-film p{margin-block:10px 0;font:1rem/1.6 system-ui,sans-serif}
 .reaction-film .small{font-size:.85rem}
-.reaction-film footer{display:flex;justify-content:flex-end;padding-block-start:12px}
+.reaction-film footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding-block-start:12px}
+.reaction-film footer button:first-child:not(:only-child){margin-inline-end:auto}
 .reaction-film footer button{min-block-size:48px;padding:8px 20px}

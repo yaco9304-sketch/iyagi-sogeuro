@@ -1,6 +1,6 @@
 import { princeProseEdition, princeProseText } from '../../dist/prince-pilot-prose.js';
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding, hasDeepEnsemble, canReflectIndividually } from '../../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene } from '../../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleNode, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
 import { ensembleArt } from '../../dist/ensemble-art.js';
 import { ensembleLearning, ensembleSourcePages, ensembleEvidence, workReflectionQuestion } from '../../dist/ensemble-learning.js';
@@ -220,11 +220,27 @@ export function createEnsembleStore(search: string) {
     if (solo) {
       if (action === 'read-original') solo = { ...solo, world: { ...solo.world, readers: ['me'] } };
       else if (action === 'reflect') { if (sourceScene === undefined || speech === undefined) return; solo = { ...solo, world: { ...solo.world, reflections: { ...solo.world.reflections, me: { text: speech, scene: sourceScene, ...(sourceMark ? { sourceMark } : {}), ...parts } } } }; }
-      else solo = { ...solo, world: parse.world(ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, speech, solo.world.revision, null, parts.lens)) };
+      else {
+        let next = ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, speech, solo.world.revision, null, parts.lens);
+        const nextActor = ensembleNode(next)?.actor;
+        if (v.myTurn && hasDeepEnsemble(v.edition) && nextActor === 1 - v.seat) {
+          const reply = ensemblePartnerChoice(next);
+          if (reply) next = ensembleStep(next, nextActor, reply);
+        }
+        solo = { ...solo, world: parse.world(next) };
+      }
       persistSolo();
     } else if (!await roomClient.command('ensemble-action', { action, ensembleRevision: v.revision, ...(speech === undefined ? {} : { speech }), ...(sourceScene === undefined ? {} : { sourceScene }), ...(sourceMark ? { sourceMark } : {}), ...parts })) return;
     const sourcePicker = canReflectIndividually(v.episode, v.edition) && v.form === 'evidence-v1' && !draft.sourceMark;
     focusOn(action === 'read-original' ? (sourcePicker ? '#source-picker-title' : '#reflection-title') : action === 'reflect' ? '#submitted-thought' : '#stage-title');
+  }
+  function replayBefore(index: number) {
+    if (!solo) throw new Error('혼자 하기 기록을 확인해 주세요.');
+    let world = createEnsembleWorld(solo.world.episode, solo.world.members, solo.world.edition);
+    for (const event of solo.world.events.slice(0, index)) {
+      world = ensembleStep(world, event.actor, event.action, event.speech, world.revision, null, event.lens || undefined);
+    }
+    return world;
   }
   refresh();
   return {
@@ -268,8 +284,10 @@ export function createEnsembleStore(search: string) {
     forget() { roomClient.forget(); refresh(); },
     retry() { return run(() => roomClient.retry()); },
     setLens(value: LensKind | '') { draft = { ...draft, lens: value }; actionError = ''; saveDraft(); refresh(); },
-    submit() { return run(() => {
-      const v = view(), ask = v ? askLens(v) : false;
+    submit(revision?: number) { return run(() => {
+      const v = view();
+      if (!v?.myTurn || (revision !== undefined && v.revision !== revision)) return;
+      const ask = askLens(v);
       if (ask && !draft.lens) throw new Error('이 행동을 고른 까닭을 하나 골라 주세요.');
       return act(draft.selected, draft.text.trim() || undefined, undefined, undefined, ask && draft.lens ? { lens: draft.lens } : {});
     }); },
@@ -349,14 +367,37 @@ export function createEnsembleStore(search: string) {
     },
     download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },
     restart() { if (!solo || !soloId || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; } solo = { ...freshSolo(solo.world.members), previousId: solo.id }; currentKey = ''; prepare(); persistSolo(); refresh(); },
+    previousChoice() {
+      if (!solo || !soloId) return;
+      const roleSeat = solo.world.members.indexOf('me');
+      const choice = solo.world.events.filter(event => event.actor === roleSeat).at(-1);
+      if (!choice || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; }
+      const oldId = solo.id;
+      const world = replayBefore(choice.id - 1);
+      const id = crypto.randomUUID();
+      const key = (attempt: string) => `ensemble-scene-position:${JSON.stringify([attempt, roleSeat, world.revision, world.node])}`;
+      try {
+        const old = JSON.parse(sessionStorage.getItem(key(oldId)) ?? 'null');
+        sessionStorage.setItem(key(id), JSON.stringify({ page: old?.page ?? 0, choosing: true }));
+      } catch { /* The choice and speech are also saved in the local draft. */ }
+      solo = { ...solo, id, world: parse.world(world), ...(solo.world.node === 'end' ? { previousId: oldId } : {}) };
+      currentKey = '';
+      opened = null;
+      const restored = view();
+      if (restored) {
+        loadDraft(restored, null);
+        draft = { ...draft, selected: choice.action, text: choice.speech ?? '', lens: choice.lens ?? '' };
+        saveDraft();
+      }
+      persistSolo();
+      focusOn('#action-title');
+      refresh();
+    },
     restartFromScene(sceneIndex: number) {
       if (!solo || !soloId || solo.world.node !== 'end') return;
       const firstIndex = solo.world.events.findIndex(event => event.scene === sceneIndex);
       if (firstIndex <= 0 || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; }
-      let world = createEnsembleWorld(soloId, solo.world.members, solo.world.edition);
-      for (const event of solo.world.events.slice(0, firstIndex)) {
-        world = ensembleStep(world, event.actor, event.action, event.speech, world.revision, null, event.lens || undefined);
-      }
+      const world = replayBefore(firstIndex);
       solo = {
         id: crypto.randomUUID(),
         previousId: solo.id,

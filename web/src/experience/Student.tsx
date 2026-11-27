@@ -1,3 +1,4 @@
+import { reactionVideoForEvent } from '../../dist/reaction-videos.js';
 import { ReactionFilm } from './ReactionFilm.js';
 import { ScenePassage, SceneComposer } from './PrincePassage.js';
 import { passagePages } from './prince-passages.js';
@@ -86,6 +87,8 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   const [lensFor, setLensFor] = useState(-1), askingLens = screen.askLens && lensFor === view.revision && Boolean(draft.selected);
   useLayoutEffect(() => { if (askingLens && (!staged || choosing)) document.getElementById('lens-question')?.focus(); }, [askingLens, choosing, staged]);
   const phase = view.myTurn ? choosing ? 'decision' : 'reading' : 'partner';
+  const last = view.events.at(-1);
+  const textReply = solo && hasDeepEnsemble(view.edition) && last?.id === view.revision && last.actor !== view.seat && !reactionVideoForEvent(view, last);
   const proseFirstReading = streamlinedTurn && staged && view.myTurn && !choosing;
 
   return <>{paused ? <p className="waiting">선생님이 잠시 멈췄어요.</p> : null}
@@ -99,14 +102,14 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
         {proseFirstReading ? <>
           <StateChangeNote board={view.board} motionKey={String(view.revision)} />
           <ScenePassage pages={pages} index={page} turnPage={index => updatePosition({ page: index, choosing: false }, 'scene-passage')} onChoose={choose} />
-          {view.events.length ? <details className="decision-exchange"><summary>방금 오간 말과 행동</summary><RecentExchange view={view} /></details> : null}
+          {view.events.length ? <details key={view.revision} className="decision-exchange" open={textReply || undefined}><summary>방금 오간 말과 행동</summary><RecentExchange view={view} /></details> : null}
           <StateBoard board={view.board} motionKey={String(view.revision)} folded />
         </> : <>
           <StateBoard board={view.board} motionKey={String(view.revision)} compact={staged && (view.myTurn ? choosing : streamlinedTurn)} />
           {staged && choosing && view.myTurn && view.events.length ? <details className="decision-exchange"><summary>방금 오간 말과 행동</summary><RecentExchange view={view} /></details> : <RecentExchange view={view} />}
           {view.myTurn && (staged ? !choosing && <ScenePassage pages={pages} index={page} turnPage={index => updatePosition({ page: index, choosing: false }, 'scene-passage')} onChoose={choose} /> : <p className="prose">{view.text}</p>)}
         </>}
-        {view.myTurn ? (!staged || choosing) && <form id="act" onSubmit={event => { event.preventDefault(); if (screen.askLens) setLensFor(view.revision); else void store.submit(); }}>
+        {view.myTurn ? (!staged || choosing) && <form id="act" onSubmit={event => { event.preventDefault(); if (screen.askLens) setLensFor(view.revision); else void store.submit(view.revision); }}>
           <fieldset className="actions"><legend id="action-title" tabIndex={-1}>어떻게 할까요?</legend>
             {view.choices.map(choice => <label key={choice.id} htmlFor={`choice-${choice.id}`}><input id={`choice-${choice.id}`} type="radio" name="action" value={choice.id} checked={draft.selected === choice.id} required disabled={blocked} onChange={() => { store.setLens(''); store.select(choice.id); setLensFor(-1); }} />{choice.costs?.length ? <span className="choice-with-costs">{choice.label}<span className="choice-costs">{choice.costs.map(cost => `${cost.label} ${signed(cost.change)}`).join(' · ')}</span></span> : choice.label}</label>)}
           </fieldset>
@@ -115,7 +118,7 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
             <textarea id="speech" maxLength={500} aria-describedby="speech-hint" value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />
             <p id="speech-hint" className="small">선택한 행동으로 이야기가 이어져요. {solo ? '내가 쓴 말은 내 기록에 남아요.' : privateAction ? '혼자 살핀 내용은 선생님과 내 기록에 남아요.' : '내가 쓴 말은 같은 쌍의 상대와 선생님에게 보여요.'}</p>
           </SceneComposer>
-          {askingLens ? <div className="lens-choice" role="group" aria-labelledby="lens-question"><span id="lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</span>{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} disabled={blocked} onClick={() => { store.setLens(id); void store.submit(); }}>{label}</button>)}<button type="button" className="text-button" onClick={() => { setLensFor(-1); document.getElementById('action-title')?.focus(); }}>행동 다시 고르기</button></div> : <button type="submit" className="primary" disabled={blocked}>이 행동 전하기</button>}
+          {askingLens ? <div className="lens-choice" role="group" aria-labelledby="lens-question"><span id="lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</span>{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} disabled={blocked} onClick={() => { store.setLens(id); void store.submit(view.revision); }}>{label}</button>)}<button type="button" className="text-button" onClick={() => { setLensFor(-1); document.getElementById('action-title')?.focus(); }}>행동 다시 고르기</button></div> : <button type="submit" className="primary" disabled={blocked}>이 행동 전하기</button>}
         </form> : <section className="turn-handoff" aria-label="다음 반응"><span className="handoff-person" aria-hidden="true">{portraits[view.partnerRole] ? <img src={`assets/portraits/${portraits[view.partnerRole]}`} width={56} height={56} alt="" /> : view.partnerRole}</span><div className="handoff-copy"><h2>{view.partnerRole}의 차례</h2>{!solo || !streamlinedTurn ? <p>{solo ? '어떤 반응이 돌아오는지 확인해 보세요.' : scene.partner?.connected === false ? '연결이 끊겼어요. 선생님에게 복구코드를 부탁해요.' : `${scene.partner?.nickname ?? '상대'}의 선택을 기다리고 있어요.`}</p> : null}</div>{solo ? <Button action="npc" store={store} primary disabled={blocked}>{view.partnerRole}의 반응 보기</Button> : null}</section>}
         <div className="footer-actions">{upgrade ? <Button action="restart" store={store}>확장판으로 새로 시작</Button> : null}<Button action="history" store={store}>지금까지 오간 말</Button><Button action="reading" store={store}>원작 찾아보기</Button>{closed ? <><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></> : null}</div>
       </section>
@@ -191,5 +194,7 @@ export function Student({ store, dialog, dialogBody, notice, error }: { store: E
     const picker = state.focus.selector === '#reflection-title' ? document.getElementById('source-picker-title') : null;
     (next ?? picker ?? document.getElementById('stage-title'))?.focus({ preventScroll: state.focus.preventScroll });
   }, [state.focus, state.dialog, state.screen.kind]);
-  return <><Body state={state} store={store} /><ReactionFilm view={state.screen.kind === 'turn' || state.screen.kind === 'ending' || state.screen.kind === 'role-change' ? state.screen.scene.view : null} />{state.retry ? <button id="retry-room" type="button" onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button> : null}<dialog ref={leaveDialog} id="leave-class-dialog" className="leave-class-dialog" aria-labelledby="leave-class-title" onClose={event => { const modal = event.currentTarget; const value = modal.returnValue; modal.returnValue = ''; if (value === 'leave') location.assign(leaveHref.current); }}><h2 id="leave-class-title">수업 화면에서 나갈까요?</h2><p>지금 모둠 수업에 참여하고 있어요. 책장으로 나가도 수업 자리는 남아요. 나중에 ‘함께 하기’에서 방으로 돌아오거나 이 화면으로 다시 들어올 수 있어요.</p><form method="dialog" className="leave-class-actions"><button type="submit" value="cancel" className="primary" autoFocus>수업에 머무르기</button><button type="submit" value="leave">책장으로 나가기</button></form></dialog>{createPortal(<DialogBody state={state} store={store} />, dialogBody)}</>;
+  const scene = 'scene' in state.screen ? state.screen.scene : null;
+  const canGoBack = scene?.solo && scene.view.events.some(event => event.actor === scene.view.seat);
+  return <>{canGoBack && <button type="button" className="text-button" onClick={store.previousChoice}>← 이전 선택으로</button>}<Body state={state} store={store} /><ReactionFilm onPrevious={canGoBack ? store.previousChoice : undefined} view={state.screen.kind === 'turn' || state.screen.kind === 'ending' || state.screen.kind === 'role-change' ? state.screen.scene.view : null} />{state.retry ? <button id="retry-room" type="button" onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button> : null}<dialog ref={leaveDialog} id="leave-class-dialog" className="leave-class-dialog" aria-labelledby="leave-class-title" onClose={event => { const modal = event.currentTarget; const value = modal.returnValue; modal.returnValue = ''; if (value === 'leave') location.assign(leaveHref.current); }}><h2 id="leave-class-title">수업 화면에서 나갈까요?</h2><p>지금 모둠 수업에 참여하고 있어요. 책장으로 나가도 수업 자리는 남아요. 나중에 ‘함께 하기’에서 방으로 돌아오거나 이 화면으로 다시 들어올 수 있어요.</p><form method="dialog" className="leave-class-actions"><button type="submit" value="cancel" className="primary" autoFocus>수업에 머무르기</button><button type="submit" value="leave">책장으로 나가기</button></form></dialog>{createPortal(<DialogBody state={state} store={store} />, dialogBody)}</>;
 }

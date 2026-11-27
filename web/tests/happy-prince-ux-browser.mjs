@@ -43,20 +43,13 @@ const overlaps = (a, b) => Boolean(a && b && Math.min(a.right, b.right) > Math.m
 
 try {
   // 1. Solo Prince (1024x768 & 390x844): FirstReading no overlap, Reading turn prose-first + folded board + folded exchange,
-  //    manual partner button preserved, blank art eliminated, scoped ending original reading, continueToWriting scroll+focus (reduce & smooth),
+  //    automatic captioned reaction and previous choice, blank art eliminated, scoped ending original reading, continueToWriting scroll+focus (reduce & smooth),
   //    branch+quote-aware questions, lighter first input without answer-giving placeholder, quote change to unexperienced scene, draft/privacy preserved.
   for (const [width, height, reducedMotion] of [[1024, 768, 'reduce'], [1024, 768, 'no-preference'], [390, 844, 'reduce']]) {
     const tag = `${width}x${height}-${reducedMotion}`;
     const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion });
     const page = await ctx.newPage();
     watch(page);
-    await dismissUnexpectedReactionFilms(page);
-    let delayImages = false;
-    await page.route(/\.webp$/, async route => {
-      if (delayImages) await new Promise(r => setTimeout(r, 250));
-      await route.continue();
-    });
-
     // Check simplified role picker preserved on #solo
     await page.goto(`${base}/#solo`);
     await page.locator('[data-book="happy-prince-v1"]').click();
@@ -90,7 +83,6 @@ try {
     await page.locator('[data-turn-phase=reading]').waitFor();
     await page.locator('[data-scene-image]').evaluate(img => img.decode());
     const turnMetrics = await page.evaluate(() => {
-      window.__firstImg = document.querySelector('[data-scene-image]');
       const passage = document.querySelector('#scene-passage')?.getBoundingClientRect().toJSON();
       const nav = document.querySelector('.scene-reading-nav')?.getBoundingClientRect().toJSON();
       const board = document.querySelector('[data-state-board=folded]')?.getBoundingClientRect().toJSON();
@@ -115,29 +107,23 @@ try {
     await page.getByRole('button', { name: '행동 고르기', exact: true }).click();
     assert(await page.locator('#choice-withdraw').isChecked());
 
-    // Submit withdraw -> manual partner button preserved & same art DOM stays intact (no blank!)
-    delayImages = true;
+    // The submitted choice immediately opens the partner's actual film. Rewind restores the decision.
     await page.locator('#act button[type=submit]').click();
-    await page.locator('.turn-handoff [data-do=npc]').waitFor();
-    const handoffArt = await page.evaluate(() => {
-      const img = document.querySelector('[data-scene-image]');
-      return {
-        sameDomNode: img === window.__firstImg,
-        complete: img?.complete,
-        naturalWidth: img?.naturalWidth,
-        blankVisible: Boolean(img && (!img.complete || img.naturalWidth === 0)),
-      };
-    });
-    assert.equal(handoffArt.sameDomNode, true, 'same scene image keeps mounted DOM node');
-    assert.equal(handoffArt.blankVisible, false, 'no blank art on handoff transition');
-    if (width === 1024 && reducedMotion === 'reduce') {
-      await page.screenshot({ path: `${out}/03-prince-handoff-no-blank-1024.png` });
-      report.after.handoffArt = handoffArt;
-    }
-
-    // Trigger manual partner reaction (rest) -> Ending
-    delayImages = false;
-    await page.locator('[data-do=npc]').click();
+    const reaction = page.locator('.reaction-film:modal');
+    await reaction.waitFor();
+    const video = reaction.locator('video');
+    assert.match(await video.getAttribute('src'), /swallow-rest-ledge-v1/);
+    await page.waitForFunction(() => document.querySelector('.reaction-film video')?.textTracks[0]?.mode === 'showing');
+    if (reducedMotion === 'no-preference') await page.waitForFunction(() => document.querySelector('.reaction-film video')?.currentTime > 0);
+    else assert(await video.evaluate(element => element.paused));
+    await reaction.getByRole('button', { name: '← 이전 선택으로' }).click();
+    assert(await page.locator('#choice-withdraw').isChecked());
+    await page.reload();
+    assert(await page.locator('#choice-withdraw').isChecked());
+    assert.equal(await page.locator('#speech').inputValue(), '지금은 부탁하지 않을게.');
+    await page.locator('#act button[type=submit]').click();
+    await reaction.waitFor();
+    await reaction.getByRole('button', {name:'영상 닫기'}).click();
     await page.locator('#open-reading').waitFor();
 
     // Open original reading dialog -> scoped to linked scene first (1/4쪽)

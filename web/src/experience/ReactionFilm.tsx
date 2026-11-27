@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { reactionVideoForEvent } from "../../dist/reaction-videos.js";
 import type { Current } from "../contracts/ensemble.js";
 type Film = NonNullable<ReturnType<typeof reactionVideoForEvent>>;
-export function ReactionFilm({ view }: { view: Current | null }) {
+export function ReactionFilm({ view, onPrevious }: { view: Current | null; onPrevious: (() => void) | undefined }) {
   const id = useId(),
     dialog = useRef<HTMLDialogElement>(null),
     film = useRef<HTMLVideoElement>(null),
@@ -77,7 +77,7 @@ export function ReactionFilm({ view }: { view: Current | null }) {
         startedClip.current = null;
         film.current?.pause();
         setQueue([]);
-        if (!document.querySelector("dialog[open]"))
+        if (!document.querySelector("dialog[open]") && !document.getElementById("action-title")?.matches(":focus"))
           document
             .getElementById("stage-title")
             ?.focus({ preventScroll: true });
@@ -112,13 +112,14 @@ export function ReactionFilm({ view }: { view: Current | null }) {
             onError={() => setFailed(true)}
           >
             <track
+              default
               kind="captions"
               src={clip.captions}
               srcLang="ko"
               label="한국어"
             />
           </video>
-          <p id={`${id}-action`}>{clip.event.label}</p>
+          <p id={`${id}-action`}>{clip.event.speech || clip.event.label}</p>
           <p id={`${id}-description`} className="small">
             {clip.description}
           </p>
@@ -128,6 +129,7 @@ export function ReactionFilm({ view }: { view: Current | null }) {
             </p>
           ) : null}
           <footer>
+            {onPrevious && <button type="button" onClick={() => { close(); onPrevious(); }}>← 이전 선택으로</button>}
             <button
               type="button"
               className="primary"
