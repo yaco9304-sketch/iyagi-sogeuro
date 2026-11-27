@@ -222,10 +222,14 @@ export function createEnsembleStore(search: string) {
       else if (action === 'reflect') { if (sourceScene === undefined || speech === undefined) return; solo = { ...solo, world: { ...solo.world, reflections: { ...solo.world.reflections, me: { text: speech, scene: sourceScene, ...(sourceMark ? { sourceMark } : {}), ...parts } } } }; }
       else {
         let next = ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, speech, solo.world.revision, null, parts.lens);
-        const nextActor = ensembleNode(next)?.actor;
-        if (v.myTurn && hasDeepEnsemble(v.edition) && nextActor === 1 - v.seat) {
-          const reply = ensemblePartnerChoice(next);
-          if (reply) next = ensembleStep(next, nextActor, reply);
+        if (v.myTurn && hasDeepEnsemble(v.edition)) {
+          const partnerSeat = 1 - v.seat;
+          while (ensembleNode(next)?.actor === partnerSeat) {
+            const reply = ensemblePartnerChoice(next);
+            if (!reply) break;
+            next = ensembleStep(next, partnerSeat, reply);
+            if (v.episode !== 'happy-prince-v1') break;
+          }
         }
         solo = { ...solo, world: parse.world(next) };
       }

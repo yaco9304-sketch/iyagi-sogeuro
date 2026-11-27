@@ -1,3 +1,4 @@
+import { sceneLine } from './prince-scene-lines.js';
 import { supportsEnsembleEvidence } from './ensemble-content.js';
 
 // Each entry depicts the committed public action only, never the next response.
@@ -95,6 +96,7 @@ export function reactionVideoForEvent(view, event) {
     ? {
         ...clip,
         event,
+        line: sceneLine(view.episode, event),
         key: `${view.episode}/${view.seat}/${event.id}/${clip.id}`,
       }
     : null;

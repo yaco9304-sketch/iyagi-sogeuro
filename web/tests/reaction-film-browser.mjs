@@ -70,13 +70,18 @@ async function openStudent(browser, student, reducedMotion) {
   return page;
 }
 
-async function choose(page, action) {
+async function choose(page, action, speech) {
   await openDecision(page);
   const revision = await page.evaluate(async () => {
     const { roomClient } = await import('./room-client.js');
     return roomClient.snapshot.current.revision;
   });
   await page.locator(`#act [name=action][value="${action}"]`).check();
+  if (speech) {
+    await page.locator('#write-own .story-info-trigger').click();
+    await page.locator('#speech').fill(speech);
+    await page.keyboard.press('Escape');
+  }
   await page.locator('#act button[type=submit]').click();
   const lens = page.locator('#act [data-lens=character]');
   if (await lens.count()) await lens.click();
@@ -132,11 +137,18 @@ async function soloDeliveryShowsFlight(browser) {
   await page.context().close();
 }
 
+async function assertSubtitle(page, line) {
+  await page.waitForFunction(expected => {
+    const tracks = document.querySelector('.reaction-film video')?.textTracks ?? [];
+    return Array.from(tracks).some(track => track.mode === 'showing' && track.activeCues?.[0]?.getCueAsHTML().textContent === expected);
+  }, line);
+}
+
 async function playPartnerFilm(page, clip, duration) {
   const player = page.locator(video);
   await page.locator(openFilm).waitFor();
   assert.equal(await player.getAttribute('src'), `assets/reactions/${clip}.mp4`);
-  assert.equal(await player.locator('track').getAttribute('src'), `assets/reactions/${clip}.vtt`);
+  assert.equal(await player.locator('track[kind=descriptions]').getAttribute('src'), `assets/reactions/${clip}.vtt`);
   assert(await player.evaluate(element => element.paused));
   await player.evaluate(element => element.play());
   await page.waitForFunction(selector => document.querySelector(selector).currentTime > .1, video);
@@ -148,7 +160,8 @@ async function seeFirstSapphireRequest(prince, p, s) {
   await playPartnerFilm(s, 'first-sapphire-request-v1', 5.041667);
   const dialog = s.locator(openFilm);
   assert(await dialog.locator('track[default]').count());
-  assert(await dialog.getByText(current(prince).events.at(-1).label, { exact: true }).isVisible());
+  const renewed = current(prince).events.at(-1).node === 'eye-reply';
+  await assertSubtitle(s, renewed ? '저 작가가 추위에 떨고 있어. 내 눈의 보석을 가져다주렴.' : '내 눈에 박힌 보석 하나를 저 젊은 작가에게 전해 주겠니?');
   assert.equal(await p.locator(openFilm).count(), 0);
   await s.getByRole('button', { name: '건너뛰기', exact: true }).click();
   await openDecision(s);
@@ -252,11 +265,12 @@ async function partnerGoldRequest(prince, swallow, p, s, request, response) {
   const requestNode = request === 'after-capacity' ? 'gold-request' : 'gold';
   assert.equal(current(prince).node, requestNode);
   const action = request === 'report-back' ? 'report-back' : 'request';
-  const label = current(prince).choices.find(choice => choice.id === action).label;
   await choose(p, action);
   await playPartnerFilm(s, 'gold-leaf-request-v2', 5.041667);
   const dialog = s.locator(openFilm);
-  assert(await dialog.getByText(label, { exact: true }).isVisible());
+  const line = request === 'report-back' ? '내 금박을 나눠 주렴. 돌아와서 네가 본 것도 들려주겠니?'
+    : request === 'after-capacity' ? '그럼 내 금박을 떼어 사람들에게 나눠 주겠니?' : '내 몸의 금박을 떼어 거리의 사람들에게 나눠 주렴.';
+  await assertSubtitle(s, line);
   assert(await dialog.locator('track[default]').count());
   assert.equal(await p.locator(openFilm).count(), 0);
   await s.getByRole('button', { name: '건너뛰기', exact: true }).click();
@@ -369,7 +383,8 @@ async function partnerDeliveries(browser, { reconsidered, goldRequest, goldRespo
     await playPartnerFilm(s, 'last-sapphire-request-v1', 5.041667);
     const description = '왕자의 한쪽 눈에 박힌 푸른 보석이 가까이 보인다.';
     assert(await s.locator(openFilm).locator('track[default]').count());
-    const track = await s.locator(video).locator('track').getAttribute('src');
+    await assertSubtitle(s, '내게 남은 눈의 보석을 저 성냥팔이 소녀에게 전해 주렴.');
+    const track = await s.locator(video).locator('track[kind=descriptions]').getAttribute('src');
     const captions = await s.request.get(new URL(track, s.url()).href);
     assert(captions.ok());
     assert((await captions.text()).includes(description));
@@ -413,7 +428,8 @@ try {
 
       await choose(p, 'ask');
       await p.locator('[data-do=reading]').click();
-      await choose(s, 'ask');
+      const ownLine = '혹시 <저 집>에서 저를 기다리나요?';
+      await choose(s, 'ask', ownLine);
       await p.evaluate(async () => { window.qaRoom = (await import('./room-client.js')).roomClient; });
       await p.waitForFunction(() => window.qaRoom.snapshot?.current?.revision === 2);
       assert.equal(await p.locator(openFilm).count(), 0);
@@ -427,6 +443,7 @@ try {
       assert(await player.evaluate(element => element.paused && element.muted && element.controls));
       await player.evaluate(element => element.play());
       await p.waitForFunction(selector => document.querySelector(selector).currentTime > .1, video);
+      await assertSubtitle(p, ownLine);
       assert.equal(await player.evaluate(element => element.duration), 6);
       for (const [width, height] of [[1024, 578], [1180, 820], [820, 1180], [1366, 620], [392, 852]]) {
         await p.setViewportSize({ width, height });

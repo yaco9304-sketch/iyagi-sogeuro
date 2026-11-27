@@ -8,3 +8,7 @@ body:has(.reaction-film) > :not(#ensemble){visibility:hidden}
 .reaction-film nav button:focus-visible{outline:3px solid white;outline-offset:3px}
 .reaction-caption{position:absolute;top:calc(max(.75rem,env(safe-area-inset-top)) + 3.5rem);left:max(1rem,env(safe-area-inset-left));max-width:min(42rem,85%);max-height:30%;overflow:auto;padding:.4rem .75rem;background:#101819c9;color:white;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
 .reaction-caption strong{margin-inline-end:.45rem}
+.reaction-film nav{transition:opacity .2s ease}
+.reaction-film[data-quiet=true] nav:not(:focus-within):not(:hover){opacity:0}
+.reaction-film video::cue{font-family:system-ui,sans-serif;color:#fff;background-color:rgba(12,20,21,.84)}
+@media(prefers-reduced-motion:reduce){.reaction-film nav{transition:none}}

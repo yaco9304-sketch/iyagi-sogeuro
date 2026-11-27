@@ -39,6 +39,18 @@ function ReactionFilm({ clip, onPrevious, advance, readingDialogOpen }: {
   const requestedFullscreen = useRef(false);
   const inNativeFullscreen = useRef(false);
   const [failed, setFailed] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [quiet, setQuiet] = useState(false);
+  const hideControls = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  function revealControls() {
+    clearTimeout(hideControls.current);
+    setQuiet(false);
+    if (player.current && !player.current.paused) {
+      hideControls.current = setTimeout(() => setQuiet(true), 1200);
+    }
+  }
+  useEffect(() => () => clearTimeout(hideControls.current), []);
+  const dialogueTrack = clip.line.speech && Number.isFinite(duration) && duration > 0 ? dialogueCaptions(clip.line.text, duration) : undefined;
   useEffect(() => {
     stage.current?.focus({ preventScroll: true });
     if (document.documentElement.dataset.motion !== 'reduce' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -59,20 +71,29 @@ function ReactionFilm({ clip, onPrevious, advance, readingDialogOpen }: {
     requestedFullscreen.current = true;
     void stage.current?.requestFullscreen().catch(() => {});
   }
-  return <section className="reaction-film" ref={stage} tabIndex={-1} aria-label={`${clip.event.role}의 반응`}
+  return <section className="reaction-film" ref={stage} tabIndex={-1} data-quiet={quiet && !failed} onPointerMove={revealControls} onPointerDown={revealControls} aria-label={`${clip.event.role}의 반응`}
     onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); advance(); } }}>
     <video ref={player} src={clip.src} poster={clip.poster} width={clip.width} height={clip.height}
-      controls muted playsInline preload="metadata" aria-describedby={caption} onPlaying={enterFullscreen}
-      onEnded={advance} onError={() => setFailed(true)}>
-      <track default kind="captions" src={clip.captions} srcLang="ko" label="한국어" />
+      controls muted playsInline preload="metadata" aria-describedby={caption} onPlaying={() => { enterFullscreen(); revealControls(); }} onPause={revealControls}
+      onLoadedMetadata={event => setDuration(event.currentTarget.duration)} onEnded={advance} onError={() => setFailed(true)}>
+      {dialogueTrack && <track key="dialogue" default kind="captions" src={dialogueTrack} srcLang="ko" label="한국어 대사" />}
+      <track key="description" kind="descriptions" src={clip.captions} srcLang="ko" label="화면 설명" />
     </video>
-    <div className="reaction-caption" id={caption}>
-      <strong>{clip.event.role}</strong><span>{clip.event.speech || clip.event.label}</span>
-      {failed && <p role="status">영상을 불러오지 못했어요. {clip.description}</p>}
+    <div id={caption} className="reaction-caption" hidden={!failed}>
+      <strong>{clip.event.role}</strong> {clip.line.text}
+      {failed && <p role="status">영상을 불러오지 못했어요.</p>}
     </div>
     <nav aria-label="반응 영상">
       {onPrevious && <button type="button" onClick={onPrevious}>← 이전 선택으로</button>}
       <button type="button" onClick={advance}>{failed ? '장면 계속 읽기' : '건너뛰기'}</button>
     </nav>
   </section>;
+}
+
+// Build this caption on the student's device. A shared film can carry a different reply each time.
+function dialogueCaptions(line: string, duration: number) {
+  const end = new Date(Math.ceil(duration * 1000)).toISOString().slice(11, 23);
+  const cue = line.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replace(/\r\n?/g, '\n').replace(/\n\n+/g, '\n');
+  return 'data:text/vtt;charset=utf-8,' + encodeURIComponent(`WEBVTT\n\n00:00:00.000 --> ${end}\n${cue}\n`);
 }

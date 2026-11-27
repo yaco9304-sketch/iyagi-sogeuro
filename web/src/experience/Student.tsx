@@ -1,3 +1,4 @@
+import { sceneLine } from '../../dist/prince-scene-lines.js';
 import { reactionVideoForEvent } from '../../dist/reaction-videos.js';
 import { useReactionFilm } from './ReactionFilm.js';
 import { ScenePassage, SceneComposer } from './PrincePassage.js';
@@ -43,17 +44,20 @@ function restoreScene(key: string): ScenePosition {
 function RecentExchange({ view }: { view: Current }) {
   const last = view.events.at(-1);
   if (!last) return null;
+  const lastOwn = view.events.filter(event => event.actor === view.seat).at(-1);
   const previous = view.events.at(-2);
   const offered = last.actor !== view.seat && previous?.actor === view.seat && previous.scene === last.scene && previous.id + 1 === last.id ? previous : null;
-  const entry = (event: StoryEvent, role: string) => <div className="exchange-entry" key={event.id} data-event-id={event.id}>
-    <h3>{role} · {event.role}{event.private ? ' · 나만 본 일' : ''}</h3>
-    {event.speech ? <blockquote className="exchange-speech student-text">{event.speech}</blockquote> : null}
-    <p className="exchange-action">{event.label}</p>
-  </div>;
-  return <section className="scene-exchange" aria-labelledby="scene-exchange-title" data-exchange-kind={last.speech ? 'speech' : 'action'}>
-    <h2 id="scene-exchange-title">방금 오간 말과 행동</h2>
-    {offered ? entry(offered, '내가 한 행동') : null}
-    {entry(last, last.actor === view.seat ? '내가 한 행동' : offered ? '상대의 반응' : '상대가 한 행동')}
+  const entry = (event: StoryEvent) => {
+    const line = sceneLine(view.episode, event);
+    return <div className="exchange-entry" key={event.id} data-event-id={event.id}>
+      <h3>{event.role}{event.private ? ' · 나만 본 일' : ''}</h3>
+      {line.speech ? <blockquote className="exchange-speech student-text">“{line.text}”</blockquote> : <p className="exchange-action">{line.text}</p>}
+    </div>;
+  };
+  return <section className="scene-exchange" aria-label="방금 오간 말과 행동">
+    {view.episode === 'happy-prince-v1'
+      ? view.events.filter(event => event.id >= (lastOwn?.id ?? last.id)).map(entry)
+      : <>{offered && entry(offered)}{entry(last)}</>}
   </section>;
 }
 

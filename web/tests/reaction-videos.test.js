@@ -1,4 +1,5 @@
 import test from "node:test";
+import { sceneLine } from "../dist/prince-scene-lines.js";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import {
@@ -308,4 +309,19 @@ test("gold films depict the prince's public request while keeping the response a
     assert(swallowBeforeReport.events.at(-1).private);
     assert.equal(reactionVideoForEvent(princeBeforeReport, swallowBeforeReport.events.at(-1)), null);
   }
+});
+
+
+test('Prince scenes show character lines or witnessed actions after every choice', () => {
+  const episode = 'happy-prince-v1';
+  for (const [node, turn] of Object.entries(ensembleWork(episode).nodes)) {
+    for (const choice of turn.choices) {
+      const event = { node, action: choice.id, label: choice.label };
+      const line = sceneLine(episode, event);
+      assert.notEqual(line.text, choice.label, node + '/' + choice.id);
+      assert.equal(sceneLine(episode, { ...event, speech: '제가 쓴 말이에요.' }).text, '제가 쓴 말이에요.');
+    }
+  }
+  assert.deepEqual(sceneLine(episode, { node: 'ruby-reanswer', action: 'accept' }), { speech: true, text: '오늘 밤은 제가 루비를 전할게요.' });
+  assert.equal(sceneLine(episode, { node: 'ruby-no-request', action: 'leave' }).speech, false);
 });

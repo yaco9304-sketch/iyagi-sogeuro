@@ -113,7 +113,7 @@ try {
     await reaction.waitFor();
     const video = reaction.locator('video');
     assert.match(await video.getAttribute('src'), /swallow-rest-ledge-v1/);
-    await page.waitForFunction(() => document.querySelector('.reaction-film video')?.textTracks[0]?.mode === 'showing');
+    assert.equal(await video.locator('track[kind=captions]').count(), 0, 'resting silently has no invented dialogue');
     if (reducedMotion === 'no-preference') await page.waitForFunction(() => document.querySelector('.reaction-film video')?.currentTime > 0);
     else assert(await video.evaluate(element => element.paused));
     assert.equal(await page.locator('dialog:modal').count(), 0);
