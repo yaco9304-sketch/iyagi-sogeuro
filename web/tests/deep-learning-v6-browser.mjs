@@ -231,7 +231,7 @@ try {
       await confirmRole(page);
       if (await page.locator('[data-do=npc]').count()) await page.locator('[data-do=npc]').click();
       else {
-        if (await page.locator('[data-state-board=folded]').count()) sawFoldedBoard = true;
+        if (await page.locator('[data-state-board=folded], .scene-notes:not([open]) [data-state-board]').count()) sawFoldedBoard = true;
         await openDecision(page);
         await page.locator('[name=action]').first().check();
         await sendAction(page);

@@ -52,7 +52,9 @@ export function SceneImage({ art, role = '', store, scopeKey = '' }: { art: Art 
 }
 export function Heading({ scene }: { scene: Scene }) {
   const { view, work, solo, group, closed } = scene;
-  return <><div className="stage-head"><div><p className="eyebrow">{work.title} · {solo ? '혼자 하기' : `${group}모둠 ${view.world}쌍`} · 가상 체험</p><h1 id="stage-title" tabIndex={-1}>{view.title}</h1></div><p className="progress">{view.node === 'end' ? '체험 마침' : `${view.scene + 1} / ${work.scenes.length} 사건`} · 나, {view.role}</p></div>{closed ? <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p> : null}</>;
+  const mode = solo ? '혼자 하기' : `${group}모둠 ${view.world}쌍`;
+  const showMode = !solo || view.episode !== 'happy-prince-v1' || view.node === 'end';
+  return <><div className="stage-head"><div><p className="eyebrow">{work.title}{showMode && ` · ${mode}`} · 가상 체험</p><h1 id="stage-title" tabIndex={-1}>{view.title}</h1></div><p className="progress">{view.node === 'end' ? '체험 마침' : `${view.scene + 1} / ${work.scenes.length} 사건`} · 나, {view.role}</p></div>{closed ? <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p> : null}</>;
 }
 export function SourceBlocks({ view, page, index, sourceScene, sourceMark, sceneCount, store, prefix = 'inline', focusAfterMark, afterMark }: { view: Current; page: Reading; index: number; sourceScene: number; sourceMark: SourceMark | null; sceneCount: number; store: EnsembleStore; prefix?: string; focusAfterMark?: string; afterMark?(): void }) {
   const linked = (scene: number) => array(ensembleSourcePages(view.episode, view.edition, scene), linkedPage).some(p => p.index === index);

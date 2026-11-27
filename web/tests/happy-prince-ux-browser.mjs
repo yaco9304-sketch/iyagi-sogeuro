@@ -85,12 +85,18 @@ try {
     const turnMetrics = await page.evaluate(() => {
       const passage = document.querySelector('#scene-passage')?.getBoundingClientRect().toJSON();
       const nav = document.querySelector('.scene-reading-nav')?.getBoundingClientRect().toJSON();
-      const board = document.querySelector('[data-state-board=folded]')?.getBoundingClientRect().toJSON();
-      const foldOpen = document.querySelector('.state-board__fold')?.open ?? false;
-      return { passage, nav, board, foldOpen, innerHeight: window.innerHeight };
+      const notes = document.querySelector('.scene-notes');
+      const foldOpen = notes.open;
+      return { passage, nav, foldOpen, innerHeight: window.innerHeight };
     });
     assert.equal(turnMetrics.foldOpen, false, 'state board starts folded on reading turn');
-    assert(turnMetrics.passage.top < turnMetrics.board.top, 'passage renders above folded state board');
+    assert.equal(await page.locator('.scene-notes [data-state-board]').isVisible(), false);
+    assert.equal(await page.getByRole('button', {name: '행동 고르기', exact: true}).count(), 1);
+    await page.locator('.scene-notes > summary').click();
+    await page.locator('#open-history').click();
+    await page.getByRole('heading', { name: '지금까지 오간 말' }).waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.scene-notes > summary').click();
     if (width === 1024) assert(turnMetrics.nav.bottom <= height + 1, `${tag}: next/choose nav must fit in viewport`);
     if (width === 1024 && reducedMotion === 'reduce') {
       await page.screenshot({ path: `${out}/02-prince-reading-turn-1024.png` });
@@ -251,13 +257,14 @@ try {
     const observeMetrics = await page.evaluate(() => {
       const passage = document.querySelector('#scene-passage')?.getBoundingClientRect().toJSON();
       const nav = document.querySelector('.scene-reading-nav')?.getBoundingClientRect().toJSON();
-      const changeNote = document.querySelector('[data-state-change-note]')?.textContent ?? '';
-      const board = document.querySelector('[data-state-board=folded]')?.getBoundingClientRect().toJSON();
+      const board = document.querySelector('.scene-notes [data-state-board]');
+
       const imgSrc = document.querySelector('[data-scene-image]')?.getAttribute('src');
-      return { passageTop: Math.round(passage.top), navBottom: Math.round(nav.bottom), boardHeight: Math.round(board.height), changeNote, imgSrc };
+      return { passageTop: Math.round(passage.top), navBottom: Math.round(nav.bottom), boardText: board.textContent, imgSrc };
     });
     assert(observeMetrics.navBottom <= 768, `swallow observe nav must fit in 768 (${observeMetrics.navBottom})`);
-    assert.match(observeMetrics.changeNote, /왕자의 보석·금박 3 \(−1\)/);
+    assert.match(observeMetrics.boardText, /왕자의 보석·금박/);
+    assert.equal(await page.locator('.scene-notes').getAttribute('open'), null);
     assert.match(observeMetrics.imgSrc, /ruby-room/);
     await page.screenshot({ path: `${out}/07-swallow-observe-reading-1024.png` });
     report.after.swallowObserveReading1024 = { duringCrossArt, observeMetrics };
@@ -346,7 +353,8 @@ try {
     await students[0].locator('#stage-title').waitFor();
 
     // Verify reading turn prose-first in classroom (student 0 is Prince pair 1)
-    assert(await students[0].locator('[data-state-board=folded]').isVisible());
+    assert(await students[0].locator('.scene-notes > summary').isVisible());
+    assert.equal(await students[0].locator('[data-state-board]').isVisible(), false);
 
     // Pair 1: withdraw -> leave; Pair 2: withdraw -> rest
     for (const [pIdx, sIdx, swAction] of [[0, 1, 'leave'], [2, 3, 'rest']]) {

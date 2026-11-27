@@ -1,7 +1,10 @@
 export async function openDecision(page) {
   const phase = page.getByRole('navigation', { name: '지금의 장면' }).getByRole('button', { name: '행동 고르기', exact: true });
   await page.locator('#act, [data-turn-phase=reading]').first().waitFor();
-  if (await phase.count() && !await page.locator('#act').count()) await phase.click();
+  if (!await page.locator('#act').count()) {
+    const button = await phase.count() ? phase : page.locator('.scene-reading-nav').getByRole('button', { name: '행동 고르기', exact: true });
+    await button.click();
+  }
   await page.locator('#act').waitFor();
 }
 
