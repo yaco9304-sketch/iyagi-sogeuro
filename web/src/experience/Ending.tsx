@@ -27,7 +27,7 @@ function Exchange({ title, event, lens }: { title: string; event: StoryEvent | n
   return event ? <div><dt>{title} ({event.role})</dt><dd>{event.label}{recalled ? <p className="small lens-recall">고른 까닭은 ‘{choiceLenses[recalled]}’였어요.</p> : null}{event.speech ? <details><summary>그때 쓴 말</summary><p className="student-text">{event.speech}</p></details> : null}</dd></div> : null;
 }
 const extraTitles = { author: '작가의 뜻을 생각하며 쓴 글', self: '내 경험을 떠올리며 쓴 글' } as const;
-export function Ending({ screen, store, state, reaction }: ScreenProps<ExtractScreen<'ending'>>) {
+export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'ending'>>) {
   const { scene, learning, pages, question, evidence, sourceScene, firstThought, prompts, bookmarks, lensEvent } = screen, { view, work, solo, art, closed } = scene, { draft, blocked } = state;
   const connected = supportsEnsembleEvidence(view.edition), evidenceForm = view.form === 'evidence-v1', focus = learning?.own ?? learning?.received;
   const princeEnding = canReflectIndividually(view.episode, view.edition), deep = hasDeepEnsemble(view.edition);
@@ -121,13 +121,12 @@ export function Ending({ screen, store, state, reaction }: ScreenProps<ExtractSc
   const initialThought = firstThought ? <details id="initial-thought"><summary>체험 전 내 생각</summary><p className="student-text">{firstThought}</p></details> : null;
   return <>
     {princeEnding ? <>
-      <div className={`ending-overview ending-overview--prince${reaction ? ' ending-overview--reaction' : ''}`}>
-        {reaction && <div className="ending-art">{reaction}</div>}
+      <div className="ending-overview ending-overview--prince">
         <div className="ending-main">
           <p className="prose">{learning?.aftermath ?? view.text}</p>
           <div className="footer-actions">{readingActions}</div>
         </div>
-        {!reaction && <div className="ending-art"><SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} /></div>}
+        <div className="ending-art"><SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} /></div>
       </div>
       <details className="learning-bridge"><summary>결말과 체험 기록 보기</summary>
         {view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}>
@@ -136,7 +135,7 @@ export function Ending({ screen, store, state, reaction }: ScreenProps<ExtractSc
         {board}{exchange}{initialThought}<Button action="history" store={store}>체험에서 오간 말 보기</Button>
       </details>
     </> : <>
-      <div className={connected ? 'ending-overview' : undefined}><div className="ending-art">{reaction ?? <SceneImage key={art?.src} art={art} store={store} />}</div><div>
+      <div className={connected ? 'ending-overview' : undefined}><div className="ending-art"><SceneImage key={art?.src} art={art} store={store} /></div><div>
         <p className="prose">{view.text}</p>
         {view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}><p className="small">이 쌍의 결말</p><h2 id="ending-card-title">{view.ending.title}</h2><p>{view.ending.text}</p></section> : null}
       </div></div>

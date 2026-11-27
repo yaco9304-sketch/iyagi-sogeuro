@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
-import { openDecision } from './ensemble-student-journey.mjs';
+import { openDecision, dismissUnexpectedReactionFilms } from './ensemble-student-journey.mjs';
 
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out, 'Set IYAGI_QA_OUTPUT');
@@ -109,7 +109,7 @@ try {
 
     // The submitted choice immediately opens the partner's actual film. Rewind restores the decision.
     await page.locator('#act button[type=submit]').click();
-    const reaction = page.locator('.ending-art .reaction-film');
+    const reaction = page.locator('.reaction-film');
     await reaction.waitFor();
     const video = reaction.locator('video');
     assert.match(await video.getAttribute('src'), /swallow-rest-ledge-v1/);
@@ -117,14 +117,14 @@ try {
     if (reducedMotion === 'no-preference') await page.waitForFunction(() => document.querySelector('.reaction-film video')?.currentTime > 0);
     else assert(await video.evaluate(element => element.paused));
     assert.equal(await page.locator('dialog:modal').count(), 0);
-    await page.getByRole('button', { name: '← 이전 선택으로' }).click();
+    await reaction.getByRole('button', { name: '← 이전 선택으로' }).click();
     assert(await page.locator('#choice-withdraw').isChecked());
     await page.reload();
     assert(await page.locator('#choice-withdraw').isChecked());
     assert.equal(await page.locator('#speech').inputValue(), '지금은 부탁하지 않을게.');
     await page.locator('#act button[type=submit]').click();
     await reaction.waitFor();
-    // The student can open the original with the reaction still in the illustration column.
+    await reaction.getByRole('button', {name:'건너뛰기'}).click();
     await page.locator('#open-reading').waitFor();
 
     // Open original reading dialog -> scoped to linked scene first (1/4쪽)
@@ -225,6 +225,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     watch(page);
+    await dismissUnexpectedReactionFilms(page);
     let delayImages = false;
     await page.route(/\.webp$/, async route => {
       if (delayImages) await new Promise(r => setTimeout(r, 250));
@@ -315,6 +316,7 @@ try {
       const ctx = await browser.newContext({ viewport: i === 0 ? { width: 390, height: 844 } : { width: 1024, height: 768 }, reducedMotion: 'reduce' });
       const p = await ctx.newPage();
       watch(p);
+      await dismissUnexpectedReactionFilms(p);
       await p.goto(`${base}/ensemble.html?class=${code}`);
       await p.locator('#nickname').fill(`학생${i + 1}`);
       await p.locator('#join button').click();

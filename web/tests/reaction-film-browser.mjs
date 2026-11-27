@@ -17,10 +17,9 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const memoryOrigin = `http://127.0.0.1:${server.address().port}`;
 const origin = process.env.IYAGI_QA_ORIGIN || memoryOrigin;
 const results = [];
-const openFilm = 'figure.reaction-film';
+const openFilm = 'section.reaction-film';
 const video = '.reaction-film video';
-const continueButton = '장면 그림 보기';
-const failedText = '영상을 불러오지 못했어요. 글로 이어서 읽을 수 있어요.';
+const failedText = '영상을 불러오지 못했어요.';
 
 function startClass(activityVersion = 'ensemble-v3') {
   const teacher = createClassroom(store, {
@@ -102,12 +101,12 @@ async function dismissNestedDialog(page) {
 }
 
 async function assertFits(page) {
-  const frame = await page.locator(openFilm).evaluate(element => {
-    const imageColumn = element.closest('.scene-aside, .ending-art');
-    const width = element.getBoundingClientRect().width;
-    return { inline: Boolean(imageColumn), width, column: imageColumn?.clientWidth, overflow: document.documentElement.scrollWidth - innerWidth };
+  const fits = await page.locator(video).evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return Math.abs(rect.left) < 2 && Math.abs(rect.top) < 2 &&
+      Math.abs(rect.width - innerWidth) < 2 && Math.abs(rect.height - innerHeight) < 2;
   });
-  assert(frame.inline && frame.width > 0 && frame.width <= frame.column + 1 && frame.overflow <= 1, JSON.stringify(frame));
+  assert(fits, 'reaction video fills the viewport');
 }
 
 async function soloDeliveryShowsFlight(browser) {
@@ -148,15 +147,15 @@ async function playPartnerFilm(page, clip, duration) {
 async function seeFirstSapphireRequest(prince, p, s) {
   await playPartnerFilm(s, 'first-sapphire-request-v1', 5.041667);
   const dialog = s.locator(openFilm);
-  assert(await dialog.getByText('왕자의 두 눈에 박힌 푸른 보석이 가까이 보인다.', { exact: true }).isVisible());
+  assert(await dialog.locator('track[default]').count());
   assert(await dialog.getByText(current(prince).events.at(-1).label, { exact: true }).isVisible());
   assert.equal(await p.locator(openFilm).count(), 0);
-  await s.getByRole('button', { name: '장면 그림 보기', exact: true }).click();
+  await s.getByRole('button', { name: '건너뛰기', exact: true }).click();
   await openDecision(s);
 }
 
 async function finishUnaskedEnding(page, solo = false) {
-  await page.getByRole('button', { name: '장면 그림 보기', exact: true }).click();
+  await page.getByRole('button', { name: '건너뛰기', exact: true }).click();
   await page.locator('#open-reading').click();
   const reading = page.locator('#reading:modal');
   const continueToWriting = reading.getByRole('button', { name: '읽기를 마치고 글 쓰기', exact: true });
@@ -258,9 +257,9 @@ async function partnerGoldRequest(prince, swallow, p, s, request, response) {
   await playPartnerFilm(s, 'gold-leaf-request-v2', 5.041667);
   const dialog = s.locator(openFilm);
   assert(await dialog.getByText(label, { exact: true }).isVisible());
-  assert(await dialog.getByText('왕자 동상의 금빛 어깨가 점점 가까이 보인다.', { exact: true }).isVisible());
+  assert(await dialog.locator('track[default]').count());
   assert.equal(await p.locator(openFilm).count(), 0);
-  await s.getByRole('button', { name: '장면 그림 보기', exact: true }).click();
+  await s.getByRole('button', { name: '건너뛰기', exact: true }).click();
   await openDecision(s);
   for (const choice of ['give', 'rest']) {
     assert(await s.locator(`#act [name=action][value="${choice}"]`).isEnabled());
@@ -305,12 +304,12 @@ async function partnerDeliveries(browser, { reconsidered, goldRequest, goldRespo
     }));
     assert.deepEqual(frame, { width: 1080, height: 720, playerWidth: 1080, playerHeight: 720, objectFit: 'contain' });
     assert.equal(await p.locator(openFilm).count(), 0);
-    await s.getByRole('button', { name: '장면 그림 보기', exact: true }).click();
+    await s.getByRole('button', { name: '건너뛰기', exact: true }).click();
     await openDecision(s);
     for (const action of ['accept', 'decline']) {
       assert(await s.locator(`#act [name=action][value="${action}"]`).isEnabled());
     }
-    const closeFilm = p.getByRole('button', { name: '장면 그림 보기', exact: true });
+    const closeFilm = p.getByRole('button', { name: '건너뛰기', exact: true });
     if (reconsidered) {
       await choose(s, 'decline');
       await p.locator(openFilm).waitFor();
@@ -369,13 +368,13 @@ async function partnerDeliveries(browser, { reconsidered, goldRequest, goldRespo
     await choose(p, 'request');
     await playPartnerFilm(s, 'last-sapphire-request-v1', 5.041667);
     const description = '왕자의 한쪽 눈에 박힌 푸른 보석이 가까이 보인다.';
-    assert(await s.locator(openFilm).getByText(description, { exact: true }).isVisible());
+    assert(await s.locator(openFilm).locator('track[default]').count());
     const track = await s.locator(video).locator('track').getAttribute('src');
     const captions = await s.request.get(new URL(track, s.url()).href);
     assert(captions.ok());
     assert((await captions.text()).includes(description));
     assert.equal(await p.locator(openFilm).count(), 0);
-    await s.getByRole('button', { name: '장면 그림 보기', exact: true }).click();
+    await s.getByRole('button', { name: '건너뛰기', exact: true }).click();
     await openDecision(s);
     for (const action of ['deliver', 'decline']) {
       assert(await s.locator(`#act [name=action][value="${action}"]`).isEnabled());
@@ -436,14 +435,8 @@ try {
       }
 
       await player.evaluate(element => { element.currentTime = element.duration - .1; });
-      await p.getByRole('button', { name: continueButton, exact: true }).waitFor();
-      await dismissNestedDialog(p);
-      await p.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 0);
-      await p.waitForFunction(selector => document.querySelector(selector)?.ended, video);
-      assert(await player.evaluate(element => element.paused));
-      assert(await p.getByRole('button', { name: continueButton, exact: true }).isVisible());
-      await p.getByRole('button', { name: continueButton }).click();
       await p.locator(openFilm).waitFor({ state: 'hidden' });
+      await p.locator('#stage-title').waitFor();
       assert.equal(current(prince).revision, 2);
       await p.reload();
       await openDecision(p);
@@ -452,13 +445,13 @@ try {
       await p.emulateMedia({ reducedMotion: 'no-preference' });
       await p.route('**/assets/reactions/*.mp4', route => route.abort());
       await choose(p, 'request');
-      await s.getByRole('button', { name: '장면 그림 보기', exact: true }).click();
+      await s.getByRole('button', { name: '건너뛰기', exact: true }).click();
       await choose(s, 'question');
-      await p.locator('.reaction-film [role=status]').getByText(failedText, { exact: true }).waitFor();
+      await p.locator('.reaction-film [role=status]').getByText(failedText, { exact: false }).waitFor();
       await dismissNestedDialog(p);
       await p.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 0);
-      assert(await p.getByText(failedText, { exact: true }).isVisible());
-      await p.getByRole('button', { name: continueButton, exact: true }).click();
+      assert(await p.getByText(failedText, { exact: false }).isVisible());
+      await p.getByRole('button', { name: '장면 계속 읽기', exact: true }).click();
       assert.equal(current(prince).revision, 4);
       assert.equal(current(prince).node, 'ruby-explain');
       await soloDeliveryShowsFlight(browser);
@@ -483,7 +476,7 @@ try {
         privateWriterLookHidden: true,
       })));
       results.push(...played);
-      results.push({ name, pendingUntilDialogCloses: true, endedStatePreserved: true,
+      results.push({ name, pendingUntilDialogCloses: true, returnedAutomaticallyAtEnd: true,
         errorStatePreserved: true, actorAndOtherPairExcluded: true, noDuplicateCommit: true,
         noReplayOnReload: true, soloSapphireFlight: true });
     } finally {

@@ -5,7 +5,7 @@ import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { ensembleWorks } from '../dist/ensemble-content.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
-import { answerEndingLens, openDecision, sendAction } from './ensemble-student-journey.mjs';
+import { answerEndingLens, dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
 
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out, 'IYAGI_QA_OUTPUT is required');
@@ -29,6 +29,7 @@ const report = {
 async function pageFor(viewport = { width: 1024, height: 768 }) {
   const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
   const page = await context.newPage();
+  await dismissUnexpectedReactionFilms(page);
   page.setDefaultTimeout(12000);
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('response', response => {

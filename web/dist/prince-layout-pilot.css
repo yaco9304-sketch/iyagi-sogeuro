@@ -1,9 +1,10 @@
-.reaction-film{margin:0;min-inline-size:0}
-.reaction-film video{display:block;inline-size:100%;block-size:auto;max-block-size:52dvh;object-fit:contain;background:#121c20}
-.reaction-film figcaption{display:grid;gap:.25rem;margin-block:.65rem .25rem}
-.reaction-film figcaption strong,.reaction-film figcaption small{font:inherit;font-size:.88rem;color:var(--muted)}
-.reaction-film figcaption span{white-space:pre-wrap;overflow-wrap:anywhere}
-.reaction-film .text-button{min-block-size:44px}
-.ending-overview--reaction .ending-art{max-inline-size:none}
-@media(min-width:1000px) and (orientation:landscape){.ending-overview--reaction{grid-template-columns:minmax(0,3fr) minmax(0,4fr);align-items:start}}
-@media(max-width:999px),(orientation:portrait){.ending-overview--reaction{grid-template-columns:minmax(0,1fr)}}
+body:has(.reaction-film){overflow:hidden}
+body:has(.reaction-film) > :not(#ensemble){visibility:hidden}
+.reaction-film{position:fixed;inset:0;z-index:9999;margin:0;width:100%;height:100%;overflow:hidden;background:#101819;color:white;outline:none}
+.reaction-film video{display:block;width:100%;height:100%;object-fit:contain;background:#101819}
+.reaction-film nav{position:absolute;inset:max(.75rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) auto max(1rem,env(safe-area-inset-left));display:flex;align-items:start;gap:1rem;pointer-events:none}
+.reaction-film nav button{pointer-events:auto;min-height:44px;padding:.5rem 1rem;border:1px solid #ffffff59;border-radius:2rem;background:#101819d9;color:white;font:inherit}
+.reaction-film nav button:last-child{margin-inline-start:auto}
+.reaction-film nav button:focus-visible{outline:3px solid white;outline-offset:3px}
+.reaction-caption{position:absolute;top:calc(max(.75rem,env(safe-area-inset-top)) + 3.5rem);left:max(1rem,env(safe-area-inset-left));max-width:min(42rem,85%);max-height:30%;overflow:auto;padding:.4rem .75rem;background:#101819c9;color:white;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.reaction-caption strong{margin-inline-end:.45rem}

@@ -1,4 +1,4 @@
-import { openDecision, sendAction } from './ensemble-student-journey.mjs';
+import { dismissUnexpectedReactionFilms, openDecision, sendAction } from './ensemble-student-journey.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium,webkit} from 'playwright-core';
@@ -18,6 +18,7 @@ try{for(const [name,type,launch]of[['chromium',chromium,{executablePath:'/Applic
  const browser=await type.launch({headless:true,...launch});
  try{for(const entry of entries){
   const context=await browser.newContext({viewport:{width:1180,height:820},reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(`${name}: ${e.message}`));
+  await dismissUnexpectedReactionFilms(page);
   await page.goto(`${base}/ensemble.html?solo=${entry.work}&seat=0`);
   await page.locator('[data-first-reading=next]').waitFor();while(await page.locator('[data-first-reading=next]').count())await page.locator('[data-first-reading=next]').click();
   const note=`${entry.work}의 상황을 생각했어요.`;await page.locator('#first-reading-note').fill(note);

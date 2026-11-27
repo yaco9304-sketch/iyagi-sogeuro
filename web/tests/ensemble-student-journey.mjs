@@ -17,6 +17,15 @@ export async function openSpeech(page) {
   await page.locator('#speech').waitFor();
 }
 
+export function dismissUnexpectedReactionFilms(page) {
+  return page.addInitScript(() => {
+    new MutationObserver(() => {
+      const skip = document.querySelector('.reaction-film nav button:last-child');
+      if (skip instanceof HTMLButtonElement) skip.click();
+    }).observe(document, {childList: true, subtree: true});
+  });
+}
+
 // ensemble-v5 asks why the student chose their own key action once, at the ending. Older editions show no question.
 export async function answerEndingLens(page, lens = 'both') {
   const option = page.locator(`.ending-lens [data-lens=${lens}]`);
