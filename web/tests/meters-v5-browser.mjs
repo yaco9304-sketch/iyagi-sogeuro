@@ -9,6 +9,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
+import { ensembleVersion } from '../dist/ensemble-content.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
 import { dismissUnexpectedReactionFilms, openDecision } from './ensemble-student-journey.mjs';
 
@@ -37,7 +38,7 @@ const meterValues = page => page.locator('[data-state-board] [data-meter]').eval
 const settle = page => page.waitForTimeout(1900);
 
 const paths = {
-  1: ['request', 'accept', 'deliver', 'watch', 'report', 'stay', 'request', 'deliver', 'detail', 'heard', 'stay', 'request', 'deliver', 'tell', 'request', 'give', 'detail', 'heard'],
+  1: ['request', 'accept', 'deliver', 'watch', 'report', 'stay', 'request', 'deliver', 'detail', 'heard', 'stay', 'request', 'deliver', 'detail', 'urge-leave', 'tell', 'request', 'give', 'detail', 'heard'],
   2: ['request', 'accept', 'deliver', 'watch', 'report', 'leave'],
 };
 const viewports = { 1: { width: 1180, height: 820, tag: '1180' }, 2: { width: 390, height: 844, tag: '390' } };
@@ -69,7 +70,7 @@ try {
     await room(tab);
     await tab.waitForFunction(() => window.qaRoom.snapshot?.current);
     const s = await room(tab);
-    assert.deepEqual([s.activityVersion, s.current.edition], ['ensemble-v5', 'ensemble-v5'], 'a new class opens on ensemble-v5');
+    assert.deepEqual([s.activityVersion, s.current.edition], [ensembleVersion, ensembleVersion], 'a new class opens on current ensembleVersion');
     places.push({ world: s.current.world, seat: s.current.seat });
   }
   step('teacher opened a 행복한 왕자 class in test mode; four test tabs joined ensemble-v5', { places });

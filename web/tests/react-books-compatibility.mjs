@@ -18,16 +18,11 @@ try{
   for(const role of [rolePaths[work.id].main,...rolePaths[work.id].contrast]){
    const page=await fresh(base+'/#solo');await openSoloBook(page,work.id);await selectSoloRole(page,role);
    const name=work.roles.find(r=>r.id===role).name,connected=ensembleWorks[work.id].roles.includes(name);
-   const prince=work.id==='happy-prince-v1';
-   if(connected&&!prince){
-    await page.locator('.short-experience > summary').click();await page.locator('[data-action=show-scene-situation]').click();
-    assert((await page.locator('#solo-role-dialog .chapter-eyebrow').innerText()).includes('한 장면'));
-    await page.locator('[data-action=start-scene]').click();
-   }else await startLegacyScene(page,work.id,role);
+   await startLegacyScene(page,work.id,role);
    await page.waitForFunction(()=>location.hash==='#tokki-experience'||location.hash.startsWith('#character-experience:'));
-   await page.locator('[data-first-reading=next],[data-first-reading=start],[data-character=begin],[data-conversation=next],[data-palace=opening-next]').first().waitFor();
+   await page.locator('[data-first-reading=next],[data-first-reading=start],[data-character=begin],[data-palace=begin],[data-conversation=next],[data-palace=opening-next]').first().waitFor();
    const hash=new URL(page.url()).hash;assert(hash.includes(work.id)||hash==='#tokki-experience');if(role!=='rabbit'&&role!==rolePaths[work.id].main)assert(hash.includes(role));
-   report.cases.push({work:work.id,role,legacySceneRoute:true,optionalShortScene:connected&&!prince,directLegacyRoute:prince});await page.context().close();
+   report.cases.push({work:work.id,role,legacySceneRoute:true,optionalShortScene:false,directLegacyRoute:connected});await page.context().close();
   }
   let parent=createAttempt('solo',rolePaths[work.id].main,null,work.id);
   for(const scene of work.scenes)parent=advance(submitAction(parent,scene.choices[0].id));

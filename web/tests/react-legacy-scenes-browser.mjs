@@ -62,19 +62,11 @@ try {
   }
   for (const work of episodes) for (const name of ensembleWorks[work.id].roles) {
     const role = work.roles.find(r => r.name === name), p = await fresh(); await p.goto(base + '#solo'); await openSoloBook(p, work.id); await selectSoloRole(p, role.id);
-    if(work.id==='happy-prince-v1'){
-      assert.equal(await p.locator('.short-experience').count(),0);
-      await p.locator('[data-action=start-solo]').click();
-      await p.waitForURL(/ensemble\.html/);
-      await p.locator('.first-reading-stage').waitFor();
-      report.bookRoutes.push({work:work.id,role:role.id,actualBookRouteToConnectedStory:true});
-    }else{
-      await p.locator('.short-experience > summary').click();
-      await p.locator('[data-action=show-scene-situation]').click();
-      await p.locator('[data-action=start-scene]').click();
-      await p.locator('[data-react-legacy-scene]').waitFor();
-      report.bookRoutes.push({work:work.id,role:role.id,actualBookRouteToReactScene:true});
-    }
+    assert.equal(await p.locator('.short-experience').count(),0);
+    await p.locator('[data-action=start-solo]').click();
+    await p.waitForURL(/ensemble\.html/);
+    await p.locator('.first-reading-stage').waitFor();
+    report.bookRoutes.push({work:work.id,role:role.id,actualBookRouteToConnectedStory:true});
     await p.context().close();
   }
   assert.deepEqual(report.errors, []); assert.deepEqual(report.writes, []); assert.deepEqual(report.externalRequests, []); report.passed = true;

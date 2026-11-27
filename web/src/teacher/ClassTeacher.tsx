@@ -193,7 +193,7 @@ function Setup({ state: s, store }: StateProps) {
             {m.description}
           </p>
         ) : null}
-        {f.episode === "happy-prince-v1" ? <TeacherPrinceSynopsis /> : null}
+        <TeacherPrinceSynopsis episode={f.episode} />
       </div>
       <div className="group-count">
         <label htmlFor="teacher-groups">모둠 수</label>
@@ -653,7 +653,7 @@ function Guidance({ state }: StateProps) {
             점수가 아닙니다.
           </p>
           {s.reflectionForm ? <ObservationGuide /> : null}
-          {s.episode === "happy-prince-v1" ? <TeacherPrinceSynopsis /> : null}
+          <TeacherPrinceSynopsis episode={s.episode} />
         </details>
       ) : s.activityVersion === readingActivity ? (
         <details id="reading-teacher-guide">
@@ -677,7 +677,7 @@ function Guidance({ state }: StateProps) {
             </li>
           </ol>
           <p>한 번에 한 질문만 제시하세요. ‘마침’은 이해 점수가 아닙니다.</p>
-          {s.episode === "happy-prince-v1" ? <TeacherPrinceSynopsis /> : null}
+          <TeacherPrinceSynopsis episode={s.episode} />
         </details>
       ) : null}
     </>

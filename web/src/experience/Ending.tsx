@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { canReflectIndividually, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { canReflectIndividually, hasDeepEnsemble, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 import { Button, SceneImage, SourceBlocks } from './Elements.js';
@@ -10,15 +10,27 @@ import { PairMeters, StateBoard } from '../components/StateBoard.js';
 import { PrinceDiscussion, princeDiscussionFor } from './PrinceDiscussion.js';
 
 const lensOptions = Object.entries(choiceLensButtons).filter((entry): entry is [LensKind, string] => lensKind(entry[0]) !== '');
+const sceneMeaningTitles = new Set([
+  '왕자를 두고 한 말들',
+  '보석을 받은 작가와 소녀',
+  '담장 안의 기쁨과 납 심장의 눈물',
+  '신기한 먼 나라와 가장 큰 신비',
+  '은인이라 믿은 용왕과 의심한 신하',
+  '사정을 들은 교실의 침묵',
+  '두 벌 남았다는 거짓말과 어머니의 눈',
+  '아이의 말 뒤에도 계속한 행진',
+  '임금의 속생각과 입에서 입으로 퍼진 칭찬',
+]);
+
 function Exchange({ title, event, lens }: { title: string; event: StoryEvent | null; lens?: LensKind | undefined }) {
   const recalled = event?.lens ?? lens;
   return event ? <div><dt>{title} ({event.role})</dt><dd>{event.label}{recalled ? <p className="small lens-recall">고른 까닭은 ‘{choiceLenses[recalled]}’였어요.</p> : null}{event.speech ? <details><summary>그때 쓴 말</summary><p className="student-text">{event.speech}</p></details> : null}</dd></div> : null;
 }
 const extraTitles = { author: '작가의 뜻을 생각하며 쓴 글', self: '내 경험을 떠올리며 쓴 글' } as const;
 export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'ending'>>) {
-  const { scene, learning, pages, question, evidence, sourceScene, firstThought, prompts, lensEvent } = screen, { view, work, solo, art, closed } = scene, { draft, blocked } = state;
+  const { scene, learning, pages, question, evidence, sourceScene, firstThought, prompts, bookmarks, lensEvent } = screen, { view, work, solo, art, closed } = scene, { draft, blocked } = state;
   const connected = supportsEnsembleEvidence(view.edition), evidenceForm = view.form === 'evidence-v1', focus = learning?.own ?? learning?.received;
-  const princeEnding = canReflectIndividually(view.episode, view.edition);
+  const princeEnding = canReflectIndividually(view.episode, view.edition), deep = hasDeepEnsemble(view.edition);
   const princeDiscussion = princeDiscussionFor(view, solo);
   const reflection = view.reflection;
   const [changingMark, setChangingMark] = useState(false);
@@ -55,9 +67,17 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const onSubmit = (event: { preventDefault(): void }) => { event.preventDefault(); void store.reflect(); };
   const lensAction = view.events.find(event => event.id === lensEvent);
   const lens = lensEvent !== null && !reflection ? <div className="ending-lens" role="group" aria-labelledby="ending-lens-question"><p id="ending-lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</p>{princeEnding && lensAction ? <p className="small">{lensAction.label}</p> : null}<div className="ending-lens__options">{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} aria-pressed={draft.lens === id} disabled={blocked} onClick={() => store.setLens(id)}>{label}</button>)}</div></div> : null;
+  const secondPromptLabel = deep && evidence && sceneMeaningTitles.has(evidence.title)
+    ? '이 표현을 근거로 인물이나 장면의 뜻에 대한 내 생각 쓰기 (필수)'
+    : princeEnding ? '이 표현을 근거로 인물에 대한 내 생각 쓰기 (필수)' : '이 말을 읽고 인물을 어떻게 보게 됐나요? (필수)';
   const form = evidenceForm
     ? <form id="reflection" aria-labelledby="reflection-title" onSubmit={onSubmit}>
         <h2 id="reflection-title" tabIndex={-1}>작품을 보며 내 생각 쓰기</h2>
+        {deep && firstThought.trim() ? <div className="initial-thought-compare" data-initial-thought-compare>
+          <p className="small">체험 전 내 생각</p>
+          <blockquote className="student-text">{firstThought}</blockquote>
+          <p className="small">처음 생각과 지금 읽은 대목을 나란히 살펴보세요. 생각이 그대로여도 작품 속 까닭이 더 분명해졌다면 좋아요.</p>
+        </div> : null}
         {evidence ? <div className="source-selection">
           <p className="small" id="reflection-evidence-title">내가 짚은 말 (〈{evidence.title}〉)</p>
           <blockquote id="reflection-evidence">{evidence.text}</blockquote>
@@ -66,7 +86,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
         <label htmlFor="reflection-meaning">이 말에서 무엇을 알 수 있나요? (필수)</label>
         {princeEnding ? <p id="reflection-meaning-hint" className="small">한 문장으로 가볍게 써 보세요.</p> : null}
         <textarea id="reflection-meaning" name="meaning" className={princeEnding ? 'reflection-meaning--brief' : undefined} maxLength={500} rows={princeEnding ? 2 : 3} required aria-describedby={princeEnding ? 'reflection-evidence-title reflection-evidence reflection-question reflection-meaning-hint' : 'reflection-evidence-title reflection-evidence reflection-question'} value={draft.meaning} onChange={event => store.setMeaning(event.currentTarget.value)} />
-        <label htmlFor="reflection-text">{princeEnding ? '이 표현을 근거로 인물에 대한 내 생각 쓰기 (필수)' : '이 말을 읽고 인물을 어떻게 보게 됐나요? (필수)'}</label>
+        <label htmlFor="reflection-text">{secondPromptLabel}</label>
         <textarea id="reflection-text" name="reflection" maxLength={2000} required aria-describedby="reflection-evidence reflection-question" value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />
         <button type="button" className="source-change" onClick={() => setChangingMark(true)}>짚은 말 바꾸기</button>
         <details className="reflection-more"><summary>더 생각해 보기 (선택)</summary><fieldset className="reflection-extra">
@@ -155,6 +175,13 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
         </div>
       ) : form)}
     </> : null}
+    {solo && bookmarks.length ? <details className="scene-bookmarks" data-scene-bookmarks>
+      <summary>지나온 갈림길에서 다시 골라 보기</summary>
+      <p className="small">처음부터 다시 하지 않고, 지나온 장면의 시작점으로 돌아가 다른 선택과 결과를 견주어 볼 수 있어요.</p>
+      <div className="footer-actions">
+        {bookmarks.map(item => <button key={item.scene} type="button" data-bookmark-scene={item.scene} onClick={() => store.restartFromScene(item.scene)}>〈{item.title}〉부터 다시 해 보기</button>)}
+      </div>
+    </details> : null}
     <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button>{solo ? <Button action="restart" store={store}>새 시도로 다시 해 보기</Button> : closed ? <Button action="forget" store={store}>다른 수업으로</Button> : null}</div>
   </>;
 }
@@ -187,7 +214,10 @@ function Comparisons({ screen, showDifference = true, foldHistory = false }: { s
     {showDifference && !solo && connected && view.comparisons ? <PairDifference pairs={view.comparisons} /> : null}
     <div className="compare">
       {previous ? <section data-previous-attempt>
-        <h3>지난 시도의 결과</h3><p>{previous.outcome || '체험을 마쳤어요.'}</p>
+        <h3>지난 시도의 결과</h3>
+        {previous.ending ? <p className="pair-ending">〈{previous.ending.title}〉</p> : null}
+        {previous.meters ? <PairMeters meters={previous.meters} /> : null}
+        <p>{previous.outcome || '체험을 마쳤어요.'}</p>
         <ComparisonHistory events={previous.events} folded={foldHistory} />
       </section> : null}
       {view.comparisons?.map(pair => <section key={pair.pair}>

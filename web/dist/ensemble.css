@@ -54,3 +54,9 @@ a{color:inherit;text-underline-offset:7px}button,a,input,select,textarea{touch-a
 .leave-class-dialog:modal{overscroll-behavior:contain}
 .leave-class-dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
 .leave-class-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
+.initial-thought-compare{margin:0 0 18px;padding:12px 16px;border-inline-start:3px solid var(--line);background:#fff8}
+.initial-thought-compare p{margin:0 0 6px}
+.initial-thought-compare p:last-child{margin:8px 0 0}
+.initial-thought-compare blockquote{margin:0;padding:0;font-style:normal}
+.scene-bookmarks{border-block-start:1px solid var(--line);padding-block-start:8px;margin-block:18px}
+.scene-bookmarks .footer-actions{margin-top:10px}

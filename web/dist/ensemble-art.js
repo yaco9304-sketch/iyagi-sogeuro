@@ -24,7 +24,7 @@ export function ensembleArt(view) {
   case 'happy-prince-v1': {
    // These private observations need their own artwork; keep the role portrait
    // until matching Flow candidates are available instead of showing the wrong place.
-   if(supportsEnsembleEvidence(view.edition)&&view.seat===1&&['writer-look','gold-observe'].includes(view.node))return null;
+   if(supportsEnsembleEvidence(view.edition)&&view.seat===1&&['writer-look','match-look','gold-observe'].includes(view.node))return null;
    if(has('gold-answer','give'))return pick('p04');
    if(has('last-answer','deliver'))return pick('p05');
    if(has('eye-answer','deliver')||has('eye-final','deliver'))return pick('p03b');

@@ -37,7 +37,7 @@ test('v5 tokki: one full path per ending, chosen by the meters', () => {
 });
 
 test('v5 tokki: each seat sees what its own choice costs, and both seats see the change right after it', () => {
-  const start = createEnsembleWorld(tokki, ['rabbit', 'turtle']), rabbit = ensembleWorldView(start, 'rabbit');
+  const start = createEnsembleWorld(tokki, ['rabbit', 'turtle'], edition), rabbit = ensembleWorldView(start, 'rabbit');
   assert.deepEqual([start.edition, ...meters(start)], [edition, 0, 2]);
   assert.deepEqual(rabbit.choices.map(c => [c.id, c.costs]), [['liver', [doubt(-1)]], ['ask', []], ['stop', []], ['ask-need', []]]);
   assert.deepEqual(ensembleWorldView(start, 'turtle').choices, []);

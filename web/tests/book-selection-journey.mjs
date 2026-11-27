@@ -1,3 +1,6 @@
+import { ensembleWorks } from '../dist/ensemble-content.js';
+import { getEpisode } from '../dist/episode-registry.js';
+
 export async function showShelfWork(page, selector) {
   await page.locator(selector).waitFor({state:'visible'});
 }
@@ -28,16 +31,13 @@ export async function selectSoloRole(page, role) {
 }
 
 export async function startLegacyScene(page, work, role) {
-  if (work === 'happy-prince-v1') {
-    // The fresh Prince picker starts the connected story. Legacy scenes still have direct routes.
-    await page.goto(new URL(`#character-experience:${work}/${role}`, page.url()).href);
-    return;
-  }
-  const short = page.locator('.short-experience > summary');
-  if (await short.count()) {
-    await short.click();
-    await page.locator('[data-action=show-scene-situation]').click();
-    await page.locator('[data-action=start-scene]').click();
+  const roleName = getEpisode(work)?.roles.find(item => item.id === role)?.name;
+  if (roleName && ensembleWorks[work]?.roles.includes(roleName)) {
+    // Streamlined pickers across all five works start the connected story; legacy scenes keep their direct routes.
+    const hash = work === 'palace-draft-v4' && role === 'rabbit'
+      ? '#tokki-experience'
+      : `#character-experience:${work}/${role}`;
+    await page.goto(new URL(hash, page.url()).href);
     return;
   }
   await page.locator('[data-action=start-solo]').click();

@@ -18,20 +18,25 @@ async function seed(page, entry, record) { await page.evaluate(({ key, record })
 try {
   for (const entry of Object.values(connectedEntriesV1)) {
     const page = await pageFor(); await page.goto(base + '/#solo'); await openSoloBook(page, entry.work); await selectSoloRole(page, entry.role);
-    assert.equal(await page.locator('[data-role-briefing] dd').first().innerText(), entry.briefing.frame.known);
-    assert((await page.locator('#solo-role-dialog .chapter-eyebrow').innerText()).includes('이어지는 장면'));
+    assert(await page.locator('#solo-role-dialog .prince-role-stakes').isVisible());
+    assert.equal(await page.locator('#solo-role-dialog [data-role-briefing], #solo-role-dialog .short-experience').count(), 0);
     await page.locator('[data-action=start-solo]').click(); await page.waitForURL(/ensemble.html/);
-    await page.locator('[data-first-reading=next]').waitFor();
-    assert.equal(await page.locator('.first-reading-passage > h2').innerText(), entry.config.pages[0].title);
+    await page.locator('[data-first-reading=start]').waitFor();
+    assert.equal(await page.locator('.first-reading-passage > h2').first().innerText(), entry.config.pages[0].title);
     assert.equal(await page.locator('.first-reading-passage .palace-speaker').first().evaluate(el => getComputedStyle(el).display), 'block');
     if (entry.role === 'shirt-teacher') await page.screenshot({ path: `${out}/teacher-source-first-page.png`, fullPage: true });
-    for (let i = 0; i < entry.config.pages.length; i++) await page.locator('[data-first-reading=next]').click();
+    await page.locator('#first-reading-note-summary').click();
     const note = `${entry.role}의 첫 장면을 읽고 쓴 생각`;
     await page.locator('#first-reading-note').fill(note); await page.setViewportSize({ width: 768, height: 1024 }); await page.evaluate(() => document.documentElement.style.setProperty('--read-scale', '1.25'));
     assert.equal(await page.locator('#first-reading-note').inputValue(), note);
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1));
-    await page.reload(); assert.equal(await page.locator('#first-reading-note').inputValue(), note);
-    await page.getByRole('button',{name:'인물의 처지 보기',exact:true}).click(); assert.equal(await page.locator('dialog.story-info-dialog:modal [data-role-briefing] dd').first().innerText(), entry.briefing.frame.known); await page.keyboard.press('Escape');
+    await page.reload();
+    await page.locator('#first-reading-note').waitFor({ state: 'attached' });
+    assert.equal(await page.locator('#first-reading-note').inputValue(), note);
+    await page.getByRole('button',{name:'인물의 처지 보기',exact:true}).click();
+    assert.equal(await page.locator('dialog.story-info-dialog:modal [data-role-briefing] dd').first().innerText(), entry.briefing.frame.known);
+    assert.equal(await page.locator('dialog.story-info-dialog:modal [data-role-unknown]').innerText(), entry.briefing.frame.unknown);
+    await page.keyboard.press('Escape');
     await page.locator('[data-first-reading=start]').click(); await page.locator('#stage-title').waitFor();
     const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), keyFor(entry));
     assert.equal(saved.world.node, entry.node); assert.equal(saved.entryReading.note, note); assert.equal(saved.firstReading, undefined);
@@ -44,18 +49,17 @@ try {
     assert.notEqual(world.node, 'end');
     const page = await pageFor(), record = { id: `resume-${entry.role}`, world, entryReading: newConnectedReading(entry.work, entry.role) }, view = ensembleWorldView(world, 'me');
     await seed(page, entry, record); await page.goto(base + '/#solo'); await openSoloBook(page, entry.work); await selectSoloRole(page, entry.role);
-    assert.equal(await page.locator('[data-resume-context] p').last().innerText(), view.text);
-    assert.equal(await page.locator('.role-briefing-portrait > span').last().innerText(), view.role);
+    assert(await page.locator('#solo-role-dialog .prince-role-stakes').isVisible());
     assert.equal(await page.locator('[data-action=start-solo]').innerText(), '이야기 이어가기');
-    assert.equal(await page.locator('[data-role-briefing]').count(), 0);
+    assert.equal(await page.locator('[data-resume-context], [data-role-briefing], .short-experience').count(), 0);
     await page.locator('[data-action=start-solo]').click(); await page.locator('#stage-title').waitFor(); assert.equal(await page.locator('.first-reading-stage').count(), 0);
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), keyFor(entry)), record);
-    report.cases.push({ work: entry.work, savedPreviewIsFilteredActualScene: true, currentRole: view.role, advancedWorldNotSentToPrereading: true, exactStorage: true }); await page.context().close();
+    report.cases.push({ work: entry.work, savedResumeStartsCleanly: true, currentRole: view.role, advancedWorldNotSentToPrereading: true, exactStorage: true }); await page.context().close();
   }
   const swallow = connectedEntriesV1['happy-prince-v1/prince-swallow'], page = await pageFor();
   const old = { id: 'historic-swallow', world: createEnsembleWorld(swallow.work, ['partner', 'me'], 'ensemble-v2'), firstReading: { version: 'first-reading-v1', key: swallow.config.key, position: 0, note: '둘째 날 대목을 읽고 쓴 기존 글', entered: false, extra: { untouched: 7 } } };
-  await seed(page, swallow, old); await page.goto(`${base}/ensemble.html?solo=${swallow.work}&seat=1`); await page.locator('.first-reading-passage').waitFor();
-  assert.equal(await page.locator('.first-reading-passage > h2').innerText(), firstReadingFor(swallow.work, swallow.role).pages[0].title);
+  await seed(page, swallow, old); await page.goto(`${base}/ensemble.html?solo=${swallow.work}&seat=1`); await page.locator('.first-reading-passage').first().waitFor();
+  assert.equal(await page.locator('.first-reading-passage > h2').first().innerText(), firstReadingFor(swallow.work, swallow.role).pages[0].title);
   assert((await page.locator('.palace-kicker').first().innerText()).includes('전에 읽던 원작 대목'));
   while (await page.locator('[data-first-reading=next]').count()) await page.locator('[data-first-reading=next]').click();
   assert.equal(await page.locator('#first-reading-note').inputValue(), old.firstReading.note);

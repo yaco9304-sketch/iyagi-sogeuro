@@ -151,7 +151,7 @@ try {
       nextDisabled: document.querySelector('#reading [data-page="1"]')?.disabled,
       hasAllToggle: Boolean(document.querySelector('#reading [data-reading-scope=all]')),
     }));
-    assert.equal(dialogBefore.eyebrow, '이번 장면 원작 · 1/4쪽');
+    assert.equal(dialogBefore.eyebrow, '이번 장면 원작 · 1/5쪽');
     assert.equal(dialogBefore.prevDisabled, true);
     assert.equal(dialogBefore.nextDisabled, false);
     assert.equal(dialogBefore.hasAllToggle, true);
@@ -162,9 +162,9 @@ try {
 
     // Test optional full browse and return to scene scope, plus Seamstress/Mayor optional access
     await dialog.locator('[data-reading-scope=all]').click();
-    assert.match(await dialog.locator('.eyebrow').innerText(), /\/15쪽/);
+    assert.match(await dialog.locator('.eyebrow').innerText(), /\/17쪽/);
     await dialog.locator('[data-reading-scope=scene]').click();
-    assert.match(await dialog.locator('.eyebrow').innerText(), /이번 장면 원작 · \d\/4쪽/);
+    assert.match(await dialog.locator('.eyebrow').innerText(), /이번 장면 원작 · \d\/5쪽/);
     await dialog.locator('.prince-original-more > summary').click();
     assert.deepEqual(await dialog.locator('.prince-original-more [data-action=perspective-reading]').allTextContents(), ['재봉사 읽기', '시장 읽기']);
 

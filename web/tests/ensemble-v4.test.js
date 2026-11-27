@@ -26,7 +26,8 @@ test('published v3 manuscript digests and evidence page numbers remain stable fo
   for (const episode of works) {
     assert.equal(ensembleDigest(episode, 'ensemble-v3'), expected[episode]);
     assert.notEqual(ensembleDigest(episode, ensembleVersion), expected[episode]);
-    assert.deepEqual(ensembleReadings(episode), ensembleReadings(episode, 'ensemble-v3'));
+    assert.deepEqual(ensembleReadings(episode, 'ensemble-v4'), ensembleReadings(episode, 'ensemble-v3'));
+    assert.deepEqual(ensembleReadings(episode, 'ensemble-v5'), ensembleReadings(episode, 'ensemble-v3'));
   }
 });
 

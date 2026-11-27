@@ -1,10 +1,10 @@
-import { ensembleWork, supportsEnsembleEvidence, hasPartnerResponses } from './ensemble-content.js';
+import { ensembleWork, supportsEnsembleEvidence, hasPartnerResponses, asksLensAtEnding, hasDeepEnsemble } from './ensemble-content.js';
 import { ensembleReadings } from './ensemble-readings.js';
-import { ensembleLiteraryLinks } from './ensemble-literary-data.js';
+import { ensembleLiteraryLinksFor } from './ensemble-literary-data.js';
 
 export function ensembleSourcePages(episode, edition, scene) {
  if(!supportsEnsembleEvidence(edition))return [];
- const link=ensembleLiteraryLinks[episode]?.[scene];
+ const link=ensembleLiteraryLinksFor(episode,edition)?.[scene];
  if(!link)return [];
  const pages=ensembleReadings(episode,edition);
  return link.titles.flatMap(title=>pages.flatMap((page,index)=>page.title===title
@@ -23,7 +23,7 @@ export function ensembleEvidence(episode, edition, scene, mark) {
 }
 
 function princeAftermath(view, last) {
- if(view.node!=='end' || view.edition!=='ensemble-v5' || view.episode!=='happy-prince-v1')return '';
+ if(view.node!=='end' || !asksLensAtEnding(view.edition) || view.episode!=='happy-prince-v1')return '';
  const isPrince=view.seat===0;
  if(last?.node==='ruby-no-request' && last.action==='leave')return isPrince
   ? '나는 루비를 건네지 않았다. 제비가 지붕 너머로 날아가는 모습이 보였다. 원작에서는 떠나려는 제비에게 왕자가 다시 말을 건다.'
@@ -37,6 +37,17 @@ function princeAftermath(view, last) {
  if(last?.node==='ruby-deliver' && last.action==='return')return isPrince
   ? '내가 부탁한 루비 심부름을 제비가 맡기로 했다. 하지만 제비는 보석을 전하기 전에 돌아와 맡을 수 없다고 알렸다. 원작에는 심부름을 마치고 돌아온 제비가 왕자에게 한 말이 나온다.'
   : '나는 루비를 맡기로 했지만 그 집에 전하기 전에 왕자에게 돌아왔다. 왕자에게 맡을 수 없다고 알렸다. 원작에서는 심부름을 마치고 돌아온 제비가 자기 몸에 어떤 변화가 있었는지 말한다.';
+ return '';
+}
+
+function otherWorkAftermath(view, last) {
+ if(view.node!=='end' || !hasDeepEnsemble(view.edition))return '';
+ if(view.episode==='palace-draft-v4' && last?.node==='refusal' && last.action==='relay')return view.seat===0
+  ? '나는 간을 내주겠다는 약속을 하지 않았고, 자라는 그 말을 용왕에게 전했다. 원작에서 토끼가 위기를 벗어나려 어떤 말을 꺼냈는지 읽는다.'
+  : '토끼가 약속하지 않았기에 나는 들은 말을 그대로 용왕에게 전했다. 원작에서 토끼와 용왕 사이에 어떤 문답이 오가는지 읽는다.';
+ if(view.episode==='emperor-clothes-v1' && ['king','after-question','king-verification','king-plan-response','king-pressure','inspection','inspection-decision'].includes(last?.node) && ['delay','hold'].includes(last?.action))return view.seat===0
+  ? '내 보고 뒤에 임금은 행진 준비를 멈추고 더 확인하기로 했다. 원작에서는 신하와 임금이 빈 베틀 앞에서 어떻게 말하고 행진까지 이어 가는지 읽는다.'
+  : '나는 옷감이 확인되기 전에 행진 준비를 멈추었다. 원작에서 임금이 속마음과 다른 칭찬을 하고 행진에 나서는 대목을 읽는다.';
  return '';
 }
 
@@ -58,13 +69,13 @@ export function ensembleLearning(view) {
  own ||= latestOwn;
  const received=!own ? events.findLast(event=>event.actor!==view.seat) : null;
  const scene=own?.scene??received?.scene??view.scene;
- const link=ensembleLiteraryLinks[view.episode]?.[scene];
+ const link=ensembleLiteraryLinksFor(view.episode,view.edition)?.[scene];
  let question=actionQuestion(own)||actionQuestion(reply)||actionQuestion(received)||link?.question||work.question;
- if(view.edition==='ensemble-v5' && view.episode==='happy-prince-v1' && own?.action==='withdraw' && reply?.node==='ruby-no-request'){
+ if(asksLensAtEnding(view.edition) && view.episode==='happy-prince-v1' && own?.action==='withdraw' && reply?.node==='ruby-no-request'){
   if(reply.action==='leave')question='네 장면에서 제비는 지붕 너머로 날아갔어요. 원작에서 왕자가 떠나려는 제비에게 “하룻밤만”이라고 한 말은 어떻게 들리나요?';
   if(reply.action==='rest')question='네 장면에서 제비는 왕자 발치에 앉아 날개를 접었어요. 원작에서 제비가 “하룻밤은 머물면서”라고 답할 때, 그 하룻밤에는 어떤 뜻이 담겨 있을까요?';
  }
- const aftermath=princeAftermath(view,events.at(-1));
+ const aftermath=princeAftermath(view,events.at(-1))||otherWorkAftermath(view,events.at(-1));
  return {scene,own:own||null,reply:reply||null,received:received||null,
   question,pages:ensembleSourcePages(view.episode,view.edition,scene),...(aftermath?{aftermath}:{})};
 }
@@ -95,7 +106,10 @@ function princeBranchContext(view, markedScene) {
   return '체험에서 둘째 밤의 선택을 마쳤어요.';
  }
  if(markedScene===2){
-  if(has('last-answer','deliver'))return '체험에서 남은 눈의 보석까지 전해졌고, 제비는 왕자 곁에 남기로 했어요.';
+  if(has('last-answer','deliver')){
+   if(has('match-look','detail')||has('match-return','detail'))return '체험에서 남은 눈의 보석이 전해졌고, 소녀가 “예쁜 유리 조각”이라 말한 일까지 왕자에게 전해졌어요.';
+   return '체험에서 남은 눈의 보석까지 전해졌고, 제비는 왕자 곁에 남기로 했어요.';
+  }
   if(has('last-request','keep'))return '체험에서 왕자는 남은 한쪽 눈을 지키기로 했어요.';
   if(has('last-answer','decline'))return '체험에서 제비는 남은 눈을 떼지 않기로 했어요.';
   return '체험에서 셋째 밤의 선택을 마쳤어요.';
@@ -110,6 +124,18 @@ function princeBranchContext(view, markedScene) {
 
 function princeQuotePrompt(evidence) {
  const title=evidence?.title||'', text=evidence?.text||'';
+ if(title==='담장 안의 기쁨과 납 심장의 눈물'){
+  if(text.includes('행복한 왕자는 무엇을 달라고'))return '짚은 대목에서 도시 사람들이 생각한 ‘행복한 왕자’의 모습과 실제 동상의 모습은 어떻게 다른가요?';
+  if(text.includes('슬픔이 들어올 수 없는 궁전'))return '짚은 왕자의 말에서 살아 있을 때 알던 ‘즐거움’과 지금 왕자가 생각하는 ‘행복’은 어떻게 다른가요?';
+  if(text.includes('납으로 만들어졌지만'))return '짚은 왕자의 말에서 순금이 아닌 ‘납 심장’인데도 눈물을 흘린다는 표현은 어떤 뜻으로 다가오나요?';
+  if(text.includes('속까지 순금이 아니란'))return '짚은 제비의 속생각과 결말에서 끝내 녹지 않고 남은 ‘납 심장’을 함께 떠올리면 무엇이 보이나요?';
+  return '짚은 대목에서 ‘행복한 왕자’라는 이름과 왕자의 눈물이 나란히 놓일 때 어떤 생각이 드나요?';
+ }
+ if(title==='신기한 먼 나라와 가장 큰 신비'){
+  if(text.includes('붉은 따오기')||text.includes('스핑크스'))return '짚은 대목에서 제비가 먼 나라의 신기한 이야기를 들려준 까닭은 무엇일까요?';
+  if(text.includes('사람들의 고통'))return '짚은 왕자의 말에서 먼 나라의 신기한 일보다 ‘사람들의 고통’이 더 큰 신비라고 한 까닭은 어떻게 들리나요?';
+  return '짚은 대목에서 앞을 볼 수 없는 왕자와 어깨에 앉은 제비는 각각 무엇을 바라보고 있나요?';
+ }
  if(title==='하룻밤을 부탁하는 왕자'){
   if(text.startsWith('왕자:')&&text.includes('받침대에 붙어'))return '짚은 왕자의 말에서 왕자가 직접 갈 수 없는 처지와 부탁하는 까닭이 어떻게 드러나나요?';
   if(text.startsWith('제비:')&&text.includes('이집트에서'))return '짚은 제비의 말에서 제비가 지금 가장 먼저 떠올리는 일은 무엇인가요?';
@@ -161,10 +187,71 @@ function princeQuotePrompt(evidence) {
  return '짚은 말에서 인물의 처지나 마음이 드러나는 낱말을 찾아 써 보세요.';
 }
 
+function otherWorkContext(view, markedScene) {
+ const events=view?.events||[];
+ if(!events.some(event=>event.scene===markedScene))return '체험에서는 아직 겪지 않은 대목을 원작에서 골랐어요.';
+ const endingTitle=view.ending?.title ? `체험은 〈${view.ending.title}〉 결말에 닿았어요.` : '';
+ return endingTitle;
+}
+
+function otherWorkQuotePrompt(episode, evidence) {
+ const title=evidence?.title||'', text=evidence?.text||'';
+ if(episode==='palace-draft-v4'){
+  if(title==='은인이라 믿은 용왕과 의심한 신하'){
+   if(text.includes('은인이로다'))return '짚은 용왕의 말에서 병을 고치고 싶은 용왕이 토끼의 장담을 어떻게 받아들였는지 무엇이 보이나요?';
+   if(text.includes('자가사리'))return '짚은 대목에서 신하 자가사리가 걱정한 일과 용왕의 결정은 왜 갈렸을까요?';
+   return '짚은 요약 대목에서 토끼의 청을 들은 용왕이 기뻐하는 모습과 신하 자가사리의 의심을 함께 떠올리면 무엇이 보이나요?';
+  }
+  if(text.includes('분명합니다'))return '짚은 토끼의 장담에서 위기를 벗어나려는 토끼의 꾀와 태도는 어떻게 드러나나요?';
+  if(text.includes('무슨 증거가'))return '짚은 용왕의 되물음에서 토끼의 말을 곧바로 믿지 못하는 까닭은 무엇인가요?';
+  if(text.includes('두 동강'))return '짚은 자라의 애원에서 빈손으로 돌아가야 하는 자라의 처지는 어떻게 느껴지나요?';
+  if(text.includes('요술인 줄'))return '짚은 토끼의 말에서 용궁에 있을 때와 육지에 닿은 뒤 달라진 말투는 어떻게 들리나요?';
+ }
+ if(episode==='honggildong-v3'){
+  if(title==='책상을 밀친 탄식과 돌아온 뒤의 눈물'){
+   if(text.includes('대장부가'))return '짚은 길동의 탄식에서 호칭을 부르지 못하는 서러움과 세상에 뜻을 펴고 싶은 마음은 어떻게 이어지나요?';
+   if(text.includes('속으로 가엾게'))return '짚은 서술에서 아버지의 속마음과 입 밖으로 나온 꾸지람이 다른 까닭은 무엇인가요?';
+   return '짚은 대목에서 책상을 밀치며 탄식하던 길동의 모습과 꾸지람 뒤 흘린 눈물은 어떻게 이어지나요?';
+  }
+  if(text.includes('아버지를 아버지라'))return '짚은 길동의 말에서 거듭되는 호칭 표현은 길동의 처지를 어떻게 들려주나요?';
+  if(text.includes('가엾었다')||text.includes('종에게서 태어난'))return '짚은 대목에서 집안의 법도와 아버지의 마음이 부딪히는 지점은 어디인가요?';
+  if(text.includes('활빈당'))return '짚은 원작 서술과 앞뒤 사건을 함께 보면 집 밖에서 힘을 쓰는 길동은 어떻게 보이나요?';
+ }
+ if(episode==='everlasting-shirt-v1'){
+  if(title==='두 벌 남았다는 거짓말과 어머니의 눈'){
+   if(text.includes('거짓말쟁이가'))return '짚은 창남이의 말에서 스스로를 “거짓말쟁이”라고 부르는 마음은 어떻게 다가오나요?';
+   if(text.includes('보시고 아실'))return '짚은 선생님의 물음에서 선생님이 아직 알지 못한 채 짐작한 것은 무엇이었나요?';
+   if(text.includes('눈이 멀으셔서'))return '짚은 창남이의 대답을 들은 뒤 앞서 한 ‘두 벌 남았다’는 말은 처음과 어떻게 다르게 들리나요?';
+   return '짚은 대목에서 어머니를 향한 창남이의 거짓말과 교실의 눈물은 어떻게 다가오나요?';
+  }
+  if(text.includes('만년 샤쓰'))return '짚은 대목에서 창남이가 맨몸을 “만년 샤쓰”라고 부른 까닭과 그때의 마음은 어떻게 느껴지나요?';
+  if(text.includes('죽은 듯이 고요하고')||text.includes('눈물이 흘렀다'))return '짚은 교실의 반응에서 처음의 웃음이 침묵과 눈물로 바뀐 까닭은 무엇인가요?';
+ }
+ if(episode==='emperor-clothes-v1'){
+  if(title==='임금의 속생각과 입에서 입으로 퍼진 칭찬'){
+   if(text.includes('임금의 속생각'))return '짚은 임금의 속생각에서 빈 베틀을 보고도 사실대로 말하지 못한 가장 큰 두려움은 무엇인가요?';
+   if(text.includes('입에서 입으로'))return '짚은 대목에서 아무도 옷감을 보지 못했는데 칭찬이 입에서 입으로 번진 까닭은 무엇일까요?';
+   return '짚은 대목에서 다른 사람들에게는 옷감이 보일 것이라 여긴 관리들과 임금의 칭찬은 어떻게 맞물려 있나요?';
+  }
+  if(text.includes('신하의 속생각'))return '짚은 신하의 속생각과 곧이어 나오는 칭찬을 나란히 읽으면 어떤 마음이 보이나요?';
+  if(text.includes('행진을 끝까지')||text.includes('없는 옷자락'))return '짚은 결말 대목에서 진실이 드러난 뒤에도 행진을 멈추지 않는 임금과 시종은 무엇을 지키려 하나요?';
+ }
+ return '짚은 말에서 인물의 처지나 가치관이 드러나는 표현을 찾아 내 생각을 써 보세요.';
+}
+
 export function princeReflectionQuestion(view, learning, evidence, markedScene) {
- if(!view || view.edition!=='ensemble-v5' || view.episode!=='happy-prince-v1')return learning?.question||'';
+ if(!view || !asksLensAtEnding(view.edition) || view.episode!=='happy-prince-v1')return learning?.question||'';
  if(!evidence)return learning?.question||'';
  const context=princeBranchContext(view, markedScene);
  const prompt=princeQuotePrompt(evidence);
+ return context ? `${context} ${prompt}` : prompt;
+}
+
+export function workReflectionQuestion(view, learning, evidence, markedScene) {
+ if(!view)return learning?.question||'';
+ if(view.episode==='happy-prince-v1' && asksLensAtEnding(view.edition))return princeReflectionQuestion(view, learning, evidence, markedScene);
+ if(!hasDeepEnsemble(view.edition) || !evidence)return learning?.question||'';
+ const context=otherWorkContext(view, markedScene);
+ const prompt=otherWorkQuotePrompt(view.episode, evidence);
  return context ? `${context} ${prompt}` : prompt;
 }

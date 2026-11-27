@@ -1,10 +1,10 @@
 import { princeProseEdition, princeProseText } from '../../dist/prince-pilot-prose.js';
-import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding, canReflectIndividually } from '../../dist/ensemble-content.js';
+import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding, hasDeepEnsemble, canReflectIndividually } from '../../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
 import { ensembleArt } from '../../dist/ensemble-art.js';
-import { ensembleLearning, ensembleSourcePages, ensembleEvidence, princeReflectionQuestion } from '../../dist/ensemble-learning.js';
-import { ensembleLiteraryLinks, ensembleAuthorQuestions, ensembleSelfQuestion, ensembleCritiqueQuestion } from '../../dist/ensemble-literary-data.js';
+import { ensembleLearning, ensembleSourcePages, ensembleEvidence, workReflectionQuestion } from '../../dist/ensemble-learning.js';
+import { ensembleLiteraryLinksFor, ensembleAuthorQuestions, ensembleSelfQuestion, ensembleCritiqueQuestion } from '../../dist/ensemble-literary-data.js';
 import { connectedReadingConfig } from '../../dist/ensemble-entry-reading.js';
 import { soloRoleBriefing } from '../../dist/solo-role-briefing.js';
 import { connectedEntry, newConnectedReading } from '../../dist/connected-entry.js';
@@ -29,7 +29,7 @@ export type Screen =
   | { kind: 'lobby'; snapshot: RoomSnapshot; work: Work }
   | { kind: 'role-change'; scene: Scene; roleKey: string }
   | { kind: 'turn'; scene: Scene; askLens: boolean }
-  | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { outcome: string; events: Current['events'] } | null; lensEvent: number | null };
+  | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { outcome: string; events: Current['events']; ending: Current['ending']; meters: NonNullable<Current['board']>['meters'] | null } | null; bookmarks: { scene: number; title: string }[]; lensEvent: number | null };
 export type OpenDialog =
   | { kind: 'reading'; view: Current; page: Reading; index: number; pageIndex: number; count: number; totalCount: number; scope: 'scene' | 'all'; sourceScene: number; sceneCount: number; canContinueToWriting: boolean }
   | { kind: 'history'; view: Current }
@@ -126,8 +126,29 @@ export function createEnsembleStore(search: string) {
     try {
       const old = parse.solo(read(`iyagi-ensemble-archive:${id}`));
       if (old.world.episode !== solo?.world.episode || old.world.members.indexOf('me') !== solo.world.members.indexOf('me') || old.world.node !== 'end') return null;
-      return { outcome: text(old.world.facts.outcome ?? ''), events: old.world.events.filter(event => !event.private) };
+      const oldWork = ensembleWork(old.world.episode, old.world.edition);
+      const oldBoard = oldWork?.meters ? parse.board(ensembleBoard(old.world)) : null;
+      const oldEnding = oldWork?.endings ? parse.current({ ...ensembleWorldView(old.world, 'me') }).ending : null;
+      return {
+        outcome: text(old.world.facts.outcome ?? ''),
+        events: old.world.events.filter(event => !event.private).map(event => parse.event(ensembleObservedEvent(oldWork, event))),
+        ending: oldEnding,
+        meters: oldBoard ? oldBoard.meters : null,
+      };
     } catch { return null; }
+  }
+  function soloBookmarks(work: Work, v: Current): { scene: number; title: string }[] {
+    if (!solo || !hasDeepEnsemble(v.edition)) return [];
+    const seen = new Set<number>();
+    const items: { scene: number; title: string }[] = [];
+    solo.world.events.forEach((event, index) => {
+      if (index > 0 && event.scene > 0 && !seen.has(event.scene)) {
+        seen.add(event.scene);
+        const title = work.scenes[event.scene]?.title;
+        if (title) items.push({ scene: event.scene, title });
+      }
+    });
+    return items;
   }
   function screen(): Screen {
     const initialReading = firstReading();
@@ -153,12 +174,12 @@ export function createEnsembleStore(search: string) {
     if (v.node !== 'end') return { kind: 'turn', scene, askLens: askLens(v) };
     const markedScene = v.reflection?.scene ?? draft.sourceScene, sourceScene = v.reflection ? markedScene : browseSourceScene ?? markedScene;
     const learning = parse.learning(ensembleLearning(v));
-    const links = array(object(ensembleLiteraryLinks)[v.episode], object), question = links[markedScene]?.question;
+    const links = array(ensembleLiteraryLinksFor(v.episode, v.edition), object), question = links[markedScene]?.question;
     const evidence = parse.evidence(ensembleEvidence(v.episode, v.edition, markedScene, v.reflection?.sourceMark ?? draft.sourceMark));
     const resolvedQuestion = canReflectIndividually(v.episode, v.edition)
-      ? princeReflectionQuestion(v, learning, evidence, markedScene) || (typeof question === 'string' ? question : work.question)
+      ? workReflectionQuestion(v, learning, evidence, markedScene) || (typeof question === 'string' ? question : work.question)
       : learning?.scene === markedScene ? learning.question : typeof question === 'string' ? question : work.question;
-    return { kind: 'ending', scene, learning, sourceScene, pages: array(ensembleSourcePages(v.episode, v.edition, sourceScene), parse.linkedPage), question: resolvedQuestion, evidence, firstThought: solo?.entryReading?.entered ? solo.entryReading.note : solo?.firstReading?.note ?? solo?.entryReading?.note ?? '', prompts: { author: text(object(ensembleAuthorQuestions)[v.episode] ?? ''), self: ensembleSelfQuestion, critique: ensembleCritiqueQuestion }, previous: previousAttempt(), lensEvent: endingLensEvent(v, learning) };
+    return { kind: 'ending', scene, learning, sourceScene, pages: array(ensembleSourcePages(v.episode, v.edition, sourceScene), parse.linkedPage), question: resolvedQuestion, evidence, firstThought: solo?.entryReading?.entered ? solo.entryReading.note : solo?.firstReading?.note ?? solo?.entryReading?.note ?? '', prompts: { author: text(object(ensembleAuthorQuestions)[v.episode] ?? ''), self: ensembleSelfQuestion, critique: ensembleCritiqueQuestion }, previous: previousAttempt(), bookmarks: soloBookmarks(work, v), lensEvent: endingLensEvent(v, learning) };
   }
   let state: State = { screen: { kind: 'entry', classCode: '' }, draft, dialog: null, error: '', notice: '', busy: false, blocked: false, retry: false, focus };
   function refresh() {
@@ -328,6 +349,28 @@ export function createEnsembleStore(search: string) {
     },
     download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },
     restart() { if (!solo || !soloId || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; } solo = { ...freshSolo(solo.world.members), previousId: solo.id }; currentKey = ''; prepare(); persistSolo(); refresh(); },
+    restartFromScene(sceneIndex: number) {
+      if (!solo || !soloId || solo.world.node !== 'end') return;
+      const firstIndex = solo.world.events.findIndex(event => event.scene === sceneIndex);
+      if (firstIndex <= 0 || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; }
+      let world = createEnsembleWorld(soloId, solo.world.members, solo.world.edition);
+      for (const event of solo.world.events.slice(0, firstIndex)) {
+        world = ensembleStep(world, event.actor, event.action, event.speech, world.revision, null, event.lens || undefined);
+      }
+      solo = {
+        id: crypto.randomUUID(),
+        previousId: solo.id,
+        world: parse.world(world),
+        ...(solo.proseEdition ? { proseEdition: solo.proseEdition } : {}),
+        ...(solo.entryReading ? { entryReading: { ...solo.entryReading, entered: true } } : {}),
+        ...(solo.firstReading ? { firstReading: { ...solo.firstReading, entered: true } } : {}),
+      };
+      currentKey = '';
+      opened = null;
+      persistSolo();
+      focusOn('#stage-title');
+      refresh();
+    },
   };
 }
 export type EnsembleStore = ReturnType<typeof createEnsembleStore>;

@@ -106,7 +106,7 @@ for(const episode of Object.keys(ensembleWorks)){
  test(`${episode}: v5 asks the lens once at the ending, about the student's own action`,()=>{
   assert.throws(()=>finished(episode,ensembleReflectionForm,'self'),/까닭/);
   const f=finished(episode,ensembleReflectionForm), mine=f.state(0).current, partner=f.state(1).current;
-  assert.equal(mine.edition,'ensemble-v5');
+  assert.equal(mine.edition,ensembleVersion);
   assert(mine.events.every(e=>e.lens===undefined));
   const own=mine.events.findLast(e=>e.actor===mine.seat), other=partner.events.findLast(e=>e.actor===partner.seat);
   const reflect=(i,extra)=>f.body(i,{action:'reflect',speech:'생각',sourceScene:0,sourceMark:f.mark,meaning:'뜻',...extra});

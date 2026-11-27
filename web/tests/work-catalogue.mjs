@@ -51,7 +51,7 @@ try{
      await openRoomCreate(p,episode.id);assert((await p.locator('#room-dialog-title').innerText()).includes(episode.title));
      await p.keyboard.press('Escape');assert(await p.locator(`[data-work="${episode.id}"]`).evaluate(e=>e===document.activeElement));
     }else{
-     await openSoloBook(p,episode.id);assert.equal(await p.locator('.role-option').count(),1+rolePaths[episode.id].contrast.length);assert.equal(await p.locator('#solo-role-dialog [data-action=perspective-reading]').count(),episode.id==='happy-prince-v1'?0:rolePaths[episode.id].reading.length);
+     await openSoloBook(p,episode.id);assert.equal(await p.locator('.role-option').count(),1+rolePaths[episode.id].contrast.length);assert.equal(await p.locator('#solo-role-dialog [data-action=perspective-reading]').count(),0);
      assert((await p.locator('.solo-book-details').innerText()).includes(episode.title));
      await p.locator('[data-action="pick-book"]:not([data-book-back-nav])').click();assert.equal(await p.locator('.book-title-button:visible').count(),5);
     }

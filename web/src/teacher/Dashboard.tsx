@@ -168,6 +168,11 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
         <p>1차시에 전체 줄거리와 첫 부탁 대목을 먼저 살핀 뒤, 혼자 하기와 모둠 수업으로 이어 갑니다. 교사 화면에서 바로 줄거리를 열어 함께 볼 수 있습니다.</p>
         <TeacherPrinceSynopsis />
       </details>
+      <details>
+        <summary>수록 작품 전체 줄거리 열기</summary>
+        <p>다섯 작품의 전체 줄거리와 원문 안내를 수업 전이나 수업 중에 바로 열어 확인할 수 있습니다.</p>
+        <div className="footer-actions">{works.map(w => <TeacherPrinceSynopsis key={w.id} episode={w.id} action="teacher-work-synopsis" />)}</div>
+      </details>
       <details><summary>연결이 끊겼을 때</summary><p>‘수업 중’의 모둠 진행에서 학생 복구코드를 만들 수 있습니다. 교사 화면을 잃었으면 ‘수업 전’에서 수업 코드와 교사 복구 열쇠로 이어받으세요.</p></details>
       <details><summary>학생 글 내려받기</summary><p>‘수업 후’에서 제출한 글을 불러와 TXT 또는 JSON으로 내려받으세요. 수업을 마친 뒤 서버의 수집 글을 지울 수 있습니다.</p></details>
     </section>
@@ -183,8 +188,17 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
   );
   const managementHeader = <>{back}<h2 id="teacher-section-title" tabIndex={-1}>수업 관리</h2>{modePicker}{quick}</>;
   if (mode === 'classroom') return <>{managementHeader}<ClassTeacher store={classStore} studentBase={studentBase} /></>;
-  const princeGuide = <details className="teacher-prince-guide"><summary>행복한 왕자 수업 안내</summary><p>1차시 전체 줄거리와 첫 부탁 대목을 확인한 뒤, 두 쌍의 역할 분담 체험과 원작 비교로 이어 갑니다.</p><TeacherPrinceSynopsis /></details>;
-  const creationForm = <><form id="create" className="form-grid" onSubmit={event => { event.preventDefault(); void store.create(forms.episode, Number(forms.groups)); }}><label htmlFor="dashboard-episode">함께 읽을 작품</label><select id="dashboard-episode" name="episode" value={forms.episode} onChange={event => setForms({ ...forms, episode: workId(event.currentTarget.value) })}>{works.map(w => <option key={w.id} value={w.id}>{w.title}</option>)}</select><label htmlFor="dashboard-groups">모둠 수 (한 모둠에 4명)</label><input id="dashboard-groups" name="groups" type="number" min="1" max="10" required value={forms.groups} onChange={event => setForms({ ...forms, groups: event.currentTarget.value })} /><button type="submit" className="primary" disabled={locked}>수업 열기</button><p className="small">한 모둠의 네 명이 두 쌍으로 나뉩니다. 대사는 같은 쌍의 상대와 교사에게, 감상은 교사에게 보입니다. 제출한 글은 30일 보관합니다.</p></form>{forms.episode === 'happy-prince-v1' ? princeGuide : null}</>;
+  const workGuide = (episode: typeof forms.episode) => {
+    const title = works.find(w => w.id === episode)?.title ?? '작품';
+    return <details className="teacher-prince-guide">
+      <summary>{episode === 'happy-prince-v1' ? '행복한 왕자 수업 안내' : `${title} 줄거리와 수업 안내`}</summary>
+      <p>{episode === 'happy-prince-v1'
+        ? '1차시 전체 줄거리와 첫 부탁 대목을 확인한 뒤, 두 쌍의 역할 분담 체험과 원작 비교로 이어 갑니다.'
+        : '전체 줄거리와 체험 전 원작 대목을 확인한 뒤, 두 쌍의 역할 분담 체험과 원작 비교로 이어 갑니다.'}</p>
+      <TeacherPrinceSynopsis episode={episode} />
+    </details>;
+  };
+  const creationForm = <><form id="create" className="form-grid" onSubmit={event => { event.preventDefault(); void store.create(forms.episode, Number(forms.groups)); }}><label htmlFor="dashboard-episode">함께 읽을 작품</label><select id="dashboard-episode" name="episode" value={forms.episode} onChange={event => setForms({ ...forms, episode: workId(event.currentTarget.value) })}>{works.map(w => <option key={w.id} value={w.id}>{w.title}</option>)}</select><label htmlFor="dashboard-groups">모둠 수 (한 모둠에 4명)</label><input id="dashboard-groups" name="groups" type="number" min="1" max="10" required value={forms.groups} onChange={event => setForms({ ...forms, groups: event.currentTarget.value })} /><button type="submit" className="primary" disabled={locked}>수업 열기</button><p className="small">한 모둠의 네 명이 두 쌍으로 나뉩니다. 대사는 같은 쌍의 상대와 교사에게, 감상은 교사에게 보입니다. 제출한 글은 30일 보관합니다.</p></form>{workGuide(forms.episode)}</>;
   let body;
   if (view === 'home') body = <div className="teacher-task-menu"><Task view="before" description="수업 열기·참가 준비" store={store} /><Task view="during" description="모둠 진행·연결 복구" store={store} /><Task view="after" description="제출 글·기록 관리" store={store} /></div>;
   else if (view === 'before') body = credentials
@@ -197,9 +211,9 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
   else if (view === 'recover') body = <form id="recover-teacher" className="form-grid" onSubmit={event => { event.preventDefault(); void store.recover(forms.code, forms.key); }}><label htmlFor="dashboard-class-code">수업 코드</label><input id="dashboard-class-code" name="class-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={forms.code} onChange={event => setForms({ ...forms, code: event.currentTarget.value })} /><label htmlFor="dashboard-teacher-key">교사 복구 열쇠</label><input id="dashboard-teacher-key" name="teacher-key" autoComplete="off" required value={forms.key} onChange={event => setForms({ ...forms, key: event.currentTarget.value })} /><button type="submit" disabled={locked}>이어받기</button></form>;
   else if (!credentials) body = <Unavailable store={store} />;
   else if (!s) body = <><p>수업에 연결하고 있습니다.</p><button type="button" data-do="teacher-refresh" onClick={() => { void store.refresh(); }}>다시 연결</button></>;
-  else if (view === 'prepare') body = <><div className="teacher-preparation-grid"><div><p>{s.groups.filter(g => g.canStart).length}/{s.groups.length}모둠 시작 준비됨</p>{!s.closed ? <Controls store={store} locked={locked} command={{ type: 'start' }} disabled={!s.groups.some(g => g.canStart)}>준비된 모둠 시작</Controls> : <p>마친 수업입니다.</p>}</div><div className="teacher-invite"><span>학생 수업 코드</span><strong className="code">{s.code}</strong><a href={s.groups.length === 1 ? `${studentBase}ensemble.html?class=${s.code}` : `${studentBase}index.html#class:${s.code}`} target="_blank" rel="noopener">학생 참가 화면 열기</a></div>{state.test && !s.closed ? <div className="teacher-test-groups">{s.groups.map(g => <GroupTest key={g.number} state={state} store={store} locked={locked} group={g} studentBase={studentBase} />)}</div> : null}</div>{s.episode === 'happy-prince-v1' ? princeGuide : null}</>;
+  else if (view === 'prepare') body = <><div className="teacher-preparation-grid"><div><p>{s.groups.filter(g => g.canStart).length}/{s.groups.length}모둠 시작 준비됨</p>{!s.closed ? <Controls store={store} locked={locked} command={{ type: 'start' }} disabled={!s.groups.some(g => g.canStart)}>준비된 모둠 시작</Controls> : <p>마친 수업입니다.</p>}</div><div className="teacher-invite"><span>학생 수업 코드</span><strong className="code">{s.code}</strong><a href={s.groups.length === 1 ? `${studentBase}ensemble.html?class=${s.code}` : `${studentBase}index.html#class:${s.code}`} target="_blank" rel="noopener">학생 참가 화면 열기</a></div>{state.test && !s.closed ? <div className="teacher-test-groups">{s.groups.map(g => <GroupTest key={g.number} state={state} store={store} locked={locked} group={g} studentBase={studentBase} />)}</div> : null}</div>{workGuide(s.episode)}</>;
   else if (view === 'key') body = <section id="teacher-recovery-key">{credentials.key ? <><p><strong>{credentials.key}</strong></p><p className="small">다른 기기에서 수업을 이어받을 때 필요합니다. 교사만 보관해 주세요.</p></> : <p>복구 열쇠 없이 연 수업입니다. 현재 교사 탭을 유지해 주세요.</p>}</section>;
-  else if (view === 'monitor') body = <><Monitor state={state} store={store} locked={locked} studentBase={studentBase} />{s.episode === 'happy-prince-v1' ? princeGuide : null}</>;
+  else if (view === 'monitor') body = <><Monitor state={state} store={store} locked={locked} studentBase={studentBase} />{workGuide(s.episode)}</>;
   else if (view === 'group') {
     const group = s.groups.find(item => item.number === state.group);
     body = group ? <Monitor state={state} store={store} locked={locked} group={group} studentBase={studentBase} /> : <p>모둠을 찾지 못했습니다.</p>;

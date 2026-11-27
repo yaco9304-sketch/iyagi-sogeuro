@@ -110,16 +110,17 @@ test('Happy Prince v5 ending original dialog opens scoped to linked scene first 
 
     const end = store.getSnapshot().screen;
     assert.equal(end.kind, 'ending');
-    const scene0Pages = ensembleSourcePages(prince, 'ensemble-v5', 0);
-    assert.equal(scene0Pages.length, 4);
+    assert.equal(ensembleSourcePages(prince, 'ensemble-v5', 0).length, 4);
+    const scene0Pages = ensembleSourcePages(prince, end.scene.view.edition, 0);
+    assert.equal(scene0Pages.length, 5);
 
     store.open('reading');
     let dialog = store.getSnapshot().dialog;
     assert.equal(dialog.kind, 'reading');
     assert.equal(dialog.scope, 'scene');
     assert.equal(dialog.index, 0);
-    assert.equal(dialog.count, 4);
-    assert.equal(dialog.totalCount, 15);
+    assert.equal(dialog.count, 5);
+    assert.equal(dialog.totalCount, 17);
     assert.equal(dialog.pageIndex, scene0Pages[0].index);
 
     // Stepping backward at start of scoped range does not jump to summary page 3
@@ -128,15 +129,16 @@ test('Happy Prince v5 ending original dialog opens scoped to linked scene first 
     assert.equal(dialog.index, 0);
     assert.equal(dialog.pageIndex, scene0Pages[0].index);
 
-    // Stepping forward moves through all 4 scene pages and stops at 4/4
+    // Stepping forward moves through all 5 scene pages and stops at 5/5
     store.page(1);
     assert.equal(store.getSnapshot().dialog.index, 1);
     assert.equal(store.getSnapshot().dialog.pageIndex, scene0Pages[1].index);
     store.page(1);
     store.page(1);
     store.page(1);
-    assert.equal(store.getSnapshot().dialog.index, 3);
-    assert.equal(store.getSnapshot().dialog.pageIndex, scene0Pages[3].index);
+    store.page(1);
+    assert.equal(store.getSnapshot().dialog.index, 4);
+    assert.equal(store.getSnapshot().dialog.pageIndex, scene0Pages[4].index);
 
     // Picking quote in scoped mode stores real pageIndex and updates question to match speaker + branch
     store.pickSource(0, { page: scene0Pages[2].index, block: 1 }, '#dialog-pick-6-1');
@@ -146,15 +148,15 @@ test('Happy Prince v5 ending original dialog opens scoped to linked scene first 
     assert.match(afterWrite.question, /발치에 앉아 잠시 쉬었어요/);
     assert.match(afterWrite.question, /짚은 제비의 답/);
 
-    // Optional full browse opens all 15 pages and can return to scene-only mode
+    // Optional full browse opens all 17 pages and can return to scene-only mode
     store.open('reading');
     assert.equal(store.getSnapshot().dialog.scope, 'scene');
     store.setReadingScope('all');
     assert.equal(store.getSnapshot().dialog.scope, 'all');
-    assert.equal(store.getSnapshot().dialog.count, 15);
+    assert.equal(store.getSnapshot().dialog.count, 17);
     store.setReadingScope('scene');
     assert.equal(store.getSnapshot().dialog.scope, 'scene');
-    assert.equal(store.getSnapshot().dialog.count, 4);
+    assert.equal(store.getSnapshot().dialog.count, 5);
   } finally {
     if (priorStorage) Object.defineProperty(globalThis, 'localStorage', priorStorage);
     else delete globalThis.localStorage;

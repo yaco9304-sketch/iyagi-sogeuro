@@ -22,7 +22,8 @@ test('v1–v4 replay, views, partner responses and learning links match the reco
 
 test('published v4 manuscripts keep their digests; v5 carries works without meters unchanged', () => {
   for (const [episode, digest] of Object.entries(fixture('ensemble-v4-digests.json'))) assert.equal(ensembleDigest(episode, 'ensemble-v4'), digest, episode);
-  assert.equal(ensembleVersion, edition);
+  assert(edition in ensembleEditions);
+  assert.notEqual(ensembleVersion, 'ensemble-v4');
   for (const episode of Object.keys(ensembleEditions['ensemble-v4'])) {
     if (ensembleWork(episode, edition).meters) continue;
     assert.deepEqual(ensembleWork(episode, edition), ensembleWork(episode, 'ensemble-v4'), episode);
@@ -43,7 +44,7 @@ test('numeric conditions and effects; literal values keep plain equality', () =>
   assert(!matches({}, { n: { lte: 0 } }));
   assert(matches({ flag: false }, { flag: false }));
   assert(!matches({}, { flag: false }));
-  const world = createEnsembleWorld(prince, ['me', 'partner']);
+  const world = createEnsembleWorld(prince, ['me', 'partner'], edition);
   assert.deepEqual([world.edition, world.facts.treasure, world.facts.nights], [edition, 4, 0]);
   const delivered = play(['request', 'accept', 'deliver']);
   assert.deepEqual([delivered.facts.treasure, delivered.facts.nights, delivered.facts.rubyDelivered], [3, 1, true]);

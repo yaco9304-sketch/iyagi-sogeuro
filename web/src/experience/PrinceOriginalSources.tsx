@@ -4,12 +4,12 @@ import { Perspective } from '../books/Perspective.js';
 import { Synopsis } from '../books/Synopsis.js';
 import { books } from '../contracts/books.js';
 import type { Role } from '../contracts/books.js';
-
-const book = books.find(work => work.id === 'happy-prince-v1');
+import type { WorkId } from '../contracts/common.js';
 
 type OtherReading = { kind: 'synopsis' } | { kind: 'perspective'; role: Role; index: number };
 
-export function PrinceOriginalSources({ children }: { children: ReactNode }) {
+export function PrinceOriginalSources({ episode = 'happy-prince-v1', children }: { episode?: WorkId; children: ReactNode }) {
+  const book = books.find(work => work.id === episode);
   const [reading, setReading] = useState<OtherReading | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const returnTo = useRef({ id: '', scroll: 0 });
@@ -33,6 +33,7 @@ export function PrinceOriginalSources({ children }: { children: ReactNode }) {
 
   if (!book) return children;
   const back = { close: () => setReading(null), headingId: 'reading-title', backLabel: '읽던 대목으로 돌아가기' };
+  const perspectiveRoles = book.roles.filter(role => role.reading && role.passages.length);
   return <div ref={panel}>
     {reading?.kind === 'synopsis' ? <Synopsis book={book} {...back} />
       : reading?.kind === 'perspective' ? <Perspective book={book} reading={reading} {...back} turn={index => {
@@ -41,11 +42,11 @@ export function PrinceOriginalSources({ children }: { children: ReactNode }) {
       }} />
       : <>{children}
         <details className="prince-original-more" open={Boolean(returnTo.current.id) || undefined}>
-          <summary>줄거리와 다른 인물의 대목</summary>
+          <summary>{perspectiveRoles.length ? '줄거리와 다른 인물의 대목' : '전체 줄거리 살펴보기'}</summary>
           <div className="footer-actions">
             <button type="button" id="prince-original-synopsis" data-action="read-synopsis"
               onClick={event => show(event.currentTarget.id, { kind: 'synopsis' })}>줄거리 읽기</button>
-            {book.roles.filter(role => role.reading && role.passages.length).map(role =>
+            {perspectiveRoles.map(role =>
               <button key={role.id} type="button" id={`prince-original-${role.id}`}
                 data-action="perspective-reading" data-role={role.id} data-episode={book.id}
                 onClick={event => show(event.currentTarget.id, { kind: 'perspective', role, index: positions.current.get(role.id) ?? 0 })}>{role.name} 읽기</button>)}

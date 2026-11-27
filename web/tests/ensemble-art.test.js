@@ -51,7 +51,7 @@ test('reachable nodes use existing art, the reading bridge, or declared portrait
    const key=stateKey(w);
    for(const member of w.members){const v=ensembleWorldView(w,member),art=ensembleArt(v);
     if(id==='honggildong-v3'&&v.scene===3){assert.equal(art,null);continue;}
-    if(supportsEnsembleEvidence(v.edition)&&id==='happy-prince-v1'&&v.seat===1&&['writer-look','gold-observe'].includes(v.node)){assert.equal(art,null);continue;}
+    if(supportsEnsembleEvidence(v.edition)&&id==='happy-prince-v1'&&v.seat===1&&['writer-look','match-look','gold-observe'].includes(v.node)){assert.equal(art,null);continue;}
     assert(art,`${id}/${w.node}: missing artwork`);assert(art.alt.trim());assert(art.width>0&&art.height>0);
     assert(existsSync(new URL('../dist/'+art.src,import.meta.url)),art.src);if(art.small)assert(existsSync(new URL('../dist/'+art.small,import.meta.url)));
     used.add(art.src);

@@ -115,10 +115,10 @@ async function writeReflection(page, index, isSolo = false, prince = false) {
 
 try {
   const prince = 'happy-prince-v1';
-  const classroomScenarios = Object.keys(ensembleWorks).map(id => ({ id, discussion: id === prince ? 'unasked' : null }));
-  for (const discussion of ['delivered', 'writer', 'last-sapphire', 'gold']) classroomScenarios.push({ id: prince, discussion });
+  const classroomScenarios = Object.keys(ensembleWorks).map(id => ({ id, discussion: id === prince ? 'unasked' : 'work-default' }));
+  for (const discussion of ['delivered', 'writer', 'last-sapphire', 'gold', 'split-nights']) classroomScenarios.push({ id: prince, discussion });
   for (const { id, discussion } of classroomScenarios) {
-    const captureName = discussion && discussion !== 'unasked' ? `${id}-${discussion}` : id;
+    const captureName = discussion && !['unasked', 'work-default'].includes(discussion) ? `${id}-${discussion}` : id;
     const teacher = await pageFor({ width: 1366, height: 768 });
     await teacher.goto(`${base}/teacher.html`);
     await openTeacherTask(teacher, 'create');
@@ -181,6 +181,10 @@ try {
           if (pair === 1 && current.node === 'last-answer') action = 'decline';
         }
         if (discussion === 'last-sapphire' && pair === 1 && current.node === 'gold-answer') action = 'rest';
+        if (discussion === 'split-nights') {
+          if (pair === 0 && current.node === 'city') action = 'stay';
+          if (pair === 1 && current.node === 'ruby-next-plan') action = 'leave';
+        }
         if (discussion === 'gold' && pair === 1) {
           if (current.node === 'gold-observe') action = 'return';
           if (current.node === 'gold-return') action = 'brief';
@@ -271,6 +275,12 @@ try {
           assert.match(reading, /이상해요\. 이렇게 추운데도 몸이 아주 따뜻하게 느껴져요\./);
           assert.match(await results.textContent(), /제비는 작가에게 보석을 전한 뒤/);
           assert.match(await results.textContent(), /루비를 받은 사람은 없다/);
+        } else if (discussion === 'split-nights') {
+          assert.match(witness, /앞을 볼 수 없는 왕자 곁에/);
+          assert.match(witness, /아직 이집트로 갈 수 있는 제비/);
+          assert.match(reading, /너는 이집트로 떠나야 해\./);
+        } else if (discussion === 'work-default') {
+          assert(witness.length > 10 && reading.length > 10);
         } else {
           assert.match(witness, /처음 루비가 나왔을 때.*내가 맡은 인물은 무엇을 보거나 들었나요/);
           assert.equal(witness.includes('우리 쌍에서 제비는 지붕 너머로 날아갔어요.'), index < 2);
