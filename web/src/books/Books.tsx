@@ -66,17 +66,35 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
   if (isScene) return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1></header>
     <div className="role-briefing-portrait" aria-hidden="true"><span className="portrait-stamp" data-portrait={role.id}>{role.name[0]}</span><span>{role.name}</span></div><div className="role-briefing-layout"><section className="role-detail" aria-label="인물의 처지"><Facts facts={briefing?.frame} role={role} preview={null} lines={briefing?.lines ?? []} />{others}</section></div>
     <nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav><div className="chapter-actions" data-ui-layer="start"><StoryButton action="choose-role" variant="secondary" onClick={() => store.entry('roles')}>← 인물 다시 고르기</StoryButton>{start}</div><p role="status">{state.error}</p></>;
-  return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1></header>
+  return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1>{!parent && streamlinedPicker ? <p className="role-picker-subtitle">고른 인물의 눈으로 이야기를 마주하고, 중요한 순간마다 직접 선택을 내립니다.</p> : null}</header>
     {!parent && !streamlinedPicker && work.intro.hook.length ? <p className="role-card-hook">{work.intro.hook.join(' ')}</p> : null}
-    <fieldset className="role-picker"><legend className="sr-only">내 인물</legend><div className="role-options role-selection-options role-card-options">{available.map(item => <label key={item.id} className="role-option"><input type="radio" name="role" value={item.id} checked={item.id === role.id} onChange={() => store.chooseRole(item.id)} /><span className="portrait-stamp" data-portrait={item.id} aria-hidden="true">{item.name[0]}</span><span className="choice-title">{item.name}</span></label>)}</div></fieldset>
-    <section className="role-detail role-card-detail" aria-label={`${displayRole.name}의 처지`}>
-      {streamlinedPicker
-        ? <p className="prince-role-stakes">{roleStakes[role.id] ?? role.situation}</p>
-        : <><h2 className="role-card-name">지금, 나 · {displayRole.name}</h2>
-          <Facts facts={briefing?.frame} role={role} preview={preview} lines={briefing?.lines ?? []} />
-          <div className="role-card-links"><nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav>{others}</div></>}
-    </section>
-    <div className="chapter-actions" data-ui-layer="start">{parent ? <StoryButton action="cancel-retry" variant="secondary" onClick={store.cancelRetry}>취소</StoryButton> : <><FullStoryButton key={work.id} work={work.id} title={work.title} />{recapLink}</>}{start}</div>
+    <fieldset className="role-picker"><legend className="sr-only">내 인물</legend><div className="role-options role-selection-options role-card-options" data-count={available.length}>{available.map(item => {
+      const itemFrame = (item.connectedBriefing ?? item.briefing)?.frame;
+      return <label key={item.id} className="role-option">
+        <input type="radio" name="role" value={item.id} checked={item.id === role.id} onChange={() => store.chooseRole(item.id)} />
+        <span className="role-card-top">
+          <span className="role-card-portrait"><span className="portrait-stamp" data-portrait={item.id} aria-hidden="true">{item.name[0]}</span></span>
+          <span className="role-card-identity">
+            <span className="role-card-head"><span className="choice-title">{item.name}</span><span className="role-selected-chip" aria-hidden="true">선택됨</span></span>
+            <span className="role-card-stake">{roleStakes[item.id] ?? item.situation}</span>
+          </span>
+        </span>
+        {streamlinedPicker && itemFrame && available.length <= 2 ? <span className="role-card-facts">
+          <span className="role-fact"><span className="role-fact-label">내가 아는 일</span><span className="role-fact-val">{itemFrame.known}</span></span>
+          <span className="role-fact"><span className="role-fact-label">걸리는 것</span><span className="role-fact-val">{itemFrame.constraint}</span></span>
+        </span> : null}
+      </label>;
+    })}</div></fieldset>
+    <div className="role-footer-bar">
+      <section className="role-detail role-card-detail" aria-label={`${displayRole.name}의 처지`}>
+        {streamlinedPicker
+          ? <><strong className="role-footer-heading">{displayRole.name}의 시점으로 시작합니다</strong><p className="prince-role-stakes">{roleStakes[role.id] ?? role.situation}</p></>
+          : <><h2 className="role-card-name">지금, 나 · {displayRole.name}</h2>
+            <Facts facts={briefing?.frame} role={role} preview={preview} lines={briefing?.lines ?? []} />
+            <div className="role-card-links"><nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav>{others}</div></>}
+      </section>
+      <div className="chapter-actions" data-ui-layer="start">{parent ? <StoryButton action="cancel-retry" variant="secondary" onClick={store.cancelRetry}>취소</StoryButton> : <><FullStoryButton key={work.id} work={work.id} title={work.title} />{recapLink}</>}{start}</div>
+    </div>
     {!parent && !streamlinedPicker && role.connected ? <details className="short-experience"><summary>한 장면만 체험하려면</summary><StoryButton action="show-scene-situation" onClick={() => store.entry('scene-briefing')}>한 장면의 상황 보기</StoryButton></details> : null}<p role="status">{state.error}</p></>;
 }
 function Synopsis({ book, close }: { book: Book; close(): void }) {

@@ -55,3 +55,202 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
 .prince-original-more { margin-block: .5rem; }
 .prince-original-more > summary { min-block-size: 44px; align-content: center; cursor: pointer; }
 .prince-original-more > summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+
+/* === 2026-11-29 Two-Page Book Spread for Pre-Experience Original Reading === */
+.first-reading-stage.first-reading-spread {
+  max-inline-size: 1240px;
+  min-block-size: min(640px, calc(100dvh - 120px));
+  margin: 12px auto 24px;
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(139, 58, 43, 0.22);
+  background: var(--paper, #f8f5ee);
+  box-shadow: 0 20px 48px rgba(24, 21, 16, 0.12), 0 2px 8px rgba(24, 21, 16, 0.05);
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  position: relative;
+  overflow: hidden;
+}
+.first-reading-stage.first-reading-spread::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 42%;
+  width: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(30, 24, 16, 0) 0%, rgba(30, 24, 16, 0.06) 50%, rgba(30, 24, 16, 0) 100%);
+  pointer-events: none;
+}
+.first-reading-left {
+  padding: 28px 30px;
+  border-inline-end: 1px solid rgba(30, 36, 33, 0.12);
+  background: rgba(236, 229, 214, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-inline-size: 0;
+}
+.first-reading-header .palace-kicker {
+  margin: 0 0 6px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent, #8b3a2b);
+}
+.first-reading-header h1 {
+  margin: 0;
+  font-size: calc(clamp(1.45rem, 1rem + 1.2vw, 1.95rem) * var(--read-scale, 1));
+  line-height: 1.35;
+}
+.first-reading-situation-card {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(30, 36, 33, 0.12);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.first-reading-situation-title {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent, #8b3a2b);
+}
+.first-reading-situation-card .role-briefing-facts {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.first-reading-situation-card .role-briefing-facts > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+  font-family: system-ui, sans-serif;
+  font-size: calc(13.5px * var(--read-scale, 1));
+  line-height: 1.5;
+}
+.first-reading-situation-card .role-briefing-facts dt {
+  font-weight: 700;
+  color: #5c564c;
+}
+.first-reading-situation-card .role-briefing-facts dd {
+  margin: 0;
+  color: var(--ink, #1e2421);
+  word-break: keep-all;
+}
+.first-reading-boundary-note {
+  margin: 4px 0 0;
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+  color: #6b6459;
+  line-height: 1.45;
+}
+.first-reading-right {
+  padding: 32px 38px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-inline-size: 0;
+}
+.first-reading-book-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.first-reading-passage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(30, 36, 33, 0.12);
+}
+.first-reading-passage-head h2 {
+  margin: 0;
+  font-size: calc(1.35rem * var(--read-scale, 1));
+  line-height: 1.35;
+}
+.first-reading-passage-head .palace-kicker {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b6459;
+  background: rgba(236, 229, 214, 0.7);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.first-reading-spread .first-reading-passage blockquote {
+  margin: 12px 0;
+  padding: 4px 0 4px 20px;
+  border-inline-start: 3px solid var(--accent, #8b3a2b);
+  font-size: calc(1.18rem * var(--read-scale, 1));
+  line-height: 1.88;
+  word-break: keep-all;
+}
+.first-reading-spread .first-reading-passage .palace-speaker {
+  color: var(--accent, #8b3a2b);
+  font-family: system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.first-reading-source {
+  margin-top: 8px;
+}
+.first-reading-spread .first-reading-question {
+  margin: 4px 0 0;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(236, 229, 214, 0.55);
+  font-family: system-ui, sans-serif;
+  font-size: calc(14px * var(--read-scale, 1));
+  font-weight: 400;
+  line-height: 1.55;
+  color: #3f3b34;
+}
+.first-reading-spread .first-reading-question strong {
+  color: var(--ink, #1e2421);
+}
+.first-reading-spread .first-reading-actions {
+  position: static;
+  margin-top: auto;
+  padding-top: 16px;
+  border-block-start: 1px solid rgba(30, 36, 33, 0.12);
+  background: transparent;
+}
+.first-reading-spread .first-reading-actions .story-button {
+  padding: 12px 26px;
+  border-radius: 10px;
+}
+@media (max-width: 900px) {
+  .first-reading-stage.first-reading-spread {
+    grid-template-columns: 1fr;
+    min-block-size: 0;
+  }
+  .first-reading-stage.first-reading-spread::after {
+    display: none;
+  }
+  .first-reading-left {
+    border-inline-end: 0;
+    border-block-end: 1px solid rgba(30, 36, 33, 0.12);
+    padding: 20px;
+  }
+  .first-reading-right {
+    padding: 22px 20px;
+  }
+}
+html[data-contrast="contrast"] .first-reading-stage.first-reading-spread,
+html[data-contrast="contrast"] .first-reading-left,
+html[data-contrast="contrast"] .first-reading-situation-card,
+html[data-contrast="contrast"] .first-reading-spread .first-reading-question {
+  background: #fff;
+  color: #000;
+  border-color: #000;
+  box-shadow: none;
+}
