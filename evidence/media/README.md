@@ -415,3 +415,29 @@ ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다�
 2026-11-23 나눔명조 Regular·Bold와 가변 함렛의 기존 글꼴을 WOFF2로 포장했다. 원본과 OFL 고지문을 함께 보존하고, 글자 범위와 가변 축을 유지했다. [변환 도구·표 대조·원본 및 편집본 해시](korean-reading-woff2-20261123.json)
 
 2026-11-23 랜딩의 [세로 삽화](landing-portrait-webp-20261123.json)와 [가로 포스터](landing-landscape-webp-20261123.json), [행복한 왕자 삽화 여섯 장](prince-still-webp-20261123.json)의 원해상도 WebP를 연결했다. [토끼전 복습 영상](tokki-recap-compression-20261123.json)과 [왕자 반응 영상](reaction-compression-20261123.json)의 압축 기록에 원본·편집본 해시, 용량, 화질 비교를 남겼다.
+
+### 2026-11-26 랜딩 BGM 재검토 후보
+공유마당 국악 편곡 4곡(한국저작권위원회, CC BY)과 Scott Buckley 4곡(CC BY 4.0)을 공식 페이지에서 원본 그대로 내려받았다. 편집하지 않았고 제품에도 적용하지 않았다. [출처·권리·해시](../../output/development/bgm-landing-review-2026-11-26/manifest.json), [화면 확인·음량 측정·한계](../../output/development/bgm-landing-review-2026-11-26/README.md). 직접 듣지 않았다. screens/ PNG는 기존 앱 화면을 로컬 Chrome으로 찍은 캡처다.
+
+2026-11-29 랜딩 가로 영상 반복 편집은 [프레임 연결·인코딩 설정·벤치마크·해시](landing-loop-20261129.json)에 기록했다. 가로 영상과 세로 움직임을 로컬 시안으로 연결했다.
+
+2026-11-29 랜딩 v3는 기존 영상에서 물결과 안개 영역을 합성했다. [마스크 좌표, 인코딩과 파일 해시](landing-motion-stabilized-20261129.json)
+
+2026-11-29 Kling 랜딩 가로 영상 후보: Kling AI MCP `image_to_video`의 `kling-video-v4_0`으로 원본 랜딩 그림을 시작과 끝 프레임에 넣어 10초 1편을 생성했다(생성 ID `Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka`). 1080p는 크레딧 부족으로 거절됐고 720p로 생성했다(100크레딧 사용, 결제 없음). 반환본에 소리 있는 오디오 트랙이 있다. [모델·설정·프롬프트·해시](../../output/development/landing-kling-2026-11-29/generation.json), [꽃잎과 반복 경계 확인 범위](../../output/development/landing-kling-2026-11-29/review.md). 워터마크 없는 판과 있는 판을 원본 그대로 보존했다. 미채택 후보이며 앱과 랜딩에 연결하지 않았다.
+
+2026-11-29 Kling 랜딩 후보를 비교하기 위해 영상 스트림을 그대로 복사하고 오디오만 제외한 사본을 만들었다. 두 영상 스트림의 SHA-256이 같다. [변환 명령과 파일별 해시](../../output/development/landing-kling-2026-11-29/silent-preview.json)
+
+2026-11-29 Kling 랜딩 후보에서 배 위 인물의 모자와 상체에 작은 움직임을 추가했다. 기존 무음 영상의 로컬 파생본이다. [편집 범위와 해시](../../output/development/landing-kling-2026-11-29/boat-motion.json)
+
+2026-11-29 기존 Kling 무음 후보를 가로 랜딩에 로컬 적용했다. 배 위 인물 움직임을 추가하기 전 파일을 사용했다. [배포용 인코딩·첫 프레임 포스터와 파일 해시](../../output/development/landing-kling-2026-11-29/landing-integration.json)
+
+
+### 2026-11-29 랜딩·책장 BGM 교체 적용
+
+사용자 청음 및 확정 지시("Amberlight — Scott Buckley 이걸 랜딩으로 가고 나머지는 네 추천대로")에 따라 랜딩 전용 BGM을 `web/dist/assets/music/amberlight.mp3`(Scott Buckley, CC BY 4.0, 원본 무편집 복사, SHA256 `3cce8ecd622a870c833b3688658b10f8ebab4f621e7953b57f6d69e6e4bcf023`)로, 책장·공통 BGM을 `web/dist/assets/music/bookshelf-flower-song.mp3`(74. Blumenlied (Flower Song)_ 꽃노래_국악, 한국저작권위원회, CC BY 4.0, `-12.1dB` 고정 게인·`-24.5 LUFS` 측정·시작 0.75초/끝 1.5초 페이드·MP3 128kbps 재인코딩, SHA256 `37fbe42f5d1a867f7771dfda706c0f74c5f241298b4da180201a062920ba1e50`)로 교체했다. 기존 원본(`output/development/bgm-landing-review-2026-11-26/candidates/`), 이전 배포 음원(`helios.mp3`, `solstice.mp3`, `growing-up.mp3`), 다섯 작품별 BGM 및 효과음 5종은 보존했다. 출처·라이선스·변경 내역은 `web/dist/music-registry.js` 및 저작권·출처 화면에 반영했다.
+
+### 2026-11-29 전체 이야기 삽화
+
+OpenAI 내장 이미지 생성에 앱에서 사용 중인 수채화와 먹선 그림을 입력해 새 삽화 6컷을 만들었다. 생성 원본 PNG는 `output/assets/full-story-illustrations-2026-11-29/`에 보존했다. 앱은 크롭 없이 1080×720으로 인코딩한 WebP를 쓴다. [프롬프트·참조·해시·약관 확인 범위](full-story-illustrations-20261129.json) [작품별 배치와 브라우저 확인](../../docs/development/다섯-작품-전체-이야기-2026-11-29.md)
+
+Claude Opus 5.5 검수의 율도국 입성과 행복한 왕자 결말 지적을 반영해 두 컷을 보정했다. 첫 생성본과 앱용 WebP를 보관하고 새 WebP 두 장을 별도 `v2` 경로에 연결했다. [v2 프롬프트·원본·해시](full-story-illustrations-20261129.json) [검수 원문](../../output/development/full-story-illustrations-2026-11-29/review/claude/report.md)

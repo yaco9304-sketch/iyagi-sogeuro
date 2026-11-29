@@ -221,6 +221,9 @@ try {
       }
       await students[0].setViewportSize({ width: 1024, height: 768 });
     }
+    const ending = students[0].locator('.ending-card[data-ending]');
+    assert(await ending.isVisible());
+    assert.equal(await ending.locator('p').count(), 2);
     await openOriginal(students[0], discussion === 'unasked');
     assert.equal(await students[0].locator('.learning-comparisons').count(), 0);
     if (discussion) {
@@ -342,6 +345,9 @@ try {
         await sendAction(page);
       }
     }
+    const ending = page.locator('.ending-card[data-ending]');
+    assert(await ending.isVisible());
+    assert.equal(await ending.locator('p').count(), 2);
     await openOriginal(page);
     if (id === prince) assert.doesNotMatch(await page.locator('.ending-overview').textContent(), /이 쌍/);
     await writeReflection(page, seat, true, id === prince);

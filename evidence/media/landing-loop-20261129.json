@@ -1,0 +1,112 @@
+{
+  "recorded_date": "2026-11-29",
+  "source": {
+    "path": "web/dist/assets/landing-bg.mp4",
+    "sha256": "765e7f576550295814bc29a70b9ec8cb40ab3955b9e63f5935b361fd0c4f7d26",
+    "bytes": 2463938,
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1694,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": "smpte170m",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "6.958008"
+    }
+  },
+  "preserved_webm": {
+    "path": "web/dist/assets/landing-bg.webm",
+    "sha256": "3a9e13fadcc73cc1c20faa78ab4f6d66f979b05e5d7381a072f2b5255d2fedac",
+    "bytes": 2413409,
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1694,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": "smpte170m",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "6.959000"
+    }
+  },
+  "original_generation": "evidence/media/overrides.json#web/dist/assets/landing-bg.mp4",
+  "rights": "기존 원본의 권리 이력 승계. 추가 권리 확인 없음.",
+  "tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "changes": "기존 167프레임 뒤에 마지막과 첫 프레임을 25%, 50%, 75%, 100% 비율로 겹친 4프레임 추가. 기존 시작 프레임과 구성 유지. 추가 자르기·리사이즈 없음.",
+  "filtergraph": "[0:v]split=3[body][tail][head];[body]setpts=PTS-STARTPTS[main];[tail]trim=start_frame=166:end_frame=167,setpts=PTS-STARTPTS,tpad=stop=3:stop_mode=clone[a];[head]trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop=3:stop_mode=clone[b];[a][b]blend=all_expr='A+(B-A)*N/4':shortest=1[bridge];[main][bridge]concat=n=2:v=1:a=0[out]",
+  "encoder": {
+    "intermediate": "-r 24 -an -c:v ffv1",
+    "mp4": "-an -c:v libx264 -preset slow -qp 27 -force_key_frames 7.083333 -pix_fmt yuv420p -movflags +faststart",
+    "webm": "-an -c:v libvpx-vp9 -b:v 0 -crf 36 -qmin 36 -qmax 36 -deadline good -cpu-used 4 -row-mt 1 -force_key_frames 6.916667,6.958333,7,7.041667,7.083333 -pix_fmt yuv420p"
+  },
+  "comparison": {
+    "basis": "423×270 그레이스케일로 디코딩한 프레임별 평균 절대 픽셀 차이. 인접 프레임의 움직임이 자연스러운지 보는 지표.",
+    "original_loop_edge": {
+      "mp4": 2.507,
+      "webm": 2.177
+    },
+    "edited_loop_edge": {
+      "mp4": 0.0,
+      "webm": 0.0
+    },
+    "edited_peak_in_blend_and_wrap": {
+      "mp4": 1.48,
+      "webm": 1.999
+    },
+    "overlap_candidate": "기존 시작 프레임과 구도가 달라져 포스터 전환 때 배와 인물 주변 겹침이 눈에 띄어 미채택."
+  },
+  "derived": [
+    {
+      "path": "web/dist/assets/landing-bg-loop-v2.mp4",
+      "sha256": "664925535636135ac424b3bc64133ac7f611b7517e2c77f6e876a34ac7b25615",
+      "bytes": 3439749,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1694,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "smpte170m",
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "7.125000"
+      }
+    },
+    {
+      "path": "web/dist/assets/landing-bg-loop-v2.webm",
+      "sha256": "667eacda17a3c1733ac999b28fd2d49067ca7bf8910abc625dd44284e272951b",
+      "bytes": 2646676,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vp9",
+          "width": 1694,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "smpte170m",
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "7.125000"
+      }
+    }
+  ],
+  "active_use": "web/dist/index.html의 가로 배경 영상 시안. 기존 CSS·앱의 재생 조건과 사용자 움직임 설정 사용."
+}

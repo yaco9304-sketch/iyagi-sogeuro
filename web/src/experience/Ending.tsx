@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { canReflectIndividually, hasDeepEnsemble, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { canReflectIndividually, hasDeepEnsemble, hasExpandedStory, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 import { Button, SceneImage, SourceBlocks } from './Elements.js';
@@ -8,6 +8,7 @@ import { lensKind } from '../contracts/ensemble.ts';
 import type { LensKind } from '../contracts/ensemble.js';
 import { PairMeters, StateBoard } from '../components/StateBoard.js';
 import { PrinceDiscussion, princeDiscussionFor } from './PrinceDiscussion.js';
+import { FullStoryButton } from '../books/FullStory.js';
 
 const lensOptions = Object.entries(choiceLensButtons).filter((entry): entry is [LensKind, string] => lensKind(entry[0]) !== '');
 const sceneMeaningTitles = new Set([
@@ -31,6 +32,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const { scene, learning, pages, question, evidence, sourceScene, firstThought, prompts, bookmarks, lensEvent } = screen, { view, work, solo, art, closed } = scene, { draft, blocked } = state;
   const connected = supportsEnsembleEvidence(view.edition), evidenceForm = view.form === 'evidence-v1', focus = learning?.own ?? learning?.received;
   const princeEnding = canReflectIndividually(view.episode, view.edition), deep = hasDeepEnsemble(view.edition);
+  const expandedStory = hasExpandedStory(view.edition);
   const princeDiscussion = princeDiscussionFor(view, solo);
   const reflection = view.reflection;
   const [changingMark, setChangingMark] = useState(false);
@@ -119,6 +121,11 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   </>;
   const exchange = focus ? <dl className="learning-exchange"><Exchange title={learning?.own ? '내가 한 행동' : '상대가 한 행동'} event={focus} lens={reflection?.lensEvent === focus.id ? reflection.lens : undefined} /><Exchange title="그 뒤 상대의 행동" event={learning?.reply ?? null} /></dl> : null;
   const initialThought = firstThought ? <details id="initial-thought"><summary>체험 전 내 생각</summary><p className="student-text">{firstThought}</p></details> : null;
+  const endingCard = view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}>
+    {!princeEnding && <p className="small">이 쌍의 결말</p>}
+    <h2 id="ending-card-title">{view.ending.title}</h2>
+    {view.ending.text.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+  </section> : null;
   return <>
     {princeEnding ? <>
       <div className="ending-overview ending-overview--prince">
@@ -128,22 +135,22 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
         </div>
         <div className="ending-art"><SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} /></div>
       </div>
-      <details className="learning-bridge"><summary>결말과 체험 기록 보기</summary>
-        {view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}>
-          <h2 id="ending-card-title">{view.ending.title}</h2><p>{view.ending.text}</p>
-        </section> : null}
+      {expandedStory && endingCard}
+      <details className="learning-bridge"><summary>{expandedStory ? '체험 기록 보기' : '결말과 체험 기록 보기'}</summary>
+        {!expandedStory && endingCard}
         {board}{exchange}{initialThought}<Button action="history" store={store}>체험에서 오간 말 보기</Button>
       </details>
     </> : <>
       <div className={connected ? 'ending-overview' : undefined}><div className="ending-art"><SceneImage key={art?.src} art={art} store={store} /></div><div>
         <p className="prose">{view.text}</p>
-        {view.ending ? <section className="ending-card" aria-labelledby="ending-card-title" data-ending={view.ending.id}><p className="small">이 쌍의 결말</p><h2 id="ending-card-title">{view.ending.title}</h2><p>{view.ending.text}</p></section> : null}
+        {endingCard}
       </div></div>
       {board}
       <section className={connected ? 'learning-bridge' : undefined}>{connected ? <><h2>이 장면을 원작과 함께 읽기</h2>{learning?.aftermath ? <p className="prose">{learning.aftermath}</p> : null}{exchange}{lens}<p className="prose">{learning?.question}</p></> : null}{initialThought}
         <div className="footer-actions">{readingActions}<Button action="history" store={store}>우리의 말 돌아보기</Button></div>
       </section>
     </>}
+    <div className="footer-actions"><FullStoryButton work={view.episode} title={work.title} /></div>
     {view.read && !view.comparisons ? <p className="waiting">{princeEnding ? '모두 원작을 읽으면 모둠에서 이야기할 질문이 열려요.' : '다른 쌍도 원작을 읽으면 결과를 함께 비교해요.'}</p> : null}
     {view.comparisons ? (
       connected ? <>

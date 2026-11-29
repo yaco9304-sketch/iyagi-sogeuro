@@ -9,6 +9,7 @@ import { Button } from '../components/Button.js';
 import { ChapterNav } from '../components/ChapterNav.js';
 import { animateBook } from './opening.js';
 import { Recap } from './Recap.js';
+import { FullStoryButton } from './FullStory.js';
 
 const positions = new Map<string, number>();
 const roleStakes: Record<string, string> = {
@@ -75,7 +76,7 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
           <Facts facts={briefing?.frame} role={role} preview={preview} lines={briefing?.lines ?? []} />
           <div className="role-card-links"><nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav>{others}</div></>}
     </section>
-    <div className="chapter-actions" data-ui-layer="start">{parent ? <StoryButton action="cancel-retry" variant="secondary" onClick={store.cancelRetry}>취소</StoryButton> : recapLink}{start}</div>
+    <div className="chapter-actions" data-ui-layer="start">{parent ? <StoryButton action="cancel-retry" variant="secondary" onClick={store.cancelRetry}>취소</StoryButton> : <><FullStoryButton key={work.id} work={work.id} title={work.title} />{recapLink}</>}{start}</div>
     {!parent && !streamlinedPicker && role.connected ? <details className="short-experience"><summary>한 장면만 체험하려면</summary><StoryButton action="show-scene-situation" onClick={() => store.entry('scene-briefing')}>한 장면의 상황 보기</StoryButton></details> : null}<p role="status">{state.error}</p></>;
 }
 function Synopsis({ book, close }: { book: Book; close(): void }) {

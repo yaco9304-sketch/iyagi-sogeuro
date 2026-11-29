@@ -19,15 +19,16 @@ try {
         await page.locator('[data-dialog=settings-dialog]').click(); await page.locator('#text-size').focus(); await page.keyboard.press('End');
         assert.equal(await page.inputValue('#text-size'), '125'); await page.getByRole('button', { name: '이대로 읽기', exact: true }).click();
       }
-      assert(await page.locator('.audience').isVisible());
+      assert(await page.locator('#page-title').isVisible());
+      assert.equal(await page.getByText('초등 6학년', { exact: true }).count(), 0);
       const geometry = await page.evaluate(() => {
-        const a = document.querySelector('.audience').getBoundingClientRect(), modes = document.querySelector('#play-modes').getBoundingClientRect();
-        return { gradeTop: a.top, gradeBottom: a.bottom, modesTop: modes.top, modesBottom: modes.bottom, horizontal: document.documentElement.scrollWidth - innerWidth, height: innerHeight };
+        const title = document.querySelector('#page-title').getBoundingClientRect(), modes = document.querySelector('#play-modes').getBoundingClientRect();
+        return { titleTop: title.top, titleBottom: title.bottom, modesTop: modes.top, modesBottom: modes.bottom, horizontal: document.documentElement.scrollWidth - innerWidth, height: innerHeight };
       });
-      assert(geometry.horizontal <= 1); assert(geometry.gradeTop >= 0); assert(geometry.gradeBottom <= geometry.modesTop, 'grade does not cover start controls');
+      assert(geometry.horizontal <= 1); assert(geometry.titleTop >= 0); assert(geometry.titleBottom <= geometry.modesTop, 'title does not cover start controls');
       assert(geometry.modesBottom <= height, 'start controls stay in the viewport');
       if (scale === 125) await page.screenshot({ path: `${out}/landing-${width}-125.png`, fullPage: true });
-      checks.push({ width, scale, gradeVisible: true, geometry });
+      checks.push({ width, scale, titleVisible: true, geometry });
     }
     // Reach the guide through the teacher manual, then follow its teacher link.
     await page.goto(origin + '/teacher.html');

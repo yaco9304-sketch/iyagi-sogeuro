@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {landingMusic} from '../dist/music-registry.js';
 import {createServer} from '../server.js';
 const out=process.env.IYAGI_QA_OUTPUT||'../output/development/landing-music-autoplay-2026-11-15';
 await mkdir(out,{recursive:true});
@@ -17,7 +18,7 @@ try {
   const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:[`--autoplay-policy=${policy}`]});browsers.push(browser);
   const p=await open(browser);await p.goto(origin);await p.locator('#music-toggle:not([disabled])').waitFor({state:'attached'});
   if(policy==='no-user-gesture-required') {
-   await playing(p);const before=await audio(p);assert.equal(before.volume,.3);assert(before.src.endsWith('helios.mp3'));
+   await playing(p);const before=await audio(p);assert.equal(before.volume,.3);assert(before.src.endsWith(landingMusic.src));
    const transform=()=>p.locator('.art-drift').evaluate(el=>getComputedStyle(el).transform);
    assert.equal(await transform(),'none');await p.mouse.move(60,200);await p.mouse.move(1250,500);await p.waitForTimeout(700);assert.equal(await transform(),'none');
    assert((await audio(p)).time>before.time);checks.push({policy,startupWithoutGesture:true,mouseParallaxRemoved:true,audio:await audio(p)});

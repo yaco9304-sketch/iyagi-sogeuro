@@ -1,0 +1,244 @@
+{
+  "date": "2026-11-29",
+  "source": {
+    "path": "web/dist/assets/landing-bg-loop-v2.mp4",
+    "sha256": "664925535636135ac424b3bc64133ac7f611b7517e2c77f6e876a34ac7b25615",
+    "bytes": 3439749
+  },
+  "previous_processing": "evidence/media/landing-loop-20261129.json",
+  "rights": "기존 Google Flow 생성 영상의 권리 기록을 승계. 모델 버전과 라이선스 추가 확인 없음.",
+  "tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers; 마스크 OpenCV 5.1.0",
+  "work": "기존 첫 프레임으로 기준 화면을 만들고 5개 마스크 안에서 원 영상의 수면과 안개 움직임만 합성. 영상의 비율, 크기, 프레임 수 유지. 오디오 없음.",
+  "mask": {
+    "points_at_half_resolution": [
+      [
+        [
+          0,
+          411
+        ],
+        [
+          116,
+          397
+        ],
+        [
+          147,
+          370
+        ],
+        [
+          215,
+          361
+        ],
+        [
+          262,
+          348
+        ],
+        [
+          252,
+          312
+        ],
+        [
+          346,
+          313
+        ],
+        [
+          341,
+          349
+        ],
+        [
+          321,
+          369
+        ],
+        [
+          275,
+          386
+        ],
+        [
+          225,
+          405
+        ],
+        [
+          183,
+          433
+        ],
+        [
+          128,
+          461
+        ],
+        [
+          111,
+          492
+        ],
+        [
+          0,
+          515
+        ]
+      ],
+      [
+        [
+          112,
+          321
+        ],
+        [
+          121,
+          303
+        ],
+        [
+          158,
+          303
+        ],
+        [
+          178,
+          319
+        ],
+        [
+          163,
+          340
+        ],
+        [
+          125,
+          344
+        ]
+      ],
+      [
+        [
+          232,
+          295
+        ],
+        [
+          274,
+          299
+        ],
+        [
+          315,
+          298
+        ],
+        [
+          351,
+          287
+        ],
+        [
+          374,
+          274
+        ],
+        [
+          379,
+          281
+        ],
+        [
+          373,
+          291
+        ],
+        [
+          351,
+          309
+        ],
+        [
+          267,
+          332
+        ],
+        [
+          235,
+          327
+        ]
+      ],
+      [
+        [
+          460,
+          282
+        ],
+        [
+          489,
+          276
+        ],
+        [
+          518,
+          279
+        ],
+        [
+          560,
+          269
+        ],
+        [
+          575,
+          269
+        ],
+        [
+          574,
+          280
+        ],
+        [
+          530,
+          293
+        ],
+        [
+          492,
+          310
+        ],
+        [
+          459,
+          300
+        ]
+      ],
+      [
+        [
+          573,
+          326
+        ],
+        [
+          618,
+          323
+        ],
+        [
+          663,
+          321
+        ],
+        [
+          687,
+          318
+        ],
+        [
+          678,
+          337
+        ],
+        [
+          645,
+          353
+        ],
+        [
+          611,
+          357
+        ],
+        [
+          597,
+          348
+        ]
+      ]
+    ],
+    "rasterization": "검은 1694×1080 8비트 이미지에 좌표를 두 배로 곱해 흰 다각형을 채운 뒤 65×65 가우시안 커널과 sigma 10으로 흐림.",
+    "sha256": "d0395cd49ad62fb0fff890450725e59c28bd94f3943a1c6f42cd0816861ad4ab"
+  },
+  "filtergraph": "[0:v]split[video][first];[first]trim=end_frame=1,tpad=stop_mode=clone:stop=170[plate];[video][1:v]alphamerge[water];[plate][water]overlay=shortest=1,format=yuv420p[out]",
+  "encoders": {
+    "mp4": "-an -c:v libx264 -preset slow -crf 22 -force_key_frames 7.083333 -pix_fmt yuv420p -movflags +faststart",
+    "webm": "-an -c:v libvpx-vp9 -b:v 0 -crf 36 -qmin 36 -qmax 36 -deadline good -cpu-used 4 -row-mt 1 -force_key_frames 6.916667,6.958333,7,7.041667,7.083333 -pix_fmt yuv420p"
+  },
+  "derived": [
+    {
+      "path": "web/dist/assets/landing-bg-loop-v3.mp4",
+      "sha256": "242f4fe4715a1367b95c8aa405aca8960307c9fdd2625011f25137ce9fe80ec9",
+      "bytes": 846154
+    },
+    {
+      "path": "web/dist/assets/landing-bg-loop-v3.webm",
+      "sha256": "f9dd4f26e32bf20c8a045793e53289236e7fa890e78eee08d9a7985d60729eaf",
+      "bytes": 972997
+    }
+  ],
+  "comparison": {
+    "method": "847×540 그레이스케일 영상에서 첫 프레임의 영역별 대비점 최대 100개를 OpenCV 피라미드 Lucas–Kanade로 추적. 각 영역의 프레임별 이동 중앙값 비교.",
+    "previous_book_sharpest_change_px": 0.73,
+    "previous_frame_index": 77,
+    "v3_book_ridge_reader_roof_shore_and_sun_median_movement_px_rounded_to_2_decimals": 0.0,
+    "limits": "로컬 브라우저와 영상 디코딩 검사. 실기기에서 사용자가 느끼는 정도는 별도 확인."
+  }
+}

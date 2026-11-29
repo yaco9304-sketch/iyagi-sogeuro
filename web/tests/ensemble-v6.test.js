@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  canReflectIndividually, ensembleEditions, ensembleVersion, ensembleWork, ensembleWorks, hasDeepEnsemble,
+  canReflectIndividually, ensembleEditions, ensembleWork, ensembleWorks, hasDeepEnsemble,
 } from '../dist/ensemble-content.js';
 import {
   createEnsembleWorld, ensembleChoices, ensembleEnding, ensembleNode, ensemblePartnerChoice,
@@ -25,9 +25,9 @@ const advance = (world, action, speech) => ensembleStep(world, ensembleNode(worl
 const play = (episode, actions, chosen = edition) =>
   actions.reduce((world, action) => advance(world, action), createEnsembleWorld(episode, ['me', 'partner'], chosen));
 
-test('published v5 manuscript digests stay pinned while ensemble-v6 becomes current across all five works', () => {
+test('published v5 manuscript digests stay pinned while v6 adds source pages across all five works', () => {
   const pinnedV5 = JSON.parse(readFileSync(new URL('./fixtures/ensemble-v5-digests.json', import.meta.url)));
-  assert.equal(ensembleVersion, edition);
+  assert(edition in ensembleEditions);
   assert(hasDeepEnsemble(edition));
   assert(!hasDeepEnsemble('ensemble-v5'));
   for (const [episode, expectedDigest] of Object.entries(pinnedV5)) {

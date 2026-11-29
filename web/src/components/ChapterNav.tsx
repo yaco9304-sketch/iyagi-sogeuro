@@ -3,7 +3,7 @@ import type { ReactNode, Ref } from 'react';
 /** Two destinations, two fixed labels. The visible text is a prefix of the accessible name. */
 const destinations = {
   shelf: { visible: '책장', name: '책장으로 돌아가기' },
-  start: { visible: '첫 화면', name: '첫 화면으로 돌아가기' },
+  start: { visible: '뒤로가기', name: '뒤로가기' },
 } as const;
 
 export type ChapterNavProps = {

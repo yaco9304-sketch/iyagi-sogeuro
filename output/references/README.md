@@ -1,5 +1,17 @@
 # 논문·레퍼런스 기록
 
+2026-11-29 고전게임 원매뉴얼과 공식 화면을 실제 Cursor 조사 및 메인 확인으로 대조했다. 장면 읽기와 선택, 실제 반응과 원작 대조, 짧은 가로 읽기의 넘김 배치를 다섯 작품에 적용할 후보로 정리했다. 게임 실행과 제품 적용은 이 조사 범위 밖이다. [화면 구성과 작품별 적용 후보](../../docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md) · [등록한 항목과 재열람 기록](../development/classic-game-uiux-2026-11-29/central-registration.json)
+
+2026-11-29 보관 원전 다섯 작품의 시작부터 결말까지 대조해 전체 이야기 읽기에 적용했다. [원전과 실제 범위](../../docs/development/다섯-작품-전체-이야기-2026-11-29.md) · [중앙 적용 기록](library.json)의 FULL-STORY-20261129.
+
+2026-11-29 다섯 작품의 보관 원작에서 역할 체험에 쓰인 대목을 다시 대조했다. 인물마다 본 일과 전해 들은 일을 구별해 체험 지문과 결말을 늘렸다. [대조 범위·적용표](../../docs/development/다섯-작품-이야기-확장-2026-11-29.md) · [중앙 적용 기록](library.json)의 ENSEMBLE-V7-STORY-20261129.
+
+2026-11-29 [Google Flow 공식 모델 안내](https://support.google.com/flow/answer/16352836?hl=en)와 시작·끝 프레임 도움말을 확인해 랜딩 10초 영상 후보 조건을 정리했다. [중앙 목록](library.json)의 LANDING-FLOW-10S-20261129.
+
+2026-11-29 랜딩 배경 움직임을 복원하고, 가로 영상의 반복 경계를 다듬는 제안에 FFmpeg의 [xfade 공식 문서](https://ffmpeg.org/ffmpeg-filters.html#xfade)를 참고했다. 열람 범위는 [중앙 목록](library.json)의 LANDING-LOOP-20261129에 기록했다.
+
+2026-11-28 랜딩 흔들림 개선에 W3C의 사용자 움직임 조절 지침을 다시 확인했다. 삽화는 고정하고 낙엽과 새 효과는 앱과 기기의 움직임 설정에 따르게 했다. 나이 안내 문구에 반투명 바탕과 배경 흐림을 적용할 때 CSSWG의 필터와 클리핑 절을 참고했다. 열람 범위와 적용 근거는 [중앙 목록](library.json)의 T4, POV-W3C-MOTION-20261105, LANDING-BACKDROP-20261128에 기록했다.
+
 2026-11-17 [5작품 문학 수용 연결 구현](../development/literary-reception-implementation-2026-11-17/README.md): 정정된 Hydrogen 조사와 기존 교육과정·원작 대조를 재사용했다. 실제 행동·응답→관련 원작→표현 표시·감상을 기존 마무리에 연결하고, 구판 해시·공개 범위·교사 제출을 검증했다. 논문 신규 전편 정독·학생 효과 검증은 아니다. library.json의 LITERARY-RECEPTION-CONNECTION-20261117과 원작 분기 근거 참조. Flow 추가 그림2개는 미완료다.
 
 2026-11-17 [AGY Hydrogen 문학 소통·문학 수용 능력 조사 수신과 메인 판단](../development/literary-reception-integration-2026-11-16/decision.md): 원조사자의 저자·제목·쪽수 정정본을 수신하고 수용 능력 조사 22건을 중앙 등록했다(신규21건·기존 교육과정 E1 재사용1건). [중앙 대응표](../development/literary-reception-integration-2026-11-16/central-registration.json). 인물의 처지 이해·표현과 원작 근거·다른 해석 대조·생각의 유지/수정을 기존 흐름에 연결하는 방향을 검토했다. 분량 축소·전체 줄거리 숨김 제안은 미채택이다. 조사자의 열람 범위와 메인의 부분 대조, 설계 가설과 학생 효과 검증을 구별한다. 새 판본 전체의 문학적 타당성이나 제품 구현 완료 판정은 아니다.

@@ -37,6 +37,20 @@ body.teacher-dashboard{margin:0}
 .teacher-task>span:last-child{color:var(--teacher-action)}
 .teacher-dashboard .form-grid{display:grid;gap:10px;max-width:600px;margin-top:20px}
 .teacher-dashboard .form-grid :is(input,select){display:block;width:100%;max-width:100%;min-width:0;min-height:50px;color:var(--teacher-ink);border:1px solid var(--shell-border);border-radius:4px;background:var(--shell-paper-raised);padding:10px 12px;font:inherit}
+.teacher-dashboard .form-grid select {
+  appearance: none;
+  padding-inline-end: 40px;
+  background-image:
+    linear-gradient(45deg, transparent 39%, var(--teacher-ink) 41% 58%, transparent 60%),
+    linear-gradient(-45deg, transparent 39%, var(--teacher-ink) 41% 58%, transparent 60%);
+  background-position: right 21px center, right 15px center;
+  background-repeat: no-repeat;
+  background-size: 7px 7px;
+}
+.teacher-dashboard .form-grid select:focus-visible {
+  outline: 2px solid var(--teacher-ink);
+  outline-offset: -2px;
+}
 .teacher-dashboard .form-grid label{margin:0;font-weight:600}
 .teacher-dashboard .form-grid label:not(:first-child){margin-top:10px}
 .teacher-dashboard .form-grid .primary{margin-top:12px}
@@ -124,6 +138,8 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 .teacher-dashboard button,.teacher-group,.teacher-invite{border-color:CanvasText}
 .teacher-dashboard button.primary{background:ButtonFace;color:ButtonText}
 .teacher-dashboard #teacher-view-title:focus-visible{outline-color:Highlight}
+.teacher-dashboard .form-grid select{appearance:auto;background-image:none}
+.teacher-dashboard .form-grid select:focus-visible{outline-color:Highlight}
 }
 
 @media(max-width:600px){.teacher-task>span:first-child{grid-template-columns:1fr;gap:2px}.teacher-task strong{font-size:1.15em}}

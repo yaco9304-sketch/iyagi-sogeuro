@@ -119,7 +119,7 @@ impl Manuscript {
     pub fn replay(&self, edition: &str, actions: &[Action]) -> Result<State, String> {
         let responses = match edition {
             "ensemble-v1" | "ensemble-v2" | "ensemble-v3" => false,
-            "ensemble-v4" | "ensemble-v5" | "ensemble-v6" => true,
+            "ensemble-v4" | "ensemble-v5" | "ensemble-v6" | "ensemble-v7" | "ensemble-v8" => true,
             _ => return Err(format!("unknown edition: {edition}")),
         };
         let mut facts = Fields::from([

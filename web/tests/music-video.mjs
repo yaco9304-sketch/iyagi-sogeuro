@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
+import { commonMusic, landingMusic } from '../dist/music-registry.js';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 
@@ -25,7 +26,9 @@ async function settings() {
 }
 async function enableMusic() {
   await settings();
-  await page.locator('#music-toggle').click();
+  if ((await page.locator('#music-toggle').textContent()) === '음악 켜기') {
+    await page.locator('#music-toggle').click();
+  }
   await page.waitForFunction(() => { const a = document.querySelector('#background-music'); return a && !a.paused && a.currentTime > .1; });
   await page.keyboard.press('Escape');
 }
@@ -42,11 +45,11 @@ try {
   await page.goto(origin);
   await enableMusic();
   const landing = await audioState();
-  assert.match(landing.source, /helios/);
-  proof.checks.push('Muted landing video does not stop explicitly enabled Helios');
+  assert.ok(landing.source.endsWith(landingMusic.src));
+  proof.checks.push(`Muted landing video does not stop explicitly enabled ${landingMusic.title}`);
   await page.goto(`${origin}/#solo`);
   // Same-document navigation keeps the enabled player and switches the landing track.
-  await page.waitForFunction(() => document.querySelector('#background-music')?.src.includes('growing-up'));
+  await page.waitForFunction(src => document.querySelector('#background-music')?.src.includes(src), commonMusic.src);
   await page.locator('[data-book="palace-draft-v4"]').click();
   await page.waitForFunction(() => document.querySelector('.solo-book-stage')?.dataset.stage === 'details');
   await page.locator('[data-action="watch-tokki-recap"]').click();

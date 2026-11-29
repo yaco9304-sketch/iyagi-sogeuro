@@ -6,19 +6,79 @@
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
   "records": [
     {
+      "id": "LANDING-FLOW-10S-20261129",
+      "category": "technical_document",
+      "organization": "Google Flow Help",
+      "title": "Google Flow 모델별 영상 길이와 시작·끝 프레임",
+      "urls": [
+        "https://support.google.com/flow/answer/16352836?hl=en",
+        "https://support.google.com/flow/answer/16353334"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_section_text",
+      "read_scope": "Omni Flash 1.2의 Frames to Video 길이, Veo 3.1 Lite의 지원 시간, 시작·끝 프레임 지정 방법.",
+      "design_use": "기존 가로 삽화의 구도를 유지하는 10초 후보 한 편을 권장. 현재 영상과 움직임·반복 경계를 대조하는 기준을 제시.",
+      "application_status": "제안.",
+      "limitations": "계정별 UI와 생성 결과는 확인 범위 밖이다.",
+      "evidence_paths": [
+        "output/development/landing-motion-2026-11-28/README.md"
+      ]
+    },
+    {
+      "id": "LANDING-LOOP-20261129",
+      "category": "technical_document",
+      "organization": "FFmpeg",
+      "title": "FFmpeg Filters Documentation · xfade",
+      "urls": [
+        "https://ffmpeg.org/ffmpeg-filters.html#xfade"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_section_text",
+      "read_scope": "xfade 절의 영상 교차 전환과 시작 위치, 길이 옵션, 예시를 확인.",
+      "design_use": "물결과 낙엽 위치가 비슷한 부분을 골라 짧게 겹치는 반복 영상 편집을 제안.",
+      "application_status": "시안 적용. 7프레임 겹침과 짧은 프레임 브리지를 비교해 기존 첫 프레임을 유지하는 4프레임 연결을 채택.",
+      "limitations": "공식 문서의 전환 개념을 참고하고 실제 편집은 FFmpeg blend 필터로 구현. 로컬 브라우저 검증.",
+      "evidence_paths": [
+        "output/development/landing-motion-2026-11-28/README.md"
+      ]
+    },
+    {
+      "id": "LANDING-BACKDROP-20261128",
+      "category": "technical_document",
+      "organization": "W3C CSS Working Group",
+      "title": "Filter Effects Module Level 2",
+      "urls": [
+        "https://drafts.csswg.org/filter-effects-2/#BackdropFilterProperty"
+      ],
+      "accessed_on": "2026-11-28",
+      "read_level": "official_section_text",
+      "read_scope": "메인이 편집자 초안 §2.1의 반투명 배경과 필터 클리핑, §3의 적용 범위를 확인.",
+      "design_use": "‘초등 6학년’ 문구 뒤에 반투명한 색을 깔고 둥근 테두리 안의 삽화에 배경 흐림을 적용.",
+      "application_status": "랜딩 안내 문구에 적용.",
+      "limitations": "편집자 초안 일부를 열람했다. 브라우저별 동작은 별도로 확인.",
+      "evidence_paths": [
+        "web/dist/styles.css",
+        "web/tests/landing-portrait-browser.mjs"
+      ]
+    },
+    {
       "id": "TS-REF-HISTWAR-SETTINGS-20261119",
       "category": "program_reference",
       "title": "역사전쟁: 삼국시대 · 같은 화면의 설정 열기",
       "authors": [],
       "year": null,
-      "urls": ["https://history-war.onrender.com/"],
+      "urls": [
+        "https://history-war.onrender.com/"
+      ],
       "accessed_on": "2026-11-19",
       "read_level": "interactive_execution",
       "read_scope": "데스크톱 Chromium에서 공개 첫 화면의 왼쪽 아래 톱니바퀴로 설정을 열고, 위치와 문서 상태 및 바깥 영역·Escape 동작을 확인했다.",
       "design_use": "톱니바퀴 옆에서 설정을 펼치고 같은 화면의 본문을 보이게 하는 방식을 적용했다. 좁은 화면에서는 아이콘 위에 펼친다.",
       "limitations": "참조 화면의 휴대폰 동작과 실제 수업 운영은 확인하지 않았다.",
       "application_status": "같은 화면에서 펼치는 동작을 적용했다.",
-      "evidence_paths": ["output/development/teacher-space-ui-2026-11-19/README.md"]
+      "evidence_paths": [
+        "output/development/teacher-space-ui-2026-11-19/README.md"
+      ]
     },
     {
       "id": "TS-REF-HISTWAR-20261117",
@@ -1108,7 +1168,19 @@
         "output/development/media-audit-2026-11-03/media-placement-plan.md"
       ],
       "reread_on": "2026-11-03",
-      "reread_scope": "SC 2.2.2 criterion, Intent, movement control"
+      "reread_scope": "SC 2.2.2 criterion, Intent, movement control",
+      "access_history": [
+        {
+          "accessed_on": "2026-11-28",
+          "read_scope": "메인이 공식 해설의 성공 기준과 Intent 중 자동 움직임과 사용자 제어를 확인.",
+          "design_use": "자동 재생 배경을 고정 삽화로 바꾸고 남은 장식 효과를 기존 화면 움직임 설정에서 끌 수 있게 유지.",
+          "application_status": "랜딩 적용. 사이트 전체의 WCAG 준수 여부는 별도 확인 범위.",
+          "evidence_paths": [
+            "web/dist/styles.css",
+            "web/tests/landing-portrait-browser.mjs"
+          ]
+        }
+      ]
     },
     {
       "id": "T5",
@@ -1439,6 +1511,25 @@
           "limitations": "정지 화면. 버튼을 누르지 않음. 한 판의 연속 1분이 아님. 제품에 미반입.",
           "evidence_path": "output/development/role-immersion-2026-11-04/cursor/sources.json"
         }
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-29",
+          "urls": [
+            "https://www.inklestudios.com/press/80days/",
+            "https://www.inklestudios.com/press/80days/screenshots/switch-launch/2-conversation.jpg",
+            "https://www.inklestudios.com/press/80days/screenshots/switch-launch/4-story.jpg"
+          ],
+          "read_level": "official_stills",
+          "read_scope": "Switch 대화/읽기 정지 화면 2장 직접 열람. 프레스킷 출시 연도 확인.",
+          "design_use": "그림·본문·행동의 위치를 화면 시안에 사용.",
+          "limitations": "이번에는 공개 문서 또는 스크린샷 열람. 개발 적용·학생 효과를 확인한 기록은 아니다.",
+          "application_status": "설계 후보에 재열람.",
+          "evidence_paths": [
+            "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md"
+          ],
+          "investigator": "메인 Codex"
+        }
       ]
     },
     {
@@ -1610,6 +1701,23 @@
         "output/development/phase-31/research/recommendations.md",
         "output/development/phase-31/completion.md",
         "output/development/phase-31/review/modal/opus-review.md"
+      ],
+      "access_history": [
+        {
+          "accessed_on": "2026-11-29",
+          "urls": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum"
+          ],
+          "read_level": "official_section_text",
+          "read_scope": "In Brief, Success Criterion, Intent 관련 본문.",
+          "design_use": "낮은 가로 창의 바닥 조작 줄에서 초점이나 읽는 문단이 가려지지 않는 기준.",
+          "limitations": "이번에는 공개 문서 또는 스크린샷 열람. 개발 적용·학생 효과를 확인한 기록은 아니다.",
+          "application_status": "설계 후보에 재열람.",
+          "evidence_paths": [
+            "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md"
+          ],
+          "investigator": "메인 Codex"
+        }
       ]
     },
     {
@@ -4686,6 +4794,21 @@
           ],
           "investigator": "AGY Gemini 4 Hydrogen",
           "main_decision": "output/development/role-briefing-improvement-2026-11-16/README.md"
+        },
+        {
+          "accessed_on": "2026-11-29",
+          "urls": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+          ],
+          "read_level": "official_section_text",
+          "read_scope": "Success Criterion, Intent, 320 CSS px 관련 본문.",
+          "design_use": "작은 폭과 글자 확대의 한 열 읽기·선택 검사 기준.",
+          "limitations": "이번에는 공개 문서 또는 스크린샷 열람. 개발 적용·학생 효과를 확인한 기록은 아니다.",
+          "application_status": "설계 후보에 재열람.",
+          "evidence_paths": [
+            "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md"
+          ],
+          "investigator": "메인 Codex"
         }
       ]
     },
@@ -7174,6 +7297,18 @@
       "design_use": "OS/app 감소 움직임에서 짧은 인물 반응 정지. 대사와 선택 유지.",
       "application_status": "토끼전 1인칭 UI 적용 및 브라우저 검증",
       "limitations": "초안 해당 절만 읽음. 전체 접근성 준수/게임 자체 지원/학습효과 증명 아님.",
+      "access_history": [
+        {
+          "accessed_on": "2026-11-28",
+          "read_scope": "메인이 Working Draft §12.1의 no-preference와 reduce 정의를 확인.",
+          "design_use": "기기에서 움직임 감소를 요청하면 랜딩의 낙엽과 새 효과 숨김.",
+          "application_status": "랜딩 적용. §12.1의 미디어 기능만 참고.",
+          "evidence_paths": [
+            "web/dist/styles.css",
+            "web/tests/landing-portrait-browser.mjs"
+          ]
+        }
+      ],
       "evidence_paths": [
         "output/development/first-person-2026-11-05/cursor/sources.json",
         "output/development/first-person-2026-11-05/cursor/report.md",
@@ -11856,7 +11991,25 @@
         "https://pentiment.obsidian.net/"
       ],
       "category": "game-design-reference",
-      "design_use": "능력치·자원·상태·선택 누적 규칙의 비교. 상세 적용 판단은 원보고서와 메인 판단 참조."
+      "design_use": "능력치·자원·상태·선택 누적 규칙의 비교. 상세 적용 판단은 원보고서와 메인 판단 참조.",
+      "access_history": [
+        {
+          "accessed_on": "2026-11-29",
+          "urls": [
+            "https://pentiment.obsidian.net/",
+            "https://media.obsidian.net/images/pentiment/v1/menus/accessibility-menu.jpg"
+          ],
+          "read_level": "official_sections_and_stills",
+          "read_scope": "Accessibility Features 본문, 글자 크기·쉬운 글꼴·키보드 관련 설명, 접근성 탭 이미지 1장.",
+          "design_use": "읽기 화면과 독립적인 쉬운 읽기 설정, 화면 변경 때 본문과 초점 유지.",
+          "limitations": "이번에는 공개 문서 또는 스크린샷 열람. 개발 적용·학생 효과를 확인한 기록은 아니다.",
+          "application_status": "설계 후보에 재열람.",
+          "evidence_paths": [
+            "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md"
+          ],
+          "investigator": "메인 Codex"
+        }
+      ]
     },
     {
       "id": "GS-PENTIMENT-ANN-20220612",
@@ -18088,6 +18241,138 @@
         "output/development/prince-layout-pilot-2026-11-17/browser-results.json",
         "output/development/prince-layout-pilot-2026-11-17/layout-guides.md"
       ]
+    },
+    {
+      "id": "CLASSIC-TLE-20261129",
+      "category": "game_ui_reference",
+      "title": "The Last Express · User’s Manual",
+      "author": "Smoking Car Productions / Jordan Mechner",
+      "publisher": "Brøderbund",
+      "year": 1997,
+      "urls": [
+        "https://www.jordanmechner.com/en/games-movies/the-last-express/",
+        "https://www.mocagh.org/broderbund/lastexpress-manual.pdf"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_sections_and_identified_stills",
+      "read_scope": "창작자 작품 소개. 원매뉴얼 인쇄 16–17쪽(Egg Clock, Rewinding, Grace Period), PDF 18–19쪽 정지 화면과 조작 설명. Cursor는 Talking·Eavesdropping도 읽음.",
+      "design_use": "이미 지나온 장면 이름으로 돌아가기, 다시 시작해도 앞선 결과가 남는다는 안내. 되감기 유예의 별도 확인 화면은 검토 후보.",
+      "limitations": "1997 원판 매뉴얼·정지 이미지. 지속 시계와 제한 시간, 조작 아이콘의 제품 적용 근거는 아님. 게임 미실행.",
+      "application_status": "설계 후보. 제품 변경과 학생 효과 검증은 이 조사 범위 밖.",
+      "evidence_paths": [
+        "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md",
+        "output/development/classic-game-uiux-2026-11-29/cursor/report.md"
+      ]
+    },
+    {
+      "id": "CLASSIC-DOTT-20261129",
+      "category": "game_ui_reference",
+      "title": "Day of the Tentacle · LucasArts 조작 매뉴얼과 Double Fine 리마스터 소개",
+      "author": "LucasArts Entertainment Company / Double Fine Productions",
+      "publisher": "LucasArts / Double Fine",
+      "year": 1993,
+      "urls": [
+        "https://mocagh.org/lucasfilm/samnmax-maniac2-indyatlantis-manual.pdf",
+        "https://www.doublefine.com/games/day-of-the-tentacle-remastered"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_sections_and_identified_stills",
+      "read_scope": "LucasArts 매뉴얼 PDF 23쪽 실제 흑백 장면 화면과 24쪽 조작 영역·Sentence Line·Using the Kids. Double Fine의 2016년 리마스터 소개에서 판본 전환 설명 확인.",
+      "design_use": "장면을 읽는 부분과 현재 할 행동의 위치를 구별한다. 선택 전 인물·상황을 유지하고 행동을 구체적인 문장으로 표기한다.",
+      "limitations": "매뉴얼에 포함된 원판 장면과 리마스터 설명을 나누어 열람. 실제 플레이·미리보기 효과 측정 없음.",
+      "application_status": "설계 후보. 제품 변경과 학생 효과 검증은 이 조사 범위 밖.",
+      "evidence_paths": [
+        "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md",
+        "output/development/classic-game-uiux-2026-11-29/cursor/report.md"
+      ]
+    },
+    {
+      "id": "CLASSIC-CARMEN-20261129",
+      "category": "game_ui_reference",
+      "title": "Where in the World Is Carmen Sandiego? · 상자 화면과 DOS 매뉴얼",
+      "author": "Brøderbund Software",
+      "publisher": "Brøderbund",
+      "year": 1985,
+      "urls": [
+        "https://colorcomputerarchive.com/repo/Documents/Manuals/Games/Where%20in%20the%20World%20is%20Carmen%20Sandiego%20Box%20%28Broderbund%29.pdf",
+        "https://www.gamesdatabase.org/Media/SYSTEM/Microsoft_DOS/manual/Formated/Where_in_the_World_is_Carmen_Sandiego.pdf"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_section_text",
+      "read_scope": "©1985 상자 PDF 2쪽의 Tandy용 도시/정보/메뉴 스크린샷. DOS 매뉴얼 Investigate, Visit Interpol, Using the World Almanac 절.",
+      "design_use": "역할이 실제로 본 말·행동만 짧게 되짚고, 선택 뒤 원작 대목을 참조할 수 있게 한다.",
+      "limitations": "서로 다른 판본의 자료. 문학 해석의 정답 판정과 순위·시간 제한의 근거로 삼지 않음. 게임 미실행.",
+      "application_status": "설계 후보. 제품 변경과 학생 효과 검증은 이 조사 범위 밖.",
+      "evidence_paths": [
+        "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md",
+        "output/development/classic-game-uiux-2026-11-29/cursor/report.md"
+      ]
+    },
+    {
+      "id": "CLASSIC-MYST-20261129",
+      "category": "game_ui_reference",
+      "title": "Myst · 원작 보관 목록과 Windows User’s Manual",
+      "author": "Cyan",
+      "publisher": "Brøderbund",
+      "year": 1993,
+      "urls": [
+        "https://cyan.com/games/myst/",
+        "https://www.digitalgamemuseum.org/collection/items/show/18",
+        "https://www.mocagh.org/broderbund/myst-manual-windows.pdf"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_section_text",
+      "read_scope": "Cyan의 About the Original, Digital Game Museum의 구성품 목록 Journal(blank pages), Windows 매뉴얼 Playing the Game·Zip Mode 관련 절.",
+      "design_use": "이미 본 대목의 빠른 복귀와 한 번 듣거나 본 일을 선택 전에 다시 읽기.",
+      "limitations": "보관 목록의 빈 종이 기록장과 리메이크 기능을 구별. 원판 플레이와 접근성 실험 없음.",
+      "application_status": "설계 후보. 제품 변경과 학생 효과 검증은 이 조사 범위 밖.",
+      "evidence_paths": [
+        "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md",
+        "output/development/classic-game-uiux-2026-11-29/cursor/report.md"
+      ]
+    },
+    {
+      "id": "CLASSIC-LOOM-20261129",
+      "category": "game_ui_reference",
+      "title": "Loom · User’s Manual",
+      "author": "Lucasfilm Games",
+      "publisher": "Lucasfilm Games",
+      "year": 1990,
+      "urls": [
+        "https://mocagh.org/lucasfilm/loom-manual.pdf"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_section_text",
+      "read_scope": "Select a Proficiency Mode, Playing the Game, Our Game Design Philosophy. PDF 4–5쪽과 7쪽. Practice에서 네 음까지 표시·재생 설명.",
+      "design_use": "방금 오간 말과 행동을 기존 장면에서 접거나 펴서 다시 볼 수 있게 한다.",
+      "limitations": "원매뉴얼 설명. 음악 퍼즐·조합 규칙 도입이나 학생 효과의 근거가 아님. 게임 미실행.",
+      "application_status": "설계 후보. 제품 변경과 학생 효과 검증은 이 조사 범위 밖.",
+      "evidence_paths": [
+        "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md",
+        "output/development/classic-game-uiux-2026-11-29/cursor/report.md"
+      ]
+    },
+    {
+      "id": "CLASSIC-ACE-20261129",
+      "category": "game_ui_reference",
+      "title": "Ace Attorney 101 with Phoenix Wright and Maya Fey",
+      "author": "Janet Hsu",
+      "publisher": "Capcom",
+      "year": 2014,
+      "urls": [
+        "https://news.capcomusa.com/2014/10/03/ace-attorney-101-with-phoenix-wright-and-maya-fey/",
+        "https://cdn.capcom-unity.com/capcom-unity.com/user/zeroobjections/c5fdb33eeab62fb3ebcf081bb4ed3496.png?v=252900"
+      ],
+      "accessed_on": "2026-11-29",
+      "read_level": "official_section_text",
+      "read_scope": "2014 트릴로지 공식 해설의 Testimonies and Cross-Examinations, 실제 이미지 두 장을 열어 위쪽의 증언·화자와 아래쪽의 증거 선택을 대조.",
+      "design_use": "원작 대목을 열어도 비교 중인 학생의 행동과 상대의 반응이 눈에 들어오도록 배치한다.",
+      "limitations": "2014년 트릴로지 안내. 2001년 GBA 화면으로 취급하지 않음. 정오 판정·게임오버 규칙의 제품 적용과 게임 실행 없음.",
+      "application_status": "설계 후보. 제품 변경과 학생 효과 검증은 이 조사 범위 밖.",
+      "evidence_paths": [
+        "docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md",
+        "output/development/classic-game-uiux-2026-11-29/cursor/report.md"
+      ]
     }
   ],
   "archived_catalogs": [
@@ -18644,8 +18929,45 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-11-16T22:31:04.826977+00:00",
+  "updated_at": "2026-11-29",
   "implementation_records": [
+    {
+      "id": "FULL-STORY-20261129",
+      "date": "2026-11-29",
+      "status": "implemented_locally",
+      "reference_ids": [
+        "N3-TOSAENG-SCAN-20261107",
+        "N2-WIKISOURCE-GILDONG-460078-20261107",
+        "WE17",
+        "WE18",
+        "WE19"
+      ],
+      "read_scope": "다섯 작품의 보관 전사 본문을 시작과 끝까지 대조했다. 작품별 원문 범위와 현대어 글자 수를 적용표에 기록했다.",
+      "implemented": "현대어 이야기책 40장, 176쪽과 목차·독서 위치 저장을 연결했다. 역할 체험 신판에 다섯 작품 지문 20곳의 앞이야기를 덧붙였다.",
+      "limits": "토끼전과 홍길동전에는 현대어로 풀어 옮기며 정리한 대목이 있다. 만년 샤쓰는 초출 판본 대조를 하지 않았다. 현지어와 한국어는 글자 수로 비교하지 않았다.",
+      "evidence_paths": [
+        "docs/development/다섯-작품-전체-이야기-2026-11-29.md",
+        "output/development/full-story-2026-11-29/browser.json"
+      ]
+    },
+    {
+      "id": "ENSEMBLE-V7-STORY-20261129",
+      "date": "2026-11-29",
+      "status": "implemented_locally",
+      "reference_ids": [
+        "N3-TOSAENG-SCAN-20261107",
+        "N2-WIKISOURCE-GILDONG-460078-20261107",
+        "WE17",
+        "WE18",
+        "WE19"
+      ],
+      "read_scope": "새 원고에 쓰인 다섯 작품의 보관 전사 관련 대목과 기존 분기 근거를 재대조했다. 파일과 행 번호는 적용표에 기록했다.",
+      "implemented": "혼자 하기와 서로 다른 인물 수업 새 판본의 1인칭 상황·조건별 관찰·갈래 결말을 확장했다.",
+      "limits": "열람은 보관 전사 일부와 기존 분기 기록에 한정했다. 원작 읽기와 체험용 각색은 화면에서 기존 방식으로 구분한다.",
+      "evidence_paths": [
+        "docs/development/다섯-작품-이야기-확장-2026-11-29.md"
+      ]
+    },
     {
       "phase": 29,
       "status": "complete_actual_opus_pass",

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
+import { commonMusic, landingMusic } from '../dist/music-registry.js';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 
@@ -11,7 +12,7 @@ const server = createServer({ store: new RoomStore() }); await new Promise(done 
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const checks = [], errors = [];
-const helios = 'assets/music/helios.mp3', growingUp = 'assets/music/growing-up.mp3';
+const landingTrack = landingMusic.src, commonTrack = commonMusic.src;
 async function open(viewport, storyApp) {
   const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
   await context.addInitScript(() => { HTMLMediaElement.prototype.play = function () { window.__played = this.getAttribute('src'); return Promise.resolve(); }; });
@@ -34,8 +35,8 @@ try {
     await page.waitForFunction(path => document.querySelector('.story-illustration').currentSrc.endsWith(path), shown);
     assert(requested.has(shown), `${name}: shown image requested`);
     for (const path of hidden) assert(!requested.has(path), `${name}: no retired background ${path}`);
-    assert.equal(await enable(page), helios, `${name}: the landing plays Helios`);
-    checks.push({ name, shown, retiredNotRequested: hidden, track: helios });
+    assert.equal(await enable(page), landingTrack, `${name}: the landing plays ${landingMusic.title}`);
+    checks.push({ name, shown, retiredNotRequested: hidden, track: landingTrack });
     await page.context().close();
   }
   for (const [name, storyApp, later] of [
@@ -44,16 +45,16 @@ try {
   ]) {
     const page = await open({ width: 1180, height: 820 }, storyApp);
     await page.goto(`${origin}/#solo`, { waitUntil: 'commit' }); await ready(page);
-    assert.equal(await enable(page), growingUp, `${name}: an inner route never starts Helios`);
+    assert.equal(await enable(page), commonTrack, `${name}: an inner route never starts ${landingMusic.title}`);
     if (later) await page.waitForFunction(value => document.body.dataset.bgmContext === value, later);
-    assert.equal(await playedPath(page), growingUp, `${name}: still Growing Up afterwards`);
-    checks.push({ name, route: '#solo', track: growingUp });
+    assert.equal(await playedPath(page), commonTrack, `${name}: still ${commonMusic.title} afterwards`);
+    checks.push({ name, route: '#solo', track: commonTrack });
     await page.context().close();
   }
   const page = await open({ width: 1180, height: 820 }, async route => { await new Promise(done => setTimeout(done, 1500)); await route.continue(); });
   await page.goto(`${origin}/#play-modes`, { waitUntil: 'commit' }); await ready(page);
-  assert.equal(await enable(page), helios, '#play-modes is the landing');
-  checks.push({ name: 'play-modes before story-app', track: helios });
+  assert.equal(await enable(page), landingTrack, '#play-modes is the landing');
+  checks.push({ name: 'play-modes before story-app', track: landingTrack });
   await page.context().close();
   if (errors.some(e => !/story-app|Failed to fetch dynamically/.test(e))) assert.deepEqual(errors, []);
 } catch (error) {

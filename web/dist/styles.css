@@ -27,7 +27,6 @@ h1 em { font-style: normal; color: var(--rust); }
 .flourish { display: block; width: min(100%, 415px); height: 34px; margin-top: 14px; color: #7a8265; fill: none; stroke: currentColor; stroke-width: 1; }
 .subtitle { width: fit-content; max-width: min(100%, 355px); margin: 14px 0 0; color: #fff9eb; text-shadow: 0 1px 2px #25352a, 0 2px 6px #25352acc, 0 0 2px #25352a; font-family: var(--serif); font-weight: 600; font-size: calc(clamp(16px, 1.5vw, 21px) * var(--read-scale)); line-height: 1.8; letter-spacing: -.04em; word-break: keep-all; }
 .mobile-break { display: none; }
-.audience { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 0 8px; color: #fff9eb; text-shadow: 0 1px 2px #25352a, 0 2px 6px #25352acc; font-size: calc(16px * var(--read-scale)); line-height: 1.5; }
 .hero-art { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100svh; padding: 0; overflow: clip; pointer-events: none; }
 .art-drift { position: absolute; inset: -28px; height: calc(100% + 56px); }
 .art-breathe { position: relative; height: 100%; transform-origin: 60% 75%; animation: story-breathe 11s ease-in-out infinite; }

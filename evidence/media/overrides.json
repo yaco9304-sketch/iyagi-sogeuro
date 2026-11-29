@@ -611,6 +611,72 @@
     "modification": "채택 원본에서 우측 226px 크롭(워터마크 x≈1700–1780 제거, 1694×1080), 마지막 1초를 처음 1초와 크로스페이드해 이음새 없는 6.96초 루프로 재구성, 오디오 제거. ffmpeg로 가공.",
     "usage": "랜딩 가로 화면 배경 영상 (VP9, CRF 42)"
   },
+  "web/dist/assets/landing-bg-loop-v2.webm": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "model": "Veo — 원본 모델 버전 미확인",
+    "source_file": "web/dist/assets/landing-bg.mp4",
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "reference_input": "기존 랜딩 가로 영상. 원본 생성 입력은 landing-bg.mp4 기록 참조.",
+    "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
+    "license": "미확인",
+    "modification": "기존 영상의 시작과 끝 프레임을 짧게 교차 전환하여 연결. 오디오 없음.",
+    "evidence": [
+      "evidence/media/landing-loop-20261129.json",
+      "output/video-background/README.md"
+    ],
+    "usage": "랜딩 가로 화면 배경 영상, VP9"
+  },
+  "web/dist/assets/landing-bg-loop-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "model": "Veo — 원본 모델 버전 미확인",
+    "source_file": "web/dist/assets/landing-bg.mp4",
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "reference_input": "기존 랜딩 가로 영상. 원본 생성 입력은 landing-bg.mp4 기록 참조.",
+    "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
+    "license": "미확인",
+    "modification": "기존 영상의 시작과 끝 프레임을 짧게 교차 전환하여 연결. 오디오 없음.",
+    "evidence": [
+      "evidence/media/landing-loop-20261129.json",
+      "output/video-background/README.md"
+    ],
+    "usage": "랜딩 가로 화면 배경 영상, H.264"
+  },
+  "web/dist/assets/landing-bg-loop-v3.mp4": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "model": "Veo — 원본 모델 버전 미확인",
+    "source_file": "web/dist/assets/landing-bg-loop-v2.mp4",
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "reference_input": "기존 랜딩 영상과 그 첫 프레임",
+    "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
+    "license": "미확인",
+    "modification": "기존 첫 프레임 위에 기존 영상의 물결·안개 영역을 경계가 부드러운 마스크로 합성. 오디오 없음.",
+    "evidence": [
+      "evidence/media/landing-motion-stabilized-20261129.json",
+      "evidence/media/landing-loop-20261129.json",
+      "output/video-background/README.md"
+    ],
+    "usage": "랜딩 가로 화면 배경 영상, H.264"
+  },
+  "web/dist/assets/landing-bg-loop-v3.webm": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "model": "Veo — 원본 모델 버전 미확인",
+    "source_file": "web/dist/assets/landing-bg-loop-v2.mp4",
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "reference_input": "기존 랜딩 영상과 그 첫 프레임",
+    "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
+    "license": "미확인",
+    "modification": "기존 첫 프레임 위에 기존 영상의 물결·안개 영역을 경계가 부드러운 마스크로 합성. 오디오 없음.",
+    "evidence": [
+      "evidence/media/landing-motion-stabilized-20261129.json",
+      "evidence/media/landing-loop-20261129.json",
+      "output/video-background/README.md"
+    ],
+    "usage": "랜딩 가로 화면 배경 영상, VP9"
+  },
   "web/dist/assets/landing-bg-poster.jpg": {
     "category": "ai_image",
     "tool": "Google Flow (Frames to Video)",
@@ -537088,5 +537154,507 @@
     ],
     "usage": "기존·채택본 4장면의 전체 축소와 1:1 부분 비교. 검증용 정지 화면.",
     "license": "기존 토끼전 영상 권리 이력 승계"
+  },
+  "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-nowatermark.mp4": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP image_to_video (MCP 1.3.3)",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/generation.json",
+      "output/development/landing-kling-2026-11-29/review.md"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "랜딩 가로 배경 영상 미채택 후보. 앱·랜딩 미연결, 미배포."
+  },
+  "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-watermark.mp4": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP image_to_video (MCP 1.3.3)",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/generation.json",
+      "output/development/landing-kling-2026-11-29/review.md"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/1b95f95bb0d7da38b5b3902ad10eff19_c2pa_4e67ff18c0cf04fe0d1b54b7.mp4?x-kcdn-pid=112372",
+    "source_field": "url",
+    "identical_generation_as": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-nowatermark.mp4",
+    "edits": "없음. Kling 워터마크 포함 반환본.",
+    "usage": "생성 이력 보존용 워터마크 판. 미채택 후보, 앱 미연결."
+  },
+  "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP image_to_video (MCP 1.3.3)",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/silent-preview.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "랜딩 가로 영상 비교용 무음 후보",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-nowatermark.mp4",
+    "modification": "FFmpeg stream copy로 오디오 스트림만 제외한 리먹스. 원본 비디오 SHA-256 일치."
+  },
+  "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-boat-motion.mp4": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP image_to_video (MCP 1.3.3)",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/boat-motion.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "랜딩 가로 영상 검토용 배 위 인물 움직임 사본",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4",
+    "modification": "OpenCV 좌표 변형으로 모자와 상체 움직임을 추가하고 FFmpeg로 재인코딩. 무음 사본."
+  },
+  "web/dist/assets/landing-bg-kling-10s.mp4": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP · FFmpeg 편집",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/landing-integration.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "공통 랜딩 가로 화면 배경 영상",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4",
+    "modification": "Kling 무음 후보의 배포용 복사 인코딩. 시간과 구도 보존."
+  },
+  "web/dist/assets/landing-bg-kling-10s.webm": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP · FFmpeg 편집",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/landing-integration.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "공통 랜딩 가로 화면 배경 영상",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4",
+    "modification": "Kling 무음 후보의 배포용 복사 인코딩. 시간과 구도 보존."
+  },
+  "web/dist/assets/landing-bg-kling-poster.jpg": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP · FFmpeg 편집",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/landing-integration.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "공통 랜딩 가로 화면 정지 그림",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4",
+    "modification": "Kling 무음 후보의 첫 프레임을 배경 포스터로 인코딩."
+  },
+  "web/dist/assets/landing-bg-kling-poster.webp": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP · FFmpeg / cwebp 편집",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/landing-integration.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "공통 랜딩 가로 화면 정지 그림",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4",
+    "modification": "Kling 무음 후보의 첫 프레임을 배경 포스터로 인코딩."
+  },
+  "web/dist/assets/music/amberlight.mp3": {
+    "category": "download",
+    "credit": "Scott Buckley",
+    "copyright": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_page": "https://www.scottbuckley.com.au/library/amberlight/",
+    "source_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/03/Amberlight.mp3",
+    "tool": "공식 MP3 다운로드 (2026-11-26 후보 확보본 복사)",
+    "model": "해당 없음 — 기존 녹음",
+    "downloaded_at": "2026-11-26",
+    "confirmed_at": "2026-11-29",
+    "modification": "원본 무편집·바이트 그대로 복사",
+    "attribution": "'Amberlight' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+    "source_original": "output/development/bgm-landing-review-2026-11-26/candidates/Amberlight.mp3",
+    "usage": "랜딩 전용 BGM (2026-11-29 사용자 청음 후 확정)",
+    "evidence": [
+      "output/development/bgm-landing-review-2026-11-26/manifest.json",
+      "output/development/bgm-landing-review-2026-11-26/README.md"
+    ],
+    "sha256": "3cce8ecd622a870c833b3688658b10f8ebab4f621e7953b57f6d69e6e4bcf023",
+    "bytes": 11319612
+  },
+  "web/dist/assets/music/bookshelf-flower-song.mp3": {
+    "category": "download",
+    "author": "한국저작권위원회",
+    "copyright": "한국저작권위원회",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ko",
+    "source_page": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13159103&menuNo=200020",
+    "source_url": "https://gongu.copyright.or.kr/gongu/wrt/cmmn/wrtFileMediaPlay.do?wrtSn=13159103&fileSn=1",
+    "tool": "공유마당 공식 MP3 다운로드 · FFmpeg 음량/페이드 가공",
+    "model": "해당 없음 — 기존 녹음",
+    "downloaded_at": "2026-11-26",
+    "confirmed_at": "2026-11-29",
+    "modification": "음량 조절(-12.1dB, -24.5 LUFS 측정)·시작 0.75초/끝 1.5초 페이드·MP3 128kbps 재인코딩",
+    "attribution": "74. Blumenlied (Flower Song)_ 꽃노래_국악 — 한국저작권위원회 · CC BY 4.0 · https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13159103&menuNo=200020 · 음량 조절·시작 0.75초/끝 1.5초 페이드·MP3 재인코딩",
+    "original": "output/development/bgm-landing-review-2026-11-26/candidates/gongu-flower-song-gugak.mp3",
+    "usage": "책장 및 공통 화면 BGM (2026-11-29 적용)",
+    "evidence": [
+      "output/development/bgm-landing-review-2026-11-26/manifest.json",
+      "output/development/bgm-landing-review-2026-11-26/README.md"
+    ],
+    "sha256": "37fbe42f5d1a867f7771dfda706c0f74c5f241298b4da180201a062920ba1e50",
+    "bytes": 3853658
+  },
+  "output/assets/full-story-illustrations-2026-11-29/honggildong-eight-gpt-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 10, the confused Joseon king examines the eight identical Gil-dongs, before their true nature is revealed.\nScene and reference roles: A sober wood-and-stone Joseon audience hall with restrained dancheong high above, seen obliquely across the stone floor. Exactly eight identical young Korean men, in two staggered clearly countable rows of four with every head and full figure separated; all eight have the same face, black tied-back hair, and austere blue-gray Joseon robe, drawn from reference 2, with subtle differences in gaze only. Leave space around each; no extra figure among the eight. On a low dais at rear right one dignified king in a muted red royal robe, with two peripheral officials in darker robes. Eye-level medium-wide with natural perspective, a still moment of disbelief, not an action scene. Reference 1 supplies line/drawing and paint behavior. Reference 2 supplies Gil-dong's exact face and hair. No straw, magic light, visual effects or montage.",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "web/dist/assets/portraits/gildong.jpg"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "전체 이야기 삽화 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/honggildong-eight-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 10, the confused Joseon king examines the eight identical Gil-dongs, before their true nature is revealed.\nScene and reference roles: A sober wood-and-stone Joseon audience hall with restrained dancheong high above, seen obliquely across the stone floor. Exactly eight identical young Korean men, in two staggered clearly countable rows of four with every head and full figure separated; all eight have the same face, black tied-back hair, and austere blue-gray Joseon robe, drawn from reference 2, with subtle differences in gaze only. Leave space around each; no extra figure among the eight. On a low dais at rear right one dignified king in a muted red royal robe, with two peripheral officials in darker robes. Eye-level medium-wide with natural perspective, a still moment of disbelief, not an action scene. Reference 1 supplies line/drawing and paint behavior. Reference 2 supplies Gil-dong's exact face and hair. No straw, magic light, visual effects or montage.",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "web/dist/assets/portraits/gildong.jpg"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "다섯 작품 전체 이야기 읽기의 해당 대목에 표시",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/full-story-illustrations-2026-11-29/honggildong-departure-gpt-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 12, leaving Joseon for Jedo after loading the rice given by the king.\nScene and reference roles: Pale autumn daylight, a broad Korean river opens toward the sea, the quiet Joseon shoreline recedes behind a few company boats. Near enough to recognize in the leading boat's foredeck stands the young Gil-dong from reference 2, same face and tied dark hair, in plain ash-blue cloth; two companions sit further aft. A modest pile of seed-rice bundles in rough straw sacks lower in the boat fixes the story context. Historical Korean broad wooden cargo sailing boats with one muted woven sail each, simple rigging, no European ship silhouettes. Feeling of resolve at leaving a familiar shore, wind on water, mountains in layered atmospheric ink wash, palette of subdued autumn olive, ash blue, warm ochre grey. Reference 1 for drawing and familiar Korean historical world, reference 3 for watercolor landscape, paper and water.",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "web/dist/assets/portraits/gildong.jpg",
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "전체 이야기 삽화 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/honggildong-departure-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 12, leaving Joseon for Jedo after loading the rice given by the king.\nScene and reference roles: Pale autumn daylight, a broad Korean river opens toward the sea, the quiet Joseon shoreline recedes behind a few company boats. Near enough to recognize in the leading boat's foredeck stands the young Gil-dong from reference 2, same face and tied dark hair, in plain ash-blue cloth; two companions sit further aft. A modest pile of seed-rice bundles in rough straw sacks lower in the boat fixes the story context. Historical Korean broad wooden cargo sailing boats with one muted woven sail each, simple rigging, no European ship silhouettes. Feeling of resolve at leaving a familiar shore, wind on water, mountains in layered atmospheric ink wash, palette of subdued autumn olive, ash blue, warm ochre grey. Reference 1 for drawing and familiar Korean historical world, reference 3 for watercolor landscape, paper and water.",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "web/dist/assets/portraits/gildong.jpg",
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "다섯 작품 전체 이야기 읽기의 해당 대목에 표시",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 15, entering the capital of Yuldo after taking its fortress.\nScene and reference roles: A walled island seat set among hills and a far bend of water. The gate is open, its quiet stone road leading in past controlled slopes and gray-green rooflines. In the foreground, a three-quarter rear view of Gil-dong, recognizable from his profile and tied hair from ref 2, stands at the entrance with two small companions. Plain late Joseon-influenced cloth under modest dark period armor, posture still. At the side of the gate a resident looks toward the arrivals. Make it a morally quiet landscape, suggest an existing inhabited country with a market awning and several modest houses, no parade, no celebration, no fighting or injuries. Mountain margins and rooftops dissolve into light island haze. Historical East Asian architecture as found in a Korean folk novel visual world; ref 1 for ink drawing and paper, ref 3 for wash and nature.",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "web/dist/assets/portraits/gildong.jpg",
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "전체 이야기 삽화 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/honggildong-yuldo-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 15, entering the capital of Yuldo after taking its fortress.\nScene and reference roles: A walled island seat set among hills and a far bend of water. The gate is open, its quiet stone road leading in past controlled slopes and gray-green rooflines. In the foreground, a three-quarter rear view of Gil-dong, recognizable from his profile and tied hair from ref 2, stands at the entrance with two small companions. Plain late Joseon-influenced cloth under modest dark period armor, posture still. At the side of the gate a resident looks toward the arrivals. Make it a morally quiet landscape, suggest an existing inhabited country with a market awning and several modest houses, no parade, no celebration, no fighting or injuries. Mountain margins and rooftops dissolve into light island haze. Historical East Asian architecture as found in a Korean folk novel visual world; ref 1 for ink drawing and paper, ref 3 for wash and nature.",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "web/dist/assets/portraits/gildong.jpg",
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "이전 전체 이야기 삽화 보관. Claude 검수 뒤 v2로 연결을 교체했다.",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/full-story-illustrations-2026-11-29/tokki-net-gpt-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Tokkijeon chapter 6, the rabbit's second predicament on shore, caught in a hunter's fallen net.\nScene and reference roles: A woodland edge just inland from the coast, late afternoon; the same white-gray rabbit marked and proportioned as in both references, folded quietly against the earth under a loose dark hemp net. A small believable fly near the eye hints at the rabbit's plan. Low viewpoint at animal height; the rabbit's bright knowing eye, dark thin net line, warm clay and contemplative subdued green coastal scrub. Ears and paws naturally posed, visible wool texture in separate washes. No trap hardware, no wounds, no hunters, no anthropomorphic clothing. Ref 1 for the identity of the rabbit, earth tones, ink outline and analog paper; ref 2 only for identity. Make the net visually clear, old handmade knotted brown fibers over the rabbit.",
+    "reference_input": [
+      "web/dist/assets/reading/tokki-shore-v1.webp",
+      "web/dist/assets/portraits/rabbit.jpg"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "전체 이야기 삽화 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/tokki-net-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Tokkijeon chapter 6, the rabbit's second predicament on shore, caught in a hunter's fallen net.\nScene and reference roles: A woodland edge just inland from the coast, late afternoon; the same white-gray rabbit marked and proportioned as in both references, folded quietly against the earth under a loose dark hemp net. A small believable fly near the eye hints at the rabbit's plan. Low viewpoint at animal height; the rabbit's bright knowing eye, dark thin net line, warm clay and contemplative subdued green coastal scrub. Ears and paws naturally posed, visible wool texture in separate washes. No trap hardware, no wounds, no hunters, no anthropomorphic clothing. Ref 1 for the identity of the rabbit, earth tones, ink outline and analog paper; ref 2 only for identity. Make the net visually clear, old handmade knotted brown fibers over the rabbit.",
+    "reference_input": [
+      "web/dist/assets/reading/tokki-shore-v1.webp",
+      "web/dist/assets/portraits/rabbit.jpg"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "다섯 작품 전체 이야기 읽기의 해당 대목에 표시",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: The Happy Prince chapter 7, the two precious things: the small swallow and the lead heart.\nScene and reference roles: Ground-level still life as if found just before the angel's arrival, an unobtrusive corner behind an old European city foundry, soot-dark muted stone with a dusting of pale winter frost. In the center show the same little dark blue swallow as the character references, natural forked tail, delicate closed eye, lying still with wings gently folded, and two fitting pieces of a modest oxidized gray metal heart clearly readable together. No injury, no blood. Cold air and low soft side light touches the pair, a few indistinct bits of discarded cloth or scrap are pushed out of the focal area. Unsentimental and quiet, enough room for the small things to feel isolated. The gray split heart is a solid cast heart-shaped object, not anatomically realistic, not neon, no glow or ornament. Ref 1 gives the subdued winter light and exact world, ref 2 gives the bird.",
+    "reference_input": [
+      "web/dist/assets/scenes/mayor-square-winter-pov-v2.webp",
+      "web/dist/assets/portraits/prince-swallow-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "전체 이야기 삽화 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/prince-heart-swallow-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: The Happy Prince chapter 7, the two precious things: the small swallow and the lead heart.\nScene and reference roles: Ground-level still life as if found just before the angel's arrival, an unobtrusive corner behind an old European city foundry, soot-dark muted stone with a dusting of pale winter frost. In the center show the same little dark blue swallow as the character references, natural forked tail, delicate closed eye, lying still with wings gently folded, and two fitting pieces of a modest oxidized gray metal heart clearly readable together. No injury, no blood. Cold air and low soft side light touches the pair, a few indistinct bits of discarded cloth or scrap are pushed out of the focal area. Unsentimental and quiet, enough room for the small things to feel isolated. The gray split heart is a solid cast heart-shaped object, not anatomically realistic, not neon, no glow or ornament. Ref 1 gives the subdued winter light and exact world, ref 2 gives the bird.",
+    "reference_input": [
+      "web/dist/assets/scenes/mayor-square-winter-pov-v2.webp",
+      "web/dist/assets/portraits/prince-swallow-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "이전 전체 이야기 삽화 보관. Claude 검수 뒤 v2로 연결을 교체했다.",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/full-story-illustrations-2026-11-29/shirt-clothes-sharing-gpt-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Man-nyeon Sasseu chapter 4, Changnam and his mother share clothes with their neighbors after a village fire.\nScene and reference roles: Cold quiet morning in a modest Korean village lane in the 1920s. A child who looks exactly like Changnam in ref 2 wears his worn dark period school jacket, his chest fully covered by the closed jacket. Show him carefully placing a folded bundle of salvaged clothes into the hands of one older neighbor, with his blind mother from ref 3 standing near the half-surviving doorway directing him by voice, one hand on its wood post, eyes naturally lowered. Two stoically cold neighbors wait farther away. Behind are a few charred thatch-roofed houses in the old street, evidence of a past fire only, no flame or disaster spectacle. Ordinary people, ordinary worn clothing, workaday restrained warm cold, slate gray air, umber wood, winter willow and beige plaster. Ref 1 for painterly look, local materials and period environment, refs 2 and 3 for continuity.",
+    "reference_input": [
+      "web/dist/assets/scenes/shirt-home-v1.webp",
+      "web/dist/assets/portraits/shirt-changnam-v1.webp",
+      "web/dist/assets/portraits/shirt-mother-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "전체 이야기 삽화 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/shirt-clothes-sharing-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Man-nyeon Sasseu chapter 4, Changnam and his mother share clothes with their neighbors after a village fire.\nScene and reference roles: Cold quiet morning in a modest Korean village lane in the 1920s. A child who looks exactly like Changnam in ref 2 wears his worn dark period school jacket, his chest fully covered by the closed jacket. Show him carefully placing a folded bundle of salvaged clothes into the hands of one older neighbor, with his blind mother from ref 3 standing near the half-surviving doorway directing him by voice, one hand on its wood post, eyes naturally lowered. Two stoically cold neighbors wait farther away. Behind are a few charred thatch-roofed houses in the old street, evidence of a past fire only, no flame or disaster spectacle. Ordinary people, ordinary worn clothing, workaday restrained warm cold, slate gray air, umber wood, winter willow and beige plaster. Ref 1 for painterly look, local materials and period environment, refs 2 and 3 for continuity.",
+    "reference_input": [
+      "web/dist/assets/scenes/shirt-home-v1.webp",
+      "web/dist/assets/portraits/shirt-changnam-v1.webp",
+      "web/dist/assets/portraits/shirt-mother-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "다섯 작품 전체 이야기 읽기의 해당 대목에 표시",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v2.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story, correction of an existing Korean literary watercolor plate for 6th graders. Image 1 is the target to edit. Image 2 is only Hong Gil-dong's face / hair reference. Preserve Image 1's landscape 3:2 framing, open heavy wood and stone gate, island hills, water, historical tiled roofs, adult Gil-dong nearest the opening in three-quarter back view, restrained paper watercolor, fine ink and soft cloudy light. Change the two noticeably short childlike figures beside Gil-dong to clearly mature adult male officers. They are within a step of him on the SAME foreground depth plane, or beside and slightly ahead of him, and their heads and shoulders visibly reach roughly the height of his. Broad adult shoulders, weathered cheeks, adult hair buns or simple adult headwear and physically grounded adult posture. One can have a short beard with gray strands and both can wear historical period padded jackets and modest old armor. No children or young teens in the troops. This is the tense quiet after military entry in Yuldo. Show an empty market stall with closed wooden shutters or a rolled cloth awning and two anxious adult inhabitants peeking from inside the doorways at right, bodies half-hidden, hands holding the edges, brows mildly furrowed; the former smiling figure either gone or replaced by a guarded resident. No bustling market, welcoming gestures, celebration, crowd, drawn weapons, explicit violence, wounds or bodies. Let the wide town architecture and empty paving carry the atmosphere. All figures belong to a watercolor and thin-ink historical book illustration, analogous colors to target. Output just the revised image, no typography, panel line, signature or watermark.",
+    "reference_input": [
+      "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v1.png",
+      "web/dist/assets/portraits/gildong.jpg"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "Claude 검수 반영본 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/honggildong-yuldo-v2.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story, correction of an existing Korean literary watercolor plate for 6th graders. Image 1 is the target to edit. Image 2 is only Hong Gil-dong's face / hair reference. Preserve Image 1's landscape 3:2 framing, open heavy wood and stone gate, island hills, water, historical tiled roofs, adult Gil-dong nearest the opening in three-quarter back view, restrained paper watercolor, fine ink and soft cloudy light. Change the two noticeably short childlike figures beside Gil-dong to clearly mature adult male officers. They are within a step of him on the SAME foreground depth plane, or beside and slightly ahead of him, and their heads and shoulders visibly reach roughly the height of his. Broad adult shoulders, weathered cheeks, adult hair buns or simple adult headwear and physically grounded adult posture. One can have a short beard with gray strands and both can wear historical period padded jackets and modest old armor. No children or young teens in the troops. This is the tense quiet after military entry in Yuldo. Show an empty market stall with closed wooden shutters or a rolled cloth awning and two anxious adult inhabitants peeking from inside the doorways at right, bodies half-hidden, hands holding the edges, brows mildly furrowed; the former smiling figure either gone or replaced by a guarded resident. No bustling market, welcoming gestures, celebration, crowd, drawn weapons, explicit violence, wounds or bodies. Let the wide town architecture and empty paving carry the atmosphere. All figures belong to a watercolor and thin-ink historical book illustration, analogous colors to target. Output just the revised image, no typography, panel line, signature or watermark.",
+    "reference_input": [
+      "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v1.png",
+      "web/dist/assets/portraits/gildong.jpg"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "Claude 검수 반영 후 전체 이야기의 해당 대목에 표시",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v2.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story, background correction for an existing 6th-grade watercolor plate for Oscar Wilde's The Happy Prince. Image 1 is the target, image 2 is the swallow identity reference. Retain the original short-distance low angle, landscape 3:2 frame, delicate ink and watercolor on paper, softly cooled winter hues and foundry buildings distant at upper left. Retain the exact scale and relationship of the dark blue, closed-eyed little swallow at left and the two joined-looking halves of the gray cast lead heart lying at right. They are together where they have been DISCARDED, on the upper local surface of a plainly visible substantial dust heap in an old European foundry alley, not on exposed paving. Replace ALL cobblestones directly below and immediately behind the two precious things with the dirt and ash of the heap, subtly uneven, clearly piled above the thin edge of any side road; the heap fills at least the lower half behind and in front of them and is visible at small book size. Show obvious small clusters of broken pale earthenware bowl shards, dull cinders and ashes, folded-torn old cloth scraps, some gritty gray debris and frost interspersed, from a nineteenth-century period setting. Objects visibly touch and rest on the sloping heap with gentle contact shadows. Keep some clean negative space around their silhouettes inside the varied textures, but keep waste visible within a few inches of both. Remove the distracting large foreground anvil and bucket at right if needed. End on a quiet poignant view, no angel, glow, modern packaging, injury, blood, title, signature or watermark. The correction should look indistinguishable in watercolor/ink technique from Image 1.",
+    "reference_input": [
+      "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v1.png",
+      "web/dist/assets/portraits/prince-swallow-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "Claude 검수 반영본 생성 원본 보관"
+  },
+  "web/dist/assets/full-story/prince-heart-swallow-v2.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen.imagegen",
+    "model": "미확인 (도구 응답에 실제 모델 ID 없음)",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story, background correction for an existing 6th-grade watercolor plate for Oscar Wilde's The Happy Prince. Image 1 is the target, image 2 is the swallow identity reference. Retain the original short-distance low angle, landscape 3:2 frame, delicate ink and watercolor on paper, softly cooled winter hues and foundry buildings distant at upper left. Retain the exact scale and relationship of the dark blue, closed-eyed little swallow at left and the two joined-looking halves of the gray cast lead heart lying at right. They are together where they have been DISCARDED, on the upper local surface of a plainly visible substantial dust heap in an old European foundry alley, not on exposed paving. Replace ALL cobblestones directly below and immediately behind the two precious things with the dirt and ash of the heap, subtly uneven, clearly piled above the thin edge of any side road; the heap fills at least the lower half behind and in front of them and is visible at small book size. Show obvious small clusters of broken pale earthenware bowl shards, dull cinders and ashes, folded-torn old cloth scraps, some gritty gray debris and frost interspersed, from a nineteenth-century period setting. Objects visibly touch and rest on the sloping heap with gentle contact shadows. Keep some clean negative space around their silhouettes inside the varied textures, but keep waste visible within a few inches of both. Remove the distracting large foreground anvil and bucket at right if needed. End on a quiet poignant view, no angel, glow, modern packaging, injury, blood, title, signature or watermark. The correction should look indistinguishable in watercolor/ink technique from Image 1.",
+    "reference_input": [
+      "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v1.png",
+      "web/dist/assets/portraits/prince-swallow-v1.webp"
+    ],
+    "evidence": [
+      "evidence/media/full-story-illustrations-20261129.json"
+    ],
+    "copyright": "별도 권리 확인 미실시",
+    "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+    "usage": "Claude 검수 반영 후 전체 이야기의 해당 대목에 표시",
+    "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
   }
 }

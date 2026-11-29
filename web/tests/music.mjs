@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
-import { commonMusic, workMusic } from '../dist/music-registry.js';
+import { commonMusic, landingMusic, workMusic } from '../dist/music-registry.js';
 
 const run = process.argv[2];
 if (!run) throw Error('Pass a run started by verify/scripts/launch.sh');
@@ -222,13 +222,13 @@ try {
   await on(blocked.page);
   step('rejected play promise gives a short message and supports explicit retry', { recovered: await audioState(blocked.page), injectedRejection: true });
 
-  const broken = await open(null, page => page.route('**/assets/music/helios.mp3', route => route.fulfill({ status: 404, contentType: 'text/plain', body: 'missing in test' })));
+  const broken = await open(null, page => page.route(`**/${landingMusic.src}`, route => route.fulfill({ status: 404, contentType: 'text/plain', body: 'missing in test' })));
   await sound(broken.page);
   await broken.page.locator('#music-toggle').click();
   await broken.page.waitForFunction(() => /못했어요/.test(document.querySelector('#music-status').textContent));
   const failedFile = await off(broken.page);
   const fileMessage = await broken.page.locator('#music-status').innerText();
-  await broken.page.unroute('**/assets/music/helios.mp3');
+  await broken.page.unroute(`**/${landingMusic.src}`);
   await on(broken.page);
   assert.equal((await audioState(broken.page)).count, 1);
   step('file failure leaves music off; explicit retry uses the same audio', { failedFile, fileMessage, recovered: await audioState(broken.page), injected404: true });

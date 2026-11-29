@@ -37,7 +37,11 @@ try {
   checks.push({ sourceFilesVerified: manifest.source.length, isolatedCopyOutsideProject: true, shippedClassData: false, rebuild: manifest.rebuild, rebuildFrom: manifest.rebuildFrom });
   origin = await start();
   const page = await fetch(origin), guide = await fetch(origin + '/teacher-guide.html');
-  assert(page.ok && guide.ok); assert((await page.text()).includes('초등 6학년')); assert((await guide.text()).includes('교사 복구 열쇠'));
+  assert(page.ok && guide.ok);
+  const landing = await page.text();
+  assert.match(landing, /id="page-title"/);
+  assert.doesNotMatch(landing, /초등\s*6학년/);
+  assert((await guide.text()).includes('교사 복구 열쇠'));
   const key = 'ABCD-EFGH-JKMN';
   const teacher = await request('/api/classes', { episode: 'honggildong-v3', role: 'gildong', activityVersion: 'gildong-dialogue-v1', writingVersion: 'class-writing-v1', rosterVersion: 'class-roster-v1', teacherKey: key, groups: 1, requestId: randomUUID() }, null, 201);
   const code = teacher.snapshot.code, students = [];

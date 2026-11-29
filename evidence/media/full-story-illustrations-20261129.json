@@ -1,0 +1,394 @@
+{
+  "date": "2026-11-29",
+  "service": "OpenAI",
+  "tool": "image_gen.imagegen",
+  "model": "도구 응답에 실제 모델 ID가 없어 미확인",
+  "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
+  "review": "메인 세션이 기존 앱 참조 그림, 원작 대목과 생성물을 대조. 6장 로컬 채택.",
+  "entries": [
+    {
+      "id": "honggildong-eight",
+      "subject": "Hong Gil-dong chapter 10, the confused Joseon king examines the eight identical Gil-dongs, before their true nature is revealed.",
+      "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 10, the confused Joseon king examines the eight identical Gil-dongs, before their true nature is revealed.\nScene and reference roles: A sober wood-and-stone Joseon audience hall with restrained dancheong high above, seen obliquely across the stone floor. Exactly eight identical young Korean men, in two staggered clearly countable rows of four with every head and full figure separated; all eight have the same face, black tied-back hair, and austere blue-gray Joseon robe, drawn from reference 2, with subtle differences in gaze only. Leave space around each; no extra figure among the eight. On a low dais at rear right one dignified king in a muted red royal robe, with two peripheral officials in darker robes. Eye-level medium-wide with natural perspective, a still moment of disbelief, not an action scene. Reference 1 supplies line/drawing and paint behavior. Reference 2 supplies Gil-dong's exact face and hair. No straw, magic light, visual effects or montage.",
+      "reference_inputs": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        },
+        {
+          "path": "web/dist/assets/portraits/gildong.jpg",
+          "sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/honggildong-eight-gpt-v1.png",
+        "sha256": "21f309d4e6f3c4255e8337ec32dfec46018ee6986593d1ef93e4d5f30048f596",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-42d24166-73f5-4a64-ae8f-99495b8955db.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/honggildong-eight-v1.webp",
+        "sha256": "0bd49eaf75e4ff4574f1f9a6f9b6e087b25f5ec210cd72d24e43ab8b8aeece96",
+        "width": 1080,
+        "height": 720,
+        "bytes": 153322,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/honggildong-eight-gpt-v1.png",
+          "-o",
+          "web/dist/assets/full-story/honggildong-eight-v1.webp"
+        ]
+      },
+      "visual_check": "1열 4명과 2열 4명, 같은 얼굴과 옷, 왕과 신하를 따로 셈. 풀 인형 공개 전."
+    },
+    {
+      "id": "honggildong-departure",
+      "subject": "Hong Gil-dong chapter 12, leaving Joseon for Jedo after loading the rice given by the king.",
+      "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 12, leaving Joseon for Jedo after loading the rice given by the king.\nScene and reference roles: Pale autumn daylight, a broad Korean river opens toward the sea, the quiet Joseon shoreline recedes behind a few company boats. Near enough to recognize in the leading boat's foredeck stands the young Gil-dong from reference 2, same face and tied dark hair, in plain ash-blue cloth; two companions sit further aft. A modest pile of seed-rice bundles in rough straw sacks lower in the boat fixes the story context. Historical Korean broad wooden cargo sailing boats with one muted woven sail each, simple rigging, no European ship silhouettes. Feeling of resolve at leaving a familiar shore, wind on water, mountains in layered atmospheric ink wash, palette of subdued autumn olive, ash blue, warm ochre grey. Reference 1 for drawing and familiar Korean historical world, reference 3 for watercolor landscape, paper and water.",
+      "reference_inputs": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        },
+        {
+          "path": "web/dist/assets/portraits/gildong.jpg",
+          "sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808"
+        },
+        {
+          "path": "web/dist/assets/reading/tokki-shore-v1.webp",
+          "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/honggildong-departure-gpt-v1.png",
+        "sha256": "33f37cd7d8f5545864a429471e83420355f0702602c9801aa87c958ff7e1bdf3",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-67175751-b036-4029-88da-5115009c3aee.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/honggildong-departure-v1.webp",
+        "sha256": "290330f4fa95abba6f3d8a002f99e5778bf7c9b25f54e255e241202ded5d0283",
+        "width": 1080,
+        "height": 720,
+        "bytes": 179902,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/honggildong-departure-gpt-v1.png",
+          "-o",
+          "web/dist/assets/full-story/honggildong-departure-v1.webp"
+        ]
+      },
+      "visual_check": "낮의 옛 배와 벼 포대, 길동의 얼굴과 머리, 물길로 떠나는 일행."
+    },
+    {
+      "id": "honggildong-yuldo",
+      "subject": "Hong Gil-dong chapter 15, entering the capital of Yuldo after taking its fortress.",
+      "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Hong Gil-dong chapter 15, entering the capital of Yuldo after taking its fortress.\nScene and reference roles: A walled island seat set among hills and a far bend of water. The gate is open, its quiet stone road leading in past controlled slopes and gray-green rooflines. In the foreground, a three-quarter rear view of Gil-dong, recognizable from his profile and tied hair from ref 2, stands at the entrance with two small companions. Plain late Joseon-influenced cloth under modest dark period armor, posture still. At the side of the gate a resident looks toward the arrivals. Make it a morally quiet landscape, suggest an existing inhabited country with a market awning and several modest houses, no parade, no celebration, no fighting or injuries. Mountain margins and rooftops dissolve into light island haze. Historical East Asian architecture as found in a Korean folk novel visual world; ref 1 for ink drawing and paper, ref 3 for wash and nature.",
+      "reference_inputs": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        },
+        {
+          "path": "web/dist/assets/portraits/gildong.jpg",
+          "sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808"
+        },
+        {
+          "path": "web/dist/assets/reading/tokki-shore-v1.webp",
+          "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v1.png",
+        "sha256": "34cb8a70697884a7882a64d24aa9f87a07c1226e35cc16964c79bea9fdcbfad1",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-bb119ea1-ab10-41d6-ab18-ca509a3428c6.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/honggildong-yuldo-v1.webp",
+        "sha256": "687fd07038f6668318c4561021867655836ef5d90960c305b6bdb4359bda9b56",
+        "width": 1080,
+        "height": 720,
+        "bytes": 196314,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v1.png",
+          "-o",
+          "web/dist/assets/full-story/honggildong-yuldo-v1.webp"
+        ]
+      },
+      "visual_check": "열린 도성 문, 언덕·지붕·물길, 들어서는 길동과 바라보는 주민."
+    },
+    {
+      "id": "tokki-net",
+      "subject": "Tokkijeon chapter 6, the rabbit's second predicament on shore, caught in a hunter's fallen net.",
+      "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Tokkijeon chapter 6, the rabbit's second predicament on shore, caught in a hunter's fallen net.\nScene and reference roles: A woodland edge just inland from the coast, late afternoon; the same white-gray rabbit marked and proportioned as in both references, folded quietly against the earth under a loose dark hemp net. A small believable fly near the eye hints at the rabbit's plan. Low viewpoint at animal height; the rabbit's bright knowing eye, dark thin net line, warm clay and contemplative subdued green coastal scrub. Ears and paws naturally posed, visible wool texture in separate washes. No trap hardware, no wounds, no hunters, no anthropomorphic clothing. Ref 1 for the identity of the rabbit, earth tones, ink outline and analog paper; ref 2 only for identity. Make the net visually clear, old handmade knotted brown fibers over the rabbit.",
+      "reference_inputs": [
+        {
+          "path": "web/dist/assets/reading/tokki-shore-v1.webp",
+          "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+        },
+        {
+          "path": "web/dist/assets/portraits/rabbit.jpg",
+          "sha256": "ed1ff12e8e0cfbfab67aeadedfb7a16f5befbe61b3411fcbd157687c7075551d"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/tokki-net-gpt-v1.png",
+        "sha256": "74ce39dffb58cf34c2f8468013bdfd445a890fd9f613294b3f1f856317f4a9b7",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-7f6e0777-501a-4dc2-ab96-53f0820d4f48.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/tokki-net-v1.webp",
+        "sha256": "894a5165e99aabb79f52e3f742cbd24bbac8f412af299dbe451c3645c21634d0",
+        "width": 1080,
+        "height": 720,
+        "bytes": 190310,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/tokki-net-gpt-v1.png",
+          "-o",
+          "web/dist/assets/full-story/tokki-net-v1.webp"
+        ]
+      },
+      "visual_check": "기존 토끼와 이어지는 귀와 털, 몸에 덮인 매듭 그물, 눈가 가까운 파리."
+    },
+    {
+      "id": "prince-heart-swallow",
+      "subject": "The Happy Prince chapter 7, the two precious things: the small swallow and the lead heart.",
+      "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: The Happy Prince chapter 7, the two precious things: the small swallow and the lead heart.\nScene and reference roles: Ground-level still life as if found just before the angel's arrival, an unobtrusive corner behind an old European city foundry, soot-dark muted stone with a dusting of pale winter frost. In the center show the same little dark blue swallow as the character references, natural forked tail, delicate closed eye, lying still with wings gently folded, and two fitting pieces of a modest oxidized gray metal heart clearly readable together. No injury, no blood. Cold air and low soft side light touches the pair, a few indistinct bits of discarded cloth or scrap are pushed out of the focal area. Unsentimental and quiet, enough room for the small things to feel isolated. The gray split heart is a solid cast heart-shaped object, not anatomically realistic, not neon, no glow or ornament. Ref 1 gives the subdued winter light and exact world, ref 2 gives the bird.",
+      "reference_inputs": [
+        {
+          "path": "web/dist/assets/scenes/mayor-square-winter-pov-v2.webp",
+          "sha256": "fb49405c1486263779a957a55586ecf6b38f5d45d2b98d5b891f0204975a84ea"
+        },
+        {
+          "path": "web/dist/assets/portraits/prince-swallow-v1.webp",
+          "sha256": "cf3020208f3c4533876bd392ddb7a77c4cc4f12caace4a638b310402aedde074"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v1.png",
+        "sha256": "653db1dced97b5180f24dbb5f2d94e336b5db4e72d586e74d77f38f455063688",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-ba73a9d6-5ad4-495d-80d0-7457c52dd741.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/prince-heart-swallow-v1.webp",
+        "sha256": "1617903789e198434a4e6295920ad1bb7dd658f31b8545a62213c5daf9a9ae08",
+        "width": 1080,
+        "height": 720,
+        "bytes": 158392,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v1.png",
+          "-o",
+          "web/dist/assets/full-story/prince-heart-swallow-v1.webp"
+        ]
+      },
+      "visual_check": "겨울에 남은 제비와 두 조각 난 납 심장. 새 깃 색과 꼬리가 기존 제비와 이어짐."
+    },
+    {
+      "id": "shirt-clothes-sharing",
+      "subject": "Man-nyeon Sasseu chapter 4, Changnam and his mother share clothes with their neighbors after a village fire.",
+      "prompt": "Use case: illustration-story. Create one new standalone landscape 3:2 children's literary book plate, matching the existing series in the uploaded references. Paint authentic hand-brushed transparent watercolor and thin dark softly broken ink contours on subtly textured warm natural paper, measured colors, traditional illustrative realism, believable light and grounded spatial continuity. Preserve the traditional local visual style of the supplied scene reference including edge softness, weight of outlines, amount of paper showing and low chroma. Keep the main silhouettes with breathing room inside the frame and the key event readable at phone size. Image only, no title, letters, logos, signature, panels, graphic frames, modern objects, heavy digital painting, CGI, anime shading, cinematic effects, fantasy gold vignettes, coarse canvas overlay or colored banding.\n\nPrimary request: Man-nyeon Sasseu chapter 4, Changnam and his mother share clothes with their neighbors after a village fire.\nScene and reference roles: Cold quiet morning in a modest Korean village lane in the 1920s. A child who looks exactly like Changnam in ref 2 wears his worn dark period school jacket, his chest fully covered by the closed jacket. Show him carefully placing a folded bundle of salvaged clothes into the hands of one older neighbor, with his blind mother from ref 3 standing near the half-surviving doorway directing him by voice, one hand on its wood post, eyes naturally lowered. Two stoically cold neighbors wait farther away. Behind are a few charred thatch-roofed houses in the old street, evidence of a past fire only, no flame or disaster spectacle. Ordinary people, ordinary worn clothing, workaday restrained warm cold, slate gray air, umber wood, winter willow and beige plaster. Ref 1 for painterly look, local materials and period environment, refs 2 and 3 for continuity.",
+      "reference_inputs": [
+        {
+          "path": "web/dist/assets/scenes/shirt-home-v1.webp",
+          "sha256": "0f30bd3a8949c718bc65caf041390a899e459c3a3430966bdf138b00e9d29a2f"
+        },
+        {
+          "path": "web/dist/assets/portraits/shirt-changnam-v1.webp",
+          "sha256": "1ab88b9e31a9451a0b9662aae5500d55014f4cba72a32bf6b18d926e25d94b9e"
+        },
+        {
+          "path": "web/dist/assets/portraits/shirt-mother-v1.webp",
+          "sha256": "fc58860a0903b6a40a9b3c2362cd1253880b1192f5bf910d53635c4def04d89c"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/shirt-clothes-sharing-gpt-v1.png",
+        "sha256": "3f46a0a6a76d7f966c0bee6d486f1360da8d1305d9421f15396aeb3da27be3aa",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-ba68e2b9-1041-41dd-b21c-6dd66103a91b.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/shirt-clothes-sharing-v1.webp",
+        "sha256": "56877cbaa895c13c5acd59a9969a566934ed4ca9941dcf9a0e24034324312541",
+        "width": 1080,
+        "height": 720,
+        "bytes": 162232,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/shirt-clothes-sharing-gpt-v1.png",
+          "-o",
+          "web/dist/assets/full-story/shirt-clothes-sharing-v1.webp"
+        ]
+      },
+      "visual_check": "창남과 어머니, 주고받는 옷, 뒤쪽의 탄 지붕과 당시 마을의 생활 모습."
+    }
+  ],
+  "service_terms_review": {
+    "checked_on": "2026-11-29",
+    "sources": [
+      {
+        "url": "https://openai.com/en-GB/policies/row-terms-of-use/",
+        "section": "Content / Ownership of content"
+      },
+      {
+        "url": "https://openai.com/policies/services-agreement/",
+        "section": "4.1 and 4.3, Customer Content"
+      }
+    ],
+    "notes": "공개 약관의 산출물 조항은 OpenAI와 이용자 사이에서 적용 법이 허용하는 범위의 산출물 권리를 설명한다. 참조 원본은 개별 매체 이력에 연결한다."
+  },
+  "revisions": [
+    {
+      "id": "honggildong-yuldo",
+      "version": "v2",
+      "finding": "F1",
+      "prompt": "Use case: illustration-story, correction of an existing Korean literary watercolor plate for 6th graders. Image 1 is the target to edit. Image 2 is only Hong Gil-dong's face / hair reference. Preserve Image 1's landscape 3:2 framing, open heavy wood and stone gate, island hills, water, historical tiled roofs, adult Gil-dong nearest the opening in three-quarter back view, restrained paper watercolor, fine ink and soft cloudy light. Change the two noticeably short childlike figures beside Gil-dong to clearly mature adult male officers. They are within a step of him on the SAME foreground depth plane, or beside and slightly ahead of him, and their heads and shoulders visibly reach roughly the height of his. Broad adult shoulders, weathered cheeks, adult hair buns or simple adult headwear and physically grounded adult posture. One can have a short beard with gray strands and both can wear historical period padded jackets and modest old armor. No children or young teens in the troops. This is the tense quiet after military entry in Yuldo. Show an empty market stall with closed wooden shutters or a rolled cloth awning and two anxious adult inhabitants peeking from inside the doorways at right, bodies half-hidden, hands holding the edges, brows mildly furrowed; the former smiling figure either gone or replaced by a guarded resident. No bustling market, welcoming gestures, celebration, crowd, drawn weapons, explicit violence, wounds or bodies. Let the wide town architecture and empty paving carry the atmosphere. All figures belong to a watercolor and thin-ink historical book illustration, analogous colors to target. Output just the revised image, no typography, panel line, signature or watermark.",
+      "reference_inputs": [
+        {
+          "path": "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v1.png",
+          "sha256": "34cb8a70697884a7882a64d24aa9f87a07c1226e35cc16964c79bea9fdcbfad1"
+        },
+        {
+          "path": "web/dist/assets/portraits/gildong.jpg",
+          "sha256": "1ff307d2406592dbcb79624bd4ef91dd7500d4bd79760f6bd3def28dba3b0808"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v2.png",
+        "sha256": "98e7a52040c31c82079295323575639f40357ecc202ed529fd3764c64c06c5bd",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-9a53d477-8d20-4d71-8c2a-d796a0c8c20a.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/honggildong-yuldo-v2.webp",
+        "sha256": "f4217b5851fd790bed20704155c32fe0fc9304d3a812170d27f1d21682485b40",
+        "width": 1080,
+        "height": 720,
+        "bytes": 189934,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/honggildong-yuldo-gpt-v2.png",
+          "-o",
+          "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+        ]
+      },
+      "replaces": "web/dist/assets/full-story/honggildong-yuldo-v1.webp",
+      "visual_check": "성인 동행 장수 둘, 빈 길과 닫힌 장터, 주민은 문 안에서 조심스럽게 지켜본다. 섬 풍경과 수채화는 이어진다."
+    },
+    {
+      "id": "prince-heart-swallow",
+      "version": "v2",
+      "finding": "F3",
+      "prompt": "Use case: illustration-story, background correction for an existing 6th-grade watercolor plate for Oscar Wilde's The Happy Prince. Image 1 is the target, image 2 is the swallow identity reference. Retain the original short-distance low angle, landscape 3:2 frame, delicate ink and watercolor on paper, softly cooled winter hues and foundry buildings distant at upper left. Retain the exact scale and relationship of the dark blue, closed-eyed little swallow at left and the two joined-looking halves of the gray cast lead heart lying at right. They are together where they have been DISCARDED, on the upper local surface of a plainly visible substantial dust heap in an old European foundry alley, not on exposed paving. Replace ALL cobblestones directly below and immediately behind the two precious things with the dirt and ash of the heap, subtly uneven, clearly piled above the thin edge of any side road; the heap fills at least the lower half behind and in front of them and is visible at small book size. Show obvious small clusters of broken pale earthenware bowl shards, dull cinders and ashes, folded-torn old cloth scraps, some gritty gray debris and frost interspersed, from a nineteenth-century period setting. Objects visibly touch and rest on the sloping heap with gentle contact shadows. Keep some clean negative space around their silhouettes inside the varied textures, but keep waste visible within a few inches of both. Remove the distracting large foreground anvil and bucket at right if needed. End on a quiet poignant view, no angel, glow, modern packaging, injury, blood, title, signature or watermark. The correction should look indistinguishable in watercolor/ink technique from Image 1.",
+      "reference_inputs": [
+        {
+          "path": "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v1.png",
+          "sha256": "653db1dced97b5180f24dbb5f2d94e336b5db4e72d586e74d77f38f455063688"
+        },
+        {
+          "path": "web/dist/assets/portraits/prince-swallow-v1.webp",
+          "sha256": "cf3020208f3c4533876bd392ddb7a77c4cc4f12caace4a638b310402aedde074"
+        }
+      ],
+      "generated_original": {
+        "path": "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v2.png",
+        "sha256": "4c521bc0d2a8a4d87aaf235d5699bbe4a763004da44c043cf817e7c1876738b8",
+        "width": 1536,
+        "height": 1024
+      },
+      "tool_saved_output": "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-f21681ad-4474-4ec8-807b-cb648cb0dd59.png",
+      "derivative": {
+        "path": "web/dist/assets/full-story/prince-heart-swallow-v2.webp",
+        "sha256": "dba402e19ee735a1acd72b782bfc7a60e0d8e2e9bfb6e06c8dac0067851853cf",
+        "width": 1080,
+        "height": 720,
+        "bytes": 197282,
+        "command": [
+          "cwebp",
+          "-quiet",
+          "-q",
+          "84",
+          "-m",
+          "6",
+          "-resize",
+          "1080",
+          "720",
+          "output/assets/full-story-illustrations-2026-11-29/prince-heart-swallow-gpt-v2.png",
+          "-o",
+          "web/dist/assets/full-story/prince-heart-swallow-v2.webp"
+        ]
+      },
+      "replaces": "web/dist/assets/full-story/prince-heart-swallow-v1.webp",
+      "visual_check": "제비와 갈라진 납 심장이 서리·재·깨진 그릇·낡은 천이 쌓인 더미 위에 놓인다. 화면에는 천사가 나오지 않는다."
+    }
+  ]
+}

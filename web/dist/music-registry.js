@@ -1,23 +1,23 @@
 export const commonMusic = Object.freeze({
-  title: 'Growing Up',
-  artist: 'Scott Buckley',
-  src: 'assets/music/growing-up.mp3',
-  sourcePage: 'https://www.scottbuckley.com.au/library/growing-up/',
+  title: '74. Blumenlied (Flower Song)_ 꽃노래_국악',
+  artist: '한국저작권위원회',
+  src: 'assets/music/bookshelf-flower-song.mp3',
+  sourcePage: 'https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13159103&menuNo=200020',
   license: 'CC BY 4.0',
-  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-  modification: '원본 무편집',
-  attribution: "'Growing Up' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.ko',
+  modification: '음량 조절·시작 0.75초/끝 1.5초 페이드·MP3 재인코딩',
+  attribution: '74. Blumenlied (Flower Song)_ 꽃노래_국악 — 한국저작권위원회 · CC BY 4.0 · https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13159103&menuNo=200020 · 음량 조절·시작 0.75초/끝 1.5초 페이드·MP3 재인코딩',
 });
 
 export const landingMusic = Object.freeze({
-  title: 'Helios',
+  title: 'Amberlight',
   artist: 'Scott Buckley',
-  src: 'assets/music/helios.mp3',
-  sourcePage: 'https://www.scottbuckley.com.au/library/helios/',
+  src: 'assets/music/amberlight.mp3',
+  sourcePage: 'https://www.scottbuckley.com.au/library/amberlight/',
   license: 'CC BY 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   modification: '원본 무편집',
-  attribution: "'Helios' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  attribution: "'Amberlight' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
 });
 
 export const workMusic = Object.freeze({

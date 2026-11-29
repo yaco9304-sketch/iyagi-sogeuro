@@ -138,6 +138,7 @@
 }
 .ending-card h2 { margin: 0 0 var(--ui-space-1); font-size: var(--ui-text-md); }
 .ending-card p { margin: 0; }
+.ending-card p + p { margin-block-start: var(--ui-space-2); }
 .ending-lens { margin-block: var(--ui-space-3); }
 .ending-lens p { margin: 0 0 var(--ui-space-2); font-weight: 600; }
 .ending-lens .ending-lens__options { display: flex; flex-wrap: wrap; gap: var(--ui-space-2); }

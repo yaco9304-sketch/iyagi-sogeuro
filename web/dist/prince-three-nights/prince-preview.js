@@ -29,7 +29,7 @@
     mod
   ));
 
-  // web/dist/react/shared-6BQSIVVD.js
+  // dist/react/shared-6BQSIVVD.js
   var g = Object.create;
   var f = Object.defineProperty;
   var h = Object.getOwnPropertyDescriptor;
@@ -49,7 +49,7 @@
   };
   var n = (b, a2, c2) => (c2 = b != null ? g(j(b)) : {}, l(a2 || !b || !b.__esModule ? f(c2, "default", { value: b, enumerable: true }) : c2, b));
 
-  // web/dist/react/shared-6B7W2YSO.js
+  // dist/react/shared-6B7W2YSO.js
   var J0 = m((N) => {
     "use strict";
     var Rf = /* @__PURE__ */ Symbol.for("react.transitional.element"), ed = /* @__PURE__ */ Symbol.for("react.portal"), fd = /* @__PURE__ */ Symbol.for("react.fragment"), cd = /* @__PURE__ */ Symbol.for("react.strict_mode"), id = /* @__PURE__ */ Symbol.for("react.profiler"), vd = /* @__PURE__ */ Symbol.for("react.consumer"), yd = /* @__PURE__ */ Symbol.for("react.context"), od = /* @__PURE__ */ Symbol.for("react.forward_ref"), md = /* @__PURE__ */ Symbol.for("react.suspense"), dd = /* @__PURE__ */ Symbol.for("react.memo"), Q0 = /* @__PURE__ */ Symbol.for("react.lazy"), hd = /* @__PURE__ */ Symbol.for("react.activity"), gd = /* @__PURE__ */ Symbol.for("react.view_transition"), q0 = Symbol.iterator;
@@ -8352,7 +8352,7 @@ Error generating stack: ` + a2.message + `
     ad.exports = ud();
   });
 
-  // web/dist/react/shared-JW2WUYAR.js
+  // dist/react/shared-JW2WUYAR.js
   var a = n(Xf(), 1);
   var o = n(RS(), 1);
   function u({ title: n3, label: i3 = n3, children: l2 }) {
@@ -8362,7 +8362,7 @@ Error generating stack: ` + a2.message + `
     }, children: [(0, o.jsxs)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [(0, o.jsx)("circle", { cx: "12", cy: "12", r: "9" }), (0, o.jsx)("path", { d: "M12 10v7m0-10v.1" })] }), (0, o.jsx)("span", { children: i3 }), (0, o.jsx)("span", { className: "story-info-view", children: "\uBCF4\uAE30" })] }), (0, o.jsxs)("dialog", { id: t, className: "story-info-dialog", ref: e, "aria-labelledby": `${t}-title`, children: [(0, o.jsxs)("header", { className: "story-info-header", children: [(0, o.jsx)("h2", { id: `${t}-title`, children: n3 }), (0, o.jsxs)("button", { type: "button", className: "story-info-close", autoFocus: true, "aria-label": "\uC548\uB0B4 \uB2EB\uAE30", onClick: () => e.current?.close(), children: ["\uB2EB\uAE30 ", (0, o.jsx)("span", { "aria-hidden": "true", children: "\xD7" })] })] }), (0, o.jsx)("div", { className: "story-info-body", children: l2 }), (0, o.jsx)("footer", { className: "story-info-footer", children: (0, o.jsx)("button", { type: "button", className: "story-button", onClick: () => e.current?.close(), children: "\uB2EB\uACE0 \uACC4\uC18D\uD558\uAE30" }) })] })] });
   }
 
-  // web/dist/react/shared-GG6V3VDR.js
+  // dist/react/shared-GG6V3VDR.js
   var r = () => new Error("\uC774\uC57C\uAE30 \uC815\uBCF4\uC758 \uD615\uC2DD\uC744 \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694. \uB2E4\uC2DC \uC5F0\uACB0\uD574 \uC8FC\uC138\uC694.");
   function c(n3) {
     if (!n3 || typeof n3 != "object" || Array.isArray(n3)) throw r();
@@ -8381,7 +8381,7 @@ Error generating stack: ` + a2.message + `
     return n3.map((t) => o2(t));
   }
 
-  // web/dist/role-briefing-view.js
+  // dist/role-briefing-view.js
   var frames = {
     rabbit: {
       known: "\uC6A9\uC655\uC774 \uBCD1\uC744 \uACE0\uCE58\uB824\uACE0 \uB0B4 \uAC04\uC744 \uAD6C\uD55C\uB2E4. \uC790\uB77C\uC640 \uD568\uAED8 \uC218\uAD81\uC5D0 \uC640 \uC788\uB2E4.",
@@ -8454,7 +8454,7 @@ Error generating stack: ` + a2.message + `
     return frames[roleId] ? { ...frames[roleId] } : null;
   }
 
-  // web/dist/work-reading-route.js
+  // dist/work-reading-route.js
   var workReadingRoutes = {
     "palace-draft-v4": {
       title: "\uD1A0\uB07C\uC804",
@@ -8546,13 +8546,13 @@ Error generating stack: ` + a2.message + `
     }
   };
 
-  // web/dist/reading-support.js
+  // dist/reading-support.js
   var thoughtChanges = { same: "\uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC608\uC694", clearer: "\uC0DD\uAC01\uC740 \uAC19\uACE0, \uAE4C\uB2ED\uC774 \uB354 \uBD84\uBA85\uD574\uC84C\uC5B4\uC694", changed: "\uC0DD\uAC01\uC774 \uB2EC\uB77C\uC84C\uC5B4\uC694" };
   function reflectionWritingHint(hasFirstThought) {
     return hasFirstThought ? "\uCC98\uC74C \uC0DD\uAC01\uACFC \uACAC\uC8FC\uC5B4, \uC9C0\uAE08 \uC0DD\uAC01\uC758 \uAE4C\uB2ED\uC774 \uB418\uB294 \uB9D0\uC744 \uC368 \uBCF4\uC138\uC694. \uC0DD\uAC01\uC774 \uADF8\uB300\uB85C\uC5EC\uB3C4 \uAD1C\uCC2E\uC544\uC694." : "\uC791\uD488\uC5D0\uC11C \uC5B4\uB5A4 \uB9D0\uC774\uB098 \uD589\uB3D9\uC744 \uC77D\uACE0 \uADF8\uB807\uAC8C \uC0DD\uAC01\uD588\uB294\uC9C0 \uD568\uAED8 \uC368 \uBCF4\uC138\uC694.";
   }
 
-  // web/dist/work-introduction-data.js
+  // dist/work-introduction-data.js
   var workIntroductions = {
     "honggildong-v3": {
       "title": "\uD64D\uAE38\uB3D9\uC804",
@@ -8811,12 +8811,12 @@ Error generating stack: ` + a2.message + `
     }
   };
 
-  // web/dist/sound-effects.js
+  // dist/sound-effects.js
   function playEffect(name) {
     globalThis.document?.dispatchEvent(new CustomEvent("iyagi-sound", { detail: name }));
   }
 
-  // web/dist/react/prince-workspace.js
+  // dist/react/prince-workspace.js
   var ft = n(Xf(), 1);
   var ht = n(rS(), 1);
   var A = n(Xf(), 1);
@@ -9560,7 +9560,7 @@ Error generating stack: ` + a2.message + `
     } };
   }
 
-  // web/experiments/prince-reading-settings.js
+  // experiments/prince-reading-settings.js
   async function mountPrinceReadingSettings() {
     if (document.body.dataset.production !== "true") return;
     document.body.dataset.bgmContext = "solo";
@@ -9570,7 +9570,7 @@ Error generating stack: ` + a2.message + `
     return mountReadingSettings({ variant: "prince", assetBase });
   }
 
-  // web/experiments/prince-preview.js
+  // experiments/prince-preview.js
   var application = Tn(document.querySelector("#prince-root"));
   application.start();
   mountPrinceReadingSettings();
