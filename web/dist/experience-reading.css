@@ -80,6 +80,7 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
 .first-reading-stage.first-reading-spread {
   display: grid;
   grid-template-columns: var(--paper-columns);
+  grid-template-rows: minmax(0, 1fr) auto;
   position: relative;
   max-inline-size: none;
   min-block-size: min(36rem, calc(100svh - 9rem));
@@ -94,7 +95,8 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
   --ink: var(--opening-ink);
 }
 
-.first-reading-left, .first-reading-right {
+.first-reading-leaves { display: contents; }
+.first-reading-left, .first-reading-right, .first-reading-spread .first-reading-actions {
   min-inline-size: 0;
   padding-block: clamp(1.4rem, 5.5vh, 3.5rem) clamp(1.2rem, 3vh, 2rem);
   padding-inline: clamp(1.15rem, 3.9vw, 3.9rem);
@@ -106,37 +108,44 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
   background-blend-mode: multiply, normal, normal;
 }
 .first-reading-left {
+  grid-row: 1 / -1;
   --opening-fold: linear-gradient(90deg, #a0876640, transparent 18px, transparent calc(100% - 48px), #9d826b14 calc(100% - 22px), #664a3051);
-  gap: clamp(1rem, 3vh, 1.6rem);
+  gap: clamp(1.2rem, 3vh, 1.8rem);
   border-radius: 4px 0 0 3px;
 }
-.first-reading-right {
+.first-reading-right, .first-reading-spread .first-reading-actions {
   --opening-fold: linear-gradient(90deg, #69503a73, #8b68492d 8px, #aa917015 21px, transparent 52px, transparent calc(100% - 16px), #b1956430);
-  gap: clamp(1rem, 2.5vh, 1.6rem);
-  border-radius: 0 4px 3px 0;
+  grid-column: 2;
 }
-.first-reading-header h1 {
+.first-reading-right {
+  gap: clamp(1rem, 2.5vh, 1.6rem);
+  border-radius: 0 4px 0 0;
+}
+.first-reading-header h1,
+.first-reading-passage-head h2 {
   margin: 0;
   color: inherit;
-  font-size: calc(clamp(1.55rem, 1.1rem + 1.15vw, 2.12rem) * var(--read-scale, 1));
+  font-size: calc(clamp(1.65rem, 1.2rem + 1.23vw, 2.35rem) * var(--read-scale, 1));
   line-height: 1.3;
-  text-wrap: balance;
 }
 .first-reading-situation-title {
-  margin: 0 0 .85rem;
+  margin: 0;
+  padding-block-end: .65rem;
+  border-block-end: 1px solid var(--opening-rule);
   font: 700 calc(.95rem * var(--read-scale, 1))/1.5 system-ui, sans-serif;
   color: var(--opening-muted);
 }
 .first-reading-situation .role-briefing-facts {
   margin: 0;
   display: grid;
-  gap: .66rem;
-  font: 400 calc(.96rem * var(--read-scale, 1))/1.65 system-ui, sans-serif;
+  font: 400 calc(clamp(.97rem, .82rem + .24vw, 1.08rem) * var(--read-scale, 1))/1.65 system-ui, sans-serif;
 }
 .first-reading-situation .role-briefing-facts > div {
   display: grid;
-  grid-template-columns: minmax(5.8em, max-content) minmax(0, 1fr);
-  column-gap: .7em;
+  grid-template-columns: 6.3em minmax(0, 1fr);
+  gap: .15rem .75em;
+  padding-block: .6rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--opening-rule) 45%, transparent);
 }
 .first-reading-situation .role-briefing-facts dt {
   font-weight: 700;
@@ -144,26 +153,24 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
 }
 .first-reading-situation .role-briefing-facts dd { margin: 0; }
 .first-reading-boundary-note {
-  margin: 1rem 0 0;
+  margin: .9rem 0 0;
   font: 400 calc(.83rem * var(--read-scale, 1))/1.65 system-ui, sans-serif;
   color: var(--opening-muted);
 }
 
-.first-reading-book-body { max-inline-size: 38rem; }
-.first-reading-passage-head { margin-block-end: clamp(.9rem, 2.3vh, 1.4rem); }
-.first-reading-passage-head h2 {
-  margin: .25rem 0 0;
-  color: inherit;
-  font-size: calc(clamp(1.45rem, 1.08rem + 1.35vw, 2.2rem) * var(--read-scale, 1));
-  line-height: 1.32;
-  text-wrap: balance;
+.first-reading-book-body { max-inline-size: 42rem; }
+.first-reading-passage-head {
+  margin-block-end: clamp(.9rem, 2.3vh, 1.4rem);
+  padding-block-end: .85rem;
+  border-block-end: 1px solid var(--opening-rule);
 }
 .first-reading-edition-label {
-  display: block;
+  margin: .38rem 0 0;
   font: 500 calc(.78rem * var(--read-scale, 1))/1.45 system-ui, sans-serif;
   color: var(--opening-muted);
 }
 .first-reading-spread .first-reading-passage {
+  font-size: calc(clamp(1.13rem, .98rem + .37vw, 1.4rem) * var(--read-scale, 1));
   line-height: max(1.78, var(--reader-line-height, 1.7));
 }
 .first-reading-context > span {
@@ -208,28 +215,44 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
 }
 .first-reading-spread .first-reading-actions {
   position: static;
-  margin-block-start: auto;
-  padding: 0;
-  background: transparent;
-  border: 0;
+  grid-row: 2;
+  flex-direction: row;
+  justify-content: flex-end;
+  margin: 0;
+  padding-block: .65rem clamp(.9rem, 2.2vh, 1.5rem);
+  border-block-start: 1px solid color-mix(in srgb, var(--opening-rule) 40%, transparent);
+  border-radius: 0 0 3px 0;
 }
 .first-reading-spread .first-reading-actions .story-button {
   padding: .65rem 1.2rem;
   border-radius: 3px;
   box-shadow: none;
 }
+html:not([data-contrast="contrast"]) .first-reading-spread .first-reading-actions .story-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff9f1;
+}
+:is(.first-reading-left, .first-reading-right):focus-visible { outline-offset: -3px; }
 
 @media (max-width: 47.99rem) {
   .first-reading-stage.first-reading-spread {
     grid-template-columns: minmax(0, 1fr);
     min-block-size: 0;
   }
-  .first-reading-left, .first-reading-right {
+  .first-reading-leaves {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+  }
+  .first-reading-left, .first-reading-right, .first-reading-spread .first-reading-actions {
     --opening-fold: linear-gradient(90deg, #a0876628, transparent 12px, transparent calc(100% - 12px), #a0876624);
+    grid-column: 1;
     padding: 1.2rem clamp(1.05rem, 5vw, 1.7rem);
   }
-  .first-reading-left { border-radius: 4px 4px 0 0; border-block-end: 1px solid var(--opening-rule); }
-  .first-reading-right { border-radius: 0 0 3px 3px; }
+  .first-reading-left { grid-row: auto; border-radius: 4px 4px 0 0; border-block-end: 1px solid var(--opening-rule); }
+  .first-reading-right { border-radius: 0; }
+  .first-reading-spread .first-reading-actions { padding-block: .6rem .8rem; }
   .first-reading-situation .role-briefing-facts > div {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -241,12 +264,12 @@ html[data-contrast="contrast"] .paper-book--opening {
   --opening-muted: #000;
   --opening-rule: #000;
 }
-html[data-contrast="contrast"] .paper-book--opening :is(.first-reading-left,.first-reading-right) {
+html[data-contrast="contrast"] .paper-book--opening :is(.first-reading-left, .first-reading-right, .first-reading-actions) {
   background: #fff;
   --accent: #000;
 }
 @media (forced-colors: active) {
-  .paper-book--opening :is(.first-reading-left,.first-reading-right) {
+  .paper-book--opening :is(.first-reading-left, .first-reading-right, .first-reading-actions) {
     background: Canvas;
     color: CanvasText;
   }

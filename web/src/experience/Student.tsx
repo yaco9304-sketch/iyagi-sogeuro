@@ -1,7 +1,7 @@
 import { sceneLine } from '../../dist/prince-scene-lines.js';
 import { reactionVideoForEvent } from '../../dist/reaction-videos.js';
 import { useReactionFilm } from './ReactionFilm.js';
-import { ScenePassage, SceneComposer } from './PrincePassage.js';
+import { ScenePassage, ScenePageNavigation, SceneComposer } from './PrincePassage.js';
 import { passagePages } from './prince-passages.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
@@ -92,7 +92,7 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
       target.focus({ preventScroll: true });
       const readingArea = pane.getBoundingClientRect();
       const content = target.getBoundingClientRect();
-      if (content.bottom > readingArea.bottom - 16) {
+      if (content.top > readingArea.bottom - 48) {
         pane.scrollTop = Math.max(0, content.top - readingArea.top - 12);
       }
     }
@@ -107,9 +107,10 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   const phase = view.myTurn ? choosing ? 'decision' : 'reading' : 'partner';
   const last = view.events.at(-1);
   const textReply = solo && hasDeepEnsemble(view.edition) && last?.id === view.revision && last.actor !== view.seat && !reactionVideoForEvent(view, last);
-  const proseFirstReading = streamlinedTurn && staged && view.myTurn && !choosing;
+  const reading = staged && view.myTurn && !choosing;
+  const proseFirstReading = streamlinedTurn && reading;
 
-  const passage = <ScenePassage pages={pages} index={page} turnPage={index => updatePosition({ page: index, choosing: false }, 'scene-passage')} onChoose={choose} />;
+  const passage = <ScenePassage pages={pages} index={page} />;
   const referenceLinks = <div className="footer-actions">{upgrade ? <Button action="restart" store={store}>확장판으로 새로 시작</Button> : null}<Button action="history" store={store}>지금까지 오간 말</Button><Button action="reading" store={store}>원작 찾아보기</Button>{canGoBack && <button type="button" onClick={store.previousChoice}>← 이전 선택으로</button>}</div>;
 
   return <div className="paper-book paper-book--scene">
@@ -120,37 +121,41 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
           {art ? <SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} />
             : image ? <img src={`assets/portraits/${image}`} alt="" /> : null}
         </aside>
-        <section className="turn-main paper-leaf paper-copy" ref={paper} aria-label="장면 본문" tabIndex={0}>
-          <Heading scene={scene} inBook />
-          {paused ? <p className="waiting">선생님이 잠시 멈췄어요.</p> : null}
-          {staged && view.myTurn ? <nav className="scene-phase-nav" aria-label="지금의 장면">
-            <button type="button" aria-pressed={!choosing} onClick={read}>장면 읽기</button>
-            <button type="button" aria-pressed={choosing} onClick={choose}>행동 고르기</button>
-          </nav> : null}
-          {proseFirstReading ? <>
-            <StateChangeNote board={board} motionKey={String(view.revision)} />
-            {passage}
-            {view.events.length ? <details key={view.revision} className="decision-exchange" open={textReply || undefined}><summary>방금 오간 말과 행동</summary><RecentExchange view={view} solo={solo} /></details> : null}
-            <StateBoard board={board} motionKey={String(view.revision)} folded />
-          </> : <>
-            <StateBoard board={board} motionKey={String(view.revision)} compact={staged && (view.myTurn ? choosing : streamlinedTurn)} folded={choosing && hasDeepEnsemble(view.edition)} />
-            {staged && choosing && view.myTurn && view.events.length ? <details className="decision-exchange"><summary>방금 오간 말과 행동</summary><RecentExchange view={view} solo={solo} /></details> : <RecentExchange view={view} solo={solo} />}
-            {view.myTurn && (staged ? !choosing && passage : <p className="prose">{view.text}</p>)}
-          </>}
-          {view.myTurn ? (!staged || choosing) && <form id="act" onSubmit={event => { event.preventDefault(); if (screen.askLens) setLensFor(view.revision); else void store.submit(view.revision); }}>
-            <fieldset className="actions"><legend id="action-title" tabIndex={-1}>어떻게 할까요?</legend>
-              {view.choices.map(choice => <label key={choice.id} htmlFor={`choice-${choice.id}`}><input id={`choice-${choice.id}`} type="radio" name="action" value={choice.id} checked={draft.selected === choice.id} required disabled={blocked} onChange={() => { store.setLens(''); store.select(choice.id); setLensFor(-1); }} />{!revised && choice.costs?.length ? <span className="choice-with-costs">{choice.label}<span className="choice-costs">{choice.costs.map(cost => `${cost.label} ${signed(cost.change)}`).join(' · ')}</span></span> : choice.label}</label>)}
-            </fieldset>
-            <SceneComposer modal={staged} filled={Boolean(draft.text.trim())}>
-              <label htmlFor="speech">상대에게 전할 말 · 선택</label>
-              <textarea id="speech" maxLength={500} aria-describedby="speech-hint" value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />
-              <p id="speech-hint" className="small">선택한 행동으로 이야기가 이어져요. {solo ? '내가 쓴 말은 내 기록에 남아요.' : privateAction ? '혼자 살핀 내용은 선생님과 내 기록에 남아요.' : '내가 쓴 말은 같은 쌍의 상대와 선생님에게 보여요.'}</p>
-            </SceneComposer>
-            {askingLens ? <div className="lens-choice" role="group" aria-labelledby="lens-question"><span id="lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</span>{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} disabled={blocked} onClick={() => { store.setLens(id); void store.submit(view.revision); }}>{label}</button>)}<button type="button" className="text-button" onClick={() => { setLensFor(-1); document.getElementById('action-title')?.focus(); }}>행동 다시 고르기</button></div> : <button type="submit" className="primary" disabled={blocked}>이 행동 전하기</button>}
-          </form> : <section className="turn-handoff" aria-label="다음 반응"><span className="handoff-person" aria-hidden="true">{portraits[view.partnerRole] ? <img src={`assets/portraits/${portraits[view.partnerRole]}`} width={56} height={56} alt="" /> : view.partnerRole}</span><div className="handoff-copy"><h2>{view.partnerRole}의 차례</h2>{!solo || !streamlinedTurn ? <p>{solo ? '어떤 반응이 돌아오는지 확인해 보세요.' : scene.partner?.connected === false ? '연결이 끊겼어요. 선생님에게 복구코드를 부탁해요.' : `${scene.partner?.nickname ?? '상대'}의 선택을 기다리고 있어요.`}</p> : null}</div>{solo ? <Button action="npc" store={store} primary disabled={blocked}>{view.partnerRole}의 반응 보기</Button> : null}</section>}
-          {referenceLinks}
-          {closed && <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></div>}
-        </section>
+        <div className="paper-leaf paper-right-page">
+          <section className="turn-main paper-copy" ref={paper} aria-label="장면 본문" tabIndex={0}>
+            <Heading scene={scene} inBook />
+            {paused ? <p className="waiting">선생님이 잠시 멈췄어요.</p> : null}
+            {staged && view.myTurn ? <nav className="scene-phase-nav" aria-label="지금의 장면">
+              <button type="button" aria-pressed={!choosing} onClick={read}>장면 읽기</button>
+              <button type="button" aria-pressed={choosing} onClick={choose}>행동 고르기</button>
+            </nav> : null}
+            {proseFirstReading ? <>
+              <StateChangeNote board={board} motionKey={String(view.revision)} />
+              {passage}
+              {view.events.length ? <details key={view.revision} className="decision-exchange" open={textReply || undefined}><summary>방금 오간 말과 행동</summary><RecentExchange view={view} solo={solo} /></details> : null}
+              <StateBoard board={board} motionKey={String(view.revision)} folded />
+            </> : <>
+              <StateBoard board={board} motionKey={String(view.revision)} compact={staged && (view.myTurn ? choosing : streamlinedTurn)} folded={choosing && hasDeepEnsemble(view.edition)} />
+              {staged && choosing && view.myTurn && view.events.length ? <details className="decision-exchange"><summary>방금 오간 말과 행동</summary><RecentExchange view={view} solo={solo} /></details> : <RecentExchange view={view} solo={solo} />}
+              {view.myTurn && (staged ? !choosing && passage : <p className="prose">{view.text}</p>)}
+            </>}
+            {view.myTurn ? (!staged || choosing) && <form id="act" onSubmit={event => { event.preventDefault(); if (screen.askLens) setLensFor(view.revision); else void store.submit(view.revision); }}>
+              <fieldset className="actions"><legend id="action-title" tabIndex={-1}>어떻게 할까요?</legend>
+                {view.choices.map(choice => <label key={choice.id} htmlFor={`choice-${choice.id}`}><input id={`choice-${choice.id}`} type="radio" name="action" value={choice.id} checked={draft.selected === choice.id} required disabled={blocked} onChange={() => { store.setLens(''); store.select(choice.id); setLensFor(-1); }} />{!revised && choice.costs?.length ? <span className="choice-with-costs">{choice.label}<span className="choice-costs">{choice.costs.map(cost => `${cost.label} ${signed(cost.change)}`).join(' · ')}</span></span> : choice.label}</label>)}
+              </fieldset>
+              <SceneComposer modal={staged} filled={Boolean(draft.text.trim())}>
+                <label htmlFor="speech">상대에게 전할 말 · 선택</label>
+                <textarea id="speech" maxLength={500} aria-describedby="speech-hint" value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />
+                <p id="speech-hint" className="small">선택한 행동으로 이야기가 이어져요. {solo ? '내가 쓴 말은 내 기록에 남아요.' : privateAction ? '혼자 살핀 내용은 선생님과 내 기록에 남아요.' : '내가 쓴 말은 같은 쌍의 상대와 선생님에게 보여요.'}</p>
+              </SceneComposer>
+              {askingLens ? <div className="lens-choice" role="group" aria-labelledby="lens-question"><span id="lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</span>{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} disabled={blocked} onClick={() => { store.setLens(id); void store.submit(view.revision); }}>{label}</button>)}<button type="button" className="text-button" onClick={() => { setLensFor(-1); document.getElementById('action-title')?.focus(); }}>행동 다시 고르기</button></div> : <button type="submit" className="primary" disabled={blocked}>이 행동 전하기</button>}
+            </form> : <section className="turn-handoff" aria-label="다음 반응"><span className="handoff-person" aria-hidden="true">{portraits[view.partnerRole] ? <img src={`assets/portraits/${portraits[view.partnerRole]}`} width={56} height={56} alt="" /> : view.partnerRole}</span><div className="handoff-copy"><h2>{view.partnerRole}의 차례</h2>{!solo || !streamlinedTurn ? <p>{solo ? '어떤 반응이 돌아오는지 확인해 보세요.' : scene.partner?.connected === false ? '연결이 끊겼어요. 선생님에게 복구코드를 부탁해요.' : `${scene.partner?.nickname ?? '상대'}의 선택을 기다리고 있어요.`}</p> : null}</div>{solo ? <Button action="npc" store={store} primary disabled={blocked}>{view.partnerRole}의 반응 보기</Button> : null}</section>}
+            {referenceLinks}
+            {closed && <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></div>}
+          </section>
+          {reading ? <ScenePageNavigation count={pages.length} index={page}
+            turnPage={index => updatePosition({ page: index, choosing: false }, 'scene-passage')} onChoose={choose} /> : null}
+        </div>
       </div>
     </div>;
 }

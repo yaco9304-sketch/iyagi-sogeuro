@@ -55,6 +55,15 @@ function geometry(page, selector = '.paper-book') {
   });
 }
 
+async function assertPageButton(page, button, label) {
+  assert(await page.evaluate(() => document.scrollingElement.scrollHeight <= innerHeight + 1), `${label}: the document fits the viewport`);
+  assert(await button.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    return rect.top >= 0 && rect.bottom <= innerHeight + 1 && el.contains(hit);
+  }), `${label}: the button is in view without scrolling`);
+}
+
 function finishWorld(work, seat) {
   const members = seat === 0 ? ['me', 'partner'] : ['partner', 'me'];
   let world = createEnsembleWorld(work, members, ensembleVersion);
@@ -83,6 +92,8 @@ try {
     const paper = firstSpread.locator('.first-reading-right');
     assert.match(await paper.evaluate(leaf => getComputedStyle(leaf).backgroundImage), /pressed-fiber-v1\.webp/);
     const opening = (await geometry(page)).book;
+    const start = firstSpread.locator('[data-first-reading=start]');
+    await assertPageButton(page, start, `${work} opening`);
     await page.screenshot({ path: `${out}/${work}-opening.png` });
     const note = firstSpread.locator('#first-reading-note');
     const noteToggle = firstSpread.locator('.first-reading-note-box > summary');
@@ -90,6 +101,7 @@ try {
     await note.fill('읽으면서 떠오른 생각');
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await note.inputValue(), '읽으면서 떠오른 생각');
+    await assertPageButton(page, start, `${work} phone opening with note`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.screenshot({ path: `${out}/${work}-opening-phone.png` });
     await page.evaluate(() => { document.documentElement.dataset.contrast = 'contrast'; });
@@ -125,10 +137,13 @@ try {
     const landscape = await dimensions(page);
     assert(landscape.columns === 2 && landscape.side > landscape.bottom && landscape.overflow === 0, work);
     const reading = await geometry(page);
+    await assertPageButton(page, page.locator('.scene-reading-nav .primary'), `${work} first scene`);
     assert.deepEqual(reading.book, opening, `${work}: opening and scene use the same book frame`);
     if (await page.locator('.scene-reading-nav .primary').textContent() === '다음 쪽') {
       await page.locator('.scene-reading-nav .primary').click();
       assert.deepEqual(await geometry(page), reading, `${work}: turning a page keeps the illustration and book in place`);
+      assert.equal(await page.locator('.paper-right-page .paper-copy').evaluate(pane => pane.scrollTop), 0,
+        `${work}: a new page keeps the chapter heading in view on desktop`);
     }
     await page.screenshot({ path: `${out}/${work}-scene.png` });
     await openDecision(page);
@@ -261,6 +276,13 @@ try {
     const next = page.locator('[data-conversation=next]:visible');
     if (await next.count()) await next.click();
     assert(await page.locator('#conversation-current').isVisible());
+    if (route.startsWith('#character-experience:')) {
+      const begin = page.locator('[data-character=begin]:visible');
+      while (await next.count()) await next.click();
+      await begin.click();
+      const start = page.locator('.paper-book--opening [data-first-reading=start]');
+      await assertPageButton(page, start, 'Classic character reading on a phone');
+    }
     classicRoutes.push(route);
     await context.close();
   }
