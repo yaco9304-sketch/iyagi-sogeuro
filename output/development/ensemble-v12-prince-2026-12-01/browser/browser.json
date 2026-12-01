@@ -1,0 +1,34 @@
+{
+  "scope": "Chrome emulation; no physical devices or student observation",
+  "works": [
+    {
+      "id": "happy-prince-v1",
+      "discussion": "early-departure",
+      "endings": [
+        "spring-return",
+        "grey"
+      ],
+      "turns": 33,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "palace-draft-v4",
+      "discussion": "held-palace",
+      "endings": [
+        "held-waiting",
+        "trusted"
+      ],
+      "turns": 19,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    }
+  ],
+  "solo": [],
+  "errors": [],
+  "passed": true
+}

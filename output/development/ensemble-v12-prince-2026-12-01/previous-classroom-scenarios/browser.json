@@ -1,0 +1,34 @@
+{
+  "scope": "Chrome emulation; no physical devices or student observation",
+  "works": [
+    {
+      "id": "happy-prince-v1",
+      "discussion": "unasked",
+      "endings": [
+        "spring-return",
+        "grey"
+      ],
+      "turns": 31,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "last-eye-leave",
+      "endings": [
+        "spring-return",
+        "grey"
+      ],
+      "turns": 43,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    }
+  ],
+  "solo": [],
+  "errors": [],
+  "passed": true
+}

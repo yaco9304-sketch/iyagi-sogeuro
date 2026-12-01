@@ -57,200 +57,197 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
 .prince-original-more > summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 
-/* === 2026-11-29 Two-Page Book Spread for Pre-Experience Original Reading === */
+/* The entry is typeset as a printed spread. Each leaf supplies its own binding shadow. */
+.paper-book--opening {
+  --opening-paper: #f4ecdc;
+  --opening-wash: #fffaf683;
+  --opening-ink: #30281e;
+  --opening-muted: #63584b;
+  --opening-rule: #a7957c;
+  --opening-grain: url('assets/paper/pressed-fiber-v1.webp');
+  margin-inline: auto;
+}
+
+:is([data-book-theme="world-tale"], [data-book-theme="world-literature"], [data-work="happy-prince-v1"], [data-work="emperor-clothes-v1"]) .paper-book--opening {
+  --opening-paper: #f3ebdf;
+  --opening-wash: #eee9e4aa;
+}
+:is([data-book-theme="modern-literature"], [data-work="everlasting-shirt-v1"]) .paper-book--opening {
+  --opening-paper: #fbf8ef;
+  --opening-wash: #fffefaab;
+}
+
 .first-reading-stage.first-reading-spread {
-  max-inline-size: 1240px;
-  min-block-size: min(640px, calc(100dvh - 120px));
-  margin: 12px auto 24px;
-  padding: 0;
-  border-radius: 18px;
-  border: 1px solid rgba(139, 58, 43, 0.22);
-  background: var(--paper, #f8f5ee);
-  box-shadow: 0 20px 48px rgba(24, 21, 16, 0.12), 0 2px 8px rgba(24, 21, 16, 0.05);
   display: grid;
-  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  grid-template-columns: var(--paper-columns);
   position: relative;
-  overflow: hidden;
+  max-inline-size: none;
+  min-block-size: min(36rem, calc(100svh - 9rem));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px 4px 3px 3px;
+  box-shadow: none;
+  color: var(--opening-ink);
+  background: var(--opening-paper);
+  --accent: var(--story-accent, #593628);
+  --ink: var(--opening-ink);
 }
-.first-reading-stage.first-reading-spread::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 42%;
-  width: 24px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, rgba(30, 24, 16, 0) 0%, rgba(30, 24, 16, 0.06) 50%, rgba(30, 24, 16, 0) 100%);
-  pointer-events: none;
-}
-.first-reading-left {
-  padding: 28px 30px;
-  border-inline-end: 1px solid rgba(30, 36, 33, 0.12);
-  background: rgba(236, 229, 214, 0.36);
+
+.first-reading-left, .first-reading-right {
+  min-inline-size: 0;
+  padding-block: clamp(1.4rem, 5.5vh, 3.5rem) clamp(1.2rem, 3vh, 2rem);
+  padding-inline: clamp(1.15rem, 3.9vw, 3.9rem);
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  min-inline-size: 0;
+  background-color: var(--opening-paper);
+  background-image: var(--opening-fold), linear-gradient(var(--opening-wash), var(--opening-wash)), var(--opening-grain);
+  background-size: auto, auto, 34rem auto;
+  background-blend-mode: multiply, normal, normal;
 }
-.first-reading-header .palace-kicker {
-  margin: 0 0 6px;
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent, #8b3a2b);
+.first-reading-left {
+  --opening-fold: linear-gradient(90deg, #a0876640, transparent 18px, transparent calc(100% - 48px), #9d826b14 calc(100% - 22px), #664a3051);
+  gap: clamp(1rem, 3vh, 1.6rem);
+  border-radius: 4px 0 0 3px;
+}
+.first-reading-right {
+  --opening-fold: linear-gradient(90deg, #69503a73, #8b68492d 8px, #aa917015 21px, transparent 52px, transparent calc(100% - 16px), #b1956430);
+  gap: clamp(1rem, 2.5vh, 1.6rem);
+  border-radius: 0 4px 3px 0;
 }
 .first-reading-header h1 {
   margin: 0;
-  font-size: calc(clamp(1.45rem, 1rem + 1.2vw, 1.95rem) * var(--read-scale, 1));
-  line-height: 1.35;
-}
-.first-reading-situation-card {
-  background: rgba(255, 253, 248, 0.92);
-  border: 1px solid rgba(30, 36, 33, 0.12);
-  border-radius: 12px;
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  color: inherit;
+  font-size: calc(clamp(1.55rem, 1.1rem + 1.15vw, 2.12rem) * var(--read-scale, 1));
+  line-height: 1.3;
+  text-wrap: balance;
 }
 .first-reading-situation-title {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent, #8b3a2b);
+  margin: 0 0 .85rem;
+  font: 700 calc(.95rem * var(--read-scale, 1))/1.5 system-ui, sans-serif;
+  color: var(--opening-muted);
 }
-.first-reading-situation-card .role-briefing-facts {
+.first-reading-situation .role-briefing-facts {
   margin: 0;
   display: grid;
-  gap: 8px;
+  gap: .66rem;
+  font: 400 calc(.96rem * var(--read-scale, 1))/1.65 system-ui, sans-serif;
 }
-.first-reading-situation-card .role-briefing-facts > div {
+.first-reading-situation .role-briefing-facts > div {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 10px;
-  font-family: system-ui, sans-serif;
-  font-size: calc(13.5px * var(--read-scale, 1));
-  line-height: 1.5;
+  grid-template-columns: minmax(5.8em, max-content) minmax(0, 1fr);
+  column-gap: .7em;
 }
-.first-reading-situation-card .role-briefing-facts dt {
+.first-reading-situation .role-briefing-facts dt {
   font-weight: 700;
-  color: #5c564c;
+  color: var(--opening-muted);
 }
-.first-reading-situation-card .role-briefing-facts dd {
-  margin: 0;
-  color: var(--ink, #1e2421);
-  word-break: keep-all;
-}
+.first-reading-situation .role-briefing-facts dd { margin: 0; }
 .first-reading-boundary-note {
-  margin: 4px 0 0;
-  font-family: system-ui, sans-serif;
-  font-size: 12.5px;
-  color: #6b6459;
-  line-height: 1.45;
+  margin: 1rem 0 0;
+  font: 400 calc(.83rem * var(--read-scale, 1))/1.65 system-ui, sans-serif;
+  color: var(--opening-muted);
 }
-.first-reading-right {
-  padding: 32px 38px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  min-inline-size: 0;
-}
-.first-reading-book-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.first-reading-passage-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(30, 36, 33, 0.12);
-}
+
+.first-reading-book-body { max-inline-size: 38rem; }
+.first-reading-passage-head { margin-block-end: clamp(.9rem, 2.3vh, 1.4rem); }
 .first-reading-passage-head h2 {
-  margin: 0;
-  font-size: calc(1.35rem * var(--read-scale, 1));
-  line-height: 1.35;
+  margin: .25rem 0 0;
+  color: inherit;
+  font-size: calc(clamp(1.45rem, 1.08rem + 1.35vw, 2.2rem) * var(--read-scale, 1));
+  line-height: 1.32;
+  text-wrap: balance;
 }
-.first-reading-passage-head .palace-kicker {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #6b6459;
-  background: rgba(236, 229, 214, 0.7);
-  padding: 3px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
+.first-reading-edition-label {
+  display: block;
+  font: 500 calc(.78rem * var(--read-scale, 1))/1.45 system-ui, sans-serif;
+  color: var(--opening-muted);
+}
+.first-reading-spread .first-reading-passage {
+  line-height: max(1.78, var(--reader-line-height, 1.7));
+}
+.first-reading-context > span {
+  display: block;
+  margin-block-end: .18rem;
+  font: 600 calc(.78rem * var(--read-scale, 1))/1.5 system-ui, sans-serif;
+  color: var(--opening-muted);
 }
 .first-reading-spread .first-reading-passage blockquote {
-  margin: 12px 0;
-  padding: 4px 0 4px 20px;
-  border-inline-start: 3px solid var(--accent, #8b3a2b);
-  font-size: calc(1.18rem * var(--read-scale, 1));
-  line-height: 1.88;
-  word-break: keep-all;
+  margin-block: .95rem .7rem;
+  padding-inline-start: 1em;
+  border-inline-start: 1px solid var(--opening-rule);
+  font-size: 1.08em;
+  line-height: inherit;
 }
 .first-reading-spread .first-reading-passage .palace-speaker {
-  color: var(--accent, #8b3a2b);
-  font-family: system-ui, sans-serif;
-  font-size: 13.5px;
-  font-weight: 700;
-  margin-bottom: 6px;
+  margin-block-end: .14rem;
+  color: var(--accent);
+  font: 700 .75em/1.5 system-ui, sans-serif;
 }
-.first-reading-source {
-  margin-top: 8px;
+.first-reading-spread :is(dd, p, blockquote, summary, h2) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
+.first-reading-spread .first-reading-more {
+  margin-block: .4rem 0;
+}
+.first-reading-spread .first-reading-more > summary {
+  width: fit-content;
+  font-size: .88em;
+  text-underline-offset: .25em;
+  text-decoration: underline;
+  text-decoration-color: var(--opening-rule);
+}
+.first-reading-extra-passages > .first-reading-passage { margin-block: 1.25rem; }
 .first-reading-spread .first-reading-question {
-  margin: 4px 0 0;
-  padding: 13px 16px;
-  border-radius: 10px;
-  background: rgba(236, 229, 214, 0.55);
-  font-family: system-ui, sans-serif;
-  font-size: calc(14px * var(--read-scale, 1));
-  font-weight: 400;
-  line-height: 1.55;
-  color: #3f3b34;
-}
-.first-reading-spread .first-reading-question strong {
-  color: var(--ink, #1e2421);
+  margin-block: 1.1rem 0;
+  padding-block-start: .85rem;
+  border-block-start: 1px solid var(--opening-rule);
+  font-weight: 600;
+  line-height: 1.7;
 }
 .first-reading-spread .first-reading-actions {
   position: static;
-  margin-top: auto;
-  padding-top: 16px;
-  border-block-start: 1px solid rgba(30, 36, 33, 0.12);
+  margin-block-start: auto;
+  padding: 0;
   background: transparent;
+  border: 0;
 }
 .first-reading-spread .first-reading-actions .story-button {
-  padding: 12px 26px;
-  border-radius: 10px;
+  padding: .65rem 1.2rem;
+  border-radius: 3px;
+  box-shadow: none;
 }
-@media (max-width: 900px) {
+
+@media (max-width: 47.99rem) {
   .first-reading-stage.first-reading-spread {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-block-size: 0;
   }
-  .first-reading-stage.first-reading-spread::after {
-    display: none;
+  .first-reading-left, .first-reading-right {
+    --opening-fold: linear-gradient(90deg, #a0876628, transparent 12px, transparent calc(100% - 12px), #a0876624);
+    padding: 1.2rem clamp(1.05rem, 5vw, 1.7rem);
   }
-  .first-reading-left {
-    border-inline-end: 0;
-    border-block-end: 1px solid rgba(30, 36, 33, 0.12);
-    padding: 20px;
-  }
-  .first-reading-right {
-    padding: 22px 20px;
+  .first-reading-left { border-radius: 4px 4px 0 0; border-block-end: 1px solid var(--opening-rule); }
+  .first-reading-right { border-radius: 0 0 3px 3px; }
+  .first-reading-situation .role-briefing-facts > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-html[data-contrast="contrast"] .first-reading-stage.first-reading-spread,
-html[data-contrast="contrast"] .first-reading-left,
-html[data-contrast="contrast"] .first-reading-situation-card,
-html[data-contrast="contrast"] .first-reading-spread .first-reading-question {
+
+html[data-contrast="contrast"] .paper-book--opening {
+  --opening-paper: #fff;
+  --opening-ink: #000;
+  --opening-muted: #000;
+  --opening-rule: #000;
+}
+html[data-contrast="contrast"] .paper-book--opening :is(.first-reading-left,.first-reading-right) {
   background: #fff;
-  color: #000;
-  border-color: #000;
-  box-shadow: none;
+  --accent: #000;
+}
+@media (forced-colors: active) {
+  .paper-book--opening :is(.first-reading-left,.first-reading-right) {
+    background: Canvas;
+    color: CanvasText;
+  }
 }

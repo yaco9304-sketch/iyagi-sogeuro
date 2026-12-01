@@ -1,0 +1,70 @@
+{
+  "edition": "ensemble-v11",
+  "work": "honggildong-v3",
+  "report": [
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "gildong-stays-home",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-gildong-2026-11-30/solo/chromium-gildong-stays-home-1.png",
+        "../output/development/ensemble-v11-gildong-2026-11-30/solo/chromium-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "father-morning-then-farewell",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-gildong-2026-11-30/solo/chromium-father-morning-then-farewell-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "gildong-stays-home",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-gildong-2026-11-30/solo/webkit-gildong-stays-home-1.png",
+        "../output/development/ensemble-v11-gildong-2026-11-30/solo/webkit-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "father-morning-then-farewell",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-gildong-2026-11-30/solo/webkit-father-morning-then-farewell-1.png"
+      ]
+    }
+  ]
+}

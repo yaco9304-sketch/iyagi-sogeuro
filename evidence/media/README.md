@@ -15,6 +15,8 @@
 
 `identical_to`는 파일 내용이 같다는 뜻이며 최초 창작 원본임을 증명하지 않는다. SVG 작성 도구의 일부 표기는 대화 작업을 근거로 소급 기록했으며, 독립적인 원본 실행 로그가 없는 항목은 증빙 보완이 필요하다.
 
+2026-12-01 《행복한 왕자》 나일 강·겨울 도시 삽화 2장을 OpenAI 내장 imagegen으로 제작해 v12 체험에 적용했다. [프롬프트·참조·원본 및 WebP 해시](../../output/assets/prince-v12-2026-12-01/provenance.json)
+
 ## 2026-10-31 사용자 요청 정리
 
 미사용 후보·중복·임시 산출물은 사용자의 삭제 요청에 따라 제거했다. 삭제 전 경로·SHA256·크기·사유는 `cleanup-2026-10-31.json`에 기록했다. 과거 생성 이력의 경로는 당시 위치이며 파일 존재를 뜻하지 않는다. 현재 Flow 참조본은 `output/assets/flow-selected/`의 10장이다. 채택된 영상·오디오의 가공 전 원본, 원전·라이선스·최종 검수 증빙은 유지한다.
@@ -441,3 +443,14 @@ ego lite로 Google Flow Nano Banana Pro UI를 조작하여 원본 20장을 다�
 OpenAI 내장 이미지 생성에 앱에서 사용 중인 수채화와 먹선 그림을 입력해 새 삽화 6컷을 만들었다. 생성 원본 PNG는 `output/assets/full-story-illustrations-2026-11-29/`에 보존했다. 앱은 크롭 없이 1080×720으로 인코딩한 WebP를 쓴다. [프롬프트·참조·해시·약관 확인 범위](full-story-illustrations-20261129.json) [작품별 배치와 브라우저 확인](../../docs/development/다섯-작품-전체-이야기-2026-11-29.md)
 
 Claude Opus 5.5 검수의 율도국 입성과 행복한 왕자 결말 지적을 반영해 두 컷을 보정했다. 첫 생성본과 앱용 WebP를 보관하고 새 WebP 두 장을 별도 `v2` 경로에 연결했다. [v2 프롬프트·원본·해시](full-story-illustrations-20261129.json) [검수 원문](../../output/development/full-story-illustrations-2026-11-29/review/claude/report.md)
+
+
+2026-11-29 행복한 왕자 관찰 삽화. GPT 내장 이미지 생성으로 작가, 성냥을 팔던 소녀, 빵을 얻은 아이들의 컷을 만들었다. 기존 판본의 대목에 맞춰 제비만 관찰할 수 있는 세 지점에 연결하고, PNG 원본과 해상도별 WebP를 보관했다. [생성 및 변환 기록](../../output/assets/prince-observations-2026-11-29/generation.json) · [브라우저 확인](../../output/assets/prince-observations-2026-11-29/browser.json)
+
+2026-11-29 성냥을 팔던 소녀 관찰 영상. 기존 삽화를 시작 프레임으로 Google Flow Veo 3.1 Lite의 720p 출력 한 편을 10크레딧으로 생성했다. 원본을 보존하고 무음 파생본을 제비 시점 삽화 확대 창에 선택 재생으로 연결했다. [Flow 프롬프트, 크레딧, 해시](../../output/assets/prince-observations-2026-11-29/flow-video.json) · [앱 재생 확인](../../output/assets/prince-observations-2026-11-29/flow-browser.json)
+
+2026-11-30 다섯 작품 전체 이야기 삽화와 영상. GPT 내장 image_gen의 이미지 18장을 제작하고, Google Flow Veo 3.1 Lite의 720p 영상 5편을 선정했다. 생성 원본과 미채택 Flow 출력, 시작 프레임, 별도 무음 파생본의 해시를 보존했다. [제작·참조·크레딧 이력](../../output/assets/expanded-media-2026-11-29/production.json) · [작품별 적용과 브라우저 검증](../../docs/development/다섯-작품-삽화와-장면영상-2026-11-30.md)
+
+### 2026-11-30 체험 전 펼침면 종이 질감
+
+OpenAI 내장 `image_gen.imagegen`에서 빈 섬유 종이 이미지를 한 장 생성했다. 참조 이미지를 도구에 넣지 않았다. 생성 PNG 원본을 보관하고 WebP로 인코딩해 다섯 작품의 체험 전 원작 읽기에 적용했다. 정확한 모델 ID는 도구 응답에서 확인되지 않았다. [프롬프트·원본·배포본 해시](../../output/assets/opening-paper-2026-11-30/provenance.json).

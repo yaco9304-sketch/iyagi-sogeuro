@@ -1,0 +1,125 @@
+{
+  "scope": "Isolated Chrome emulation; actual storage, JSX and engine views; no student observation or physical-device claim",
+  "cases": [
+    {
+      "work": "palace-draft-v4",
+      "role": "rabbit",
+      "correctStart": "claim",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "role": "turtle",
+      "correctStart": "claim",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "gildong",
+      "correctStart": "moon",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "honggildong-v3",
+      "role": "father",
+      "correctStart": "moon",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-statue",
+      "correctStart": "ruby-request",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "role": "prince-swallow",
+      "correctStart": "ruby-request",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-changnam",
+      "correctStart": "shoes",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "role": "shirt-teacher",
+      "correctStart": "shoes",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-minister",
+      "correctStart": "loom",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "role": "emperor-king",
+      "correctStart": "loom",
+      "noteReloadAndRotation": true,
+      "separateVersion": true
+    },
+    {
+      "work": "palace-draft-v4",
+      "savedResumeStartsCleanly": true,
+      "currentRole": "토끼",
+      "advancedWorldNotSentToPrereading": true,
+      "exactStorage": true
+    },
+    {
+      "work": "honggildong-v3",
+      "savedResumeStartsCleanly": true,
+      "currentRole": "어머니",
+      "advancedWorldNotSentToPrereading": true,
+      "exactStorage": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "savedResumeStartsCleanly": true,
+      "currentRole": "왕자",
+      "advancedWorldNotSentToPrereading": true,
+      "exactStorage": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "savedResumeStartsCleanly": true,
+      "currentRole": "창남",
+      "advancedWorldNotSentToPrereading": true,
+      "exactStorage": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "savedResumeStartsCleanly": true,
+      "currentRole": "신하",
+      "advancedWorldNotSentToPrereading": true,
+      "exactStorage": true
+    },
+    {
+      "oldSwallowSecondNightExcerptAndNotePreserved": true
+    },
+    {
+      "roleChangeSeat": 1,
+      "role": "어머니",
+      "correctRoleOnChange": true
+    },
+    {
+      "roleChangeSeat": 1,
+      "role": "아버지",
+      "correctRoleOnChange": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

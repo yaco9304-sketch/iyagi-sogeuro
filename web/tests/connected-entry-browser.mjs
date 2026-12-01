@@ -22,7 +22,7 @@ try {
     assert.equal(await page.locator('#solo-role-dialog [data-role-briefing], #solo-role-dialog .short-experience').count(), 0);
     await page.locator('[data-action=start-solo]').click(); await page.waitForURL(/ensemble.html/);
     await page.locator('[data-first-reading=start]').waitFor();
-    assert.equal(await page.locator('.first-reading-passage > h2').first().innerText(), entry.config.pages[0].title);
+    assert.equal(await page.locator('.first-reading-passage h2').first().innerText(), entry.config.pages[0].title);
     assert.equal(await page.locator('.first-reading-passage .palace-speaker').first().evaluate(el => getComputedStyle(el).display), 'block');
     if (entry.role === 'shirt-teacher') await page.screenshot({ path: `${out}/teacher-source-first-page.png`, fullPage: true });
     await page.locator('#first-reading-note-summary').click();
@@ -31,12 +31,11 @@ try {
     assert.equal(await page.locator('#first-reading-note').inputValue(), note);
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1));
     await page.reload();
+    await page.getByRole('button', { name: '이어하기', exact: true }).click();
     await page.locator('#first-reading-note').waitFor({ state: 'attached' });
     assert.equal(await page.locator('#first-reading-note').inputValue(), note);
-    await page.getByRole('button',{name:'인물의 처지 보기',exact:true}).click();
-    assert.equal(await page.locator('dialog.story-info-dialog:modal [data-role-briefing] dd').first().innerText(), entry.briefing.frame.known);
-    assert.equal(await page.locator('dialog.story-info-dialog:modal [data-role-unknown]').innerText(), entry.briefing.frame.unknown);
-    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.first-reading-left [data-role-briefing] dd').first().innerText(), entry.briefing.frame.known);
+    assert.equal(await page.locator('.first-reading-left [data-role-unknown]').innerText(), entry.briefing.frame.unknown);
     await page.locator('[data-first-reading=start]').click(); await page.locator('#stage-title').waitFor();
     const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), keyFor(entry));
     assert.equal(saved.world.node, entry.node); assert.equal(saved.entryReading.note, note); assert.equal(saved.firstReading, undefined);
@@ -50,17 +49,17 @@ try {
     const page = await pageFor(), record = { id: `resume-${entry.role}`, world, entryReading: newConnectedReading(entry.work, entry.role) }, view = ensembleWorldView(world, 'me');
     await seed(page, entry, record); await page.goto(base + '/#solo'); await openSoloBook(page, entry.work); await selectSoloRole(page, entry.role);
     assert(await page.locator('#solo-role-dialog .prince-role-stakes').isVisible());
-    assert.equal(await page.locator('[data-action=start-solo]').innerText(), '이야기 이어가기');
+    assert.equal(await page.locator('[data-action=start-solo]').innerText(), '저장한 이야기 열기');
     assert.equal(await page.locator('[data-resume-context], [data-role-briefing], .short-experience').count(), 0);
-    await page.locator('[data-action=start-solo]').click(); await page.locator('#stage-title').waitFor(); assert.equal(await page.locator('.first-reading-stage').count(), 0);
+    await page.locator('[data-action=start-solo]').click(); await page.getByRole('button', { name: '이어하기', exact: true }).click(); await page.locator('#stage-title').waitFor(); assert.equal(await page.locator('.first-reading-stage').count(), 0);
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), keyFor(entry)), record);
     report.cases.push({ work: entry.work, savedResumeStartsCleanly: true, currentRole: view.role, advancedWorldNotSentToPrereading: true, exactStorage: true }); await page.context().close();
   }
   const swallow = connectedEntriesV1['happy-prince-v1/prince-swallow'], page = await pageFor();
   const old = { id: 'historic-swallow', world: createEnsembleWorld(swallow.work, ['partner', 'me'], 'ensemble-v2'), firstReading: { version: 'first-reading-v1', key: swallow.config.key, position: 0, note: '둘째 날 대목을 읽고 쓴 기존 글', entered: false, extra: { untouched: 7 } } };
-  await seed(page, swallow, old); await page.goto(`${base}/ensemble.html?solo=${swallow.work}&seat=1`); await page.locator('.first-reading-passage').first().waitFor();
-  assert.equal(await page.locator('.first-reading-passage > h2').first().innerText(), firstReadingFor(swallow.work, swallow.role).pages[0].title);
-  assert((await page.locator('.palace-kicker').first().innerText()).includes('전에 읽던 원작 대목'));
+  await seed(page, swallow, old); await page.goto(`${base}/ensemble.html?solo=${swallow.work}&seat=1`); await page.getByRole('button', { name: '이어하기', exact: true }).click(); await page.locator('.first-reading-passage').first().waitFor();
+  assert.equal(await page.locator('.first-reading-passage h2').first().innerText(), firstReadingFor(swallow.work, swallow.role).pages[0].title);
+  assert((await page.locator('#chapter-title').innerText()).includes('전에 읽던 원작 대목'));
   while (await page.locator('[data-first-reading=next]').count()) await page.locator('[data-first-reading=next]').click();
   assert.equal(await page.locator('#first-reading-note').inputValue(), old.firstReading.note);
   assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).firstReading.extra, keyFor(swallow)), old.firstReading.extra);
@@ -74,9 +73,9 @@ try {
     while (world.node !== 'end' && ensembleWorldView(world, 'me').role === originalRole) world = ensembleStep(world, ensembleNode(world).actor, ensembleChoices(world)[0].id);
     assert.notEqual(world.node, 'end'); const view = ensembleWorldView(world, 'me'), page = await pageFor(), id = `changed-${seat}`;
     await seed(page, entry, { id, world }); await page.evaluate(({ id, seat, originalRole }) => localStorage.setItem(`ensemble-role:${id}:${seat}`, JSON.stringify(originalRole)), { id, seat, originalRole });
-    await page.goto(`${base}/ensemble.html?solo=${entry.work}&seat=${seat}`); await page.locator('[data-do=confirm-role]').waitFor();
-    assert.equal(await page.locator('#ensemble > .prose').innerText(), view.text);
-    report.cases.push({ roleChangeSeat: seat, role: view.role, exactFilteredText: true }); await page.context().close();
+    await page.goto(`${base}/ensemble.html?solo=${entry.work}&seat=${seat}`); await page.getByRole('button', { name: '이어하기', exact: true }).click(); await page.locator('[data-do=confirm-role]').waitFor();
+    assert.equal(await page.locator('.paper-interlude [data-do=confirm-role]').getAttribute('data-role'), view.role);
+    report.cases.push({ roleChangeSeat: seat, role: view.role, correctRoleOnChange: true }); await page.context().close();
   }
   assert.deepEqual(report.errors, []); report.passed = true;
 } catch (e) { report.failure = e.stack; process.exitCode = 1; } finally { await writeFile(`${out}/results.json`, JSON.stringify(report, null, 2)); console.log(JSON.stringify(report)); await browser.close(); server.closeAllConnections(); await new Promise(r => server.close(r)); }

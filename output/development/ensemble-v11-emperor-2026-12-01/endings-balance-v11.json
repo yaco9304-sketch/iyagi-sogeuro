@@ -1,0 +1,150 @@
+{
+ "honggildong-v3": {
+  "title": "홍길동전",
+  "scenes": 4,
+  "states": 15266,
+  "totalPaths": 184279536,
+  "endings": {
+   "hwalbin": {
+    "original": true,
+    "title": "쫓기는 활빈당",
+    "paths": 95304600,
+    "share": 51.72,
+    "stepsMin": 12,
+    "stepsAvg": 21.4,
+    "stepsMax": 25,
+    "charsAvg": 5528,
+    "lastSceneReached": "4/4"
+   },
+   "quiet-help": {
+    "original": false,
+    "title": "조용히 나눈 몫",
+    "paths": 26685288,
+    "share": 14.48,
+    "stepsMin": 12,
+    "stepsAvg": 21.2,
+    "stepsMax": 25,
+    "charsAvg": 5452,
+    "lastSceneReached": "4/4"
+   },
+   "wanted": {
+    "original": false,
+    "title": "쫓기는 도적의 우두머리",
+    "paths": 38121840,
+    "share": 20.69,
+    "stepsMin": 14,
+    "stepsAvg": 21.5,
+    "stepsMax": 25,
+    "charsAvg": 5550,
+    "lastSceneReached": "4/4"
+   },
+   "hidden": {
+    "original": false,
+    "title": "소굴 안의 우두머리",
+    "paths": 22873104,
+    "share": 12.41,
+    "stepsMin": 12,
+    "stepsAvg": 20.8,
+    "stepsMax": 25,
+    "charsAvg": 5369,
+    "lastSceneReached": "4/4"
+   },
+   "home-mother": {
+    "original": false,
+    "title": "어머니 곁에 남은 길동",
+    "paths": 647352,
+    "share": 0.35,
+    "stepsMin": 13,
+    "stepsAvg": 18.8,
+    "stepsMax": 20,
+    "charsAvg": 4478,
+    "lastSceneReached": "4/4"
+   },
+   "home-study": {
+    "original": false,
+    "title": "산정에서 갈고 닦은 재주",
+    "paths": 647352,
+    "share": 0.35,
+    "stepsMin": 13,
+    "stepsAvg": 18.8,
+    "stepsMax": 20,
+    "charsAvg": 4457,
+    "lastSceneReached": "4/4"
+   }
+  }
+ },
+ "emperor-clothes-v1": {
+  "title": "벌거벗은 임금님",
+  "scenes": 3,
+  "states": 330432,
+  "totalPaths": 539955,
+  "endings": {
+   "to-the-end": {
+    "original": true,
+    "title": "끝까지 걸은 행진",
+    "paths": 178540,
+    "share": 33.07,
+    "stepsMin": 8,
+    "stepsAvg": 17.5,
+    "stepsMax": 24,
+    "charsAvg": 4563,
+    "lastSceneReached": "3/3"
+   },
+   "late-stop": {
+    "original": false,
+    "title": "계속 걷다가 멈춘 임금",
+    "paths": 178540,
+    "share": 33.07,
+    "stepsMin": 8,
+    "stepsAvg": 17.5,
+    "stepsMax": 24,
+    "charsAvg": 4563,
+    "lastSceneReached": "3/3"
+   },
+   "child-stop": {
+    "original": false,
+    "title": "아이의 말 앞에서 멈춘 행진",
+    "paths": 44635,
+    "share": 8.27,
+    "stepsMin": 6,
+    "stepsAvg": 15.5,
+    "stepsMax": 22,
+    "charsAvg": 4153,
+    "lastSceneReached": "3/3"
+   },
+   "spoke-plainly": {
+    "original": false,
+    "title": "사람들 앞에서 밝힌 임금",
+    "paths": 46080,
+    "share": 8.53,
+    "stepsMin": 7,
+    "stepsAvg": 16.1,
+    "stepsMax": 21,
+    "charsAvg": 4052,
+    "lastSceneReached": "3/3"
+   },
+   "quiet-close": {
+    "original": false,
+    "title": "조용히 거둔 행진",
+    "paths": 46080,
+    "share": 8.53,
+    "stepsMin": 7,
+    "stepsAvg": 16.1,
+    "stepsMax": 21,
+    "charsAvg": 4052,
+    "lastSceneReached": "3/3"
+   },
+   "weavers-seized": {
+    "original": false,
+    "title": "붙잡힌 두 직공",
+    "paths": 46080,
+    "share": 8.53,
+    "stepsMin": 7,
+    "stepsAvg": 16.1,
+    "stepsMax": 21,
+    "charsAvg": 4052,
+    "lastSceneReached": "3/3"
+   }
+  }
+ }
+}

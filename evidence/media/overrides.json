@@ -537656,5 +537656,1319 @@
     "license": "공개 약관의 산출물 조항 확인. 해당 계정의 계약과 개별 삽화의 저작권·권리 범위는 미확인.",
     "usage": "Claude 검수 반영 후 전체 이야기의 해당 대목에 표시",
     "modification": "생성 원본을 cwebp로 1080×720 WebP 인코딩. 크롭 없음."
+  },
+  "output/assets/prince-observations-2026-11-29/originals/writer.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one landscape 3:2 full-bleed, wordless illustrated frame for the interactive picture book The Happy Prince. The main reference is the existing illustration of the playwright's attic and the old European town under a deep indigo moon. Preserve that attic's late-19th-century architecture and the same young brown-haired playwright in his worn light shirt. New moment inside his cold, modest attic, viewed from the height and position of a swallow resting quietly on the inside window ledge. In the central safe crop, the young writer has just lifted his head and gazes with quiet surprise at exactly ONE small blue sapphire resting among wilted purple violets on the scarred desk. A few pages, a quill and a little empty hearth establish the room. The cobalt garnet-free stone lies naturally among the stems and can be seen in the same central composition as the writer's face. Period plaster or timber attic, cool evening light and a modest warm candle, town rooftops glimpsed through the sloped opening. The narrator swallow is outside the composition. Use the reference's literary picture-book watercolor washes over fine graphite and subdued ink, slightly textured cream paper, subtle brush glazing and natural human proportions. No prince, dialogue, captions, letters, UI, frames, precious-metal coins or additional gems. Arrange the writer's face, violet and sapphire in the middle 55% of the frame for use in both a tall book page and a wide mobile aperture.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-writer-observation-v1.png"
+    ],
+    "usage": "무가공 생성 원본 보존",
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-writer-look.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-writer-observation-v1.png"
+    ],
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "usage": "행복한 왕자 제비 시점 prince-writer-look 삽화",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/writer.png"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/writer.png",
+    "derivative_tool": "cwebp 1.6.0\nlibsharpyuv: 0.4.2",
+    "encoding": "-q 92 -m 6 -sharp_yuv",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-writer-look-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-writer-observation-v1.png"
+    ],
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "usage": "행복한 왕자 제비 시점 prince-writer-look 삽화",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/writer.png"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/writer.png",
+    "derivative_tool": "cwebp 1.6.0\nlibsharpyuv: 0.4.2",
+    "encoding": "-q 87 -m 6 -sharp_yuv -resize 640 0",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "output/assets/prince-observations-2026-11-29/originals/match.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. One landscape 3:2 full-bleed illustration for the interactive book The Happy Prince, in the exact medium and period of the attached existing match seller scene. Preserve the identity of the same young brown-haired girl with the rough pale shawl, brown coat and old dark town houses. Paint the later instant when she has just received exactly ONE small blue sapphire and looks down at it with a brief, surprised smile. Only the cup of her two anatomically plausible hands holds the jewel. A few convincingly tiny wet wooden matches remain by the roadside gutter, away from her hands. Viewpoint is the small swallow's glance from above the nearby curb or ledge. Foreground and cropped scene contain the girl in the center, old blue-violet wet cobbles and softly lit window glass. The bird and prince are outside the crop. Warm amber lamplight softly colors the face and fingers against restrained twilight indigo stone. Literary watercolor with fine dry-pencil and subdued ink contours, subtle paper grain and transparent glazes, gentle realism. The picture may be cropped in a tall book spread, so keep face and jewel together in the central third. No printed text, border, modern objects, further jewels, giant matches, studio posing, or unconstrained glitter.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-matchgirl-observation-v5.png"
+    ],
+    "usage": "무가공 생성 원본 보존",
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-match-look.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-matchgirl-observation-v5.png"
+    ],
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "usage": "행복한 왕자 제비 시점 prince-match-look 삽화",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/match.png"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/match.png",
+    "derivative_tool": "cwebp 1.6.0\nlibsharpyuv: 0.4.2",
+    "encoding": "-q 92 -m 6 -sharp_yuv",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-match-look-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-matchgirl-observation-v5.png"
+    ],
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "usage": "행복한 왕자 제비 시점 prince-match-look 삽화",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/match.png"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/match.png",
+    "derivative_tool": "cwebp 1.6.0\nlibsharpyuv: 0.4.2",
+    "encoding": "-q 87 -m 6 -sharp_yuv -resize 640 0",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "output/assets/prince-observations-2026-11-29/originals/gold.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "prompt": "Use case: illustration-story. Create one full-bleed landscape 3:2 watercolor storybook illustration for The Happy Prince. This is the moment AFTER a swallow has shared leaves of gold. It is from the swallow's viewpoint on a low ledge, glancing down at two children in a narrow old European street. Two modestly dressed children in simple mended wool winter coats are in the center, one holding an ordinary small loaf with both hands and smiling at the other who has a piece of bread. Their candid delight is small and genuine. Include timber or plaster frontages, worn cobblestones, winter-blue twilight and restrained soft amber light from a bakery window, without showing text. The rest of the town remains quiet in the cold. Use the reference only for the subdued blue and amber palette, watercolor grain, fine pencil and ink outlines, and natural old town architecture. Keep both children and the unmistakable loaf within the central half of the illustration so they survive a tall crop. No bird in frame, no Prince statue in frame, no gold confetti or treasure, no printed writing, no title, no border, no photorealism. Render a finished literary illustration with translucent washes and refined drawing.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+    ],
+    "usage": "무가공 생성 원본 보존",
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-gold-observe.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+    ],
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "usage": "행복한 왕자 제비 시점 prince-gold-observe 삽화",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/gold.png"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/gold.png",
+    "derivative_tool": "cwebp 1.6.0\nlibsharpyuv: 0.4.2",
+    "encoding": "-q 92 -m 6 -sharp_yuv",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-gold-observe-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+    ],
+    "license": "서비스 약관 범위 별도 확인 미기록",
+    "usage": "행복한 왕자 제비 시점 prince-gold-observe 삽화",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/gold.png"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/gold.png",
+    "derivative_tool": "cwebp 1.6.0\nlibsharpyuv: 0.4.2",
+    "encoding": "-q 87 -m 6 -sharp_yuv -resize 640 0",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/generation.json"
+    ]
+  },
+  "output/assets/prince-observations-2026-11-29/originals/match-flow-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "output/assets/prince-observations-2026-11-29/originals/match.png"
+    ],
+    "license": "생성 서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/flow-video.json"
+    ],
+    "prompt": "Use the uploaded illustration as the exact first frame. A single quiet eight-second 16:9 literary watercolor shot from the small swallow's nearby point of view. The girl in the brown coat and pale shawl keeps both hands cupped and looks down at the one small blue sapphire already resting in her palms. Over the shot she blinks once, takes a tiny breath and her expression softens into a quiet smile. Minimal movement of her chin and shawl. Keep the identity, costume, watercolor and fine-pencil texture, cobblestones, amber window light, framing, and proportions from the source unchanged. Locked camera and steady lighting. The sapphire stays small and still, the matchsticks remain at the gutter, no new person or bird enters. No camera move, cut, captions, new objects, shimmer effect, dialogue, or lip-sync.",
+    "usage": "Flow 720p 다운로드 원본"
+  },
+  "web/dist/assets/reactions/prince-match-sapphire-flow-v1.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "output/assets/prince-observations-2026-11-29/originals/match.png"
+    ],
+    "license": "생성 서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/prince-observations-2026-11-29/flow-video.json"
+    ],
+    "usage": "행복한 왕자 제비의 match-look 장면에서 그림을 크게 연 뒤 선택 재생.",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/match-flow-v1.mp4"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/match-flow-v1.mp4",
+    "derivative_tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "encoding": "ffmpeg -map 0:v:0 -c:v copy -an -movflags +faststart"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/tokki-meet.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: A spring mountain glade in old Korea, with flowering branches and willows above a clear stream. The SAME softshell turtle and rabbit from the style references first see one another on dry land. Foreground lower side, the turtle has quietly taken a small folded paper sketch from his garment or pouch and looks from the paper to the rabbit across the stream. The paper carries only a rough outline of a rabbit, without letters or a border.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/tokki-meet.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: A spring mountain glade in old Korea, with flowering branches and willows above a clear stream. The SAME softshell turtle and rabbit from the style references first see one another on dry land. Foreground lower side, the turtle has quietly taken a small folded paper sketch from his garment or pouch and looks from the paper to the rabbit across the stream. The paper carries only a rough outline of a rabbit, without letters or a border.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/tokki-meet.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/tokki-meet.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/tokki-home.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Late afternoon, inside a plain, warm, fur-lined woodland burrow with roots forming the doorway. The same rabbit has safely returned. His companion rabbit with a plain brown coat sees him from a few steps away, ears raised in surprise, listening while he tells what happened. They are anatomically believable storybook rabbits with natural fur and can gesture with posture. No human clothes. Show a domestic hollow, not an underwater court, and a sense of relief.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/tokki-home.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Late afternoon, inside a plain, warm, fur-lined woodland burrow with roots forming the doorway. The same rabbit has safely returned. His companion rabbit with a plain brown coat sees him from a few steps away, ears raised in surprise, listening while he tells what happened. They are anatomically believable storybook rabbits with natural fur and can gesture with posture. No human clothes. Show a domestic hollow, not an underwater court, and a sense of relief.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/tokki-home.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/tokki-home.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/tokki-king-dismisses.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/pov/court-immersive-v4.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The same elderly blue dragon king in an oxblood Korean court robe sits low on his throne in the northern sea palace. He is tired yet his gaze is clear. He opens one hand gently to refuse a petition from kneeling, visibly different sea creature officials, including a small octopus and a restrained armored fish. Formal court distance and clear posture, no violence or death. The audience is close enough to read the chief faces and gesture, still with celadon pillars around them.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/tokki-king-dismisses.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/pov/court-immersive-v4.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The same elderly blue dragon king in an oxblood Korean court robe sits low on his throne in the northern sea palace. He is tired yet his gaze is clear. He opens one hand gently to refuse a petition from kneeling, visibly different sea creature officials, including a small octopus and a restrained armored fish. Formal court distance and clear posture, no violence or death. The audience is close enough to read the chief faces and gesture, still with celadon pillars around them.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/tokki-king-dismisses.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/tokki-king-dismisses.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-brothers.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/father-gildong-pov-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The two sons of Minister Hong in a late-medieval Joseon tiled home schoolroom. Young Hong Gildong, same dark-eyed boy in plain gray-beige tied hanbok as in the reference, reads a book attentively on a low wooden desk. His slightly older half-brother Inhyeong in a tidy muted blue-gray hanbok is also studying near the paper windows. Their father observes quietly from the back of the room, father dressed in modest cream traditional robes. Ordinary family scene that distinguishes the two boys. Period furnishings and ink stone, no legible text.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-brothers.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/father-gildong-pov-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The two sons of Minister Hong in a late-medieval Joseon tiled home schoolroom. Young Hong Gildong, same dark-eyed boy in plain gray-beige tied hanbok as in the reference, reads a book attentively on a low wooden desk. His slightly older half-brother Inhyeong in a tidy muted blue-gray hanbok is also studying near the paper windows. Their father observes quietly from the back of the room, father dressed in modest cream traditional robes. Ordinary family scene that distinguishes the two boys. Period furnishings and ink stone, no legible text.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-brothers.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-brothers.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-annex.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: At dusk in a traditional Joseon household, the isolated small annex facing wooded hills. A boy in simple pale gray hanbok, Hong Gildong, sits alone behind the paper-lit lattice of the small room. His father, the same stern bearded man in cream robe, stands in the shadow of the courtyard about halfway across the yard, watching in worried silence. Wide establishing composition, clear separation of the two figures, no weapon or horror. Match the eaves, windows and hanji wash of the existing courtyard illustration.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-annex.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: At dusk in a traditional Joseon household, the isolated small annex facing wooded hills. A boy in simple pale gray hanbok, Hong Gildong, sits alone behind the paper-lit lattice of the small room. His father, the same stern bearded man in cream robe, stands in the shadow of the courtyard about halfway across the yard, watching in worried silence. Wide establishing composition, clear separation of the two figures, no weapon or horror. Match the eaves, windows and hanji wash of the existing courtyard illustration.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-annex.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-annex.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-crow.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/father-gildong-pov-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: An intimate night scene from the same Joseon story. The same young boy Gildong pauses at a low desk with an open old book, one candle, his plain ash-light hanbok, and looks toward the paper lattice. A single small crow silhouette passes a narrow opening among moonlit branches outside. Only the tense pause before any encounter. Fine charcoal and ink, low amber and cold indigo, no weapon, violence, injury, ghost, or readable text.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-crow.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/father-gildong-pov-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: An intimate night scene from the same Joseon story. The same young boy Gildong pauses at a low desk with an open old book, one candle, his plain ash-light hanbok, and looks toward the paper lattice. A single small crow silhouette passes a narrow opening among moonlit branches outside. Only the tense pause before any encounter. Fine charcoal and ink, low amber and cold indigo, no weapon, violence, injury, ghost, or readable text.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-crow.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-crow.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-stone-gate.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: View from behind the shoulder of young adult Hong Gildong with his recognizable hair, simple ash-colored Joseon robe, and tied sleeves. In a pine-filled, misty Korean mountain hollow, a tall natural stone door has just been pushed open. Through that opening the viewer sees several modest tiled or thatched dwellings, and a few adult mountain residents eating together around a low table. A few people turn in mild surprise. It is a real hidden hamlet, not a cave full of treasure. Empty hands, no weapons, no flags. Clearly readable architecture and deep perspective. Place the stone entry and people within the middle portion.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-stone-gate.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: View from behind the shoulder of young adult Hong Gildong with his recognizable hair, simple ash-colored Joseon robe, and tied sleeves. In a pine-filled, misty Korean mountain hollow, a tall natural stone door has just been pushed open. Through that opening the viewer sees several modest tiled or thatched dwellings, and a few adult mountain residents eating together around a low table. A few people turn in mild surprise. It is a real hidden hamlet, not a cave full of treasure. Empty hands, no weapons, no flags. Clearly readable architecture and deep perspective. Place the stone entry and people within the middle portion.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-stone-gate.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-stone-gate.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-haeinsa.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Young adult Gildong approaches a Joseon mountain Buddhist temple on a modest gray donkey. He wears pale charcoal and cream robes, no armor. One monk in gray robes welcomes him at the timber gate. Long quiet pine shadows, a stone path, Korean roof forms, no gold palace, no weapons or theft. The scene takes place on the earlier visit, with no later outcome indicated.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-haeinsa.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Young adult Gildong approaches a Joseon mountain Buddhist temple on a modest gray donkey. He wears pale charcoal and cream robes, no armor. One monk in gray robes welcomes him at the timber gate. Long quiet pine shadows, a stone path, Korean roof forms, no gold palace, no weapons or theft. The scene takes place on the earlier visit, with no later outcome indicated.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-haeinsa.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-haeinsa.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-yihup.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-eight-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: A quiet Joseon roadside inn at dusk. Middle-aged Joseon law officer Yi Heup in a plain dark official hat and darker service robes sits at a low table under a wood porch. Young Hong Gildong, in plain travel robes, stands at respectful distance, just greeting him. Keep the two men clearly different in age and dress. An unlettered jug, pale paper window, and woods behind the road. No action later in the chapter and no armed struggle.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-yihup.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-eight-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: A quiet Joseon roadside inn at dusk. Middle-aged Joseon law officer Yi Heup in a plain dark official hat and darker service robes sits at a low table under a wood porch. Young Hong Gildong, in plain travel robes, stands at respectful distance, just greeting him. Keep the two men clearly different in age and dress. An unlettered jug, pale paper window, and woods behind the road. No action later in the chapter and no armed struggle.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-yihup.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-yihup.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-brother-return.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-eight-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The courtyard of a rural Joseon government residence. Adult brothers meet: Governor Inhyeong, older and in restrained muted blue official robes and hat, faces his younger adult half-brother Hong Gildong, who has just dismounted and bows in pale simple travel attire. A single donkey and a few companions wait at the gate well back. Recognizable Gildong face from references. Humane grief and dignity, no weapons or chains, no readable signs. Quiet side light and authentic Korean tile roofs.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-brother-return.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-eight-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The courtyard of a rural Joseon government residence. Adult brothers meet: Governor Inhyeong, older and in restrained muted blue official robes and hat, faces his younger adult half-brother Hong Gildong, who has just dismounted and bows in pale simple travel attire. A single donkey and a few companions wait at the gate well back. Recognizable Gildong face from references. Humane grief and dignity, no weapons or chains, no readable signs. Quiet side light and authentic Korean tile roofs.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-brother-return.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-brother-return.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-official-robe.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-eight-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Gildong, same young adult Korean face type, has accepted a Joseon post and now wears a traditional period muted crimson official robe and black official hat. For the exact story moment he is seated in an airy raised traditional palanquin moving down an old Seoul street, with a small procession of adult bearers and bystanders crossing their gaze. Palace urban setting but no throne or king, muted colors, winter daylight, befitting Joseon court costume, no letters or plaques.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-official-robe.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-eight-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Gildong, same young adult Korean face type, has accepted a Joseon post and now wears a traditional period muted crimson official robe and black official hat. For the exact story moment he is seated in an airy raised traditional palanquin moving down an old Seoul street, with a small procession of adult bearers and bystanders crossing their gaze. Palace urban setting but no throne or king, muted colors, winter daylight, befitting Joseon court costume, no letters or plaques.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-official-robe.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-official-robe.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-rescue.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: After the danger has passed on a forested side of Mangdang Mountain, adult Hong Gildong meets two adult women emerging safely from a rock shelter. One wears muted rose-gray Joseon dress and the other dusty blue-gray, practical and composed, with relief on their faces. Gildong respectfully offers an open hand toward the safe stone path. No monsters, fighting, ropes, weapons, blood or exposed skin. Focus on a safe departure and landscape of tall Korean pines, late afternoon.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-rescue.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: After the danger has passed on a forested side of Mangdang Mountain, adult Hong Gildong meets two adult women emerging safely from a rock shelter. One wears muted rose-gray Joseon dress and the other dusty blue-gray, practical and composed, with relief on their faces. Gildong respectfully offers an open hand toward the safe stone path. No monsters, fighting, ropes, weapons, blood or exposed skin. Focus on a safe departure and landscape of tall Korean pines, late afternoon.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-rescue.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-rescue.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-father-burial.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: On a quiet Korean hillside adult Hong Gildong in a white Joseon mourning robe stands near a bare gently rounded burial mound, head bowed. Several adult relations stand well back also in soft off-white mourning clothes. A modest tree and gentle rolling hills; historically understated ritual with no literal body, grand temple or written grave marker. Somber rather than tragic, soft morning fog and subdued watercolor.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-father-burial.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-yuldo-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: On a quiet Korean hillside adult Hong Gildong in a white Joseon mourning robe stands near a bare gently rounded burial mound, head bowed. Several adult relations stand well back also in soft off-white mourning clothes. A modest tree and gentle rolling hills; historically understated ritual with no literal body, grand temple or written grave marker. Somber rather than tragic, soft morning fog and subdued watercolor.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-father-burial.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-father-burial.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/gildong-letter.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-departure-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Several years after Gildong established his new home, an envoy arrives at a Joseon harbor. In the foreground of the old harbor pier, dignified adult envoy Baekyong in a muted blue-gray robe offers a closed, bound letter to a Joseon official with both hands. Behind them a traditional sailing vessel has arrived with a few straw rice bales and waiting sailors. Modeled on the palette and rigging from the supplied image, but the movement is arrival at shore. No modern city or readable text.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/gildong-letter.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/full-story/honggildong-departure-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Several years after Gildong established his new home, an envoy arrives at a Joseon harbor. In the foreground of the old harbor pier, dignified adult envoy Baekyong in a muted blue-gray robe offers a closed, bound letter to a Joseon official with both hands. Behind them a traditional sailing vessel has arrived with a few straw rice bales and waiting sailors. Modeled on the palette and rigging from the supplied image, but the movement is arrival at shore. No modern city or readable text.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/gildong-letter.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/gildong-letter.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/shirt-class-question.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: A Korean early-twentieth-century school classroom, cold diffuse light from tall windows. Changnam, the same Korean boy with distinctive dark straight hair and worn but buttoned olive-brown school jacket, sits at his old wooden desk and raises one hand eagerly. Classmates in buttoned dark school jackets turn toward him with restrained amusement. Teacher at the front looking at him, simple old blackboard with no visible text. Natural bodies and hands, school uniforms modest, historic classroom period restored in warm pale grays.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/shirt-class-question.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: A Korean early-twentieth-century school classroom, cold diffuse light from tall windows. Changnam, the same Korean boy with distinctive dark straight hair and worn but buttoned olive-brown school jacket, sits at his old wooden desk and raises one hand eagerly. Classmates in buttoned dark school jackets turn toward him with restrained amusement. Teacher at the front looking at him, simple old blackboard with no visible text. Natural bodies and hands, school uniforms modest, historic classroom period restored in warm pale grays.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/shirt-class-question.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/shirt-class-question.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/shirt-repaired-shoe.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Changnam, the recognizable Korean boy in the same fully buttoned worn olive-brown early-20th-century school jacket and trousers, is sitting on a low stone at the edge of a frosty Korean lane. His right old black shoe is visibly wrapped in an ordinary scrap of cloth. He is finishing tying one visible straw cord around the sole; the other shoe is worn but intact. Both shoes stay on. Show the boy's face and tied shoe clearly in the same middle part. Late morning winter light, weathered garden wall, no other character or modern object.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/shirt-repaired-shoe.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: Changnam, the recognizable Korean boy in the same fully buttoned worn olive-brown early-20th-century school jacket and trousers, is sitting on a low stone at the edge of a frosty Korean lane. His right old black shoe is visibly wrapped in an ordinary scrap of cloth. He is finishing tying one visible straw cord around the sole; the other shoe is worn but intact. Both shoes stay on. Show the boy's face and tied shoe clearly in the same middle part. Late morning winter light, weathered garden wall, no other character or modern object.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/shirt-repaired-shoe.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/shirt-repaired-shoe.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/emperor-wardrobe.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/portraits/emperor-king-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The same European emperor with his recognizable mustache and beard, dressed fully in ornate subdued burgundy and gold at court, stands at ease before a tall framed mirror in his large dressing chamber. A row of different richly woven period robes is hanging behind him. He holds a short piece of cloth to his own cuff and studies it thoughtfully. Show one real emperor and his physically coherent partial reflection with no other person. Children's edition with modest historic costume, quiet satire rather than a cartoon. Natural hands and warm window light.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/emperor-wardrobe.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/portraits/emperor-king-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: The same European emperor with his recognizable mustache and beard, dressed fully in ornate subdued burgundy and gold at court, stands at ease before a tall framed mirror in his large dressing chamber. A row of different richly woven period robes is hanging behind him. He holds a short piece of cloth to his own cuff and studies it thoughtfully. Show one real emperor and his physically coherent partial reflection with no other person. Children's edition with modest historic costume, quiet satire rather than a cartoon. Natural hands and warm window light.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/emperor-wardrobe.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/emperor-wardrobe.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/originals/emperor-empty-loom.png": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/emperor-check-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: At the empty loom seen in the reference, the same European emperor in full burgundy-gold court clothing and a small period crown takes a careful look himself. Position him in the center in three-quarter profile. The two same adult weavers stand to either side, gesturing at the bare wood frame and empty shuttle. No woven fabric or thread on the loom: keep the open central gap plainly visible. Two quiet adult courtiers behind the emperor; they exchange uncertain looks. The costume and hands retain restrained detailed proportions, with muted court light and stone interior. No nudity, script, border, or sarcastic faces.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "생성 PNG 원본"
+  },
+  "web/dist/assets/full-story/emperor-empty-loom.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI 내장 image_gen",
+    "model": "미확인 · 도구에서 모델 ID를 반환하지 않음",
+    "created_at": "2026-11-29",
+    "reference_input": [
+      "web/dist/assets/scenes/emperor-check-v1.webp"
+    ],
+    "prompt": "Use case: illustration-story. One standalone finished full-bleed landscape 3:2 storybook illustration for the Korean elementary literary app. The attached app frame is the palette, watercolor and fine ink-line reference and also the character identity reference where the same cast appears. A translucent matte watercolor and graphite finish with thin ink contours, natural period material, hand-painted paper grain, no lettering, no UI, no borders. Keep the focus and faces in the central 60% for the tall interactive slice, and avoid exaggerating motion or expressions. Scene: At the empty loom seen in the reference, the same European emperor in full burgundy-gold court clothing and a small period crown takes a careful look himself. Position him in the center in three-quarter profile. The two same adult weavers stand to either side, gesturing at the bare wood frame and empty shuttle. No woven fabric or thread on the loom: keep the open central gap plainly visible. Two quiet adult courtiers behind the emperor; they exchange uncertain looks. The costume and hands retain restrained detailed proportions, with muted court light and stone interior. No nudity, script, border, or sarcastic faces.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 삽화",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/emperor-empty-loom.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/emperor-empty-loom.png",
+    "derivative_tool": "cwebp 1.6.0",
+    "encoding": "cwebp -q 90 -m 6 -sharp_yuv -resize 1200 0"
+  },
+  "output/assets/expanded-media-2026-11-29/videos/inputs/tokki-shore-motion.png": {
+    "category": "ai_image",
+    "tool": "sips -s format png (크롭 없음)",
+    "usage": "Flow 시작 프레임 입력",
+    "derived_from": [
+      "web/dist/assets/reading/tokki-shore-v1.webp"
+    ],
+    "source_file": "web/dist/assets/reading/tokki-shore-v1.webp",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ]
+  },
+  "output/assets/expanded-media-2026-11-29/videos/rejected-first-pass/tokki-shore-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-29",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [],
+    "prompt": "Use the uploaded illustration as the starting frame. One quiet 8-second 16:9 traditional Korean watercolor storybook shot. The rabbit and the softshell turtle remain at the bank facing one another; the turtle blinks and lifts its head a fraction while two little ripples reach the shore. The rabbit stays on land. Preserve the exact anatomy and identities, stone positions, warm ink texture, light, and camera angle. No camera movement, cut, extra creatures, suspense, speaking, lip sync, or captions.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "미채택 원본 · 시작 이미지 선택 불일치",
+    "note": "성냥 소녀로 시작해 다른 토끼·자라 화면으로 전환. 입력 목록에는 의도한 이미지를 올렸으나 실제 선택은 확인 불가."
+  },
+  "output/assets/expanded-media-2026-11-29/videos/originals/tokki-shore-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/tokki-shore-motion.png"
+    ],
+    "prompt": "Use the uploaded illustration as the starting frame. One quiet 8-second 16:9 traditional Korean watercolor storybook shot. The rabbit and the softshell turtle remain at the bank facing one another; the turtle blinks and lifts its head a fraction while two little ripples reach the shore. The rabbit stays on land. Preserve the exact anatomy and identities, stone positions, warm ink texture, light, and camera angle. No camera movement, cut, extra creatures, suspense, speaking, lip sync, or captions.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "채택된 Flow 다운로드 720p 원본"
+  },
+  "web/dist/assets/reactions/tokki-shore-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/tokki-shore-motion.png"
+    ],
+    "prompt": "Use the uploaded illustration as the starting frame. One quiet 8-second 16:9 traditional Korean watercolor storybook shot. The rabbit and the softshell turtle remain at the bank facing one another; the turtle blinks and lifts its head a fraction while two little ripples reach the shore. The rabbit stays on land. Preserve the exact anatomy and identities, stone positions, warm ink texture, light, and camera angle. No camera movement, cut, extra creatures, suspense, speaking, lip sync, or captions.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 대목에서 버튼으로 여는 무음 영상",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/videos/originals/tokki-shore-motion.mp4"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/videos/originals/tokki-shore-motion.mp4",
+    "derivative_tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "encoding": "ffmpeg -map 0:v:0 -c:v copy -an -movflags +faststart"
+  },
+  "output/assets/expanded-media-2026-11-29/videos/inputs/gildong-moon-motion.png": {
+    "category": "ai_image",
+    "tool": "sips -s format png (크롭 없음)",
+    "usage": "Flow 시작 프레임 입력",
+    "derived_from": [
+      "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+    ],
+    "source_file": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ]
+  },
+  "output/assets/expanded-media-2026-11-29/videos/rejected-first-pass/gildong-moon-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-29",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [],
+    "prompt": "Use the uploaded still as the exact starting frame of an eight-second 16:9 quiet Joseon watercolor illustration. The bearded father in cream robes remains standing, his sleeves folded just as shown, looking at his son off-camera. He blinks once and lowers his gaze slightly as he listens, with a tiny breath. The courtyard, tiled roofs, trees, paper windows and moon stay fixed. No speaking, hand movement, change of expression into a smile, moving camera, cut, added figure, or text. Retain the same fine ink lines, identity, restrained color and texture.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "미채택 원본 · 시작 이미지 선택 불일치",
+    "note": "성냥 소녀로 시작해 다른 한옥·인물 구도로 전환. 입력 목록에는 의도한 이미지를 올렸으나 실제 선택은 확인 불가."
+  },
+  "output/assets/expanded-media-2026-11-29/videos/originals/gildong-moon-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/gildong-moon-motion.png"
+    ],
+    "prompt": "Use the uploaded still as the exact starting frame of an eight-second 16:9 quiet Joseon watercolor illustration. The bearded father in cream robes remains standing, his sleeves folded just as shown, looking at his son off-camera. He blinks once and lowers his gaze slightly as he listens, with a tiny breath. The courtyard, tiled roofs, trees, paper windows and moon stay fixed. No speaking, hand movement, change of expression into a smile, moving camera, cut, added figure, or text. Retain the same fine ink lines, identity, restrained color and texture. The audio track contains gentle outdoor night ambience, faint leaves rustling and a distant cricket. Ambient sound only, no human voices and no music.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "채택된 Flow 다운로드 720p 원본"
+  },
+  "web/dist/assets/reactions/gildong-moon-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/gildong-moon-motion.png"
+    ],
+    "prompt": "Use the uploaded still as the exact starting frame of an eight-second 16:9 quiet Joseon watercolor illustration. The bearded father in cream robes remains standing, his sleeves folded just as shown, looking at his son off-camera. He blinks once and lowers his gaze slightly as he listens, with a tiny breath. The courtyard, tiled roofs, trees, paper windows and moon stay fixed. No speaking, hand movement, change of expression into a smile, moving camera, cut, added figure, or text. Retain the same fine ink lines, identity, restrained color and texture. The audio track contains gentle outdoor night ambience, faint leaves rustling and a distant cricket. Ambient sound only, no human voices and no music.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 대목에서 버튼으로 여는 무음 영상",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/videos/originals/gildong-moon-motion.mp4"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/videos/originals/gildong-moon-motion.mp4",
+    "derivative_tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "encoding": "ffmpeg -map 0:v:0 -c:v copy -an -movflags +faststart"
+  },
+  "output/assets/expanded-media-2026-11-29/videos/inputs/prince-writer-motion.png": {
+    "category": "ai_image",
+    "tool": "파일 내용 그대로 복사",
+    "usage": "Flow 시작 프레임 입력",
+    "derived_from": [
+      "output/assets/prince-observations-2026-11-29/originals/writer.png"
+    ],
+    "source_file": "output/assets/prince-observations-2026-11-29/originals/writer.png",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ]
+  },
+  "output/assets/expanded-media-2026-11-29/videos/rejected-first-pass/prince-writer-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-29",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [],
+    "prompt": "Exact uploaded first frame, one eight-second quiet 16:9 watercolor illustration from a swallow's look into the writer's attic. The young writer blinks and inclines his head a fraction toward the same tiny single blue sapphire beside the wilted violets. The candle has a very faint natural flicker. His hands stay at rest. Keep the framing, one sapphire, violet stems, manuscript without legible writing, identity and period costume unchanged. Locked camera. No dialogue, bird, conspicuous effects, hand movement, shot change, text or captions.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "미채택 원본 · 시작 이미지 선택 불일치",
+    "note": "조선의 아버지 이미지로 시작해 같은 인물 앞에 사파이어·촛불 추가. 입력 목록에는 의도한 이미지를 올렸으나 실제 선택은 확인 불가."
+  },
+  "output/assets/expanded-media-2026-11-29/videos/originals/prince-writer-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/prince-writer-motion.png"
+    ],
+    "prompt": "Exact uploaded first frame, one eight-second quiet 16:9 watercolor illustration from a swallow's look into the writer's attic. The young writer blinks and inclines his head a fraction toward the same tiny single blue sapphire beside the wilted violets. The candle has a very faint natural flicker. His hands stay at rest. Keep the framing, one sapphire, violet stems, manuscript without legible writing, identity and period costume unchanged. Locked camera. No dialogue, bird, conspicuous effects, hand movement, shot change, text or captions.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "채택된 Flow 다운로드 720p 원본"
+  },
+  "web/dist/assets/reactions/prince-writer-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/prince-writer-motion.png"
+    ],
+    "prompt": "Exact uploaded first frame, one eight-second quiet 16:9 watercolor illustration from a swallow's look into the writer's attic. The young writer blinks and inclines his head a fraction toward the same tiny single blue sapphire beside the wilted violets. The candle has a very faint natural flicker. His hands stay at rest. Keep the framing, one sapphire, violet stems, manuscript without legible writing, identity and period costume unchanged. Locked camera. No dialogue, bird, conspicuous effects, hand movement, shot change, text or captions.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 대목에서 버튼으로 여는 무음 영상",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/videos/originals/prince-writer-motion.mp4"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/videos/originals/prince-writer-motion.mp4",
+    "derivative_tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "encoding": "ffmpeg -map 0:v:0 -c:v copy -an -movflags +faststart"
+  },
+  "output/assets/expanded-media-2026-11-29/videos/inputs/shirt-shoe-motion.png": {
+    "category": "ai_image",
+    "tool": "파일 내용 그대로 복사",
+    "usage": "Flow 시작 프레임 입력",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/shirt-repaired-shoe.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/shirt-repaired-shoe.png",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ]
+  },
+  "output/assets/expanded-media-2026-11-29/videos/rejected-first-pass/shirt-shoe-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-29",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [],
+    "prompt": "Exact uploaded first frame, one eight-second 16:9 Korean watercolor storybook illustration. Changnam remains seated in his buttoned school jacket and carefully adjusts the very same short straw cord at the right wrapped shoe with a minimal small tug, then pauses. Keep both hands anatomically coherent, fingers present, right shoe wrapped and both feet planted, left shoe unchanged, his face and costume unchanged. Keep the lane completely the same, with fixed camera and no cut, no narration, no extra objects or lettering. Maintain the grain and fine ink of the watercolor.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "미채택 원본 · 시작 이미지 선택 불일치",
+    "note": "조선의 아버지 이미지가 나옴. 입력 목록에는 의도한 이미지를 올렸으나 실제 선택은 확인 불가."
+  },
+  "output/assets/expanded-media-2026-11-29/videos/originals/shirt-shoe-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/shirt-shoe-motion.png"
+    ],
+    "prompt": "Exact uploaded first frame, one eight-second 16:9 Korean watercolor storybook illustration. Changnam remains seated in his buttoned school jacket and carefully adjusts the very same short straw cord at the right wrapped shoe with a minimal small tug, then pauses. Keep both hands anatomically coherent, fingers present, right shoe wrapped and both feet planted, left shoe unchanged, his face and costume unchanged. Keep the lane completely the same, with fixed camera and no cut, no narration, no extra objects or lettering. Maintain the grain and fine ink of the watercolor.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "채택된 Flow 다운로드 720p 원본"
+  },
+  "web/dist/assets/reactions/shirt-shoe-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/shirt-shoe-motion.png"
+    ],
+    "prompt": "Exact uploaded first frame, one eight-second 16:9 Korean watercolor storybook illustration. Changnam remains seated in his buttoned school jacket and carefully adjusts the very same short straw cord at the right wrapped shoe with a minimal small tug, then pauses. Keep both hands anatomically coherent, fingers present, right shoe wrapped and both feet planted, left shoe unchanged, his face and costume unchanged. Keep the lane completely the same, with fixed camera and no cut, no narration, no extra objects or lettering. Maintain the grain and fine ink of the watercolor.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 대목에서 버튼으로 여는 무음 영상",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/videos/originals/shirt-shoe-motion.mp4"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/videos/originals/shirt-shoe-motion.mp4",
+    "derivative_tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "encoding": "ffmpeg -map 0:v:0 -c:v copy -an -movflags +faststart"
+  },
+  "output/assets/expanded-media-2026-11-29/videos/inputs/emperor-loom-motion.png": {
+    "category": "ai_image",
+    "tool": "파일 내용 그대로 복사",
+    "usage": "Flow 시작 프레임 입력",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/originals/emperor-empty-loom.png"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/originals/emperor-empty-loom.png",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ]
+  },
+  "output/assets/expanded-media-2026-11-29/videos/rejected-first-pass/emperor-loom-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-29",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [],
+    "prompt": "Exact uploaded first frame, one eight-second 16:9 quiet literary watercolor. The fully clothed emperor looks into the bare old loom and makes a very small head incline. The weavers remain in their positions and quietly hold their gesture, giving a small blink. The frame must remain completely empty: no cloth, string, magical shimmer, cloth weaving, or objects in the open gap. No hand movement, speaking, camera movement, costume change, cut, or text. Retain identity, anatomy, color, period interior and fine ink texture.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "미채택 원본 · 시작 이미지 선택 불일치",
+    "note": "창남의 신발 그림이 나옴. 입력 목록에는 의도한 이미지를 올렸으나 실제 선택은 확인 불가."
+  },
+  "output/assets/expanded-media-2026-11-29/videos/originals/emperor-loom-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/emperor-loom-motion.png"
+    ],
+    "prompt": "Exact uploaded first frame, one eight-second 16:9 quiet literary watercolor. The fully clothed emperor looks into the bare old loom and makes a very small head incline. The weavers remain in their positions and quietly hold their gesture, giving a small blink. The frame must remain completely empty: no cloth, string, magical shimmer, cloth weaving, or objects in the open gap. No hand movement, speaking, camera movement, costume change, cut, or text. Retain identity, anatomy, color, period interior and fine ink texture.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "채택된 Flow 다운로드 720p 원본"
+  },
+  "web/dist/assets/reactions/emperor-loom-motion.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 - Lite",
+    "created_at": "2026-11-30",
+    "source_page": "https://flow.google.com/u/1/project/53741aac-b7d1-460a-8241-1b4738bbec9f",
+    "reference_input": [
+      "output/assets/expanded-media-2026-11-29/videos/inputs/emperor-loom-motion.png"
+    ],
+    "prompt": "Exact uploaded first frame, one eight-second 16:9 quiet literary watercolor. The fully clothed emperor looks into the bare old loom and makes a very small head incline. The weavers remain in their positions and quietly hold their gesture, giving a small blink. The frame must remain completely empty: no cloth, string, magical shimmer, cloth weaving, or objects in the open gap. No hand movement, speaking, camera movement, costume change, cut, or text. Retain identity, anatomy, color, period interior and fine ink texture.",
+    "license": "서비스 권리 조건 별도 확인 미기록",
+    "evidence": [
+      "output/assets/expanded-media-2026-11-29/production.json"
+    ],
+    "usage": "전체 이야기 대목에서 버튼으로 여는 무음 영상",
+    "derived_from": [
+      "output/assets/expanded-media-2026-11-29/videos/originals/emperor-loom-motion.mp4"
+    ],
+    "source_file": "output/assets/expanded-media-2026-11-29/videos/originals/emperor-loom-motion.mp4",
+    "derivative_tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "encoding": "ffmpeg -map 0:v:0 -c:v copy -an -movflags +faststart"
+  },
+  "output/assets/opening-paper-2026-11-30/pressed-fiber-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-11-30",
+    "prompt": "Square macro material photograph for a quiet, highly legible Korean antique book reader website. Fill the entire frame edge to edge with one even, very light warm-ivory sheet of finely pressed traditional mulberry hanji paper, naturally pale bone. Strictly orthogonal overhead reprographic capture, evenly lit with very broad soft diffuse daylight, near-constant luminance corner to corner. Extremely subtle and naturally irregular short embedded plant fibers and tiny matte relief, close to smooth uncoated book paper. Texture should be discernible only on close inspection, with no prominent threads and no textile weave. The material is blank. No letters, lettering, illustration, border, frame, shadows, folding, curling, creases, stains, speckles, scratches, holes, sharp lighting, vignettes, yellow edges, or other objects. This is a practical flat paper photograph to repeat underneath real dark typesetting, not a mockup of a book.",
+    "reference_input": [],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "생성 원본 보관",
+    "evidence": [
+      "output/assets/opening-paper-2026-11-30/provenance.json"
+    ]
+  },
+  "web/dist/assets/paper/pressed-fiber-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-11-30",
+    "prompt": "Square macro material photograph for a quiet, highly legible Korean antique book reader website. Fill the entire frame edge to edge with one even, very light warm-ivory sheet of finely pressed traditional mulberry hanji paper, naturally pale bone. Strictly orthogonal overhead reprographic capture, evenly lit with very broad soft diffuse daylight, near-constant luminance corner to corner. Extremely subtle and naturally irregular short embedded plant fibers and tiny matte relief, close to smooth uncoated book paper. Texture should be discernible only on close inspection, with no prominent threads and no textile weave. The material is blank. No letters, lettering, illustration, border, frame, shadows, folding, curling, creases, stains, speckles, scratches, holes, sharp lighting, vignettes, yellow edges, or other objects. This is a practical flat paper photograph to repeat underneath real dark typesetting, not a mockup of a book.",
+    "reference_input": [],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "다섯 작품 체험 전 원작 읽기 펼침면의 종이 질감",
+    "source_file": "output/assets/opening-paper-2026-11-30/pressed-fiber-v1.png",
+    "modification": "cwebp -q 85 -resize 1000 1000",
+    "evidence": [
+      "output/assets/opening-paper-2026-11-30/provenance.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-nile-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-12-01",
+    "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an existing illustrated Korean edition of The Happy Prince. Input illustration is a reference for the hero swallow's exact markings, watercolor surface and contour weight. In Egypt the same small barn swallow reaches the Nile at warm late-afternoon light. The swallow has deep muted blue upper plumage, cinnamon throat, pale underside and long forked tail, in natural proportion, in the near middle on a correctly contacted leaning reed. A few small friends skim the quiet river and distant low riverbank houses and date palms sit in warm haze. The near bird is readable within the central half even when cropped nearly square. Composition has spatial layers with calm margins. Hand-painted watercolor and fine ink on textured paper, nineteenth-century storybook realism, subdued ochre, weathered teal, warm beige and restrained amber; preserve the precise feather identity and sober tactile finish of reference. No statue, lettering, border, interface, watermark, digital gloss, orange sunset spectacle, pyramids or modern buildings.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-ruby-before-v5.webp"
+    ],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "행복한 왕자 v12 제비의 이집트 체류와 봄의 선택",
+    "source_file": "output/assets/prince-v12-2026-12-01/prince-nile-v1.png",
+    "evidence": [
+      "output/assets/prince-v12-2026-12-01/provenance.json"
+    ],
+    "modification": "cwebp -q 86 -resize 1440 0"
+  },
+  "web/dist/assets/scenes/prince-nile-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-12-01",
+    "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an existing illustrated Korean edition of The Happy Prince. Input illustration is a reference for the hero swallow's exact markings, watercolor surface and contour weight. In Egypt the same small barn swallow reaches the Nile at warm late-afternoon light. The swallow has deep muted blue upper plumage, cinnamon throat, pale underside and long forked tail, in natural proportion, in the near middle on a correctly contacted leaning reed. A few small friends skim the quiet river and distant low riverbank houses and date palms sit in warm haze. The near bird is readable within the central half even when cropped nearly square. Composition has spatial layers with calm margins. Hand-painted watercolor and fine ink on textured paper, nineteenth-century storybook realism, subdued ochre, weathered teal, warm beige and restrained amber; preserve the precise feather identity and sober tactile finish of reference. No statue, lettering, border, interface, watermark, digital gloss, orange sunset spectacle, pyramids or modern buildings.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-ruby-before-v5.webp"
+    ],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "행복한 왕자 v12 제비의 이집트 체류와 봄의 선택",
+    "source_file": "output/assets/prince-v12-2026-12-01/prince-nile-v1.png",
+    "evidence": [
+      "output/assets/prince-v12-2026-12-01/provenance.json"
+    ],
+    "modification": "cwebp -q 81 -resize 640 0"
+  },
+  "output/assets/prince-v12-2026-12-01/prince-nile-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-12-01",
+    "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an existing illustrated Korean edition of The Happy Prince. Input illustration is a reference for the hero swallow's exact markings, watercolor surface and contour weight. In Egypt the same small barn swallow reaches the Nile at warm late-afternoon light. The swallow has deep muted blue upper plumage, cinnamon throat, pale underside and long forked tail, in natural proportion, in the near middle on a correctly contacted leaning reed. A few small friends skim the quiet river and distant low riverbank houses and date palms sit in warm haze. The near bird is readable within the central half even when cropped nearly square. Composition has spatial layers with calm margins. Hand-painted watercolor and fine ink on textured paper, nineteenth-century storybook realism, subdued ochre, weathered teal, warm beige and restrained amber; preserve the precise feather identity and sober tactile finish of reference. No statue, lettering, border, interface, watermark, digital gloss, orange sunset spectacle, pyramids or modern buildings.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-ruby-before-v5.webp"
+    ],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "행복한 왕자 v12 제비의 이집트 체류와 봄의 선택",
+    "source_file": "output/assets/prince-v12-2026-12-01/prince-nile-v1.png",
+    "evidence": [
+      "output/assets/prince-v12-2026-12-01/provenance.json"
+    ]
+  },
+  "web/dist/assets/scenes/prince-winter-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-12-01",
+    "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an illustrated Korean edition of The Happy Prince. Input illustration sets the exact northern European old-town roof shapes, high viewing position, muted watercolor finish and ink weight. Show that same Victorian northern town in winter, looking from the statue's high pillar across snowy slate rooftops toward a small town square at blue dusk. A few bundled people below shelter at a doorway and extinguished and warm windows distinguish the houses. A cropped lip of the familiar gray stone pedestal can anchor the foreground, but keep the statue, its face, sword, jewels and swallow outside of frame so the illustration can serve across several versions of the story. Town square and two human-scale figures remain legible inside the central 60% for near-square crops. Layered indigo, slate blue, broken warm amber, paper-white snow, muted atmosphere with light falling snow, tactile traditional watercolor wash and fine ink, a quiet scene in a book. No writing, border, UI, watercolor splatter gimmicks, photorealism, digital gloss, cinematic lens flare, or watermark.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-ruby-before-v5.webp"
+    ],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "행복한 왕자 v12 왕자가 남은 겨울 도시",
+    "source_file": "output/assets/prince-v12-2026-12-01/prince-winter-v1.png",
+    "evidence": [
+      "output/assets/prince-v12-2026-12-01/provenance.json"
+    ],
+    "modification": "cwebp -q 86 -resize 1440 0"
+  },
+  "web/dist/assets/scenes/prince-winter-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-12-01",
+    "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an illustrated Korean edition of The Happy Prince. Input illustration sets the exact northern European old-town roof shapes, high viewing position, muted watercolor finish and ink weight. Show that same Victorian northern town in winter, looking from the statue's high pillar across snowy slate rooftops toward a small town square at blue dusk. A few bundled people below shelter at a doorway and extinguished and warm windows distinguish the houses. A cropped lip of the familiar gray stone pedestal can anchor the foreground, but keep the statue, its face, sword, jewels and swallow outside of frame so the illustration can serve across several versions of the story. Town square and two human-scale figures remain legible inside the central 60% for near-square crops. Layered indigo, slate blue, broken warm amber, paper-white snow, muted atmosphere with light falling snow, tactile traditional watercolor wash and fine ink, a quiet scene in a book. No writing, border, UI, watercolor splatter gimmicks, photorealism, digital gloss, cinematic lens flare, or watermark.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-ruby-before-v5.webp"
+    ],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "행복한 왕자 v12 왕자가 남은 겨울 도시",
+    "source_file": "output/assets/prince-v12-2026-12-01/prince-winter-v1.png",
+    "evidence": [
+      "output/assets/prince-v12-2026-12-01/provenance.json"
+    ],
+    "modification": "cwebp -q 81 -resize 640 0"
+  },
+  "output/assets/prince-v12-2026-12-01/prince-winter-v1.png": {
+    "category": "ai_image",
+    "tool": "OpenAI image_gen / image_gen.imagegen",
+    "model": "미확인",
+    "created_at": "2026-12-01",
+    "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an illustrated Korean edition of The Happy Prince. Input illustration sets the exact northern European old-town roof shapes, high viewing position, muted watercolor finish and ink weight. Show that same Victorian northern town in winter, looking from the statue's high pillar across snowy slate rooftops toward a small town square at blue dusk. A few bundled people below shelter at a doorway and extinguished and warm windows distinguish the houses. A cropped lip of the familiar gray stone pedestal can anchor the foreground, but keep the statue, its face, sword, jewels and swallow outside of frame so the illustration can serve across several versions of the story. Town square and two human-scale figures remain legible inside the central 60% for near-square crops. Layered indigo, slate blue, broken warm amber, paper-white snow, muted atmosphere with light falling snow, tactile traditional watercolor wash and fine ink, a quiet scene in a book. No writing, border, UI, watercolor splatter gimmicks, photorealism, digital gloss, cinematic lens flare, or watermark.",
+    "reference_input": [
+      "web/dist/assets/scenes/prince-ruby-before-v5.webp"
+    ],
+    "copyright": "프로그램용 생성물",
+    "license": "별도 공개 라이선스 미설정. 공개 배포 약관 증빙 미확인.",
+    "usage": "행복한 왕자 v12 왕자가 남은 겨울 도시",
+    "source_file": "output/assets/prince-v12-2026-12-01/prince-winter-v1.png",
+    "evidence": [
+      "output/assets/prince-v12-2026-12-01/provenance.json"
+    ]
   }
 }

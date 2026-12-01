@@ -52,6 +52,28 @@ for(const episode of Object.keys(ensembleWorks))test(`${episode}: four students 
  assert.equal(getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.length,0);
  assert(!JSON.stringify(f.store.rooms).includes('우리 쌍만 읽을 말'));assert(!teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text.includes('내 생각'));
 });
+test('a new Gildong classroom follows a protected night to the last scene and compares it with leaving for the stone gate',()=>{
+ const f=fixture('honggildong-v3');
+ const paths=[
+  ['hurt','comfort','reason','wish','where','ask-shelter','offer','stay','hide','stay-again','allow','mother','value'],
+  ['wish','rule','reason','wish','where','tell','safe','thanks','refuse','watch','wait','rest'],
+ ];
+ for(const [pair,actions] of paths.entries()){
+  for(const action of actions){
+   const student=2*pair+f.state(2*pair).current.actor;
+   f.cmd(student,f.body(student,action));
+  }
+ }
+ assert.equal(f.state(0).current.ending.id,'home-mother');
+ assert.equal(f.state(0).current.title,'집 안에서 맞은 날들');
+ assert(f.state(0).current.events.some(event=>event.node==='morning'));
+ assert(f.state(0).current.events.every(event=>event.node!=='den'));
+ assert.equal(f.state(2).current.ending.id,'hidden');
+ assert(f.state(2).current.events.some(event=>event.node==='den'));
+ for(let i=0;i<4;i++)f.cmd(i,f.body(i,'read-original'));
+ assert.deepEqual(f.state(0).current.comparisons.map(group=>group.ending.id),['home-mother','hidden']);
+});
+
 test('Prince refusal does not deliver ruby; out-of-turn actions and stale revisions cannot act for partner',()=>{
  const f=fixture('happy-prince-v1','ensemble-v2');
  assert.throws(()=>f.cmd(1,f.body(1,'request')));
@@ -219,7 +241,8 @@ test('v3 evidence-form class replays a saved lens; v4 withdrawal goes to both st
  assert.equal(oldState.current.events[0].lens,'character');
  assert.equal(oldState.contentChanged,undefined);
 
- const fresh=fixture('happy-prince-v1',ensembleVersion,ensembleReflectionForm);
+ // v10 ended right after the swallow rested or left; v11 continues (ensemble-v11.test.js).
+ const fresh=fixture('happy-prince-v1','ensemble-v10',ensembleReflectionForm);
  for(const [actor,answer] of [[0,'rest'],[2,'leave']]){
   fresh.cmd(actor,fresh.body(actor,'withdraw'));
   assert.equal(fresh.state(actor+1).current.node,'ruby-no-request');

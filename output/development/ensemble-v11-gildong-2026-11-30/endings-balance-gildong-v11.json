@@ -1,0 +1,76 @@
+{
+ "honggildong-v3": {
+  "title": "홍길동전",
+  "scenes": 4,
+  "states": 15266,
+  "totalPaths": 184279536,
+  "endings": {
+   "hwalbin": {
+    "original": true,
+    "title": "쫓기는 활빈당",
+    "paths": 95304600,
+    "share": 51.72,
+    "stepsMin": 12,
+    "stepsAvg": 21.4,
+    "stepsMax": 25,
+    "charsAvg": 5528,
+    "lastSceneReached": "4/4"
+   },
+   "quiet-help": {
+    "original": false,
+    "title": "조용히 나눈 몫",
+    "paths": 26685288,
+    "share": 14.48,
+    "stepsMin": 12,
+    "stepsAvg": 21.2,
+    "stepsMax": 25,
+    "charsAvg": 5452,
+    "lastSceneReached": "4/4"
+   },
+   "wanted": {
+    "original": false,
+    "title": "쫓기는 도적의 우두머리",
+    "paths": 38121840,
+    "share": 20.69,
+    "stepsMin": 14,
+    "stepsAvg": 21.5,
+    "stepsMax": 25,
+    "charsAvg": 5550,
+    "lastSceneReached": "4/4"
+   },
+   "hidden": {
+    "original": false,
+    "title": "소굴 안의 우두머리",
+    "paths": 22873104,
+    "share": 12.41,
+    "stepsMin": 12,
+    "stepsAvg": 20.8,
+    "stepsMax": 25,
+    "charsAvg": 5369,
+    "lastSceneReached": "4/4"
+   },
+   "home-mother": {
+    "original": false,
+    "title": "어머니 곁에 남은 길동",
+    "paths": 647352,
+    "share": 0.35,
+    "stepsMin": 13,
+    "stepsAvg": 18.8,
+    "stepsMax": 20,
+    "charsAvg": 4478,
+    "lastSceneReached": "4/4"
+   },
+   "home-study": {
+    "original": false,
+    "title": "산정에서 갈고 닦은 재주",
+    "paths": 647352,
+    "share": 0.35,
+    "stepsMin": 13,
+    "stepsAvg": 18.8,
+    "stepsMax": 20,
+    "charsAvg": 4457,
+    "lastSceneReached": "4/4"
+   }
+  }
+ }
+}

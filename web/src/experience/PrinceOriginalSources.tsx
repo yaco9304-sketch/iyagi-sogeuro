@@ -12,22 +12,23 @@ export function PrinceOriginalSources({ episode = 'happy-prince-v1', children }:
   const book = books.find(work => work.id === episode);
   const [reading, setReading] = useState<OtherReading | null>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const scrollPane = () => panel.current?.closest('.paper-source-reading')?.closest<HTMLElement>('#reading-body') ?? panel.current?.closest('dialog');
   const returnTo = useRef({ id: '', scroll: 0 });
   const positions = useRef(new Map<string, number>());
 
   const show = (id: string, next: OtherReading) => {
-    returnTo.current = { id, scroll: panel.current?.closest('dialog')?.scrollTop ?? 0 };
+    returnTo.current = { id, scroll: scrollPane()?.scrollTop ?? 0 };
     setReading(next);
   };
   useLayoutEffect(() => {
-    const dialog = panel.current?.closest('dialog');
-    if (!dialog) return;
+    const pane = scrollPane();
+    if (!pane) return;
     if (reading) {
-      dialog.querySelector<HTMLElement>('#reading-title')?.focus({ preventScroll: true });
-      dialog.scrollTop = 0;
+      pane.querySelector<HTMLElement>('#reading-title')?.focus({ preventScroll: true });
+      pane.scrollTop = 0;
     } else if (returnTo.current.id) {
       document.getElementById(returnTo.current.id)?.focus({ preventScroll: true });
-      dialog.scrollTop = returnTo.current.scroll;
+      pane.scrollTop = returnTo.current.scroll;
     }
   }, [reading]);
 

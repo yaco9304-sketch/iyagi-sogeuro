@@ -20,6 +20,7 @@ export const works = Object.entries(ensembleWorks).map(([id, value]) => ({ id, .
 export type Scene = { readingKey: string; view: Current; work: Work; art: Art | null; solo: boolean; closed: boolean; paused: boolean; group: number | null; upgrade: boolean; partner: RoomSnapshot['players'][number] | null };
 export type Screen =
   | { kind: 'entry'; classCode: string }
+  | { kind: 'resume'; id: WorkId; title: string }
   | { kind: 'roles'; id: WorkId; work: Work }
   | { kind: 'first-reading'; config: FirstConfig; reading: FirstReadingState | parse.ConnectedReadingState; briefing: Briefing; legacyReading: boolean }
   | { kind: 'connecting' }
@@ -32,7 +33,7 @@ export type Screen =
   | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { outcome: string; events: Current['events']; ending: Current['ending']; meters: NonNullable<Current['board']>['meters'] | null } | null; bookmarks: { scene: number; title: string }[]; lensEvent: number | null };
 export type OpenDialog =
   | { kind: 'reading'; view: Current; page: Reading; index: number; pageIndex: number; count: number; totalCount: number; scope: 'scene' | 'all'; sourceScene: number; sceneCount: number; canContinueToWriting: boolean }
-  | { kind: 'history'; view: Current }
+  | { kind: 'history'; view: Current; solo: boolean }
   | { kind: 'scene'; art: Art };
 export type State = { screen: Screen; draft: Draft; dialog: OpenDialog | null; error: string; notice: string; busy: boolean; blocked: boolean; retry: boolean; focus: { revision: number; selector: string; preventScroll: boolean } };
 const emptyDraft = (): Draft => ({ selected: '', text: '', page: 0, originalFinished: false, sourceScene: 0, sourceMark: null, meaning: '', extraKind: '', extraText: '', lens: '' });
@@ -47,6 +48,7 @@ export function createEnsembleStore(search: string) {
   const requestedSeat = /^[01]$/.test(params.get('seat') ?? '') ? parse.seat(Number(params.get('seat'))) : null;
   const oldSoloKey = `iyagi-ensemble-solo-v1:${soloId}`, soloKey = requestedSeat === null ? oldSoloKey : `${oldSoloKey}:seat${requestedSeat}`;
   let localWarning = '', actionError = '', solo: Solo | null = null, config: FirstConfig | null = null;
+  let resumePending = false;
   let currentKey = '', draft = emptyDraft(), opened: OpenDialog | null = null, returnId = 'open-reading';
   let browseSourceScene: number | null = null;
   let readingScope: 'scene' | 'all' = 'all';
@@ -82,7 +84,14 @@ export function createEnsembleStore(search: string) {
       solo = candidate?.world.episode === soloId && candidate.world.members.indexOf('me') === requestedSeat ? candidate : freshSolo(requestedSeat === 0 ? ['me', 'partner'] : ['partner', 'me']);
       keep(soloKey, solo);
     }
-    prepare();
+    if (solo) {
+      const reading = firstReading();
+      let savedDraft = emptyDraft();
+      try { savedDraft = parse.draft(read(`ensemble-draft:${solo.id}:${solo.world.node}`), savedDraft); } catch { /* Use the saved story even if its draft is unreadable. */ }
+      resumePending = Boolean(solo.world.revision || reading?.position || reading?.entered || reading?.note ||
+        savedDraft.selected || savedDraft.text || savedDraft.meaning || savedDraft.extraText || savedDraft.page);
+    }
+    if (!resumePending) prepare();
   }
   function room() { return roomClient.snapshot == null ? null : parse.roomSnapshot(roomClient.snapshot); }
   function view(): Current | null {
@@ -141,16 +150,19 @@ export function createEnsembleStore(search: string) {
     if (!solo || !hasDeepEnsemble(v.edition)) return [];
     const seen = new Set<number>();
     const items: { scene: number; title: string }[] = [];
+    // An independent path may name its own scene (ensemble-v11).
+    const nodeTitles = (ensembleWork(v.episode, v.edition) as unknown as { nodes?: Record<string, { title?: string }> } | undefined)?.nodes;
     solo.world.events.forEach((event, index) => {
       if (index > 0 && event.scene > 0 && !seen.has(event.scene)) {
         seen.add(event.scene);
-        const title = work.scenes[event.scene]?.title;
+        const title = nodeTitles?.[event.node]?.title ?? work.scenes[event.scene]?.title;
         if (title) items.push({ scene: event.scene, title });
       }
     });
     return items;
   }
   function screen(): Screen {
+    if (soloId && resumePending) return { kind: 'resume', id: soloId, title: parse.work(ensembleWorks[soloId]).title };
     const initialReading = firstReading();
     if (solo && initialReading && config && !initialReading.entered && (!solo.entryReading || solo.world.revision === 0)) {
       const [id, role] = config.key.split('/');
@@ -249,6 +261,13 @@ export function createEnsembleStore(search: string) {
   refresh();
   return {
     getSnapshot: () => state,
+    resume() {
+      if (!resumePending) return;
+      resumePending = false;
+      prepare();
+      focusOn('#chapter-title');
+      refresh();
+    },
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     start() { if (active) return; active = true; if (!soloId) { unsubscribe = roomClient.subscribe(refresh); roomClient.start(); } else { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } refresh(); },
     stop() { active = false; unsubscribe?.(); unsubscribe = null; if (!soloId) { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } },
@@ -335,7 +354,7 @@ export function createEnsembleStore(search: string) {
           readingScope = 'all';
         }
         readingDialog();
-      } else if (kind === 'history') opened = { kind, view: v };
+      } else if (kind === 'history') opened = { kind, view: v, solo: Boolean(solo) };
       else { const art = parse.art(ensembleArt(v)); if (art) opened = { kind, art }; }
       refresh();
     },
@@ -366,7 +385,7 @@ export function createEnsembleStore(search: string) {
         draft = { ...draft, page: draft.page + delta };
       }
       readingDialog();
-      focusOn('#reading [data-page="1"]:not(:disabled), #reading form button');
+      focusOn('#reading-title', true);
       refresh();
     },
     download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },

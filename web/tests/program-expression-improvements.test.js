@@ -101,6 +101,7 @@ test('E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발�
 
   const guideHtml = await readFile(new URL('../dist/teacher-guide.html', import.meta.url), 'utf8');
   assert.doesNotMatch(guideHtml, /멀티플레이/);
+  assert.match(guideHtml, /href="sources\.html"/);
 
   const reflectionJs = await readFile(new URL('../src/legacy/ReadingCycle.tsx', import.meta.url), 'utf8');
   assert.match(reflectionJs, /내 말과 비교하기/);
@@ -108,12 +109,11 @@ test('E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발�
 
   const princeSource = await readFile(new URL('../src/prince/Prince.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(princeSource, /원작·생략·생성 이력/);
-  assert.match(princeSource, /원작과 출처/);
-  assert.match(princeSource, /제작·이미지 참고\(교사용\)/);
+  assert.doesNotMatch(princeSource, /원작과 출처|제작·이미지 참고/);
 
   const princeBundle = await readFile(new URL('../dist/prince-three-nights/prince-preview.js', import.meta.url), 'utf8');
   assert.ok(!princeBundle.includes('\\uC6D0\\uC791\\xB7\\uC0DD\\uB7B5\\xB7\\uC0DD\\uC131 \\uC774\\uB825'));
-  assert.ok(princeBundle.includes('\\uC6D0\\uC791\\uACFC \\uCD9C\\uCC98'));
+  assert.ok(!princeBundle.includes('\\uC6D0\\uC791\\uACFC \\uCD9C\\uCC98'));
 
   // TokkiExperience display layer uses 해요체 without modifying frozen digests.
   const tokki = new TokkiExperience();
@@ -123,9 +123,9 @@ test('E9 + E10 + E11 + E12 + 신규 3·4·5: UI/안내 문구 정비 및 개발�
   tokki.page = 'finish';
   assert.match(renderLegacy(tokki, 'writing'), /내 느낌과 그 까닭/);
 
-  // Branch basis keeps transparent pre-review status explicitly labeled as teacher draft.
+  // The student view keeps story context separate from the teacher's editorial notes.
   const gildong = characterWorkFor('honggildong-v3', 'gildong');
   const a = speakAsCharacter(gildong, createCharacterAttempt(gildong), 'g-hard');
   const basisUi=new CharacterExperience();basisUi.configure(gildong);basisUi.attempt=a;const markup=renderLegacy(basisUi,'sources');
-  assert.match(markup, /교사용 참고\(문학 검수 전 초안\)/);
+  assert.doesNotMatch(markup, /교사용 참고|문학 검수 전|data-branch-basis/);
 });

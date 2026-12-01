@@ -82,13 +82,23 @@ export const mediaCredits = {
         "minister-court-pov-v1.webp",
         "parent-child-pov-v1.webp",
         "prince-depart-v1.webp",
+        "prince-gold-observe-640.webp",
+        "prince-gold-observe.webp",
         "prince-listen-v1.webp",
+        "prince-match-look-640.webp",
+        "prince-match-look.webp",
         "prince-matchgirl-observation-v5.webp",
+        "prince-nile-v1-640.webp",
+        "prince-nile-v1.webp",
         "prince-ruby-away-v5.webp",
         "prince-ruby-before-v5.webp",
         "prince-ruby-returned-v5.webp",
         "prince-swallow-pov-v1.webp",
         "prince-window-observation-v3.webp",
+        "prince-winter-v1-640.webp",
+        "prince-winter-v1.webp",
+        "prince-writer-look-640.webp",
+        "prince-writer-look.webp",
         "prince-writer-observation-v1.webp",
         "seamstress-arrival-pov-v6.webp",
         "seamstress-departed-pov-v3.webp",
@@ -179,6 +189,19 @@ export const mediaCredits = {
     },
     {
       "label": "체험 반응 영상",
+      "tool": "Google Flow",
+      "model": "Veo 3.1 - Lite",
+      "files": [
+        "emperor-loom-motion.mp4",
+        "gildong-moon-motion.mp4",
+        "prince-match-sapphire-flow-v1.mp4",
+        "prince-writer-motion.mp4",
+        "shirt-shoe-motion.mp4",
+        "tokki-shore-motion.mp4"
+      ]
+    },
+    {
+      "label": "체험 반응 영상",
       "tool": "Higgsfield · FFmpeg 편집",
       "model": "Kling 4.0",
       "files": [
@@ -211,6 +234,13 @@ export const mediaCredits = {
         "book-paper.svg",
         "hanji.svg",
         "parchment.svg"
+      ]
+    },
+    {
+      "label": "배경 재질",
+      "tool": "OpenAI 이미지 생성(Codex 내장 도구)",
+      "files": [
+        "pressed-fiber-v1.webp"
       ]
     }
   ],

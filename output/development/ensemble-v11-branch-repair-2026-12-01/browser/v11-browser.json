@@ -1,0 +1,241 @@
+{
+  "edition": "ensemble-v11",
+  "report": [
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "gildong-stays-home",
+      "work": "honggildong-v3",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-gildong-stays-home-1.png",
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "father-morning-then-farewell",
+      "work": "honggildong-v3",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-father-morning-then-farewell-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "minister-reports-the-weavers",
+      "work": "emperor-clothes-v1",
+      "seat": 0,
+      "steps": [
+        "empty"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-minister-reports-the-weavers-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "king-after-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "speak"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-king-after-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "king-remembers-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "march"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-king-remembers-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "changnam-exercises-without-sharing-more",
+      "work": "everlasting-shirt-v1",
+      "seat": 0,
+      "steps": [
+        "stop",
+        "line"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-changnam-exercises-without-sharing-more-1.png",
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-changnam-exercises-without-sharing-more-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "teacher-makes-room-for-changnam",
+      "work": "everlasting-shirt-v1",
+      "seat": 1,
+      "steps": [
+        "revise",
+        "door"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-teacher-makes-room-for-changnam-1.png",
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/chromium-teacher-makes-room-for-changnam-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "gildong-stays-home",
+      "work": "honggildong-v3",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-gildong-stays-home-1.png",
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "father-morning-then-farewell",
+      "work": "honggildong-v3",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-father-morning-then-farewell-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "minister-reports-the-weavers",
+      "work": "emperor-clothes-v1",
+      "seat": 0,
+      "steps": [
+        "empty"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-minister-reports-the-weavers-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "king-after-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "speak"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-king-after-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "king-remembers-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "march"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-king-remembers-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "changnam-exercises-without-sharing-more",
+      "work": "everlasting-shirt-v1",
+      "seat": 0,
+      "steps": [
+        "stop",
+        "line"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-changnam-exercises-without-sharing-more-1.png",
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-changnam-exercises-without-sharing-more-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "teacher-makes-room-for-changnam",
+      "work": "everlasting-shirt-v1",
+      "seat": 1,
+      "steps": [
+        "revise",
+        "door"
+      ],
+      "shots": [
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-teacher-makes-room-for-changnam-1.png",
+        "/Users/yaco/orca/projects/이야기속으로(가칭)/web/../output/development/ensemble-v11-branch-repair-2026-12-01/browser/webkit-teacher-makes-room-for-changnam-2.png"
+      ]
+    }
+  ]
+}

@@ -80,6 +80,18 @@ index = index.replace(/\s*<link\b[^>]*as="font"[^>]*>/g, '');
 index = index.replace('</head>', '  <script src="usb-app.js" defer></script>\n</head>');
 await writeFile(join(usb, 'index.html'), index);
 
+// Keep attribution available from the separate teacher reference on file://.
+const sourcesHtml = await readFile(join(usb, 'sources.html'), 'utf8');
+await build({
+  absWorkingDir: web,
+  entryPoints: [join(sourceDist, 'asset-credits.js')],
+  bundle: true, format: 'iife', platform: 'browser', target: ['chrome110', 'edge110', 'safari16'],
+  outfile: join(usb, 'usb-credits.js'), charset: 'utf8',
+});
+await writeFile(join(usb, 'sources.html'),
+  stripModuleScripts(sourcesHtml).replace('</head>', '  <script src="usb-credits.js" defer></script>\n</head>'));
+
+
 // The current book entry navigates to ensemble.html. It also needs a classic
 // script: a local file cannot load the original ESM graph in Chrome.
 const ensembleHtml = await readFile(join(usb, 'ensemble.html'), 'utf8');

@@ -2,7 +2,7 @@ import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleEvidence } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
 import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, canReflectIndividually, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens } from '../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 import { choiceLenses } from '../dist/reading-support.js';
 const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',status=409)=>{if(!ok)throw new RoomError(status,text);};
@@ -75,7 +75,7 @@ export function ensembleTeacherProgress(room){
   const ended = world.node === 'end';
   return {
    number: index + 1,
-   title: work.scenes[node?.scene ?? world.events.at(-1)?.scene ?? 0].title,
+   title: ensembleSceneTitle(work, world),
    ended,
    waitingFor: node ? world.members[node.actor] : null,
    ...(ended ? { members: world.members.map(id => ({

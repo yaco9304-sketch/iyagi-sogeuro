@@ -1,0 +1,317 @@
+{
+  "edition": "ensemble-v11",
+  "report": [
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "gildong-stays-home",
+      "work": "honggildong-v3",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-gildong-stays-home-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "father-morning-then-farewell",
+      "work": "honggildong-v3",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-father-morning-then-farewell-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "minister-reports-the-weavers",
+      "work": "emperor-clothes-v1",
+      "seat": 0,
+      "steps": [
+        "empty"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-minister-reports-the-weavers-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "king-after-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "speak"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-king-after-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "king-remembers-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "march"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-king-remembers-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "changnam-exercises-without-sharing-more",
+      "work": "everlasting-shirt-v1",
+      "seat": 0,
+      "steps": [
+        "stop",
+        "line"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-changnam-exercises-without-sharing-more-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-changnam-exercises-without-sharing-more-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "teacher-makes-room-for-changnam",
+      "work": "everlasting-shirt-v1",
+      "seat": 1,
+      "steps": [
+        "revise",
+        "door"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-teacher-makes-room-for-changnam-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-teacher-makes-room-for-changnam-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "rabbit-held-in-the-palace",
+      "work": "palace-draft-v4",
+      "seat": 0,
+      "steps": [
+        "hold-out",
+        "bargain"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-rabbit-held-in-the-palace-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-rabbit-held-in-the-palace-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "swallow-goes-to-egypt",
+      "work": "happy-prince-v1",
+      "seat": 1,
+      "steps": [
+        "leave",
+        "tell",
+        "return"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-swallow-goes-to-egypt-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-swallow-goes-to-egypt-2.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/chromium-swallow-goes-to-egypt-3.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "gildong-stays-home",
+      "work": "honggildong-v3",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-gildong-stays-home-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "father-morning-then-farewell",
+      "work": "honggildong-v3",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-father-morning-then-farewell-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "minister-reports-the-weavers",
+      "work": "emperor-clothes-v1",
+      "seat": 0,
+      "steps": [
+        "empty"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-minister-reports-the-weavers-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "king-after-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "speak"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-king-after-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "king-remembers-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "march"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-king-remembers-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "changnam-exercises-without-sharing-more",
+      "work": "everlasting-shirt-v1",
+      "seat": 0,
+      "steps": [
+        "stop",
+        "line"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-changnam-exercises-without-sharing-more-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-changnam-exercises-without-sharing-more-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "teacher-makes-room-for-changnam",
+      "work": "everlasting-shirt-v1",
+      "seat": 1,
+      "steps": [
+        "revise",
+        "door"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-teacher-makes-room-for-changnam-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-teacher-makes-room-for-changnam-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "rabbit-held-in-the-palace",
+      "work": "palace-draft-v4",
+      "seat": 0,
+      "steps": [
+        "hold-out",
+        "bargain"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-rabbit-held-in-the-palace-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-rabbit-held-in-the-palace-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "swallow-goes-to-egypt",
+      "work": "happy-prince-v1",
+      "seat": 1,
+      "steps": [
+        "leave",
+        "tell",
+        "return"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-swallow-goes-to-egypt-1.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-swallow-goes-to-egypt-2.png",
+        "../output/development/ensemble-v11-tokki-prince-2026-12-01/solo/webkit-swallow-goes-to-egypt-3.png"
+      ]
+    }
+  ]
+}

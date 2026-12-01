@@ -1,0 +1,186 @@
+{
+  "results": [
+    {
+      "work": "palace-draft-v4",
+      "seat": 0,
+      "landscape": {
+        "side": 43,
+        "bottom": 28,
+        "columns": 2,
+        "width": 1309,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/hanji.svg\")"
+      },
+      "tablet": {
+        "side": 31,
+        "bottom": 24,
+        "columns": 2,
+        "width": 931,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/hanji.svg\")"
+      },
+      "phone": {
+        "side": 5,
+        "bottom": 12,
+        "columns": 1,
+        "width": 359,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/hanji.svg\")"
+      },
+      "draftSurvivesRotation": true,
+      "stableFrame": true,
+      "sourceComparison": true,
+      "fullStoryNavigation": true,
+      "highContrast": true,
+      "resumeChoice": true,
+      "homeKeepsNote": true
+    },
+    {
+      "work": "honggildong-v3",
+      "seat": 0,
+      "landscape": {
+        "side": 43,
+        "bottom": 28,
+        "columns": 2,
+        "width": 1309,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/hanji.svg\")"
+      },
+      "tablet": {
+        "side": 31,
+        "bottom": 24,
+        "columns": 2,
+        "width": 931,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/hanji.svg\")"
+      },
+      "phone": {
+        "side": 5,
+        "bottom": 12,
+        "columns": 1,
+        "width": 359,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/hanji.svg\")"
+      },
+      "draftSurvivesRotation": true,
+      "stableFrame": true,
+      "sourceComparison": true,
+      "fullStoryNavigation": true,
+      "highContrast": true,
+      "resumeChoice": true,
+      "homeKeepsNote": true,
+      "escapeReturnsHome": true,
+      "newTabRetainsDecisionDraft": true
+    },
+    {
+      "work": "happy-prince-v1",
+      "seat": 0,
+      "landscape": {
+        "side": 43,
+        "bottom": 28,
+        "columns": 2,
+        "width": 1309,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/parchment.svg\")"
+      },
+      "tablet": {
+        "side": 31,
+        "bottom": 24,
+        "columns": 2,
+        "width": 931,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/parchment.svg\")"
+      },
+      "phone": {
+        "side": 5,
+        "bottom": 12,
+        "columns": 1,
+        "width": 359,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/parchment.svg\")"
+      },
+      "draftSurvivesRotation": true,
+      "stableFrame": true,
+      "sourceComparison": true,
+      "fullStoryNavigation": true,
+      "highContrast": true,
+      "resumeChoice": true,
+      "homeKeepsNote": true
+    },
+    {
+      "work": "everlasting-shirt-v1",
+      "seat": 1,
+      "landscape": {
+        "side": 43,
+        "bottom": 28,
+        "columns": 2,
+        "width": 1309,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/book-paper.svg\")"
+      },
+      "tablet": {
+        "side": 31,
+        "bottom": 24,
+        "columns": 2,
+        "width": 931,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/book-paper.svg\")"
+      },
+      "phone": {
+        "side": 5,
+        "bottom": 12,
+        "columns": 1,
+        "width": 359,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/book-paper.svg\")"
+      },
+      "draftSurvivesRotation": true,
+      "stableFrame": true,
+      "sourceComparison": true,
+      "fullStoryNavigation": true,
+      "highContrast": true,
+      "resumeChoice": true,
+      "homeKeepsNote": true
+    },
+    {
+      "work": "emperor-clothes-v1",
+      "seat": 0,
+      "landscape": {
+        "side": 43,
+        "bottom": 28,
+        "columns": 2,
+        "width": 1309,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/parchment.svg\")"
+      },
+      "tablet": {
+        "side": 31,
+        "bottom": 24,
+        "columns": 2,
+        "width": 931,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/parchment.svg\")"
+      },
+      "phone": {
+        "side": 5,
+        "bottom": 12,
+        "columns": 1,
+        "width": 359,
+        "overflow": 0,
+        "paper": "url(\"http://127.0.0.1:53632/assets/paper/parchment.svg\")"
+      },
+      "draftSurvivesRotation": true,
+      "stableFrame": true,
+      "sourceComparison": true,
+      "fullStoryNavigation": true,
+      "highContrast": true,
+      "resumeChoice": true,
+      "homeKeepsNote": true
+    }
+  ],
+  "classicRoutes": [
+    "#tokki-experience",
+    "#character-experience:honggildong-v3/gildong"
+  ],
+  "scope": "chromium viewport emulation"
+}

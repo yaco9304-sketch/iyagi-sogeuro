@@ -20,10 +20,14 @@ test("published source model preserves every displayed edition, media record, fo
         edition: e.source.edition,
         provider: e.source.provider,
         license: e.source.license,
+        licenseUrl: e.source.licenseUrl,
       },
     })),
   );
   assert.equal(c.works.length, 5);
+  assert(c.works.every(work => work.passages.length > 0));
+  const prince = c.works.find(work => work.title === "행복한 왕자");
+  assert(prince.passages.some(p => p.title === "떠나라는 말과 머무르겠다는 말" && p.location.endsWith("831~841행")));
   assert(c.works.every(work => work.readingCredit.includes("프로그램 제작진")));
   assert.match(c.works.find(work => work.title === "행복한 왕자").readingCredit, /영어 원문/);
   assert.match(c.works.find(work => work.title === "벌거벗은 임금님").readingCredit, /덴마크어 원문/);

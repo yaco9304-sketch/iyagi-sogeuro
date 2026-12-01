@@ -1,4 +1,41 @@
 export const ensembleArtCatalog = {
+  "prince-nile": {
+    "src": "assets/scenes/prince-nile-v1.webp",
+    "small": "assets/scenes/prince-nile-v1-640.webp",
+    "width": 1440,
+    "height": 811,
+    "alt": "나일 강가 갈대에 앉은 제비와 물 위를 나는 친구들."
+  },
+  "prince-winter": {
+    "src": "assets/scenes/prince-winter-v1.webp",
+    "small": "assets/scenes/prince-winter-v1-640.webp",
+    "width": 1440,
+    "height": 811,
+    "alt": "눈 내리는 광장과 주황빛 불이 켜진 창들."
+  },
+  "prince-writer-look": {
+    "src": "assets/scenes/prince-writer-look.webp",
+    "small": "assets/scenes/prince-writer-look-640.webp",
+    "motion": "assets/reactions/prince-writer-motion.mp4",
+    "width": 1536,
+    "height": 1024,
+    "alt": "추운 다락방에서 작가가 시든 제비꽃 곁의 푸른 보석을 발견한다."
+  },
+  "prince-match-look": {
+    "src": "assets/scenes/prince-match-look.webp",
+    "small": "assets/scenes/prince-match-look-640.webp",
+    "motion": "assets/reactions/prince-match-sapphire-flow-v1.mp4",
+    "width": 1536,
+    "height": 1024,
+    "alt": "젖은 돌길에서 성냥을 팔던 소녀가 손바닥의 푸른 보석을 보고 미소 짓는다."
+  },
+  "prince-gold-observe": {
+    "src": "assets/scenes/prince-gold-observe.webp",
+    "small": "assets/scenes/prince-gold-observe-640.webp",
+    "width": 1536,
+    "height": 1024,
+    "alt": "저녁 거리에서 두 아이가 빵을 들고 서로 보며 웃는다."
+  },
   "h01": {
     "src": "assets/ensemble/h01.webp",
     "small": "assets/ensemble/h01-640.webp",

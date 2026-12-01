@@ -20,7 +20,7 @@ import {
 import { editorialData } from "../dist/editorial-copy.js";
 import { art } from "../src/contracts/legacy.ts";
 import { roleSceneArt } from "../dist/role-scene-art.js";
-const source = `export {EntryReading} from ${JSON.stringify(fileURLToPath(new URL("../src/reading/EntryReading.tsx", import.meta.url)))};export {Illustration} from ${JSON.stringify(fileURLToPath(new URL("../src/legacy/LegacyElements.tsx", import.meta.url)))};export {SceneBody,Actions} from ${JSON.stringify(fileURLToPath(new URL("../src/legacy/LegacyScene.tsx", import.meta.url)))};export {Receipt,SourceText,Resources,Writing,Support,RetryComparison,Sources} from ${JSON.stringify(fileURLToPath(new URL("../src/legacy/ReadingCycle.tsx", import.meta.url)))};`;
+const source = `export {EntryReading} from ${JSON.stringify(fileURLToPath(new URL("../src/reading/EntryReading.tsx", import.meta.url)))};export {Illustration} from ${JSON.stringify(fileURLToPath(new URL("../src/legacy/LegacyElements.tsx", import.meta.url)))};export {SceneBody,Actions} from ${JSON.stringify(fileURLToPath(new URL("../src/legacy/LegacyScene.tsx", import.meta.url)))};export {Receipt,SourceText,Resources,Writing,Support,RetryComparison,ResponseOrigins} from ${JSON.stringify(fileURLToPath(new URL("../src/legacy/ReadingCycle.tsx", import.meta.url)))};`;
 const built = await build({
   stdin: {
     contents: source,
@@ -81,7 +81,7 @@ export function renderLegacy(owner, panel = "view") {
             writing: "Writing",
             support: "Support",
             compare: "RetryComparison",
-            sources: "Sources",
+            sources: "ResponseOrigins",
           }[panel]
         ],
         { ...common, scene: reflection(owner) },

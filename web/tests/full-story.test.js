@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fullStories } from '../dist/full-story.js';
 import { fullStoryPages } from '../src/books/full-story-pages.ts';
-import { ensembleVersion, ensembleWork } from '../dist/ensemble-content.js';
+import { ensembleWork } from '../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, validEnsembleWorld } from '../dist/ensemble-engine.js';
 import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleDigest } from '../server/ensemble-flow.js';
@@ -35,12 +35,32 @@ test('the clothes-sharing illustration follows the revelation about Changnam’s
   assert(reveal >= 0 && illustrationParagraph > reveal);
 });
 
+test('all forty chapters have illustrations and every work has a scene clip at its passage', () => {
+  let chapters = 0;
+  for (const [episode, book] of Object.entries(fullStories)) {
+    const pages = fullStoryPages(book.chapters);
+    const illustrated = new Set();
+    for (const art of book.illustrations) {
+      const matches = pages.filter(page => page.paragraphs.some(paragraph => paragraph.includes(art.at)));
+      assert.equal(matches.length, 1, art.src);
+      illustrated.add(matches[0].chapter);
+      assert(art.alt && art.width > 0 && art.height > 0, art.src);
+      assert(existsSync(new URL('../dist/' + art.src, import.meta.url)), art.src);
+      if (art.motion) assert(existsSync(new URL('../dist/' + art.motion, import.meta.url)), art.motion);
+    }
+    assert.equal(illustrated.size, book.chapters.length, episode);
+    assert(book.illustrations.some(art => art.motion), episode);
+    chapters += illustrated.size;
+  }
+  assert.equal(chapters, 40);
+});
+
 test('the new interactive openings extend the actor’s view and keep v7 worlds and source pages pinned', () => {
-  assert.equal(ensembleVersion, 'ensemble-v8');
+  const extended = 'ensemble-v8';
   for (const [episode, digest] of Object.entries(digests)) {
-    const before = ensembleWork(episode, older), after = ensembleWork(episode);
+    const before = ensembleWork(episode, older), after = ensembleWork(episode, extended);
     assert.equal(ensembleDigest(episode, older), digest);
-    assert.deepEqual(ensembleReadings(episode), ensembleReadings(episode, older));
+    assert.deepEqual(ensembleReadings(episode, extended), ensembleReadings(episode, older));
     assert.deepEqual(after.scenes, before.scenes);
     assert.deepEqual(after.endings, before.endings);
     for (const [id, node] of Object.entries(after.nodes)) {
@@ -48,7 +68,7 @@ test('the new interactive openings extend the actor’s view and keep v7 worlds 
       assert.deepEqual(node.partner, before.nodes[id].partner);
       assert.equal(node.private, before.nodes[id].private);
     }
-    const world = createEnsembleWorld(episode, ['a', 'b']);
+    const world = createEnsembleWorld(episode, ['a', 'b'], extended);
     const oldWorld = createEnsembleWorld(episode, ['a', 'b'], older);
     assert(validEnsembleWorld(JSON.parse(JSON.stringify(oldWorld))));
     const seat = after.nodes[after.start].actor;

@@ -5,6 +5,7 @@ import { array } from '../contracts/common.ts';
 import { linkedPage } from '../contracts/ensemble.ts';
 import { ensembleSourcePages, ensembleEvidence } from '../../dist/ensemble-learning.js';
 import type { EnsembleStore, Scene } from '../services/ensemble-store.js';
+import { FullStoryButton } from '../books/FullStory.js';
 
 export type Action = 'ready' | 'leave' | 'forget' | 'reading' | 'history' | 'scene' | 'read' | 'npc' | 'download' | 'restart' | 'clear-source-mark';
 export function Button({ action, store, children, primary = false, disabled = false, id }: { action: Action; store: EnsembleStore; children: ReactNode; primary?: boolean; disabled?: boolean; id?: string }) {
@@ -50,11 +51,23 @@ export function SceneImage({ art, role = '', store, scopeKey = '' }: { art: Art 
     {role ? <figcaption>나, {role}</figcaption> : null}
   </figure>;
 }
-export function Heading({ scene }: { scene: Scene }) {
+export function Heading({ scene, inBook = false }: { scene: Scene; inBook?: boolean }) {
   const { view, work, solo, group, closed } = scene;
   const mode = solo ? '혼자 하기' : `${group}모둠 ${view.world}쌍`;
   const showMode = !solo || view.episode !== 'happy-prince-v1' || view.node === 'end';
-  return <><div className="stage-head"><div><p className="eyebrow">{work.title}{showMode && ` · ${mode}`} · 가상 체험</p><h1 id="stage-title" tabIndex={-1}>{view.title}</h1></div><p className="progress">{view.node === 'end' ? '체험 마침' : `${view.scene + 1} / ${work.scenes.length} 사건`} · 나, {view.role}</p></div>{closed ? <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p> : null}</>;
+  const progress = view.node === 'end' ? '체험 마침' : `${view.scene + 1} / ${work.scenes.length} 사건`;
+  const heading = <h1 id="stage-title" tabIndex={-1}>{view.title}</h1>;
+  return <>
+    {inBook ? <header className="paper-scene-heading">
+      <div className="paper-page-meta"><p className="progress">나, {view.role}{!solo && ` · ${mode}`}</p><FullStoryButton work={view.episode} title={work.title} /></div>
+      {heading}
+      <p className="paper-progress">{progress} · 가상 체험</p>
+    </header> : <div className="stage-head">
+      <div><p className="eyebrow">{work.title}{showMode && ` · ${mode}`} · 가상 체험</p>{heading}</div>
+      <p className="progress">{progress} · 나, {view.role}</p>
+    </div>}
+    {closed ? <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p> : null}
+  </>;
 }
 export function SourceBlocks({ view, page, index, sourceScene, sourceMark, sceneCount, store, prefix = 'inline', focusAfterMark, afterMark }: { view: Current; page: Reading; index: number; sourceScene: number; sourceMark: SourceMark | null; sceneCount: number; store: EnsembleStore; prefix?: string; focusAfterMark?: string; afterMark?(): void }) {
   const linked = (scene: number) => array(ensembleSourcePages(view.episode, view.edition, scene), linkedPage).some(p => p.index === index);

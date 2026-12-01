@@ -1,4 +1,4 @@
-import { supportsEnsembleEvidence } from './ensemble-content.js';
+import { supportsEnsembleEvidence, isRevisedEdition } from './ensemble-content.js';
 import { ensembleArtCatalog as art } from './ensemble-art-catalog.js';
 
 // This takes the same filtered view as the reader, never the world's private facts.
@@ -6,9 +6,16 @@ export function ensembleArt(view) {
  if(!view)return null;
  const events=view.events||[],has=(node,action)=>events.some(e=>e.node===node&&(!action||e.action===action));
  const last=events.at(-1), pick=key=>art[key];
+ const hasSceneMotion=view.edition==='ensemble-v8'||view.edition==='ensemble-v9'||isRevisedEdition(view.edition);
  switch(view.episode){
   case 'palace-draft-v4':
-   if(view.scene===2)return pick(has('plea','plead')?'t04':'shore');
+   // ensemble-v11: the rabbit kept in the palace never reaches the shore.
+   if(view.node?.startsWith('palace-')||has('palace-kept'))return pick('t03b');
+   if(view.scene===2){
+    if(has('plea','plead'))return pick('t04');
+    const shore=pick('shore');
+    return hasSceneMotion ? {...shore,motion:'assets/reactions/tokki-shore-motion.mp4'} : shore;
+   }
    if(has('escort','delay')||has('turtle-condition','hold'))return pick('t03b');
    if(has('claim','stop')&&!has('answer'))return pick('t01b');
    if(has('relay','check'))return pick('t02b');
@@ -19,12 +26,26 @@ export function ensembleArt(view) {
    if(view.scene===0){
     const reply=events.find(e=>e.node==='father');
     if(reply&&view.seat===0)return pick({listen:'h01',rule:'h02',comfort:'h03'}[reply.action]||'father');
+    if(!reply&&view.seat===0&&hasSceneMotion)return {...pick('father'),motion:'assets/reactions/gildong-moon-motion.mp4'};
    }
    return pick(view.seat===0?'father':'gildong');
   case 'happy-prince-v1': {
-   // These private observations need their own artwork; keep the role portrait
-   // until matching Flow candidates are available instead of showing the wrong place.
-   if(supportsEnsembleEvidence(view.edition)&&view.seat===1&&['writer-look','match-look','gold-observe'].includes(view.node))return null;
+   if (view.edition === 'ensemble-v12') {
+    const winter = ['prince-winter', 'winter-memory'].includes(view.node);
+    const nile = ['egypt', 'nile-memory', 'spring-choice'].includes(view.node);
+    if (winter || nile) {
+     if (view.seat === 0) return winter || has('prince-winter') ? pick('prince-winter') : pick('statue');
+     return nile || has('egypt') ? pick('prince-nile') : pick('statue');
+    }
+   }
+   // ensemble-v11: after the swallow leaves, both seats see the statue alone.
+   if(['egypt','prince-winter','spring-choice','spring-meeting','spring-alone'].includes(view.node)||has('egypt'))return pick('statue');
+   // Only the observing swallow sees these moments before reporting them.
+   if (supportsEnsembleEvidence(view.edition) && view.seat === 1) {
+    if (view.node === 'writer-look') return pick('prince-writer-look');
+    if (view.node === 'match-look') return pick('prince-match-look');
+    if (view.node === 'gold-observe') return pick('prince-gold-observe');
+   }
    if(has('gold-answer','give'))return pick('p04');
    if(has('last-answer','deliver'))return pick('p05');
    if(has('eye-answer','deliver')||has('eye-final','deliver'))return pick('p03b');
@@ -44,6 +65,8 @@ export function ensembleArt(view) {
    }
    return pick(view.seat===0?'teacher':'s04');
   case 'emperor-clothes-v1':
+   // ensemble-v11: after the empty loom is named there is no procession, so the palace image stays.
+   if(view.node?.startsWith('exposed-')||has('exposed-weavers'))return pick('e03b');
    if(view.scene===2)return pick(has('last','pause')||has('king-final-word','pause')?'e04d':'procession');
    if((has('king','delay')||has('after-question','delay')||has('inspection','delay')))return pick('e03b');
    if(['inspection','truth-response','inspection-check','minister-witness','inspection-decision'].includes(view.node))return pick('loom');

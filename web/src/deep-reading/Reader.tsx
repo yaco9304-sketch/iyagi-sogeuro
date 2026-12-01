@@ -553,14 +553,6 @@ function Body({ state: s, store }: Props) {
           원작의 줄거리와 일부 대목을 읽었어요. 작품 전체를 읽은 기록으로 남기지
           않아요.
         </p>
-        <a
-          className="reader-source-link"
-          href="https://www.gutenberg.org/cache/epub/902/pg902-images.html#chap01"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          영문 원작과 출처 ↗
-        </a>
       </div>
     </>
   );

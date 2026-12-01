@@ -104,7 +104,12 @@ export function learning(value: unknown) {
   return { scene: numeric(l.scene), own: l.own == null ? null : event(l.own), reply: l.reply == null ? null : event(l.reply), received: l.received == null ? null : event(l.received), question: text(l.question), ...(aftermath ? { aftermath } : {}) };
 }
 export type Learning = ReturnType<typeof learning>;
-export function art(value: unknown) { if (value == null) return null; const a = object(value); return { src: text(a.src), small: a.small == null ? null : text(a.small), width: numeric(a.width), height: numeric(a.height), alt: text(a.alt) }; }
+export function art(value: unknown) {
+  if (value == null) return null;
+  const a = object(value);
+  return { src: text(a.src), small: a.small == null ? null : text(a.small), width: numeric(a.width),
+    height: numeric(a.height), alt: text(a.alt), ...(a.motion == null ? {} : { motion: text(a.motion) }) };
+}
 export type Art = NonNullable<ReturnType<typeof art>>;
 export function firstConfig(value: unknown) {
   if (value == null) return null;

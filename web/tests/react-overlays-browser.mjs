@@ -110,12 +110,13 @@ async function measure(p, selector, kind) {
 try {
   let p = await open();
   await p.goto(base);
+  assert.equal(await p.locator("#all-sources, [data-dialog=sources-dialog]").count(), 0);
+  await p.goto(new URL("teacher-guide.html", base).href);
+  await p.getByRole("link", { name: "작품별 원작 위치와 전체 출처" }).click();
   await p
     .locator("#all-sources > details")
     .first()
     .waitFor({ state: "attached" });
-  await p.locator("[data-dialog=sources-dialog]").click();
-  await p.locator("#sources-dialog:modal").waitFor();
   const content = await p.locator("#all-sources").textContent(),
     c = creditsModel();
   for (const w of c.works)
@@ -125,6 +126,8 @@ try {
       w.source.edition,
       w.source.provider,
       w.readingCredit,
+      w.fullStoryCredit,
+      ...w.passages.flatMap(p => [p.title, p.location]),
       w.source.license,
     ])
       assert(content.includes(value));
@@ -155,7 +158,7 @@ try {
   assert.deepEqual(
     links.map((l) => l.url),
     [
-      ...c.works.map((w) => w.source.url),
+      ...c.works.flatMap((w) => [w.source.url, w.source.licenseUrl]),
       ...c.fonts.map((f) => f.url),
       ...c.music.flatMap((m) => [m.sourcePage, m.licenseUrl]),
       "https://opengameart.org/content/10-book-page-flips",
@@ -167,13 +170,12 @@ try {
       (l) => l.rel === "noopener noreferrer" && l.target === "_blank",
     ),
   );
-  await measure(p, "#sources-dialog", "credits");
-  await p.keyboard.press("Escape");
-  assert(
-    await p
-      .locator("[data-dialog=sources-dialog]")
-      .evaluate((el) => document.activeElement === el),
-  );
+  for (const width of [390, 1180]) {
+    await p.setViewportSize({ width, height: 844 });
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+  await p.getByRole("link", { name: "교사용 안내로" }).click();
+  assert(p.url().endsWith("/teacher-guide.html"));
   report.credits = {
     passed: true,
     works: c.works.length,

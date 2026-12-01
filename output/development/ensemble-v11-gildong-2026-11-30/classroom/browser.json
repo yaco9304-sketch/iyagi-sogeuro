@@ -1,0 +1,178 @@
+{
+  "scope": "Chrome emulation; no physical devices or student observation",
+  "works": [
+    {
+      "id": "palace-draft-v4",
+      "discussion": "work-default",
+      "turns": 22,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "honggildong-v3",
+      "discussion": "work-default",
+      "turns": 34,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "unasked",
+      "turns": 23,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "discussion": "work-default",
+      "turns": 24,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "discussion": "work-default",
+      "turns": 20,
+      "primaryBottom": 654.953125,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "delivered",
+      "turns": 14,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "writer",
+      "turns": 28,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "last-sapphire",
+      "turns": 40,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "gold",
+      "turns": 43,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "split-nights",
+      "turns": 23,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "last-eye-leave",
+      "turns": 37,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    }
+  ],
+  "solo": [
+    {
+      "id": "palace-draft-v4",
+      "seat": 0,
+      "turns": 6,
+      "primaryBottom": 626.921875,
+      "readingPosition": true
+    },
+    {
+      "id": "palace-draft-v4",
+      "seat": 1,
+      "turns": 6,
+      "primaryBottom": 705.34375,
+      "readingPosition": true
+    },
+    {
+      "id": "honggildong-v3",
+      "seat": 0,
+      "turns": 12,
+      "primaryBottom": 626.921875,
+      "readingPosition": true
+    },
+    {
+      "id": "honggildong-v3",
+      "seat": 1,
+      "turns": 15,
+      "primaryBottom": 704.34375,
+      "readingPosition": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "seat": 0,
+      "turns": 7,
+      "primaryBottom": 626.921875,
+      "readingPosition": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "seat": 1,
+      "turns": 15,
+      "primaryBottom": 677.3125,
+      "readingPosition": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "seat": 0,
+      "turns": 7,
+      "primaryBottom": 688.375,
+      "readingPosition": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "seat": 1,
+      "turns": 7,
+      "primaryBottom": 626.921875,
+      "readingPosition": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "seat": 0,
+      "turns": 5,
+      "primaryBottom": 654.953125,
+      "readingPosition": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "seat": 1,
+      "turns": 9,
+      "primaryBottom": 660.34375,
+      "readingPosition": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

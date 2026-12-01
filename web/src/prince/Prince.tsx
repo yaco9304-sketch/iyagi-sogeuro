@@ -247,18 +247,6 @@ function EntryPassage({
     </article>
   );
 }
-function EntrySource() {
-  return (
-    <details className="provenance">
-      <summary>원작 출처와 생략한 부분</summary>
-      <p>{princeEntryReading.source}</p>
-      <p>{princeEntryReading.omissions}</p>
-      <a href={princeEntryReading.url} target="_blank" rel="noopener">
-        영문 원작 전체 읽기
-      </a>
-    </details>
-  );
-}
 function RoleBoundary() {
   const f = object(roleFrameFor("prince-statue"));
   return (
@@ -382,7 +370,6 @@ function EntryStage(props: Props) {
           </nav>
         </form>
       )}
-      <EntrySource />
     </>
   );
 }
@@ -827,34 +814,6 @@ function ReadingStage(props: Props) {
           <RecordTools {...props} entry={entry} />
         </section>
       ) : null}
-      <details className="provenance">
-        <summary>원작과 출처</summary>
-        <p>{state.data.reading.omissions}</p>
-        <p>
-          Oscar Wilde, The Happy Prince. Project Gutenberg #902. 체험은 원작에
-          없는 선택·반응을 포함하며 참고 문헌이 사건 자체를 입증하지는 않습니다.
-        </p>
-        <details>
-          <summary>제작·이미지 참고(교사용)</summary>
-          <p>
-            장면은 기존 AI 생성 적용본을 재사용했습니다. 창문의 표지는 위치를
-            짚는 연출이며 방 안을 그린 새 삽화는 아닙니다.
-          </p>
-          <p>
-            첫 부탁은 원작의 모자 설명·루비 부탁·이집트 답변·재부탁·수락을
-            간추렸습니다. 제비가 골무 옆에 루비를 놓고 부채질한 일을 왕자에게
-            보고하는 구체 대사는 원작 행동을 대사로 각색한 것입니다. 원작에
-            그대로 실린 대사가 아닙니다.
-          </p>
-        </details>
-        <a
-          href="https://www.gutenberg.org/files/902/902-h/902-h.htm"
-          target="_blank"
-          rel="noopener"
-        >
-          새 탭에서 영어 원작 전체 보기
-        </a>
-      </details>
     </>
   );
 }
@@ -1037,17 +996,6 @@ function ReadingRoute() {
       <p>
         학교나 도서관에서 <strong>{r.book}</strong>을 찾아보세요. {r.bookNote}
       </p>
-      <details>
-        <summary>앱이 참고한 원문 자료</summary>
-        <p>{r.sourceNote}</p>
-        <a href={r.url} target="_blank" rel="noopener noreferrer">
-          새 탭에서 {r.sourceLabel} 보기
-        </a>
-        <p>
-          인터넷 연결이 필요해요. 자료를 열었다고 독서를 마친 것으로 기록하지
-          않아요.
-        </p>
-      </details>
     </details>
   );
 }
@@ -1138,7 +1086,6 @@ function ModalBody({ kind, ...props }: { kind: Modal } & Props) {
             <p className="my-words">{first.note}</p>
           </>
         ) : null}
-        <EntrySource />
       </NativeDialog>
     );
   }
@@ -1267,7 +1214,6 @@ function ModalBody({ kind, ...props }: { kind: Modal } & Props) {
           ))}
           <footer>
             <p>원작 요약</p>
-            <p>{work.source}</p>
             <ReadingRoute />
           </footer>
         </article>

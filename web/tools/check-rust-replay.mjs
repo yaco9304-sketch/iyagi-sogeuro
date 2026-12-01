@@ -20,6 +20,7 @@ for (const [edition, catalogue] of Object.entries(ensembleEditions)) {
     // differ only in the wording of an earlier event. Compare every fact on every sample.
     const branchKeys = new Set((manuscript.meters ?? []).map(meter => meter.key));
     for (const turn of Object.values(manuscript.nodes)) {
+      for (const key of Object.keys(turn.requires ?? {})) branchKeys.add(key);
       for (const choice of turn.choices) {
         for (const key of Object.keys(choice.when ?? {})) branchKeys.add(key);
       }

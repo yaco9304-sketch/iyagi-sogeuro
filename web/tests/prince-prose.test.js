@@ -13,7 +13,7 @@ const legacyEdition='ensemble-v6', episode='happy-prince-v1';
 test('new Prince attempts use the current manuscript and restart archives existing progress before upgrading',()=>{
  const currentText=ensembleWork(episode).nodes['ruby-request'].text;
  values.clear();const s=open();s.begin();assert.equal(JSON.parse(values.get(key)).world.edition,ensembleVersion);assert.equal(s.getSnapshot().screen.scene.view.text,currentText);
- let w=createEnsembleWorld(episode,['me','partner'],legacyEdition);w=ensembleStep(w,0,'request');const legacy={id:'existing',world:w,proseEdition:princeProseEdition};values.clear();values.set(key,JSON.stringify(legacy));const old=open();assert.equal(old.getSnapshot().screen.scene.view.text,ensembleWorldView(legacy.world,'me').text);assert(old.getSnapshot().screen.scene.upgrade);assert.deepEqual(JSON.parse(values.get(key)),legacy);
+ let w=createEnsembleWorld(episode,['me','partner'],legacyEdition);w=ensembleStep(w,0,'request');const legacy={id:'existing',world:w,proseEdition:princeProseEdition};values.clear();values.set(key,JSON.stringify(legacy));const old=open();old.resume();assert.equal(old.getSnapshot().screen.scene.view.text,ensembleWorldView(legacy.world,'me').text);assert(old.getSnapshot().screen.scene.upgrade);assert.deepEqual(JSON.parse(values.get(key)),legacy);
  old.restart();assert.deepEqual(JSON.parse(values.get('iyagi-ensemble-archive:existing')),legacy);assert.equal(JSON.parse(values.get(key)).world.edition,ensembleVersion);old.begin();assert.equal(old.getSnapshot().screen.scene.view.text,currentText);
 });
 test('other works do not receive the Prince prose edition',()=>{

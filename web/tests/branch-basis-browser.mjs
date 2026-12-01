@@ -34,12 +34,8 @@ try {
   const dialog=page.locator('[data-reflection-resources][open]');
   await dialog.locator('.palace-reference-tools > summary').click();
   await dialog.locator('.palace-source > summary').click();
-  const trigger=dialog.locator('[data-branch-basis] > summary');
-  await trigger.focus();await page.keyboard.press('Enter');
-  const entries=dialog.locator('[data-branch-basis-id]');
-  assert.equal(await entries.count(),3);
-  assert.equal(await entries.nth(1).getAttribute('data-branch-basis-id'),'answer/g-hear/g-hard');
-  assert((await dialog.locator('[data-branch-basis]').innerText()).includes('문학 검수 전'));
+  assert.equal(await dialog.locator('[data-branch-basis], .source-details').count(),0);
+  assert(await dialog.locator('.palace-source').getByText('이 대답의 바탕', {exact:true}).first().isVisible());
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   assert(overflow<=1);
   await page.screenshot({path:fileURLToPath(new URL(`basis-${viewport.width}.png`,output))});
@@ -50,7 +46,7 @@ try {
   if(!(await page.locator('[data-reflection="write"]').isVisible()))await page.locator('[data-reflection="next"]').click();
   await page.locator('[data-reflection="write"]').click();
   assert.equal(await page.locator('#character-reflection').inputValue(),'처음에는 듣는 것이 허락인 줄 알았다.');
-  results.push({viewport,conditionalEvidence:true,keyboardDisclosure:true,escapeClose:true,reflectionPreserved:true,overflow});
+  results.push({viewport,editorialNotesAbsent:true,responseContextAvailable:true,escapeClose:true,reflectionPreserved:true,overflow});
   await page.close();
  }
  assert.deepEqual(errors,[]);

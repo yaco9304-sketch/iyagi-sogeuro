@@ -28,8 +28,8 @@ test('an earlier choice selects its own conditional warrant; unrelated and unwit
   const ordinary = branchBasisFor(work, run(['g-name', 'g-hear', 'g-quiet']));
   assert.equal(ordinary.entries[1].id, 'answer/g-hear/default');
   const ui=new CharacterExperience();ui.configure(work);ui.attempt=run(['g-hard','g-hear','g-quiet']);const markup=renderLegacy(ui,'sources');
-  assert(!markup.includes('data-branch-basis-id="mother/'));
-  assert.match(markup, /문학 검수 전/);
+  assert(specific.entries.every(entry => !entry.id.startsWith("mother/")));
+  assert.doesNotMatch(markup, /data-branch-basis|문학 검수 전/);
 });
 
 test('typed speech keeps the selected meaning and source mapping after serializing and replaying', () => {
@@ -38,7 +38,7 @@ test('typed speech keeps the selected meaning and source mapping after serializi
   assert(restored);
   assert.equal(branchBasisFor(work, restored).entries[1].id, 'answer/g-why/g-chance');
   const ui = new CharacterExperience(); ui.configure(work); ui.attempt = attempt;
-  assert.match(renderLegacy(ui, 'sources'), /data-branch-basis/);
+  assert.doesNotMatch(renderLegacy(ui, 'sources'), /data-branch-basis/);
   assert(!renderLegacy(ui, 'sources').includes('<b>내 생각</b>'));
 });
 
@@ -72,7 +72,7 @@ test('both linked editions audit all105 paths and explain ending construction in
   for(const [id,entry] of Object.entries(basis.endings))assert.notEqual(entry.reason,work.endings[id].text);
   let attempt=createCharacterAttempt(work);
   for(const action of ['g-hard','gd-end-early','gd-pause'])attempt=speakAsCharacter(work,attempt,action);
-  const ui=new CharacterExperience();ui.configure(work);ui.attempt=attempt;assert.match(renderLegacy(ui,'sources'),/떠날 뜻을 듣지 못한 어머니/);
+  assert.match(branchBasisFor(work, attempt).ending.reason, /떠날 뜻을 듣지 못한 어머니/);
   const broken=structuredClone(basis);delete broken.endings['left-unsaid'].snapshot;
   await assert.rejects(checkBranchBasis(work,broken),/마무리 변경/);
  }

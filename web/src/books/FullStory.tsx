@@ -1,7 +1,6 @@
 import { Fragment, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { fullStories, fullStoryEdition } from '../../dist/full-story.js';
-import { workReadingRoutes } from '../../dist/work-reading-route.js';
 import { fullStoryPages } from './full-story-pages.js';
 import type { WorkId } from '../contracts/common.js';
 
@@ -23,6 +22,7 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const storyContent = useRef<HTMLDivElement>(null);
   const contents = useRef<HTMLDetailsElement>(null);
   const page = pages[index];
 
@@ -31,6 +31,7 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
     if (!opened || !reader) return;
     if (!reader.open) reader.showModal();
     reader.scrollTop = 0;
+    if (storyContent.current) storyContent.current.scrollTop = 0;
     heading.current?.focus({ preventScroll: true });
   }, [opened, index, work]);
 
@@ -56,17 +57,34 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
         <button type="button" onClick={() => dialog.current?.close()}>닫기</button>
       </header>
       {opened && page && <>
-        <article aria-labelledby={`${id}-chapter`}>
-          <h3 id={`${id}-chapter`} aria-label={`${page.title}, ${index + 1}쪽`} tabIndex={-1} ref={heading}>{page.title}</h3>
-          {page.paragraphs.map((paragraph, number) => {
-            const illustration = book.illustrations.find(({ at }) => paragraph.includes(at));
-            return <Fragment key={number}>
-              <p>{paragraph}</p>
-              {illustration && <img className="full-story-illustration" src={illustration.src} alt={illustration.alt}
-                width={illustration.width} height={illustration.height} decoding="async" />}
-            </Fragment>;
-          })}
-        </article>
+        <div className="full-story-content" ref={storyContent} role="region" aria-label="이야기 본문과 목차" tabIndex={0}>
+          <article key={index} aria-labelledby={`${id}-chapter`}>
+            <h3 id={`${id}-chapter`} aria-label={`${page.title}, ${index + 1}쪽`} tabIndex={-1} ref={heading}>{page.title}</h3>
+            {page.paragraphs.map((paragraph, number) => {
+              const illustration = book.illustrations.find(({ at }) => paragraph.includes(at));
+              const motion = illustration && 'motion' in illustration && typeof illustration.motion === 'string'
+                ? illustration.motion : null;
+              return <Fragment key={number}>
+                <p>{paragraph}</p>
+                {illustration && <img className="full-story-illustration" src={illustration.src} alt={illustration.alt}
+                  width={illustration.width} height={illustration.height} decoding="async" />}
+                {motion && illustration && <details onToggle={({ currentTarget }) => {
+                  if (!currentTarget.open) currentTarget.querySelector('video')?.pause();
+                }}>
+                  <summary>이 장면 영상 보기</summary>
+                  <video className="full-story-illustration" aria-label={illustration.alt} src={motion}
+                    width={1280} height={720} poster={illustration.src} controls playsInline preload="none" />
+                </details>}
+              </Fragment>;
+            })}
+          </article>
+          <details ref={contents}>
+            <summary>목차</summary>
+            <ol>{pages.flatMap((part, number) => number === 0 || pages[number - 1]?.chapter !== part.chapter
+              ? [<li key={part.chapter}><button type="button" aria-current={page.chapter === part.chapter ? 'location' : undefined}
+                onClick={() => turn(number)}>{part.title}</button></li>] : [])}</ol>
+          </details>
+        </div>
         <nav aria-label="전체 이야기 쪽 넘기기">
           <button type="button" disabled={index === 0} onClick={() => turn(index - 1)}>앞쪽</button>
           <span>{index + 1} / {pages.length}쪽</span>
@@ -74,16 +92,6 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
             ? <button type="button" onClick={() => turn(index + 1)}>다음 쪽</button>
             : <button type="button" onClick={() => dialog.current?.close()}>읽기 마치기</button>}
         </nav>
-        <details ref={contents}>
-          <summary>목차와 원작 출처</summary>
-          <ol>{pages.flatMap((part, number) => number === 0 || pages[number - 1]?.chapter !== part.chapter
-            ? [<li key={part.chapter}><button type="button" aria-current={page.chapter === part.chapter ? 'location' : undefined}
-              onClick={() => turn(number)}>{part.title}</button></li>] : [])}</ol>
-          <p>{book.source}</p>
-          <p><a href={workReadingRoutes[work].url} target="_blank" rel="noopener noreferrer">참고한 원작 보기</a></p>
-          {work === 'everlasting-shirt-v1' &&
-            <p>위키문헌 전사본을 바탕으로 띄어쓰기와 일부 표현을 다듬었습니다. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>}
-        </details>
       </>}
     </dialog>, document.body)}
   </>;

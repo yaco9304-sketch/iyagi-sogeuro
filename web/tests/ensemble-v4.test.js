@@ -31,8 +31,9 @@ test('published v3 manuscript digests and evidence page numbers remain stable fo
   }
 });
 
+// In v10 an early withdrawal ended the story; v11 continues it (ensemble-v11.test.js).
 test('early withdrawal leaves the swallow a real choice and the ruby untouched', () => {
-  const initial = createEnsembleWorld(prince, ['me', 'partner']);
+  const initial = createEnsembleWorld(prince, ['me', 'partner'], 'ensemble-v10');
   const after = advance(initial, 'withdraw', '언제 출발하니?');
   const swallow = ensembleWorldView(after, 'partner');
   const princeView = ensembleWorldView(after, 'me');
@@ -48,7 +49,7 @@ test('early withdrawal leaves the swallow a real choice and the ruby untouched',
   assert.equal(ensembleArt(princeView).src, ensembleArtCatalog['ruby-before'].src);
   assert.equal(ensembleArt(swallow).src, ensembleArtCatalog.statue.src);
 
-  const afterTalk = play(prince, ['ask', 'tell', 'withdraw']);
+  const afterTalk = play(prince, ['ask', 'tell', 'withdraw'], 'ensemble-v10');
   assert.match(ensembleWorldView(afterTalk, 'partner').text, /왕자와 말을 나누었다/);
   assert.doesNotMatch(ensembleWorldView(afterTalk, 'partner').text, /아이|어머니|쉬어 갈 자리를 내/);
   assert.equal(ensemblePartnerChoice(afterTalk), 'leave');
@@ -173,6 +174,7 @@ test('solo reads a pinned old partner turn and archives it before using the new 
     stored.set(key, JSON.stringify(seed));
 
     const store = createEnsembleStore(`?solo=${prince}&seat=0`);
+    store.resume();
     await store.npc();
     const old = JSON.parse(stored.get(key));
     assert.equal(old.world.edition, 'ensemble-v3');
@@ -184,10 +186,18 @@ test('solo reads a pinned old partner turn and archives it before using the new 
     store.select('withdraw');
     await store.submit();
     await store.npc();
+    // v11: the resting swallow no longer ends the story; the prince may ask again the next night.
+    assert.equal(store.getSnapshot().screen.scene.view.node, 'ruby-next-night');
+    store.select('let-go');
+    await store.submit();
+    while (store.getSnapshot().screen.kind !== 'ending') {
+      const s = store.getSnapshot().screen;
+      if (s.kind === 'role-change') store.confirmRole(s.roleKey, s.scene.view.role);
+      else if (!s.scene.view.myTurn) await store.npc();
+      else { store.select(s.scene.view.choices[0].id); await store.submit(); }
+    }
     const end = store.getSnapshot().screen;
-    assert.equal(end.kind, 'ending');
-    assert.equal(end.learning.reply.action, 'rest');
-    assert.match(end.learning.aftermath, /내 발치에 앉아 날개를 접었다/);
+    assert.equal(end.scene.view.ending.id, 'spring-return');
     assert.equal(end.question, end.learning.question);
     const page = end.pages[0];
     store.open('reading');
@@ -257,17 +267,22 @@ test('early prince endings use each role’s public aftermath in class and after
         const id = `prince-aftermath-${actions.at(-1)}-${seat}`;
         stored.set(`iyagi-ensemble-solo-v1:${prince}:seat${seat}`, JSON.stringify({id, world:soloWorld}));
         const store = createEnsembleStore(`?solo=${prince}&seat=${seat}`);
+        store.resume();
         const end = store.getSnapshot().screen;
         assert.equal(end.kind, 'ending');
         assert.equal(end.learning.aftermath, learning.aftermath);
         assert(end.scene.view.events.every(event => event.speech === speech));
         store.setText('내가 쓰던 감상');
-        assert.equal(createEnsembleStore(`?solo=${prince}&seat=${seat}`).getSnapshot().draft.text, '내가 쓰던 감상');
+        const reopened = createEnsembleStore(`?solo=${prince}&seat=${seat}`);
+        reopened.resume();
+        assert.equal(reopened.getSnapshot().draft.text, '내가 쓰던 감상');
       }
       const old = play(prince, actions, 'ensemble-v4');
       assert.equal(ensembleLearning(ensembleWorldView(old, 'me')).aftermath, undefined);
       stored.set(`iyagi-ensemble-solo-v1:${prince}:seat0`, JSON.stringify({id:'old-ending', world:old}));
-      const oldEnd = createEnsembleStore(`?solo=${prince}&seat=0`).getSnapshot().screen;
+      const reopened = createEnsembleStore(`?solo=${prince}&seat=0`);
+      reopened.resume();
+      const oldEnd = reopened.getSnapshot().screen;
       assert.equal(oldEnd.kind, 'ending');
       assert.equal(oldEnd.learning.aftermath, undefined);
     }

@@ -1,0 +1,137 @@
+{
+  "edition": "ensemble-v11",
+  "report": [
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "gildong-stays-home",
+      "work": "honggildong-v3",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/chromium-gildong-stays-home-1.png",
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/chromium-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "father-morning-then-farewell",
+      "work": "honggildong-v3",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/chromium-father-morning-then-farewell-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "minister-reports-the-weavers",
+      "work": "emperor-clothes-v1",
+      "seat": 0,
+      "steps": [
+        "empty"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/chromium-minister-reports-the-weavers-1.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "case": "king-after-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "speak"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/chromium-king-after-the-empty-loom-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "gildong-stays-home",
+      "work": "honggildong-v3",
+      "seat": 0,
+      "steps": [
+        "stay-again",
+        "mother"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/webkit-gildong-stays-home-1.png",
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/webkit-gildong-stays-home-2.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "father-morning-then-farewell",
+      "work": "honggildong-v3",
+      "seat": 1,
+      "steps": [
+        "expel"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/webkit-father-morning-then-farewell-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "minister-reports-the-weavers",
+      "work": "emperor-clothes-v1",
+      "seat": 0,
+      "steps": [
+        "empty"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/webkit-minister-reports-the-weavers-1.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "case": "king-after-the-empty-loom",
+      "work": "emperor-clothes-v1",
+      "seat": 1,
+      "steps": [
+        "speak"
+      ],
+      "shots": [
+        "../output/development/ensemble-v11-emperor-2026-12-01/solo/webkit-king-after-the-empty-loom-1.png"
+      ]
+    }
+  ]
+}

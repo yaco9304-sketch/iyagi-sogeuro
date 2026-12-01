@@ -32,7 +32,12 @@ for (const entry of Object.values(connectedEntriesV1)) {
     assert.equal(read(key).world.node, entry.node);
     store.firstNote('처음 읽고 쓴 내 생각');
     for (let i = 0; i < entry.config.pages.length; i++) store.firstPage(1);
-    assert.equal(open(entry).getSnapshot().screen.reading.position, entry.config.pages.length);
+    const saved = values.get(key), reopened = open(entry);
+    assert.equal(reopened.getSnapshot().screen.kind, 'resume');
+    assert.equal(values.get(key), saved, 'the decision screen leaves the saved reading untouched');
+    reopened.resume();
+    assert.equal(reopened.getSnapshot().screen.reading.position, entry.config.pages.length);
+    assert.equal(reopened.getSnapshot().screen.reading.note, '처음 읽고 쓴 내 생각');
     store.begin();
     for (let i = 0; i < 80 && store.getSnapshot().screen.kind !== 'ending'; i++) {
       const s = store.getSnapshot().screen;
@@ -63,16 +68,17 @@ for (const entry of Object.values(connectedEntriesV1)) {
 
   test(`${entry.work}/${entry.role}: old and mixed UI records retain their own excerpts and metadata`, () => {
     values.clear(); const key = keyFor(entry), old = { id: 'old', world: createEnsembleWorld(entry.work, members(entry)), firstReading: { version: 'first-reading-v1', key: entry.config.key, position: 0, note: '旧版のメモ', entered: false, extra: { page: 'old-only' } }, future: { kept: true } };
-    values.set(key, JSON.stringify(old)); const store = open(entry);
+    values.set(key, JSON.stringify(old)); const store = open(entry); store.resume();
     assert.equal(store.getSnapshot().screen.legacyReading, true);
     assert.deepEqual(store.getSnapshot().screen.config.pages.map(p => p.title), firstReadingFor(entry.work, entry.role).pages.map(p => p.title));
     assert.deepEqual(read(key), old);
     const mixed = { ...old, entryReading: { ...newConnectedReading(entry.work, entry.role), note: 'new note' } };
-    values.set(key, JSON.stringify(mixed)); const updated = open(entry); updated.firstNote('changed entry only');
+    values.set(key, JSON.stringify(mixed)); const updated = open(entry); updated.resume(); updated.firstNote('changed entry only');
     assert.deepEqual(read(key).firstReading, old.firstReading);
     assert.deepEqual(read(key).future, old.future);
     const advanced = read(key); advanced.world = ensembleStep(advanced.world, ensembleNode(advanced.world).actor, ensembleChoices(advanced.world)[0].id);
-    values.set(key, JSON.stringify(advanced)); assert.notEqual(open(entry).getSnapshot().screen.kind, 'first-reading');
+    values.set(key, JSON.stringify(advanced)); const resumed = open(entry); resumed.resume();
+    assert.notEqual(resumed.getSnapshot().screen.kind, 'first-reading');
     assert.deepEqual(read(key), advanced);
   });
 

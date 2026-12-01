@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" type="module"></script>
   <script src="story-startup.js" type="module"></script>
-  <script src="asset-credits.js" type="module"></script>
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="book-presentation.css">
   <link rel="stylesheet" href="tokki-experience.css">
@@ -27,7 +26,7 @@
   <link rel="stylesheet" href="teacher-dashboard.css">
   <link rel="stylesheet" href="class-timer.css">
   <script type="module" src="teacher-panel.js"></script>
-<link rel="stylesheet" href="experience-reading.css"><link rel="stylesheet" href="settings-dialog.css"><link rel="stylesheet" href="ui-components.css"></head>
+<link rel="stylesheet" href="experience-reading.css"><link rel="stylesheet" href="settings-dialog.css"><link rel="stylesheet" href="ui-components.css"><link rel="stylesheet" href="paper-story.css"></head>
 <body>
   <a class="skip-link" href="#play-modes">이야기 시작 메뉴로 이동</a>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -72,7 +71,6 @@
     <footer class="landing-sources" aria-label="이용 안내">
       <button type="button" data-dialog="privacy-dialog" aria-controls="privacy-dialog" aria-haspopup="dialog">개인정보처리방침</button>
       <button type="button" data-dialog="terms-dialog" aria-controls="terms-dialog" aria-haspopup="dialog">이용약관</button>
-      <button type="button" data-dialog="sources-dialog" aria-controls="sources-dialog" aria-haspopup="dialog">저작권 및 출처</button>
     </footer>
   </main>
 
@@ -138,7 +136,7 @@
       <h3>4. 교사의 역할</h3>
       <p>수업을 연 교사는 학생에게 별명 사용과 글쓰기 주의점을 안내하고, 제출한 글을 관리합니다. 학생 글을 수집하기 전 학교의 동의 절차를 확인합니다.</p>
       <h3>5. 저작물과 출처</h3>
-      <p>작품 원문, 그림, 음악, 글꼴의 출처와 이용 조건은 '전체 출처' 화면에 밝힙니다. 체험 장면과 다른 선택의 전개는 수업을 위해 새로 쓴 글이며 원작이 아닙니다. 학생이 쓴 글의 권리는 학생에게 있습니다. 서비스는 그 글을 수업 진행과 교사 열람에만 씁니다.</p>
+      <p>작품 원문, 그림, 음악, 글꼴의 출처와 이용 조건은 교사용 안내에 연결된 별도 페이지에 밝힙니다. 체험 장면과 다른 선택의 전개는 수업을 위해 새로 쓴 글이며 원작이 아닙니다. 학생이 쓴 글의 권리는 학생에게 있습니다. 서비스는 그 글을 수업 진행과 교사 열람에만 씁니다.</p>
       <h3>6. 서비스의 변경과 중단</h3>
       <p>서버 점검이나 장애로 서비스가 잠시 멈출 수 있습니다. 교사 수업의 제출 글은 보관 기간(수업을 연 날부터 30일)이 지나면 지워지므로, 필요한 글은 미리 내려받아 주세요.</p>
       <h3>7. 책임의 한계</h3>
@@ -150,9 +148,5 @@
     </div>
   </dialog>
 
-  <dialog id="sources-dialog" aria-labelledby="sources-title">
-    <div class="dialog-header"><h2 id="sources-title">저작권 및 출처</h2><button class="close-button" type="button" data-close aria-label="출처 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div id="all-sources" class="dialog-body"></div>
-  </dialog>
 </body>
 </html>

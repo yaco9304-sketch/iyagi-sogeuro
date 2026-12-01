@@ -26,7 +26,7 @@ async function poll(p){await p.evaluate(()=>window.__classClient.poll());}
 async function stage(p,value){await ref(p);await poll(p);await p.waitForFunction(v=>window.__classClient.snapshot?.stage===v,value);await p.waitForFunction(()=>!window.__classClient.busy);}
 async function action(p,id){await p.locator(`[data-dialogue=${id}]`).click();await p.waitForFunction(()=>!window.__classClient.busy);}
 async function readToAction(p){const next=p.locator('[data-conversation=next]:visible');for(let n=0;await next.count();n++){assert(n<40,'conversation reaches an action');await next.click();}}
-async function choose(p,id){const begin=p.locator('[data-character=begin]');if(await begin.isVisible())await begin.click();await readToAction(p);const chooser=p.locator('[data-conversation=choose]:visible');if(await chooser.count())await chooser.click();await p.locator(`[name=character-action][value="${id}"]`).check();await p.locator('[data-character=commit]').click();await p.waitForFunction(()=>!window.__classClient.busy);}
+async function choose(p,id){const begin=p.locator('[data-character=begin]');if(await begin.isVisible())await begin.click();await readToAction(p);const chooser=p.locator('[data-conversation=choose]:visible');if(await chooser.count())await chooser.click();await p.locator(`[name=character-action][value="${id}"]`).check();const reason=p.locator('[name=lens]:visible').first();if(await reason.count())await reason.check();await p.locator('[data-character=commit]').click();await p.waitForFunction(()=>!window.__classClient.busy);}
 async function measure(p,tag){await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));const g=await p.evaluate(()=>{const pane=document.querySelector('#experience'),grid=document.querySelector('.palace-compare-grid'),control=document.querySelector('[data-dialogue=compare-done]'),r=control?.getBoundingClientRect(),box=pane.getBoundingClientRect();return{width:innerWidth,height:innerHeight,horizontal:Math.max(document.documentElement.scrollWidth-innerWidth,pane.scrollWidth-pane.clientWidth),vertical:pane.scrollHeight-pane.clientHeight,columns:grid?getComputedStyle(grid).gridTemplateColumns:null,primaryActionInViewport:Boolean(r&&r.top>=Math.max(0,box.top)&&r.bottom<=Math.min(innerHeight,box.bottom)),sourcePage:document.querySelector('.palace-source-text')?.dataset.sourcePage};});geometry.push({tag,...g});assert(g.horizontal<=1,tag+' horizontal overflow');if(process.env.IYAGI_RESPONSIVE==='1'&&g.width>=768)assert(g.primaryActionInViewport,tag+' primary action remains visible');}
 async function activate(p, selector) { const button=p.locator(selector);if(hasTouch)await button.tap();else await button.click(); }
 async function compareInteraction(p,size,privateText) {
@@ -52,6 +52,15 @@ async function compareInteraction(p,size,privateText) {
  await p.screenshot({path:out+'/compare-125-'+size.width+'x'+size.height+'.png',fullPage:true});
  await p.evaluate(()=>document.documentElement.style.removeProperty('--read-scale'));
 }
+async function paperFrame(p, filename) {
+ const book = p.locator('.dialogue-class.paper-book');
+ const geometry = await book.evaluate(el => {
+  const outer = el.getBoundingClientRect(), spread = el.querySelector('.paper-spread').getBoundingClientRect();
+  return [outer.x, outer.y, outer.width, outer.height, spread.width, spread.height].map(n => Math.round(n));
+ });
+ if(filename) await p.screenshot({path:out+'/'+filename+'.png'});
+ return geometry;
+}
 try{
  for(const d of Object.values(dialogueDefinitions).filter(d=>process.env.IYAGI_ACTIVITIES?process.env.IYAGI_ACTIVITIES.split(',').includes(d.activityVersion):dialogueForRole(d.episode,d.role)===d)){
   oldFrontend=Boolean(oldFrontendRoot);
@@ -61,18 +70,28 @@ try{
   const all=paths(d),picked=[all[0],all.at(-1),all[Math.floor(all.length/2)],all[1]],students=[];
   let soloRecord;const initial=picked.map(p=>p[0].action);if(integration||d.roleLearning)initial[1]=all.find(p=>p[0].action!==picked[1][0].action)[0].action;
   for(let i=0;i<4;i++){const p=await page();students.push(p);if(integration&&i===0)soloRecord=await prepareSolo(p,origin,d.episode,d.role);await p.goto(origin);await p.locator('[data-class-entry]').click();await p.fill('#class-code-input',code);await p.locator('#class-code button').click();await p.fill('#class-name','친구'+i);await p.selectOption('#class-group','1');await p.locator('#class-join button').click();await p.locator('[data-dialogue=ready]').waitFor();await ref(p);assert.equal((await snap(p)).sharedRole,d.role);await action(p,'ready');}
+  const paper = process.env.IYAGI_CLASS_PAPER === '1';
+  const lobbyFrame = paper ? await paperFrame(students[0],d.role+'-lobby') : null;
   await teacher.locator('[data-class-command=start]').click();for(const p of students){await stage(p,'first');await p.locator('[data-character=begin]').click();await readToAction(p);assert(await p.locator('.palace-choices').isVisible(),'first choice is reachable after the visible narration');assert((await p.locator('.palace-choices').innerText()).includes(d.labels.firstSpeaker+'의 대답은 토의 뒤에 나와요.')); }
+  if(paper) {
+    assert.deepEqual(await paperFrame(students[0],d.role+'-decision'),lobbyFrame);
+    assert.equal(await students[0].locator('.paper-spread > .paper-illustration').count(),1);
+  }
   if(d.roleLearning){
     const p=students[0];await p.locator('[data-role-preparation]').focus();await p.keyboard.press('Enter');
-    assert((await p.locator('[data-role-preparation-dialog]').innerText()).includes(d.roleFrame.constraint));
+    await p.locator('[data-role-preparation-dialog] .story-info-trigger').first().click();
+    assert((await p.locator('.story-info-dialog:modal').innerText()).includes(d.roleFrame.constraint));
+    await p.keyboard.press('Escape');
     await p.keyboard.press('Escape');assert(await p.locator('[data-role-preparation]').evaluate(el=>document.activeElement===el));
     if(process.env.IYAGI_DELAYED_CLOSE==='1'){await p.locator('[data-solo-memory]').click();const dialog=p.locator('[data-solo-memory-dialog]');await dialog.waitFor();await dialog.evaluate(el=>el.dispatchEvent(new Event('close')));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert(await dialog.evaluate(el=>el.open));await p.keyboard.press('Escape');checks.push({activity:d.activityVersion,nativeDelayedClose:true,result:'pass'});}
   }
   if(integration){await checkMemory(students[0],soloRecord,out,d.role,'first');await students[0].reload();await stage(students[0],'first');assert.equal(await students[0].locator('[data-solo-memory]').count(),1);}
   for(let i=0;i<4;i++){await choose(students[i],initial[i]);if(i<3){assert.equal((await snap(students[0])).current.firstChoices,undefined);assert.equal((await snap(students[0])).current.paths,undefined);}}
   for(const p of students)await stage(p,'discuss');assert.equal(await students[0].locator('.dialogue-first-choices li').count(),4);
+  if(paper) assert.deepEqual(await paperFrame(students[0],d.role+'-discuss'),lobbyFrame);
   if(integration){await checkMemory(students[0],soloRecord,out,d.role,'discuss');assert(!requests.some(r=>r.body.includes(soloRecord.note)),'recall is never uploaded');assert(!(await students[1].locator('body').textContent()).includes(soloRecord.note));}
   for(const p of students)await action(p,'discussion-done');for(const p of students){await stage(p,'final');assert.equal(await p.locator('[name=character-action]:checked').count(),0);}
+  if(paper) assert.deepEqual(await paperFrame(students[0],d.role+'-reselect'),lobbyFrame);
   let a=students[0];const privateText='실제작성_'+d.role;let thought='내느낌_'+d.role;
   await readToAction(a);await a.locator(`[name=character-action][value="${picked[0][0].action}"]`).check();await a.locator('[data-character=edit]').click();if(process.env.IYAGI_EMPTY_SPEECH==='1'){await a.fill('#character-authored','');assert(await a.locator('[data-character=commit]').isDisabled());assert.equal(await a.locator('#character-authored').getAttribute('aria-invalid'),'true');assert((await a.locator('#class-speech-error').innerText()).includes('할 말을 써 주세요.'));}await a.fill('#character-authored',privateText);
   let ime;if(process.env.IYAGI_REAL_IME==='1'){await a.locator('#character-authored').focus();await a.evaluate(()=>{window.classroomEditor=document.querySelector('#character-authored');});ime=await a.context().newCDPSession(a);await ime.send('Input.imeSetComposition',{text:'함',selectionStart:1,selectionEnd:1});}
@@ -84,9 +103,13 @@ try{
   for(let i=0;i<4;i++){const p=students[i];for(let n=1;n<picked[i].length;n++)await choose(p,picked[i][n].action);await readToAction(p);await p.locator('[data-dialogue=read]').waitFor();assert.equal(await p.locator('[data-original-kind]').count(),0);if(i===0)await p.fill('#character-reflection',thought);await action(p,'read');}
   for(const p of students)await stage(p,'compare');assert.equal(await a.locator('#character-reflection').count(),0);assert.equal(await a.locator('.palace-comparison').count(),1);const compared=characterMoment(d.work,replayDialogue(picked[0],(_item,n)=>n===0?privateText:undefined,d),d.work.readings[0].passage);await a.locator('[data-comparison-pane=experience]').click();const shown=await a.locator('.palace-comparison').innerText();await a.locator('[data-comparison-pane=source]').click();assert(shown.includes(compared.speech)&&shown.includes(compared.response));assert.equal(await a.locator('.dialogue-peer-moments').count(),1);
   if(d.work.readings[0].context){const note=a.locator('.palace-source-lead');assert.equal(await note.count(),1,'one labelled production context at the actual comparison page');assert((await note.innerText()).includes('안내'));}
+  if(paper) {
+    assert.deepEqual(await paperFrame(a,d.role+'-compare'),lobbyFrame);
+    checks.push({activity:d.activityVersion,stablePaperBook:true,result:'pass'});
+  }
   for(const size of compareViewports){await a.setViewportSize(size);if(process.env.IYAGI_COMPARE_VIEWPORTS)await a.evaluate(()=>document.querySelector('#experience').scrollTop=0);await measure(a,d.role+'-compare-'+size.width+'x'+size.height);if(size.width===390||process.env.IYAGI_COMPARE_VIEWPORTS)await a.screenshot({path:out+'/'+d.role+'-compare-'+size.width+(process.env.IYAGI_COMPARE_VIEWPORTS?'x'+size.height:'')+'.png',fullPage:true});if(process.env.IYAGI_RESPONSIVE==='1'){await compareInteraction(a,size,privateText);}if(hasTouch){await a.locator('[data-comparison-pane=source]').tap();const next=a.locator('.palace-compare-grid [data-character=source-next]'),back=a.locator('.palace-compare-grid [data-character=source-prev]'),before=await a.locator('.palace-source-text').getAttribute('data-source-page');if(await next.count()){if(await next.isEnabled()){await next.tap();await back.tap();}else if(await back.isEnabled()){assert(await next.isDisabled(),'last source page has no next page');await back.tap();await next.tap();}else{assert(await next.isDisabled());assert(await back.isDisabled());}assert.equal(await a.locator('.palace-source-text').getAttribute('data-source-page'),before);}}}
   // The 2026-11-09 reading editions: the optional later passage in a new class is the new reading, on the page it compares from.
-  {const later={'tokki-court-dialogue-v3':{topic:2,page:'요술인 줄 몰랐더냐',before:'두 동강'},'prince-dialogue-v2':{topic:2,page:'더는 쓸모가 없군',before:'금이 자기들을 행복하게'}}[d.previousActivityVersion || d.activityVersion];if(later){await a.setViewportSize({width:1180,height:820});await a.locator('.character-extra-readings > summary').click();await a.locator(`[data-character=topic][data-topic="${later.topic}"]`).click();await a.locator('[data-comparison-pane=source]').click();let text=await a.locator('[data-comparison-panel=source]').innerText();assert(text.includes(later.page),'compares from the new page');assert.equal(text.includes('안내 · 중간의 일부 내용은 생략했어요.'),(d.previousActivityVersion || d.activityVersion)==='prince-dialogue-v2','only the prince excerpt names its gap');assert.equal(await a.locator('.character-extra-readings').evaluate(e=>e.open),false,'choosing a passage folds the list');checks.push({activity:d.activityVersion,comparePage:text.slice(0,400)});for(const size of [{width:820,height:1180},{width:1366,height:768},{width:1180,height:820}]){await a.setViewportSize(size);await a.evaluate(()=>{document.querySelector('#experience').scrollTop=0;document.querySelector('[data-comparison-panel=source]').scrollTop=0;});const seen=await firstSpeechVisibility(a);geometry.push({tag:d.role+'-later-opens-on-speech',...size,...seen});assert(seen.whole||seen.lines>=2,d.role+' later reading '+size.width+'x'+size.height+': only '+seen.lines+' line(s) of the first speech show');await a.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await a.waitForTimeout(400);await a.screenshot({path:out+'/'+d.role+'-later-reading-'+size.width+'x'+size.height+'.png'});}await a.locator('[data-comparison-panel=source] [data-character=source-prev]').click();text=await a.locator('[data-comparison-panel=source]').innerText();assert(text.includes(later.before),'earlier page of the same reading');await a.locator('[data-character=topic][data-topic="0"]').click();}}
+  {const later={'tokki-court-dialogue-v3':{topic:2,page:'요술인 줄 몰랐더냐',before:'두 동강'},'prince-dialogue-v2':{topic:2,page:'더는 쓸모가 없군',before:'금이 자기들을 행복하게'}}[d.previousActivityVersion || d.activityVersion];if(later){await a.setViewportSize({width:1180,height:820});await a.locator('.character-extra-readings > summary').click();await a.locator(`[data-character=topic][data-topic="${later.topic}"]`).click();await a.locator('[data-comparison-pane=source]').click();let text=await a.locator('[data-comparison-panel=source]').innerText();assert(text.includes(later.page),'compares from the new page');assert.equal(text.includes('안내 · 중간의 일부 내용은 생략했어요.'),(d.previousActivityVersion || d.activityVersion)==='prince-dialogue-v2','only the prince excerpt names its gap');assert.equal(await a.locator('.character-extra-readings').evaluate(e=>e.open),false,'choosing a passage folds the list');checks.push({activity:d.activityVersion,comparePage:text.slice(0,400)});for(const size of [{width:820,height:1180},{width:1366,height:768},{width:1180,height:820}]){await a.setViewportSize(size);await a.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await a.evaluate(()=>{for(const selector of ['#experience','.dialogue-class .paper-copy','[data-comparison-panel=source]']){const pane=document.querySelector(selector);if(pane)pane.scrollTop=0;}});const seen=await firstSpeechVisibility(a);geometry.push({tag:d.role+'-later-opens-on-speech',...size,...seen});assert(seen.whole||seen.lines>=2,d.role+' later reading '+size.width+'x'+size.height+': only '+seen.lines+' line(s) of the first speech show');await a.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await a.waitForTimeout(400);await a.screenshot({path:out+'/'+d.role+'-later-reading-'+size.width+'x'+size.height+'.png'});}await a.locator('[data-comparison-panel=source] [data-character=source-prev]').click();text=await a.locator('[data-comparison-panel=source]').innerText();assert(text.includes(later.before),'earlier page of the same reading');await a.locator('[data-character=topic][data-topic="0"]').click();}}
   const restart=async()=>{
     const snapshot=JSON.parse(JSON.stringify({version:3,rooms:store.rooms,classrooms:store.classrooms}));
     const port=server.address().port;server.closeAllConnections();await new Promise(r=>server.close(r));
@@ -95,7 +118,21 @@ try{
   };
   if(process.env.IYAGI_OVERNIGHT==='1')checks.push(await checkReadingResume({teacher,students,definition:d,out,restart}));
   if(process.env.IYAGI_CLOSED_TABS==='1'){teacher=await checkTabRecovery({teacher,students,definition:d,out,restart,page,origin,checks});a=students[0];}
-  for(const p of students)await action(p,'compare-done');for(const p of students)await stage(p,'wrap');assert.equal(await a.inputValue('#character-reflection'),thought);
+  for(const p of students)await action(p,'compare-done');
+  let sourceEvidence='';
+  for(const p of students){
+    await stage(p,'wrap');
+    const mark=p.locator('[data-character=evidence-mark]');
+    if(await mark.count()){
+      await mark.click();
+      const quote=p.locator('[data-class-source-mark]').first();
+      if(p===a)sourceEvidence=(await quote.innerText()).trim();
+      await quote.click();
+      await p.locator('#evidence-meaning').fill('이 말에서 상대의 처지를 생각하고 있다는 것을 알 수 있어요.');
+      if(p!==a)await p.locator('#character-reflection').fill('고른 행동에 따라 이야기가 어떻게 달라졌는지 생각했어요.');
+    }
+  }
+  assert.equal(await a.inputValue('#character-reflection'),thought);
   {assert.equal(await a.locator('.dialogue-peer-return').count(),1);await a.locator('[data-comparison-pane=friends]').click();await a.locator('.dialogue-peer-return > summary').click();await a.locator('.dialogue-peer-moment > summary').first().click();assert(!(await a.locator('.dialogue-peer-moments').innerText()).includes(privateText));await poll(a);assert.equal(await a.inputValue('#character-reflection'),thought);await a.screenshot({path:out+'/'+d.role+'-peer-wrap-proposal.png',fullPage:true});}
 
   if(process.env.IYAGI_RESPONSIVE==='1'){
@@ -108,11 +145,9 @@ try{
     assert.equal(await a.locator('.palace-source-text').getAttribute('data-source-page'),sourcePage);assert.equal(await a.inputValue('#character-reflection'),thought);
   }
   if(process.env.IYAGI_RETURN_CURSOR==='1'){await a.setViewportSize({width:1024,height:768});await a.locator('#character-reflection').focus();await a.locator('#character-reflection').evaluate(el=>el.setSelectionRange(1,3));await a.locator('[data-comparison-pane=source]').click();await a.locator('[data-character=reread]').click();await a.locator('[data-character=return]').click();await a.locator('#character-reflection').waitFor();await a.waitForFunction(()=>document.activeElement?.id==='character-reflection');assert.equal(await a.inputValue('#character-reflection'),thought);assert.deepEqual(await a.locator('#character-reflection').evaluate(el=>[el.selectionStart,el.selectionEnd]),[1,3]);checks.push({activity:d.activityVersion,originalReturnCursor:true,result:'pass'});await a.setViewportSize({width:1366,height:900});}
-  let discussionReason='', sourceEvidence='';
+  let discussionReason='';
   if(d.roleLearning){
-    await a.locator('[data-character=reading-support]').click();
-    const source=a.locator('[data-class-source-mark]').first();sourceEvidence=(await source.innerText()).trim();await source.focus();await a.keyboard.press('Enter');
-    assert((await a.locator('[data-reading-mark-status]').innerText()).includes(sourceEvidence));await a.keyboard.press('Escape');
+    assert(sourceEvidence,'an original line was marked before writing');
     for(const [i,change] of [[0,'clearer'],[1,'changed']]){
       const p=students[i];await p.locator('[data-discussion-launch]').click();
       assert.deepEqual(await p.locator('[data-class-judgments] blockquote').allTextContents(),[initial[i],picked[i][0].action].map(id=>d.work.nodes[d.work.start].choices.find(c=>c.id===id).label));

@@ -1,0 +1,75 @@
+{
+  "palace-draft-v4": {
+    "file": "evidence/literature/tosaeng-scan.pdf",
+    "edition": "국립중앙도서관 필사본 토생전 KOL000022582",
+    "characters": {
+      "토끼": {"explicit": "살아나기 위해 육지에 간을 두었다고 말하고 자라 등에 올라 뭍으로 돌아간다.", "goal": "목숨을 지키고 뭍으로 돌아가기", "relationship": "자라는 토끼에게 필요한 바다 길을 쥐고 있다.", "knowledge": "토끼는 자기 말의 까닭을 알지만 왕과 자라가 무엇을 얼마나 믿는지는 들은 말을 통해서만 안다.", "uncertainty": "토끼가 자라를 걱정하는 반응은 체험에서 살핀 가능성이다."},
+      "자라": {"explicit": "용왕에게 약을 구하라는 명을 받고 토끼를 데려오며 왕이 함께 다녀오라는 명도 따른다.", "goal": "용왕에게 약을 가져가기", "relationship": "용왕에 대한 책임과 토끼를 데려온 관계가 함께 작용한다.", "knowledge": "토끼의 주장을 들었지만 뭍의 간을 확인한 적은 없다.", "uncertainty": "빈손이 된 뒤 보고 내용이나 귀환 여부를 원작의 후속 행적과 구별한다."}
+    },
+    "scenes": [
+      {"location": "스캔 PDF 20~29쪽", "explicit": "용왕의 간 요구, 토끼의 간 제시 주장, 왕과 신하의 의심", "inferred": "토끼는 요구를 피하려 하고 자라는 왕에게 확인한 범위를 밝히거나 들은 말을 전달할 수 있다."},
+      {"location": "스캔 PDF 32~35쪽", "explicit": "토끼가 동행을 청하고 신하가 반대하나 왕이 자라와 함께 보내기로 함", "inferred": "왕의 허락과 자라의 실제 동행이 있어야 바닷길이 열린다."},
+      {"location": "스캔 PDF 36~39쪽", "explicit": "뭍에 내려 토끼와 자라 사이에서 간의 행방과 돌아갈 문제를 두고 말이 오감", "inferred": "육지에 닿은 토끼는 자라에게 의존하지 않고 돌아가지 않을 수 있다."}
+    ],
+    "event": ["answer/alone","answer/withdraw","alone/accompany","alone/wait","escort/delay","travel-condition/wait","turtle-condition/scope","turtle-condition/mission","turtle-condition/hold","refusal/relay","last/leave","shore-goodbye/boundary","shore-goodbye/reason","shore-goodbye/finish"]
+  },
+  "honggildong-v3": {
+    "file": "evidence/literature/honggildong.txt",
+    "edition": "위키문헌 경판 30장본 oldid=460078",
+    "characters": {
+      "길동": {"explicit":"호칭 때문에 서러워하고 어머니에게 속뜻을 밝힌다. 위협을 피한 뒤 허락을 받지만 떠나고 돌문에 이른다.", "goal":"가족 안에서 인정받고 몸을 지키며 자기 삶의 길을 찾기", "relationship":"아버지의 개인적 응답과 집안의 서자 대우가 각각 영향을 준다.", "knowledge":"자신이 겪은 모욕과 침입은 안다. 집안사람이 은밀히 정한 일 전체를 안다고 전제하지 않는다.", "uncertainty":"그 밤의 임시 보호가 집 밖의 삶을 얼마나 바꿀지는 결말 밖이다."},
+      "아버지": {"explicit":"처음에 측은해하면서도 꾸짖는다. 하직 때 호칭을 허락하며, 뒤에 사건의 내막을 알고 초난을 내친다.", "goal":"집안 질서 안에서 아들의 처지와 안전을 판단하기", "relationship":"연민과 집안 규범을 지킬 책임이 부딪친다.", "knowledge":"그날 밤에는 길동이 말해 준 범위까지만 안다. 북문에 이름이 붙은 뒤에는 그 이름에 관한 소문까지 들을 수 있다.", "uncertainty":"일찍 사과하거나 방을 지키게 하는 일과 북문의 전갈·조정 보고는 가상이다."},
+      "어머니": {"explicit":"길동의 앞날을 염려하고 하직 때 다시 보기를 바란다.", "goal":"아들과 다시 만날 수 있기를 바라기", "relationship":"아들과 가까우나 처소가 떨어져 있다.", "knowledge":"길동이 말한 걱정은 들을 수 있지만 이후의 침입과 목적지는 아직 모른다.", "uncertainty":"시간을 더 주고 말을 기다리는 세부 반응은 각색이다."}
+    },
+    "scenes": [
+      {"location":"1086~1114행","explicit":"길동의 호칭 호소, 홍 판서의 측은함과 꾸짖음", "inferred":"속으로 가엾게 여기는 일과 아이에게 사과를 말하는 일은 구별된다."},
+      {"location":"1114~1153행, 1236~1242행","explicit":"길동과 춘섬이 떠날 뜻과 다시 만날 염려를 말함", "inferred":"대화를 더 나눠도 이후 별개의 위협이 발생할 수 있다."},
+      {"location":"1190~1248행","explicit":"침입과 하직, 호칭 허락, 부모와 헤어져 나감, 뒤늦게 집안의 일 파악", "inferred":"아버지가 그 밤 안전을 마련할 때에만 머무르는 가상 경로가 설득력을 얻는다."},
+      {"location":"1248~1332행, 1418~1430행","explicit":"돌문·우두머리·해인사·감영 북문과 팔도 사건, 아버지에게 미친 여파", "inferred":"집을 나온 뒤 소굴 사건을 만난다. 집안 성씨를 댔다는 말만으로 실명이나 행방까지 확인한 것은 아니다."}
+    ],
+    "event": ["parting/ask-shelter","shelter-reply/offer","shelter-reply/hear","shelter-choice/stay","shelter-choice/leave","den/temple","den/refuse","hwalbin/granary","hwalbin/watch","granary/share","granary/keep","name/post","name/nameless","father-rumor/report","father-rumor/letter","next-step/decoys","next-step/give","next-step/rest"]
+  },
+  "happy-prince-v1": {
+    "file": "evidence/literature/phase37/happy-prince.txt",
+    "edition": "Oscar Wilde, The Happy Prince, 1910년 판 보관 전사",
+    "characters": {
+      "왕자": {"explicit":"루비와 두 눈, 금박을 보내 달라고 한다. 마지막 눈이 없어진 뒤 제비의 보고를 통해 도시를 알게 된다.", "goal":"도움을 받은 적 없는 사람에게 자신이 가진 것을 보내기", "relationship":"몸을 옮길 수 없어 제비의 선택과 이동에 의지한다.", "knowledge":"직접 보던 일과 제비가 전해 준 일을 구별한다. 소녀의 말은 제비가 전해야 안다.", "uncertainty":"마지막 눈 직후 제비에게 여행을 권하는 시점은 각색했다."},
+      "제비": {"explicit":"이집트를 생각하지만 부탁을 받아 보석을 전하고 왕자가 앞을 못 보자 곁에 머문다.", "goal":"따뜻한 곳으로 이동하고 왕자 가까이에서 도울지 정하기", "relationship":"왕자를 마음에 두지만 머무름을 자기가 정한다.", "knowledge":"자기가 직접 본 소녀·작가·거리의 일을 알고 실제로 말한 범위만 왕자에게 간다.", "uncertainty":"도시를 떠나는 가상 갈래에서 이집트에 닿는지 단정하지 않는다."}
+    },
+    "scenes": [
+      {"location":"445~477행, 570~688행","explicit":"동상의 눈물, 재봉사와 아이, 루비 부탁과 전달", "inferred":"부탁·수락·전달은 각각 다른 사건이다."},
+      {"location":"732~788행","explicit":"작가의 다락방과 시든 제비꽃, 한쪽 눈의 사파이어 전달", "inferred":"왕자는 그 방에 있지 않았기에 제비의 보고만 들을 수 있다."},
+      {"location":"794~824행, 889~902행","explicit":"남은 눈의 사파이어, 소녀의 말, 제비가 계속 남기로 함, 추위와 여행 언급", "inferred":"눈을 전하는 행동과 앞으로 계속 곁에 남는 선택을 구별할 수 있다."},
+      {"location":"841~902행","explicit":"도시를 살핀 제비의 보고, 금박을 나눔, 추워짐", "inferred":"도시에 남아 목격한 제비의 보고가 이어져야 왕자가 금박을 보내는 동기를 갖는다."}
+    ],
+    "event": ["ruby-request/withdraw","ruby-again/withdraw","ruby-explain/withdraw","ruby-reanswer/decline","ruby-deliver/deliver","ruby-deliver/return","ruby-scope/withdraw","ruby-scope-answer/decline","ruby-decline-reply/release","ruby-alternative/leave","ruby-next-plan/leave","ruby-travel-choice/leave","ruby-no-request/leave","eye-request/stop","eye-answer/deliver","eye-answer/leave","eye-reply/withdraw","eye-final/deliver","eye-final/decline","eye-capacity/leave","eye-travel-choice/leave","last-request/keep","last-answer/deliver","last-answer/decline","match-departure/stay","match-departure/leave","city/stay","gold/stop","capacity/tired","gold-request/rest","gold-answer/give","gold-answer/rest"]
+  },
+  "everlasting-shirt-v1": {
+    "file": "evidence/literature/phase37/shirt.txt",
+    "edition": "방정환 만년 셔츠, 위키문헌 보관 전사",
+    "characters": {
+      "창남": {"explicit":"어려운 차림으로 학교에 와 참여하려 하고, 이웃에게 나눈 옷과 어머니에게 드린 셔츠 이야기를 들려준다.", "goal":"수업에 함께하고 어머니를 걱정시키지 않으며 자기 이야기를 설명하기", "relationship":"어머니를 배려하고 선생님의 물음에 자기 경험을 답한다.", "knowledge":"집과 어머니 일은 직접 겪어 알고 있으나 모두가 알고 있다고 볼 수 없다.", "uncertainty":"어디까지 어떤 자리에서 말할지 고르는 갈래는 가상이다."},
+      "선생님": {"explicit":"창남의 모습을 보고 물으며 들은 사정에 따라 반응이 달라진다.", "goal":"수업을 이끌고 창남에게 어떤 일이 있었는지 알기", "relationship":"질문은 답할 기회를 줄 수 있고 공개된 자리에서는 부담도 줄 수 있다.", "knowledge":"눈에 보인 신발과 옷차림, 학생이 실제로 말한 사정을 구별한다.", "uncertainty":"따로 듣기와 다음 날 설명을 기다리는 행동은 가상으로 구성했다."}
+    },
+    "scenes": [
+      {"location":"1040~1100행","explicit":"수선한 구두의 모습과 먼 걸음", "inferred":"창남이 길에서 겪은 사정을 선생님은 보지 못했다."},
+      {"location":"1100~1144행","explicit":"체조할 때 겉옷·셔츠를 묻고 참여를 허락함", "inferred":"체조를 허락하는 일과 가족 사정을 여는 일은 독립적이다."},
+      {"location":"1154~1239행","explicit":"다음 날 바지와 짚신, 화재, 옷 나눔, 어머니에게 건넨 말, 시력, 듣는 이들의 반응", "inferred":"이미 들은 정보와 지금 추가로 들은 정보가 다르다. 공개 범위를 학생에게 맡기는 갈래는 가능한 체험이다."}
+    ],
+    "event": ["teacher/allow","participation-response/allow","participation-response/private","participation-step/join","participation-step/explain","participation-step/difficulty","teacher-private/keep-jacket"]
+  },
+  "emperor-clothes-v1": {
+    "file": "evidence/literature/phase37/emperor-wikisource.txt",
+    "edition": "H. C. Andersen, Keiserens nye Klæder 덴마크어 보관 전사",
+    "characters": {
+      "신하": {"explicit":"베틀에서 옷감은 보지 못하지만 직무를 의심받을까 두려워 칭찬을 보고한다.", "goal":"임금에게 보고하면서 자신의 자리를 지키기", "relationship":"임금에게 종속되고 사람들 눈길을 의식한다.", "knowledge":"자기가 본 빈 틀과 직공이 말한 무늬, 거리의 사람 말은 각각 다른 정보다.", "uncertainty":"수긍이나 바로잡기는 가상이며, 실제 보지 못한 면을 어디까지 공개할지는 선택이다."},
+      "임금": {"explicit":"옷감이 보이지 않으나 칭찬하고 행진한다. 사람들 말이 맞다고 느껴도 계속 걷는다.", "goal":"새 옷을 보이고 자기 판단과 권위를 유지하기", "relationship":"신하의 보고와 거리의 말 모두에 영향을 받는다.", "knowledge":"신하에게 들은 설명과 자신이 베틀에서 보지 못한 것은 구별된다. 아이의 말은 시작된 행진에서 듣는다.", "uncertainty":"준비 보류와 즉시·지연 중지는 상상한 갈래다."}
+    },
+    "scenes": [
+      {"location":"1008~1022행","explicit":"빈 베틀과 직공의 무늬 설명, 신하의 칭찬 보고", "inferred":"보지 못한 것을 확인했다고 보고하고 싶은 압력이 있다."},
+      {"location":"1024~1055행","explicit":"임금의 직접 방문과 칭찬, 행진 준비, 옷을 입혀 주는 시늉", "inferred":"칭찬을 멈추는 여러 경우에서는 준비와 행진이 이어지지 않을 수 있다."},
+      {"location":"1055~1064행","explicit":"아이의 말이 퍼지고 임금이 옳다고 느끼지만 행진을 계속함", "inferred":"시작된 행진에서 걸으며 멈추지 않는 일과 그 자리에서 멈추는 일을 구별해야 한다."}
+    ],
+    "event": ["king/delay","after-question/delay","inspection/praise","inspection/admit","inspection/delay","king-verification/hold","king-plan-response/hold","king-pressure/hold","inspection-decision/admit","inspection-decision/delay","inspection-decision/praise","last/continue","last/pause","king-final-word/continue","king-final-word/pause"]
+  }
+}

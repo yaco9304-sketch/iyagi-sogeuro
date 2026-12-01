@@ -33,8 +33,11 @@ try {
         await trigger.click();
         const dialog = page.locator('.full-story-reader[open]');
         await dialog.waitFor();
+        assert(!await dialog.getByText(book.source, { exact: true }).count());
         const paragraphs = dialog.locator('article p');
+        const contents = dialog.getByText('목차', { exact: true });
         const pages = fullStoryPages(book.chapters);
+        const videos = [];
         assert.deepEqual(await paragraphs.allTextContents(), pages[0].paragraphs);
         const next = dialog.getByRole('button', { name: '다음 쪽', exact: true });
         await next.click();
@@ -53,7 +56,7 @@ try {
           assert.equal(matches.length, 1, illustration.src);
           const [target] = matches;
           const start = pages.findIndex(part => part.chapter === pages[target].chapter);
-          await dialog.locator('summary').click();
+          await contents.click();
           await dialog.getByRole('button', { name: pages[target].title, exact: true }).click();
           for (let index = start; index < target; index++) await next.click();
           const plate = dialog.getByRole('img', { name: illustration.alt, exact: true });
@@ -65,6 +68,20 @@ try {
           assert.equal(evidence.height, illustration.height);
           assert(evidence.paragraph.includes(illustration.at));
           assert(await dialog.evaluate(reader => reader.scrollWidth <= reader.clientWidth + 1));
+          if (illustration.motion) {
+            const playerToggle = dialog.getByText('이 장면 영상 보기', { exact: true });
+            const video = dialog.locator('article video');
+            assert.equal(await video.isVisible(), false);
+            assert(await video.evaluate(player => player.paused && !player.autoplay && player.preload === 'none'));
+            await playerToggle.click();
+            assert(await video.isVisible());
+            await video.evaluate(player => player.play());
+            await page.waitForFunction(() => document.querySelector('.full-story-reader[open] video').currentTime > 0);
+            assert.equal(await video.getAttribute('src'), illustration.motion);
+            await playerToggle.click();
+            await page.waitForFunction(() => document.querySelector('.full-story-reader[open] video').paused);
+            videos.push(illustration.motion);
+          }
           if (illustration.src.includes('honggildong-eight')) {
             await plate.scrollIntoViewIfNeeded();
             await page.screenshot({ path: `${out}/${type}-illustrated-phone.png` });
@@ -76,7 +93,7 @@ try {
             await page.setViewportSize({ width: 390, height: 844 });
           }
         }
-        await dialog.locator('summary').click();
+        await contents.click();
         const finalChapter = pages.findIndex(part => part.chapter === book.chapters.length - 1);
         await dialog.getByRole('button', { name: pages[finalChapter].title, exact: true }).click();
         assert.deepEqual(await paragraphs.allTextContents(), pages[finalChapter].paragraphs);
@@ -94,11 +111,17 @@ try {
         await page.locator('#open-reading').waitFor();
         await trigger.click();
         await dialog.waitFor();
+        assert(!await dialog.getByText(book.source, { exact: true }).count());
         assert.deepEqual(await paragraphs.allTextContents(), pages.at(-1).paragraphs);
         await page.keyboard.press('Escape');
-        assert(await page.locator('#open-reading').isVisible());
+        await page.locator('#open-reading').click();
+        const excerpt = page.locator('#reading:modal');
+        await excerpt.waitFor();
+        assert((await excerpt.locator('#reading-title').innerText()).length);
+        assert.doesNotMatch(await excerpt.textContent(), /보관 전사|스캔 PDF|Project Gutenberg|원작 위치|출처/);
+        await page.keyboard.press('Escape');
         assert.deepEqual(errors, []);
-        results.push({ type, work, chapters: book.chapters.length, pages: pages.length, illustrations: book.illustrations.length, entry: true, ending: true, rotation: true, keyboard: true, restored: true });
+        results.push({ type, work, chapters: book.chapters.length, pages: pages.length, illustrations: book.illustrations.length, videos, entry: true, ending: true, rotation: true, keyboard: true, restored: true, studentExcerptWithoutCitation: true });
         await context.close();
       }
     } finally { await browser.close(); }

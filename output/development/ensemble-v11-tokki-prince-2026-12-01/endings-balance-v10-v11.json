@@ -1,0 +1,292 @@
+{
+ "palace-draft-v4|ensemble-v10": {
+  "early": 48,
+  "endings": {
+   "held": {
+    "original": false,
+    "chars": 3030,
+    "choices": 8
+   },
+   "palace": {
+    "original": false,
+    "chars": 2937,
+    "choices": 7.8
+   },
+   "harbor": {
+    "original": false,
+    "chars": 3478,
+    "choices": 10
+   },
+   "trusted": {
+    "original": true,
+    "chars": 4566,
+    "choices": 14.8
+   },
+   "doubted": {
+    "original": false,
+    "chars": 4778,
+    "choices": 15.6
+   }
+  }
+ },
+ "palace-draft-v4|ensemble-v11": {
+  "early": 0,
+  "endings": {
+   "held-waiting": {
+    "original": false,
+    "chars": 4043,
+    "choices": 12.7
+   },
+   "held-bargain": {
+    "original": false,
+    "chars": 4043,
+    "choices": 12.7
+   },
+   "held-listening": {
+    "original": false,
+    "chars": 4043,
+    "choices": 12.7
+   },
+   "trusted": {
+    "original": true,
+    "chars": 4776,
+    "choices": 16
+   },
+   "doubted": {
+    "original": false,
+    "chars": 4917,
+    "choices": 16.4
+   }
+  }
+ },
+ "honggildong-v3|ensemble-v10": {
+  "early": 8,
+  "endings": {
+   "hidden": {
+    "original": false,
+    "chars": 5160,
+    "choices": 19.4
+   },
+   "quiet-help": {
+    "original": false,
+    "chars": 5245,
+    "choices": 19.7
+   },
+   "wanted": {
+    "original": false,
+    "chars": 5337,
+    "choices": 20
+   },
+   "hwalbin": {
+    "original": true,
+    "chars": 5315,
+    "choices": 19.9
+   },
+   "sheltered": {
+    "original": false,
+    "chars": 3419,
+    "choices": 13.8
+   }
+  }
+ },
+ "honggildong-v3|ensemble-v11": {
+  "early": 0,
+  "endings": {
+   "hidden": {
+    "original": false,
+    "chars": 5283,
+    "choices": 20.8
+   },
+   "quiet-help": {
+    "original": false,
+    "chars": 5366,
+    "choices": 21.2
+   },
+   "wanted": {
+    "original": false,
+    "chars": 5463,
+    "choices": 21.5
+   },
+   "hwalbin": {
+    "original": true,
+    "chars": 5442,
+    "choices": 21.4
+   },
+   "home-mother": {
+    "original": false,
+    "chars": 4478,
+    "choices": 18.8
+   },
+   "home-study": {
+    "original": false,
+    "chars": 4457,
+    "choices": 18.8
+   }
+  }
+ },
+ "happy-prince-v1|ensemble-v10": {
+  "early": 76,
+  "endings": {
+   "departed-without-sight": {
+    "original": false,
+    "chars": 8085,
+    "choices": 23.4
+   },
+   "kept": {
+    "original": false,
+    "chars": 2205,
+    "choices": 5.2
+   },
+   "journey": {
+    "original": false,
+    "chars": 6122,
+    "choices": 17
+   },
+   "third-night": {
+    "original": false,
+    "chars": 7031,
+    "choices": 19.4
+   },
+   "blind": {
+    "original": true,
+    "chars": 9258,
+    "choices": 26.4
+   },
+   "grey": {
+    "original": true,
+    "chars": 10366,
+    "choices": 30.2
+   }
+  }
+ },
+ "happy-prince-v1|ensemble-v11": {
+  "early": 0,
+  "endings": {
+   "spring-return": {
+    "original": false,
+    "chars": 9321,
+    "choices": 30.3
+   },
+   "spring-apart": {
+    "original": false,
+    "chars": 9350,
+    "choices": 30.3
+   },
+   "blind": {
+    "original": true,
+    "chars": 9908,
+    "choices": 30.1
+   },
+   "grey": {
+    "original": true,
+    "chars": 11016,
+    "choices": 33.9
+   }
+  }
+ },
+ "everlasting-shirt-v1|ensemble-v10": {
+  "early": 0,
+  "endings": {
+   "kept": {
+    "original": false,
+    "chars": 2868,
+    "choices": 10.9
+   },
+   "partial": {
+    "original": false,
+    "chars": 3623,
+    "choices": 14
+   },
+   "all": {
+    "original": true,
+    "chars": 4027,
+    "choices": 15.7
+   }
+  }
+ },
+ "everlasting-shirt-v1|ensemble-v11": {
+  "early": 0,
+  "endings": {
+   "kept": {
+    "original": false,
+    "chars": 3620,
+    "choices": 12.9
+   },
+   "partial": {
+    "original": false,
+    "chars": 3812,
+    "choices": 15.5
+   },
+   "all": {
+    "original": true,
+    "chars": 4160,
+    "choices": 16.9
+   }
+  }
+ },
+ "emperor-clothes-v1|ensemble-v10": {
+  "early": 64,
+  "endings": {
+   "unsaid": {
+    "original": false,
+    "chars": 2557,
+    "choices": 9.3
+   },
+   "minister-word": {
+    "original": false,
+    "chars": 2621,
+    "choices": 9.4
+   },
+   "child-stop": {
+    "original": false,
+    "chars": 3340,
+    "choices": 11.9
+   },
+   "late-stop": {
+    "original": false,
+    "chars": 3751,
+    "choices": 13.9
+   },
+   "to-the-end": {
+    "original": true,
+    "chars": 3751,
+    "choices": 13.9
+   }
+  }
+ },
+ "emperor-clothes-v1|ensemble-v11": {
+  "early": 0,
+  "endings": {
+   "spoke-plainly": {
+    "original": false,
+    "chars": 4052,
+    "choices": 16.1
+   },
+   "quiet-close": {
+    "original": false,
+    "chars": 4052,
+    "choices": 16.1
+   },
+   "weavers-seized": {
+    "original": false,
+    "chars": 4052,
+    "choices": 16.1
+   },
+   "child-stop": {
+    "original": false,
+    "chars": 4152,
+    "choices": 15.5
+   },
+   "late-stop": {
+    "original": false,
+    "chars": 4562,
+    "choices": 17.5
+   },
+   "to-the-end": {
+    "original": true,
+    "chars": 4562,
+    "choices": 17.5
+   }
+  }
+ }
+}

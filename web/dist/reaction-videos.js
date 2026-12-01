@@ -96,7 +96,7 @@ export function reactionVideoForEvent(view, event) {
     ? {
         ...clip,
         event,
-        line: sceneLine(view.episode, event),
+        line: sceneLine(view.episode, event, view.edition),
         key: `${view.episode}/${view.seat}/${event.id}/${clip.id}`,
       }
     : null;

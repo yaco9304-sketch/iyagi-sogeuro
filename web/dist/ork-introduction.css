@@ -1,0 +1,233 @@
+/* The approved A study: a single room, followed by its book page. */
+body:has(.preparation-page,.group-entry-page) { --room-width: max(100vw, 640px); --study-paper: #fdfcf7; }
+body.in-story:has(.preparation-page,.group-entry-page)::before { inset: 0; filter: none; background: linear-gradient(#fff9,#fff9),url('assets/shelf/study-room-v1.webp') center / var(--room-width) 100svh no-repeat; }
+body.in-story:has(.solo-book-picker:not([hidden]),.group-book-stage)::before { background: #faf8f3; }
+body.in-story .experience:is(.preparation-page,.group-entry-page) { padding: 24px 48px 12px; scrollbar-gutter: auto; }
+.experience:is(.preparation-page,.group-entry-page) > .chapter-nav { background: transparent; padding: 0; margin: 0; min-height: 48px; position: relative; z-index: 8; }
+.experience:is(.preparation-page,.group-entry-page) > .chapter-nav a { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; text-decoration: none; }
+.experience:is(.preparation-page,.group-entry-page) > .chapter-nav::after { content: '이야기 속으로'; position: absolute; left: 50%; transform: translateX(-50%); font: 17px 'Story Myeongjo',serif; letter-spacing: .1em; pointer-events: none; }
+.experience:is(.preparation-page,.group-entry-page) > .book-spread { padding: 0; background: transparent; box-shadow: none; }
+.preparation-page:has(.solo-book-picker:not([hidden])) > .book-spread,
+.group-entry-page:has(.group-book-stage) > .book-spread { margin-block: 0; flex: 1; }
+.solo-book-stage:has(.solo-book-picker:not([hidden])) { min-height: calc(100svh - 172px); }
+.solo-book-stage .solo-book-picker > .chapter-header { position: absolute; left: calc(22vw - 48px); top: calc(20svh - 72px); text-align: left; z-index: 2; }
+.solo-book-picker .chapter-eyebrow { color: #914933; font-size: calc(13px * var(--read-scale)); letter-spacing: .12em; margin: 0 0 18px; }
+.solo-book-picker .chapter-header h1 { font: 700 calc(48px * var(--read-scale))/1.45 'Story Myeongjo',serif; letter-spacing: -.055em; margin: 0; }
+.solo-book-stage .book-title-choices { position: absolute; top: calc(46svh - 72px); left: -48px; width: 100vw; display: block; height: 72px; z-index: 4; }
+.solo-book-stage .book-title-button { position: absolute; left: calc(50vw - var(--room-width) * .178); top: 0; transform: translateX(-50%); font: 700 calc(30px * var(--read-scale))/1.4 'Story Myeongjo',serif; padding: 10px 18px 24px; min-height: 64px; border: 0; background: transparent; box-shadow: none; white-space: nowrap; }
+.solo-book-stage .book-title-button + .book-title-button { left: calc(50vw + var(--room-width) * .115); }
+.solo-book-stage .book-title-button::after { bottom: 0; width: 30px; height: 1px; background: #99503d; clip-path: none; }
+.solo-book-stage .book-title-button:is(:hover,:focus-visible,[aria-expanded="true"])::after { width: 70%; }
+.solo-book-stage .book-title-button:disabled { opacity: .55; background: transparent; }
+.solo-book-stage[data-stage="opening"] :is(.book-title-choices,.book-motion-actions) { position: absolute; }
+.solo-book-stage .book-pile { position: fixed; left: 50%; top: 0; transform: translateX(-50%); width: var(--room-width); height: 100svh; aspect-ratio: auto; margin: 0; z-index: -1; pointer-events: none; background: #e5dfd2; }
+.solo-book-stage[data-shelf-art="true"] .book-pile::before { background: url('assets/shelf/study-room-v1.webp') 0 0 / 100% 100% no-repeat; clip-path: polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,28.11% 57.39%,36.36% 57.39%,36.36% 86.5%,28.11% 86.5%,28.11% 57.39%,0 0,56.94% 57.81%,66.03% 57.81%,66.03% 86.5%,56.94% 86.5%,56.94% 57.81%,0 0); }
+.solo-book-stage .pile-book { left: 28.11%; top: 57.39%; width: 8.25%; height: 29.11%; --cloth: #8d947a; --cloth-dark: #626c57; --room-crop-x: -.2811; --room-crop-y: -57.39svh; --room-spine-width: .0825; }
+.solo-book-stage .book-1 { left: 56.94%; top: 57.81%; width: 9.09%; height: 28.69%; --cloth: #e9dcc4; --cloth-dark: #8c6b4b; --room-crop-x: -.5694; --room-crop-y: -57.81svh; --room-spine-width: .0909; }
+.solo-book-stage .pile-book .shelf-book-body { left: 0; top: 0; height: 100%; }
+.solo-book-stage .shelf-spine { aspect-ratio: auto; width: calc(var(--room-width) * var(--room-spine-width)); }
+.solo-book-stage[data-shelf-art="true"] .shelf-spine::before { clip-path: none; background-image: url('assets/shelf/study-room-v1.webp'); background-size: var(--room-width) 100svh; background-position: calc(var(--room-width) * var(--room-crop-x)) var(--room-crop-y); }
+.solo-book-stage .book-motion-actions { position: absolute; top: calc(87svh - 72px); left: 0; right: 0; z-index: 4; }
+.solo-book-stage[data-stage="details"] { width: min(930px,100%); margin: 32px auto 12px; }
+.solo-book-stage .solo-book-details { position: relative; padding: 34px 54px 32px 70px; background: var(--study-paper); border: 1px solid #dedfd3; box-shadow: 5px 6px 0 -1px #f5f2e9,5px 6px 0 #d2cbb9,0 8px 25px #28322516; }
+.solo-book-details::before { content: ''; position: absolute; left: 19px; inset-block: 0; width: 11px; border-left: 1px solid #c4bda9; border-right: 1px solid #e6e1d6; background: #eee9da; }
+.solo-book-details .preparation-heading { margin: 16px 0 24px; }
+.solo-book-details .preparation-heading h1 { font: 700 calc(36px * var(--read-scale))/1.4 'Story Myeongjo',serif; letter-spacing: -.04em; }
+.solo-book-details .book-back { min-height: 48px; }
+.preparation-page .chapter-nav [data-book-back-nav] { min-height: 48px; padding: 8px 12px; border: 0; background: transparent; font: inherit; }
+.solo-book-details:not(.solo-role-dialog):not(:has(.palace-recap-entry)) > .book-back { display: none; }
+#tools-dialog a[href="#"] { display: inline-flex; align-items: center; }
+.solo-book-details .role-options { gap: 18px; }
+.solo-book-details .role-option { padding: 0 4px 16px; gap: 6px; }
+.solo-book-details .portrait-stamp { width: min(100%,164px); mask-image: linear-gradient(#000 78%,transparent 100%); }
+.solo-book-details .role-option:not(:has(input:checked)) .portrait-stamp { opacity: .76; }
+.solo-book-details .choice-title::after { bottom: -10px; left: 25%; right: 25%; height: 2px; clip-path: none; background: #99503d; }
+.solo-book-details .role-detail { padding-top: 22px; border-color: #d3d7ce; }
+.solo-book-details .role-detail p { font-size: calc(18px * var(--read-scale)); line-height: 1.65; }
+.solo-book-details .chapter-actions { justify-content: flex-end; margin-top: 12px; }
+.preparation-page > .resume-card { width: min(930px,100%); margin: 0 auto; background: transparent; }
+.group-entry-page:has(.group-book-stage) > .book-spread .book-copy { position: relative; min-height: calc(100svh - 172px); }
+.group-entry-page:has(.group-book-stage) .book-copy > .chapter-header { position: absolute; top: calc(20svh - 72px); left: calc(22vw - 48px); margin: 0; }
+.group-entry-page:has(.group-book-stage) .book-copy > .chapter-header .chapter-eyebrow { font-size: calc(13px * var(--read-scale)); letter-spacing: .12em; margin-bottom: 18px; }
+.group-entry-page:has(.group-book-stage) .book-copy > .chapter-header h1 { font: 700 calc(42px * var(--read-scale))/1.45 'Story Myeongjo',serif; letter-spacing: -.05em; }
+.group-entry-page:has(.group-book-stage) .entry-mode { position: absolute; left: calc(22vw - 48px); top: calc(34svh - 72px); z-index: 4; border: 0; gap: 24px; }
+.group-entry-page:has(.group-book-stage) .entry-mode .story-button { font-size: calc(16px * var(--read-scale)); text-decoration: none; }
+.group-entry-page:has(.group-book-stage) .entry-mode [aria-pressed="true"] { box-shadow: inset 0 -1px #99503d; }
+.group-entry-page .room-work-prompt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.experience .group-book-stage { position: static; margin: 0; min-height: calc(100svh - 172px); }
+.group-entry-page:has(.group-book-stage) [data-action="entry-recover"] { position: absolute; top: calc(89svh - 72px); right: 0; font-size: calc(14px * var(--read-scale)); background: transparent; padding-inline: 12px; }
+.group-entry-page:not(:has(.group-book-stage)) > .book-spread { width: min(540px,100%); padding: 32px; background: var(--study-paper); border: 1px solid #dedfd3; }
+.experience .room-dialog { margin: auto; width: 440px; max-width: calc(100vw - 32px); max-height: calc(100svh - 40px); padding: 36px 40px; background: var(--study-paper); border: 1px solid #d1cec0; box-shadow: 0 16px 80px #24352f26; }
+.room-dialog::backdrop { background: #eef0e9b8; backdrop-filter: none; }
+.room-dialog .room-work-name { display: block; font-weight: 400; color: #99503d; font: calc(16px * var(--read-scale)) 'Story Myeongjo',serif; margin: 0 0 14px; }
+.experience .room-dialog h2 { font-size: calc(31px * var(--read-scale)); letter-spacing: -.04em; margin: 0 0 22px; }
+.room-dialog .room-group-size { display: flex; gap: 12px; align-items: center; color: #556258; font-size: calc(14px * var(--read-scale)); margin-bottom: 24px; }
+.room-group-size span { color: #99503d; white-space: nowrap; }
+.room-dialog .room-form input { background: transparent; border: 0; border-bottom: 1px solid #8c9689; border-radius: 0; min-height: 52px; }
+.room-dialog .room-entry-actions { margin-top: 20px; }
+.room-dialog .room-entry-actions .primary { flex: 1; }
+/* Larger text retains natural document flow instead of cropping controls. */
+
+@media(max-width:700px) {
+ body.in-story .experience:is(.preparation-page,.group-entry-page) { padding: 16px 20px 12px; }
+ .experience:is(.preparation-page,.group-entry-page) > .chapter-nav::after { display: none; }
+ .experience:is(.preparation-page,.group-entry-page) > .chapter-nav { gap: 12px; }
+ .solo-book-stage .solo-book-picker > .chapter-header { left: 12px; top: 64px; }
+ .solo-book-picker .chapter-header h1 { font-size: calc(36px * var(--read-scale)); }
+ .solo-book-stage .book-title-choices { top: calc(43svh - 64px); left: -20px; }
+ .solo-book-stage .book-title-button { font-size: calc(23px * var(--read-scale)); padding-inline: 6px; }
+ .solo-book-stage[data-stage="details"] { margin: 22px auto 8px; }
+ .solo-book-stage .solo-book-details { padding: 22px 18px 24px 28px; }
+ .solo-book-details::before { left: 7px; width: 5px; }
+ .solo-book-details .preparation-heading h1 { font-size: calc(28px * var(--read-scale)); }
+ .solo-book-details .preparation-heading { margin: 10px 0 18px; }
+ .solo-book-details .portrait-stamp { width: 105px; }
+ .solo-book-details .role-options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 14px; }
+ .solo-book-details .role-option { padding: 0 4px 12px; }
+ .solo-book-details .role-detail { padding-top: 16px; }
+ .solo-book-details .role-detail p { font-size: calc(17px * var(--read-scale)); }
+ .solo-book-details .chapter-actions .primary { width: 100%; }
+ .group-entry-page:has(.group-book-stage) .book-copy > .chapter-header { top: 58px; left: 12px; }
+ .group-entry-page:has(.group-book-stage) .book-copy > .chapter-header h1 { font-size: calc(30px * var(--read-scale)); }
+ .group-entry-page:has(.group-book-stage) .entry-mode { left: 12px; top: 190px; }
+ .experience .room-dialog { padding: 28px; }
+ .experience .room-dialog h2 { font-size: calc(28px * var(--read-scale)); }
+}
+html[data-contrast="contrast"] body.in-story:has(.preparation-page,.group-entry-page)::before { display: none; }
+html[data-contrast="contrast"] .solo-book-stage .book-pile { background: #fff; }
+html[data-contrast="contrast"] .solo-book-stage .book-pile::before { display: none; }
+html[data-contrast="contrast"] .solo-book-stage .shelf-spine::before { display: none; }
+html[data-contrast="contrast"] .solo-book-stage .solo-book-details,
+html[data-contrast="contrast"] .group-entry-page > .book-spread,
+html[data-contrast="contrast"] .experience .room-dialog { background: #fff; color: #000; box-shadow: none; }
+
+.group-entry-page:has(.group-book-stage) .book-copy > .chapter-header { z-index: 3; }
+.group-entry-page:has(.group-book-stage) [data-action="entry-recover"] { z-index: 4; }
+.experience:is(.preparation-page,.group-entry-page) > .chapter-nav a { background: transparent; padding-inline: 6px; }
+.experience:is(.preparation-page,.group-entry-page) > .chapter-nav a:is(:hover,:focus-visible) { text-decoration: underline; }
+.solo-book-picker .book-motion-actions:has(button[hidden]) { display: none; }
+.solo-book-stage .book-motion-actions { top: calc(100svh - 220px); }
+.group-entry-page:has(.group-book-stage) > .book-spread { padding: 0; }
+.group-entry-page:has(.group-book-stage) [data-action="entry-recover"] { top: calc(100svh - 212px); }
+.solo-book-stage[data-large="true"] .solo-book-picker { padding: 24px; background: #fdfcf7ef; }
+.solo-book-stage[data-large="true"] .solo-book-picker > .chapter-header { position: relative; left: auto; top: auto; }
+.solo-book-stage[data-large="true"] .solo-book-picker h1 { font-size: calc(30px * var(--read-scale)); }
+.solo-book-stage[data-large="true"] .book-title-choices { position: relative; top: auto; left: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; width: 100%; height: auto; margin-top: 24px; }
+.solo-book-stage[data-large="true"] .book-title-button { position: relative; top: auto; left: auto; transform: none; grid-column: auto; font-size: calc(22px * var(--read-scale)); white-space: normal; overflow-wrap: anywhere; }
+.solo-book-stage[data-large="true"] .book-motion-actions { position: relative; top: auto; margin-top: 24px; }
+.group-entry-page:has(.group-book-stage[data-large="true"]) > .book-spread { background: #fdfcf7ef; padding: 24px; }
+.group-entry-page:has(.group-book-stage[data-large="true"]) .book-copy > .chapter-header,
+.group-entry-page:has(.group-book-stage[data-large="true"]) .entry-mode,
+.group-entry-page:has(.group-book-stage[data-large="true"]) [data-action="entry-recover"] { position: relative; left: auto; right: auto; top: auto; margin-block: 16px; }
+.group-entry-page:has(.group-book-stage[data-large="true"]) .group-book-stage,
+.group-entry-page:has(.group-book-stage[data-large="true"]) .book-copy { min-height: 0; }
+.solo-book-stage[data-large="true"] .solo-book-details { padding-inline: 34px 24px; }
+.solo-book-stage[data-large="true"] .book-back { grid-column: 1 / -1; grid-row: auto; }
+.solo-book-stage[data-large="true"] .solo-book-details > .chapter-eyebrow { grid-column: 1 / -1; grid-row: auto; }
+.solo-book-stage[data-large="true"] .role-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media(max-height:650px) and (min-width:701px) {
+ .solo-book-picker .chapter-header h1 { font-size: calc(32px * var(--read-scale)); }
+ .solo-book-picker .chapter-eyebrow { margin-bottom: 8px; }
+ .group-entry-page:has(.group-book-stage) .book-copy > .chapter-header h1 { font-size: calc(30px * var(--read-scale)); }
+}
+.solo-book-stage[data-large="true"] .book-pile { opacity: .18; }
+.preparation-page:has(> .resume-card) .solo-book-stage[data-stage="details"] { margin-top: 16px; margin-bottom: 4px; }
+.preparation-page:has(> .resume-card) .solo-book-details { padding-block: 20px; }
+.preparation-page:has(> .resume-card) .preparation-heading { margin-block: 8px 16px; }
+.preparation-page:has(> .resume-card) .portrait-stamp { width: min(100%,140px); }
+.preparation-page:has(> .resume-card) > .resume-card { padding: 0 18px 4px; }
+@media(max-width:700px) {
+ .preparation-page:has(> .resume-card) .solo-book-stage[data-stage="details"] { margin-top: 12px; }
+ .preparation-page:has(> .resume-card) .solo-book-details { padding-block: 16px; }
+ .preparation-page:has(> .resume-card) .portrait-stamp { width: 96px; }
+ .preparation-page:has(> .resume-card) .role-detail { padding-top: 12px; }
+}
+@media(max-width:700px) and (max-height:800px) {
+ .solo-book-stage[data-stage="details"] { margin-top: 12px; margin-bottom: 4px; }
+ .solo-book-stage .solo-book-details { padding-block: 16px; }
+ .solo-book-details .portrait-stamp,
+ .preparation-page:has(> .resume-card) .portrait-stamp { width: 80px; }
+ .solo-book-details .preparation-heading { margin-block: 6px 12px; }
+ .solo-book-details .role-options { gap-block: 4px; }
+ .solo-book-details .role-detail { padding-top: 12px; }
+}
+.preparation-page:has(.solo-book-stage[data-stage="details"]) > .resume-card { padding: 0 18px 4px; }
+@media(max-width:700px) and (max-height:800px) {
+ .preparation-page:has(> .resume-card) .solo-book-stage[data-stage="details"] { margin-top: 8px; }
+ .preparation-page:has(> .resume-card) .solo-book-details { padding-block: 12px; }
+ .preparation-page:has(> .resume-card) .preparation-heading { margin-block: 4px 10px; }
+ .preparation-page .solo-book-details .role-option { padding-bottom: 8px; gap: 2px; }
+}
+
+/* A pending room request takes precedence over the decorative shelf layout. */
+.group-entry-page:has(.book-copy > .room-pending-summary) > .book-spread { width: min(650px,100%); background: var(--study-paper); padding: 24px; }
+.group-entry-page:has(.book-copy > .room-pending-summary) .book-copy > .chapter-header,
+.group-entry-page:has(.book-copy > .room-pending-summary) .entry-mode,
+.group-entry-page:has(.book-copy > .room-pending-summary) [data-action="entry-recover"] { position: relative; inset: auto; margin-block: 16px; }
+.group-entry-page:has(.book-copy > .room-pending-summary) .book-copy,
+.group-entry-page:has(.book-copy > .room-pending-summary) .group-book-stage { min-height: 0; }
+.group-entry-page:has(.book-copy > .room-pending-summary) .book-title-choices { position: relative; inset: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; width: 100%; height: auto; }
+.group-entry-page:has(.book-copy > .room-pending-summary) .book-title-button { position: relative; inset: auto; transform: none; width: auto; max-width: none; font-size: calc(20px * var(--read-scale)); padding: 12px 4px; overflow-wrap: anywhere; }
+.group-entry-page:has(.book-copy > .room-pending-summary) .book-pile { opacity: .15; }
+
+.class-entry-links { position: absolute; right: 0; top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; z-index: 5; font-size: 15px; }
+.class-entry-links a,.class-entry-footer a { min-height: 48px; display: inline-flex; align-items: center; color: #344a40; text-underline-offset: 5px; }
+.class-entry-footer { display: flex; flex-direction: column; margin-top: 24px; font-size: 15px; }
+.class-entry-page .room-form select { min-height: 52px; width: 100%; background: white; color: #24352f; font: inherit; border: 1px solid #8c9689; padding: 8px; }
+@media(max-width:700px) { .class-entry-links { top: 5px; gap: 0 12px; font-size: 13px; } .group-entry-page:has(.group-book-stage) .book-copy > .chapter-header { top: 65px; } }
+.solo-book-details .portrait-stamp:is([data-portrait^="prince-"],[data-portrait^="shirt-"],[data-portrait^="emperor-"]) { filter: brightness(1.05); }
+.solo-book-details .portrait-stamp[data-portrait="prince-swallow"] { mask-image: none; }
+
+body:has(#solo-role-dialog[open]) .experience { overflow: hidden; }
+.solo-book-stage dialog.solo-role-dialog { position: fixed; inset: 0; width: min(900px,calc(100vw - 40px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px 32px; overflow: auto; box-sizing: border-box; row-gap: 12px; background: var(--book-paper); background-image: var(--book-texture); }
+dialog.solo-role-dialog[open] { animation: none; }
+dialog.solo-role-dialog:not([open]) { display: none; }
+dialog.solo-role-dialog::backdrop { background: #17171440; backdrop-filter: blur(4px); }
+.solo-role-dialog::before { display: none; }
+.solo-role-dialog > .book-back { display: inline-flex; grid-column: 1; grid-row: 1; justify-self: start; margin: 0; padding: 8px 12px; min-height: 48px; }
+.solo-role-dialog > .chapter-eyebrow { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; margin: 0; }
+.solo-role-dialog .preparation-heading { margin: 0; }
+.solo-role-dialog .preparation-heading h1 { margin: 0; }
+.solo-role-dialog .role-picker { margin: 0; }
+.solo-role-dialog .role-options { gap: 12px; }
+.solo-role-dialog .portrait-stamp { width: min(100%,clamp(88px,17dvh,140px)); }
+.solo-role-dialog .role-option { padding: 0 4px 12px; }
+.solo-role-dialog .role-detail { padding-top: 12px; }
+.solo-role-dialog .chapter-actions { margin: 0; }
+@media (min-width: 701px) {
+ .solo-book-stage[data-large="true"] .solo-role-dialog .role-options { grid-template-columns: repeat(4,minmax(0,1fr)); }
+ .solo-book-stage[data-large="true"] .solo-role-dialog > .book-back { grid-column: 1; grid-row: 1; }
+ .solo-book-stage[data-large="true"] .solo-role-dialog > .chapter-eyebrow { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 700px) {
+ .solo-book-stage dialog.solo-role-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 16px; gap: 8px; }
+ .solo-role-dialog .role-options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; }
+ .solo-role-dialog .portrait-stamp { width: 80px; }
+ .solo-role-dialog .role-option { padding-bottom: 8px; }
+}
+
+.solo-role-dialog .role-picker:has(.role-alternatives[open]) { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); align-items: end; gap: 24px; }
+.solo-book-stage .solo-role-dialog .role-picker .role-main { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: none; margin: 0; }
+.solo-book-stage .solo-role-dialog .role-picker .role-contrasts { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.solo-role-dialog .role-alternatives { margin: 0; }
+.solo-role-dialog .role-source-perspectives { margin-block: 0; }
+@media (max-width: 600px) {
+ .solo-role-dialog .role-picker:has(.role-alternatives[open]) { grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr); gap: 10px; }
+ .solo-book-stage .solo-role-dialog .role-picker .role-contrasts { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+}
+
+.solo-role-dialog .role-main-block { min-width: 0; }
+.solo-role-dialog .role-main-label { margin: 0 0 8px; text-align: center; font-size: calc(15px * var(--read-scale)); }
+.solo-role-dialog .role-alternatives > summary { position: static; width: auto; }
+.group-entry-page:has(.group-book-stage:not([data-large="true"])) [data-action="entry-host-recover"] { position: absolute; top: calc(100svh - 212px); left: 0; z-index: 4; font-size: calc(14px * var(--read-scale)); }
+
+.class-entry-page .book-copy { max-inline-size: 42rem; margin-inline: auto; }
+.class-entry-page .chapter-header h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.class-entry-page .class-entry-instruction { margin-block: 1rem 1.5rem; font-size: calc(1.1rem * var(--read-scale)); }
+.class-entry-page #class-code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: end; }
+.class-entry-page #class-code label { grid-column: 1 / -1; font-size: 1rem; }
+.class-entry-page #class-code input { min-inline-size: 0; inline-size: 100%; border: 2px solid #70877b; border-radius: 8px; background: #fffef9; padding: .7rem 1rem; font-size: calc(1.7rem * var(--read-scale)); letter-spacing: .22em; font-variant-numeric: tabular-nums; }
+.class-entry-page #class-code input::placeholder { color: #6b776f; opacity: .65; }
+.class-entry-page #class-code button { margin: 0; min-block-size: 64px; }
+.class-entry-page .class-entry-footer { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid #c8cec3; }
+@media (max-width: 560px) { .class-entry-page #class-code { grid-template-columns: minmax(0, 1fr); } .class-entry-page #class-code button { inline-size: 100%; } }

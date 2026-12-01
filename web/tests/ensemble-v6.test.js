@@ -98,7 +98,9 @@ test('v6 Happy Prince: match-girl “lovely bit of glass” scene preserves info
   const swallowPrivate = ensembleWorldView(beforeMatch, 'partner');
   const princeWaiting = ensembleWorldView(beforeMatch, 'me');
   assert.equal(swallowPrivate.myTurn, true);
-  assert.equal(ensembleArt(swallowPrivate), null);
+  const privateArt = ensembleArt(swallowPrivate);
+  assert.equal(privateArt?.src, 'assets/scenes/prince-match-look.webp');
+  assert.notEqual(ensembleArt(princeWaiting)?.src, privateArt.src);
   assert.match(princeProseText(swallowPrivate, princeProseEdition), /참 예쁜 유리 조각이네!/);
   assert(!JSON.stringify(princeWaiting).includes('유리 조각'));
 
@@ -215,7 +217,7 @@ test('v6 solo bookmarks branch cleanly from a chosen scene, preserve firstThough
       if (s.kind === 'role-change') store.confirmRole(s.roleKey, s.scene.view.role);
       else if (s.kind === 'turn' && !s.scene.view.myTurn) await store.npc();
       else if (s.kind === 'turn') {
-        store.select(s.scene.view.choices[0].id);
+        store.select(s.scene.view.node === 'match-prince-reply' ? 'grateful' : s.scene.view.choices[0].id);
         await store.submit();
       }
     }
@@ -233,11 +235,21 @@ test('v6 solo bookmarks branch cleanly from a chosen scene, preserve firstThough
     assert.equal(resumed.scene.view.node, 'last-request');
     store.select('keep');
     await store.submit();
+    // v11: keeping the last eye brings the request back the next night; letting the swallow go leads to spring.
+    assert.equal(store.getSnapshot().screen.scene.view.node, 'last-next-night');
+    store.select('let-go');
+    await store.submit();
+    while (store.getSnapshot().screen.kind !== 'ending') {
+      const s = store.getSnapshot().screen;
+      if (s.kind === 'role-change') store.confirmRole(s.roleKey, s.scene.view.role);
+      else if (!s.scene.view.myTurn) await store.npc();
+      else { store.select(s.scene.view.choices[0].id); await store.submit(); }
+    }
 
     const secondEnd = store.getSnapshot().screen;
     assert.equal(secondEnd.kind, 'ending');
     assert.equal(secondEnd.firstThought, '왜 행복한 왕자인데 눈물을 흘릴까?');
-    assert.equal(secondEnd.scene.view.ending?.id, 'third-night');
+    assert.equal(secondEnd.scene.view.ending?.id, 'spring-return');
     assert.equal(secondEnd.previous?.ending?.id, 'grey');
     assert(Array.isArray(secondEnd.previous?.meters));
     const saved = parse.solo(JSON.parse(stored.get(`iyagi-ensemble-solo-v1:${prince}:seat0`)));

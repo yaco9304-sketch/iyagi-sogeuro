@@ -25,6 +25,9 @@ export function ensembleEvidence(episode, edition, scene, mark) {
 function princeAftermath(view, last) {
  if(view.node!=='end' || !asksLensAtEnding(view.edition) || view.episode!=='happy-prince-v1')return '';
  const isPrince=view.seat===0;
+ if(last?.node==='match-departure' && last.action==='leave')return isPrince
+  ? '나는 제비가 이집트 쪽으로 떠나는 날갯소리를 들었다. 몸에 붙은 금박은 남아 있다. 원작에서는 제비가 내 곁에 남는다.'
+  : '나는 마지막 보석을 전한 뒤 왕자에게 인사하고 도시를 떠났다. 원작에서 제비는 앞을 보지 못하는 왕자 곁에 남는다.';
  if(last?.node==='ruby-no-request' && last.action==='leave')return isPrince
   ? '나는 루비를 건네지 않았다. 제비가 지붕 너머로 날아가는 모습이 보였다. 원작에서는 떠나려는 제비에게 왕자가 다시 말을 건다.'
   : '나는 루비를 옮기지 않고 지붕 너머로 날아갔다. 왕자는 받침대 위에 남았다. 원작에서는 떠나려던 제비가 왕자의 말을 더 듣는다.';
@@ -54,7 +57,9 @@ function otherWorkAftermath(view, last) {
 export function ensembleLearning(view) {
  if(!supportsEnsembleEvidence(view?.edition))return null;
  const work=ensembleWork(view.episode,view.edition);
- const events=(view.events||[]).filter(event=>!event.private && work.nodes[event.node]?.kind!=='bridge');
+ const ownWinter=view.edition==='ensemble-v12' && view.episode==='happy-prince-v1';
+ const events=(view.events||[]).filter(event=>
+  (!event.private || (ownWinter && event.actor===view.seat)) && work.nodes[event.node]?.kind!=='bridge');
  const isNew=hasPartnerResponses(view.edition);
  const actionQuestion=event=>event && work.nodes[event.node]?.readingQuestions?.[event.action];
  const latestOwn=events.findLast(event=>event.actor===view.seat);
@@ -86,6 +91,13 @@ function princeBranchContext(view, markedScene) {
  const experienced=events.some(event=>event.scene===markedScene);
  if(!experienced)return '체험에서는 아직 겪지 않은 대목을 원작에서 골랐어요.';
  const isPrince=view.seat===0;
+ if(view.edition==='ensemble-v12'){
+  const farewell=`farewell-${markedScene}`;
+  if(has(farewell,'leave'))return '체험에서 왕자는 제비에게 가도 좋다고 말했고, 제비는 인사한 뒤 직접 떠날 길을 골랐어요.';
+  if(has(farewell,'stay'))return '체험에서 왕자는 제비에게 가도 좋다고 말했어요. 제비는 그 말을 듣고 하루 더 머물기로 했어요.';
+  if(markedScene===3 && view.ending?.id==='spring-return')return '체험에서 제비는 따뜻한 곳으로 떠났다가 봄에 돌아와 왕자와 다시 이야기를 나눴어요.';
+  if(markedScene===3 && view.ending?.id==='spring-apart')return '체험에서 제비는 친구들과 다른 강가로 갔고, 왕자는 제비를 만나지 못한 채 광장에서 봄을 맞았어요.';
+ }
  if(markedScene===0){
   const noRequest=events.find(event=>event.node==='ruby-no-request');
   if(noRequest?.action==='leave')return isPrince
@@ -106,6 +118,7 @@ function princeBranchContext(view, markedScene) {
   return '체험에서 둘째 밤의 선택을 마쳤어요.';
  }
  if(markedScene===2){
+  if(has('match-departure','leave'))return '체험에서 제비는 남은 눈의 보석을 전한 뒤 도시를 떠났어요.';
   if(has('last-answer','deliver')){
    if(has('match-look','detail')||has('match-return','detail'))return '체험에서 남은 눈의 보석이 전해졌고, 소녀가 “예쁜 유리 조각”이라 말한 일까지 왕자에게 전해졌어요.';
    return '체험에서 남은 눈의 보석까지 전해졌고, 제비는 왕자 곁에 남기로 했어요.';

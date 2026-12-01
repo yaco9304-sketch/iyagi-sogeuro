@@ -1,5 +1,5 @@
 import type { Book } from "../contracts/books.js";
-type SynopsisBook = Pick<Book, "title" | "route"> & { intro: Pick<Book["intro"], "scope" | "parts" | "source"> };
+type SynopsisBook = Pick<Book, "title" | "route"> & { intro: Pick<Book["intro"], "scope" | "parts"> };
 export function Synopsis({ book, close, headingId = "work-synopsis-title", backLabel }: { book: SynopsisBook; close(): void; headingId?: string; backLabel?: string }) {
   return (
     <>
@@ -28,7 +28,6 @@ export function Synopsis({ book, close, headingId = "work-synopsis-title", backL
         ))}
         <footer>
           <p>원작 요약</p>
-          <p>{book.intro.source}</p>
           <details className="work-reading-route">
             <summary>책으로 더 읽고 싶다면</summary>
             <p>
@@ -40,21 +39,6 @@ export function Synopsis({ book, close, headingId = "work-synopsis-title", backL
               학교나 도서관에서 <strong>{book.route.book}</strong>을 찾아보세요.{" "}
               {book.route.bookNote}
             </p>
-            <details>
-              <summary>앱이 참고한 원문 자료</summary>
-              <p>{book.route.sourceNote}</p>
-              <a
-                href={book.route.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                새 탭에서 {book.route.sourceLabel} 보기
-              </a>
-              <p>
-                인터넷 연결이 필요해요. 자료를 열었다고 독서를 마친 것으로
-                기록하지 않아요.
-              </p>
-            </details>
           </details>
         </footer>
       </article>

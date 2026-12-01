@@ -102,14 +102,15 @@ test('Happy Prince v5 ending original dialog opens scoped to linked scene first 
     value: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) },
   });
   try {
+    // v10 ended right after an early withdrawal; this dialog check reopens that saved v10 ending.
+    const ended = play(['withdraw', 'rest'], 'ensemble-v10');
+    stored.set(`iyagi-ensemble-solo-v1:${prince}:seat0`, JSON.stringify({ id: 'v10-prince-withdraw', world: ended }));
     const store = createEnsembleStore(`?solo=${prince}&seat=0`);
-    store.begin();
-    store.select('withdraw');
-    await store.submit();
-    await store.npc();
+    store.resume();
 
     const end = store.getSnapshot().screen;
     assert.equal(end.kind, 'ending');
+    assert.equal(end.scene.view.edition, 'ensemble-v10');
     assert.equal(ensembleSourcePages(prince, 'ensemble-v5', 0).length, 4);
     const scene0Pages = ensembleSourcePages(prince, end.scene.view.edition, 0);
     assert.equal(scene0Pages.length, 5);

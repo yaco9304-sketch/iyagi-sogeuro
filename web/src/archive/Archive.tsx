@@ -49,28 +49,10 @@ function Heading({
     </header>
   );
 }
-function SourceDetails({ state, p }: { state: ArchiveState; p: Passage }) {
-  const s = state.a.source;
-  return (
-    <details className="source-details">
-      <summary>출처</summary>
-      <p>
-        {s?.title} · {s?.edition}
-      </p>
-      <p>{p.location}</p>
-      <p>{s?.license}</p>
-      <a href={s?.url} target="_blank" rel="noopener noreferrer">
-        원본 자료 열기
-      </a>
-    </details>
-  );
-}
 function Original({
-  state,
   p,
   original = false,
 }: {
-  state: ArchiveState;
   p: Passage;
   original?: boolean;
 }) {
@@ -80,22 +62,9 @@ function Original({
     >
       <h2>{original ? "원작 대목" : `원작 · ${p.label}`}</h2>
       {original ? (
-        <>
-          <p className="small-note">원작 · {p.label}</p>
-          <p className="comparison-source">
-            출처 ·{" "}
-            <a
-              href={state.a.source?.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {state.a.source?.title}
-            </a>
-          </p>
-        </>
+        <p className="small-note">원작 · {p.label}</p>
       ) : null}
       <p className="source-text">{p.reading}</p>
-      <SourceDetails state={state} p={p} />
     </section>
   );
 }
@@ -232,7 +201,6 @@ function ReadingHelp({ state, p }: { state: ArchiveState; p: Passage }) {
             <summary>앞 대목 · {previous.title}</summary>
             <p>원작 · {previous.label}</p>
             <p>{previous.reading}</p>
-            <SourceDetails state={state} p={previous} />
           </details>
         ) : null}
       </details>
@@ -442,14 +410,13 @@ function ComparisonContent({ state, store }: Props) {
               </>
             ) : null}
           </section>
-          <Original state={state} p={p} original />
+          <Original p={p} original />
         </div>
         {support && previous ? (
           <details className="preceding-passage">
             <summary>앞 대목 · {previous.title}</summary>
             <p>원작 · {previous.label}</p>
             <p>{previous.reading}</p>
-            <SourceDetails state={state} p={previous} />
           </details>
         ) : null}
         {support ? (
@@ -544,7 +511,7 @@ function ComparisonContent({ state, store }: Props) {
       >
         {support && r.step === 3 ? support.reasonQuestion : p.question}
       </Heading>
-      <Original state={state} p={p} />
+      <Original p={p} />
       {!support ? (
         <fieldset className="interpretation-picker">
           <legend className="sr-only">내 해석</legend>
@@ -583,7 +550,7 @@ function Finish({ state, store }: Props) {
         <details className="reading-record">
           <summary>원작과 연결한 생각</summary>
           <p>
-            {anchor.title} · {anchor.source.edition}
+            {anchor.title}
           </p>
           <blockquote>{anchor.reading}</blockquote>
           <p className="small-note">
@@ -598,12 +565,6 @@ function Finish({ state, store }: Props) {
                 : "글로 남기지 않았어요"
               : `내가 고른 해석 · ${anchor.interpretation}`}
           </p>
-          {a.passages.find((p) => p.id === a.reading?.id) ? (
-            <SourceDetails
-              state={state}
-              p={a.passages.find((p) => p.id === a.reading?.id)!}
-            />
-          ) : null}
         </details>
       ) : null}
       {a.support ? (

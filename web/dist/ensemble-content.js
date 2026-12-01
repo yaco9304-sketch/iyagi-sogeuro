@@ -6,8 +6,12 @@ import { meterWorks } from './ensemble-content-v5.js';
 import { deepWorks } from './ensemble-content-v6.js';
 import { storyWorks } from './ensemble-content-v7.js';
 import { longStoryWorks } from './ensemble-content-v8.js';
+import { causalWorks } from './ensemble-content-v9.js';
+import { revisedWorks } from './ensemble-content-v10.js';
+import { continuedWorks } from './ensemble-content-v11.js';
+import { springWorks } from './ensemble-content-v12.js';
 import { reflectionForm } from './reading-support.js';
-export const ensembleVersion = 'ensemble-v8';
+export const ensembleVersion = 'ensemble-v12';
 export const ensembleWritingVersion = 'ensemble-writing-v1';
 // New classes require a marked source line and its meaning in the ending reflection.
 export const ensembleReflectionForm = reflectionForm;
@@ -19,12 +23,18 @@ export const ensembleEditions = {
  'ensemble-v5': meterWorks,
  'ensemble-v6': deepWorks,
  'ensemble-v7': storyWorks,
- 'ensemble-v8': longStoryWorks
+ 'ensemble-v8': longStoryWorks,
+ 'ensemble-v9': causalWorks,
+ 'ensemble-v10': revisedWorks,
+ 'ensemble-v11': continuedWorks,
+ 'ensemble-v12': springWorks
 };
-export const ensembleWorks = longStoryWorks;
+export const ensembleWorks = springWorks;
 export const ensembleWork = (episode, edition = ensembleVersion) => ensembleEditions[edition]?.[episode];
 export const isEnsemble = value => Object.hasOwn(ensembleEditions, value?.activityVersion);
-export const hasExpandedStory = edition => edition === 'ensemble-v7' || edition === 'ensemble-v8';
+// ensemble-v10 rewrote the solo partner, endings and shared original passage; later editions keep that design.
+export const isRevisedEdition = edition => edition === 'ensemble-v10' || edition === 'ensemble-v11' || edition === 'ensemble-v12';
+export const hasExpandedStory = edition => edition === 'ensemble-v7' || edition === 'ensemble-v8' || edition === 'ensemble-v9' || isRevisedEdition(edition);
 export const hasDeepEnsemble = edition => edition === 'ensemble-v6' || hasExpandedStory(edition);
 export const supportsEnsembleEvidence = edition => edition === 'ensemble-v3' || hasPartnerResponses(edition);
 // The partner answers from an authored response table instead of its first listed action.

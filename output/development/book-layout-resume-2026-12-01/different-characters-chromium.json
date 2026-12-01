@@ -1,0 +1,78 @@
+{
+  "scope": "Chrome emulation; no physical devices or student observation",
+  "works": [
+    {
+      "id": "palace-draft-v4",
+      "discussion": "work-default",
+      "endings": [
+        "trusted",
+        "trusted"
+      ],
+      "turns": 22,
+      "roleChanges": 0,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "honggildong-v3",
+      "discussion": "work-default",
+      "endings": [
+        "home-mother",
+        "hwalbin"
+      ],
+      "turns": 35,
+      "roleChanges": 4,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "happy-prince-v1",
+      "discussion": "unasked",
+      "endings": [
+        "spring-return",
+        "grey"
+      ],
+      "turns": 31,
+      "roleChanges": 0,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "everlasting-shirt-v1",
+      "discussion": "work-default",
+      "endings": [
+        "partial",
+        "partial"
+      ],
+      "turns": 26,
+      "roleChanges": 0,
+      "primaryBottom": 626.921875,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    },
+    {
+      "id": "emperor-clothes-v1",
+      "discussion": "work-default",
+      "endings": [
+        "to-the-end",
+        "to-the-end"
+      ],
+      "turns": 20,
+      "roleChanges": 0,
+      "primaryBottom": 654.953125,
+      "authoredDraftReload": true,
+      "privateReflection": true,
+      "deletion": true
+    }
+  ],
+  "solo": [],
+  "errors": [],
+  "passed": true
+}

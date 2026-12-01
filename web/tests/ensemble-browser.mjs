@@ -3,11 +3,12 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
-import { ensembleWorks } from '../dist/ensemble-content.js';
+import { ensembleVersion, ensembleWorks } from '../dist/ensemble-content.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
 import { answerEndingLens, dismissUnexpectedReactionFilms, openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
 
 const out = process.env.IYAGI_QA_OUTPUT;
+const requestedScenarios = process.env.IYAGI_QA_SCENARIOS?.split(',') ?? [];
 assert(out);
 await mkdir(out, { recursive: true });
 const server = createServer({ store: new RoomStore() });
@@ -31,9 +32,13 @@ const snapshot = page => page.evaluate(async () => {
   window.qaRoom = (await import('./room-client.js')).roomClient;
   return window.qaRoom.snapshot;
 });
-const confirmRole = async page => {
+const confirmRole = async (page, capture) => {
   const button = page.locator('[data-do=confirm-role]');
-  if (await button.count()) await button.click();
+  if (!await button.count()) return false;
+  assert.equal(await page.locator('.paper-interlude [data-do=confirm-role]').count(), 1);
+  if (capture) await page.screenshot({ path: capture });
+  await button.click();
+  return true;
 };
 
 async function openOriginal(page, markAndWrite = false) {
@@ -116,8 +121,14 @@ async function writeReflection(page, index, isSolo = false, prince = false) {
 try {
   const prince = 'happy-prince-v1';
   const classroomScenarios = Object.keys(ensembleWorks).map(id => ({ id, discussion: id === prince ? 'unasked' : 'work-default' }));
-  for (const discussion of ['delivered', 'writer', 'last-sapphire', 'gold', 'split-nights']) classroomScenarios.push({ id: prince, discussion });
+  for (const discussion of ['delivered', 'writer', 'last-sapphire', 'gold', 'split-nights', 'last-eye-leave']) classroomScenarios.push({ id: prince, discussion });
+  classroomScenarios.push({ id: prince, discussion: 'early-departure' }, { id: 'palace-draft-v4', discussion: 'held-palace' });
+  const alternativePaths = {
+    'early-departure': ['request', 'decline', 'release', 'leave', 'city', 'tell', 'watch', 'landmark', 'remember-town', 'return', 'ask-help', 'look'],
+    'held-palace': ['liver', 'quote', 'escort', 'mission', 'wait', 'hold-out', 'ask-place', 'wait'],
+  };
   for (const { id, discussion } of classroomScenarios) {
+    if (requestedScenarios.length && !requestedScenarios.includes(discussion)) continue;
     const captureName = discussion && !['unasked', 'work-default'].includes(discussion) ? `${id}-${discussion}` : id;
     const teacher = await pageFor({ width: 1366, height: 768 });
     await teacher.goto(`${base}/teacher.html`);
@@ -133,11 +144,17 @@ try {
       await page.goto(`${base}/ensemble.html?class=${code}`);
       await page.locator('#nickname').fill(`학생${i + 1}`);
       await page.locator('#join button').click();
-      await page.locator('[data-do=ready]').click();
+      const ready = page.locator('.paper-interlude [data-do=ready]');
+      if (i === 0 && id === 'honggildong-v3') {
+        await ready.waitFor();
+        await page.screenshot({ path: `${out}/${captureName}-lobby.png` });
+      }
+      await ready.click();
     }
     await teacher.locator('[data-command=start]').click();
     await students[0].locator('#stage-title').waitFor();
-    let turns = 0, primaryBottom;
+    let turns = 0, roleChanges = 0, primaryBottom;
+    const endings = [];
     for (let pair = 0; pair < 2; pair++) {
       const first = students[pair * 2];
       await first.locator('#stage-title').waitFor();
@@ -156,16 +173,29 @@ try {
           await page.screenshot({ path: `${out}/student-turn-failed.png`, fullPage: true });
           throw new Error(JSON.stringify({ id, pair, current, body: await page.locator('body').innerText() }), { cause: error });
         }
-        await confirmRole(page);
+        const captureRole = !roleChanges && id === 'honggildong-v3' ? `${out}/${captureName}-role-change.png` : undefined;
+        if (await confirmRole(page, captureRole)) roleChanges++;
         await openDecision(page);
+        assert.equal(current.edition, ensembleVersion);
+        assert.equal(await page.locator('.choice-costs').count(), 0);
         let action;
+        if (id === 'honggildong-v3') {
+          if (pair === 0 && current.node === 'father') action = 'comfort';
+          if (pair === 0 && current.node === 'parting') action = 'ask-shelter';
+          if (pair === 0 && current.node === 'morning-gildong') action = 'stay-again';
+          if (pair === 0 && current.node === 'household-gildong') action = 'mother';
+          if (pair === 1 && current.node === 'parting') action = 'tell';
+        }
+        if (discussion === 'last-eye-leave' && current.node === 'match-departure') action = pair === 0 ? 'leave' : 'stay';
         if (discussion === 'unasked' && pair === 0) {
           if (current.node === 'ruby-request') action = 'withdraw';
           if (current.node === 'ruby-no-request') action = 'leave';
         }
         if (discussion === 'delivered') {
           if (pair === 0 && current.node === 'ruby-report') action = 'brief';
-          if (pair === 1 && current.node === 'ruby-deliver') action = 'return';
+          // v11 offers the return once; the next night the prince lets the swallow go.
+          if (pair === 1 && current.node === 'ruby-deliver' && !current.events.some(event => event.node === 'ruby-next-night')) action = 'return';
+          if (pair === 1 && current.node === 'ruby-next-night') action = 'let-go';
         }
         if (discussion === 'writer' && pair === 1) {
           if (current.node === 'eye-answer') action = 'object';
@@ -179,6 +209,8 @@ try {
         if (discussion === 'writer') {
           if (pair === 0 && current.node === 'last-request') action = 'keep';
           if (pair === 1 && current.node === 'last-answer') action = 'decline';
+          // v11 brings the held-back eye back the next night; letting the swallow go keeps both pairs on the writer's night.
+          if (current.node === 'last-next-night') action = 'let-go';
         }
         if (discussion === 'last-sapphire' && pair === 1 && current.node === 'gold-answer') action = 'rest';
         if (discussion === 'split-nights') {
@@ -188,6 +220,17 @@ try {
         if (discussion === 'gold' && pair === 1) {
           if (current.node === 'gold-observe') action = 'return';
           if (current.node === 'gold-return') action = 'brief';
+        }
+        if (pair === 0 && alternativePaths[discussion]) {
+          action = alternativePaths[discussion][current.revision];
+          assert(action, current.node);
+          const illustration = {egypt: 'prince-nile', 'prince-winter': 'prince-winter'}[current.node];
+          if (illustration) {
+            const art = page.locator(`img[src*="${illustration}"]`);
+            await art.waitFor();
+            await art.evaluate(element => element.decode());
+            await page.screenshot({ path: `${out}/${captureName}-${current.node}.png` });
+          }
         }
         const choice = action ? page.locator(`[name=action][value=${action}]`) : page.locator('[name=action]').first();
         await choice.check();
@@ -209,6 +252,18 @@ try {
         await first.waitForFunction(revision => window.qaRoom.snapshot?.current?.revision > revision, current.revision);
         ({ current } = await snapshot(first));
       }
+      endings.push(current.ending?.id);
+      const common = first.locator('[data-common-original]');
+      await common.locator('summary').click();
+      assert(await common.locator('blockquote p').count() >= 2);
+      if (pair === 0) {
+        assert.equal((await snapshot(students[2])).current.node === 'end', false);
+        assert.equal(await first.locator('.pair-discussion').count(), 0);
+      } else {
+        assert.equal(await common.locator('blockquote').textContent(),
+          await students[0].locator('[data-common-original] blockquote').textContent());
+      }
+      await common.locator('summary').click();
     }
     if (discussion) {
       for (const [width, height] of [[1024, 768], [390, 844]]) {
@@ -276,19 +331,38 @@ try {
         } else if (discussion === 'delivered') {
           assert.match(witness, /제비는 아이의 방에서 무엇을 봤나요\? 왕자는 돌아온 제비에게 어떤 이야기를 들었나요\?/);
           assert.match(reading, /이상해요\. 이렇게 추운데도 몸이 아주 따뜻하게 느껴져요\./);
-          assert.match(await results.textContent(), /제비는 작가에게 보석을 전한 뒤/);
-          assert.match(await results.textContent(), /루비를 받은 사람은 없다/);
+          // v11: both departures continue to Egypt; the labels show where each pair parted.
+          assert.match(await results.textContent(), /이번 일을 마치고 떠나겠다고 말하기/);
+          assert.match(await results.textContent(), /제비를 붙잡지 않고 이집트로 보내 주기/);
         } else if (discussion === 'split-nights') {
-          assert.match(witness, /앞을 볼 수 없는 왕자 곁에/);
-          assert.match(witness, /아직 이집트로 갈 수 있는 제비/);
+          assert.match(witness, /서로 다른 밤에서 갈라졌어요/);
+          assert.match(witness, /왕자의 보석과 제비가 머문 밤/);
           assert.match(reading, /너는 이집트로 떠나야 해\./);
+        } else if (discussion === 'last-eye-leave') {
+          assert.match(witness, /제비가 떠날 때 왕자에게 남은 것/);
+          assert.match(reading, /왕자는 이집트로 가라 하고, 제비는 늘 곁에/);
+          assert.equal(await results.locator('.state-board__pair').count(), 0);
+        } else if (discussion === 'early-departure') {
+          assert.equal(endings[0], 'spring-return');
+          assert(['grey', 'blind'].includes(endings[1]));
+          assert.match(witness, /한 쌍에서는 제비가 남쪽으로 떠났어요.*이 도시에 남았어요/);
+          assert.match(reading, /두 인물이 서로를 걱정하는 말이나 행동/);
+          assert.match(await results.textContent(), /왕자에게 인사하고 남쪽으로 날아가기/);
+        } else if (discussion === 'held-palace') {
+          assert.equal(endings[0], 'held-waiting');
+          assert(!endings[1]?.startsWith('held-'));
+          assert.match(witness, /한 쌍에서는 토끼가 용궁에 남았어요.*육지로 간 쌍/);
+          assert.match(reading, /자가사리.*용왕/);
         } else if (discussion === 'work-default') {
           assert(witness.length > 10 && reading.length > 10);
+          if (id === 'honggildong-v3') assert.match(witness, /한 쌍에서는 길동이 집에 남았고/);
         } else {
           assert.match(witness, /처음 루비가 나왔을 때.*내가 맡은 인물은 무엇을 보거나 들었나요/);
           assert.equal(witness.includes('우리 쌍에서 제비는 지붕 너머로 날아갔어요.'), index < 2);
           assert.match(reading, /하룻밤만 내 곁에 머물며 심부름을 해 주지 않겠니\?/);
-          assert.match(await results.textContent(), /지붕 너머로 날아갔다/);
+          // v11: the swallow's departure no longer ends the story; it goes on to Egypt and spring.
+          assert.match(await results.textContent(), /여행을 계속하기/);
+          assert.match(await results.textContent(), /이집트/);
         }
       }
       await page.locator('.learning-comparisons > summary').click();
@@ -307,11 +381,11 @@ try {
     await openTeacherTask(teacher, 'storage');
     await teacher.locator('[data-do=writing-delete]').click();
     await teacher.getByText('서버 수집 글을 지웠습니다.').waitFor();
-    report.works.push({ id, ...(discussion ? { discussion } : {}), turns, primaryBottom, authoredDraftReload: true, privateReflection: true, deletion: true });
+    report.works.push({ id, ...(discussion ? { discussion } : {}), endings, turns, roleChanges, primaryBottom, authoredDraftReload: true, privateReflection: true, deletion: true });
     for (const page of [...students, teacher]) await page.context().close();
   }
 
-  for (const id of Object.keys(ensembleWorks)) for (const seat of [0, 1]) {
+  for (const id of requestedScenarios.length ? [] : Object.keys(ensembleWorks)) for (const seat of [0, 1]) {
     const page = await pageFor();
     await page.goto(`${base}/ensemble.html?solo=${id}`);
     await page.locator(`[data-seat="${seat}"]`).click();
@@ -334,6 +408,7 @@ try {
             await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
             assert.equal(await page.locator('[data-scene-passage]').textContent(), readingText);
             await page.reload();
+            await page.getByRole('button', { name: '이어하기', exact: true }).click();
             assert.equal(await page.locator('[data-scene-passage]').textContent(), readingText);
             await page.setViewportSize({ width: 1024, height: 768 });
             readingPosition = true;
@@ -352,6 +427,7 @@ try {
     if (id === prince) assert.doesNotMatch(await page.locator('.ending-overview').textContent(), /이 쌍/);
     await writeReflection(page, seat, true, id === prince);
     await page.reload();
+    await page.getByRole('button', { name: '이어하기', exact: true }).click();
     await page.locator('#submitted-thought').waitFor();
     report.solo.push({ id, seat, turns, primaryBottom, readingPosition });
     await page.context().close();

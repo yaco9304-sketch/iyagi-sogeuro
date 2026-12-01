@@ -428,3 +428,11 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 2026-11-17: `TECH-REACT-TS-ADOPTION-20261116`에 교사 공간 실제 전환과 공식 문서 관련 절 재열람을 연결했다. [실행·검증](../development/react-typescript-implementation-2026-11-17/README.md). 학생 화면 전체 전환 완료가 아니다.
 
 2026-11-17 학생 전환 후속: `TECH-REACT-TS-ADOPTION-20261116`에 [다섯 작품 공통 React 화면·IME·원작 표시·구판/USB 검증](../development/react-student-2026-11-17/README.md)을 추가했다. 기존 책 선택·체험·설정의 전체 전환 완료는 아니다.
+
+## 원문과 분석
+
+- [분기 설계 참고 논문 세 편](branch-design-papers/README.md)에 공식 PDF와 독립 분석을 모았다.
+
+- [분기 서사 후속 문헌 조사](branch-design-papers/follow-up-2026-11-30/README.md)에 박사학위논문과 학술지 논문 7편, 원문 PDF 5편을 추가했다.
+
+- [다섯 작품의 문학 연구](work-specific-literature-2026-11-30/README.md)에 박사학위논문 1편, 학술지 논문 9편과 공개 원문 PDF 8편을 추가했다.

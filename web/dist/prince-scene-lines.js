@@ -1,3 +1,4 @@
+import { isRevisedEdition } from './ensemble-content.js';
 // Dialogue for the role-play. Source passages and recorded choice labels keep their original wording.
 const rubyOffer = '오늘 밤은 제가 루비를 전할게요.';
 const writerBrief = '작가에게 보석을 전했어요.';
@@ -8,6 +9,26 @@ const matchBrief = '소녀에게 보석을 건넸어요. 이제 저는 왕자님
 const matchDetail = '소녀가 보석을 보더니 “참 예쁜 유리 조각이네!” 하고 웃었어요. 그러고는 집으로 달려갔어요.';
 
 const dialogue = {
+  'farewell-0': { leave: '왕자님, 안녕히 계세요. 저는 남쪽으로 갈게요.', stay: '왕자님, 제가 하룻밤 더 곁에 있고 싶어요.' },
+  'farewell-1': { leave: '왕자님, 저는 이제 남쪽으로 갈게요.', stay: '작가 이야기가 마음에 남아요. 제가 하룻밤 더 있을게요.' },
+  'farewell-2': { leave: '왕자님, 따뜻한 곳으로 갈 힘이 남아 있을 때 떠날래요.', stay: '광장에 있는 아이를 생각하니 하룻밤 더 남고 싶어요.' },
+  'volunteer-reply-0': { explain: '저 불 켜진 집의 어머니에게 내 루비를 전해 줄 수 있니?', thank: '제비야, 남아 줘서 고맙다. 내 루비를 저 집에 전해 줄 수 있니?' },
+  'volunteer-reply-1': { explain: '저 다락방의 작가에게 내 눈의 보석을 전해 주겠니?', thank: '곁에 있어 줘서 고맙다. 내 눈의 보석을 작가에게 전해 줄 수 있니?' },
+  'volunteer-reply-2': { explain: '광장의 소녀에게 내게 남은 눈의 보석을 전해 주겠니?', thank: '남아 줘서 고맙다. 소녀에게 내 남은 보석을 전해 줄 수 있니?' },
+  'nile-memory': { landmark: '그 도시는 큰 강을 지나 지붕이 모인 곳에 있었어.', companions: '봄에는 우리 어느 강을 따라 날아갈까?' },
+  'spring-answer': { tell: '나일 강의 갈대 사이에서 친구들을 다시 만났어요.', look: '제가 광장에 먼저 내려가 볼게요. 살펴보고 돌아올게요.', listen: '왕자님은 여기서 겨울을 어떻게 보내셨어요?', stay: '오늘은 여기 앉아 같이 해가 지는 걸 볼래요.' },
+  // ensemble-v11: a held-back request comes back the next night, and a departed swallow's story goes on.
+  'ruby-next-night': { 'ask-again': '제비야, 오늘 밤에는 저 집에 루비를 전해 주겠니? 아이가 아직 아파.', 'let-go': '이제 이집트로 가렴. 네 친구들이 기다리겠구나.' },
+  'ruby-next-answer': { accept: '오늘 밤은 머물게요. 루비를 전하고 올게요.', leave: '미안해요, 왕자님. 저는 이제 떠나야 해요.' },
+  'eye-next-night': { 'ask-again': '제비야, 작가가 추위에 쓰러질 것 같아. 오늘 밤에는 내 눈을 전해 주겠니?', 'let-go': '이제 이집트로 가렴. 더 붙잡지 않을게.' },
+  'eye-next-answer': { deliver: '알겠어요. 눈의 보석을 작가에게 가져갈게요.', leave: '왕자님의 눈을 뗄 수는 없어요. 저는 이제 떠날게요.' },
+  'last-next-night': { 'ask-again': '제비야, 소녀가 오늘도 맨발이야. 남은 눈도 전해 주겠니?', 'let-go': '이제 이집트로 가렴. 겨울이 오기 전에.' },
+  'last-next-answer': { deliver: '남은 눈의 보석을 소녀에게 건넬게요.', leave: '그 눈까지 떼면 왕자님은 아무것도 못 봐요. 저는 떠날게요.' },
+  egypt: { tell: '북쪽 도시에 금으로 덮인 왕자가 있었어. 그 왕자 이야기를 들려줄게.', forget: '여기는 따뜻하구나. 그 도시 일은 잊어야지.', wonder: '왕자님에게 남은 보석은 지금 어디에 있을까.' },
+  'prince-winter': { watch: '저 창의 아이를 기억해 두자. 저 노인도.', listen: '바람 소리 사이로 누가 울고 있구나.', hope: '봄이 오면 그 제비가 돌아올지도 몰라.', regret: '그 제비를 너무 오래 붙잡았던 걸까, 너무 빨리 보낸 걸까.' },
+  'spring-choice': { return: '그 도시로 가야겠어. 왕자님이 기다리실 거야.', elsewhere: '올봄에는 친구들과 다른 강가로 가자.' },
+  'spring-meeting': { 'ask-news': '돌아왔구나! 이집트 이야기를 들려주렴.', 'ask-help': '제비야, 이번 봄에도 내 것을 저 사람들에게 전해 주겠니?', thank: '돌아와 줘서 고맙다, 작은 제비야.' },
+  'spring-alone': { wait: '그 제비가 오늘은 올지도 몰라.', 'ask-other': '거기 처마 밑의 제비야, 잠깐 내 이야기를 들어 주겠니?', bless: '어디에 있든 따뜻하게 지내렴, 작은 제비야.' },
   'ruby-request': { request: '제비야, 내 칼자루의 루비를 저 집에 전해 주겠니?', ask: '제비야, 어디로 가는 길이니?', scope: '제비야, 잠깐 멈출 수 있니? 어디까지 도와줄 수 있겠니?' },
   travel: { tell: '따뜻한 이집트로 가는 길이에요.', ask: '왕자님, 저를 왜 부르셨어요?' },
   'ruby-again': { request: '하룻밤만 머물러 주겠니? 저 집에 이 루비를 전해 주렴.' },
@@ -45,11 +66,16 @@ const dialogue = {
   'gold-question': { observe: goldDetail, limit: '제가 보고 들은 건 여기까지예요. 그 사람들 마음까지는 모르겠어요.' },
   'match-look': { detail: matchDetail, brief: matchBrief },
   'match-return': { detail: matchDetail, brief: matchBrief },
-  'match-prince-reply': { 'urge-leave': '제비야, 이제는 이집트로 떠나렴.', grateful: '그 아이가 웃었다니 기쁘구나. 내 곁에 있어 줘서 고맙다.' },
+  'match-departure': { stay: '저는 남을게요. 도시를 둘러보고 왕자님께 돌아올게요.', leave: '왕자님, 이제 이집트 쪽으로 떠날게요.' },
+  'match-prince-reply': { 'urge-leave': '제비야, 이제는 이집트로 떠나렴.', grateful: '보석을 전해 주었구나. 내 곁에 있어 줘서 고맙다.' },
 };
 
 // Silent choices are narrated only in the exchange or if the film cannot play.
 const actions = {
+  'departure-witness/city': '왕자는 제비가 떠난 날에도 도시에 남은 사람들을 기억해 둔다.',
+  'departure-witness/bird': '왕자는 제비가 남쪽으로 가려던 까닭을 떠올린다.',
+  'winter-memory/remember-town': '왕자는 겨울 동안 도시에 달라진 일을 기억해 둔다.',
+  'winter-memory/hear-journey': '왕자는 다시 만나면 제비가 지낸 곳을 물어보기로 한다.',
   'ruby-request/withdraw': '루비는 왕자의 칼자루에 그대로 있다.',
   'ruby-again/withdraw': '루비는 왕자의 칼자루에 그대로 있다.',
   'ruby-deliver/deliver': '제비가 루비를 물고 어머니의 집으로 날아간다.',
@@ -74,10 +100,18 @@ const actions = {
   'match-look/wait': '제비는 광장 이야기를 꺼내지 않고 왕자 곁으로 돌아간다.',
 };
 
-export function sceneLine(episode, event) {
+const revisedDialogue = {
+  'match-look/brief': '소녀에게 보석을 건넸어요.',
+  'match-return/brief': '소녀에게 보석을 건넸어요.',
+  'match-departure/stay': '저는 늘 왕자님 곁에 있을게요.',
+  'match-prince-reply/grateful': '소녀에게 전해 주었구나. 고맙다.',
+};
+
+export function sceneLine(episode, event, edition = '') {
   if (event.speech) return { speech: true, text: event.speech };
   if (episode === 'happy-prince-v1') {
-    const line = dialogue[event.node]?.[event.action];
+    const revised = isRevisedEdition(edition) ? revisedDialogue[event.node + '/' + event.action] : undefined;
+    const line = revised ?? dialogue[event.node]?.[event.action];
     if (line) return { speech: true, text: line };
     const action = actions[event.node + '/' + event.action];
     if (action) return { speech: false, text: action };

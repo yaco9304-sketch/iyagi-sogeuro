@@ -19,6 +19,8 @@ struct Node {
     choices: Vec<Choice>,
     #[serde(default)]
     private: bool,
+    #[serde(default)]
+    requires: Fields,
     partner: Option<Partner>,
 }
 
@@ -82,11 +84,15 @@ fn matches(fact: Option<&Value>, condition: &Value) -> bool {
             .is_none_or(|v| v.as_f64().is_some_and(|hi| number <= hi))
 }
 
+fn satisfies(facts: &Fields, conditions: &Fields) -> bool {
+    conditions
+        .iter()
+        .all(|(key, condition)| matches(facts.get(key), condition))
+}
+
 impl Choice {
     fn available(&self, facts: &Fields) -> bool {
-        self.when
-            .iter()
-            .all(|(key, condition)| matches(facts.get(key), condition))
+        satisfies(facts, &self.when)
     }
 
     fn apply(&self, facts: &mut Fields) -> Result<(), String> {
@@ -119,7 +125,11 @@ impl Manuscript {
     pub fn replay(&self, edition: &str, actions: &[Action]) -> Result<State, String> {
         let responses = match edition {
             "ensemble-v1" | "ensemble-v2" | "ensemble-v3" => false,
-            "ensemble-v4" | "ensemble-v5" | "ensemble-v6" | "ensemble-v7" | "ensemble-v8" => true,
+            "ensemble-v4" | "ensemble-v5" | "ensemble-v6" | "ensemble-v7" | "ensemble-v8"
+            | "ensemble-v9"
+            | "ensemble-v10"
+            | "ensemble-v11"
+            | "ensemble-v12" => true,
             _ => return Err(format!("unknown edition: {edition}")),
         };
         let mut facts = Fields::from([
@@ -136,7 +146,10 @@ impl Manuscript {
                 .nodes
                 .get(node)
                 .ok_or_else(|| format!("no turn at action {index}"))?;
-            if action.node != node || action.actor != turn.actor {
+            if action.node != node
+                || action.actor != turn.actor
+                || !satisfies(&facts, &turn.requires)
+            {
                 return Err(format!("unexpected turn at action {index}"));
             }
             let choice = turn
@@ -158,6 +171,9 @@ impl Manuscript {
                 .nodes
                 .get(node)
                 .ok_or_else(|| format!("unknown node: {node}"))?;
+            if !satisfies(&facts, &turn.requires) {
+                return Err(format!("unmet conditions for {node}"));
+            }
             choices = turn
                 .choices
                 .iter()

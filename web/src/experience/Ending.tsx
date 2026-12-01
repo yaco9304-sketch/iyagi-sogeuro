@@ -1,14 +1,15 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { canReflectIndividually, hasDeepEnsemble, hasExpandedStory, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { canReflectIndividually, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
-import { Button, SceneImage, SourceBlocks } from './Elements.js';
+import { Button, Heading, SceneImage, SourceBlocks } from './Elements.js';
 import { choiceLenses, choiceLensButtons } from '../../dist/reading-support.js';
 import { lensKind } from '../contracts/ensemble.ts';
 import type { LensKind } from '../contracts/ensemble.js';
 import { PairMeters, StateBoard } from '../components/StateBoard.js';
 import { PrinceDiscussion, princeDiscussionFor } from './PrinceDiscussion.js';
-import { FullStoryButton } from '../books/FullStory.js';
+import { commonOriginal } from './prince-discussion.js';
+import { PaperEdges } from '../components/PaperEdges.js';
 
 const lensOptions = Object.entries(choiceLensButtons).filter((entry): entry is [LensKind, string] => lensKind(entry[0]) !== '');
 const sceneMeaningTitles = new Set([
@@ -33,6 +34,8 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const connected = supportsEnsembleEvidence(view.edition), evidenceForm = view.form === 'evidence-v1', focus = learning?.own ?? learning?.received;
   const princeEnding = canReflectIndividually(view.episode, view.edition), deep = hasDeepEnsemble(view.edition);
   const expandedStory = hasExpandedStory(view.edition);
+  const revised = isRevisedEdition(view.edition);
+  const commonPassage = !solo ? commonOriginal(view.episode, view.edition) : null;
   const princeDiscussion = princeDiscussionFor(view, solo);
   const reflection = view.reflection;
   const [changingMark, setChangingMark] = useState(false);
@@ -111,7 +114,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
       <blockquote>{evidence.text}</blockquote>
       <Button action="clear-source-mark" store={store}>표시 지우기</Button>
     </div> : null}</> : null}<label htmlFor="reflection-text">{connected ? '내 생각과 그 근거가 된 대목 (필수)' : '내 생각과 작품 속 근거'}</label><textarea id="reflection-text" name="reflection" maxLength={2000} required aria-describedby={connected ? 'reflection-question reflection-hint' : undefined} value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />{connected ? <p className="small">{solo ? '이 기기에 보관해요.' : '제출하면 선생님에게만 보여요.'}</p> : null}{submit}</form>;
-  const board = <StateBoard board={view.board} motionKey={princeEnding ? undefined : String(view.revision)} title="이야기가 끝났을 때" />;
+  const board = <StateBoard board={revised && view.board ? { ...view.board, meters: [] } : view.board} motionKey={princeEnding ? undefined : String(view.revision)} title="이야기가 끝났을 때" />;
   const readingTitle = princeEnding && !view.read && pages[0] ? `원작에서 〈${pages[0].title}〉 읽기`
     : princeEnding && view.read ? '원작 다시 읽기'
     : connected ? '관련 원작 대목 읽기' : '원작 이어 읽기';
@@ -127,30 +130,43 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     {view.ending.text.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
   </section> : null;
   return <>
-    {princeEnding ? <>
-      <div className="ending-overview ending-overview--prince">
-        <div className="ending-main">
-          <p className="prose">{learning?.aftermath ?? view.text}</p>
-          <div className="footer-actions">{readingActions}</div>
-        </div>
-        <div className="ending-art"><SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} /></div>
+    <div className={`paper-book paper-book--scene${!art ? ' paper-book--text' : ''}`}>
+      <PaperEdges />
+      <div className="paper-spread paper-ending ending-overview">
+        {art && <div className="paper-leaf paper-illustration ending-art">
+          <p className="paper-work-title">{work.title}</p>
+          <SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} />
+        </div>}
+        <section className="paper-leaf paper-copy ending-main" aria-label="체험 결과" tabIndex={0}>
+          <Heading scene={scene} inBook />
+          <p className="prose">{princeEnding ? learning?.aftermath ?? view.text : view.text}</p>
+          {!princeEnding && endingCard}
+          <div className="footer-actions">
+            {readingActions}
+            {solo && view.events.some(event => event.actor === view.seat) &&
+              <button type="button" className="text-button" onClick={store.previousChoice}>← 이전 선택으로</button>}
+          </div>
+        </section>
       </div>
+    </div>
+    {princeEnding ? <>
       {expandedStory && endingCard}
       <details className="learning-bridge"><summary>{expandedStory ? '체험 기록 보기' : '결말과 체험 기록 보기'}</summary>
         {!expandedStory && endingCard}
         {board}{exchange}{initialThought}<Button action="history" store={store}>체험에서 오간 말 보기</Button>
       </details>
     </> : <>
-      <div className={connected ? 'ending-overview' : undefined}><div className="ending-art"><SceneImage key={art?.src} art={art} store={store} /></div><div>
-        <p className="prose">{view.text}</p>
-        {endingCard}
-      </div></div>
       {board}
       <section className={connected ? 'learning-bridge' : undefined}>{connected ? <><h2>이 장면을 원작과 함께 읽기</h2>{learning?.aftermath ? <p className="prose">{learning.aftermath}</p> : null}{exchange}{lens}<p className="prose">{learning?.question}</p></> : null}{initialThought}
-        <div className="footer-actions">{readingActions}<Button action="history" store={store}>우리의 말 돌아보기</Button></div>
+        <div className="footer-actions"><Button action="history" store={store}>우리의 말 돌아보기</Button></div>
       </section>
     </>}
-    <div className="footer-actions"><FullStoryButton work={view.episode} title={work.title} /></div>
+    {commonPassage ? <details className="learning-bridge" data-common-original>
+      <summary>두 쌍이 함께 읽을 원작 대목</summary>
+      <h2>{commonPassage.title}</h2>
+      <blockquote>{commonPassage.blocks.map(block => <p key={block}>{block}</p>)}</blockquote>
+      <p>{commonPassage.question}</p>
+    </details> : null}
     {view.read && !view.comparisons ? <p className="waiting">{princeEnding ? '모두 원작을 읽으면 모둠에서 이야기할 질문이 열려요.' : '다른 쌍도 원작을 읽으면 결과를 함께 비교해요.'}</p> : null}
     {view.comparisons ? (
       connected ? <>
@@ -174,7 +190,6 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
             {pages.map(page => <details key={page.index} id={`source-page-${page.index}`}><summary>{page.title}</summary><p className="small">{page.label}</p>
               <SourceBlocks view={view} page={page} index={page.index} sourceScene={sourceScene} sourceMark={draft.sourceMark} sceneCount={work.scenes.length} store={store}
                 {...(evidenceForm ? { focusAfterMark: '#reflection-title', afterMark: () => setChangingMark(false) } : {})} />
-              <p className="small">{page.source}</p>
             </details>)}
             {changingMark && evidence ? <button type="button" onClick={() => { if (princeEnding) store.cancelSourceBrowse(); setChangingMark(false); requestAnimationFrame(() => document.getElementById('reflection-title')?.focus()); }}>짚어 둔 말로 계속 쓰기</button> : null}
           </section>
@@ -208,14 +223,16 @@ function PairDifference({ pairs }: { pairs: NonNullable<ExtractScreen<'ending'>[
   }
   return null;
 }
-function ComparisonHistory({ events, folded }: { events: StoryEvent[]; folded: boolean }) {
+function ComparisonHistory({ events, folded, studentSeat }: { events: StoryEvent[]; folded: boolean; studentSeat?: StoryEvent['actor'] | undefined }) {
   if (!events.length) return null;
-  const history = events.map(event => <p key={event.id}><strong>{event.role}</strong> {event.label}</p>);
+  const history = events.map(event => <p key={event.id}><strong>{studentSeat !== undefined && event.actor !== studentSeat ? '프로그램의 ' : ''}{event.role}</strong> {event.label}</p>);
   return folded ? <details><summary>선택한 행동 보기</summary>{history}</details> : history;
 }
 
 function Comparisons({ screen, showDifference = true, foldHistory = false }: { screen: ExtractScreen<'ending'>; showDifference?: boolean; foldHistory?: boolean }) {
   const { view, solo } = screen.scene;
+  const revised = isRevisedEdition(view.edition);
+  const studentSeat = revised && solo ? view.seat : undefined;
   const connected = supportsEnsembleEvidence(view.edition), previous = solo && view.form === 'evidence-v1' ? screen.previous : null;
   return <>
     {showDifference && !solo && connected && view.comparisons ? <PairDifference pairs={view.comparisons} /> : null}
@@ -223,16 +240,16 @@ function Comparisons({ screen, showDifference = true, foldHistory = false }: { s
       {previous ? <section data-previous-attempt>
         <h3>지난 시도의 결과</h3>
         {previous.ending ? <p className="pair-ending">〈{previous.ending.title}〉</p> : null}
-        {previous.meters ? <PairMeters meters={previous.meters} /> : null}
+        {!revised && previous.meters ? <PairMeters meters={previous.meters} /> : null}
         <p>{previous.outcome || '체험을 마쳤어요.'}</p>
-        <ComparisonHistory events={previous.events} folded={foldHistory} />
+        <ComparisonHistory studentSeat={studentSeat} events={previous.events} folded={foldHistory} />
       </section> : null}
       {view.comparisons?.map(pair => <section key={pair.pair}>
         <h3>{solo ? (previous ? '이번 시도의 결과' : '내 선택의 결과') : `${pair.pair}쌍의 결과`}</h3>
         {pair.ending ? <p className="pair-ending">〈{pair.ending.title}〉</p> : null}
-        {pair.meters ? <PairMeters meters={pair.meters} /> : null}
+        {!revised && pair.meters ? <PairMeters meters={pair.meters} /> : null}
         <p>{pair.outcome}</p>
-        <ComparisonHistory events={pair.events} folded={!connected || foldHistory} />
+        <ComparisonHistory studentSeat={studentSeat} events={pair.events} folded={!connected || foldHistory} />
       </section>)}
     </div>
   </>;

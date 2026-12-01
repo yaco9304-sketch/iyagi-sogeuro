@@ -1,0 +1,48 @@
+{
+  "tool": "OpenAI image_gen / image_gen.imagegen",
+  "actual_model": "미확인",
+  "reference": {
+    "path": "web/dist/assets/scenes/prince-ruby-before-v5.webp",
+    "sha256": "fd35a15bab38e86c45dcbe1ee50bfa3fb7090e3259267cd5fd9d9d0e0639eec2"
+  },
+  "images": [
+    {
+      "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an existing illustrated Korean edition of The Happy Prince. Input illustration is a reference for the hero swallow's exact markings, watercolor surface and contour weight. In Egypt the same small barn swallow reaches the Nile at warm late-afternoon light. The swallow has deep muted blue upper plumage, cinnamon throat, pale underside and long forked tail, in natural proportion, in the near middle on a correctly contacted leaning reed. A few small friends skim the quiet river and distant low riverbank houses and date palms sit in warm haze. The near bird is readable within the central half even when cropped nearly square. Composition has spatial layers with calm margins. Hand-painted watercolor and fine ink on textured paper, nineteenth-century storybook realism, subdued ochre, weathered teal, warm beige and restrained amber; preserve the precise feather identity and sober tactile finish of reference. No statue, lettering, border, interface, watermark, digital gloss, orange sunset spectacle, pyramids or modern buildings.",
+      "original": {
+        "path": "output/assets/prince-v12-2026-12-01/prince-nile-v1.png",
+        "sha256": "8257fd10305a10b1785c7a88c160b76e238e8acbef43073511f2666425c21898"
+      },
+      "deliveries": [
+        {
+          "path": "web/dist/assets/scenes/prince-nile-v1.webp",
+          "sha256": "6e291032bd659fc1df65e9ef8dab0f6e27edf6d42a5ea401a91e7b29353d8d31",
+          "conversion": "cwebp -q 86 -resize 1440 0"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-nile-v1-640.webp",
+          "sha256": "995682e15c606dec640ffd4b9b40e1dcdac01cc812badab92313c43a8b05dd78",
+          "conversion": "cwebp -q 81 -resize 640 0"
+        }
+      ]
+    },
+    {
+      "prompt": "Use case: illustration-story. Make an original landscape 16:9 interior-page illustration for an illustrated Korean edition of The Happy Prince. Input illustration sets the exact northern European old-town roof shapes, high viewing position, muted watercolor finish and ink weight. Show that same Victorian northern town in winter, looking from the statue's high pillar across snowy slate rooftops toward a small town square at blue dusk. A few bundled people below shelter at a doorway and extinguished and warm windows distinguish the houses. A cropped lip of the familiar gray stone pedestal can anchor the foreground, but keep the statue, its face, sword, jewels and swallow outside of frame so the illustration can serve across several versions of the story. Town square and two human-scale figures remain legible inside the central 60% for near-square crops. Layered indigo, slate blue, broken warm amber, paper-white snow, muted atmosphere with light falling snow, tactile traditional watercolor wash and fine ink, a quiet scene in a book. No writing, border, UI, watercolor splatter gimmicks, photorealism, digital gloss, cinematic lens flare, or watermark.",
+      "original": {
+        "path": "output/assets/prince-v12-2026-12-01/prince-winter-v1.png",
+        "sha256": "d73b2de98fed67bca22b73217f44d6d90e8df5dfa8da8adabdf34dadfb6ad5c2"
+      },
+      "deliveries": [
+        {
+          "path": "web/dist/assets/scenes/prince-winter-v1.webp",
+          "sha256": "aed7884f1145207fa19443017dfbad46b5a145a354a4b9aace400523914cdd92",
+          "conversion": "cwebp -q 86 -resize 1440 0"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-winter-v1-640.webp",
+          "sha256": "c8d82788b90f29e7108d08a0eac5e87b97f4e99673af9491b1249bf29635ea1c",
+          "conversion": "cwebp -q 81 -resize 640 0"
+        }
+      ]
+    }
+  ]
+}

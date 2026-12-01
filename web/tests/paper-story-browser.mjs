@@ -1,0 +1,273 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { chromium, webkit } from 'playwright-core';
+import { createServer } from '../server.js';
+import { RoomStore } from '../server/room-store.js';
+import { ensembleWorks, ensembleVersion } from '../dist/ensemble-content.js';
+import { createEnsembleWorld, ensembleChoices, ensembleNode, ensembleStep } from '../dist/ensemble-engine.js';
+import { openSoloBook, selectSoloRole } from './book-selection-journey.mjs';
+import { dismissUnexpectedReactionFilms, openDecision, openSpeech, sendAction } from './ensemble-student-journey.mjs';
+
+const out = process.env.IYAGI_QA_OUTPUT;
+assert(out, 'Set IYAGI_QA_OUTPUT to a directory for the screenshots and results');
+await mkdir(out, { recursive: true });
+const server = createServer({ store: new RoomStore() });
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const engine = process.env.IYAGI_QA_BROWSER === 'webkit' ? webkit : chromium;
+const browser = await engine.launch(engine === chromium ? {
+  executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+} : {});
+const roles = {
+  'palace-draft-v4': 'rabbit',
+  'honggildong-v3': 'gildong',
+  'happy-prince-v1': 'prince-statue',
+  'everlasting-shirt-v1': 'shirt-teacher',
+  'emperor-clothes-v1': 'emperor-minister',
+};
+const results = [];
+const classicRoutes = [];
+
+async function dimensions(page) {
+  return page.locator('.paper-book--scene').evaluate(book => {
+    const bookRect = book.getBoundingClientRect();
+    const spread = book.querySelector('.paper-spread').getBoundingClientRect();
+    const copy = getComputedStyle(book.querySelector('.paper-copy'));
+    return {
+      side: Math.round(spread.left - bookRect.left),
+      bottom: Math.round(bookRect.bottom - spread.bottom),
+      columns: getComputedStyle(book.querySelector('.paper-spread')).gridTemplateColumns.split(' ').length,
+      width: Math.round(spread.width),
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      paper: copy.backgroundImage,
+    };
+  });
+}
+
+function geometry(page, selector = '.paper-book') {
+  return page.locator(selector).evaluate(element => {
+    const bounds = node => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return [x, y, width, height].map(value => Math.round(value * 10) / 10);
+    };
+    const illustration = element.querySelector('.paper-illustration');
+    return { book: bounds(element), illustration: illustration && bounds(illustration) };
+  });
+}
+
+function finishWorld(work, seat) {
+  const members = seat === 0 ? ['me', 'partner'] : ['partner', 'me'];
+  let world = createEnsembleWorld(work, members, ensembleVersion);
+  for (let step = 0; world.node !== 'end'; step++) {
+    assert(step < 80, `${work}: ending should be reachable`);
+    world = ensembleStep(world, ensembleNode(world).actor, ensembleChoices(world)[0].id);
+  }
+  return world;
+}
+
+try {
+  for (const work of Object.keys(ensembleWorks)) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await dismissUnexpectedReactionFilms(page);
+    await page.goto(origin + '/#solo');
+    await openSoloBook(page, work);
+    await selectSoloRole(page, roles[work]);
+    await page.locator('[data-action=start-solo]').click();
+    const firstSpread = page.locator('.paper-book--opening');
+    await firstSpread.waitFor();
+    assert.equal(await firstSpread.getByText('이 대목의 출처', { exact: true }).count(), 0);
+    const paper = firstSpread.locator('.first-reading-right');
+    assert.match(await paper.evaluate(leaf => getComputedStyle(leaf).backgroundImage), /pressed-fiber-v1\.webp/);
+    const opening = (await geometry(page)).book;
+    await page.screenshot({ path: `${out}/${work}-opening.png` });
+    const note = firstSpread.locator('#first-reading-note');
+    const noteToggle = firstSpread.locator('.first-reading-note-box > summary');
+    await noteToggle.click();
+    await note.fill('읽으면서 떠오른 생각');
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await note.inputValue(), '읽으면서 떠오른 생각');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.screenshot({ path: `${out}/${work}-opening-phone.png` });
+    await page.evaluate(() => { document.documentElement.dataset.contrast = 'contrast'; });
+    assert.equal(await paper.evaluate(leaf => getComputedStyle(leaf).backgroundImage), 'none');
+    await page.evaluate(() => { delete document.documentElement.dataset.contrast; });
+    const soloUrl = page.url();
+    const resume = page.getByRole('dialog', { name: '읽던 이야기부터 이어 할까요?' });
+    await page.reload();
+    await resume.waitFor();
+    assert.equal(await firstSpread.count(), 0, 'the reading stays closed while the decision is open');
+    await page.waitForFunction(() => document.activeElement?.matches('.resume-dialog button[value=resume]'));
+    if (work === 'honggildong-v3') await page.screenshot({ path: `${out}/resume-phone.png` });
+    await resume.getByRole('button', { name: '처음으로' }).click();
+    await page.waitForURL(origin + '/index.html');
+    await page.locator('.landing').waitFor();
+    await page.goto(soloUrl);
+    if (work === 'honggildong-v3') {
+      await resume.waitFor();
+      await page.keyboard.press('Escape');
+      await page.waitForURL(origin + '/index.html');
+      await page.goto(soloUrl);
+    }
+    await resume.getByRole('button', { name: '이어하기' }).click();
+    await noteToggle.click();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    assert.equal(await note.inputValue(), '읽으면서 떠오른 생각');
+    await noteToggle.click();
+    assert.deepEqual((await geometry(page)).book, opening);
+    await page.locator('.paper-book--opening [data-first-reading=start]').click();
+    const seat = Number(new URL(page.url()).searchParams.get('seat'));
+    await page.locator('.paper-spread #stage-title').waitFor();
+    await page.locator('[data-scene-image]').evaluate(img => img.decode());
+    const landscape = await dimensions(page);
+    assert(landscape.columns === 2 && landscape.side > landscape.bottom && landscape.overflow === 0, work);
+    const reading = await geometry(page);
+    assert.deepEqual(reading.book, opening, `${work}: opening and scene use the same book frame`);
+    if (await page.locator('.scene-reading-nav .primary').textContent() === '다음 쪽') {
+      await page.locator('.scene-reading-nav .primary').click();
+      assert.deepEqual(await geometry(page), reading, `${work}: turning a page keeps the illustration and book in place`);
+    }
+    await page.screenshot({ path: `${out}/${work}-scene.png` });
+    await openDecision(page);
+    assert.deepEqual(await geometry(page), reading, `${work}: opening choices keeps the book in place`);
+    await page.locator('[name=action]').first().check();
+    const selection = await page.locator('[name=action]:checked').inputValue();
+    await openSpeech(page);
+    await page.locator('#speech').fill('화면을 돌려도 선택과 함께 남는 말');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 390, height: 844 });
+    const phone = await dimensions(page);
+    assert(phone.columns === 1 && phone.overflow === 0, work);
+    const phoneDecision = await geometry(page);
+    const phonePane = page.getByRole('region', { name: '장면 본문' });
+    await phonePane.evaluate(pane => pane.scrollTop = pane.scrollHeight);
+    assert(await phonePane.evaluate(pane => pane.scrollTop > 0), `${work}: the phone's right-hand page scrolls internally`);
+    assert.deepEqual(await geometry(page), phoneDecision, `${work}: scrolling a long page keeps the book still`);
+    await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
+    assert.deepEqual(await geometry(page), phoneDecision, `${work}: returning to reading keeps the same mobile frame`);
+    await openDecision(page);
+    assert.deepEqual(await geometry(page), phoneDecision, `${work}: opening choices keeps the same mobile frame`);
+    await page.screenshot({ path: `${out}/${work}-phone.png`, fullPage: true });
+    await page.setViewportSize({ width: 320, height: 568 });
+    const compactFrame = await geometry(page);
+    await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
+    assert.deepEqual(await geometry(page), compactFrame);
+    assert(await page.locator('[data-scene-passage]').evaluate(passage => {
+      const paneTop = passage.closest('.paper-copy').getBoundingClientRect().top;
+      return passage.getBoundingClientRect().top >= paneTop - 1;
+    }), `${work}: the next reading starts with the first line in view`);
+    await openDecision(page);
+    await page.setViewportSize({ width: 1024, height: 768 });
+    const tablet = await dimensions(page);
+    assert(tablet.columns === 2 && tablet.overflow === 0, work);
+    assert.equal(await page.locator('[name=action]:checked').inputValue(), selection);
+    await openSpeech(page);
+    assert.equal(await page.locator('#speech').inputValue(), '화면을 돌려도 선택과 함께 남는 말');
+    await page.keyboard.press('Escape');
+    if (work === 'honggildong-v3') {
+      const reopened = await context.newPage();
+      reopened.setDefaultTimeout(10000);
+      await reopened.goto(soloUrl);
+      await reopened.getByRole('button', { name: '이어하기' }).click();
+      await reopened.locator('[data-turn-phase=decision]').waitFor();
+      assert.equal(await reopened.locator('[name=action]:checked').inputValue(), selection);
+      await openSpeech(reopened);
+      assert.equal(await reopened.locator('#speech').inputValue(), '화면을 돌려도 선택과 함께 남는 말');
+      await reopened.close();
+    }
+    await sendAction(page);
+    if (await page.locator('[data-do=npc]').count()) await page.locator('[data-do=npc]').click();
+    if (work === 'emperor-clothes-v1') {
+      await openDecision(page);
+      await page.evaluate(() => scrollTo(0, 0));
+      const commit = await page.locator('#act button[type=submit]').boundingBox();
+      assert(commit && commit.y + commit.height <= 768, 'Emperor follow-up decision fits on the tablet');
+    }
+
+    const beforeEnding = (await geometry(page)).book;
+    const world = finishWorld(work, seat);
+    const key = `iyagi-ensemble-solo-v1:${work}:seat${seat}`;
+    await page.evaluate(({ key, world }) => localStorage.setItem(key, JSON.stringify({ id: 'paper-ending-test', world })), { key, world });
+    await page.reload();
+    await resume.getByRole('button', { name: '이어하기' }).click();
+    await page.locator('.paper-ending #stage-title').waitFor();
+    assert.deepEqual((await geometry(page)).book, beforeEnding, `${work}: results keep the same book frame`);
+    await page.locator('#open-reading').click();
+    await page.locator('.paper-comparison').waitFor();
+    assert.equal(await page.locator('#experienced-title').textContent(), '가상 체험 이야기');
+    assert.equal(await page.locator('.paper-original-label').textContent(), '원작 이야기');
+    assert.match(await page.locator('.paper-experience .small').textContent(), /고른 행동/);
+    assert((await page.locator('#reading > form button').boundingBox()).y < 900);
+    assert(await page.locator('.paper-original .prose').count());
+    await page.screenshot({ path: `${out}/${work}-compare.png` });
+    const sourceDialog = page.locator('#reading');
+    const sourceFrame = (await geometry(page, '#reading')).book;
+    const nextPassage = sourceDialog.locator('[data-page="1"]');
+    if (await nextPassage.isEnabled()) {
+      await nextPassage.click();
+      assert.deepEqual((await geometry(page, '#reading')).book, sourceFrame, `${work}: the original reader's bounds are stable`);
+      assert.equal(await page.locator('#reading-body').evaluate(body => body.scrollTop), 0);
+    }
+    const wholeOriginal = sourceDialog.locator('[data-reading-scope="all"]');
+    if (await wholeOriginal.count()) {
+      await wholeOriginal.click();
+      assert.deepEqual((await geometry(page, '#reading')).book, sourceFrame, `${work}: the reading window is stable after switching scope`);
+    }
+    await page.keyboard.press('Escape');
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.locator(`[data-full-story="${work}"]`).click();
+    const dialog = page.locator('.full-story-reader[open]');
+    const nav = await dialog.locator('nav').boundingBox();
+    assert(nav && nav.y + nav.height <= 390, work);
+    const wholeStoryFrame = (await geometry(page, '.full-story-reader[open]')).book;
+    await dialog.getByRole('button', { name: '다음 쪽', exact: true }).click();
+    assert.deepEqual((await geometry(page, '.full-story-reader[open]')).book, wholeStoryFrame,
+      `${work}: the whole-story reader's bounds are stable`);
+    const next = await dialog.locator('nav span').textContent();
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await dialog.locator('nav span').textContent(), next);
+    await page.keyboard.press('Escape');
+    await page.locator('#ensemble').evaluate(() => document.documentElement.dataset.contrast = 'contrast');
+    const highContrast = await page.locator('.paper-copy').evaluate(copy => getComputedStyle(copy).backgroundColor);
+    assert.equal(highContrast, 'rgb(255, 255, 255)');
+    assert.deepEqual(errors, []);
+    results.push({ work, seat, landscape, tablet, phone, draftSurvivesRotation: true,
+      stableFrame: true, sourceComparison: true, fullStoryNavigation: true, highContrast: true,
+      resumeChoice: true, homeKeepsNote: true,
+      ...(work === 'honggildong-v3' ? { escapeReturnsHome: true, newTabRetainsDecisionDraft: true } : {}) });
+    await context.close();
+  }
+  for (const route of ['#tokki-experience', '#character-experience:honggildong-v3/gildong']) {
+    const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await page.goto(origin + '/' + route);
+    if (route === '#tokki-experience') {
+      await page.locator('[data-palace=begin]').click();
+    }
+    await page.locator('.conversation-stage.paper-spread #chapter-title').waitFor();
+    const art = page.locator('.conversation-art img.palace-stage-backdrop');
+    await art.evaluate(img => img.decode());
+    const desktop = await page.locator('.conversation-stage').evaluate(stage => getComputedStyle(stage).gridTemplateColumns);
+    assert.equal(desktop.split(' ').length, 2);
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert(await page.locator('#chapter-title').isVisible());
+    const mobile = await page.locator('.conversation-stage').evaluate(stage => getComputedStyle(stage).gridTemplateColumns);
+    assert.equal(mobile.split(' ').length, 1);
+    const next = page.locator('[data-conversation=next]:visible');
+    if (await next.count()) await next.click();
+    assert(await page.locator('#conversation-current').isVisible());
+    classicRoutes.push(route);
+    await context.close();
+  }
+} finally {
+  await writeFile(`${out}/browser.json`, JSON.stringify({ results, classicRoutes, scope: `${engine.name()} viewport emulation` }, null, 2) + '\n');
+  await browser.close();
+  server.closeAllConnections();
+  await new Promise(resolve => server.close(resolve));
+}
+console.log(`Verified ${results.length} works`);

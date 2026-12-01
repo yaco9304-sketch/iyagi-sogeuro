@@ -57,12 +57,14 @@ async function compare(page, expected) {
   assert.equal(await page.locator('.original-passage h2').innerText(), '원작 대목');
   assert.match(await page.locator('.comparison-distinction').innerText(), /프로그램 장면과 원작은 구분해요/);
   assert((await page.locator('.my-experienced-choice').innerText()).includes(expected));
-  assert(await page.locator('.comparison-source a').getAttribute('href'));
+  assert.equal(await page.locator('.comparison-source, .source-details').count(), 0);
   await actionable(page, '.chapter-actions button');
 }
 async function sources(page, label) {
-  await page.locator('[data-dialog="sources-dialog"]').click();
-  await page.locator('#sources-dialog[open]').waitFor();
+  assert.equal(await page.locator('[data-dialog="sources-dialog"]').count(), 0);
+  await page.goto(new URL("teacher-guide.html", origin).href);
+  await page.getByRole("link", { name: "작품별 원작 위치와 전체 출처" }).click();
+  await page.locator("#all-sources > details").first().waitFor();
   const text = await page.locator('#all-sources').innerText();
   for (const episode of episodes) assert(text.includes(episode.title));
   for (const summary of ['AI 생성 그림·영상', '배경 재질', '글꼴', '음악']) {
@@ -73,9 +75,7 @@ async function sources(page, label) {
   for (const value of ['kling-image-o1', 'SIL Open Font License 1.1', 'Growing Up', 'Scott Buckley', 'CC BY 4.0']) assert(expanded.includes(value), value);
   assert(!/기록 없음|미확인|미기록/.test(expanded));
   await screenshot(page, label);
-  await actionable(page, '#sources-dialog [data-close]');
-  await page.keyboard.press('Escape');
-  assert(await page.locator('[data-dialog="sources-dialog"]').evaluate(element => element === document.activeElement));
+  await page.goto(origin);
 }
 async function command(page, type) {
   const control = page.locator(`[data-command="${type}"]`);
@@ -88,7 +88,6 @@ try {
   for (const [width, height] of [[1920, 1080], [360, 740]]) {
     const page = await open(width, height);
     await screenshot(page, `landing-${width}`);
-    await actionable(page, '[data-dialog="sources-dialog"]');
     await sources(page, `sources-${width}`);
     await page.evaluate(() => document.documentElement.style.setProperty('--read-scale', 2));
     await sources(page, `sources-${width}-200pct`);

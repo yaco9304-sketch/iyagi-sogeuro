@@ -64,10 +64,10 @@ test('reading ahead does not erase the distinction between reader and character 
   }
 });
 
-test('briefings disclose context on request and escape text without turning it into controls', () => {
+test('briefings show accessible context and escape text without turning it into controls', () => {
   const briefing = {lines:['<img src=x onerror=alert(1)>'],frame:{known:'<button>fake</button>',purpose:'원함',constraint:'제약',unknown:'모름'}};
   const config=firstReadingFor('honggildong-v3','gildong'),state=newFirstReading(config);state.position=config.pages.length;const markup = renderFirstReading(config,state,briefing);
-  assert.match(markup, /<dl/); assert.match(markup, /aria-haspopup="dialog"/);
-  assert.doesNotMatch(markup, /<(?:details|dialog)[^>]*\bopen\b|<img|<button>fake/);
+  assert.match(markup, /<dl/); assert.match(markup, /내가 아는 일/);
+  assert.doesNotMatch(markup, /이 대목의 출처|aria-haspopup="dialog"|<(?:details|dialog)[^>]*\bopen\b|<img|<button>fake/);
   assert.match(markup, /&lt;img/);
 });

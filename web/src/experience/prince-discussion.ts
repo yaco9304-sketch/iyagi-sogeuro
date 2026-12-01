@@ -1,8 +1,30 @@
-import { asksLensAtEnding, hasDeepEnsemble } from '../../dist/ensemble-content.js';
+import { asksLensAtEnding, hasDeepEnsemble, isRevisedEdition } from '../../dist/ensemble-content.js';
+import { ensembleSourcePages } from '../../dist/ensemble-learning.js';
+import { array } from '../contracts/common.ts';
+import { linkedPage } from '../contracts/ensemble.ts';
 import type { Current, StoryEvent } from '../contracts/ensemble.ts';
 
 export type Turns = readonly [string, string];
 type PairEntry = NonNullable<Current['comparisons']>[number];
+
+const sharedPassages: Record<string, { scene: number; page: number; blocks: number[]; question: string }> = {
+  'palace-draft-v4': { scene: 1, page: 7, blocks: [1, 2], question: '용왕과 자가사리는 토끼의 같은 말을 듣고 왜 다르게 판단했을까요?' },
+  'honggildong-v3': { scene: 2, page: 9, blocks: [0, 1, 2], question: '아버지의 허락을 듣고 길동이 할 수 있게 된 일과 여전히 어려운 일은 무엇인가요?' },
+  'happy-prince-v1': { scene: 2, page: 13, blocks: [1, 2, 3], question: '왕자와 제비는 서로를 걱정하면서도 왜 다른 말을 했을까요?' },
+  'everlasting-shirt-v1': { scene: 2, page: 9, blocks: [0, 1], question: '창남의 말을 들은 뒤 교실이 조용해진 까닭을 짐작해 보세요.' },
+  'emperor-clothes-v1': { scene: 2, page: 9, blocks: [3, 4, 5], question: '사람들의 말이 옳다고 느낀 임금은 왜 행진을 계속했을까요?' },
+};
+
+export function commonOriginal(episode: string, edition: string) {
+  const passage = sharedPassages[episode];
+  if (!isRevisedEdition(edition) || !passage) return null;
+  const page = array(ensembleSourcePages(episode, edition, passage.scene), linkedPage)
+    .find(page => page.index === passage.page);
+  if (!page) return null;
+  const paragraphs = page.text.split(/\n\s*\n/).filter(Boolean);
+  const blocks = passage.blocks.flatMap(index => paragraphs[index] ? [paragraphs[index]] : []);
+  return { title: page.title, source: page.source, blocks, question: passage.question };
+}
 
 function hasAction(event: StoryEvent, node: string, action: string) {
   return !event.private && event.node === node && event.action === action;
@@ -28,6 +50,12 @@ function otherWorksDiscussionFor(view: Current, pairs: readonly PairEntry[]): Tu
   const allDid = (matches: (event: StoryEvent) => boolean) => pairs.every(pair => pair.events.some(matches));
 
   if (view.episode === 'palace-draft-v4') {
+    if (view.edition === 'ensemble-v12' && split && pairs.some(pair => pair.ending?.id.startsWith('held-'))) {
+      return [
+        split + '한 쌍에서는 토끼가 용궁에 남았어요. 토끼가 육지로 간 쌍과 비교하면서, 용왕의 명과 자라가 할 수 있었던 일이 어떻게 달랐는지 이야기해 보세요.',
+        '원작에서는 자가사리가 토끼가 돌아오지 않을 거라고 해요. 용왕은 왜 토끼와 자라를 함께 보냈을까요? 두 사람의 말을 원작에서 찾아보세요.',
+      ];
+    }
     if (split) {
       return [
         split + '어느 장면의 어떤 말이나 선택에서 두 쌍의 길이 갈라졌나요? 그때 용궁의 의심과 자라의 처지는 각각 어떠했는지 나누어 보세요.',
@@ -47,6 +75,25 @@ function otherWorksDiscussionFor(view: Current, pairs: readonly PairEntry[]): Tu
   }
 
   if (view.episode === 'honggildong-v3') {
+    const stayedHome = (id?: string) => id === 'sheltered' || Boolean(id?.startsWith('home-'));
+    if (isRevisedEdition(view.edition) && view.edition !== 'ensemble-v10' && pairs.some(pair => stayedHome(pair.ending?.id))) {
+      const bothStayed = pairs.every(pair => stayedHome(pair.ending?.id));
+      return [
+        split + (bothStayed
+          ? '두 쌍에서 길동은 아버지의 보호를 받은 뒤 집에 남았어요. 아버지의 보호로 달라진 것과 그대로 남은 것을 짝과 이야기해 보세요.'
+          : '한 쌍에서는 길동이 집에 남았고, 다른 쌍에서는 집을 떠났어요. 아버지가 지켜 준 일이 두 쌍의 길동에게 각각 무엇을 바꾸었고 무엇을 바꾸지 못했는지 비교해 보세요.'),
+        '원작에서 길동은 아버지와 형을 그렇게 불러도 된다는 허락을 받고도 집을 떠나요. 원작의 길동이 돌문 안의 무리에게 말한, 집을 떠난 까닭을 찾아보세요.',
+      ];
+    }
+    if (view.edition === 'ensemble-v10' && pairs.some(pair => pair.ending?.id === 'sheltered')) {
+      const bothStayed = pairs.every(pair => pair.ending?.id === 'sheltered');
+      return [
+        split + (bothStayed
+          ? '두 쌍에서 길동은 아버지 가까이에서 하룻밤을 보냈어요. 아버지가 길동에게서 들은 일과 아침까지 남은 일을 짝과 이야기해 보세요.'
+          : '한 쌍에서는 길동이 하룻밤 더 집에 있었어요. 떠난 쌍과 이야기하며 그날 아버지가 각각 무엇을 들었고 무엇을 할 수 있었는지 비교해 보세요.'),
+        '원작에서 길동은 아버지와 형을 그렇게 불러도 된다는 허락을 받고도 집을 떠나요. 길동이 떠날 때까지 달라진 것과 그대로였던 것은 무엇인가요?',
+      ];
+    }
     if (split) {
       return [
         split + '집을 나선 뒤 두 쌍의 길동과 아버지는 각각 어떤 선택을 했나요? 가난한 사람에게 간 몫과 관아의 추적이 어떻게 달라졌는지 비교해 보세요.',
@@ -100,6 +147,14 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
     pairs.length === 2 && pairs.some(pair => pair.events.some(matches));
   const myEvents = pairs.find(({ pair }) => pair === view.world)?.events ?? [];
 
+  const departed = (pair: PairEntry) => pair.ending?.id === 'spring-return' || pair.ending?.id === 'spring-apart';
+  if (view.edition === 'ensemble-v12' && someDid(event => hasAction(event, 'farewell-0', 'leave')) && !pairs.every(departed)) {
+    return [
+      splitSummary(pairs, view.world) + '한 쌍에서는 제비가 남쪽으로 떠났어요. 다른 쌍에서는 제비가 이 도시에 남았어요. 제비가 언제 무엇을 골랐고, 그 뒤 왕자가 직접 알 수 있었던 일이 어떻게 달라졌는지 비교해 보세요.',
+      '원작에서 왕자는 이집트로 가라고 하고 제비는 곁에 있겠다고 해요. 두 인물이 서로를 걱정하는 말이나 행동을 찾아 각자의 체험과 견주어 보세요.',
+    ];
+  }
+
   if (allDid(event => hasAction(event, 'gold-answer', 'give'))) {
     const recall = reportRecall(myEvents, ['gold-observe', 'gold-return'],
       '우리 쌍에서 왕자는 금박을 나눠 준 결과만 들었어요.',
@@ -107,6 +162,12 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
     return [
       recall + '짝과 이야기해 보세요. 제비는 거리에서 무엇을 보거나 들었나요? 왕자는 제비에게 어디까지 들었나요?',
       '원작에서 아이들은 “이제 우리에게 빵이 있어!”라고 외쳐요. 미술 교수는 잿빛 동상을 보고 “이제 아름답지 않으니 더는 쓸모가 없군.”이라고 해요. 아이들과 미술 교수는 무엇을 보고 이렇게 다르게 말했을까요?',
+    ];
+  }
+  if (isRevisedEdition(view.edition) && someDid(event => hasAction(event, 'match-departure', 'leave'))) {
+    return [
+      splitSummary(pairs, view.world) + '제비가 떠날 때 왕자에게 남은 것과 제비가 지키려 한 것은 무엇인가요? 우리 쌍은 그 선택을 겪었는지, 앞에서 다른 길로 갔는지부터 이야기해 보세요.',
+      '원작에서 눈을 모두 잃은 왕자는 이집트로 가라 하고, 제비는 늘 곁에 있겠다고 해요. 두 말에서 각 인물은 누구의 어떤 사정을 생각했을까요?',
     ];
   }
   if (allDid(event => hasAction(event, 'last-answer', 'deliver'))) {

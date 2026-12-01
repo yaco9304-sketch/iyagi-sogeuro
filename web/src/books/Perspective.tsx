@@ -80,10 +80,6 @@ export function Perspective({
           </button>
         </nav>
       </footer>
-      <details>
-        <summary>원작 위치</summary>
-        <p>{r.location}</p>
-      </details>
     </>
   );
 }

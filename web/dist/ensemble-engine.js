@@ -18,6 +18,11 @@ function applySet(facts,set) {
  for(const [key,value] of Object.entries(set||{}))facts[key]=isObject(value)?(facts[key]??0)+value.add:value;
 }
 export const ensembleNode=world=>ensembleWork(world.episode, world.edition)?.nodes[world.node];
+// From ensemble-v11 a turn may name its own scene: an independent path can reach the last scene with a different event.
+export const ensembleSceneTitle=(work, world)=>{
+ const node=work.nodes[world.node] ?? work.nodes[world.events.at(-1)?.node], scene=work.scenes[node?.scene ?? world.events.at(-1)?.scene ?? 0];
+ return node?.title ?? scene.title;
+};
 export const ensembleChoices=world=>(ensembleNode(world)?.choices || []).filter(c=>matches(world.facts,c.when));
 export function ensemblePartnerChoice(world) {
  const choices=ensembleChoices(world);
@@ -35,14 +40,17 @@ export function ensemblePartnerChoice(world) {
 }
 export function ensembleStep(world, actor, action, speech, revision=world.revision, requestId=null, lens) {
  const work=ensembleWork(world.episode, world.edition), n=ensembleNode(world), c=ensembleChoices(world).find(c=>c.id===action);
- if(!isEnsemble({activityVersion:world.edition}) || !work || !n || n.actor!==actor || revision!==world.revision || !c) throw Error('상황이 바뀌었어요. 내 차례와 행동을 다시 확인해 주세요.');
+ if(!isEnsemble({activityVersion:world.edition}) || !work || !n || n.actor!==actor || !matches(world.facts,n.requires) || revision!==world.revision || !c) throw Error('상황이 바뀌었어요. 내 차례와 행동을 다시 확인해 주세요.');
  if(lens!==undefined && (!Object.hasOwn(choiceLenses,lens) || !supportsEnsembleEvidence(world.edition) || asksLensAtEnding(world.edition) || !lensScene(world.episode,n.scene))) throw Error('행동을 고른 까닭을 다시 골라 주세요.');
  if(speech!==undefined && (typeof speech!=='string' || [...speech].length>500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(speech))) throw Error('전할 말은 500자 안으로 적어 주세요.');
  const next=structuredClone(world);
  next.events.push({id:world.revision+1,node:world.node,scene:n.scene,actor,action,role:work.scenes[n.scene].roles[actor],label:c.label,...(speech?.trim()?{speech:speech.trim()}:{}),private:Boolean(n.private && !c.public),requestId,...(lens===undefined?{}:{lens})});
  applySet(next.facts,c.set);
  next.node=c.next; next.revision++;
- if(next.node!=='end' && !work.nodes[next.node]) throw Error('다음 사건을 찾을 수 없어요.');
+ if(next.node!=='end') {
+  const destination=work.nodes[next.node];
+  if(!destination || !matches(next.facts,destination.requires)) throw Error('다음 사건에 필요한 조건을 확인할 수 없어요.');
+ }
  return next;
 }
 export function ensembleObservedEvent(work, event) {
@@ -54,7 +62,7 @@ export function ensembleWorldView(world, participant) {
  if(seat<0) throw Error('이 사건의 인물이 아니에요.');
  const sceneIndex=n?.scene ?? world.events.at(-1)?.scene ?? 0, scene=work.scenes[sceneIndex];
  const text=n?.variants?.find(v=>matches(world.facts,v.when))?.text || n?.text;
- return {edition:world.edition,episode:world.episode,node:world.node,revision:world.revision,seat,scene:sceneIndex,title:scene.title,role:scene.roles[seat],partnerRole:scene.roles[1-seat],actor:n?.actor??null,
+ return {edition:world.edition,episode:world.episode,node:world.node,revision:world.revision,seat,scene:sceneIndex,title:ensembleSceneTitle(work,world),role:scene.roles[seat],partnerRole:scene.roles[1-seat],actor:n?.actor??null,
   myTurn:n?.actor===seat, text:!n?world.facts.outcome||'체험을 마쳤어요. 원작과 함께 읽어 보세요.':n.actor===seat?text:`${scene.roles[n.actor]}의 답을 기다려요. 방금 오간 말을 확인할 수 있어요.`,
   choices:n?.actor===seat?ensembleChoices(world).map(c=>({id:c.id,label:c.label,private:Boolean(n.private&&!c.public),...(work.meters?{costs:choiceCosts(work,c)}:{})})):[],
   events:world.events.filter(e=>!e.private || e.actor===seat).map(e=>structuredClone(e.actor===seat?e:ensembleObservedEvent(work,e))),

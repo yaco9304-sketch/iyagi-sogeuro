@@ -38,7 +38,14 @@ function Credits() {
             </p>
             <p>{work.source.provider}</p>
             <p data-reading-credit>{work.readingCredit}</p>
-            <p>{work.source.license}</p>
+            <p>{work.fullStoryCredit}</p>
+            <p><Link url={work.source.licenseUrl}>{work.source.license}</Link></p>
+            <details>
+              <summary>대목별 원작 위치</summary>
+              <ul>{work.passages.map(({ title, location }) => (
+                <li key={JSON.stringify({ title, location })}><strong>{title}</strong> · {location}</li>
+              ))}</ul>
+            </details>
           </section>
         ))}
         <p>

@@ -1,3 +1,5 @@
+import { PaperEdges } from "../components/PaperEdges.js";
+import { getEpisode } from "../../dist/episode-registry.js";
 import { InformationDialog } from "../components/InformationDialog.js";
 import {
   useCallback,
@@ -490,7 +492,7 @@ function ReflectionField({ state, store }: Props) {
     </>
   );
 }
-function Conversation({ state, store }: Props) {
+function Conversation({ state, store, before, after }: Props & { before?: ReactNode; after?: ReactNode }) {
   const s = state.screen;
   if (s.kind !== "conversation") return null;
   const frame = s.frames[state.index],
@@ -498,98 +500,103 @@ function Conversation({ state, store }: Props) {
     mine = s.mine && (state.index === 0 || frame?.kind === "speech");
   return (
     <div
-      className="conversation-stage"
+      className="conversation-stage paper-spread"
       data-step={choosing ? "act" : "read"}
       data-opening={s.opening}
     >
-      <div className="conversation-art">
+      <div className="conversation-art paper-leaf paper-illustration">
+        <p className="paper-work-title">{getEpisode(state.room.work)?.title}</p>
         <Illustration
           value={
             frame?.kind === "speech" && s.previousArt ? s.previousArt : s.art
           }
         />
       </div>
-      <header className="conversation-heading">
-        <div className="conversation-title">
-          <header className="palace-status">
-            <span>내가 바꾸는 장면 · 가상 체험</span>
-            <span>나 · {state.room.role}</span>
-          </header>
-          <Heading>{s.title}</Heading>
-        </div>
-        <nav className="conversation-footer" aria-label="대화 다시 보기">
-          {state.index ? (
+      <section className="paper-leaf paper-copy" aria-label="장면 본문" tabIndex={0}>
+        <header className="conversation-heading">
+          <div className="conversation-title">
+            <header className="palace-status">
+              <span>내가 바꾸는 장면 · 가상 체험</span>
+              <span>나 · {state.room.role}</span>
+            </header>
+            <Heading>{s.title}</Heading>
+          </div>
+          <nav className="conversation-footer" aria-label="대화 다시 보기">
+            {state.index ? (
+              <button
+                type="button"
+                className="story-button"
+                data-conversation="previous"
+                onClick={() => store.frame(-1)}
+              >
+                ← 앞의 말
+              </button>
+            ) : null}
             <button
               type="button"
               className="story-button"
-              data-conversation="previous"
-              onClick={() => store.frame(-1)}
+              data-conversation="tools"
+              onClick={() => store.open("history")}
+              aria-haspopup="dialog"
             >
-              ← 앞의 말
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className="story-button"
-            data-conversation="tools"
-            onClick={() => store.open("history")}
-            aria-haspopup="dialog"
-          >
-            장면·지난 대화
-          </button>
-        </nav>
-      </header>
-      <div className="conversation-lower">
-        <div
-          className="conversation-reading"
-          id="conversation-current"
-          tabIndex={-1}
-        >
-          {mine && s.mine ? (
-            <section className="conversation-mine" tabIndex={-1}>
-              <span className="conversation-self-name">
-                {s.unknownSpeech
-                  ? "이야기에 전한 뜻"
-                  : s.mine.action
-                    ? "내 행동"
-                    : `나 · ${state.room.role}`}
-              </span>
-              <p className="palace-spoken">{s.mine.text}</p>
-              {s.unknownSpeech ? (
-                <p data-speech-source="unknown" className="small-note">
-                  이 기기에서는 그때 쓴 말을 확인할 수 없어요.
-                </p>
-              ) : null}
-            </section>
-          ) : null}
-          {frame ? (
-            <section
-              className={
-                frame.kind === "speech"
-                  ? "conversation-other"
-                  : "conversation-narration"
-              }
-            >
-              <FrameContent frame={frame} />
-            </section>
-          ) : null}
-        </div>
-        {choosing && !s.editing ? (
-          <Actions state={state} store={store} />
-        ) : null}
-        {!choosing ? (
-          <nav className="conversation-navigation">
-            <button
-              type="button"
-              className="story-button"
-              data-conversation="next"
-              onClick={() => store.frame(1)}
-            >
-              계속 읽기 →
+              장면·지난 대화
             </button>
           </nav>
-        ) : null}
-      </div>
+        </header>
+        {before}
+        <div className="conversation-lower">
+          <div
+            className="conversation-reading"
+            id="conversation-current"
+            tabIndex={-1}
+          >
+            {mine && s.mine ? (
+              <section className="conversation-mine" tabIndex={-1}>
+                <span className="conversation-self-name">
+                  {s.unknownSpeech
+                    ? "이야기에 전한 뜻"
+                    : s.mine.action
+                      ? "내 행동"
+                      : `나 · ${state.room.role}`}
+                </span>
+                <p className="palace-spoken">{s.mine.text}</p>
+                {s.unknownSpeech ? (
+                  <p data-speech-source="unknown" className="small-note">
+                    이 기기에서는 그때 쓴 말을 확인할 수 없어요.
+                  </p>
+                ) : null}
+              </section>
+            ) : null}
+            {frame ? (
+              <section
+                className={
+                  frame.kind === "speech"
+                    ? "conversation-other"
+                    : "conversation-narration"
+                }
+              >
+                <FrameContent frame={frame} />
+              </section>
+            ) : null}
+          </div>
+          {choosing && !s.editing ? (
+            <Actions state={state} store={store} />
+          ) : null}
+          {!choosing ? (
+            <nav className="conversation-navigation">
+              <button
+                type="button"
+                className="story-button"
+                data-conversation="next"
+                onClick={() => store.frame(1)}
+              >
+                계속 읽기 →
+              </button>
+            </nav>
+          ) : null}
+        </div>
+        {after}
+      </section>
     </div>
   );
 }
@@ -775,9 +782,9 @@ function Reflection({ state, store }: Props) {
               }}
             >
               {p === "source"
-                ? "작품에서"
+                ? "원작 이야기"
                 : p === "experience"
-                  ? "내 체험에서"
+                  ? "내 가상 체험"
                   : "친구의 체험"}
             </button>
           ))}
@@ -795,7 +802,7 @@ function Reflection({ state, store }: Props) {
           >
             <section>
               <Topics state={state} store={store} />
-              <h2>작품에서 · {s.source.label}</h2>
+              <h2>원작 이야기 · {s.source.label}</h2>
               {!s.source.time ? (
                 <p className="palace-kicker">
                   {s.source.page + 1} / {s.source.pageCount}쪽
@@ -812,6 +819,7 @@ function Reflection({ state, store }: Props) {
             tabIndex={0}
           >
             <section className="palace-comparison">
+              <p className="palace-kicker">내 가상 체험</p>
               <h2>{s.momentLabel}</h2>
               <Receipt turn={s.moment} />
               {s.momentContext ? <p>{s.momentContext}</p> : null}
@@ -1579,12 +1587,11 @@ export function Dialogue({
       },
       [notice],
     );
+  const sheet = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
-    container.classList.toggle(
-      "conversation-experience",
-      s.kind === "conversation",
-    );
-  }, [container, s.kind]);
+    if (sheet.current) sheet.current.scrollTop = 0;
+  }, [s.kind, state.room.stage]);
+
   useLayoutEffect(() => {
     if (state.focus.revision && !dialog.open)
       container
@@ -1624,6 +1631,54 @@ export function Dialogue({
     dialog.addEventListener("close", close);
     return () => dialog.removeEventListener("close", close);
   }, [container, dialog, store]);
+  const before = <>
+    <Feedback state={state} store={store} />
+    {state.room.stage === "final" ? (
+      <p className="palace-kicker">
+        다시 고르기 · 처음과 같아도 좋아요. 처음 고른 행동:{" "}
+        {state.first}
+      </p>
+    ) : null}
+  </>;
+  const after = <div className="classroom-paper-tools">
+    {state.roleLearning &&
+    ["first", "final"].includes(state.room.stage) ? (
+      <button
+        type="button"
+        className="story-button"
+        data-role-preparation
+        data-conversation-extra
+        onClick={() => store.open("context")}
+        aria-haspopup="dialog"
+      >
+        지금 내 처지
+      </button>
+    ) : null}
+    {["first", "discuss", "final"].includes(state.room.stage) ? (
+      <button
+        type="button"
+        className="story-button quiet"
+        data-solo-memory
+        data-conversation-extra
+        onClick={() => store.open("memory")}
+        aria-haspopup="dialog"
+      >
+        혼자 한 체험 떠올리기
+      </button>
+    ) : null}
+    {state.room.stage === "branch" ? (
+      <button
+        type="button"
+        className="story-button"
+        data-discussion-launch
+        data-conversation-extra
+        onClick={() => store.open("judgment")}
+      >
+        토의 전후 내 판단 보기
+      </button>
+    ) : null}
+    <WritingTools state={state} store={store} />
+  </div>;
   return (
     <>
       <nav className="chapter-nav" aria-label="이야기 이동">
@@ -1632,10 +1687,10 @@ export function Dialogue({
         <span className="book-utilities" ref={attachUtility} />
       </nav>
       <div className="book-status-slot" ref={attachNotice} />
-      <div className="book-spread book-plain">
+      <div className="book-spread book-plain classroom-paper-spread">
         <div className="book-copy">
           <article
-            className="palace-sheet character-work dialogue-class"
+            className={`palace-sheet character-work dialogue-class paper-book paper-book--scene${s.kind === "conversation" ? "" : " paper-book--text"}`}
             data-react-class-dialogue
             data-dialogue-stage={state.room.stage}
             data-character-revision={
@@ -1650,52 +1705,19 @@ export function Dialogue({
             }
             data-conversation-mounted="true"
           >
-            <Feedback state={state} store={store} />
-            {state.room.stage === "final" ? (
-              <p className="palace-kicker">
-                다시 고르기 · 처음과 같아도 좋아요. 처음 고른 행동:{" "}
-                {state.first}
-              </p>
-            ) : null}
-            <DialogueContent state={state} store={store} />
-            {state.roleLearning &&
-            ["first", "final"].includes(state.room.stage) ? (
-              <button
-                type="button"
-                className="story-button"
-                data-role-preparation
-                data-conversation-extra
-                onClick={() => store.open("context")}
-                aria-haspopup="dialog"
-              >
-                지금 내 처지
-              </button>
-            ) : null}
-            {["first", "discuss", "final"].includes(state.room.stage) ? (
-              <button
-                type="button"
-                className="story-button quiet"
-                data-solo-memory
-                data-conversation-extra
-                onClick={() => store.open("memory")}
-                aria-haspopup="dialog"
-              >
-                혼자 한 체험 떠올리기
-              </button>
-            ) : null}
-            {state.room.stage === "branch" ? (
-              <button
-                type="button"
-                className="story-button"
-                data-discussion-launch
-                data-conversation-extra
-                onClick={() => store.open("judgment")}
-              >
-                토의 전후 내 판단 보기
-              </button>
-            ) : null}
+            <PaperEdges />
+            {s.kind === "conversation" ? (
+              <Conversation state={state} store={store} before={before} after={after} />
+            ) : (
+              <div className="paper-spread">
+                <section ref={sheet} className="paper-leaf paper-copy" aria-label="수업 본문" tabIndex={0}>
+                  {before}
+                  <DialogueContent state={state} store={store} />
+                  {after}
+                </section>
+              </div>
+            )}
           </article>
-          <WritingTools state={state} store={store} />
         </div>
       </div>
       {kind

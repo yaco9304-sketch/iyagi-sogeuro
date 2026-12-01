@@ -44,16 +44,27 @@ test('teacher responses change the picture without exposing undisclosed fire or 
   assert.equal(w.facts.fireKnown,undefined);assert.equal(w.facts.motherKnown,undefined);
  }
 });
-test('reachable nodes use existing art, the reading bridge, or declared portrait fallbacks',()=>{
+test('reachable nodes use existing art, with private observations shown only to the swallow',()=>{
  const used=new Set();
+ const privateScenes = new Map([
+  ['writer-look', 'prince-writer-look'],
+  ['match-look', 'prince-match-look'],
+  ['gold-observe', 'prince-gold-observe'],
+ ]);
+ const witnessed = new Set();
  for(const id of Object.keys(ensembleWorks)){
   const seen=new Set(),stateKey=ensembleStateKey(ensembleWorks[id]);function walk(w){
    const key=stateKey(w);
    for(const member of w.members){const v=ensembleWorldView(w,member),art=ensembleArt(v);
     if(id==='honggildong-v3'&&v.scene===3){assert.equal(art,null);continue;}
-    if(supportsEnsembleEvidence(v.edition)&&id==='happy-prince-v1'&&v.seat===1&&['writer-look','match-look','gold-observe'].includes(v.node)){assert.equal(art,null);continue;}
+    if(supportsEnsembleEvidence(v.edition)&&id==='happy-prince-v1'&&privateScenes.has(v.node)){
+     const observation = ensembleArtCatalog[privateScenes.get(v.node)];
+     if(v.seat===1){assert.equal(art,observation);witnessed.add(v.node);}
+     else assert.notEqual(art,observation);
+    }
     assert(art,`${id}/${w.node}: missing artwork`);assert(art.alt.trim());assert(art.width>0&&art.height>0);
     assert(existsSync(new URL('../dist/'+art.src,import.meta.url)),art.src);if(art.small)assert(existsSync(new URL('../dist/'+art.small,import.meta.url)));
+    if(art.motion)assert(existsSync(new URL('../dist/'+art.motion,import.meta.url)),art.motion);
     used.add(art.src);
    }
    if(seen.has(key))return;seen.add(key);
@@ -61,4 +72,5 @@ test('reachable nodes use existing art, the reading bridge, or declared portrait
   }walk(createEnsembleWorld(id,['a','b']));
  }
  assert(used.size>=30,'Expected scene variety across five works');
+ assert.deepEqual(witnessed, new Set(privateScenes.keys()));
 });
