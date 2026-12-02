@@ -21,6 +21,12 @@ export function ensembleArt(view) {
    if(has('relay','check'))return pick('t02b');
    return pick(view.seat===0?'court':'rabbit');
   case 'honggildong-v3':
+   if(view.edition==='ensemble-v12' && view.node==='end') {
+    if(view.ending?.id==='home-study')return {src:'assets/full-story/gildong-annex.webp',width:1200,height:800,alt:'별채 밖의 아버지와 창 안에서 글을 읽는 길동.'};
+    if(view.ending?.id==='home-mother')return pick(view.seat===0?'mother':'gildong-mother');
+    if(view.seat===1)return pick('father');
+    if(view.scene===3)return {src:'assets/full-story/gildong-stone-gate.webp',width:1200,height:800,alt:'길동이 산속 돌문 앞에 서 있다.'};
+   }
    if(view.scene===3)return null; // Original-reading bridge; no invented outside outcome.
    if(view.scene===1)return pick(view.seat===0?'mother':'gildong-mother');
    if(view.scene===0){

@@ -601,3 +601,157 @@ body.in-story .experience > .classroom-paper-spread > .book-copy { display: bloc
 html[data-contrast="contrast"] .classroom-paper-spread .palace-compare-grid[data-comparison-wide="true"] > [data-comparison-panel="source"] {
   background: white;
 }
+
+/* A running credit roll and its paged record share the same ending spread. */
+body:not(.teacher-dashboard) #ensemble:has(.ending-book) {
+  padding-block-end: .8rem;
+}
+#ensemble .ending-book {
+  --paper-columns: minmax(0, 51fr) minmax(0, 49fr);
+  --paper-seam: 51%;
+}
+#ensemble .ending-book.paper-book--text {
+  --paper-columns: minmax(0, 1fr);
+}
+body:not(.teacher-dashboard) #ensemble .paper-spread .ending-book-copy {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: .8rem;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+body:not(.teacher-dashboard) #ensemble .ending-art[data-image-fit="contain"] img[data-scene-image]:not([hidden]) {
+  object-fit: contain;
+}
+#ensemble .ending-book :is(h1, h2) {
+  margin: 0 0 .6rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#ensemble .ending-book h1 {
+  font: 650 calc(clamp(1.55rem, 1.2rem + 1.4vw, 2.7rem) * var(--read-scale, 1))/1.23 Reading, serif;
+}
+#ensemble .ending-book h2 {
+  font: 650 calc(clamp(1.14rem, .93rem + .65vw, 1.6rem) * var(--read-scale, 1))/1.28 Reading, serif;
+}
+#ensemble .ending-roll {
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior-block: contain;
+  container-type: size;
+  scrollbar-width: thin;
+}
+#ensemble .ending-roll[data-playing] {
+  scrollbar-color: transparent transparent;
+  mask-image: linear-gradient(transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+}
+#ensemble .ending-roll-content {
+  display: grid;
+  gap: clamp(1.4rem, 4svh, 3rem);
+  padding-block-end: clamp(2rem, 12svh, 6rem);
+}
+#ensemble .ending-roll-intro {
+  display: grid;
+  align-content: center;
+  min-block-size: min(57cqb, 18rem);
+  text-align: center;
+}
+#ensemble .ending-roll-intro p {
+  margin: 0 0 .5rem;
+  color: var(--story-accent);
+  font-size: .87rem;
+  font-weight: 690;
+}
+#ensemble .ending-book-pages {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-block-size: 0;
+  padding-block-start: clamp(.4rem, 4svh, 2.7rem);
+}
+#ensemble .ending-overview-content {
+  position: relative;
+  min-block-size: 0;
+  overflow-wrap: anywhere;
+}
+#ensemble .ending-roll-prose {
+  margin: 0;
+  font: 490 calc(clamp(.96rem, .85rem + .36vw, 1.18rem) * var(--read-scale, 1))/1.58 Reading, serif;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#ensemble .ending-roll blockquote {
+  padding: .55rem .75rem;
+  border-inline-start: 2px solid var(--story-line);
+}
+#ensemble .ending-fit-probe {
+  position: absolute;
+  visibility: hidden;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+#ensemble .ending-source-label {
+  font-size: .83rem;
+  margin: 0 0 .4rem;
+}
+#ensemble :is(.ending-key-actions, .ending-history) {
+  padding-inline-start: 1.35rem;
+  margin: 0 0 .58rem;
+  font-size: calc(.95rem * var(--read-scale, 1));
+  line-height: 1.42;
+}
+#ensemble .ending-history li {
+  padding: .33rem 0;
+}
+#ensemble .ending-history li + li {
+  border-block-start: 1px solid color-mix(in srgb, var(--story-line) 44%, transparent);
+}
+#ensemble .ending-history li span {
+  display: block;
+  font-size: .84em;
+  opacity: .85;
+}
+#ensemble .ending-book-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem .48rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--story-line) 55%, transparent);
+  padding-block-start: .48rem;
+}
+#ensemble .ending-book-nav button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: .43rem .62rem;
+}
+#ensemble .ending-book-nav .ending-reading-shortcut {
+  padding-inline: .15rem;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+#ensemble .ending-book-nav span {
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 47.99rem) {
+  #ensemble .ending-book { --paper-columns: minmax(0, 1fr); }
+  body:not(.teacher-dashboard) #ensemble .ending-book:not(.paper-book--text) .paper-spread {
+    grid-template-rows: clamp(4.4rem, 17svh, 10rem) minmax(0, 1fr);
+  }
+  body:not(.teacher-dashboard) #ensemble .paper-spread .ending-book-copy {
+    padding: .7rem .85rem .8rem;
+    gap: .48rem;
+  }
+  #ensemble .ending-book-pages {
+    padding-block-start: .3rem;
+  }
+}
+@media (height <= 620px) and (max-width: 47.99rem) {
+  body:not(.teacher-dashboard) #ensemble .ending-book:not(.paper-book--text) .paper-spread {
+    grid-template-rows: 3.5rem minmax(0, 1fr);
+  }
+}

@@ -253,6 +253,13 @@ try {
         ({ current } = await snapshot(first));
       }
       endings.push(current.ending?.id);
+      const newEnding = first.locator('.ending-book');
+      await first.locator('.ending-book, .ending-card[data-ending]').first().waitFor();
+      if (await newEnding.count()) {
+        await first.locator('#open-reading').click();
+        await first.locator('#reading[open]').waitFor();
+        await first.keyboard.press('Escape');
+      }
       const common = first.locator('[data-common-original]');
       await common.locator('summary').click();
       assert(await common.locator('blockquote p').count() >= 2);
@@ -420,9 +427,8 @@ try {
         await sendAction(page);
       }
     }
-    const ending = page.locator('.ending-card[data-ending]');
+    const ending = page.locator('.ending-book [data-ending], .ending-card[data-ending]').first();
     assert(await ending.isVisible());
-    assert.equal(await ending.locator('p').count(), 2);
     await openOriginal(page);
     if (id === prince) assert.doesNotMatch(await page.locator('.ending-overview').textContent(), /이 쌍/);
     await writeReflection(page, seat, true, id === prince);

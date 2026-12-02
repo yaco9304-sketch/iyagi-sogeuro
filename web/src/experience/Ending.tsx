@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { canReflectIndividually, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { canReflectIndividually, ensembleVersion, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 import { Button, Heading, SceneImage, SourceBlocks } from './Elements.js';
@@ -10,6 +10,7 @@ import { PairMeters, StateBoard } from '../components/StateBoard.js';
 import { PrinceDiscussion, princeDiscussionFor } from './PrinceDiscussion.js';
 import { commonOriginal } from './prince-discussion.js';
 import { PaperEdges } from '../components/PaperEdges.js';
+import { EndingBook } from './EndingBook.js';
 
 const lensOptions = Object.entries(choiceLensButtons).filter((entry): entry is [LensKind, string] => lensKind(entry[0]) !== '');
 const sceneMeaningTitles = new Set([
@@ -38,6 +39,8 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const commonPassage = !solo ? commonOriginal(view.episode, view.edition) : null;
   const princeDiscussion = princeDiscussionFor(view, solo);
   const reflection = view.reflection;
+  const currentEnding = view.edition === ensembleVersion && view.ending !== null;
+  const [study, setStudy] = useState(view.read || reflection !== null || closed);
   const [changingMark, setChangingMark] = useState(false);
   const sourcePicker = useRef<HTMLSelectElement>(null);
   const lastReflectionFocus = useRef(0);
@@ -129,11 +132,15 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     <h2 id="ending-card-title">{view.ending.title}</h2>
     {view.ending.text.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
   </section> : null;
+  if (currentEnding && !study) return <EndingBook screen={screen} store={store} onRead={() => {
+    setStudy(true);
+    store.open('reading');
+  }} />;
   return <>
     <div className={`paper-book paper-book--scene${!art ? ' paper-book--text' : ''}`}>
       <PaperEdges />
       <div className="paper-spread paper-ending ending-overview">
-        {art && <div className="paper-leaf paper-illustration ending-art">
+        {art && <div className="paper-leaf paper-illustration ending-art" data-image-fit={art.src.endsWith('/gildong-annex.webp') ? 'contain' : undefined}>
           <p className="paper-work-title">{work.title}</p>
           <SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} />
         </div>}
@@ -143,6 +150,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
           {!princeEnding && endingCard}
           <div className="footer-actions">
             {readingActions}
+            {currentEnding && <button type="button" className="text-button" onClick={() => setStudy(false)}>결말과 내 선택 다시 보기</button>}
             {solo && view.events.some(event => event.actor === view.seat) &&
               <button type="button" className="text-button" onClick={store.previousChoice}>← 이전 선택으로</button>}
           </div>
