@@ -132,6 +132,32 @@ try {
         }
         await context.close();
       }
+      for (const [label, width, height, still] of [
+        ['landscape-autoplay-blocked', 1460, 788, landscape],
+        ['portrait-autoplay-blocked', 390, 844, portrait],
+      ]) {
+        const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'no-preference' });
+        await context.addInitScript(() => {
+          const play = HTMLMediaElement.prototype.play;
+          HTMLMediaElement.prototype.play = function () {
+            if (this.matches('.story-video') && !navigator.userActivation.isActive) {
+              return Promise.reject(new DOMException('Autoplay blocked', 'NotAllowedError'));
+            }
+            return play.call(this);
+          };
+        });
+        const page = await context.newPage();
+        await page.goto(origin);
+        await renderedStill(page, still);
+        const resume = page.getByRole('button', { name: '배경 재생', exact: true });
+        await resume.waitFor();
+        assert.equal(await page.locator('.story-illustration').evaluate(image => getComputedStyle(image).opacity), '1');
+        assert.equal(await page.locator('.story-video').evaluate(video => getComputedStyle(video).opacity), '0');
+        await resume.click();
+        await playing(page, still === portrait);
+        reports.push({ engine, label, opaquePoster: true, manualPlayback: true });
+        await context.close();
+      }
       for (const [label, width, height, still, clip] of [
         ['portrait-video-failure', 390, 844, portrait, /\/landing-bg-portrait\.mp4$/],
         ['landscape-video-failure', 1366, 768, landscape, landscapeVideo],
