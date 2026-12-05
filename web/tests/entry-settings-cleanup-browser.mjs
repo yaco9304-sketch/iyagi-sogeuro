@@ -13,7 +13,7 @@ try{
   const launch=p.getByRole('button',{name:'설정',exact:true});await launch.click();const dialog=p.locator('#settings-dialog');assert.equal(await dialog.locator('[data-tool-panel]').count(),0);
   for(const scale of [100,125]){
    await p.locator('[data-setting-page=reading]').click();await p.locator('#text-size').fill(String(scale));assert.equal(await p.locator('#text-size-output').innerText(),scale+'%');await p.locator('#line-spacing').selectOption('wide');
-   for(const tab of ['reading','screen','sound']){
+   for(const tab of ['reading','sound']){
     await p.locator(`[data-setting-page=${tab}]`).click();assert(await p.locator(`[data-settings-section=${tab}]`).isVisible());
     const bounds=await dialog.evaluate(e=>{const r=e.getBoundingClientRect(),f=e.querySelector('.dialog-footer').getBoundingClientRect(),b=e.querySelector('.dialog-body');return{left:r.left,right:r.right,bottom:r.bottom,footer:f.bottom,overflow:b.scrollWidth-b.clientWidth};});assert(bounds.left>=0&&bounds.right<=width&&bounds.bottom<=height&&bounds.footer<=height&&bounds.overflow<=1);
    }
@@ -22,7 +22,7 @@ try{
   await p.goto(`http://127.0.0.1:${server.address().port}/#class`);await p.locator('#class-code-input').waitFor();assert.equal(await p.getByText('선생님 수업 관리',{exact:true}).filter({visible:true}).count(),0);assert.equal(await p.locator('.chapter-nav a[href="#records"]').count(),0);
   const teacher=p.getByRole('button',{name:'메뉴 모음',exact:true});await teacher.click();const panel=p.locator('#teacher-dialog');assert(await panel.isVisible());assert.equal(await panel.locator('form').count(),1);await openTeacherTask(p,'create');assert.equal(await panel.locator('select[name=episode] option').count(),5);assert.equal(await panel.locator('a[href*="guide"]').count(),0);assert.equal(await panel.locator('[data-tool-panel]').count(),0);await p.screenshot({path:`${out}/teacher-${width}.png`});await p.keyboard.press('Escape');assert(await teacher.evaluate(e=>e===document.activeElement));
   await p.getByRole('button',{name:'활동 기록·도움',exact:true}).click();assert.equal(await p.locator('#tools-dialog [data-open-teacher]').count(),0);await p.locator('#tools-activity summary').first().click();await p.locator('[data-tool-link][href="#records"]').click();await p.locator('[data-action=pick-book],#chapter-title').first().waitFor();assert.equal(new URL(p.url()).hash,'#records');
-  cases.push({width,height,scales:[100,125],settingsTabs:3,teacherSpace:true,recordsReachable:true});await p.close();
+  cases.push({width,height,scales:[100,125],settingsTabs:2,teacherSpace:true,recordsReachable:true});await p.close();
  }
  assert.deepEqual(errors,[]);
 }finally{await writeFile(`${out}/results.json`,JSON.stringify({cases,errors,scope:'Chrome viewport emulation'},null,2));await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

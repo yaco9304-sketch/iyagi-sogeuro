@@ -77,7 +77,7 @@ try {
     await p.getByRole('button', { name: '설정', exact: true }).click();
     await p.locator('#text-size').focus(); await p.keyboard.press('End');
     await p.locator('#line-spacing').selectOption('wide'); await p.locator('#reading-background').selectOption('contrast');
-    await p.locator('[data-setting-page="screen"]').click(); await p.locator('#motion-preference').selectOption('reduce');
+    await p.emulateMedia({ reducedMotion: 'reduce' });
     await p.getByRole('button', { name: '이대로 읽기', exact: true }).click();
     assert(await p.locator('[value="s-private"]').isChecked());
     const layout = await geometry(p, '[data-character="commit"]'); assert(layout.horizontal <= 1); assert(layout.buttonVisible);

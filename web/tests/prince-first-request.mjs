@@ -88,7 +88,7 @@ try{
  await page.getByRole('button',{name:'설정',exact:true}).click();
  await page.locator('#prince-reading-settings [name=scale]').focus();await page.keyboard.press('End');
  await page.locator('#prince-reading-settings [name=contrast]').selectOption('contrast');
- await page.locator('#prince-reading-settings [name=motion]').selectOption('reduce');await page.keyboard.press('Escape');
+ await page.emulateMedia({ reducedMotion: 'reduce' });await page.keyboard.press('Escape');
  await click('next-beat');await page.locator('.scene[data-view=window]').waitFor();
  assert.equal(await page.locator('.scene img').evaluate(el=>getComputedStyle(el).animationName),'none');
  assert.equal(await page.locator('.ruby-trace').evaluate(el=>getComputedStyle(el).color),'rgb(0, 0, 0)');

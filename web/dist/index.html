@@ -37,7 +37,7 @@
   </svg>
 
       <div class="hero-art" aria-hidden="true">
-        <div class="art-drift"><div class="art-breathe"><picture class="scene-picture"><source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/scene-portrait.webp" width="941" height="1672"><source media="(max-aspect-ratio: 3/4)" srcset="assets/scene-portrait.png" width="941" height="1672"><source media="(aspect-ratio > 3/4)" type="image/webp" srcset="assets/landing-bg-poster.webp" width="1694" height="1080"><img class="story-illustration" src="assets/landing-bg-poster.jpg" alt="" width="1694" height="1080" fetchpriority="high"></picture><video class="story-video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="assets/landing-bg.webm" type="video/webm"><source src="assets/landing-bg.mp4" type="video/mp4"></video><span class="story-mist mist-one"></span><span class="story-mist mist-two"></span></div></div>
+        <div class="art-drift"><div class="art-breathe"><picture class="scene-picture"><source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/scene-portrait.webp" width="941" height="1672"><source media="(max-aspect-ratio: 3/4)" srcset="assets/scene-portrait.png" width="941" height="1672"><source media="(aspect-ratio > 3/4)" type="image/webp" srcset="assets/landing-bg-poster.webp" width="1694" height="1080"><img class="story-illustration" src="assets/landing-bg-poster.jpg" alt="" width="1694" height="1080" fetchpriority="high"></picture><video class="story-video" width="1694" height="1080" data-portrait-src="assets/landing-bg-portrait.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"><source src="assets/landing-bg.webm" type="video/webm"><source src="assets/landing-bg.mp4" type="video/mp4"></video><span class="story-mist mist-one"></span><span class="story-mist mist-two"></span></div></div>
         <div class="ambient-effects">
         <svg class="story-bird bird-one" viewBox="0 0 40 16"><path class="wing-left" d="M20 12Q12 3 3 7"/><path class="wing-right" d="M20 12Q28 3 37 7"/></svg>
         <svg class="story-bird bird-two" viewBox="0 0 40 16"><path class="wing-left" d="M20 12Q12 3 3 7"/><path class="wing-right" d="M20 12Q28 3 37 7"/></svg>
@@ -68,7 +68,8 @@
         <span class="mode-description">수업 코드로 친구들과 함께 읽기</span>
       </a>
     </nav>
-    <footer class="landing-sources" aria-label="이용 안내">
+    <footer class="landing-sources" aria-label="화면 조작과 이용 안내">
+      <button type="button" id="landing-background-toggle" hidden>배경 멈추기</button>
       <button type="button" data-dialog="privacy-dialog" aria-controls="privacy-dialog" aria-haspopup="dialog">개인정보처리방침</button>
       <button type="button" data-dialog="terms-dialog" aria-controls="terms-dialog" aria-haspopup="dialog">이용약관</button>
     </footer>

@@ -1,5 +1,6 @@
+import { dialogueLine } from '../dist/ensemble-content-v13.js';
 import { ensembleReadings } from '../dist/ensemble-readings.js';
-import { ensembleEvidence } from '../dist/ensemble-learning.js';
+import { ensembleEvidence, ensembleSourcePages } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
 import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, canReflectIndividually, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens } from '../dist/ensemble-engine.js';
@@ -10,7 +11,13 @@ const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',sta
 const digests=new Map();
 export const ensembleDigest=(episode, edition=ensembleVersion)=>{
  const key=`${edition}\u0000${episode}`;
- if(!digests.has(key))digests.set(key,ensembleWork(episode,edition)?createHash('sha256').update(JSON.stringify({version:edition,work:ensembleWork(episode,edition),readings:ensembleReadings(episode,edition)})).digest('hex'):null);
+ if (!digests.has(key)) {
+  const work = ensembleWork(episode, edition);
+  if (!work) return null;
+  const manuscript = {version:edition, work, readings:ensembleReadings(episode,edition)};
+  if (edition === 'ensemble-v15') manuscript.evidence = work.scenes.map((_, scene) => ensembleSourcePages(episode, edition, scene));
+  digests.set(key, createHash('sha256').update(JSON.stringify(manuscript)).digest('hex'));
+ }
  return digests.get(key);
 };
 export function startEnsemble(room){
@@ -63,6 +70,8 @@ export function ensembleCommand(room,player,input){
  }else{
   need(input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined&&input.lensEvent===undefined,'요청 형식을 확인해 주세요.',400);
   need(input.lens===undefined||room.reflectionForm===reflectionForm,'요청 형식을 확인해 주세요.',400);
+  if (dialogueLine(world.episode,world.edition,world.node,input.action))
+   need(typeof input.speech==='string' && Boolean(input.speech.trim()),'친구에게 전할 말을 적어 주세요.',400);
   try{room.worlds[index]=ensembleStep(world,world.members.indexOf(player.id),input.action,input.speech,input.ensembleRevision,input.requestId,input.lens);}catch(e){throw new RoomError(409,e.message);}
  }
  if(room.worlds.every(w=>w.node==='end'))room.stage='compare';

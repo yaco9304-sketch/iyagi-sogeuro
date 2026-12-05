@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { ensembleVersion, ensembleWork, ensembleWorks } from '../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleChoices, ensembleNode, ensemblePartnerChoice, ensembleStep, ensembleWorldView } from '../dist/ensemble-engine.js';
+import { ensembleEndingPassage } from '../dist/ensemble-learning.js';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 
@@ -44,6 +45,12 @@ try {
       await page.getByRole('button', { name: '이어하기', exact: true }).click();
       const stage = page.locator('#stage-title');
       assert.equal(await stage.textContent(), view.ending.title);
+      const source = ensembleEndingPassage(episode, ensembleVersion, view.ending.id);
+      assert(source, episode);
+      assert.equal(await page.locator('.ending-roll section > p.ending-roll-prose').textContent(), view.ending.text);
+      assert.equal(await page.locator('.ending-roll blockquote').textContent(), source.text);
+      const track = page.locator('.ending-roll');
+      assert.equal(await track.getAttribute('data-playing'), null);
       const log = view.events.filter(event => event.actor === seat && ensembleWork(episode, ensembleVersion).nodes[event.node].kind !== 'bridge' && ensembleWork(episode, ensembleVersion).nodes[event.node].choices.length > 1);
       assert.deepEqual(await page.locator('.ending-roll .ending-history li').allTextContents(), log.map(event => {
         const scene = ensembleWork(episode, ensembleVersion).scenes[event.scene].title;
@@ -62,15 +69,20 @@ try {
         if (viewportResults.length) {
           const earlier = page.getByRole('button', { name: '앞쪽', exact: true });
           while (await earlier.isEnabled()) await earlier.click();
-        } else await page.getByRole('button', { name: '다음 · 전체 보기', exact: true }).click();
+        } else await page.getByRole('button', { name: '전체 기록 보기', exact: true }).click();
         await page.locator('.ending-book-pages').waitFor();
         let count = 0;
         const decisions = [];
+        const prose = { '그 뒤에 일어난 일': [], '원작과 비교하기': [] };
         const overflow = [];
         while (true) {
           count++;
           assert(count < 30, 'review skips the original');
           decisions.push(...await page.locator('.ending-book-pages .ending-history li').allTextContents());
+          const title = await stage.textContent();
+          if (Object.hasOwn(prose, title)) {
+            prose[title].push(await page.locator('.ending-overview-content > p:not(.ending-fit-probe)').textContent());
+          }
           const dimensions = await page.evaluate(() => {
             const body = document.documentElement;
             const pane = document.querySelector('.ending-overview-content');
@@ -83,6 +95,8 @@ try {
         }
         assert.equal(decisions.length, log.length, episode);
         assert(decisions.every((decision, index) => decision.endsWith(log[index].label)));
+        assert.equal(prose['그 뒤에 일어난 일'].join('').replace(/\s/g, ''), view.ending.text.replace(/\s/g, ''));
+        assert.equal(prose['원작과 비교하기'].join('').replace(/\s/g, ''), source.text.replace(/\s/g, ''));
         assert.equal(await stage.textContent(), '원작과 비교하기');
         viewportResults.push({ width, height, count, overflow });
       }
@@ -95,6 +109,26 @@ try {
       report.push({ episode, seat, ending: view.ending.id, choices: log.length, viewportResults });
       await context.close();
     }
+  }
+  const episode = 'palace-draft-v4';
+  const { world } = completeSolo(episode, 0, null);
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+    const page = await context.newPage();
+    await page.goto(base);
+    await page.evaluate(({ episode, world }) => localStorage.setItem(`iyagi-ensemble-solo-v1:${episode}:seat0`, JSON.stringify({ id: 'ending-motion-test', world })), { episode, world });
+    await page.goto(`${base}/ensemble.html?solo=${episode}&seat=0`);
+    await page.getByRole('button', { name: '이어하기', exact: true }).tap();
+    const track = page.locator('.ending-roll');
+    if (reducedMotion === 'no-preference') {
+      await page.waitForFunction(() => document.querySelector('.ending-roll')?.scrollTop >= 12);
+      await page.getByRole('button', { name: '일시 정지', exact: true }).tap();
+      assert.equal(await track.getAttribute('data-playing'), null);
+    } else {
+      await page.getByRole('button', { name: '이어서 재생', exact: true }).waitFor();
+      assert.equal(await track.evaluate(element => element.scrollTop), 0);
+    }
+    await context.close();
   }
   console.log(JSON.stringify(report));
   assert(report.every(test => test.viewportResults.every(result => result.overflow.length === 0)), 'paginated records still overflow');

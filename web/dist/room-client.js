@@ -1,3 +1,4 @@
+import { newLocalId } from './local-id.js';
 import { roomProtocol } from './dialogue-activity.js';
 import { friendHostRecoveryVersion, newHostKey, normalizeHostKey } from './friend-host-key.js';
 import { roomSessionKey as sessionKey, roomPendingKey as pendingKey } from './story-storage-keys.js';
@@ -61,7 +62,7 @@ export class RoomClient {
     const generation = this.generation;
     this.busy = true; this.error = ''; this.submitting = 'entry'; this.emit('busy');
     const protocol = roomProtocol({ rosterVersion, writingVersion, activityVersion });
-    const pending = previous || { kind: 'entry', entry: kind, code, body: { nickname, protocol, requestId: crypto.randomUUID(), ...(kind === 'create' ? { hostRecoveryVersion: friendHostRecoveryVersion, hostKey: newHostKey(), ...(episode ? { episode } : {}) } : {}), ...(kind === 'class' ? { group } : {}) } };
+    const pending = previous || { kind: 'entry', entry: kind, code, body: { nickname, protocol, requestId: newLocalId(), ...(kind === 'create' ? { hostRecoveryVersion: friendHostRecoveryVersion, hostKey: newHostKey(), ...(episode ? { episode } : {}) } : {}), ...(kind === 'class' ? { group } : {}) } };
     if (kind === 'class' && protocol === 4 && !previous) delete pending.body.protocol;
     this.pending = pending; this.remember();
     try {
@@ -76,7 +77,7 @@ export class RoomClient {
   async recover(code, recoveryCode, previous = null) {
     if (this.busy) return false;
     const existing = this.pending?.entry === 'student-recover' && this.pending.code === code && this.pending.body.recoveryCode === recoveryCode ? this.pending : null;
-    const pending = previous || existing || { kind: 'entry', entry: 'student-recover', code, body: { protocol: 9, requestId: crypto.randomUUID(), recoveryCode } };
+    const pending = previous || existing || { kind: 'entry', entry: 'student-recover', code, body: { protocol: 9, requestId: newLocalId(), recoveryCode } };
     const generation = this.generation;
     this.busy = true; this.error = ''; this.submitting = 'entry'; this.pending = pending; this.remember(); this.emit('busy');
     try {
@@ -88,7 +89,7 @@ export class RoomClient {
   }
   async recoverHost(code, hostKey, previous = null) {
     if (this.busy) return false;
-    const pending = previous || { kind: 'entry', entry: 'host-recover', code, body: { hostKey: normalizeHostKey(hostKey), requestId: crypto.randomUUID() } };
+    const pending = previous || { kind: 'entry', entry: 'host-recover', code, body: { hostKey: normalizeHostKey(hostKey), requestId: newLocalId() } };
     if (!/^\d{6}$/.test(pending.code) || !normalizeHostKey(pending.body.hostKey)) { this.error = '방 코드 6자리와 진행자 복구 열쇠 12자를 확인해 주세요.'; this.emit('status'); return false; }
     const generation = this.generation;
     this.busy = true; this.error = ''; this.submitting = 'entry'; this.pending = pending; this.remember(); this.emit('busy');
@@ -110,7 +111,7 @@ export class RoomClient {
     if (!previous && !this.snapshot) { this.error = '방에 연결한 뒤 다시 해 주세요.'; this.emit('status'); return false; }
     const generation = this.generation, session = this.session;
     this.busy = true; this.error = ''; this.submitting = previous?.body.type || type; this.emit('busy');
-    const pending = previous || { kind: 'command', code: this.session.code, body: { requestId: crypto.randomUUID(), version: this.snapshot.version, round: this.snapshot.round, type, ...(this.snapshot.activityVersion ? { protocol: this.snapshot.protocol || 4, activityVersion: this.snapshot.activityVersion, instanceId: this.snapshot.instanceId, contentDigest: this.snapshot.contentDigest, beat: this.snapshot.beat, configEpoch: this.snapshot.configEpoch } : {}), ...fields } };
+    const pending = previous || { kind: 'command', code: this.session.code, body: { requestId: newLocalId(), version: this.snapshot.version, round: this.snapshot.round, type, ...(this.snapshot.activityVersion ? { protocol: this.snapshot.protocol || 4, activityVersion: this.snapshot.activityVersion, instanceId: this.snapshot.instanceId, contentDigest: this.snapshot.contentDigest, beat: this.snapshot.beat, configEpoch: this.snapshot.configEpoch } : {}), ...fields } };
     this.pending = pending; this.remember();
     try {
       const value = await this.request(`/api/rooms/${session.code}/commands`, { method: 'POST', body: pending.body, token: session.token });

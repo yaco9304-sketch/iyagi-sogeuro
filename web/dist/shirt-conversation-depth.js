@@ -1,4 +1,4 @@
-import { shirtOrigins, shirtReading, shirtMotherReading } from './representative-readings.js';
+import { shirtOrigins, shirtReading } from './representative-readings.js';
 
 const invented = text => ({ speaker: 'teacher', text, origin: shirtOrigins.invented });
 const adapted = (speaker, text, location) => ({ speaker, text, origin: { kind: 'adapted', scene: '체조 시간의 창남과 선생님', location: `만년 셔츠3절 · ${location}`, note: '해당 대목을 현대 표기로 옮겨 가상 대화에 놓았어요.' } });

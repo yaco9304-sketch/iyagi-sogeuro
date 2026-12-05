@@ -48,13 +48,13 @@ function choiceInsight(room, writings) {
   const label = id => options.find(o => o.id === id)?.label ?? null;
   const active = activeRoster(room), writing = submitted(room, writings);
   const firsts = active.map(p => pick(p.id, 'first')), finals = active.map(p => pick(p.id, 'final'));
-  const both = active.filter((p, i) => firsts[i] && finals[i]);
+  const changed = firsts.filter((first, i) => first && finals[i] && first !== finals[i]).length;
   return {
     kind: 'choice',
     total: active.length,
     first: firsts.filter(Boolean).length,
     final: finals.filter(Boolean).length,
-    changed: both.filter(p => pick(p.id, 'first') !== pick(p.id, 'final')).length,
+    changed,
     options: options.map(o => ({ label: o.label, first: firsts.filter(v => v === o.id).length, final: finals.filter(v => v === o.id).length })),
     original: [
       ...(opened ? [{ label: opened.label, count: active.filter(p => opened.of(p.id)).length }] : []),

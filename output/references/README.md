@@ -1,5 +1,21 @@
 # 논문·레퍼런스 기록
 
+[분류별 레퍼런스 716건](분류별-목록.md)에서 원작·논문·수업·화면 설계·기술·미디어·대회 자료를 찾을 수 있다. [참고문헌](참고문헌.md)과 [BibTeX](references.bib)는 인용에 사용한다.
+
+같은 ID로 두 번 등록된 3건을 통합했다. 먼저 검토한 상태와 나중에 적용한 상태를 중앙 등록부의 `application_history`에 함께 남겼다. [중앙 등록부](library.json).
+
+## 조사·적용 이력
+
+2026-12-01 [Agy Hydrogen 엔딩 조작 조사](../development/ending-crossmedia-references-2026-12-01/hydrogen-interaction-report.md) 5건을 추가했다. 게임은 공개 플레이 영상, 웹 작품은 조사자가 직접 조작한 범위다. [홍길동전 적용 판단](../development/ending-interaction-references-2026-12-01/report.md#hydrogen-후속-조사).
+
+2026-12-01 [마지막 장면과 선택의 흔적을 보여 주는 레퍼런스](../development/ending-interaction-references-2026-12-01/report.md)에 게임 두 편과 웹 서사 두 편의 확인 화면, 조작과 엔딩의 연결, 홍길동전 적용 후보를 기록했다.
+
+2026-12-01 [홍길동전 엔딩의 영화·그림책·도록 레퍼런스](../development/ending-crossmedia-references-2026-12-01/report.md)에 공식 정지 화면, 출판 교정 견본, 편집 디자인 펼침면의 열람 범위와 적용 후보를 기록했다.
+
+2026-12-01 [홍길동전 엔딩 시각 레퍼런스](../development/ending-visual-references-2026-12-01/report.md)에 게임 공식 정지 화면과 조선 풍속화 도판을 기록했다. 장면별 색, 글자리 및 인물 행동을 화면에 드러내는 방법을 참고한다.
+
+2026-12-01 [게임식 마무리 활동 조사](../development/game-like-ending-hydrogen-2026-12-01/report.md)와 [다섯 작품의 출판 삽화·교체 후보](../development/illustration-audit-2026-12-01/report.md)를 중앙 목록에 연결했다. 열람 범위와 참고 방식을 각 기록에 표시했다.
+
 2026-11-29 고전게임 원매뉴얼과 공식 화면을 실제 Cursor 조사 및 메인 확인으로 대조했다. 장면 읽기와 선택, 실제 반응과 원작 대조, 짧은 가로 읽기의 넘김 배치를 다섯 작품에 적용할 후보로 정리했다. 게임 실행과 제품 적용은 이 조사 범위 밖이다. [화면 구성과 작품별 적용 후보](../../docs/planning/고전게임-화면구성-UIUX-조사-2026-11-29.md) · [등록한 항목과 재열람 기록](../development/classic-game-uiux-2026-11-29/central-registration.json)
 
 2026-11-29 보관 원전 다섯 작품의 시작부터 결말까지 대조해 전체 이야기 읽기에 적용했다. [원전과 실제 범위](../../docs/development/다섯-작품-전체-이야기-2026-11-29.md) · [중앙 적용 기록](library.json)의 FULL-STORY-20261129.

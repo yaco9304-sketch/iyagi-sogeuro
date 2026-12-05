@@ -5,7 +5,6 @@ import { ChoiceDistribution } from "./ChoiceDistribution.tsx";
 import { TeacherPrinceSynopsis } from "./TeacherPrinceSynopsis.tsx";
 import { TestSeats } from "./TestSeats.tsx";
 import { MoveStudent, GroupingTools, Assignments, TimerNotice, ClassProgress, OpsReport } from "./ClassOps.tsx";
-import { getEpisode } from "../../dist/episode-registry.js";
 import {
   isDialogueActivity,
   dialogueDefinitionFor,

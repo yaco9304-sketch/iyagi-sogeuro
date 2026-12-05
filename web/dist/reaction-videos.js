@@ -1,3 +1,4 @@
+import { dialogueScene } from './ensemble-content-v13.js';
 import { sceneLine } from './prince-scene-lines.js';
 import { supportsEnsembleEvidence } from './ensemble-content.js';
 
@@ -91,7 +92,9 @@ export function reactionVideoForEvent(view, event) {
   )
     return null;
   if (!event || event.actor === view.seat || event.private) return null;
-  const clip = reactionVideos[`${view.episode}/${event.node}/${event.action}`];
+  const fork = dialogueScene(view.episode, view.edition);
+  const action = fork?.node === event.node && fork.lines.some(line => line.id === event.action) ? fork.action : event.action;
+  const clip = reactionVideos[`${view.episode}/${event.node}/${action}`];
   return clip
     ? {
         ...clip,

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { fitPassages } from './prince-passages.js';
 import type { FittedPassage } from './prince-passages.js';
 
-export function useFittedPassages(pages: string[], reading: boolean) {
+export function useFittedPassages(pages: string[], reading: boolean, continuous = false) {
   const leaf = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLParagraphElement>(null);
   const [measured, setMeasured] = useState<{ source: string[]; pages: FittedPassage[] }>();
@@ -16,7 +16,7 @@ export function useFittedPassages(pages: string[], reading: boolean) {
       const fitted = fitPassages(pages, text => {
         sample.textContent = text;
         return sample.getBoundingClientRect().height <= height + .1;
-      });
+      }, continuous);
       sample.textContent = original;
       setMeasured(previous => previous?.source === pages && previous.pages.length === fitted.length &&
         previous.pages.every((page, index) => page.text === fitted[index]?.text) ? previous : { source: pages, pages: fitted });
@@ -30,6 +30,6 @@ export function useFittedPassages(pages: string[], reading: boolean) {
       observer.disconnect();
       document.fonts.removeEventListener('loadingdone', measure);
     };
-  }, [pages, reading]);
+  }, [pages, reading, continuous]);
   return { leaf, probe, pages: measured?.source === pages ? measured.pages : pages.map((text, page) => ({ page, offset: 0, text })) };
 }

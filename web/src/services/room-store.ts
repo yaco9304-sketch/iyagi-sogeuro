@@ -1,5 +1,5 @@
 import {roomModel,writingModel} from '../contracts/room.ts';
-import {selectDiscussion,discussionSelection,turnDiscussion,toggleDiscussionReview,discussionLocation} from '../../dist/discussion-ui.js';
+import {selectDiscussion,discussionSelection,turnDiscussion,toggleDiscussionReview} from '../../dist/discussion-ui.js';
 import {ClassReadingWriting} from '../../dist/class-reading-writing.js';
 import {soloThoughts,appendSoloThought} from '../../dist/solo-to-class.js';
 import {array,object,text} from '../contracts/common.ts';

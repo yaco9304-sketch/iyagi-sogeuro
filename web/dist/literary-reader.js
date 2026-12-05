@@ -1,3 +1,4 @@
+import { newLocalId } from './local-id.js';
 import { playEffect } from './sound-effects.js';
 import { createReaderState, readingParts } from './literary-reader-state.js';
 import { readingContent, readingVersions, readingActivity, legacyReadingActivity, manuscriptForReading } from './reading-activity.js';
@@ -35,12 +36,12 @@ export class LiteraryReader {
   constructor({ active = () => location.hash === '#reading-preview', onAction = null, verifyContent = false } = {}) {
     this.activityVersion = readingActivity;
     this.notes = new ReadingNotes(onAction ? () => localStorage : null);
-    this.noteScope = `solo:${readingActivity}:${crypto.randomUUID()}`;
+    this.noteScope = `solo:${readingActivity}:${newLocalId()}`;
     this.active = active; this.onAction = onAction; this.verifyContent = verifyContent;
   }
   resetSolo() {
     this.state = createReaderState(); this.reviewReturn = null;
-    this.notes.entries.clear(); this.noteScope = `solo:${readingActivity}:${crypto.randomUUID()}`;
+    this.notes.entries.clear(); this.noteScope = `solo:${readingActivity}:${newLocalId()}`;
   }
   get data() { return this.manuscripts?.[this.activityVersion] || null; }
   get improved() { return this.activityVersion === readingActivity; }

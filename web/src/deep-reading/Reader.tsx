@@ -229,7 +229,7 @@ function Help({
     </details>
   );
 }
-function Scene({ state, store }: Props) {
+function Scene({ state }: Pick<Props, "state">) {
   const scene = state.scene;
   if (!scene) return null;
   return (
@@ -293,7 +293,7 @@ function Body({ state: s, store }: Props) {
     p = s.s.position,
     d = s.data;
   if (!d) return null;
-  if (s.scene) return <Scene {...props} />;
+  if (s.scene) return <Scene state={s} />;
   if (s.page && s.part) {
     const kinds = new Set(s.part.blocks.map((b) => b.kind));
     return (

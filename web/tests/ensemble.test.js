@@ -32,7 +32,7 @@ for(const episode of Object.keys(ensembleWorks))test(`${episode}: four students 
   while(f.state(pair*2).current.node!=='end'){
    assert(++steps<60);const turn=f.state(pair*2).current.actor, i=pair*2+turn, s=f.state(i);
    const first=s.current.choices[0];assert(first);
-   const b=f.body(i,first.id,{speech:steps===1?'우리 쌍만 읽을 말':undefined});
+   const b=f.body(i,first.id,{speech:steps===1?'우리 쌍만 읽을 말':first.label});
    const oldRevision=s.current.revision;
    f.cmd(i,b);f.cmd(i,b);assert.equal(f.state(i).current.revision,oldRevision+1);
    if(pair===0)assert.equal(f.state(2).current.revision,0);
@@ -56,12 +56,14 @@ test('a new Gildong classroom follows a protected night to the last scene and co
  const f=fixture('honggildong-v3');
  const paths=[
   ['hurt','comfort','reason','wish','where','ask-shelter','offer','stay','hide','stay-again','allow','mother','value'],
-  ['wish','rule','reason','wish','where','tell','safe','thanks','refuse','watch','wait','rest'],
+  ['wish','rule','reason','wish','where','tell','safe-tell','thanks','refuse','watch','wait','rest'],
  ];
  for(const [pair,actions] of paths.entries()){
   for(const action of actions){
    const student=2*pair+f.state(2*pair).current.actor;
-   f.cmd(student,f.body(student,action));
+   const choice=f.state(student).current.choices.find(item=>item.id===action);
+   assert(choice,action);
+   f.cmd(student,f.body(student,action,{speech:choice.label}));
   }
  }
  assert.equal(f.state(0).current.ending.id,'home-mother');
@@ -212,7 +214,8 @@ for(const episode of Object.keys(ensembleWorks))test(`${episode}: selected sourc
  const f=fixture(episode);
  for(let pair=0;pair<2;pair++)while(f.state(pair*2).current.node!=='end'){
   const actor=pair*2+f.state(pair*2).current.actor;
-  f.cmd(actor,f.body(actor,f.state(actor).current.choices[0].id));
+  const choice=f.state(actor).current.choices[0];
+  f.cmd(actor,f.body(actor,choice.id,{speech:choice.label}));
  }
  for(let i=0;i<4;i++)f.cmd(i,f.body(i,'read-original'));
  const view=f.state(0).current,learning=ensembleLearning(view),sourceScene=learning.scene,sourceMark={page:learning.pages[0].index,block:0};

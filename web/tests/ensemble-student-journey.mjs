@@ -1,9 +1,14 @@
 export async function openDecision(page) {
-  const phase = page.getByRole('navigation', { name: '지금의 장면' }).getByRole('button', { name: '행동 고르기', exact: true });
+  const phase = page.locator('.scene-phase-nav:visible').getByRole('button', { name: '행동 고르기', exact: true });
   await page.locator('#act, [data-turn-phase=reading]').first().waitFor();
   if (!await page.locator('#act').count()) {
-    const button = await phase.count() ? phase : page.locator('.scene-reading-nav').getByRole('button', { name: '행동 고르기', exact: true });
-    await button.click();
+    const lastPage = page.locator('.scene-reading-nav').getByRole('button', { name: '행동 고르기', exact: true });
+    if (await phase.count()) await phase.click();
+    else if (await lastPage.count()) await lastPage.click();
+    else {
+      await page.getByRole('button', { name: '장면 기록' }).click();
+      await page.getByRole('button', { name: '행동 고르기로 이동' }).click();
+    }
   }
   await page.locator('#act').waitFor();
 }

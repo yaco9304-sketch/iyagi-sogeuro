@@ -36,7 +36,7 @@ try{
   await p.screenshot({path:fileURLToPath(new URL(`writing-${width}.png`,out))});
   await p.locator('[aria-label=설정]').click();
   const settings=p.locator('#prince-reading-settings');await settings.locator('[name=scale]').focus();await p.keyboard.press('End');
-  await settings.locator('[name=contrast]').selectOption('contrast');await settings.locator('[name=motion]').selectOption('reduce');
+  await settings.locator('[name=contrast]').selectOption('contrast');await p.emulateMedia({ reducedMotion: 'reduce' });
   await p.keyboard.press('Escape');assert(await p.locator('[aria-label=설정]').evaluate(el=>document.activeElement===el));
   assert.equal(await p.locator('html').getAttribute('data-contrast'),'contrast');
   assert.equal(await p.locator('#utterance-draft').inputValue(),'제비야, 내 눈의 보석을 전해 줄래?');

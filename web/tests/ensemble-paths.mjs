@@ -17,6 +17,7 @@ export function surveyPaths(episode, edition, from = createEnsembleWorld(episode
     }
     return next;
   };
+  const empty = paths => ({ paths, chars: 0, choices: 0, roleChars: [0, 0], roleChoices: [0, 0] });
   const problems = [], reached = new Set(), memo = new Map();
   let early = 0;
   const walk = (id, facts) => {
@@ -35,13 +36,17 @@ export function surveyPaths(episode, edition, from = createEnsembleWorld(episode
         if (node.scene < last) early++;
         const ending = work.endings.find(candidate => matches(after, candidate.when));
         if (!ending) problems.push(`no ending after ${id}/${item.id}`);
-        sub = { [ending?.id ?? 'none']: { paths: 1, chars: 0, choices: 0 } };
+        sub = { [ending?.id ?? 'none']: empty(1) };
       } else sub = walk(item.next, after);
       for (const [ending, total] of Object.entries(sub)) {
-        const sum = result[ending] ??= { paths: 0, chars: 0, choices: 0 };
+        const sum = result[ending] ??= empty(0);
         sum.paths += total.paths;
         sum.chars += total.chars + total.paths * size;
         sum.choices += total.choices + total.paths;
+        for (const seat of [0, 1]) {
+          sum.roleChars[seat] += total.roleChars[seat] + (node.actor === seat ? total.paths * size : 0);
+          sum.roleChoices[seat] += total.roleChoices[seat] + (node.actor === seat ? total.paths : 0);
+        }
       }
     }
     memo.set(key, result);
@@ -50,7 +55,7 @@ export function surveyPaths(episode, edition, from = createEnsembleWorld(episode
   const totals = walk(from.node, from.facts);
   const endings = Object.fromEntries(work.endings.filter(ending => totals[ending.id]).map(ending => {
     const total = totals[ending.id];
-    return [ending.id, { original: !ending.basis?.interpretive, paths: total.paths, chars: total.chars / total.paths, choices: total.choices / total.paths }];
+    return [ending.id, { original: !ending.basis?.interpretive, paths: total.paths, chars: total.chars / total.paths, choices: total.choices / total.paths, roleChars: total.roleChars.map(n => n / total.paths), roleChoices: total.roleChoices.map(n => n / total.paths) }];
   }));
   return { states: memo.size, early, problems: [...new Set(problems)], unreached: Object.keys(work.nodes).filter(id => !reached.has(id)), endings };
 }

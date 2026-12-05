@@ -10,8 +10,9 @@ import { causalWorks } from './ensemble-content-v9.js';
 import { revisedWorks } from './ensemble-content-v10.js';
 import { continuedWorks } from './ensemble-content-v11.js';
 import { springWorks } from './ensemble-content-v12.js';
+import { dialogueWorks, revisedDialogueWorks, classroomDialogueWorks } from './ensemble-content-v13.js';
 import { reflectionForm } from './reading-support.js';
-export const ensembleVersion = 'ensemble-v12';
+export const ensembleVersion = 'ensemble-v15';
 export const ensembleWritingVersion = 'ensemble-writing-v1';
 // New classes require a marked source line and its meaning in the ending reflection.
 export const ensembleReflectionForm = reflectionForm;
@@ -27,13 +28,17 @@ export const ensembleEditions = {
  'ensemble-v9': causalWorks,
  'ensemble-v10': revisedWorks,
  'ensemble-v11': continuedWorks,
- 'ensemble-v12': springWorks
+ 'ensemble-v12': springWorks,
+ 'ensemble-v13': dialogueWorks,
+ 'ensemble-v14': revisedDialogueWorks,
+ 'ensemble-v15': classroomDialogueWorks
 };
-export const ensembleWorks = springWorks;
+export const ensembleWorks = classroomDialogueWorks;
 export const ensembleWork = (episode, edition = ensembleVersion) => ensembleEditions[edition]?.[episode];
 export const isEnsemble = value => Object.hasOwn(ensembleEditions, value?.activityVersion);
 // ensemble-v10 rewrote the solo partner, endings and shared original passage; later editions keep that design.
-export const isRevisedEdition = edition => edition === 'ensemble-v10' || edition === 'ensemble-v11' || edition === 'ensemble-v12';
+export const hasSpringEdition = edition => edition === 'ensemble-v12' || edition === 'ensemble-v13' || edition === 'ensemble-v14' || edition === 'ensemble-v15';
+export const isRevisedEdition = edition => edition === 'ensemble-v10' || edition === 'ensemble-v11' || hasSpringEdition(edition);
 export const hasExpandedStory = edition => edition === 'ensemble-v7' || edition === 'ensemble-v8' || edition === 'ensemble-v9' || isRevisedEdition(edition);
 export const hasDeepEnsemble = edition => edition === 'ensemble-v6' || hasExpandedStory(edition);
 export const supportsEnsembleEvidence = edition => edition === 'ensemble-v3' || hasPartnerResponses(edition);

@@ -35,7 +35,6 @@ type Ready = Extract<State, { kind: "ready" }>;
 type Props = { state: Ready; store: PrinceStore };
 function Control({
   state,
-  store,
   action,
   children,
   onClick,
@@ -1000,8 +999,7 @@ function ReadingRoute() {
   );
 }
 function ModalBody({ kind, ...props }: { kind: Modal } & Props) {
-  const { store, state } = props,
-    entry = active(state.bundle);
+  const { store, state } = props;
   if (kind === "writing") return <Writing {...props} />;
   if (kind === "records")
     return (

@@ -174,7 +174,7 @@ export function teacherWritingText(store, code, token) {
  return flagTestText(writingText(store, c), lessonRooms(store, c));
 }
 function writingText(store, c) {
- if (c.writingVersion === readingWritingVersion) return readingWritingText(store, c, Object.values(c.writings || {}).map(r => withFeedback(c, r)), groupParticipation(store, c));
+ if (c.writingVersion === readingWritingVersion) return readingWritingText(c, Object.values(c.writings || {}).map(r => withFeedback(c, r)), groupParticipation(store, c));
  if (c.writingVersion === ensembleWritingVersion) {
   const records = c.writingDeleted ? [] : ensembleWritingRecords(store, c);
   const lines = [`${getEpisode(c.episode).title} · 역할 분담 활동`, `수업 코드 ${c.code}`, c.writingDeleted ? '서버 수집 글을 삭제했습니다.' : '학생이 전한 말과 제출한 감상입니다.'];

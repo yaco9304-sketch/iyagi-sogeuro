@@ -26,8 +26,10 @@ known['output/development/phase-4/reference-bori-cover.jpg']={'category':'downlo
 if (out/'overrides.json').exists():
  for key, value in read('evidence/media/overrides.json').items():known[key]={**known.get(key,{}),**value}
 items=[];byhash={}
+delivery_copies={root/'web/build',root/'제출용'}
 for p in sorted(root.rglob('*')):
  if not p.is_file() or any(x in p.parts for x in ['node_modules','.git','graft','.iyagi-data']):continue
+ if any(parent in delivery_copies for parent in p.parents):continue
  if p.suffix.lower() not in exts:continue
  rel=str(p.relative_to(root));b=p.read_bytes();h=sha(b);meta=known.get(rel,{})
  if not meta:

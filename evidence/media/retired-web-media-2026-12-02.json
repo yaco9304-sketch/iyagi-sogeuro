@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "reason": "현재 웹·USB 진입점과 참조 파일에서 사용하지 않는 가로 랜딩 시안 파생본. 기존 가로 실사용 영상과 세로 실사용 영상은 유지.",
+  "prior_record": "evidence/media/landing-motion-stabilized-20261129.json",
+  "files": [
+    {
+      "previous_path": "web/dist/assets/landing-bg-loop-v3.mp4",
+      "archive_path": "output/assets/retired-web-media-2026-12-02/landing-bg-loop-v3.mp4",
+      "bytes": 846154,
+      "sha256": "242f4fe4715a1367b95c8aa405aca8960307c9fdd2625011f25137ce9fe80ec9"
+    },
+    {
+      "previous_path": "web/dist/assets/landing-bg-loop-v3.webm",
+      "archive_path": "output/assets/retired-web-media-2026-12-02/landing-bg-loop-v3.webm",
+      "bytes": 972997,
+      "sha256": "f9dd4f26e32bf20c8a045793e53289236e7fa890e78eee08d9a7985d60729eaf"
+    }
+  ]
+}

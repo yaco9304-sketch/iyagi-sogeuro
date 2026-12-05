@@ -1,0 +1,77 @@
+{
+  "recorded_date": "2026-12-02",
+  "generation": {
+    "tool": "Google Flow",
+    "model": "Veo 3.1 Lite",
+    "operator": "Codex GPT-6.1 Terra",
+    "url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/5dc728b3-204b-475b-81fd-d3180b06d666",
+    "displayed_cost_credits": 10,
+    "balance_before_generation": 190,
+    "requested_format": "9:16, 720p, 8초, 출력 1개",
+    "prompt": "Use the uploaded artwork as the opening frame. Make one 8-second 9:16 silent loop for the opening of a Korean literary storybook. Hold the exact framing, palette and watercolor paper texture. Lock the camera and preserve the outlines and position of the open book, child, tiny figures, mountain ridgelines, pagoda, and sun. Include three clearly visible, gentle motions at phone size: a few orange leaves drift down near the outer edges, narrow reflections ripple continuously across the foreground stream, and thin wisps of mist move very slowly through the distant valley. Keep the sky and central title area calm and the sun's brightness steady. Retain crisp, hand-painted linework. No camera movement, zoom, shifting perspective, morphing paper, added characters or objects, text, lettering, or music. End with the same silhouettes and a similar position and brightness of the ambient elements so the cut back to the first frame is quiet."
+  },
+  "reference": {
+    "path": "web/dist/assets/scene-portrait.png",
+    "bytes": 3366433,
+    "sha256": "90c6183aea28b29f309c4816ef61f816ae0ea4f906d952fe771150b78afcc037"
+  },
+  "original": {
+    "path": "output/development/landing-portrait-flow-2026-12-02/original/flow-portrait.mp4",
+    "bytes": 3996516,
+    "sha256": "f6a9d603d1aac21389c846e2b5fee3aa4e607bc6463c2f63067d66af00ce5b3a",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "190"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "374"
+      }
+    ],
+    "format": {
+      "duration": "7.930000"
+    }
+  },
+  "derived": {
+    "path": "web/dist/assets/landing-bg-portrait.mp4",
+    "bytes": 1332603,
+    "sha256": "bdd5cc8db7381d4725c8663da50a7dcb981a014d1057f4286753f7cfb76f1220",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "180"
+      }
+    ],
+    "format": {
+      "duration": "7.500000"
+    }
+  },
+  "edit": {
+    "tool": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "crop_pixels": {
+      "left": 12,
+      "right": 12,
+      "top": 0,
+      "bottom": 42
+    },
+    "crop_reason": "오른쪽 아래 Veo 표시가 화면에 겹치지 않게 가장자리를 잘랐다. 원본은 보존했다.",
+    "filter": "[0:v]crop=696:1238:12:0,scale=540:960:flags=lanczos,setsar=1,split=3[main][end][start];[main]trim=start_frame=10:end_frame=180,setpts=PTS-STARTPTS[body];[end]trim=start_frame=180:end_frame=190,setpts=PTS-STARTPTS[tail];[start]trim=start_frame=0:end_frame=10,setpts=PTS-STARTPTS[head];[tail][head]blend=all_expr='A+(B-A)*min(T*24/9,1)':shortest=1[seam];[body][seam]concat=n=2:v=1:a=0[out]",
+    "output_options": "-map [out] -an -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart -r 24"
+  },
+  "rights": "프로젝트의 기존 세로 삽화로 Google Flow에서 생성. 별도의 배포 라이선스 증빙은 미수집."
+}

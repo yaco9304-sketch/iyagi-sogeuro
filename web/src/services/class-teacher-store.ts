@@ -1,9 +1,8 @@
-import { episodes, getEpisode } from "../../dist/episode-registry.js";
+import { episodes } from "../../dist/episode-registry.js";
 import { reflectionForm } from "../../dist/reading-support.js";
 import {
   dialogueForRole,
   dialogueDefinitionFor,
-  isDialogueActivity,
   rosterVersion,
 } from "../../dist/dialogue-activity.js";
 import { isReadingActivity } from "../../dist/reading-activity.js";
@@ -92,8 +91,6 @@ class ApiError extends Error {
     this.status = status;
   }
 }
-const message = (e: unknown) =>
-  e instanceof Error ? e.message : "다시 연결해 주세요.";
 function newTeacherKey() {
   const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789",
     chars: string[] = [];
@@ -116,11 +113,13 @@ const classWorks = array(episodes, (v) => {
 });
 export function createClassTeacherStore({
   standalone = false,
+  testSetup = false,
   storage = () => sessionStorage,
   fetcher = fetch,
   confirmAction = (v: string) => confirm(v),
 }: {
   standalone?: boolean;
+  testSetup?: boolean;
   storage?: () => Storage;
   fetcher?: typeof fetch;
   confirmAction?: (message: string) => boolean;
@@ -162,7 +161,7 @@ export function createClassTeacherStore({
     forms: {
       episode: pendingCreate?.episode ?? workId(first.id),
       role: pendingCreate?.role ?? first.roles[0]?.id ?? "",
-      groups: String(pendingCreate?.groups ?? 6),
+      groups: String(pendingCreate?.groups ?? (testSetup ? 1 : 6)),
       code:
         saved.pending?.kind === "recover"
           ? (saved.pending.path.split("/")[3] ?? "")

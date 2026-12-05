@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {ensembleArt} from '../dist/ensemble-art.js';
 import {ensembleArtCatalog} from '../dist/ensemble-art-catalog.js';
-import {ensembleWorks,supportsEnsembleEvidence} from '../dist/ensemble-content.js';
+import {ensembleWorks,hasSpringEdition,supportsEnsembleEvidence} from '../dist/ensemble-content.js';
 import {createEnsembleWorld,ensembleNode,ensembleChoices,ensembleStep,ensembleWorldView} from '../dist/ensemble-engine.js';
 import {ensembleStateKey} from './ensemble-state-key.js';
 const world=(episode,actions)=>actions.reduce((w,a)=>ensembleStep(w,ensembleNode(w).actor,a),createEnsembleWorld(episode,['a','b'],'ensemble-v2'));
@@ -56,7 +56,23 @@ test('reachable nodes use existing art, with private observations shown only to 
   const seen=new Set(),stateKey=ensembleStateKey(ensembleWorks[id]);function walk(w){
    const key=stateKey(w);
    for(const member of w.members){const v=ensembleWorldView(w,member),art=ensembleArt(v);
-    if(id==='honggildong-v3'&&v.scene===3){assert.equal(art,null);continue;}
+    if(id==='honggildong-v3'&&v.scene===3&&v.node!=='end'){assert.equal(art,null);continue;}
+    if(id==='happy-prince-v1'&&hasSpringEdition(v.edition)){
+     const ending=v.ending?.id;
+     const winter=['egypt','prince-winter','winter-memory','winter-window','nile-memory','spring-choice'].includes(v.node);
+     const spring=ending?.startsWith('spring-')||['spring-meeting','spring-answer','spring-alone'].includes(v.node);
+     const blind=w.facts.eyesGiven===2 || w.facts.treasure<=1;
+     const offstage=v.seat===1 && (v.node==='spring-alone'||ending==='spring-apart');
+     if(offstage || (v.seat===0 && (ending==='blind'||ending==='grey'||(blind&&(winter||spring))))){
+      assert.equal(art,null,`${v.node}/${v.seat} should not show another character's view`);
+      continue;
+     }
+     if(spring)assert.match(art?.src,/prince-spring-square-v1/);
+    }
+    if(id==='palace-draft-v4' && hasSpringEdition(v.edition) && (v.node==='palace-rabbit'||v.ending?.id.startsWith('held-'))){
+     const scene=v.seat===0?'palace-wait':w.facts.palaceTurtle==='plead'?'court-discussion':'solitary-shore';
+     assert.equal(art?.src,`assets/scenes/tokki-${scene}-v1.webp`);
+    }
     if(supportsEnsembleEvidence(v.edition)&&id==='happy-prince-v1'&&privateScenes.has(v.node)){
      const observation = ensembleArtCatalog[privateScenes.get(v.node)];
      if(v.seat===1){assert.equal(art,observation);witnessed.add(v.node);}

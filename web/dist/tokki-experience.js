@@ -1,13 +1,17 @@
+import { enableLegacyLocalIds } from './local-id.js';
 import { editorialData } from './editorial-copy.js';
 import { firstReadingFor, newFirstReading, restoreFirstReading, firstReadingSnapshot } from './first-reading.js';
 import { markedConversationLine, rabbitReadingQuestion, thoughtChanges } from './reading-support.js';
 import * as tokkiData from './tokki-experience-data-v5r2.js';
 import * as tokkiDataR1 from './tokki-experience-data-v5.js';
 import * as tokkiDataInterim from './tokki-experience-data-v5r2-interim.js';
-import { actions, introduction, opening, version } from './tokki-experience-data-v5.js';
+import { actions, introduction, version } from './tokki-experience-data-v5.js';
 import { contentDigest } from './content-digest.js';
 import { downloadRecordText } from './experience-records.js';
 import { createExperience, enterCourt, availableActions, applyAction, outcome, comparisonFor, speechLimit } from './tokki-experience-engine.js';
+
+enableLegacyLocalIds();
+
 const names = { king: '용왕', turtle: '자라' };
 const topicNames = { doubt: '용왕의 말', claim: '토끼의 장담', shore: '육지에서 한 행동' };
 

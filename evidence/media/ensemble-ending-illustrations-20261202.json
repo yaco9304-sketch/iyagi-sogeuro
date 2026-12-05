@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-02",
+  "assets": [
+    {
+      "id": "prince-spring-square-v1",
+      "category": "ai_image",
+      "tool": "OpenAI built-in imagegen",
+      "model": "실행 응답에 모델명 미표시",
+      "prompt": "Create a new landscape 16:9 ink-and-watercolor storybook illustration for a different time of year in the same town as reference, specifically the spring coda of Oscar Wilde's The Happy Prince. Reference is our own publication art and is for architectural continuity, palette sensitivity and hand-drawn brushwork. View from just beside the high stone statue pedestal, looking out over the sloped old European cobbled square in clear mild spring daylight, with a few newly leafing branches, thawed dry roofs, open shutters, a cloth awning and two or three very small distant figures opening up the town. Light warm spring sun against cool faded stone, natural watercolor wash with fine lines, visible paper grain, subdued restrained colors, airy realistic perspective, avoid glossy 3D or animations. The foreground may include a corner of the worn stone pedestal, but the statue itself is entirely outside the view. No birds, no swallow, no visible jewels, no people close to camera, no snow, no misty winter color cast, no lettering, no title panel, no borders. Main rooftops and square centered so a vertical crop of a two-page split book keeps the best scene. Illustration fills the canvas.",
+      "reference_input": [
+        {
+          "file": "web/dist/assets/scenes/prince-winter-v1.webp",
+          "sha256": "aed7884f1145207fa19443017dfbad46b5a145a354a4b9aace400523914cdd92",
+          "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+        }
+      ],
+      "created_at": "2026-12-02",
+      "usage": "학생용 장면 및 결말 삽화",
+      "copyright": "프로젝트용 AI 생성 삽화",
+      "license": "생성 당시 서비스 약관 증빙은 미기록",
+      "evidence": [
+        "evidence/media/ensemble-ending-illustrations-20261202.json"
+      ],
+      "original": {
+        "path": "output/development/five-works-content-review-2026-12-02/originals/prince-spring-square-v1.png",
+        "sha256": "40a729c46794833e37f6d1d03cfb2b56966a5e30d3a8a42c1fd5b5b5ddf4b59e"
+      },
+      "large": {
+        "path": "web/dist/assets/scenes/prince-spring-square-v1.webp",
+        "sha256": "43a2dc7123bcc37bb1db5f93444f367cbe33da3200c5e40a1f027d320cc4e772",
+        "bytes": 331674,
+        "conversion": "cwebp -q 83 -resize 1440 0"
+      },
+      "small": {
+        "path": "web/dist/assets/scenes/prince-spring-square-v1-640.webp",
+        "sha256": "6e349fc59e7cf0f1711d939dccb64751b47624e81a4f26b5b96aa9da7a94ac1c",
+        "bytes": 69552,
+        "conversion": "cwebp -q 80 -resize 640 0"
+      }
+    },
+    {
+      "id": "emperor-palace-steps-v1",
+      "category": "ai_image",
+      "tool": "OpenAI built-in imagegen",
+      "model": "실행 응답에 모델명 미표시",
+      "prompt": "Create ONE horizontal 16:9 storybook illustration for the ending of The Emperor's New Clothes where the emperor openly explains from the palace front steps that the clothes never existed. Use the provided project art as fine watercolor, quiet realism, soft ink, textured warm paper, stone arch architecture, and period wardrobe reference. Medium wide still scene from alongside the front steps, roughly at adult height, showing the exterior palace doors opening onto a cobbled street. The emperor on the step is fully dressed in his everyday modest burgundy court coat, with a simple narrow golden circlet, addressing a few market townsfolk and one court minister listening to him. Unembellished natural gestures, a serious honest expression, clear grounded composition. Emperor and closest listening adults in the central half to survive tall split page crop. Soft fair daylight. No loom, no canopy, no procession, no nudity, no text, no border, no magical brush effects. An understated book illustration, handmade paper texture.",
+      "reference_input": [
+        {
+          "file": "web/dist/assets/scenes/emperor-child-v1.webp",
+          "sha256": "5c0864b1b440c45d3ab8ced84bd7831363da12d4a8a1768c2cdc595d7efc7363",
+          "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+        }
+      ],
+      "created_at": "2026-12-02",
+      "usage": "학생용 장면 및 결말 삽화",
+      "copyright": "프로젝트용 AI 생성 삽화",
+      "license": "생성 당시 서비스 약관 증빙은 미기록",
+      "evidence": [
+        "evidence/media/ensemble-ending-illustrations-20261202.json"
+      ],
+      "original": {
+        "path": "output/development/five-works-content-review-2026-12-02/originals/emperor-palace-steps-v1.png",
+        "sha256": "0c4905df3fca053676577cdfd2056f29d8eb7b3e9b48922077c621fa97c9b65c"
+      },
+      "large": {
+        "path": "web/dist/assets/scenes/emperor-palace-steps-v1.webp",
+        "sha256": "dc641a02d6857171fc0519ca5789535ab2636e048856ee4cf5a208fe48d48cc3",
+        "bytes": 216680,
+        "conversion": "cwebp -q 83 -resize 1440 0"
+      },
+      "small": {
+        "path": "web/dist/assets/scenes/emperor-palace-steps-v1-640.webp",
+        "sha256": "a8d402251601d7159eee5d2084370459e748931a81654a9a598aab103543a1a9",
+        "bytes": 49050,
+        "conversion": "cwebp -q 80 -resize 640 0"
+      }
+    },
+    {
+      "id": "gildong-empty-courtyard-v1",
+      "category": "ai_image",
+      "tool": "OpenAI built-in imagegen",
+      "model": "실행 응답에 모델명 미표시",
+      "prompt": "Make a new 16:9 detailed ink and watercolor book illustration for our Korean classical novel Hong Gil-dong. Use the original internal art as reference for the same Joseon estate buildings, stone yard, lanterns, roof tiles and painted linework. The atmosphere is a quiet ordinary evening months after the son has gone away. View from under the elevated threshold of the older father's hall, looking diagonally across the empty stone yard at the closed dark window of the separate dwelling. A soft lamplight from just inside the present hall touches the foreground boards, while the room across the now quiet courtyard is not lit or occupied. No recognizable individuals, no figures in windows, no silhouettes in doorway, no text, no signs, no frames, no moon necessary. Make the shut window and the direction of the courtyard clear in the middle half of the image for a tall left book page crop. Natural wood grain and stone, muted ink with layered watercolor, blue dusk restrained, sincere illustrated paperback tone.",
+      "reference_input": [
+        {
+          "file": "web/dist/assets/full-story/gildong-annex.webp",
+          "sha256": "fd42300011d982329dbf09f0c8251a54a7af6e1f00553236f62e3edc0b6b11a1",
+          "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+        }
+      ],
+      "created_at": "2026-12-02",
+      "usage": "학생용 장면 및 결말 삽화",
+      "copyright": "프로젝트용 AI 생성 삽화",
+      "license": "생성 당시 서비스 약관 증빙은 미기록",
+      "evidence": [
+        "evidence/media/ensemble-ending-illustrations-20261202.json"
+      ],
+      "original": {
+        "path": "output/development/five-works-content-review-2026-12-02/originals/gildong-empty-courtyard-v1.png",
+        "sha256": "44f4643fa58ef9dd0f9ef1962daf29ff8b785698c992e561a9f6d6ae78a39f89"
+      },
+      "large": {
+        "path": "web/dist/assets/scenes/gildong-empty-courtyard-v1.webp",
+        "sha256": "8cacfff3d9fb6fe14a41f6c9a61933cd65fb8f2f1b401df35cfef414c445cc81",
+        "bytes": 211184,
+        "conversion": "cwebp -q 83 -resize 1440 0"
+      },
+      "small": {
+        "path": "web/dist/assets/scenes/gildong-empty-courtyard-v1-640.webp",
+        "sha256": "0b7f1a154ee1a6a40e449bfa8220d67f294b75b0db83fb493bfd16be36c6ff0e",
+        "bytes": 44522,
+        "conversion": "cwebp -q 80 -resize 640 0"
+      }
+    },
+    {
+      "id": "tokki-palace-wait-v1",
+      "category": "ai_image",
+      "tool": "OpenAI built-in imagegen",
+      "model": "실행 응답에 모델명 미표시",
+      "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. The hare from image two is held back in the sea palace while the small softshell turtle goes off alone. A new distinct very low view of a shadowed short corridor through an inner sea-palace gate, old cinnabar posts and dark umber worn floor, outer kelp silhouettes visible through an indigo lattice. Frame just one dark-tipped gray-tawny hare sitting quietly close to the now closed inner gate, head turned to a thin blue-lit crack as if listening, no other animal visible, no ropes. Use layered frames within the architecture, but center the hare and the thin break in the gate within the middle 45 percent of the canvas. Stillness and worry, sparse surfaces, no arbitrary guards, no window bars that look like a prison.",
+      "reference_input": [
+        "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png",
+        "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+      ],
+      "created_at": "2026-12-02",
+      "usage": "학생용 장면 및 결말 삽화",
+      "copyright": "프로젝트용 AI 생성 삽화",
+      "license": "생성 당시 서비스 약관 증빙은 미기록",
+      "evidence": [
+        "evidence/media/ensemble-ending-illustrations-20261202.json",
+        "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+      ],
+      "original": {
+        "path": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/palace-wait.webp",
+        "sha256": "88ca6cb17d16aa6072b75dd48af463409317439544ef42cfbfe1c89df17c72ba"
+      },
+      "large": {
+        "path": "web/dist/assets/scenes/tokki-palace-wait-v1.webp",
+        "sha256": "88ca6cb17d16aa6072b75dd48af463409317439544ef42cfbfe1c89df17c72ba",
+        "bytes": 131538,
+        "conversion": "기존 WebP를 바이트 변경 없이 복사"
+      },
+      "small": {
+        "path": "web/dist/assets/scenes/tokki-palace-wait-v1-640.webp",
+        "sha256": "8489aef727fdb4c48274283ed9c5157b966035433d3f7deaf0757082f9f87c0a",
+        "bytes": 21198,
+        "conversion": "cwebp -q 80 -resize 640 0"
+      }
+    },
+    {
+      "id": "tokki-solitary-shore-v1",
+      "category": "ai_image",
+      "tool": "OpenAI built-in imagegen",
+      "model": "실행 응답에 모델명 미표시",
+      "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. End of the sea journey from the hare's natural eye-height on land. Repaint the same small flat Korean softshell turtle from the reference with thin neck, raised sharply pointed snout, olive gray leathery oval disk without any scutes, tired dark eye. The turtle, now with drops of shore water on a forefoot and shell, pauses at the exact line where a thin wave recedes and looks up toward the unseen hare with quiet apprehension. Medium-close 3/4 view showing face and whole rounded shell, face slightly left of center at 46% and legs in natural stance on the uneven rock, mouth closed. Gray blue water planes and an out-of-focus pine ledge as a hint of land. No other creatures in frame, worn mineral-pigment texture, late gray daylight.",
+      "reference_input": [
+        "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+      ],
+      "created_at": "2026-12-02",
+      "usage": "학생용 장면 및 결말 삽화",
+      "copyright": "프로젝트용 AI 생성 삽화",
+      "license": "생성 당시 서비스 약관 증빙은 미기록",
+      "evidence": [
+        "evidence/media/ensemble-ending-illustrations-20261202.json",
+        "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+      ],
+      "original": {
+        "path": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/shore-turtle.webp",
+        "sha256": "8537a2e98c4abab3bee208296f57ca1b48797682940152f62bb698c4db36c5b1"
+      },
+      "large": {
+        "path": "web/dist/assets/scenes/tokki-solitary-shore-v1.webp",
+        "sha256": "8537a2e98c4abab3bee208296f57ca1b48797682940152f62bb698c4db36c5b1",
+        "bytes": 153308,
+        "conversion": "기존 WebP를 바이트 변경 없이 복사"
+      },
+      "small": {
+        "path": "web/dist/assets/scenes/tokki-solitary-shore-v1-640.webp",
+        "sha256": "a0bf477c7bfb0209d04f55bb44739aae0a637af40ca2ab395a006ba2df54d645",
+        "bytes": 30290,
+        "conversion": "cwebp -q 80 -resize 640 0"
+      }
+    },
+    {
+      "id": "tokki-court-discussion-v1",
+      "category": "ai_image",
+      "tool": "OpenAI built-in imagegen",
+      "model": "실행 응답에 모델명 미표시",
+      "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. Same gray-bearded human-faced Korean sea ruler with bronze headpiece and deep muted cinnabar robe; same reference turtle anatomy and room. This is a later moment when the sea ruler weighs whether to let the animals leave, at the near corner of his dais. He sits slightly more upright, planting one hand on a folded fabric knee and looking toward a small olive softshell turtle, considering the report. The turtle is a flat oval leathery disk with long snout and webbed claws, viewed in side profile near the center low on the floor. Both faces inside central 52%; diagonally framed from slightly behind a weathered post so it is a clearly different setup from the reference. The white wave screen behind stays consistent, the sea glimpsed through one doorway, no hare or extra courtiers in this tight scene. Heavy sick fatigue still visible in his face, no grin or grand royal gesture.",
+      "reference_input": [
+        "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+      ],
+      "created_at": "2026-12-02",
+      "usage": "학생용 장면 및 결말 삽화",
+      "copyright": "프로젝트용 AI 생성 삽화",
+      "license": "생성 당시 서비스 약관 증빙은 미기록",
+      "evidence": [
+        "evidence/media/ensemble-ending-illustrations-20261202.json",
+        "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+      ],
+      "original": {
+        "path": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/court-deliberation.webp",
+        "sha256": "3d671f24979243d23a2caaa58bae6a2c1030c9468847a3ac052f1451dfa05d27"
+      },
+      "large": {
+        "path": "web/dist/assets/scenes/tokki-court-discussion-v1.webp",
+        "sha256": "3d671f24979243d23a2caaa58bae6a2c1030c9468847a3ac052f1451dfa05d27",
+        "bytes": 201080,
+        "conversion": "기존 WebP를 바이트 변경 없이 복사"
+      },
+      "small": {
+        "path": "web/dist/assets/scenes/tokki-court-discussion-v1-640.webp",
+        "sha256": "7025f605c0bad04d596be7998b8df696a643c6c90f6ce918123d0a5fa5835b14",
+        "bytes": 36242,
+        "conversion": "cwebp -q 80 -resize 640 0"
+      }
+    }
+  ]
+}

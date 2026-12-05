@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { canReflectIndividually, ensembleVersion, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { canReflectIndividually, hasSpringEdition, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 import { Button, Heading, SceneImage, SourceBlocks } from './Elements.js';
@@ -39,7 +39,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const commonPassage = !solo ? commonOriginal(view.episode, view.edition) : null;
   const princeDiscussion = princeDiscussionFor(view, solo);
   const reflection = view.reflection;
-  const currentEnding = view.edition === ensembleVersion && view.ending !== null;
+  const currentEnding = hasSpringEdition(view.edition) && view.ending !== null;
   const [study, setStudy] = useState(view.read || reflection !== null || closed);
   const [changingMark, setChangingMark] = useState(false);
   const sourcePicker = useRef<HTMLSelectElement>(null);
@@ -91,7 +91,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
           <blockquote id="reflection-evidence">{evidence.text}</blockquote>
         </div> : null}
         <p id="reflection-question">{question}</p>
-        <label htmlFor="reflection-meaning">이 말에서 무엇을 알 수 있나요? (필수)</label>
+        <label htmlFor="reflection-meaning">{view.edition === 'ensemble-v15' ? '이 대목에서 누가 무엇을 말하거나 했나요?' : '이 말에서 무엇을 알 수 있나요?'} (필수)</label>
         {princeEnding ? <p id="reflection-meaning-hint" className="small">한 문장으로 가볍게 써 보세요.</p> : null}
         <textarea id="reflection-meaning" name="meaning" className={princeEnding ? 'reflection-meaning--brief' : undefined} maxLength={500} rows={princeEnding ? 2 : 3} required aria-describedby={princeEnding ? 'reflection-evidence-title reflection-evidence reflection-question reflection-meaning-hint' : 'reflection-evidence-title reflection-evidence reflection-question'} value={draft.meaning} onChange={event => store.setMeaning(event.currentTarget.value)} />
         <label htmlFor="reflection-text">{secondPromptLabel}</label>

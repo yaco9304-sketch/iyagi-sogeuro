@@ -12,28 +12,9 @@ import { Recap } from './Recap.js';
 import { FullStoryButton } from './FullStory.js';
 
 const positions = new Map<string, number>();
-const roleStakes: Record<string, string> = {
-  rabbit: '용궁에 끌려왔지만, 재치 있는 말로 살아 돌아갈 길을 찾아야 해요.',
-  turtle: '병든 용왕을 살리려 데려온 토끼가 간을 두고 왔다고 말해요.',
-  king: '병을 고치려 기다렸는데, 토끼가 간을 육지에 두고 왔다고 해요.',
-  minister: '왕좌 곁에서 토끼의 말이 참인지 살피며 용왕께 아뢰어요.',
-  gildong: '아버지를 아버지라 부르지 못하는 설움을 안고 길을 정해야 해요.',
-  father: '집안의 법도와 길동을 향한 마음 사이에서 말을 골라야 해요.',
-  mother: '밤마다 눈물짓는 길동의 사정을 가까이에서 지켜보아요.',
-  brother: '집을 떠나려는 길동을 마주하고 형으로서 말을 건네요.',
-  'prince-statue': '아픈 아이를 돕고 싶지만, 동상이라 직접 갈 수 없어요.',
-  'prince-swallow': '따뜻한 이집트로 가는 길에 눈물 흘리는 왕자를 만났어요.',
-  'prince-mother': '아픈 아이 곁에서 바느질로 생계를 이어가요.',
-  'prince-mayor': '광장의 왕자 동상이 초라해진 모습을 보았어요.',
-  'shirt-changnam': '체육 시간에 윗도리를 벗으면 헤진 내복이 드러날까 봐 망설여요.',
-  'shirt-teacher': '맨살이 드러날까 움츠린 창남이의 사정을 교실에서 살피려 해요.',
-  'shirt-friend': '운동장에서 창남이의 옷차림을 보고 말을 건네는 친구예요.',
-  'shirt-mother': '기운 내복을 입혀 보내며 아들의 하루를 걱정하는 어머니예요.',
-  'emperor-minister': '베틀에 아무것도 보이지 않지만, 임금님께 보고할 말을 골라야 해요.',
-  'emperor-king': '신하들의 칭찬을 들으며 보이지 않는 새 옷 앞에 섰어요.',
-  'emperor-child': '모두 새 옷을 칭찬하는 행렬 속에서 내가 본 대로 말하려 해요.',
-  'emperor-parent': '행렬을 보던 아이가 임금님이 아무것도 안 입었다고 외쳤어요.',
-};
+function openingLine(role: Role) {
+  return (role.connectedBriefing ?? role.briefing)?.lines[0] ?? role.situation;
+}
 type Reading = { kind: 'synopsis' } | { kind: 'perspective'; role: Role; index: number };
 const particle = (name: string) => (name.charCodeAt(name.length - 1) - 0xAC00) % 28 ? '이' : '가';
 function StoryButton({ action, children, onClick, quiet = true, disabled = false, variant }: { action: string; children: ReactNode; onClick(): void; quiet?: boolean; disabled?: boolean; variant?: 'primary' | 'secondary' | 'quiet' }) {
@@ -76,7 +57,7 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
           <span className="role-card-portrait"><span className="portrait-stamp" data-portrait={item.id} aria-hidden="true">{item.name[0]}</span></span>
           <span className="role-card-identity">
             <span className="role-card-head"><span className="choice-title">{item.name}</span><span className="role-selected-chip" aria-hidden="true">선택됨</span></span>
-            <span className="role-card-stake">{roleStakes[item.id] ?? item.situation}</span>
+            <span className="role-card-stake">{openingLine(item)}</span>
           </span>
         </span>
         {streamlinedPicker && itemFrame ? <span className="role-card-facts">
@@ -88,7 +69,7 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
     <div className="role-footer-bar">
       <section className="role-detail role-card-detail" aria-label={`${displayRole.name}의 처지`}>
         {streamlinedPicker
-          ? <><strong className="role-footer-heading">{displayRole.name}의 시점으로 시작합니다</strong><p className="prince-role-stakes">{roleStakes[role.id] ?? role.situation}</p></>
+          ? <><strong className="role-footer-heading">{displayRole.name}의 시점으로 시작합니다</strong><p className="prince-role-stakes">{openingLine(displayRole)}</p></>
           : <><h2 className="role-card-name">지금, 나 · {displayRole.name}</h2>
             <Facts facts={briefing?.frame} role={role} preview={preview} lines={briefing?.lines ?? []} />
             <div className="role-card-links"><nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav>{others}</div></>}

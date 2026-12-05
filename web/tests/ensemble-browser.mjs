@@ -122,7 +122,7 @@ try {
   const prince = 'happy-prince-v1';
   const classroomScenarios = Object.keys(ensembleWorks).map(id => ({ id, discussion: id === prince ? 'unasked' : 'work-default' }));
   for (const discussion of ['delivered', 'writer', 'last-sapphire', 'gold', 'split-nights', 'last-eye-leave']) classroomScenarios.push({ id: prince, discussion });
-  classroomScenarios.push({ id: prince, discussion: 'early-departure' }, { id: 'palace-draft-v4', discussion: 'held-palace' });
+  classroomScenarios.push({ id: prince, discussion: 'early-departure' }, { id: 'palace-draft-v4', discussion: 'held-palace' }, { id: 'palace-draft-v4', discussion: 'both-held' });
   const alternativePaths = {
     'early-departure': ['request', 'decline', 'release', 'leave', 'city', 'tell', 'watch', 'landmark', 'remember-town', 'return', 'ask-help', 'look'],
     'held-palace': ['liver', 'quote', 'escort', 'mission', 'wait', 'hold-out', 'ask-place', 'wait'],
@@ -221,6 +221,11 @@ try {
           if (current.node === 'gold-observe') action = 'return';
           if (current.node === 'gold-return') action = 'brief';
         }
+        if (discussion === 'both-held') {
+          const path = ['liver', 'quote', 'escort', 'delay', 'hold-out', 'ask-place', pair === 0 ? 'wait' : 'bargain'];
+          action = path[current.revision];
+          assert(action, current.node);
+        }
         if (pair === 0 && alternativePaths[discussion]) {
           action = alternativePaths[discussion][current.revision];
           assert(action, current.node);
@@ -285,7 +290,9 @@ try {
     }
     const ending = students[0].locator('.ending-card[data-ending]');
     assert(await ending.isVisible());
-    assert.equal(await ending.locator('p').count(), 2);
+    const expectedEnding = (await snapshot(students[0])).current.ending;
+    assert.equal(await ending.locator('h2').textContent(), expectedEnding.title);
+    assert.deepEqual(await ending.locator('p').allTextContents(), expectedEnding.text.split('\n\n'));
     await openOriginal(students[0], discussion === 'unasked');
     assert.equal(await students[0].locator('.learning-comparisons').count(), 0);
     if (discussion) {
@@ -355,6 +362,11 @@ try {
           assert.match(witness, /한 쌍에서는 제비가 남쪽으로 떠났어요.*이 도시에 남았어요/);
           assert.match(reading, /두 인물이 서로를 걱정하는 말이나 행동/);
           assert.match(await results.textContent(), /왕자에게 인사하고 남쪽으로 날아가기/);
+        } else if (discussion === 'both-held') {
+          assert.deepEqual(endings, ['held-waiting', 'held-bargain']);
+          assert.match(witness, /두 쌍 모두 토끼가 용궁에 남았어요/);
+          assert.doesNotMatch(witness, /육지/);
+          assert.match(reading, /원작에서 자가사리/);
         } else if (discussion === 'held-palace') {
           assert.equal(endings[0], 'held-waiting');
           assert(!endings[1]?.startsWith('held-'));

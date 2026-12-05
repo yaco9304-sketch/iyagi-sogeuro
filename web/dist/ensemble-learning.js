@@ -1,14 +1,59 @@
+import { hasSpringEdition } from './ensemble-content.js';
 import { ensembleWork, supportsEnsembleEvidence, hasPartnerResponses, asksLensAtEnding, hasDeepEnsemble } from './ensemble-content.js';
 import { ensembleReadings } from './ensemble-readings.js';
 import { ensembleLiteraryLinksFor } from './ensemble-literary-data.js';
+import princeStory from './full-story/prince.js';
+import { studentWording } from './ensemble-v12-editorial.js';
 
 export function ensembleSourcePages(episode, edition, scene) {
  if(!supportsEnsembleEvidence(edition))return [];
  const link=ensembleLiteraryLinksFor(episode,edition)?.[scene];
  if(!link)return [];
  const pages=ensembleReadings(episode,edition);
- return link.titles.flatMap(title=>pages.flatMap((page,index)=>page.title===title
-  ? [{...page,index,blocks:page.text.split(/\n\s*\n/).filter(Boolean)}] : []));
+ return link.titles.flatMap(title=>pages.flatMap((page,index)=>{
+  if(page.title!==title)return [];
+  const text=hasSpringEdition(edition) && episode==='palace-draft-v4' && title==='용왕은 곧바로 믿었을까?'
+   ? `용왕: ${page.text}` : page.text;
+  return [{...page,text,index,blocks:text.split(/\n\s*\n/).filter(Boolean)}];
+ }));
+}
+
+export function ensembleEndingPassage(episode, edition, ending) {
+ if(!hasSpringEdition(edition) || !ending)return undefined;
+ let title;
+ switch(episode){
+  case 'palace-draft-v4':
+   title=ending.startsWith('held-') ? '은인이라 믿은 용왕과 의심한 신하' : '육지에서 토끼가 한 말';
+   break;
+  case 'honggildong-v3':
+   title=ending.startsWith('home-') ? '아버지와 어머니에게 하직하는 길동' : '힘을 쓴 두 모습';
+   break;
+  case 'happy-prince-v1': {
+   if(ending==='blind'){title='떠나라는 말과 머무르겠다는 말';break;}
+   const chapter=princeStory.find(([name])=>name==='가장 귀한 두 가지');
+   if(!chapter)return undefined;
+   const paragraphs=chapter[1].split('\n\n');
+   const first=paragraphs.findIndex(paragraph=>paragraph.startsWith('마침내 제비는 오래 버티지 못할 것을 알았습니다.'));
+   const last=paragraphs.findIndex(paragraph=>paragraph.startsWith('제비는 왕자에게 입을 맞추고'));
+   if(first<0 || last<first)return undefined;
+   return {title:'제비의 마지막 인사와 납 심장',text:paragraphs.slice(first,last+1).join('\n\n')};
+  }
+  case 'everlasting-shirt-v1':
+   title='사정을 들은 교실의 침묵';
+   break;
+  case 'emperor-clothes-v1':
+   title=['spoke-plainly','quiet-close','weavers-seized'].includes(ending)
+    ? '임금의 속생각과 입에서 입으로 퍼진 칭찬' : '아이의 말 뒤에도 계속한 행진';
+   break;
+  default:
+   return undefined;
+ }
+ const page=ensembleReadings(episode,edition).find(page=>page.title===title);
+ if(!page)return undefined;
+ const text=title==='은인이라 믿은 용왕과 의심한 신하'
+  ? page.text.replace('용왕: “토공은 나의 은인이로다.”','용왕: 토공은 나의 은인이로다.\n\n토공은 토끼를 높여 부른 말이에요.')
+  : page.text;
+ return {title:page.title,text};
 }
 
 // Resolve the quotation at the boundary; clients cannot submit an invented quote.
@@ -57,7 +102,7 @@ function otherWorkAftermath(view, last) {
 export function ensembleLearning(view) {
  if(!supportsEnsembleEvidence(view?.edition))return null;
  const work=ensembleWork(view.episode,view.edition);
- const ownWinter=view.edition==='ensemble-v12' && view.episode==='happy-prince-v1';
+ const ownWinter=hasSpringEdition(view.edition) && view.episode==='happy-prince-v1';
  const events=(view.events||[]).filter(event=>
   (!event.private || (ownWinter && event.actor===view.seat)) && work.nodes[event.node]?.kind!=='bridge');
  const isNew=hasPartnerResponses(view.edition);
@@ -82,7 +127,7 @@ export function ensembleLearning(view) {
  }
  const aftermath=princeAftermath(view,events.at(-1))||otherWorkAftermath(view,events.at(-1));
  return {scene,own:own||null,reply:reply||null,received:received||null,
-  question,pages:ensembleSourcePages(view.episode,view.edition,scene),...(aftermath?{aftermath}:{})};
+  question:studentWording(view.edition,view.episode,question),pages:ensembleSourcePages(view.episode,view.edition,scene),...(aftermath?{aftermath}:{})};
 }
 
 function princeBranchContext(view, markedScene) {
@@ -91,7 +136,7 @@ function princeBranchContext(view, markedScene) {
  const experienced=events.some(event=>event.scene===markedScene);
  if(!experienced)return '체험에서는 아직 겪지 않은 대목을 원작에서 골랐어요.';
  const isPrince=view.seat===0;
- if(view.edition==='ensemble-v12'){
+ if(hasSpringEdition(view.edition)){
   const farewell=`farewell-${markedScene}`;
   if(has(farewell,'leave'))return '체험에서 왕자는 제비에게 가도 좋다고 말했고, 제비는 인사한 뒤 직접 떠날 길을 골랐어요.';
   if(has(farewell,'stay'))return '체험에서 왕자는 제비에게 가도 좋다고 말했어요. 제비는 그 말을 듣고 하루 더 머물기로 했어요.';

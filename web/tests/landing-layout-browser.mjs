@@ -156,8 +156,7 @@ try {
     await page.evaluate(() => { delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); });
     await playing(page, 'landing-atmosphere-wide-v1.mp4');
     evidence.video.push({ step: 'hidden tab pauses and returns', ...await state(page) });
-    await page.locator('[data-dialog="settings-dialog"]').click(); await page.locator('[data-setting-page="screen"]').click();
-    await page.locator('#motion-preference').selectOption('reduce');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => !document.documentElement.dataset.bgVideo && document.querySelector('.story-video').paused);
     evidence.video.push({ step: 'choosing reduced motion returns to the still', ...await state(page) });
     await page.context().close();

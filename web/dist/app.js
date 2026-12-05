@@ -1,50 +1,52 @@
 import { mountReadingSettings } from './react/reading-settings.js';
 import { currentTurnNotice, subscribeTurnNotice } from './turn-notice.js';
-const settings = mountReadingSettings({ autoplay: true, turnNotice: { getSnapshot: currentTurnNotice, subscribe: subscribeTurnNotice } }).store;
+mountReadingSettings({ autoplay: true, turnNotice: { getSnapshot: currentTurnNotice, subscribe: subscribeTurnNotice } });
 const root = document.documentElement;
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const bgVideo = document.querySelector('.story-video');
+const backgroundToggle = document.querySelector('#landing-background-toggle');
 const portraitQuery = window.matchMedia('(max-aspect-ratio: 3/4)');
-const reducedMotion = () => settings.getSnapshot().preferences.motion === 'reduce' || motionQuery.matches;
-const videoGestureEvents = ['click', 'keydown', 'touchend'];
-let videoGestureRetry = null;
+const canShowVideo = () => !motionQuery.matches && !navigator.connection?.saveData;
+const backgroundPaused = () => root.hasAttribute('data-landing-background-paused');
 let videoPlayAttempt = 0;
 
-function clearVideoGestureRetry() {
-  if (!videoGestureRetry) return;
-  videoGestureEvents.forEach(type => document.removeEventListener(type, videoGestureRetry, true));
-  videoGestureRetry = null;
+function setBackgroundPaused(paused) {
+  root.toggleAttribute('data-landing-background-paused', paused);
+  if (backgroundToggle) backgroundToggle.textContent = paused ? '배경 재생' : '배경 멈추기';
 }
 
-function retryVideoOnGesture() {
-  if (videoGestureRetry) return;
-  videoGestureRetry = event => {
-    if (event.isTrusted) syncBackgroundVideo();
-  };
-  videoGestureEvents.forEach(type => document.addEventListener(type, videoGestureRetry, true));
-}
-
-// The landscape background video plays only on the visible landing; reduced motion and portrait keep the still image.
+// Keep the matching illustration visible until the selected clip starts playing.
 function syncBackgroundVideo() {
+  if (backgroundToggle) backgroundToggle.hidden = motionQuery.matches;
   if (!bgVideo) return;
   const attempt = ++videoPlayAttempt;
-  const shown = !reducedMotion() && !portraitQuery.matches && !navigator.connection?.saveData;
-  const active = shown && document.visibilityState === 'visible' && !document.body.classList.contains('in-story') && !document.querySelector('dialog[open]');
-  if (!shown) delete root.dataset.bgVideo;
+  const portraitSource = portraitQuery.matches ? bgVideo.dataset.portraitSrc ?? null : null;
+  const sourceChanged = bgVideo.getAttribute('src') !== portraitSource;
+  const shown = canShowVideo();
+  const active = shown && !backgroundPaused() && document.visibilityState === 'visible' && !document.body.classList.contains('in-story') && !document.querySelector('dialog[open]');
+  if (!shown || sourceChanged) delete root.dataset.bgVideo;
   if (active) {
-    clearVideoGestureRetry();
+    if (sourceChanged) {
+      if (portraitSource) bgVideo.setAttribute('src', portraitSource);
+      else bgVideo.removeAttribute('src');
+      bgVideo.load();
+    }
     bgVideo.play().catch(error => {
       if (attempt !== videoPlayAttempt || !bgVideo.paused) return;
       delete root.dataset.bgVideo;
-      if (error?.name === 'NotAllowedError') retryVideoOnGesture();
+      if (error?.name === 'NotAllowedError') setBackgroundPaused(true);
     });
   }
   else bgVideo.pause();
 }
 
+backgroundToggle?.addEventListener('click', () => {
+  setBackgroundPaused(!backgroundPaused());
+  syncBackgroundVideo();
+});
 motionQuery.addEventListener('change', syncBackgroundVideo);
 if (bgVideo) {
-  bgVideo.addEventListener('playing', () => { if (!bgVideo.paused && bgVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !reducedMotion() && !portraitQuery.matches) root.dataset.bgVideo = 'playing'; });
+  bgVideo.addEventListener('playing', () => { if (!bgVideo.paused && bgVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && canShowVideo() && !backgroundPaused()) root.dataset.bgVideo = 'playing'; });
   bgVideo.addEventListener('error', () => delete root.dataset.bgVideo, true);
   portraitQuery.addEventListener('change', syncBackgroundVideo);
   document.addEventListener('visibilitychange', syncBackgroundVideo);
@@ -52,12 +54,6 @@ if (bgVideo) {
   document.querySelectorAll('dialog').forEach(dialog => new MutationObserver(syncBackgroundVideo).observe(dialog, { attributes: true, attributeFilter: ['open'] }));
 }
 syncBackgroundVideo();
-let previousPreferences = settings.getSnapshot().preferences;
-settings.subscribe(() => {
-  if (previousPreferences === settings.getSnapshot().preferences) return;
-  previousPreferences = settings.getSnapshot().preferences;
-  syncBackgroundVideo();
-});
 document.querySelectorAll('[data-dialog]:not([data-dialog="settings-dialog"])').forEach((button) => {
   button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
 });

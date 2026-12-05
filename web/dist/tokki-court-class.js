@@ -1,9 +1,13 @@
+import { enableLegacyLocalIds } from './local-id.js';
 // A separate court-only class manuscript, derived from the solo rules of one edition.
 // v1 replays the v4 rules for classes opened before Phase K; v2 follows the v5 other-medicine branch.
 import { createExperience, enterCourt, availableActions, applyAction, outcome, turnPrompt, legacyVersion, currentVersion } from './tokki-experience-engine.js';
 import { actions, originalPages, provenance } from './tokki-experience-data.js';
 import { originalPages as readingR2 } from './tokki-experience-data-v5r2.js';
 import { originalPages as readingR2Interim } from './tokki-experience-data-v5r2-interim.js';
+
+enableLegacyLocalIds();
+
 const art = { src: 'assets/pov/court-immersive-v4.webp', width: 1672, height: 941, alt: '내 앞에서 용왕이 말을 건네고 자라가 곁에서 듣고 있다.' };
 function courtWork(edition, version, shoreActions, sourceExplanation, order = [originalPages[1], originalPages[0], originalPages[2]]) {
   const nodes = {}, endings = {}, queue = [{ key: 'court', attempt: enterCourt(createExperience(edition)) }];

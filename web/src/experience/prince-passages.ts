@@ -21,8 +21,19 @@ export function passagePages(text: string, target = 220): string[] {
 
 export type FittedPassage = { page: number; offset: number; text: string };
 
-export function fitPassages(pages: readonly string[], fits: (text: string) => boolean): FittedPassage[] {
+export function fitPassages(pages: readonly string[], fits: (text: string) => boolean, continuous = false): FittedPassage[] {
   const fitted: FittedPassage[] = [];
+  if (continuous && pages.length > 1) {
+    // Reflow scene prose across its old page breaks, keeping saved (page, offset) bookmarks.
+    const chunks = fitPassages([pages.join('')], fits);
+    let page = 0, start = 0;
+    return chunks.map(chunk => {
+      while (page < pages.length - 1 && start + pages[page]!.length <= chunk.offset) {
+        start += pages[page++]!.length;
+      }
+      return { page, offset: chunk.offset - start, text: chunk.text };
+    });
+  }
   pages.forEach((text, page) => {
     if (fits(text) || !text.trim()) {
       fitted.push({ page, offset: 0, text });
@@ -48,6 +59,23 @@ export function fitPassages(pages: readonly string[], fits: (text: string) => bo
           prefix += character;
         }
         end = offset + Math.max(1, prefix.length);
+      }
+      // Share a short tail between the last two pages. Prefer a complete sentence.
+      const maxEnd = end;
+      const tail = text.slice(maxEnd).trim();
+      const sentenceEnd = (cut: number) => /[.!?。！？][”’"'」』)]*\s*$/u.test(text.slice(offset, cut));
+      if (tail && (tail.length < 28 || tail.split(/\s+/u).length < 4) && fits(text.slice(end))) {
+        const middle = (offset + text.length) / 2;
+        const cuts = remaining.slice(0, low).filter(cut => cut < maxEnd && cut > offset);
+        cuts.sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle));
+        const balanced = cuts.filter(cut => Math.min(cut - offset, text.length - cut) >= (text.length - offset) / 4);
+        const substantial = balanced.filter(cut => text.slice(offset, cut).trim().split(/\s+/u).length >= 3
+          && text.slice(cut).trim().split(/\s+/u).length >= 3);
+        const cut = [...substantial.filter(sentenceEnd), ...substantial, ...balanced].find(cut => fits(text.slice(cut)));
+        if (cut !== undefined) end = cut;
+      } else if (tail && low > 1) {
+        const nearby = remaining.slice(0, low).filter(cut => cut - offset >= (maxEnd - offset) * 0.75);
+        end = nearby.reverse().find(sentenceEnd) ?? maxEnd;
       }
       fitted.push({ page, offset, text: text.slice(offset, end) });
       offset = end;

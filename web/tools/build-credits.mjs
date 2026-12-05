@@ -53,7 +53,7 @@ const media = {
   ],
   fonts: [
     { name: provenance.font.name, url: provenance.font.source, license: provenance.font.license },
-    ...[['나눔명조', 'web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf'], ['함렛', 'web/dist/assets/fonts/hahmlet/Hahmlet[wght].ttf']].map(([name, path]) => {
+    ...[['나눔명조', 'web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.woff2'], ['함렛', 'web/dist/assets/fonts/hahmlet/Hahmlet[wght].woff2']].map(([name, path]) => {
       const record = downloads.find(item => item.path === path);
       if (!record?.source_page || !known(record.license)) throw Error(`글꼴 증빙을 확인해 주세요: ${path}`);
       return { name, url: record.source_page, license: record.license };

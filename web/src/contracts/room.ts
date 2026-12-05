@@ -1,6 +1,6 @@
 import {array,object,text,numeric} from './common.ts';
 import {entryRoom} from './entry.ts';
-import {getEpisode,roleFor} from '../../dist/episode-registry.js';
+import {getEpisode} from '../../dist/episode-registry.js';
 import {historyOf,connectionText} from '../../dist/story-engine.js';
 import {choiceScene,comparisonGroups} from '../../dist/discussion-engine.js';
 import {discussionLocation,discussionPage} from '../../dist/discussion-ui.js';

@@ -138,6 +138,10 @@ try {
     assert(landscape.columns === 2 && landscape.side > landscape.bottom && landscape.overflow === 0, work);
     const reading = await geometry(page);
     await assertPageButton(page, page.locator('.scene-reading-nav .primary'), `${work} first scene`);
+    assert.equal(await page.locator('.paper-illustration .paper-work-title').count(), 0);
+    assert(await page.locator('[data-scene-passage]').evaluate(text =>
+      text.getBoundingClientRect().bottom <= text.parentElement.getBoundingClientRect().bottom + .5),
+    `${work}: whole passage fits on the page`);
     assert.deepEqual(reading.book, opening, `${work}: opening and scene use the same book frame`);
     if (await page.locator('.scene-reading-nav .primary').textContent() === '다음 쪽') {
       await page.locator('.scene-reading-nav .primary').click();

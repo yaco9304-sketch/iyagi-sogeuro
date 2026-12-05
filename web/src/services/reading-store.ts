@@ -11,6 +11,7 @@ export function createReadingStore({ assetBase, autoplay = false }: { assetBase:
     const value: unknown = JSON.parse(localStorage.getItem('iyagi-reading-settings') || 'null');
     if (value && typeof value === 'object' && !Array.isArray(value)) stored = Object.fromEntries(Object.entries(value));
   } catch {}
+  delete stored.motion;
   let snapshot: Snapshot = { preferences: readingPreferences(stored), notice: '', audio: { kind: 'loading' } };
   let session: MusicSession | undefined, resetRequested = false, disposed = false;
   const subscribers = new Set<() => void>(), motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,7 +19,7 @@ export function createReadingStore({ assetBase, autoplay = false }: { assetBase:
   function apply() {
     const { preferences } = snapshot, root = document.documentElement;
     root.style.setProperty('--read-scale', String(preferences.scale / 100));
-    root.dataset.motion = preferences.motion === 'reduce' || motionQuery.matches ? 'reduce' : 'normal';
+    root.dataset.motion = motionQuery.matches ? 'reduce' : 'normal';
     root.dataset.spacing = preferences.spacing; root.dataset.contrast = preferences.contrast;
   }
   function save(preferences: ReadingPreferences) {

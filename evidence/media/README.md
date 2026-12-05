@@ -1,6 +1,14 @@
 # 이미지·멀티미디어 증빙 이력
 
-- `inventory.json`: 프로젝트 내 이미지·영상·오디오·폰트 전수 목록, SHA256, 크기, 현재 사용 범위. node_modules/.git/graft/.iyagi-data 제외. ZIP 내부 미디어도 별도 목록.
+2026-12-02 미사용 가로 랜딩 시안 영상 두 형식을 로컬 보관 위치로 옮겼다. [이전·보관 경로와 해시](retired-web-media-2026-12-02.json).
+
+2026-12-02 공통 랜딩의 세로 영상을 Google Flow Veo 3.1 Lite로 생성했다. [입력·원본과 웹 적용본 해시, 자른 범위와 반복 편집](landing-portrait-flow-20261202.json).
+
+2026-12-02 결말 검수에 따라 토끼전 기존 후보 3컷과 행복한 왕자·홍길동전·벌거벗은 임금님의 신규 삽화 3컷을 연결했다. [장면별 입력·원본과 배포본 해시](ensemble-ending-illustrations-20261202.json).
+
+2026-12-02 토끼전 주요 정지 삽화 11컷과 홍길동전 어머니 관련 3컷을 OpenAI 내장 imagegen으로 새로 제작했다. [선정 후보와 쓰일 화면](../../output/assets/tokki-gildong-mother-2026-12-02/README.md) · [프롬프트·참조·생성 원본 및 WebP 해시](../../output/assets/tokki-gildong-mother-2026-12-02/provenance.json).
+
+- `inventory.json`: 프로젝트 내 이미지·영상·오디오·폰트 목록, SHA256, 크기, 현재 사용 범위. 의존성·실행 캐시와 `web/build`·`제출용`에 있는 배포 복사본은 제외한다. ZIP 내부 미디어도 별도 목록에 둔다.
 - `downloads.md` / `downloads.json`: 다운로드 출처·권리 표기. 미확인은 사용 허락을 뜻하지 않는다.
 - `ai-history.md` / `ai-history.json`: AI 생성 도구·프롬프트·참조 입력·원본 경로. 실제 모델명이 남아 있지 않으면 추정하지 않는다.
 - `inline-and-external.json`: 코드에 포함된 SVG/CSS와 프로젝트 밖 미채택 AI 초안 이력.
@@ -454,3 +462,7 @@ Claude Opus 5.5 검수의 율도국 입성과 행복한 왕자 결말 지적을 
 ### 2026-11-30 체험 전 펼침면 종이 질감
 
 OpenAI 내장 `image_gen.imagegen`에서 빈 섬유 종이 이미지를 한 장 생성했다. 참조 이미지를 도구에 넣지 않았다. 생성 PNG 원본을 보관하고 WebP로 인코딩해 다섯 작품의 체험 전 원작 읽기에 적용했다. 정확한 모델 ID는 도구 응답에서 확인되지 않았다. [프롬프트·원본·배포본 해시](../../output/assets/opening-paper-2026-11-30/provenance.json).
+
+## 2026-12-01 웹 배포 에셋 정리
+
+이전 복습 영상·배경·음악과 WebP·WOFF2로 제공하는 원본 17개를 배포 폴더 밖에 보관했다. 현재 재생하는 영상과 음악, 이미지와 글꼴은 기존 배포 파일을 사용한다. [이동 경로와 SHA-256](retired-web-media-2026-12-01.json)

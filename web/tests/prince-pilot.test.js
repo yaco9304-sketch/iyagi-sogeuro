@@ -27,3 +27,18 @@ test('fitting preserves the whole text and stable offsets for previously numbere
     pages.filter(page => page.page === authored).map(page => page.text).join('')), source);
   for (const page of pages) assert.equal(source[page.page].slice(page.offset, page.offset + page.text.length), page.text);
 });
+
+test('a scene reflows across old page breaks without losing an old bookmark', () => {
+ const source = ['뜰에 나가 보았다. ', '달이 뜨고 있었다. ', '누군가 문을 열었다. ', '뒤를 돌아보았다.'];
+ for (const limit of [20, 23, 29, 44]) {
+  const pages = fitPassages(source, text => text.length <= limit, true);
+  assert.equal(pages.map(page => page.text).join(''), source.join(''));
+  let consumed = 0;
+  for (const page of pages) {
+   assert.equal(source.slice(0, page.page).join('').length + page.offset, consumed);
+   assert(page.text.length <= limit);
+   assert(page.text.trim().split(/\s+/u).length > 2);
+   consumed += page.text.length;
+  }
+ }
+});

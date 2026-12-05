@@ -20,7 +20,7 @@ import {
 } from "../../dist/ensemble-literary-data.js";
 import { soloThoughts, appendSoloThought } from "../../dist/solo-to-class.js";
 import { characterScene } from "./legacy-scene-store.ts";
-import { reflection, original, sourcePage, history } from "./legacy-reading.ts";
+import { reflection, original } from "./legacy-reading.ts";
 import { briefing } from "../contracts/ensemble.ts";
 import { entryRoom } from "../contracts/entry.ts";
 import { array, object, text, numeric } from "../contracts/common.ts";

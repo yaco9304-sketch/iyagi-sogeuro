@@ -1,10 +1,11 @@
+import { newLocalId } from './local-id.js';
 import { speechLimit, validAuthoredSpeech } from './tokki-experience-engine.js';
 
 export { speechLimit, validAuthoredSpeech };
 
 export function createCharacterAttempt(work) {
   const state = { node: work.start, place: 'encounter', history: [], facts: {}, last: null, end: null, revision: 0 };
-  return { id: crypto.randomUUID(), version: work.version, episode: work.episode, role: work.role,
+  return { id: newLocalId(), version: work.version, episode: work.episode, role: work.role,
     parentId: null, checkpoint: structuredClone(state), state };
 }
 

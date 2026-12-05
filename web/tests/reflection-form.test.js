@@ -21,7 +21,7 @@ function finished(episode,form,lens,edition=ensembleVersion){
  const cmd=(i,b)=>store.command(students[i].snapshot.code,students[i].token,b);
  students.forEach((_,i)=>cmd(i,clean({...body(i,{type:'ready',ready:true}),ensembleRevision:undefined})));
  classroomCommand(store,t.snapshot.code,t.token,{type:'start',requestId:randomUUID()});
- for(let pair=0;pair<2;pair++)for(let n=0;state(pair*2).current.node!=='end';n++){assert(n<60);const i=pair*2+state(pair*2).current.actor,c=state(i).current;const ask=lens&&lensScene(episode,c.scene)&&!c.events.some(e=>e.actor===c.seat&&e.scene===c.scene&&e.lens);cmd(i,body(i,{action:c.choices[0].id,...(ask?{lens}:{})}));}
+ for(let pair=0;pair<2;pair++)for(let n=0;state(pair*2).current.node!=='end';n++){assert(n<60);const i=pair*2+state(pair*2).current.actor,c=state(i).current;const ask=lens&&lensScene(episode,c.scene)&&!c.events.some(e=>e.actor===c.seat&&e.scene===c.scene&&e.lens);cmd(i,body(i,{action:c.choices[0].id,speech:c.choices[0].label,...(ask?{lens}:{})}));}
  for(let i=0;i<4;i++)cmd(i,body(i,{action:'read-original'}));
  const page=ensembleSourcePages(episode,edition,0)[0], block=page.blocks.findIndex(b=>b!=='……'&&!b.startsWith('‘……’은'));
  return {store,t,state,body,cmd,mark:{page:page.index,block}};

@@ -1,4 +1,5 @@
 import { isEnsemble } from '../dist/ensemble-content.js';
+import { restoreEnsembleWorld } from '../dist/ensemble-engine.js';
 import { validEnsembleRoom } from './ensemble-flow.js';
 import { expiresAt } from './class-writing-store.js';
 import { isDialogueActivity, acceptsDialogueProtocol } from '../dist/dialogue-activity.js';
@@ -44,13 +45,24 @@ export class RoomStore {
     }
     requireState(!saved.classrooms || (typeof saved.classrooms === 'object' && !Array.isArray(saved.classrooms) && Object.values(saved.classrooms).every(value => value && Array.isArray(value.groups) && value.groups.every(code => saved.rooms[code]?.classroom === value.code))), '수업 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
     this.classrooms = structuredClone(saved.classrooms || {});
-    this.rooms = structuredClone(saved.rooms); this.backupOriginal = saved.version === 1 ? original : null;
+    const backup = original && { bytes: original, version: saved.version };
+    this.rooms = structuredClone(saved.rooms); this.backupOriginal = saved.version === 1 ? backup : null;
     let changed = false;
     for (const room of Object.values(this.rooms)) {
       if (!Object.hasOwn(room, 'activityVersion')) {
         room.episode ??= room.attempt?.episode || 'palace-draft-v2';
         requireState(getEpisode(room.episode), '방의 작품 정보를 읽지 못했어요.', 500);
       } else if (!discussionContentMatches(room)) continue;
+      if (isEnsemble(room) && Array.isArray(room.worlds)) {
+        room.worlds = room.worlds.map(savedWorld => {
+          const restored = restoreEnsembleWorld(savedWorld);
+          if (restored && restored !== savedWorld) {
+            this.backupOriginal = backup;
+            changed = true;
+          }
+          return restored ?? savedWorld;
+        });
+      }
       if (isEnsemble(room)) requireState(validEnsembleRoom(room), '역할 분담 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
       if (isDialogueActivity(room)) requireState(validDialogueRoom(room), '방 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
       requireState(validRoster(room), '방 기록을 읽지 못했어요. 원본을 보존했어요.', 500);
@@ -62,8 +74,8 @@ export class RoomStore {
   }
   backup() {
     if (!this.backupOriginal) return;
-    const original = this.backupOriginal, digest = createHash('sha256').update(original).digest('hex');
-    const target = `${this.file}.v1-${digest.slice(0, 12)}.bak`, temporary = `${target}.${randomUUID()}.tmp`;
+    const { bytes: original, version } = this.backupOriginal, digest = createHash('sha256').update(original).digest('hex');
+    const target = `${this.file}.v${version}-${digest.slice(0, 12)}.bak`, temporary = `${target}.${randomUUID()}.tmp`;
     let fd;
     try {
       fd = openSync(temporary, 'wx', 0o600); writeFileSync(fd, original); fsyncSync(fd); closeSync(fd); fd = undefined;

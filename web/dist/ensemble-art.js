@@ -1,18 +1,38 @@
+import { hasSpringEdition } from './ensemble-content.js';
 import { supportsEnsembleEvidence, isRevisedEdition } from './ensemble-content.js';
 import { ensembleArtCatalog as art } from './ensemble-art-catalog.js';
+
+const endingArt = {
+ palaceWait: ['tokki-palace-wait-v1', '토끼가 용궁의 닫힌 문 앞에서 기다린다.'],
+ solitaryShore: ['tokki-solitary-shore-v1', '혼자 물가에 닿은 자라.'],
+ courtDiscussion: ['tokki-court-discussion-v1', '용왕 앞에서 답을 기다리는 자라.'],
+ courtyard: ['gildong-empty-courtyard-v1', '사랑채 마루에서 내려다본 빈 마당.'],
+ springSquare: ['prince-spring-square-v1', '봄 햇빛이 드는 광장과 하나씩 열리는 창들.'],
+ palaceSteps: ['emperor-palace-steps-v1', '임금이 궁 밖 계단에 서서 길가 사람들에게 말한다.'],
+};
+
+function endingIllustration(key) {
+ const [name,alt]=endingArt[key];
+ return {src:`assets/scenes/${name}.webp`,small:`assets/scenes/${name}-640.webp`,width:1440,height:811,alt};
+}
 
 // This takes the same filtered view as the reader, never the world's private facts.
 export function ensembleArt(view) {
  if(!view)return null;
  const events=view.events||[],has=(node,action)=>events.some(e=>e.node===node&&(!action||e.action===action));
  const last=events.at(-1), pick=key=>art[key];
+ const revised=hasSpringEdition(view.edition), ending=view.ending?.id;
  const hasSceneMotion=view.edition==='ensemble-v8'||view.edition==='ensemble-v9'||isRevisedEdition(view.edition);
  switch(view.episode){
   case 'palace-draft-v4':
+   if(revised && (view.node==='palace-rabbit'||ending?.startsWith('held-'))){
+    if(view.seat===0)return endingIllustration('palaceWait');
+    return endingIllustration(has('palace-kept','plead-king')?'courtDiscussion':'solitaryShore');
+   }
    // ensemble-v11: the rabbit kept in the palace never reaches the shore.
    if(view.node?.startsWith('palace-')||has('palace-kept'))return pick('t03b');
    if(view.scene===2){
-    if(has('plea','plead'))return pick('t04');
+    if(has('plea','plead'))return pick(revised && ending && view.seat===1?'shore':'t04');
     const shore=pick('shore');
     return hasSceneMotion ? {...shore,motion:'assets/reactions/tokki-shore-motion.mp4'} : shore;
    }
@@ -21,10 +41,10 @@ export function ensembleArt(view) {
    if(has('relay','check'))return pick('t02b');
    return pick(view.seat===0?'court':'rabbit');
   case 'honggildong-v3':
-   if(view.edition==='ensemble-v12' && view.node==='end') {
-    if(view.ending?.id==='home-study')return {src:'assets/full-story/gildong-annex.webp',width:1200,height:800,alt:'별채 밖의 아버지와 창 안에서 글을 읽는 길동.'};
-    if(view.ending?.id==='home-mother')return pick(view.seat===0?'mother':'gildong-mother');
-    if(view.seat===1)return pick('father');
+   if(revised && view.node==='end') {
+    if(ending==='home-study')return {src:'assets/full-story/gildong-annex.webp',width:1200,height:800,alt:'별채 밖의 아버지와 창 안에서 글을 읽는 길동.'};
+    if(ending==='home-mother' && view.seat===0)return pick('mother');
+    if(view.seat===1)return endingIllustration('courtyard');
     if(view.scene===3)return {src:'assets/full-story/gildong-stone-gate.webp',width:1200,height:800,alt:'길동이 산속 돌문 앞에 서 있다.'};
    }
    if(view.scene===3)return null; // Original-reading bridge; no invented outside outcome.
@@ -36,11 +56,21 @@ export function ensembleArt(view) {
    }
    return pick(view.seat===0?'father':'gildong');
   case 'happy-prince-v1': {
-   if (view.edition === 'ensemble-v12') {
-    const winter = ['prince-winter', 'winter-memory'].includes(view.node);
+   if (revised) {
+    const blind = has('last-answer','deliver') || /아무것도 볼 수 없|앞을 볼 수 없/.test(view.text);
+    if ((ending==='spring-apart'||view.node==='spring-alone') && view.seat===1) return null;
+    if (ending?.startsWith('spring-') || ['spring-meeting','spring-answer','spring-alone'].includes(view.node)) {
+     return view.seat===0 && blind ? null : endingIllustration('springSquare');
+    }
+    if (ending==='blind'||ending==='grey') return view.seat===0 ? null : pick(ending==='grey'?'p04':'p05');
+    const winter = ['prince-winter', 'winter-window', 'winter-memory'].includes(view.node);
     const nile = ['egypt', 'nile-memory', 'spring-choice'].includes(view.node);
     if (winter || nile) {
-     if (view.seat === 0) return winter || has('prince-winter') ? pick('prince-winter') : pick('statue');
+     if (view.seat === 0) {
+      if (blind) return null;
+      if (winter || has('prince-winter')) return pick('prince-winter');
+      return pick(has('eye-answer','deliver')||has('eye-final','deliver')?'p03b':'statue');
+     }
      return nile || has('egypt') ? pick('prince-nile') : pick('statue');
     }
    }
@@ -71,6 +101,8 @@ export function ensembleArt(view) {
    }
    return pick(view.seat===0?'teacher':'s04');
   case 'emperor-clothes-v1':
+   if(revised && ending==='spoke-plainly')return endingIllustration('palaceSteps');
+   if(revised && ['to-the-end','child-stop','late-stop'].includes(ending))return pick('e04d');
    // ensemble-v11: after the empty loom is named there is no procession, so the palace image stays.
    if(view.node?.startsWith('exposed-')||has('exposed-weavers'))return pick('e03b');
    if(view.scene===2)return pick(has('last','pause')||has('king-final-word','pause')?'e04d':'procession');

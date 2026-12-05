@@ -24,7 +24,11 @@ node_modules/
 
 # Large local research/capture archives. Selected reference records and test
 # fixtures are explicitly tracked; adding a new archive file requires review.
-/output/
+/output/*
+!/output/references/
+/output/references/*
+!/output/references/분류별-목록.md
+/제출용/
 /reports/
 /research_notes/
 /지도서/

@@ -6,6 +6,565 @@
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
   "records": [
     {
+      "id": "ENDING-HYDROGEN-PENTIMENT-20261201",
+      "category": "visual_reference",
+      "organization": "Obsidian Entertainment / Xbox Game Studios",
+      "title": "Pentiment",
+      "year": 2022,
+      "urls": [
+        "https://www.youtube.com/watch?v=pTn13sBhMW8&t=6900s",
+        "https://www.youtube.com/watch?v=WznizlpaZfo&t=3700s"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "worker_recorded_gameplay_segments",
+      "read_scope": "Agy Hydrogen 보고. 실제 플레이 영상의 벽화 선택 1:55:00 및 완성 벽화 1:01:40",
+      "design_use": "장면에서 고른 증표가 그 자리의 그림으로 나타나는 방식",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "Hydrogen 확인 범위에 한정. 메인의 전체 영상·실행 화면 독립 재검증과 학생 효과 관찰은 없음.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-interaction-report.md",
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ],
+      "reused_existing_id": "GS-PENTIMENT-SITE-20261112"
+    },
+    {
+      "id": "ENDING-HYDROGEN-IF-FOUND-20261201",
+      "category": "visual_reference",
+      "organization": "DREAMFEEL / Annapurna Interactive",
+      "title": "If Found...",
+      "year": 2020,
+      "urls": [
+        "https://www.youtube.com/watch?v=P1I0Tn2booQ&t=3570s"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "worker_recorded_gameplay_segments",
+      "read_scope": "Agy Hydrogen 보고. 실제 플레이 영상 후반. 55:50 연필로 전환, 59:30 노트 마지막 면 입력",
+      "design_use": "학생이 표시한 문장에 밑줄이나 책갈피가 그 자리에서 남는 방식",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "Hydrogen 확인 범위에 한정. 메인의 전체 영상·실행 화면 독립 재검증과 학생 효과 관찰은 없음.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-interaction-report.md",
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-HYDROGEN-FLORENCE-20261201",
+      "category": "visual_reference",
+      "organization": "Mountains / Annapurna Interactive",
+      "title": "Florence",
+      "year": 2018,
+      "urls": [
+        "https://www.youtube.com/watch?v=vsajQL4vhuQ&t=1655s"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "worker_recorded_gameplay_segments",
+      "read_scope": "Agy Hydrogen 보고. 실제 플레이 영상 27:35 사진을 상자에 담는 장면과 28:10 그림이 전시된 장면",
+      "design_use": "한 가지 짧은 조작으로 이야기 속 물건에 의미를 싣는 방식",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "Hydrogen 확인 범위에 한정. 메인의 전체 영상·실행 화면 독립 재검증과 학생 효과 관찰은 없음.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-interaction-report.md",
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ],
+      "reused_existing_id": "CURSOR-FLORENCE-OFFICIAL-20261111"
+    },
+    {
+      "id": "ENDING-HYDROGEN-PUDDING-20261201",
+      "category": "visual_reference",
+      "organization": "Abby VanMuijen / Michelle Pera-McGhee / The Pudding",
+      "title": "How are you doing?",
+      "year": 2022,
+      "urls": [
+        "https://pudding.cool/2022/12/emotion-wheel/"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "worker_direct_interaction",
+      "read_scope": "Agy Hydrogen 보고. 웹 에세이의 감정 선택, 몸 그림 표시, 욕구 선택과 끝부분 요약 화면 직접 조작",
+      "design_use": "진행 도중의 입력과 마지막 해석을 겪은 대목 곁에 모으는 방식",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "Hydrogen 확인 범위에 한정. 메인의 전체 영상·실행 화면 독립 재검증과 학생 효과 관찰은 없음.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-interaction-report.md",
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-HYDROGEN-NYT-20261201",
+      "category": "visual_reference",
+      "organization": "Gregor Aisch / Amanda Cox / Kevin Quealy / The New York Times",
+      "title": "You Draw It: How Family Income Predicts Children’s College Chances",
+      "year": 2015,
+      "urls": [
+        "https://www.nytimes.com/interactive/2015/05/28/upshot/you-draw-it-how-family-income-affects-childrens-college-chances.html"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "worker_direct_interaction",
+      "read_scope": "Agy Hydrogen 보고. 웹 기사 빈 그래프에 예상선을 직접 그리고 실제 통계선과 함께 표시되는 결과까지 조작",
+      "design_use": "내 해석과 비교 대목을 한 화면에 남기는 참고. 문학 해석에 정오 판정을 도입하는 근거로 쓰지 않음.",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "Hydrogen 확인 범위에 한정. 메인의 전체 영상·실행 화면 독립 재검증과 학생 효과 관찰은 없음.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-interaction-report.md",
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-INTERACTION-WANDERSTOP-20261201",
+      "category": "visual_reference",
+      "organization": "Ivy Road / Annapurna Interactive",
+      "title": "Wanderstop",
+      "year": 2025,
+      "urls": [
+        "https://www.youtube.com/watch?v=g-1GwsnOT3w",
+        "https://www.gamesradar.com/games/simulation/just-making-a-cozy-game-isnt-enough-to-heal-a-person-why-wanderstop-and-its-blend-of-introspection-and-tea-making-has-stayed-with-me-throughout-2025/"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "recorded_gameplay_still_and_creator_interview",
+      "read_scope": "마지막 벤치 장면의 공개 플레이 영상 썸네일과 제작자 인터뷰를 열람",
+      "design_use": "마지막 행동이 펼쳐진 장면이 엔딩 화면에도 이어지는 방식",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "공개 영상 스틸에 나타난 한 경로에 한정. 게임 직접 실행이나 모든 결말 대조는 하지 않음.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-INTERACTION-BURLY-20261201",
+      "category": "visual_reference",
+      "organization": "Brain&Brain / Game Developers Conference",
+      "title": "Burly Men at Sea",
+      "year": 2016,
+      "urls": [
+        "https://burlymenatsea.com/books",
+        "https://media.gdcvault.com/gdc2018/presentations/Dena_Christy_TheSecretsTo.pdf#page=34"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "developer_site_and_case_study_slide",
+      "read_scope": "제작사 책 안내와 GDC 2018 Christy Dena 발표 자료 PDF 34쪽의 화면·인쇄본 관찰",
+      "design_use": "선택 결과를 해당 플레이에서 실제로 겪은 대목에 연결해 다시 읽는 방식",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "게임 직접 실행·구매 없음. 다른 작품에 적용했을 때의 효과는 미검증.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-INTERACTION-PINE-20261201",
+      "category": "visual_reference",
+      "organization": "The Goggles / National Film Board of Canada",
+      "title": "Welcome to Pine Point",
+      "year": 2011,
+      "urls": [
+        "https://pinepoint.nfb.ca/one-for-the-road/1",
+        "https://collection.nfb.ca/interactive/welcome_to_pine_point/"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "direct_browser_chapter",
+      "read_scope": "초기 화면에서 마지막 장 One for the Road로 이동해 배경 영상, 글 배치와 외부 동선을 직접 확인",
+      "design_use": "마지막 행동이나 관찰 사실 한 가지로 장면을 마무리하는 배치",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "웹 다큐멘터리 한 장의 직접 관찰. 플레이어 선택에 따라 바뀌는 분기 사례는 아님.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-INTERACTION-BOAT-20261201",
+      "category": "visual_reference",
+      "organization": "Matt Huynh / Nam Le / SBS",
+      "title": "The Boat",
+      "year": 2015,
+      "urls": [
+        "https://www.sbs.com.au/theboat/",
+        "https://www.sbs.com.au/aboutus/2015/04/29/sbs-online-releases-first-ever-interactive-graphic-novel/"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "direct_browser_chapter",
+      "read_scope": "웹 그래픽노블 6장에 진입해 장 도입과 후반 배 위에서 해치를 여는 흑백 삽화의 명암을 확인",
+      "design_use": "같은 장면 안에서 명암으로 마지막 행동에 시선을 모으는 구성",
+      "application_status": "독립 엔딩 설계 참고 후보",
+      "limitations": "열람한 6장 장면의 화면 연출만 참고. 작품 전편과 학생 적용 효과는 미확인.",
+      "rights": "공개 자료 열람용. 제품에 이미지와 영상 미사용.",
+      "evidence_paths": [
+        "output/development/ending-interaction-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "HYDROGEN-ENDING-FISH-20261201",
+      "category": "visual_reference",
+      "organization": "이준익 / 한국영상자료원",
+      "title": "자산어보",
+      "year": 2021,
+      "urls": [
+        "https://www.kmdb.or.kr/db/kor/detail/movie/K/22196/own/image",
+        "https://file.koreafilm.or.kr/still/copy/00/55/98/DST710481_01.jpg",
+        "https://file.koreafilm.or.kr/still/copy/00/55/98/DST710484_01.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "Agy Hydrogen 직접 열람 보고. 공식 스틸 6장",
+      "design_use": "카메라 거리 변화와 물건을 바라보는 인물의 시선",
+      "application_status": "독립 엔딩 비교 시안 설계 참고",
+      "limitations": "Hydrogen의 공개 이미지 열람 보고에 근거. 실물·전편 검증 범위는 원보고서 참고.",
+      "rights": "열람용. 제품에 이미지 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-report.md",
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "HYDROGEN-ENDING-LITERARY-FILM-20261201",
+      "category": "visual_reference",
+      "organization": "안재훈·한혜진 / 연필로 명상하기",
+      "title": "메밀꽃, 운수 좋은 날, 그리고 봄봄",
+      "year": 2014,
+      "urls": [
+        "https://studio-mwp.com/originalwork",
+        "https://www.kmdb.or.kr/db/kor/detail/movie/K/14342/own/image"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "Agy Hydrogen 직접 열람 보고. 옴니버스 정지 화면",
+      "design_use": "전경과 원경의 거리, 선과 표현 밀도의 차이",
+      "application_status": "독립 엔딩 비교 시안 설계 참고",
+      "limitations": "Hydrogen의 공개 이미지 열람 보고에 근거. 실물·전편 검증 범위는 원보고서 참고.",
+      "rights": "열람용. 제품에 이미지 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-report.md",
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "HYDROGEN-ENDING-YEONI-20261201",
+      "category": "visual_reference",
+      "organization": "백희나 / 스토리보울",
+      "title": "연이와 버들 도령",
+      "year": null,
+      "urls": [
+        "https://www.storybowl.com/books/picture-books/yeoni"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "Agy Hydrogen 직접 열람 보고. 출판사 도서 표지 도판",
+      "design_use": "인물의 크기와 소재 배치를 통한 정서 전달",
+      "application_status": "독립 엔딩 비교 시안 설계 참고",
+      "limitations": "Hydrogen의 공개 이미지 열람 보고에 근거. 실물·전편 검증 범위는 원보고서 참고.",
+      "rights": "열람용. 제품에 이미지 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-report.md",
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "HYDROGEN-ENDING-WAVE-20261201",
+      "category": "visual_reference",
+      "organization": "이수지",
+      "title": "파도야 놀자",
+      "year": 2008,
+      "urls": [
+        "https://www.suzylee.co.kr/21/?idx=74",
+        "https://www.suzylee.co.kr/21/?idx=75"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "Agy Hydrogen 직접 열람 보고. 작가가 공개한 원화 포스터 2장",
+      "design_use": "먹선, 제한된 채색과 비워 둔 종이",
+      "application_status": "독립 엔딩 비교 시안 설계 참고",
+      "limitations": "Hydrogen의 공개 이미지 열람 보고에 근거. 실물·전편 검증 범위는 원보고서 참고.",
+      "rights": "열람용. 제품에 이미지 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-report.md",
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "HYDROGEN-ENDING-HOPPER-20261201",
+      "category": "visual_reference",
+      "organization": "스튜디오 fnt / 서울시립미술관",
+      "title": "에드워드 호퍼: 길 위에서",
+      "year": 2023,
+      "urls": [
+        "https://studiofnt.com/Edward-Hopper-From-City-to-Coast"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "Agy Hydrogen 직접 열람 보고. 디자이너 포트폴리오의 전시 현수막 설치 사진",
+      "design_use": "도판과 한글 제목의 공간 분리",
+      "application_status": "독립 엔딩 비교 시안 설계 참고",
+      "limitations": "Hydrogen의 공개 이미지 열람 보고에 근거. 실물·전편 검증 범위는 원보고서 참고.",
+      "rights": "열람용. 제품에 이미지 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-report.md",
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "HYDROGEN-ENDING-CHANG-20261201",
+      "category": "visual_reference",
+      "organization": "슬기와 민 / 양주시립장욱진미술관",
+      "title": "보이는 선, 보이지 않는 결",
+      "year": null,
+      "urls": [
+        "https://www.sulki-min.com/wp/visible-lines-invisible-grain-brochure-kr/",
+        "https://www.sulki-min.com/wp/wp-content/uploads/2026/04/ChangUcchin-brochure-3.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "Agy Hydrogen 직접 열람 보고. 공식 포트폴리오의 브로슈어 표지·펼침면",
+      "design_use": "도판과 설명의 정렬 및 무광 여백",
+      "application_status": "독립 엔딩 비교 시안 설계 참고",
+      "limitations": "Hydrogen의 공개 이미지 열람 보고에 근거. 실물·전편 검증 범위는 원보고서 참고.",
+      "rights": "열람용. 제품에 이미지 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/hydrogen-report.md",
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-CROSSMEDIA-SOPYONJE-20261201",
+      "category": "visual_reference",
+      "organization": "임권택 / 태흥영화 / 한국영상자료원",
+      "title": "서편제",
+      "year": 1993,
+      "urls": [
+        "https://www.koreafilm.or.kr/movie/PM_002685",
+        "https://www.koreafilm.or.kr/collection/CI_00000018",
+        "https://www.koreafilm.or.kr/upload/editorimage/0ae3f10e-b808-44ff-94bb-99cf05e496e2.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "상영 소개, 태흥영화 기증 홍보 스틸, 비공식 황톳길 클립 대표 이미지",
+      "design_use": "인물보다 한 걸음 떨어진 시점과 공간이 남기는 여운",
+      "application_status": "시각 참고 후보",
+      "limitations": "복원본 전편·실제 타임코드 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-CROSSMEDIA-KAGUYA-20261201",
+      "category": "visual_reference",
+      "organization": "다카하타 이사오 / 스튜디오 지브리",
+      "title": "가구야 공주 이야기",
+      "year": 2013,
+      "urls": [
+        "https://www.ghibli.jp/works/kaguyahime/",
+        "https://www.ghibli.jp/gallery/kaguyahime004.jpg",
+        "https://www.ghibli.jp/gallery/kaguyahime005.jpg",
+        "https://www.ghibli.jp/gallery/kaguyahime042.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "공식 갤러리 20장 정지 화면 대조",
+      "design_use": "같은 매체 안에서 인물 크기·움직임·배경 채색과 선의 밀도 변화",
+      "application_status": "시각 참고 후보",
+      "limitations": "정지 화면 관찰. 전편 재생과 장면별 시간 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-CROSSMEDIA-BUCKWHEAT-20261201",
+      "category": "visual_reference",
+      "organization": "안재훈·한혜진 / 연필로 명상하기 / 부산국제영화제",
+      "title": "메밀꽃 필 무렵",
+      "year": 2012,
+      "urls": [
+        "https://www.biff.kr/kor/html/archive/arc_history_view.asp?kind=history&m_idx=7275&pyear=2012",
+        "https://www.biff.kr/9611_DATA/FILM_PHOTO/2012/Official/1347199447.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "부산국제영화제 2012년 단편 소개와 정지 화면 1장",
+      "design_use": "밤 장면의 깊이와 작은 인물, 자연광의 범위",
+      "application_status": "시각 참고 후보",
+      "limitations": "단편 정지 화면. 상영 영상 전체 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-CROSSMEDIA-MOON-POPS-20261201",
+      "category": "visual_reference",
+      "organization": "백희나 / Owlkids",
+      "title": "Moon Pops (달 샤베트 영문판)",
+      "year": 2021,
+      "urls": [
+        "https://us.owlkids.com/products/moon-pops",
+        "https://edelweiss-assets.abovethetreeline.com/IN/supplemental/9781771474290_sample.pdf#page=10",
+        "https://edelweiss-assets.abovethetreeline.com/IN/supplemental/9781771474290_sample.pdf#page=18"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "출판사 소개 및 교정 견본의 본문 16–17쪽·32–33쪽 렌더링 열람",
+      "design_use": "작은 광원을 사건에 연결하고 마지막 펼침면의 그림 크기와 여백을 바꾸는 방식",
+      "application_status": "시각 참고 후보",
+      "limitations": "영문 교정용 견본. 인쇄 실물 및 한국어판 같은 펼침면 미대조.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-CROSSMEDIA-SHAPE-OF-TIME-20261201",
+      "category": "visual_reference",
+      "organization": "슬기와 민 / 필라델피아미술관",
+      "title": "The Shape of Time: Korean Art after 1989",
+      "year": 2023,
+      "urls": [
+        "https://www.sulki-min.com/wp/the-shape-of-time-korean-art-after-1989/",
+        "https://www.sulki-min.com/wp/wp-content/uploads/2024/02/SoT-book-5.png",
+        "https://www.sulki-min.com/wp/wp-content/uploads/2024/02/SoT-book-11.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "published_stills_or_spreads",
+      "read_scope": "디자이너 공식 포트폴리오의 도판 사진 3·5·8·11번",
+      "design_use": "이미지와 문장의 분리, 장 제목과 본문의 위계",
+      "application_status": "시각 참고 후보",
+      "limitations": "사진 4장. 도록 전체와 실물 미열람.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-crossmedia-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-VISUAL-BANNER-20261201",
+      "category": "visual_reference",
+      "organization": "Stoic",
+      "title": "The Banner Saga",
+      "year": 2014,
+      "urls": [
+        "https://store.steampowered.com/app/237990/The_Banner_Saga",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/237990/ss_fa141a65b0690cd4c72b8f2898185646ce316bb4.600x338.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "static_images",
+      "read_scope": "Agy Hydrogen 공식 홍보 정지 화면 열람 및 메인의 공식 갤러리 축소본 8장 대조",
+      "design_use": "따뜻한 광원과 푸른 그림자를 장면 안에서 분리",
+      "application_status": "시각 참고 후보",
+      "limitations": "공식 홍보 정지 화면. 엔딩 및 게임 실행 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-visual-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-VISUAL-FIRE-EMBLEM-20261201",
+      "category": "visual_reference",
+      "organization": "Intelligent Systems / Nintendo",
+      "title": "Fire Emblem: The Blazing Blade",
+      "year": 2003,
+      "urls": [
+        "https://www.vgmuseum.com/end/gba/a/fembleme.htm",
+        "https://www.vgmuseum.com/end/gba/a/fembleme-293.png"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "static_images",
+      "read_scope": "Agy Hydrogen 비공식 GBA 엔딩 아카이브 열람 및 레베카 개인 후일담 캡처 메인 확인",
+      "design_use": "인물 삽화와 짧은 후일담을 한 화면에 두는 방식",
+      "application_status": "시각 참고 후보",
+      "limitations": "비공식 아카이브의 실제 게임 정지 캡처. 실행 및 전환 재현 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-visual-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-VISUAL-SEASON-20261201",
+      "category": "visual_reference",
+      "organization": "Scavengers Studio",
+      "title": "SEASON: A letter to the future",
+      "year": 2023,
+      "urls": [
+        "https://www.play-season.com/media",
+        "https://cdn.prod.website-files.com/6400974f13eb35833fbf3985/641b1c90883a006d7aa3c475_10_Estelle_Rain.webp"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "official_page_and_static_images",
+      "read_scope": "공식 미디어 페이지와 비 오는 장면 스크린샷 1장",
+      "design_use": "밤 장면의 제한된 팔레트와 건물 그늘을 활용한 제목 여백",
+      "application_status": "시각 참고 후보",
+      "limitations": "정지 화면만 관찰. 실제 게임 환경과 엔딩 전환 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-visual-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-VISUAL-OPUS-20261201",
+      "category": "visual_reference",
+      "organization": "SIGONO",
+      "title": "OPUS: Echo of Starsong",
+      "year": 2021,
+      "urls": [
+        "https://www.sigono.com/presskit-studio",
+        "https://www.sigono.com/assets/presskit/echo-of-starsong/screenshot-04.webp"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "official_page_and_static_images",
+      "read_scope": "공식 소개와 스크린샷 1·3·4번. 4번의 장면 아래 짧은 대사 확인",
+      "design_use": "그림 속 밝은 부분과 한 문장의 가독 영역 구별",
+      "application_status": "시각 참고 후보",
+      "limitations": "정지 화면만 관찰. 실제 게임 환경과 엔딩 전환 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-visual-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-VISUAL-PM2-20261201",
+      "category": "visual_reference",
+      "organization": "Bliss Brain",
+      "title": "Princess Maker 2 Regeneration",
+      "year": 2024,
+      "urls": [
+        "https://blissbrain.co.jp/pm2rg-e/",
+        "https://blissbrain.co.jp/assets/Product/PM2RG/Ending.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "official_page_and_static_images",
+      "read_scope": "공식 소개와 엔딩 인물 삽화 비교 1장",
+      "design_use": "경로에서 달라진 행동을 인물 자세로 보여 주는 결말 삽화",
+      "application_status": "시각 참고 후보",
+      "limitations": "정지 화면만 관찰. 실제 게임 환경과 엔딩 전환 미확인.",
+      "rights": "공개 자료 열람용. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-visual-references-2026-12-01/report.md"
+      ]
+    },
+    {
+      "id": "ENDING-VISUAL-DANWON-20261201",
+      "category": "visual_reference",
+      "organization": "김홍도 / 국립중앙박물관",
+      "title": "《단원 풍속도첩》 〈빨래터〉",
+      "year": null,
+      "urls": [
+        "https://www.museum.go.kr/MUSEUM/contents/M0504000000.do?relicId=539&schM=view",
+        "https://commons.wikimedia.org/wiki/File:Danwon-Bbalrae.teo.jpg"
+      ],
+      "accessed_on": "2026-12-01",
+      "read_level": "collection_page_and_static_reproduction",
+      "read_scope": "박물관 소장품 설명 및 Wikimedia Commons의 공개 도판 1장",
+      "design_use": "마을 장면의 먹선·옅은 담채와 손동작에 집중한 인물 묘사",
+      "application_status": "시각 참고 후보",
+      "limitations": "작품 삽화용 화풍 참고. 배경 및 인물 고증 전체의 근거가 아니다.",
+      "rights": "박물관 소장품 페이지 공공누리 1유형. 열람 도판은 Commons에 퍼블릭 도메인 표시. 제품 미사용.",
+      "evidence_paths": [
+        "output/development/ending-visual-references-2026-12-01/report.md"
+      ]
+    },
+    {
       "id": "LANDING-FLOW-10S-20261129",
       "category": "technical_document",
       "organization": "Google Flow Help",
@@ -11337,10 +11896,12 @@
       "design_use": "역할 속 대안 행동 시도와 장면 재구성을 문학 해석 활동으로 번안",
       "limitations": "학회 입장문. 디지털 분기 앱의 효과 실험이 아님.",
       "accessed_on": "2026-11-11",
-      "application_status": "설계 기준/조사 후보 기록. 제품 분기 미반영.",
+      "application_status": "v9 검토와 v10 분기 조건·원작 비교 활동에 적용.",
       "evidence_paths": [
         "output/development/literary-depth-reset-2026-11-11/branch-basis.md",
-        "output/development/literary-depth-reset-2026-11-11/sources.json"
+        "output/development/literary-depth-reset-2026-11-11/sources.json",
+        "output/references/branch-design-papers/README.md",
+        "output/references/branch-design-papers/claude-analysis.md"
       ],
       "followup_checks": [
         {
@@ -11348,6 +11909,10 @@
           "scope": "공식 본문/초록 재확인; 개별 가상 대사나 교육효과 입증으로 쓰지 않음",
           "evidence": "output/development/literary-refinement-2026-11-12/source-check.md"
         }
+      ],
+      "application_history": [
+        "설계 기준/조사 후보 기록. 제품 분기 미반영.",
+        "v9 검토와 v10 분기 조건·원작 비교 활동에 적용."
       ]
     },
     {
@@ -11373,10 +11938,12 @@
       "design_use": "바뀐 조건에 따른 인과적 일관성·관련 없는 조건 보존을 분기 제작 규칙으로 응용",
       "limitations": "NLP 서사 생성/평가 논문. 초등학생 문학 수용성 효과나 개별 작품 분기의 타당성을 검증하지 않음.",
       "accessed_on": "2026-11-11",
-      "application_status": "설계 기준/조사 후보 기록. 제품 분기 미반영.",
+      "application_status": "v9 검토와 v10 분기 조건·원작 비교 활동에 적용.",
       "evidence_paths": [
         "output/development/literary-depth-reset-2026-11-11/branch-basis.md",
-        "output/development/literary-depth-reset-2026-11-11/sources.json"
+        "output/development/literary-depth-reset-2026-11-11/sources.json",
+        "output/references/branch-design-papers/README.md",
+        "output/references/branch-design-papers/claude-analysis.md"
       ],
       "followup_checks": [
         {
@@ -11384,6 +11951,10 @@
           "scope": "공식 본문/초록 재확인; 개별 가상 대사나 교육효과 입증으로 쓰지 않음",
           "evidence": "output/development/literary-refinement-2026-11-12/source-check.md"
         }
+      ],
+      "application_history": [
+        "설계 기준/조사 후보 기록. 제품 분기 미반영.",
+        "v9 검토와 v10 분기 조건·원작 비교 활동에 적용."
       ]
     },
     {
@@ -11403,10 +11974,16 @@
       "design_use": "역할 활동에서 이해를 드러내는 평가 설계의 후속 원문 검토 후보",
       "limitations": "초록을 근거로 상세 절차·효과량을 적용하지 않음. 교사 수업 사례를 디지털 앱 효과로 확대하지 않음.",
       "accessed_on": "2026-11-11",
-      "application_status": "설계 기준/조사 후보 기록. 제품 분기 미반영.",
+      "application_status": "v9 검토와 v10 분기 조건·원작 비교 활동에 적용.",
       "evidence_paths": [
         "output/development/literary-depth-reset-2026-11-11/branch-basis.md",
-        "output/development/literary-depth-reset-2026-11-11/sources.json"
+        "output/development/literary-depth-reset-2026-11-11/sources.json",
+        "output/references/branch-design-papers/README.md",
+        "output/references/branch-design-papers/claude-analysis.md"
+      ],
+      "application_history": [
+        "설계 기준/조사 후보 기록. 제품 분기 미반영.",
+        "v9 검토와 v10 분기 조건·원작 비교 활동에 적용."
       ]
     },
     {
@@ -18375,422 +18952,330 @@
       ]
     },
     {
-      "id": "BRANCH-NCTE-2020-20261111",
-      "category": "education-guidance",
-      "citekey": "NCTE2020Drama",
-      "organization": "National Council of Teachers of English",
-      "year": 2020,
-      "title": "Drama-Based Literacies",
+      "id": "WORK-TOKKI-VARIANTS-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "토끼전",
+      "authors": [
+        "정충권"
+      ],
+      "year": 2005,
+      "title": "<토끼전> 결말의 변이양상과 고소설의 존재 방식",
+      "journal": "새국어교육",
+      "issue": "71",
+      "pages": "521–540",
       "urls": [
-        "https://ncte.org/statement/drama-based-literacies/"
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001157703"
       ],
-      "read_scope": "공식 HTML Reading Texts·Interrogating Texts·교사 권고 관련 절 직접 열람.",
-      "design_use": "역할 속 대안 행동 시도와 장면 재구성을 문학 해석 활동으로 번안",
-      "limitations": "학회 입장문. 디지털 분기 앱의 효과 실험이 아님.",
-      "accessed_on": "2026-11-11",
-      "application_status": "v9 검토와 v10 분기 조건·원작 비교 활동에 적용.",
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "3절(PDF 5~13쪽)",
+      "design_use": "뭍에 오른 뒤 토끼·자라·용왕에게 남은 문제를 구별.",
+      "limitations": "이본별 후일담은 채택 토생전의 사건 근거로 바로 쓸 수 없다. KCI 서지와 제공 PDF의 쪽수는 각각 기록.",
+      "application_status": "작품별 분기 설계 검토 후보",
       "evidence_paths": [
-        "output/development/literary-depth-reset-2026-11-11/branch-basis.md",
-        "output/development/literary-depth-reset-2026-11-11/sources.json",
-        "output/references/branch-design-papers/README.md",
-        "output/references/branch-design-papers/claude-analysis.md"
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Jeong-2005-Tokki-Variants.pdf"
       ],
-      "followup_checks": [
-        {
-          "date": "2026-11-12",
-          "scope": "공식 본문/초록 재확인; 개별 가상 대사나 교육효과 입증으로 쓰지 않음",
-          "evidence": "output/development/literary-refinement-2026-11-12/source-check.md"
-        }
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Jeong-2005-Tokki-Variants.pdf",
+        "pages": 19,
+        "sha256": "d3acc533ddd90b89ac08262c070729b774c24926a917920223592da253e27de4",
+        "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
+      }
+    },
+    {
+      "id": "WORK-TOKKI-ENDINGS-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "토끼전",
+      "authors": [
+        "최어진"
+      ],
+      "year": 2020,
+      "title": "판소리 문학에 나타난 ‘뜻밖의 결말’의 양상과 의미 -<토끼전>과 <옹고집전>을 중심으로-",
+      "journal": "국문학연구",
+      "issue": "42",
+      "pages": "181–211",
+      "doi": "10.52723/JKL.42.181",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002653468"
+      ],
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "185~189쪽, 199~206쪽",
+      "design_use": "이본 결말과 장면 인과를 대조하는 제작자 참고.",
+      "limitations": "연구에 수록된 사례들은 복수 판본이다. 6학년 학생에게 바로 제시할 대목은 별도 선정.",
+      "application_status": "작품별 분기 설계 검토 후보",
+      "evidence_paths": [
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Choi-2020-Tokki-Endings.pdf"
+      ],
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Choi-2020-Tokki-Endings.pdf",
+        "pages": 31,
+        "sha256": "4ce2bc8af3d125b4bc85443097195349bf230979182b97ffe6306374d699b946",
+        "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
+      }
+    },
+    {
+      "id": "WORK-HONG-NARRATIVE-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "홍길동전",
+      "authors": [
+        "이상구"
+      ],
+      "year": 2013,
+      "title": "<홍길동전>의 서사전략과 작가의 현실인식",
+      "journal": "국어교육연구",
+      "issue": "52",
+      "pages": "309–352",
+      "doi": "10.17247/jklle.2013..52.309",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001744546"
+      ],
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "322~323쪽, 334~336쪽",
+      "design_use": "길동 개인의 처지와 이후 부패 관리 문제의 사건 범위를 구별.",
+      "limitations": "문학 해석이며 학생 학습효과 실증 자료는 없다.",
+      "application_status": "작품별 분기 설계 검토 후보",
+      "evidence_paths": [
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Lee-2013-Honggildong-Narrative.pdf"
+      ],
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Lee-2013-Honggildong-Narrative.pdf",
+        "pages": 44,
+        "sha256": "656c899b2f54c8eb0ad258ab7f99af152cd9828866210bafec8b112d61f4939e",
+        "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
+      }
+    },
+    {
+      "id": "WORK-HONG-TEXTBOOKS-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "홍길동전",
+      "authors": [
+        "정상원"
+      ],
+      "year": 2024,
+      "title": "현행 교과서를 통해 살펴본 <홍길동전> 교육의 현황과 과제-중학교 국어 교과서를 중심으로-",
+      "journal": "고전문학과 교육",
+      "issue": "55",
+      "pages": "35–82",
+      "doi": "10.17319/cle.2024..55.35",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003057399"
+      ],
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "48~50쪽",
+      "design_use": "호칭 허락, 길동의 떠남, 남은 신분 제약을 비교할 발문.",
+      "limitations": "중학교 교과서 분석이다. 초6에서의 표현과 활동 효과는 별도 확인.",
+      "application_status": "작품별 분기 설계 검토 후보",
+      "evidence_paths": [
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Jeong-2024-Honggildong-Textbooks.pdf"
+      ],
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Jeong-2024-Honggildong-Textbooks.pdf",
+        "pages": 48,
+        "sha256": "51a9243febc074e47ed1887c1d0f98c7c1ba55b886437db4983eba73c9d95894",
+        "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
+      }
+    },
+    {
+      "id": "WORK-SHIRT-GAZE-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "만년 샤쓰",
+      "authors": [
+        "김현숙"
+      ],
+      "year": 2017,
+      "title": "아동문학이 아동에 대한 시선을 처리하는 방식—1920년대 학교 관련 아동서사를 중심으로",
+      "journal": "아동청소년문학연구",
+      "issue": "20",
+      "pages": "289–316",
+      "doi": "10.24993/JKLCY.2017.06.20.289",
+      "urls": [
+        "https://doi.org/10.24993/JKLCY.2017.06.20.289"
+      ],
+      "accessed_on": "2026-11-30",
+      "read_level": "abstract_and_bibliography",
+      "read_scope": "발행 학회 목차, 발행처 연결 논문 초록과 서지",
+      "design_use": "창남이의 말과 행동, 교사·서술자의 추정, 창남이의 말할 범위를 구별.",
+      "limitations": "전문 미열람. 세부 텍스트 주장과 사례 인용은 보류.",
+      "application_status": "작품별 분기 설계 검토 후보",
+      "evidence_paths": [
+        "output/references/work-specific-literature-2026-11-30/README.md"
       ]
     },
     {
-      "id": "BRANCH-QIN-2019-20261111",
-      "category": "research-paper",
-      "citekey": "Qin2019Counterfactual",
+      "id": "WORK-SHIRT-TEACHER-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "만년 샤쓰",
       "authors": [
-        "Lianhui Qin",
-        "Antoine Bosselut",
-        "Ari Holtzman",
-        "Chandra Bhagavatula",
-        "Elizabeth Clark",
-        "Yejin Choi"
+        "박정애"
       ],
-      "year": 2019,
-      "title": "Counterfactual Story Reasoning and Generation",
-      "doi": "10.18653/v1/D19-1509",
+      "year": 2025,
+      "title": "교과서 수록 단편소설에서 교사-학생 관계의 형상화 양상 연구",
+      "journal": "방정환연구",
+      "volume": "7",
+      "issue": "1",
+      "pages": "113–136",
+      "doi": "10.33957/BJH.2025.13.5",
       "urls": [
-        "https://aclanthology.org/D19-1509/",
-        "https://aclanthology.org/D19-1509.pdf"
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003191124"
       ],
-      "read_scope": "학회 서지·초록, PDF 1–3쪽 초록·서론·2절·3.1 시작의 반환 본문. 전문 읽기 아님.",
-      "design_use": "바뀐 조건에 따른 인과적 일관성·관련 없는 조건 보존을 분기 제작 규칙으로 응용",
-      "limitations": "NLP 서사 생성/평가 논문. 초등학생 문학 수용성 효과나 개별 작품 분기의 타당성을 검증하지 않음.",
-      "accessed_on": "2026-11-11",
-      "application_status": "v9 검토와 v10 분기 조건·원작 비교 활동에 적용.",
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "119~120쪽, 125~126쪽",
+      "design_use": "선생님이 창남이의 설명을 듣고 수업에서의 판단을 고치는 이유를 읽기.",
+      "limitations": "관계 형상화에 대한 해석이다. 공감을 위해 가정사 공개가 필요하다는 근거는 없다.",
+      "application_status": "작품별 분기 설계 검토 후보",
       "evidence_paths": [
-        "output/development/literary-depth-reset-2026-11-11/branch-basis.md",
-        "output/development/literary-depth-reset-2026-11-11/sources.json",
-        "output/references/branch-design-papers/README.md",
-        "output/references/branch-design-papers/claude-analysis.md"
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Park-2025-Teacher-Student.pdf"
       ],
-      "followup_checks": [
-        {
-          "date": "2026-11-12",
-          "scope": "공식 본문/초록 재확인; 개별 가상 대사나 교육효과 입증으로 쓰지 않음",
-          "evidence": "output/development/literary-refinement-2026-11-12/source-check.md"
-        }
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Park-2025-Teacher-Student.pdf",
+        "pages": 24,
+        "sha256": "7687ab4f641c36db3e36d88bae3137f65e0fb8fc1e31ab4a54f0bb5ae132d90b",
+        "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
+      }
+    },
+    {
+      "id": "WORK-PRINCE-FAIRY-TALE-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "행복한 왕자",
+      "authors": [
+        "David M. Monaghan"
+      ],
+      "year": 1974,
+      "title": "The Literary Fairy-Tale: A Study of Oscar Wilde’s ‘The Happy Prince’ and ‘The Star-Child’",
+      "journal": "Canadian Review of Comparative Literature / Revue canadienne de littérature comparée",
+      "volume": "1",
+      "issue": "2",
+      "pages": "156–166",
+      "urls": [
+        "https://journals.library.ualberta.ca/crcl/index.php/crcl/article/view/2246"
+      ],
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "164~166쪽, 스캔 원문의 OCR 대조",
+      "design_use": "반복 부탁 중 제비의 태도가 바뀌는 계기와 시민의 가치 판단 정리.",
+      "limitations": "동화 형식 및 종교적 가치에 관한 문학 해석이다. 희생 여부를 학생 평가 점수로 삼을 근거는 없다.",
+      "application_status": "작품별 분기 설계 검토 후보",
+      "evidence_paths": [
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Monaghan-1974-Wilde.pdf"
+      ],
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Monaghan-1974-Wilde.pdf",
+        "pages": 11,
+        "sha256": "f5603eed767564c7f99ab7551aec096190543b391931d223958423b9b56676d4",
+        "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
+      }
+    },
+    {
+      "id": "WORK-PRINCE-TELEOLOGY-20261130",
+      "category": "research_paper",
+      "document_type": "doctoral_dissertation",
+      "work": "행복한 왕자",
+      "authors": [
+        "Justin T. Jones"
+      ],
+      "year": 2011,
+      "title": "Unmaking Progress: Individual and Social Teleology in Victorian Children’s Fiction",
+      "school": "University of North Texas",
+      "urls": [
+        "https://digital.library.unt.edu/ark:/67531/metadc67995/"
+      ],
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "151~153쪽",
+      "design_use": "제비의 행동으로 왕자도 바뀔 수 있는 반응 후보와 결말 발문에 참고.",
+      "limitations": "빅토리아 시대 아동문학을 분석한 박사학위논문이다. 논문의 관점을 여러 해석 중 하나로 사용.",
+      "application_status": "작품별 분기 설계 검토 후보",
+      "evidence_paths": [
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Jones-2011-PhD-Wilde.pdf"
+      ],
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Jones-2011-PhD-Wilde.pdf",
+        "pages": 250,
+        "sha256": "6ca99e23fe62517db178f8acb6c8b6cee4e10fb726539fdb0b8fa85352fb00cd",
+        "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
+      }
+    },
+    {
+      "id": "WORK-EMPEROR-DECEPTION-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "벌거벗은 임금님",
+      "authors": [
+        "Eli Park Sorensen",
+        "Lee Marvin Jin"
+      ],
+      "year": 2016,
+      "title": "H.C. 안데르센의 『벌거벗은 임금님』에 나타난 이중분절과 기만의 역학",
+      "journal": "인문학연구",
+      "issue": "51",
+      "pages": "467–492",
+      "uci": "G704-SER000012761.2016..51.002",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002087699"
+      ],
+      "accessed_on": "2026-11-30",
+      "read_level": "abstract_and_bibliography",
+      "read_scope": "KCI 공개 초록과 서지",
+      "design_use": "어린이의 말과 어른들의 반응을 각각 보여주는 설계 후보.",
+      "limitations": "전문 미열람. 사상 이론의 세부 적용은 보류.",
+      "application_status": "작품별 분기 설계 검토 후보",
+      "evidence_paths": [
+        "output/references/work-specific-literature-2026-11-30/README.md"
       ]
     },
     {
-      "id": "BRANCH-RAUSCH-2020-20261111",
-      "category": "research-paper",
-      "citekey": "Rausch2020ProcessDrama",
+      "id": "WORK-EMPEROR-IGNORANCE-20261130",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "work": "벌거벗은 임금님",
       "authors": [
-        "Nicole Rausch"
+        "Giampaolo Proni"
       ],
-      "year": 2020,
-      "title": "Process Drama: A Creative Way To Assess ELA Understanding",
-      "doi": "10.9707/2168-149X.2243",
+      "year": 2022,
+      "title": "The Emperor’s New Clothes: When Nothing is Everything",
+      "journal": "ZoneModa Journal",
+      "volume": "12",
+      "issue": "2",
+      "pages": "1–11",
+      "doi": "10.6092/issn.2611-0563/15755",
       "urls": [
-        "https://scholarworks.gvsu.edu/lajm/vol35/iss2/6/"
+        "https://zmj.unibo.it/article/view/15755"
       ],
-      "read_scope": "학술지 공식 페이지 서지·저자 정보·초록만 열람. PDF 전문 미열람.",
-      "design_use": "역할 활동에서 이해를 드러내는 평가 설계의 후속 원문 검토 후보",
-      "limitations": "초록을 근거로 상세 절차·효과량을 적용하지 않음. 교사 수업 사례를 디지털 앱 효과로 확대하지 않음.",
-      "accessed_on": "2026-11-11",
-      "application_status": "v9 검토와 v10 분기 조건·원작 비교 활동에 적용.",
+      "accessed_on": "2026-11-30",
+      "read_level": "full_text_selected_sections",
+      "read_scope": "5쪽, 8~9쪽",
+      "design_use": "직접 본 사실, 퍼진 말, 임금이 나중에 들은 말, 행렬의 계속을 사건에서 구별.",
+      "limitations": "사회심리 개념으로 문학 작품을 해석했다. 학생의 실제 집단 행동을 실증한 논문은 아니다.",
+      "application_status": "작품별 분기 설계 검토 후보",
       "evidence_paths": [
-        "output/development/literary-depth-reset-2026-11-11/branch-basis.md",
-        "output/development/literary-depth-reset-2026-11-11/sources.json",
-        "output/references/branch-design-papers/README.md",
-        "output/references/branch-design-papers/claude-analysis.md"
-      ]
+        "output/references/work-specific-literature-2026-11-30/README.md",
+        "output/references/work-specific-literature-2026-11-30/Emperor-2022-ZoneModa.pdf"
+      ],
+      "pdf": {
+        "path": "output/references/work-specific-literature-2026-11-30/Emperor-2022-ZoneModa.pdf",
+        "pages": 11,
+        "sha256": "cf17ec10ae71fde92c0f733d26aec4a0d063df9b1b0e1dfb4d788447e60656e8",
+        "rights": "CC BY 4.0. 발행처 공개 원문."
+      }
     },
-      {
-        "id": "WORK-TOKKI-VARIANTS-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "토끼전",
-        "authors": [
-          "정충권"
-        ],
-        "year": 2005,
-        "title": "<토끼전> 결말의 변이양상과 고소설의 존재 방식",
-        "journal": "새국어교육",
-        "issue": "71",
-        "pages": "521–540",
-        "urls": [
-          "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001157703"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "3절(PDF 5~13쪽)",
-        "design_use": "뭍에 오른 뒤 토끼·자라·용왕에게 남은 문제를 구별.",
-        "limitations": "이본별 후일담은 채택 토생전의 사건 근거로 바로 쓸 수 없다. KCI 서지와 제공 PDF의 쪽수는 각각 기록.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Jeong-2005-Tokki-Variants.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Jeong-2005-Tokki-Variants.pdf",
-          "pages": 19,
-          "sha256": "d3acc533ddd90b89ac08262c070729b774c24926a917920223592da253e27de4",
-          "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
-        }
-      },
-      {
-        "id": "WORK-TOKKI-ENDINGS-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "토끼전",
-        "authors": [
-          "최어진"
-        ],
-        "year": 2020,
-        "title": "판소리 문학에 나타난 ‘뜻밖의 결말’의 양상과 의미 -<토끼전>과 <옹고집전>을 중심으로-",
-        "journal": "국문학연구",
-        "issue": "42",
-        "pages": "181–211",
-        "doi": "10.52723/JKL.42.181",
-        "urls": [
-          "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002653468"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "185~189쪽, 199~206쪽",
-        "design_use": "이본 결말과 장면 인과를 대조하는 제작자 참고.",
-        "limitations": "연구에 수록된 사례들은 복수 판본이다. 6학년 학생에게 바로 제시할 대목은 별도 선정.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Choi-2020-Tokki-Endings.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Choi-2020-Tokki-Endings.pdf",
-          "pages": 31,
-          "sha256": "4ce2bc8af3d125b4bc85443097195349bf230979182b97ffe6306374d699b946",
-          "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
-        }
-      },
-      {
-        "id": "WORK-HONG-NARRATIVE-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "홍길동전",
-        "authors": [
-          "이상구"
-        ],
-        "year": 2013,
-        "title": "<홍길동전>의 서사전략과 작가의 현실인식",
-        "journal": "국어교육연구",
-        "issue": "52",
-        "pages": "309–352",
-        "doi": "10.17247/jklle.2013..52.309",
-        "urls": [
-          "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001744546"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "322~323쪽, 334~336쪽",
-        "design_use": "길동 개인의 처지와 이후 부패 관리 문제의 사건 범위를 구별.",
-        "limitations": "문학 해석이며 학생 학습효과 실증 자료는 없다.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Lee-2013-Honggildong-Narrative.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Lee-2013-Honggildong-Narrative.pdf",
-          "pages": 44,
-          "sha256": "656c899b2f54c8eb0ad258ab7f99af152cd9828866210bafec8b112d61f4939e",
-          "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
-        }
-      },
-      {
-        "id": "WORK-HONG-TEXTBOOKS-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "홍길동전",
-        "authors": [
-          "정상원"
-        ],
-        "year": 2024,
-        "title": "현행 교과서를 통해 살펴본 <홍길동전> 교육의 현황과 과제-중학교 국어 교과서를 중심으로-",
-        "journal": "고전문학과 교육",
-        "issue": "55",
-        "pages": "35–82",
-        "doi": "10.17319/cle.2024..55.35",
-        "urls": [
-          "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003057399"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "48~50쪽",
-        "design_use": "호칭 허락, 길동의 떠남, 남은 신분 제약을 비교할 발문.",
-        "limitations": "중학교 교과서 분석이다. 초6에서의 표현과 활동 효과는 별도 확인.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Jeong-2024-Honggildong-Textbooks.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Jeong-2024-Honggildong-Textbooks.pdf",
-          "pages": 48,
-          "sha256": "51a9243febc074e47ed1887c1d0f98c7c1ba55b886437db4983eba73c9d95894",
-          "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
-        }
-      },
-      {
-        "id": "WORK-SHIRT-GAZE-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "만년 샤쓰",
-        "authors": [
-          "김현숙"
-        ],
-        "year": 2017,
-        "title": "아동문학이 아동에 대한 시선을 처리하는 방식—1920년대 학교 관련 아동서사를 중심으로",
-        "journal": "아동청소년문학연구",
-        "issue": "20",
-        "pages": "289–316",
-        "doi": "10.24993/JKLCY.2017.06.20.289",
-        "urls": [
-          "https://doi.org/10.24993/JKLCY.2017.06.20.289"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "abstract_and_bibliography",
-        "read_scope": "발행 학회 목차, 발행처 연결 논문 초록과 서지",
-        "design_use": "창남이의 말과 행동, 교사·서술자의 추정, 창남이의 말할 범위를 구별.",
-        "limitations": "전문 미열람. 세부 텍스트 주장과 사례 인용은 보류.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md"
-        ]
-      },
-      {
-        "id": "WORK-SHIRT-TEACHER-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "만년 샤쓰",
-        "authors": [
-          "박정애"
-        ],
-        "year": 2025,
-        "title": "교과서 수록 단편소설에서 교사-학생 관계의 형상화 양상 연구",
-        "journal": "방정환연구",
-        "volume": "7",
-        "issue": "1",
-        "pages": "113–136",
-        "doi": "10.33957/BJH.2025.13.5",
-        "urls": [
-          "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003191124"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "119~120쪽, 125~126쪽",
-        "design_use": "선생님이 창남이의 설명을 듣고 수업에서의 판단을 고치는 이유를 읽기.",
-        "limitations": "관계 형상화에 대한 해석이다. 공감을 위해 가정사 공개가 필요하다는 근거는 없다.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Park-2025-Teacher-Student.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Park-2025-Teacher-Student.pdf",
-          "pages": 24,
-          "sha256": "7687ab4f641c36db3e36d88bae3137f65e0fb8fc1e31ab4a54f0bb5ae132d90b",
-          "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
-        }
-      },
-      {
-        "id": "WORK-PRINCE-FAIRY-TALE-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "행복한 왕자",
-        "authors": [
-          "David M. Monaghan"
-        ],
-        "year": 1974,
-        "title": "The Literary Fairy-Tale: A Study of Oscar Wilde’s ‘The Happy Prince’ and ‘The Star-Child’",
-        "journal": "Canadian Review of Comparative Literature / Revue canadienne de littérature comparée",
-        "volume": "1",
-        "issue": "2",
-        "pages": "156–166",
-        "urls": [
-          "https://journals.library.ualberta.ca/crcl/index.php/crcl/article/view/2246"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "164~166쪽, 스캔 원문의 OCR 대조",
-        "design_use": "반복 부탁 중 제비의 태도가 바뀌는 계기와 시민의 가치 판단 정리.",
-        "limitations": "동화 형식 및 종교적 가치에 관한 문학 해석이다. 희생 여부를 학생 평가 점수로 삼을 근거는 없다.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Monaghan-1974-Wilde.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Monaghan-1974-Wilde.pdf",
-          "pages": 11,
-          "sha256": "f5603eed767564c7f99ab7551aec096190543b391931d223958423b9b56676d4",
-          "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
-        }
-      },
-      {
-        "id": "WORK-PRINCE-TELEOLOGY-20261130",
-        "category": "research_paper",
-        "document_type": "doctoral_dissertation",
-        "work": "행복한 왕자",
-        "authors": [
-          "Justin T. Jones"
-        ],
-        "year": 2011,
-        "title": "Unmaking Progress: Individual and Social Teleology in Victorian Children’s Fiction",
-        "school": "University of North Texas",
-        "urls": [
-          "https://digital.library.unt.edu/ark:/67531/metadc67995/"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "151~153쪽",
-        "design_use": "제비의 행동으로 왕자도 바뀔 수 있는 반응 후보와 결말 발문에 참고.",
-        "limitations": "빅토리아 시대 아동문학을 분석한 박사학위논문이다. 논문의 관점을 여러 해석 중 하나로 사용.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Jones-2011-PhD-Wilde.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Jones-2011-PhD-Wilde.pdf",
-          "pages": 250,
-          "sha256": "6ca99e23fe62517db178f8acb6c8b6cee4e10fb726539fdb0b8fa85352fb00cd",
-          "rights": "발행처 공개 원문. 연구 참고용 로컬 보관."
-        }
-      },
-      {
-        "id": "WORK-EMPEROR-DECEPTION-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "벌거벗은 임금님",
-        "authors": [
-          "Eli Park Sorensen",
-          "Lee Marvin Jin"
-        ],
-        "year": 2016,
-        "title": "H.C. 안데르센의 『벌거벗은 임금님』에 나타난 이중분절과 기만의 역학",
-        "journal": "인문학연구",
-        "issue": "51",
-        "pages": "467–492",
-        "uci": "G704-SER000012761.2016..51.002",
-        "urls": [
-          "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002087699"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "abstract_and_bibliography",
-        "read_scope": "KCI 공개 초록과 서지",
-        "design_use": "어린이의 말과 어른들의 반응을 각각 보여주는 설계 후보.",
-        "limitations": "전문 미열람. 사상 이론의 세부 적용은 보류.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md"
-        ]
-      },
-      {
-        "id": "WORK-EMPEROR-IGNORANCE-20261130",
-        "category": "research_paper",
-        "document_type": "journal_article",
-        "work": "벌거벗은 임금님",
-        "authors": [
-          "Giampaolo Proni"
-        ],
-        "year": 2022,
-        "title": "The Emperor’s New Clothes: When Nothing is Everything",
-        "journal": "ZoneModa Journal",
-        "volume": "12",
-        "issue": "2",
-        "pages": "1–11",
-        "doi": "10.6092/issn.2611-0563/15755",
-        "urls": [
-          "https://zmj.unibo.it/article/view/15755"
-        ],
-        "accessed_on": "2026-11-30",
-        "read_level": "full_text_selected_sections",
-        "read_scope": "5쪽, 8~9쪽",
-        "design_use": "직접 본 사실, 퍼진 말, 임금이 나중에 들은 말, 행렬의 계속을 사건에서 구별.",
-        "limitations": "사회심리 개념으로 문학 작품을 해석했다. 학생의 실제 집단 행동을 실증한 논문은 아니다.",
-        "application_status": "작품별 분기 설계 검토 후보",
-        "evidence_paths": [
-          "output/references/work-specific-literature-2026-11-30/README.md",
-          "output/references/work-specific-literature-2026-11-30/Emperor-2022-ZoneModa.pdf"
-        ],
-        "pdf": {
-          "path": "output/references/work-specific-literature-2026-11-30/Emperor-2022-ZoneModa.pdf",
-          "pages": 11,
-          "sha256": "cf17ec10ae71fde92c0f733d26aec4a0d063df9b1b0e1dfb4d788447e60656e8",
-          "rights": "CC BY 4.0. 발행처 공개 원문."
-        }
-      },
     {
       "id": "BRANCH-JEONG-2019-PHD",
       "category": "research_paper",
@@ -20442,6 +20927,36 @@
         "output/development/literary-reception-implementation-2026-11-17/"
       ],
       "limits": "정정된 Hydrogen 조사와 기존 열람 범위를 재사용한 설계 적용이다. 학생 효과·적정 분량 실증과 외부 검수는 수행하지 않았다. 두 추가 그림은 Flow 크레딧 부족으로 미완료."
+    },
+    {
+      "id": "GAME-ENDING-HYDROGEN-20261201",
+      "date": "2026-12-01",
+      "title": "다섯 작품 게임식 마무리 활동 조사",
+      "source_ids": [
+        "E1",
+        "V11",
+        "GS-PENTIMENT-SITE-20261112",
+        "GAM-ST-ANN",
+        "LIT-RECEPTION-DODOU-2026-20261116"
+      ],
+      "status": "proposed",
+      "limitations": "AGY Gemini 4 Hydrogen High가 확인한 출처별 범위는 조사 출처표에 있다. 게임 실행과 초6 학생 효과는 미검증.",
+      "evidence_paths": [
+        "output/development/game-like-ending-hydrogen-2026-12-01/report.md",
+        "output/development/game-like-ending-hydrogen-2026-12-01/references.json"
+      ]
+    },
+    {
+      "id": "ILLUSTRATED-EDITIONS-20261201",
+      "date": "2026-12-01",
+      "title": "다섯 작품 출판 삽화 참고 및 교체 후보",
+      "source_ids": [],
+      "status": "proposed",
+      "limitations": "현재 삽화와 책 면 크롭을 대조했다. 출판 판본별 서지, 표지, 도판의 열람 범위를 증빙에 표시했다.",
+      "evidence_paths": [
+        "output/development/illustration-audit-2026-12-01/report.md",
+        "output/development/illustration-audit-2026-12-01/catalog.json"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { array, logical, numeric, object, text, workId } from './common.ts';
 import type { WorkId } from './common.js';
 import { ensembleEditions, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
-import { validEnsembleWorld } from '../../dist/ensemble-engine.js';
+import { restoreEnsembleWorld } from '../../dist/ensemble-engine.js';
 import { validFirstReading } from '../../dist/first-reading.js';
 import { validConnectedReading, connectedEntry } from '../../dist/connected-entry.js';
 
@@ -69,8 +69,9 @@ export function connectedReadingState(value: unknown) {
 export type ConnectedReadingState = ReturnType<typeof connectedReadingState>;
 export function solo(value: unknown) {
   const s = object(value);
-  if (!validEnsembleWorld(s.world)) throw new Error('이전 체험 기록의 판본을 확인해 주세요.');
-  const w = world(s.world), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
+  const restored = restoreEnsembleWorld(s.world);
+  if (!restored) throw new Error('이전 체험 기록의 판본을 확인해 주세요.');
+  const w = world(restored), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
   if (entry) { const [id, role] = entry.key.split('/'), context = connectedEntry(id, role); if (id !== w.episode || context?.seat !== w.members.indexOf('me')) throw new Error('처음 읽은 대목과 내 인물을 확인해 주세요.'); }
   if (s.proseEdition !== undefined && (s.proseEdition !== 'prince-prose-v1' || w.episode !== 'happy-prince-v1' || !supportsEnsembleEvidence(w.edition))) throw new Error('이야기 원고 판본을 확인해 주세요.');
   return { ...s, ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), ...(typeof s.previousId === 'string' ? { previousId: s.previousId } : {}), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
@@ -123,11 +124,17 @@ export function briefing(value: unknown) {
   return { lines: array(b.lines, text), frame: f ? { known: text(f.known), purpose: text(f.purpose), constraint: text(f.constraint), unknown: text(f.unknown) } : null };
 }
 export type Briefing = ReturnType<typeof briefing>;
-export type Draft = { selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null; meaning: string; extraKind: ExtraKind | ''; extraText: string; lens: LensKind | '' };
+export type Draft = { speechDrafts: Record<string, string>; selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null; meaning: string; extraKind: ExtraKind | ''; extraText: string; lens: LensKind | '' };
 export function draft(value: unknown, defaults: Draft): Draft {
   if (value == null) return defaults;
   const d = object(value);
   let sourceMark: SourceMark | null = null;
   if (d.sourceMark != null) try { sourceMark = mark(d.sourceMark); } catch {}
-  return { lens: lensKind(d.lens), meaning: typeof d.meaning === 'string' ? d.meaning : '', extraKind: extraKind(d.extraKind), extraText: typeof d.extraText === 'string' ? d.extraText : '', selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };
+  const speechDrafts: Record<string, string> = {};
+  if (d.speechDrafts && typeof d.speechDrafts === 'object') {
+    for (const [key, value] of Object.entries(d.speechDrafts)) {
+      if (/^[a-z][a-z-]*$/.test(key) && typeof value === 'string') speechDrafts[key] = value;
+    }
+  }
+  return { speechDrafts, lens: lensKind(d.lens), meaning: typeof d.meaning === 'string' ? d.meaning : '', extraKind: extraKind(d.extraKind), extraText: typeof d.extraText === 'string' ? d.extraText : '', selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };
 }

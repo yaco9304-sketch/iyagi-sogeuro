@@ -22,7 +22,7 @@ export class TeacherFeedback {
   }
   entry(record) {
     this.sync();
-    const key = `${record.round}:${record.participant}`, id = `feedback-${record.round}-${record.participant}`;
+    const key = `${record.round}:${record.participant}`;
     let draft = this.drafts.get(key);
     if (!draft) { draft = { text: record.feedback?.text || '', base: record.feedback?.revision || 0, writingRevision: record.revision, dirty: false }; this.drafts.set(key, draft); }
     const current = record.feedback?.revision || 0;

@@ -17,7 +17,7 @@ import { ensembleWork } from "../dist/ensemble-content.js";
 test("every mapped film names an existing public committed action and real video, poster and text track", () => {
   for (const [key, clip] of Object.entries(reactionVideos)) {
     const [work, node, action] = key.split("/"),
-      n = ensembleWork(work).nodes[node],
+      n = ensembleWork(work, "ensemble-v12").nodes[node],
       c = n.choices.find((x) => x.id === action);
     assert(c);
     assert(!n.private || c.public);
@@ -26,7 +26,7 @@ test("every mapped film names an existing public committed action and real video
   }
 });
 test("both roles only receive films for the other actor, with no speculative or unsupported branch fallback", () => {
-  const w = ensembleWork("happy-prince-v1");
+  const w = ensembleWork("happy-prince-v1", "ensemble-v3");
   for (const [node, n] of Object.entries(w.nodes))
     for (const c of n.choices)
       for (const seat of [0, 1]) {
@@ -245,7 +245,7 @@ test("only the request for the remaining sapphire shows the prince's eye to the 
 });
 
 test("the requests for a first sapphire show both eyes and never imply withdrawal or removal", () => {
-  let request = createEnsembleWorld("happy-prince-v1", ["prince", "swallow"]);
+  let request = createEnsembleWorld("happy-prince-v1", ["prince", "swallow"], "ensemble-v12");
   while (request.node !== "eye-request") {
     request = ensembleStep(request, ensembleNode(request).actor, ensembleChoices(request)[0].id);
   }
@@ -314,10 +314,10 @@ test("gold films depict the prince's public request while keeping the response a
 
 test('Prince scenes show character lines or witnessed actions after every choice', () => {
   const episode = 'happy-prince-v1';
-  for (const [node, turn] of Object.entries(ensembleWork(episode).nodes)) {
+  for (const [node, turn] of Object.entries(ensembleWork(episode, "ensemble-v12").nodes)) {
     for (const choice of turn.choices) {
       const event = { node, action: choice.id, label: choice.label };
-      const line = sceneLine(episode, event);
+      const line = sceneLine(episode, event, "ensemble-v12");
       assert.notEqual(line.text, choice.label, node + '/' + choice.id);
       assert.equal(sceneLine(episode, { ...event, speech: '제가 쓴 말이에요.' }).text, '제가 쓴 말이에요.');
     }

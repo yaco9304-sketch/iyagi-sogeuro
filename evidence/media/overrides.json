@@ -1,4 +1,425 @@
 {
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/court.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Generate a single finished, original Korean literary picture-book illustration for Tokkijeon, a 16:9 landscape full-bleed scene that also survives a tight center 4:5 crop. Scene: an audience under the sea, seen from a low, natural eye-height as the land hare listens to the sick sea ruler. Put the ruler's face and the small softshell turtle both within the CENTRAL HALF of the wide image; environment alone extends to the sides. A small olive-charcoal Korean softshell turtle has a genuinely flat leathery oval carapace with smooth edges, a long pointed snout and webbed feet, facing the ruler from the lower central area. At center above, a human-faced older Korean Sea King with arched dark eyebrows, grey brows and short silver beard, simple old bronze headpiece and a muted deep cinnabar robe sits with tired eyes and one arm resting naturally. The fantasy is carried by dark blue-green water visible beyond the low palace doors and the subtly reflected light, not a monster face. A low dark-wood dais, one pale folded paper screen with simple wave strokes, quiet hanok architecture with plain worn wooden floor. Distinct size and posture with understated listener-to-speaker eye-lines; no hare in frame in this POV. Original visual direction informed by early Korean illustrated editions: planes of water, rock and cloth separated by selectively visible dry ink lines, subdued celadon and soft blue-green, warm umber and faded iron red. Hand painted on real warm ivory paper, watercolor washes with occasional opaque mineral pigment, rough dry brush, uneven ink and quiet matte edges. Refined small-press book illustration, narrative dignity, avoid generic anime eyes, toy animal proportions, airbrushed gradients, photorealism, 3D, plastic surfaces, literal copying of any cover, busy foliage, lettering, title, frame or watermark. Costumes informed by late Joseon genre imagery. Dramatic old-world depth made from four or five well-separated planes, barely visible tiny suspended particles, low slate light.",
+    "reference_input": [],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Generate one NEW 16:9 landscape Korean classic literary picture-book illustration. The local reference is solely the existing app room geography and modest costume continuity: the small low lamp and pine cabinet to her left, closed hanji lattice in rear, soft bedding to her right. Paint a new independent face and pose for Hong Gildong's mother, the woman who must hear that her son may leave the household. Keep her plainly dressed in a faded mauve-gray jeogori with off-white collar, charcoal brown skirt, simple low jjok bun and unadorned hair stick. She is an ordinary Korean woman around forty, neither idealized young nor frail, whose tired asymmetrical eyes have warmth and resolve. She has turned slightly toward her son just outside camera, seated slightly three-quarter on a floor mat, one hand resting naturally on her skirt and her other hand gently flattening a folded cloth, mouth just about to speak. Mild concern and attention in her brows, not exaggerated sorrow. Her face and hands and some lamplight need to survive a center 4:5 crop, so place those inside the central 55% of the overall canvas. Child eye level, intimate mid-distance on the floor. Use a restrained Korean illustrated-edition visual language: late Joseon domestic material accuracy, diluted warm ink, wet watercolor with subdued lamp ochre and dusty mulberry-gray against cool hanji, fine raw offset edges, undyed ivory paper visible, negative breathing room, facial planes built from few sincere marks, selective detail. No generic anime facial proportions, no doll gloss, no symmetry as if posing for ID, no outline around every detail, no text or border. Explicitly differentiate her from the elderly grain recipient in the ending art. Single finished composition, polished illustrated literary edition.",
+    "reference_input": [
+      "/Users/yaco/orca/projects/이야기속으로(가칭)/web/dist/assets/scenes/gildong-mother-pov-v1.webp"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/rabbit-audience.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. A wild Korean hare, compact gray-tawny fur with a pale throat and cream underside, dark ear tips and proportionate dark watchful eyes. Quiet, alert adult animal rather than an adorable pet; no clothes or anthropomorphic hands. Reverse angle in the same underwater audience hall shown in the reference, from the low eye-level of the speaking softshell turtle. A single hare sits back on its hind feet on worn wood floor, in center-left looking up at the off-camera ruler, while it gathers itself to answer. The visible opposite wall uses the same weathered posts, muted blue-green sea through the lattice, folded screen edge in the distance. Do not render any part of the viewpoint turtle or any animal other than the hare. Place natural scale along floor pillars. The camera follows the tension in one ear tilting toward a sound and a restrained, attentive animal expression. Green gray water and aged umber balanced with warm flecks on floor.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/court-deliberation.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. Same gray-bearded human-faced Korean sea ruler with bronze headpiece and deep muted cinnabar robe; same reference turtle anatomy and room. This is a later moment when the sea ruler weighs whether to let the animals leave, at the near corner of his dais. He sits slightly more upright, planting one hand on a folded fabric knee and looking toward a small olive softshell turtle, considering the report. The turtle is a flat oval leathery disk with long snout and webbed claws, viewed in side profile near the center low on the floor. Both faces inside central 52%; diagonally framed from slightly behind a weathered post so it is a clearly different setup from the reference. The white wave screen behind stays consistent, the sea glimpsed through one doorway, no hare or extra courtiers in this tight scene. Heavy sick fatigue still visible in his face, no grin or grand royal gesture.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/court-dismissal.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. Use reference design only for the gray-bearded, human-faced Joseon Sea King, aged bronze headpiece, cinnabar robe, familiar pale wave screen and blue-green underwater hall. Show a distinct wide lateral moment after discussion. From the ruler's left, he lifts an open hand a little to dismiss a single court minister, who bows to the decision on the lower platform. The courtier is a plain dark indigo silk-clad elder human face with delicate fishlike ear ornaments, no dragon head, carved-worn wooden floor, daylight shafts filtered by water from lateral lattice. King and bowing minister close enough to the center to both survive a vertical book crop; empty architecture at edges. Less saturated colors, calm but firm after a long exchange, subtle brushwork. Rabbit and turtle absent, audience off-frame.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-stay.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. New Hong Gildong ending illustration, same mother as the first reference with identical eyes, low black-brown jjok bun, simple single hairpin, muted faded mauve-gray jeogori and brown charcoal skirt, same-aged young Gildong as the second reference in plain gray-green hemp hanbok. Scene: Gildong chooses to stay with his mother. Both sit on the low wood threshold between a modest hanok room and dark courtyard. Gildong eases open the cloth travel bundle on the floor; his mother turns to catch his gaze, an almost imperceptible easing of worry, one hand holding the cloth edge. The lantern lights both faces, dark ink-wash garden behind, moon reflected faintly on stone, late Joseon domestic dress and architecture. Soft and restrained, no literal tears. Their faces and the open parcel sit close together in the center half, quiet lived-in details off to the edges, visually different from the reference pose and balanced as a finished book ending.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-6f96c8aa-1aad-42e8-9fd9-75aa3d644bfd.png",
+      "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/character-ending-prototype-2026-12-01/originals/mothers-veranda.webp"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-reverse.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. Companion view for the same Hong Gildong bedside conversation. From the mother’s viewpoint at seated floor height, see only her son Gildong, a lanky young Korean Joseon man with the same boyish face and black bound hair as the Gildong at the grain gate in the second reference, facing the mother who is outside frame. He pauses mid-thought, seated on the floor in plain weathered gray-green jeogori, both hands visible but calm near his lap. Keep the first reference's room geometry, nighttime cool hanji, wood posts and modest cloth bedding, with the low brass lamp visible just off the side of the boy. Camera has physically turned to face the opposite side of the room, no duplicate giant moon disk, mother not visible and no invented intimacy gesture. Gildong’s eye line meets mother's slightly off-center line, not posing for a portrait. Knees-up scene, centered inside tight book crop, intentional off-center asymmetry in background. No new people.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-6f96c8aa-1aad-42e8-9fd9-75aa3d644bfd.png",
+      "/Users/yaco/orca/projects/이야기속으로(가칭)/output/development/character-ending-prototype-2026-12-01/originals/grain-at-the-gate.webp"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/variants/shore-return-wide.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. Preserve the same gray-tawny wild hare with dark-tipped ears and cream throat from the second reference, and the small dark olive softshell turtle from the first reference (flat leathery smooth unsegmented oval, slim neck and pointed snout, webbed feet, no domed scutes). Keep the animal proportions natural and the expressions readable without human faces or clothes. End of crossing: a small silver-gray Korean beach with rock pools, in cold soft afternoon light. Hare with damp feet has already stepped onto the land, body turned toward an uphill path but head looks back. Turtle rests half in the last band of foam, neck slightly extended as if to ask it to return. The physical separation of two close silhouettes is the dramatic point, almost a single wave splitting them. The hare at 40 percent and turtle head at 58 percent across the frame, faces centered both vertically and horizontally and clear in a 4:5 crop. Tide and pines recede to scattered gray-blue ink silhouettes at the ends. No tropical beach, no exaggerated emotion, no other characters.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "가로 구도 비교본",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/shore-turtle.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. End of the sea journey from the hare's natural eye-height on land. Repaint the same small flat Korean softshell turtle from the reference with thin neck, raised sharply pointed snout, olive gray leathery oval disk without any scutes, tired dark eye. The turtle, now with drops of shore water on a forefoot and shell, pauses at the exact line where a thin wave recedes and looks up toward the unseen hare with quiet apprehension. Medium-close 3/4 view showing face and whole rounded shell, face slightly left of center at 46% and legs in natural stance on the uneven rock, mouth closed. Gray blue water planes and an out-of-focus pine ledge as a hint of land. No other creatures in frame, worn mineral-pigment texture, late gray daylight.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/rabbit-home.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. After the return to land. The same gray-tawny Korean hare, dark ear tips and cream throat, in a sheltered hollow in a wooded rocky hillside. It sits on the dry warmed earth and lets its weight settle on the hind feet, two ears relaxed apart. One smaller hare is visible deeper in the shelter, listening, unhumanized and naturally scaled. The foreground hare is fully centered and its dark eye, cheek, ears and shoulder are unmistakable in a center tight crop. Golden shade falls on the lip of the hollow, cool ink wash keeps the back wall airy, two small grassy plants and a slope of pine needles at the entrance. No invented tools, food or furniture, no cozy postcard effects. Thin brown ink and ochre wash, careful negative space.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/palace-wait.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. The hare from image two is held back in the sea palace while the small softshell turtle goes off alone. A new distinct very low view of a shadowed short corridor through an inner sea-palace gate, old cinnabar posts and dark umber worn floor, outer kelp silhouettes visible through an indigo lattice. Frame just one dark-tipped gray-tawny hare sitting quietly close to the now closed inner gate, head turned to a thin blue-lit crack as if listening, no other animal visible, no ropes. Use layered frames within the architecture, but center the hare and the thin break in the gate within the middle 45 percent of the canvas. Stillness and worry, sparse surfaces, no arbitrary guards, no window bars that look like a prison.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/court-public.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. Preserve the same gray-tawny wild hare with dark-tipped ears and cream throat from the second reference, and the small dark olive softshell turtle from the first reference (flat leathery smooth unsegmented oval, slim neck and pointed snout, webbed feet, no domed scutes). Keep the animal proportions natural and the expressions readable without human faces or clothes. The original-story audience seen from the side, quiet set-piece of THREE characters. Place the distinct human-faced sea ruler (gray beard, small bronze headpiece, muted cinnabar robe) seated on a low dais at x55%, the little hare directly visible on the wooden floor x40%, and low flat softshell turtle slightly behind at x48%. Both animals face the ruler, their scale about a tenth of his seated visible body. His expression is questioning and tired as he listens. Distinct from close POV reference: the king is smaller and the scene reads as the power of space through the dais and wide quiet floor. Same untorn pale wave screen, aged blue-green underwater light visible at two open bays. Fine restrained wood joints and textiles; no additional figures, no ornamental overload.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/rabbit-doubt.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. Alternate response of the exact same ash-tawny Korean hare at the Sea King's questioning. Still from the speaking turtle's eye level at natural distance. Reframe the same hall at an oblique angle: camera sees its full 3/4 face and upper forepaws near center, soft dark blue-green sea lights behind. Hare lowers its front slightly as if leveling itself to answer a question, one dark-tipped ear angled back and the other still toward the court, glancing to the side and visibly thinking. Soft whisker and dry brush, not frightened, no open human mouth. Whole outline easily read in a tight crop. The viewpoint turtle and Sea King stay out of frame.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/forest-meeting-story.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "One original 16:9 landscape book illustration for the exact original-narrative Tokkijeon scene where the softshell turtle first identifies the hare by comparing it with a drawing. Early morning MOUNTAIN BROOK, forest inland, no ocean or seashore. Both figures near central half, focal point at the natural eye-level of the animals. At center-left, same gray-tawny Korean hare from second reference, natural dark ear tips and pale throat, sits on a large round basalt rock and looks suspiciously down. At center-right, small same flat oval smooth-skinned olive softshell turtle from first reference, natural long narrow pointed snout and webbed paws, has a palm-sized folded sheet of rough paper laid against a dry rock in front of it. On that small diagonally tilted paper is ONLY a rough brush drawing of two ears and a hare silhouette, which it is comparing to the actual hare; no text, no letters, no scroll prop. Natural limbs, no humanoid fingers, no wearing clothes. A brook slips past fallen pine needles, dark roots and light mist. Smaller painted subjects surrounded by space, but both faces and the small paper in central 50% so the tall book crop reads. Lit from one edge with early-morning yellowed natural paper, desaturated grey-green and rusty pine, wash bleeding softly into dry ink. Inspired by Korean woodland scenes in printed folktales through broad framing and a dark animal silhouette against open paper, independently composed. No digital gloss, no miniature vignettes, no frame or lettering, no extra figures.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/illustrations/shore-return-book.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Recompose the exact landfall moment of the first illustration for a really tight center crop, as a single widescreen 16:9 original Korean classic novel picture-book spread plate. Keep the same animal designs as all references: natural Korean hare with dark ear tips and tawny-gray coat, and smooth olive-gray softshell turtle without scutes, long pointed snout and low wet shell. Major change: camera is one step closer, both animals stand extremely close across the small inward curve of one wave, near each other in a small central cluster. The hare sits at 54% across the frame with head and both ears fully inside the middle third, looking slightly down LEFT at the turtle with its head at 43% and its entire shell running from x33% to x44%. Both animals' ear-tips, eye, face, and forelegs fully legible if you cut away the outer left 28% and the outer right 28% of the wide canvas. No part of any crucial facial feature outside x32%-68%. Show wet paws and thin reflected water, physically credible weight and tide; one animal on dry flat rocky shore, one animal in shallow wave. Make the foreground slate and pine shore softly recede; visual interest concentrated in their clear silhouettes that overlap minimally. Match existing palette, dry edge, retained natural uneven paper grain, washed ink with little warm brown and restrained sea blue, no digital gloss, no words or border. Side profile of turtle and subtly three-quarter hare. This should be recognizable as a new meaningful moment, a conversation at the land-water boundary, not a duplicated pose of the old illustrations.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-0db774b5-2b68-4dc1-9f6d-4a88f5165579.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "독립 교체 후보",
+    "copyright": "GPT 생성 후보",
+    "license": "앱 배포 미사용. 약관 증빙 미기록.",
+    "modification": "cwebp -q 84 -resize 1440 0. 구도 유지, 원본 보존."
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/tokki-sheet.webp": {
+    "category": "capture_candidate",
+    "tool": "FFmpeg tile, cwebp",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "copyright": "구성 이미지의 생성 이력 승계",
+    "license": "비교용, 앱 배포 미사용",
+    "usage": "새 그림 비교판",
+    "created_at": "2026-12-02"
+  },
+  "output/assets/tokki-gildong-mother-2026-12-02/gildong-mother-sheet.webp": {
+    "category": "capture_candidate",
+    "tool": "FFmpeg tile, cwebp",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "copyright": "구성 이미지의 생성 이력 승계",
+    "license": "비교용, 앱 배포 미사용",
+    "usage": "새 그림 비교판",
+    "created_at": "2026-12-02"
+  },
+  "output/development/character-ending-prototype-2026-12-01/comparison-art/grain-handoff.png": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "A new horizontal 16:9 illustration of an ending from Hong Gildong, a Korean Joseon folk story. Use attached image only for the two characters' clothes, the same time and place and the grain sack. Change the staging completely: a low, very close observant cut from the side like an illustrated book, above a rough stone doorstep, showing hands in the middle of the action. On the upper left the young man’s coarse olive gray sleeve and hand gently loosen their hold on the tied head of a cloth rice bag, and on the lower right the elderly woman’s faded rust cotton sleeve and older hands already support the bottom. Their heads are naturally outside the crop. Emphasize the transfer of weight in the bag and wrinkle of the cloth, believable relaxed hands and grip. Render the background of doorstep and yard as three or four quiet uneven watercolor shapes, no full height wall, no title space planned, no visual symmetry. Fine line only for hands and bag folds, imperfect soft ink pen and transparent restrained gouache or watercolor washes, warm real afternoon light. Leave many areas of paper with simple unmarked value, minimal and selective natural paper grain, no repeating canvas texture, no conspicuous backdrop details, no photorealistic skin or generic fantasy look, no lettering, watermark, frames, or UI. The composition at the middle must survive horizontal cropping.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/grain-at-sundown.png"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/comparison-art/provenance.json"
+    ],
+    "created_at": "2026-12-01",
+    "usage": "독립 엔딩 비교 시안 가안",
+    "copyright": "GPT 가안 생성물",
+    "license": "프로그램 배포 미사용",
+    "modification": "생성 원본"
+  },
+  "output/development/character-ending-prototype-2026-12-01/comparison-art/grain-handoff.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "A new horizontal 16:9 illustration of an ending from Hong Gildong, a Korean Joseon folk story. Use attached image only for the two characters' clothes, the same time and place and the grain sack. Change the staging completely: a low, very close observant cut from the side like an illustrated book, above a rough stone doorstep, showing hands in the middle of the action. On the upper left the young man’s coarse olive gray sleeve and hand gently loosen their hold on the tied head of a cloth rice bag, and on the lower right the elderly woman’s faded rust cotton sleeve and older hands already support the bottom. Their heads are naturally outside the crop. Emphasize the transfer of weight in the bag and wrinkle of the cloth, believable relaxed hands and grip. Render the background of doorstep and yard as three or four quiet uneven watercolor shapes, no full height wall, no title space planned, no visual symmetry. Fine line only for hands and bag folds, imperfect soft ink pen and transparent restrained gouache or watercolor washes, warm real afternoon light. Leave many areas of paper with simple unmarked value, minimal and selective natural paper grain, no repeating canvas texture, no conspicuous backdrop details, no photorealistic skin or generic fantasy look, no lettering, watermark, frames, or UI. The composition at the middle must survive horizontal cropping.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/grain-at-sundown.png"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/comparison-art/provenance.json"
+    ],
+    "created_at": "2026-12-01",
+    "usage": "독립 엔딩 비교 시안 가안",
+    "copyright": "GPT 가안 생성물",
+    "license": "프로그램 배포 미사용",
+    "modification": "구도 유지 WebP 인코딩"
+  },
+  "output/development/character-ending-prototype-2026-12-01/comparison-art/courtyard-at-night.png": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "A new horizontal 16:9 closing shot from a quiet Joseon Korean folk story about Hong Gildong. Use the attached old illustration only for the period, robes and the relationship of a boy and his mother. New viewpoint: across the courtyard and outside the far eaves, about 8 meters back, an unposed very wide shot. Under a veranda on the right two small seated figures occupy at most 15 percent of the landscape. One is folded in profile, gazing at the open fabric bundle he has set down next to him. His mother beside him looks down as she settles her sleeve. A very small uncovered brass wick dish lights a single warm patch near their hands, gold dimly in the nearby hanji door. At left and center is real open packed-earth courtyard, irregular value shapes receding between stone wall and wood columns, a quiet tree silhouette and a piece of dim sky, a little cool moonlight on the edge of a stepping stone. Gentle indigo charcoal and muted ochre, one little light. Hand-painted ink and paper illustration with readable foreground, midground, background. Background suggestive and low detail, variation in brush strokes and areas of quiet watercolor, no uniform grain over the whole picture. Human gestures candid, no close up, no one staring at viewer, no stage curtains or designated text panel, no heavy dark vignette, no lettering or watermark. Tell the story through the distance and the small motionless bundle.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/lantern-on-the-veranda.png"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/comparison-art/provenance.json"
+    ],
+    "created_at": "2026-12-01",
+    "usage": "독립 엔딩 비교 시안 가안",
+    "copyright": "GPT 가안 생성물",
+    "license": "프로그램 배포 미사용",
+    "modification": "생성 원본"
+  },
+  "output/development/character-ending-prototype-2026-12-01/comparison-art/courtyard-at-night.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "A new horizontal 16:9 closing shot from a quiet Joseon Korean folk story about Hong Gildong. Use the attached old illustration only for the period, robes and the relationship of a boy and his mother. New viewpoint: across the courtyard and outside the far eaves, about 8 meters back, an unposed very wide shot. Under a veranda on the right two small seated figures occupy at most 15 percent of the landscape. One is folded in profile, gazing at the open fabric bundle he has set down next to him. His mother beside him looks down as she settles her sleeve. A very small uncovered brass wick dish lights a single warm patch near their hands, gold dimly in the nearby hanji door. At left and center is real open packed-earth courtyard, irregular value shapes receding between stone wall and wood columns, a quiet tree silhouette and a piece of dim sky, a little cool moonlight on the edge of a stepping stone. Gentle indigo charcoal and muted ochre, one little light. Hand-painted ink and paper illustration with readable foreground, midground, background. Background suggestive and low detail, variation in brush strokes and areas of quiet watercolor, no uniform grain over the whole picture. Human gestures candid, no close up, no one staring at viewer, no stage curtains or designated text panel, no heavy dark vignette, no lettering or watermark. Tell the story through the distance and the small motionless bundle.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/lantern-on-the-veranda.png"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/comparison-art/provenance.json"
+    ],
+    "created_at": "2026-12-01",
+    "usage": "독립 엔딩 비교 시안 가안",
+    "copyright": "GPT 가안 생성물",
+    "license": "프로그램 배포 미사용",
+    "modification": "구도 유지 WebP 인코딩"
+  },
+  "output/development/character-ending-prototype-2026-12-01/nature-art/grain-at-sundown.png": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create a fresh, very wide cinematic 16:9 ending illustration for a Korean Joseon-era literary adventure. Reference 1 is the existing story's character identity and event; keep the same teen boy Hong Gildong with tied-back black hair and plain unadorned olive-gray hanbok, and the same older village woman. Reference 2 is public-domain Kim Hong-do genre painting; borrow only its lightly worked paper, economical uneven ink outlines and selective, dilute mineral colors. New panoramic composition, no copying its figures. In the right half of the image, Hong Gildong and the woman are at a village doorway in profile or three quarter view, both holding the same tied grain sack mid-handover; their hands and gazes make the story clear. Keep both faces and the shared grain sack fully within the central vertical 60% and horizontal 49–92% so a wide viewport can crop both edges. The entire left 40% is a single low-contrast matte dark umber clay wall in the foreground under an overhanging roof, with only a very faint plaster brush texture; fully uninterrupted lower left where external white Korean text will go. The shaded wall is real architecture, ending at one clearly defined vertical doorway post at around 42% of frame. The thin warm late-afternoon light is limited to the right courtyard and handoff. A few large shape hints of olive leaves, gray clay pots and eaves. Natural straw and putty colors, gray leaves, localized faded red in the woman's jacket. Everything in restrained handmade ink and matte watercolor on paper, clearly painted soft flat washes and simple brush marks, people more defined than background, no lavish photoreal detail, no dramatic ray or glowing edges, no vignette or an artificial UI gradient, no text, frame, lettering, logo, stamp or watermark.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/originals/grain-at-the-gate.png",
+      "https://commons.wikimedia.org/wiki/File:Danwon-Bbalrae.teo.jpg"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/provenance.json"
+    ],
+    "usage": "독립 엔딩 시안 가안",
+    "copyright": "GPT 가안 생성물, 참조 색과 선은 김홍도 공개 도판 참고",
+    "license": "프로그램 배포 미사용",
+    "created_at": "2026-12-01"
+  },
+  "output/development/character-ending-prototype-2026-12-01/nature-art/grain-at-sundown.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create a fresh, very wide cinematic 16:9 ending illustration for a Korean Joseon-era literary adventure. Reference 1 is the existing story's character identity and event; keep the same teen boy Hong Gildong with tied-back black hair and plain unadorned olive-gray hanbok, and the same older village woman. Reference 2 is public-domain Kim Hong-do genre painting; borrow only its lightly worked paper, economical uneven ink outlines and selective, dilute mineral colors. New panoramic composition, no copying its figures. In the right half of the image, Hong Gildong and the woman are at a village doorway in profile or three quarter view, both holding the same tied grain sack mid-handover; their hands and gazes make the story clear. Keep both faces and the shared grain sack fully within the central vertical 60% and horizontal 49–92% so a wide viewport can crop both edges. The entire left 40% is a single low-contrast matte dark umber clay wall in the foreground under an overhanging roof, with only a very faint plaster brush texture; fully uninterrupted lower left where external white Korean text will go. The shaded wall is real architecture, ending at one clearly defined vertical doorway post at around 42% of frame. The thin warm late-afternoon light is limited to the right courtyard and handoff. A few large shape hints of olive leaves, gray clay pots and eaves. Natural straw and putty colors, gray leaves, localized faded red in the woman's jacket. Everything in restrained handmade ink and matte watercolor on paper, clearly painted soft flat washes and simple brush marks, people more defined than background, no lavish photoreal detail, no dramatic ray or glowing edges, no vignette or an artificial UI gradient, no text, frame, lettering, logo, stamp or watermark.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/originals/grain-at-the-gate.png",
+      "https://commons.wikimedia.org/wiki/File:Danwon-Bbalrae.teo.jpg"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/provenance.json"
+    ],
+    "usage": "독립 엔딩 시안 가안",
+    "copyright": "GPT 가안 생성물, 참조 색과 선은 김홍도 공개 도판 참고",
+    "license": "프로그램 배포 미사용",
+    "created_at": "2026-12-01",
+    "modification": "원본 구도와 색을 유지한 WebP 인코딩"
+  },
+  "output/development/character-ending-prototype-2026-12-01/nature-art/lantern-on-the-veranda.png": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create a fresh, very wide cinematic 16:9 ending illustration for a Korean Joseon-era literary adventure. Reference 1 is the existing story's character identity and event; keep the same teen boy Hong Gildong with tied-back black hair and plain unadorned olive-gray hanbok, and the same mother in muted brown rose. Reference 2 is public-domain Kim Hong-do genre painting; borrow only its lightly worked paper, economical uneven ink outlines and selective, dilute mineral colors. New panoramic composition, no copying its figures. In the right half of the image, the boy has decided to stay home and has set his travel bundle down beside his mother; both are seated in three quarter view on the wooden veranda, conversing quietly. His mother looks back at him. Keep both faces, their hands, the small bundle and a simple uncovered brass dish oil lamp with a single wick between them within the central vertical 60% and horizontal 49–92% so a wide viewport can crop both edges. The entire left 40% is the solid shaded exterior wall of the house in cool dark charcoal ink, without highlights or detail in lower left where external white Korean text will go. The actual dim wall ends at one plainly defined vertical wood post at around 42% of frame. On the right a moonlit courtyard in dusty charcoal blue grays is visible, and a small distinct warm puddle from the oil lamp lights nearest hands and clothing only. Very small details, a historically plausible wooden house. Everything in restrained handmade ink and matte watercolor on paper, visibly painted soft flat washes and simple brush marks, people more defined than background, no lavish photoreal detail or bloom, no vignette or an artificial UI gradient, no glass lantern, no text, frame, lettering, logo, stamp or watermark.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/originals/mothers-veranda.png",
+      "https://commons.wikimedia.org/wiki/File:Danwon-Bbalrae.teo.jpg"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/provenance.json"
+    ],
+    "usage": "독립 엔딩 시안 가안",
+    "copyright": "GPT 가안 생성물, 참조 색과 선은 김홍도 공개 도판 참고",
+    "license": "프로그램 배포 미사용",
+    "created_at": "2026-12-01"
+  },
+  "output/development/character-ending-prototype-2026-12-01/nature-art/lantern-on-the-veranda.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create a fresh, very wide cinematic 16:9 ending illustration for a Korean Joseon-era literary adventure. Reference 1 is the existing story's character identity and event; keep the same teen boy Hong Gildong with tied-back black hair and plain unadorned olive-gray hanbok, and the same mother in muted brown rose. Reference 2 is public-domain Kim Hong-do genre painting; borrow only its lightly worked paper, economical uneven ink outlines and selective, dilute mineral colors. New panoramic composition, no copying its figures. In the right half of the image, the boy has decided to stay home and has set his travel bundle down beside his mother; both are seated in three quarter view on the wooden veranda, conversing quietly. His mother looks back at him. Keep both faces, their hands, the small bundle and a simple uncovered brass dish oil lamp with a single wick between them within the central vertical 60% and horizontal 49–92% so a wide viewport can crop both edges. The entire left 40% is the solid shaded exterior wall of the house in cool dark charcoal ink, without highlights or detail in lower left where external white Korean text will go. The actual dim wall ends at one plainly defined vertical wood post at around 42% of frame. On the right a moonlit courtyard in dusty charcoal blue grays is visible, and a small distinct warm puddle from the oil lamp lights nearest hands and clothing only. Very small details, a historically plausible wooden house. Everything in restrained handmade ink and matte watercolor on paper, visibly painted soft flat washes and simple brush marks, people more defined than background, no lavish photoreal detail or bloom, no vignette or an artificial UI gradient, no glass lantern, no text, frame, lettering, logo, stamp or watermark.",
+    "reference_input": [
+      "output/development/character-ending-prototype-2026-12-01/originals/mothers-veranda.png",
+      "https://commons.wikimedia.org/wiki/File:Danwon-Bbalrae.teo.jpg"
+    ],
+    "evidence": [
+      "output/development/character-ending-prototype-2026-12-01/nature-art/provenance.json"
+    ],
+    "usage": "독립 엔딩 시안 가안",
+    "copyright": "GPT 가안 생성물, 참조 색과 선은 김홍도 공개 도판 참고",
+    "license": "프로그램 배포 미사용",
+    "created_at": "2026-12-01",
+    "modification": "원본 구도와 색을 유지한 WebP 인코딩"
+  },
   "output/menu-icon-references/highland-play.jpg": {
     "category": "download",
     "source_page": "https://www.inklestudios.com/press/a-highland-song/",
@@ -647,7 +1068,7 @@
     "category": "ai_image",
     "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
     "model": "Veo — 원본 모델 버전 미확인",
-    "source_file": "web/dist/assets/landing-bg-loop-v2.mp4",
+    "source_file": "output/assets/retired-web-media-2026-12-01/landing-bg-loop-v2.mp4",
     "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
     "reference_input": "기존 랜딩 영상과 그 첫 프레임",
     "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
@@ -664,7 +1085,7 @@
     "category": "ai_image",
     "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
     "model": "Veo — 원본 모델 버전 미확인",
-    "source_file": "web/dist/assets/landing-bg-loop-v2.mp4",
+    "source_file": "output/assets/retired-web-media-2026-12-01/landing-bg-loop-v2.mp4",
     "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
     "reference_input": "기존 랜딩 영상과 그 첫 프레임",
     "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
@@ -536992,7 +537413,7 @@
     "tool": "GPT built-in image_gen",
     "model": "Not returned; unknown",
     "license": "No independent service-terms clearance; user-requested project reference edit",
-    "source_file": "web/dist/assets/scenes/prince-ruby-away-v5.png",
+    "source_file": "output/assets/retired-web-media-2026-12-01/scenes/prince-ruby-away-v5.png",
     "usage": "같은 삽화의 원해상도 WebP 전송본",
     "evidence": [
       "output/assets/prince-first-request-2026-11-14/generation.json",
@@ -537011,7 +537432,7 @@
     "tool": "GPT built-in image_gen",
     "model": "Not returned; unknown",
     "license": "No independent service-terms clearance; user-requested generation using project references",
-    "source_file": "web/dist/assets/scenes/prince-ruby-before-v5.png",
+    "source_file": "output/assets/retired-web-media-2026-12-01/scenes/prince-ruby-before-v5.png",
     "usage": "같은 삽화의 원해상도 WebP 전송본",
     "evidence": [
       "output/assets/prince-first-request-2026-11-14/generation.json",
@@ -537029,7 +537450,7 @@
     "tool": "GPT built-in image_gen",
     "model": "Not returned; unknown",
     "license": "No independent service-terms clearance; user-requested project reference edit",
-    "source_file": "web/dist/assets/scenes/prince-ruby-returned-v5.png",
+    "source_file": "output/assets/retired-web-media-2026-12-01/scenes/prince-ruby-returned-v5.png",
     "usage": "같은 삽화의 원해상도 WebP 전송본",
     "evidence": [
       "output/assets/prince-first-request-2026-11-14/generation.json",
@@ -537048,7 +537469,7 @@
     "tool": "GPT built-in image_gen",
     "model": "Not returned; unknown",
     "license": "No independent service-terms clearance; user-requested generation using project references",
-    "source_file": "web/dist/assets/scenes/prince-matchgirl-observation-v5.png",
+    "source_file": "output/assets/retired-web-media-2026-12-01/scenes/prince-matchgirl-observation-v5.png",
     "usage": "같은 삽화의 원해상도 WebP 전송본",
     "evidence": [
       "output/assets/prince-first-request-2026-11-14/generation.json",
@@ -537072,7 +537493,7 @@
       "output/development/prince-first-request-media-2026-11-14/revision-2/opus-review/report.md",
       "evidence/media/prince-still-webp-20261123.json"
     ],
-    "source_file": "web/dist/assets/scenes/prince-window-observation-v3.png",
+    "source_file": "output/assets/retired-web-media-2026-12-01/scenes/prince-window-observation-v3.png",
     "derived_from": [
       "web/dist/assets/scenes/prince-window-observation-v3.png"
     ],
@@ -537090,7 +537511,7 @@
       "output/development/prince-first-request-media-2026-11-14/opus-review/report.md",
       "evidence/media/prince-still-webp-20261123.json"
     ],
-    "source_file": "web/dist/assets/scenes/prince-writer-observation-v1.png",
+    "source_file": "output/assets/retired-web-media-2026-12-01/scenes/prince-writer-observation-v1.png",
     "derived_from": [
       "web/dist/assets/scenes/prince-writer-observation-v1.png"
     ],
@@ -538970,5 +539391,625 @@
     "evidence": [
       "output/assets/prince-v12-2026-12-01/provenance.json"
     ]
+  },
+  "output/assets/retired-web-media-2026-12-01/video/tokki-recap-v2.mp4": {
+    "category": "ai_video",
+    "tool": "Kling AI MCP image_to_video + ffmpeg",
+    "model": "신규 kling-video-v4_0_flash; 재사용 클립 모델별 이력 delivery.json 참조",
+    "created_at": "2026-11-05",
+    "prompt": "각 장면의 실제 프롬프트는 delivery.json/scenes와 기존 production-log.json 참조",
+    "references": [
+      "output/assets/tokki-recap-watercolor-v2-2026-11-05/clips/S1-king-ill-take1.mp4",
+      "output/assets/tokki-recap-watercolor-v2-2026-11-05/clips/S2-turtle-departs-take1.mp4",
+      "output/assets/tokki-recap-kling-2026-11-05/clips/S3-shore-take1.mp4",
+      "output/assets/tokki-recap-watercolor-v2-2026-11-05/clips/S4-rabbit-ride-take1.mp4",
+      "output/assets/tokki-recap-kling-2026-11-05/clips/S5-court-take1.mp4",
+      "output/assets/tokki-recap-kling-2026-11-05/clips/S6-court-take1.mp4",
+      "output/assets/tokki-recap-kling-2026-11-05/clips/S7-departure-take1.mp4",
+      "output/assets/tokki-recap-watercolor-v2-2026-11-05/clips/S8-shore-separation-take1.mp4",
+      "output/assets/tokki-recap-kling-2026-11-05/clips/S9-transition-take2.mp4"
+    ],
+    "copyright": "Kling 생성 클립을 편집한 복습 영상",
+    "license": "미확인: Kling 및 참조 그림의 권리 증빙 별도 확인 필요",
+    "usage": "이전 배포 에셋 원본 보관",
+    "transformation": "1280x720 24fps. 신규16:9클립; 재사용4:3화면은비율보존축소후같은장면흐린배경으로좌우채움. 추가인물크롭 없음. 오디오제거.",
+    "evidence": [
+      "output/development/watercolor-recap-2026-11-05/video/delivery.json",
+      "output/development/watercolor-recap-2026-11-05/video/build-manifest.json",
+      "output/development/watercolor-recap-2026-11-05/completion.md"
+    ],
+    "identical_to": "output/assets/tokki-recap-watercolor-v2-2026-11-05/tokki-recap-watercolor-v2.mp4",
+    "previous_path": "web/dist/assets/video/tokki-recap-v2.mp4"
+  },
+  "output/assets/retired-web-media-2026-12-01/music/helios.mp3": {
+    "category": "download",
+    "credit": "Scott Buckley",
+    "copyright": "Scott Buckley",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_page": "https://www.scottbuckley.com.au/library/helios/",
+    "source_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/05/sb_helios.mp3",
+    "tool": "curl 공식 MP3 다운로드",
+    "model": "해당 없음 — 기존 녹음",
+    "downloaded_at": "2026-11-15T10:39:23.420441+00:00",
+    "confirmed_at": "2026-11-15T10:39:23.420441+00:00",
+    "modification": "원본 무편집·바이트 그대로 복사",
+    "attribution": "'Helios' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+    "source_original": "output/development/landing-sound-design-2026-11-15/sources/helios-original.mp3",
+    "usage": "이전 배포 에셋 원본 보관",
+    "evidence": [
+      "output/development/landing-sound-design-2026-11-15/sources/helios.html",
+      "output/development/landing-sound-design-2026-11-15/sources/cc-by-4.0.html"
+    ],
+    "sha256": "43f7396f067cf3f2c9a5c6822ef5de800121140cdde91576e6dfc5562ea34b63",
+    "bytes": 14327825,
+    "previous_path": "web/dist/assets/music/helios.mp3"
+  },
+  "output/assets/retired-web-media-2026-12-01/music/solstice.mp3": {
+    "category": "download",
+    "credit": "Scott Buckley",
+    "copyright": "Scott Buckley",
+    "license": "CC BY 4.0 — 저작자 표기를 제공하면 상업 프로젝트 포함 무료 사용",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_page": "https://www.scottbuckley.com.au/library/solstice/",
+    "source_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2017/08/sb_solstice.mp3",
+    "page_download_link": "http://www.scottbuckley.com.au/library/wp-content/uploads/2017/08/sb_solstice.mp3",
+    "tool": "curl — 공식 페이지의 MP3 링크와 동일 호스트/경로의 HTTPS 원본 다운로드",
+    "model": "해당 없음 — 기존 음원",
+    "downloaded_at": "2026-11-08T14:08:41.972711+00:00",
+    "confirmed_at": "2026-11-08T14:08:41.972711+00:00",
+    "modification": "원본 무편집·바이트 그대로 복사",
+    "attribution": "'Solstice' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+    "source_original": "output/development/landing-three-worlds-2026-11-08/assets/solstice-original.mp3",
+    "sha256": "2a8ec70a5d907d1381b468a9b8fe566a810fcfa08a0d86f9773c0567baee4094",
+    "bytes": 7568391,
+    "usage": "이전 배포 에셋 원본 보관",
+    "evidence": [
+      "output/development/landing-three-worlds-2026-11-08/solstice-source.html",
+      "output/development/landing-three-worlds-2026-11-08/solstice-page-headers.txt",
+      "output/development/landing-three-worlds-2026-11-08/solstice-mp3-headers.txt",
+      "output/audio-background/evidence/cc-by-4.0-legalcode.html"
+    ],
+    "identical_to": "output/development/landing-three-worlds-2026-11-08/assets/solstice-original.mp3",
+    "previous_path": "web/dist/assets/music/solstice.mp3"
+  },
+  "output/assets/retired-web-media-2026-12-01/music/growing-up.mp3": {
+    "category": "download",
+    "credit": "Scott Buckley",
+    "copyright": "Scott Buckley. 곡 페이지와 ID3 제작자 표기가 같다.",
+    "license": "CC BY 4.0. 저작자 표기가 있는 이용은 무료로 안내되고, 표기를 빼는 이용은 유료 라이선스로 안내된다. 단독 재판매와 음원 스트리밍 재업로드는 공식 제한으로 적혀 있다. 법률 최종판단이 아니다.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_page": "https://www.scottbuckley.com.au/library/growing-up/",
+    "source_url": "http://www.scottbuckley.com.au/library/wp-content/uploads/2018/05/sb_growingup.mp3",
+    "terms_pages": [
+      "https://www.scottbuckley.com.au/library/using-this-music/",
+      "https://www.scottbuckley.com.au/library/licensing/"
+    ],
+    "downloaded_at": "2026-10-30T13:39:00Z",
+    "confirmed_at": "2026-10-30T13:56:51.305050+00:00",
+    "sha256": "3e2ae6d6eaf813d2a1fcc48c461a9287f4bf23b25af73429425e219a7ea19dd7",
+    "bytes": 4611322,
+    "upstream_filename": "sb_growingup.mp3",
+    "upstream_last_modified": "Tue, 15 May 2018 11:29:45 GMT",
+    "content_type": "audio/mpeg",
+    "tool": "Python 3 pathlib/hashlib.sha256/shutil.copyfile. 확보 원본 SHA256을 수집 문서와 독립 대조 후 바이트 그대로 복사.",
+    "usage": "이전 배포 에셋 원본 보관",
+    "evidence": [
+      "output/audio-background/evidence/scott-buckley-growing-up.html",
+      "output/audio-background/evidence/scott-buckley-using-this-music.html",
+      "output/audio-background/evidence/scott-buckley-licensing.html",
+      "output/audio-background/evidence/sb_growingup.headers.txt",
+      "output/audio-background/evidence/cc-by-4.0-legalcode.html",
+      "output/development/phase-17/media-acquisition.md",
+      "output/development/phase-17/media-copy.json",
+      "web/dist/music-registry.js",
+      "output/development/phase-17/opus-review.md"
+    ],
+    "source_original": "output/audio-background/originals/sb_growingup.mp3",
+    "distributed_path": "web/dist/assets/music/growing-up.mp3",
+    "copied_at": "2026-10-30T13:56:51.305050+00:00",
+    "original_sha256": "3e2ae6d6eaf813d2a1fcc48c461a9287f4bf23b25af73429425e219a7ea19dd7",
+    "identical_to": "output/audio-background/originals/sb_growingup.mp3",
+    "model": "해당 없음 — 기존 공식 음원 바이트 복사; AI 생성 없음",
+    "prompt": "해당 없음",
+    "reference_input": "output/audio-background/originals/sb_growingup.mp3",
+    "modification": "변경 없음. 재인코딩·태그 변경·루프 편집 없음. 브라우저 HTMLMediaElement.volume은 재생 음량만 조절하며 파일을 변형하지 않는다. loop=true지만 이음 청취 확인은 하지 않았다.",
+    "phase18_followup": "discuss/compare 정지는 제어 신호 주입으로만 검사했다. 신호 생산자인 Phase16은 checkpoint에 보존되어 현재 런타임에 없다. Phase17은 Opus 검수 NEEDS_FIX이며 실기 음량·청취 등 후속이 남음.",
+    "phase17_resume_followup": {
+      "recorded_at": "2026-10-31",
+      "status": "소프트웨어 보완 실제 Opus5.5 PASS; 실기 음량·사용자 청취 미확인",
+      "runtime": "Phase16 적용 후 story-app.js가 context/discussion을 생산한다. 두 작품 실제4인 흐름에서 discuss/compare 진입 정지와 명시 재켜기 유지 검증. 과거 phase18_followup은 당시 기록으로 보존한다.",
+      "media_change": "음원 바이트 불변",
+      "evidence": [
+        "web/dist/story-app.js",
+        "output/verify/phase17-opus-final-01/discussion-bgm/evidence.json",
+        "output/development/phase-17/resume/review/opus-final-review.md"
+      ]
+    },
+    "previous_path": "web/dist/assets/music/growing-up.mp3"
+  },
+  "output/assets/retired-web-media-2026-12-01/landing-bg-loop-v2.mp4": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "model": "Veo — 원본 모델 버전 미확인",
+    "source_file": "web/dist/assets/landing-bg.mp4",
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "reference_input": "기존 랜딩 가로 영상. 원본 생성 입력은 landing-bg.mp4 기록 참조.",
+    "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
+    "license": "미확인",
+    "modification": "기존 영상의 시작과 끝 프레임을 짧게 교차 전환하여 연결. 오디오 없음.",
+    "evidence": [
+      "evidence/media/landing-loop-20261129.json",
+      "output/video-background/README.md"
+    ],
+    "usage": "이전 배포 에셋 원본 보관",
+    "previous_path": "web/dist/assets/landing-bg-loop-v2.mp4"
+  },
+  "output/assets/retired-web-media-2026-12-01/landing-bg-loop-v2.webm": {
+    "category": "ai_image",
+    "tool": "Local ffmpeg derivative or frame extraction from Google Flow output",
+    "model": "Veo — 원본 모델 버전 미확인",
+    "source_file": "web/dist/assets/landing-bg.mp4",
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "reference_input": "기존 랜딩 가로 영상. 원본 생성 입력은 landing-bg.mp4 기록 참조.",
+    "copyright": "기존 Google Flow 원본의 권리 기록을 승계",
+    "license": "미확인",
+    "modification": "기존 영상의 시작과 끝 프레임을 짧게 교차 전환하여 연결. 오디오 없음.",
+    "evidence": [
+      "evidence/media/landing-loop-20261129.json",
+      "output/video-background/README.md"
+    ],
+    "usage": "이전 배포 에셋 원본 보관",
+    "previous_path": "web/dist/assets/landing-bg-loop-v2.webm"
+  },
+  "output/assets/retired-web-media-2026-12-01/landing-bg-kling-10s.mp4": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP · FFmpeg 편집",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/landing-integration.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "이전 배포 에셋 원본 보관",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4",
+    "modification": "Kling 무음 후보의 배포용 복사 인코딩. 시간과 구도 보존.",
+    "previous_path": "web/dist/assets/landing-bg-kling-10s.mp4"
+  },
+  "output/assets/retired-web-media-2026-12-01/landing-bg-kling-10s.webm": {
+    "category": "ai_video",
+    "created_at": "2026-11-29",
+    "tool": "Kling AI MCP · FFmpeg 편집",
+    "model": "kling-video-v4_0",
+    "source_page": "Kling AI MCP generationId Ad9FayjfTQRedJG1MXK8d3WyQd4ogae3jUePqM2jqffgiv3hTGNk-XB9UvbSXG864LdExFka",
+    "copyright": "미확인. Kling 이용약관·Pro 플랜의 생성물 권리 원문을 이번 작업에서 확인하지 않음. 참조 입력(기존 랜딩 삽화)의 권리는 기존 이력을 따름.",
+    "license": "미확인",
+    "evidence": [
+      "output/development/landing-kling-2026-11-29/landing-integration.json",
+      "output/development/landing-kling-2026-11-29/generation.json"
+    ],
+    "source_url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/63f2a5c5ecc7606c0d2edc3cabe1b0e6_c2pa_1df88244d99682c71eecef2b.mp4?x-kcdn-pid=112372",
+    "source_field": "urlWithoutWatermark",
+    "prompt": "Create a silent widescreen ten-second animation of the supplied Korean autumn watercolor illustration, designed to loop. Hold a locked camera, fixed framing, perspective, and lighting. Keep the edges of the open book, the seated reader, distant mountain ridges, and tiled roofs steady and faithful to the reference. Let river ripples and drifting mist visibly animate the scene throughout.\n\nAnimate only two or three red flower petals at a time. Stagger their entries from beyond the top edge. Follow each individual petal as it falls over several seconds on one continuous downward path, with a gentle sideways curve and a slow natural flutter. Keep its color, size, silhouette, and identity consistent across adjacent frames. Every moving petal stays visible until it fully exits the frame, so entrances and exits happen at the edge. Keep the water and mist moving across the loop and time the petal crossings so the opening and closing match smoothly. Preserve the fine ink outlines and warm watercolor palette.",
+    "reference_input": "first_image=tail_image=output/video-background/story-background-landscape.png (1672x941, sha256 4c034fa28066bdf2c9b9c3534e0794b84f524e56d27cc417448328bbb7a5bf48), Kling MCP file_upload로 업로드",
+    "generation_arguments": "duration=10, resolution=720p, hdr=none, imageCount=1, aspect_ratio=16:9 (1080p는 크레딧 부족으로 거절, 차감 없음). 오디오 끄기 인자 없음, 반환본에 소리 있는 AAC 트랙 포함.",
+    "edits": "없음(원본 그대로).",
+    "usage": "이전 배포 에셋 원본 보관",
+    "source_file": "output/development/landing-kling-2026-11-29/kling-v4-landing-10s-720p-silent.mp4",
+    "modification": "Kling 무음 후보의 배포용 복사 인코딩. 시간과 구도 보존.",
+    "previous_path": "web/dist/assets/landing-bg-kling-10s.webm"
+  },
+  "output/assets/retired-web-media-2026-12-01/scenes/prince-window-observation-v3.png": {
+    "category": "ai-image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned by tool; unknown",
+    "usage": "이전 배포 에셋 원본 보관",
+    "license": "No independent service-terms clearance recorded",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/revision-2/opus-review/report.md"
+    ],
+    "source_file": "output/assets/prince-first-request-2026-11-14/gpt/window-v3.png",
+    "previous_path": "web/dist/assets/scenes/prince-window-observation-v3.png"
+  },
+  "output/assets/retired-web-media-2026-12-01/scenes/prince-ruby-before-v5.png": {
+    "category": "ai-image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested generation using project references",
+    "source_file": "output/assets/prince-first-request-2026-11-14/gpt/ruby-before-v5.png",
+    "usage": "이전 배포 에셋 원본 보관",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/revision-4/application.md"
+    ],
+    "previous_path": "web/dist/assets/scenes/prince-ruby-before-v5.png"
+  },
+  "output/assets/retired-web-media-2026-12-01/scenes/prince-ruby-returned-v5.png": {
+    "category": "ai-image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested project reference edit",
+    "source_file": "output/assets/prince-first-request-2026-11-14/gpt/ruby-returned-v5.png",
+    "usage": "이전 배포 에셋 원본 보관",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/still-state-application/implementation.md",
+      "output/development/prince-first-request-media-2026-11-14/later-nights/implementation.md"
+    ],
+    "previous_path": "web/dist/assets/scenes/prince-ruby-returned-v5.png"
+  },
+  "output/assets/retired-web-media-2026-12-01/scenes/prince-ruby-away-v5.png": {
+    "category": "ai-image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested project reference edit",
+    "source_file": "output/assets/prince-first-request-2026-11-14/gpt/ruby-away-v5.png",
+    "usage": "이전 배포 에셋 원본 보관",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/still-state-application/implementation.md",
+      "output/development/prince-first-request-media-2026-11-14/later-nights/implementation.md"
+    ],
+    "previous_path": "web/dist/assets/scenes/prince-ruby-away-v5.png"
+  },
+  "output/assets/retired-web-media-2026-12-01/scenes/prince-matchgirl-observation-v5.png": {
+    "category": "ai-image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned; unknown",
+    "license": "No independent service-terms clearance; user-requested generation using project references",
+    "source_file": "output/assets/prince-first-request-2026-11-14/gpt/matchgirl-observation-v5.png",
+    "usage": "이전 배포 에셋 원본 보관",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/revision-4/application.md"
+    ],
+    "previous_path": "web/dist/assets/scenes/prince-matchgirl-observation-v5.png"
+  },
+  "output/assets/retired-web-media-2026-12-01/scenes/prince-writer-observation-v1.png": {
+    "category": "ai-image",
+    "tool": "GPT built-in image_gen",
+    "model": "Not returned by tool; unknown",
+    "usage": "이전 배포 에셋 원본 보관",
+    "license": "No independent service-terms clearance recorded",
+    "evidence": [
+      "output/assets/prince-first-request-2026-11-14/generation.json",
+      "output/development/prince-first-request-media-2026-11-14/opus-review/report.md"
+    ],
+    "source_file": "output/assets/prince-first-request-2026-11-14/gpt/writer-observation-v1.png",
+    "previous_path": "web/dist/assets/scenes/prince-writer-observation-v1.png"
+  },
+  "output/assets/retired-web-media-2026-12-01/fonts/hahmlet/Hahmlet[wght].ttf": {
+    "category": "download_font",
+    "source_page": "https://github.com/google/fonts/tree/main/ofl/hahmlet",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+    "license": "SIL Open Font License 1.1",
+    "copyright": "Copyright 2020 The Hahmlet Project Authors (https://github.com/hyper-type/hahmlet)",
+    "evidence": [
+      "web/dist/assets/fonts/hahmlet/OFL.txt"
+    ],
+    "usage": "이전 배포 에셋 원본 보관",
+    "downloaded_at": "2026-10-30",
+    "license_checked_at": "2026-10-30",
+    "identical_to": "output/font-references/hahmlet/Hahmlet[wght].ttf",
+    "previous_path": "web/dist/assets/fonts/hahmlet/Hahmlet[wght].ttf"
+  },
+  "output/assets/retired-web-media-2026-12-01/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf": {
+    "category": "download_font",
+    "source_page": "https://github.com/google/fonts/tree/main/ofl/nanummyeongjo",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+    "license": "SIL Open Font License 1.1",
+    "copyright": "Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),\nwith Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, \nNaver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen",
+    "evidence": [
+      "web/dist/assets/fonts/nanummyeongjo/OFL.txt"
+    ],
+    "usage": "이전 배포 에셋 원본 보관",
+    "downloaded_at": "2026-10-30",
+    "license_checked_at": "2026-10-30",
+    "identical_to": "output/font-references/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+    "previous_path": "web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Regular.ttf"
+  },
+  "output/assets/retired-web-media-2026-12-01/fonts/nanummyeongjo/NanumMyeongjo-Bold.ttf": {
+    "category": "download_font",
+    "source_page": "https://github.com/google/fonts/tree/main/ofl/nanummyeongjo",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanummyeongjo/NanumMyeongjo-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "copyright": "Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),\nwith Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, \nNaver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen",
+    "evidence": [
+      "web/dist/assets/fonts/nanummyeongjo/OFL.txt"
+    ],
+    "usage": "이전 배포 에셋 원본 보관",
+    "downloaded_at": "2026-10-30",
+    "license_checked_at": "2026-10-30",
+    "identical_to": "output/font-references/nanummyeongjo/NanumMyeongjo-Bold.ttf",
+    "previous_path": "web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.ttf"
+  },
+  "web/dist/assets/scenes/prince-spring-square-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create a new landscape 16:9 ink-and-watercolor storybook illustration for a different time of year in the same town as reference, specifically the spring coda of Oscar Wilde's The Happy Prince. Reference is our own publication art and is for architectural continuity, palette sensitivity and hand-drawn brushwork. View from just beside the high stone statue pedestal, looking out over the sloped old European cobbled square in clear mild spring daylight, with a few newly leafing branches, thawed dry roofs, open shutters, a cloth awning and two or three very small distant figures opening up the town. Light warm spring sun against cool faded stone, natural watercolor wash with fine lines, visible paper grain, subdued restrained colors, airy realistic perspective, avoid glossy 3D or animations. The foreground may include a corner of the worn stone pedestal, but the statue itself is entirely outside the view. No birds, no swallow, no visible jewels, no people close to camera, no snow, no misty winter color cast, no lettering, no title panel, no borders. Main rooftops and square centered so a vertical crop of a two-page split book keeps the best scene. Illustration fills the canvas.",
+    "reference_input": [
+      {
+        "file": "web/dist/assets/scenes/prince-winter-v1.webp",
+        "sha256": "aed7884f1145207fa19443017dfbad46b5a145a354a4b9aace400523914cdd92",
+        "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+      }
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json"
+    ],
+    "modification": "cwebp -q 83 -resize 1440 0"
+  },
+  "web/dist/assets/scenes/prince-spring-square-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create a new landscape 16:9 ink-and-watercolor storybook illustration for a different time of year in the same town as reference, specifically the spring coda of Oscar Wilde's The Happy Prince. Reference is our own publication art and is for architectural continuity, palette sensitivity and hand-drawn brushwork. View from just beside the high stone statue pedestal, looking out over the sloped old European cobbled square in clear mild spring daylight, with a few newly leafing branches, thawed dry roofs, open shutters, a cloth awning and two or three very small distant figures opening up the town. Light warm spring sun against cool faded stone, natural watercolor wash with fine lines, visible paper grain, subdued restrained colors, airy realistic perspective, avoid glossy 3D or animations. The foreground may include a corner of the worn stone pedestal, but the statue itself is entirely outside the view. No birds, no swallow, no visible jewels, no people close to camera, no snow, no misty winter color cast, no lettering, no title panel, no borders. Main rooftops and square centered so a vertical crop of a two-page split book keeps the best scene. Illustration fills the canvas.",
+    "reference_input": [
+      {
+        "file": "web/dist/assets/scenes/prince-winter-v1.webp",
+        "sha256": "aed7884f1145207fa19443017dfbad46b5a145a354a4b9aace400523914cdd92",
+        "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+      }
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json"
+    ],
+    "modification": "cwebp -q 80 -resize 640 0"
+  },
+  "web/dist/assets/scenes/emperor-palace-steps-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create ONE horizontal 16:9 storybook illustration for the ending of The Emperor's New Clothes where the emperor openly explains from the palace front steps that the clothes never existed. Use the provided project art as fine watercolor, quiet realism, soft ink, textured warm paper, stone arch architecture, and period wardrobe reference. Medium wide still scene from alongside the front steps, roughly at adult height, showing the exterior palace doors opening onto a cobbled street. The emperor on the step is fully dressed in his everyday modest burgundy court coat, with a simple narrow golden circlet, addressing a few market townsfolk and one court minister listening to him. Unembellished natural gestures, a serious honest expression, clear grounded composition. Emperor and closest listening adults in the central half to survive tall split page crop. Soft fair daylight. No loom, no canopy, no procession, no nudity, no text, no border, no magical brush effects. An understated book illustration, handmade paper texture.",
+    "reference_input": [
+      {
+        "file": "web/dist/assets/scenes/emperor-child-v1.webp",
+        "sha256": "5c0864b1b440c45d3ab8ced84bd7831363da12d4a8a1768c2cdc595d7efc7363",
+        "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+      }
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json"
+    ],
+    "modification": "cwebp -q 83 -resize 1440 0"
+  },
+  "web/dist/assets/scenes/emperor-palace-steps-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Create ONE horizontal 16:9 storybook illustration for the ending of The Emperor's New Clothes where the emperor openly explains from the palace front steps that the clothes never existed. Use the provided project art as fine watercolor, quiet realism, soft ink, textured warm paper, stone arch architecture, and period wardrobe reference. Medium wide still scene from alongside the front steps, roughly at adult height, showing the exterior palace doors opening onto a cobbled street. The emperor on the step is fully dressed in his everyday modest burgundy court coat, with a simple narrow golden circlet, addressing a few market townsfolk and one court minister listening to him. Unembellished natural gestures, a serious honest expression, clear grounded composition. Emperor and closest listening adults in the central half to survive tall split page crop. Soft fair daylight. No loom, no canopy, no procession, no nudity, no text, no border, no magical brush effects. An understated book illustration, handmade paper texture.",
+    "reference_input": [
+      {
+        "file": "web/dist/assets/scenes/emperor-child-v1.webp",
+        "sha256": "5c0864b1b440c45d3ab8ced84bd7831363da12d4a8a1768c2cdc595d7efc7363",
+        "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+      }
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json"
+    ],
+    "modification": "cwebp -q 80 -resize 640 0"
+  },
+  "web/dist/assets/scenes/gildong-empty-courtyard-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Make a new 16:9 detailed ink and watercolor book illustration for our Korean classical novel Hong Gil-dong. Use the original internal art as reference for the same Joseon estate buildings, stone yard, lanterns, roof tiles and painted linework. The atmosphere is a quiet ordinary evening months after the son has gone away. View from under the elevated threshold of the older father's hall, looking diagonally across the empty stone yard at the closed dark window of the separate dwelling. A soft lamplight from just inside the present hall touches the foreground boards, while the room across the now quiet courtyard is not lit or occupied. No recognizable individuals, no figures in windows, no silhouettes in doorway, no text, no signs, no frames, no moon necessary. Make the shut window and the direction of the courtyard clear in the middle half of the image for a tall left book page crop. Natural wood grain and stone, muted ink with layered watercolor, blue dusk restrained, sincere illustrated paperback tone.",
+    "reference_input": [
+      {
+        "file": "web/dist/assets/full-story/gildong-annex.webp",
+        "sha256": "fd42300011d982329dbf09f0c8251a54a7af6e1f00553236f62e3edc0b6b11a1",
+        "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+      }
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json"
+    ],
+    "modification": "cwebp -q 83 -resize 1440 0"
+  },
+  "web/dist/assets/scenes/gildong-empty-courtyard-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Make a new 16:9 detailed ink and watercolor book illustration for our Korean classical novel Hong Gil-dong. Use the original internal art as reference for the same Joseon estate buildings, stone yard, lanterns, roof tiles and painted linework. The atmosphere is a quiet ordinary evening months after the son has gone away. View from under the elevated threshold of the older father's hall, looking diagonally across the empty stone yard at the closed dark window of the separate dwelling. A soft lamplight from just inside the present hall touches the foreground boards, while the room across the now quiet courtyard is not lit or occupied. No recognizable individuals, no figures in windows, no silhouettes in doorway, no text, no signs, no frames, no moon necessary. Make the shut window and the direction of the courtyard clear in the middle half of the image for a tall left book page crop. Natural wood grain and stone, muted ink with layered watercolor, blue dusk restrained, sincere illustrated paperback tone.",
+    "reference_input": [
+      {
+        "file": "web/dist/assets/full-story/gildong-annex.webp",
+        "sha256": "fd42300011d982329dbf09f0c8251a54a7af6e1f00553236f62e3edc0b6b11a1",
+        "purpose": "기존 프로젝트 삽화에서 공간과 화풍을 참고"
+      }
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json"
+    ],
+    "modification": "cwebp -q 80 -resize 640 0"
+  },
+  "web/dist/assets/scenes/tokki-palace-wait-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. The hare from image two is held back in the sea palace while the small softshell turtle goes off alone. A new distinct very low view of a shadowed short corridor through an inner sea-palace gate, old cinnabar posts and dark umber worn floor, outer kelp silhouettes visible through an indigo lattice. Frame just one dark-tipped gray-tawny hare sitting quietly close to the now closed inner gate, head turned to a thin blue-lit crack as if listening, no other animal visible, no ropes. Use layered frames within the architecture, but center the hare and the thin break in the gate within the middle 45 percent of the canvas. Stillness and worry, sparse surfaces, no arbitrary guards, no window bars that look like a prison.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json",
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "modification": "기존 WebP를 바이트 변경 없이 복사"
+  },
+  "web/dist/assets/scenes/tokki-palace-wait-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. The hare from image two is held back in the sea palace while the small softshell turtle goes off alone. A new distinct very low view of a shadowed short corridor through an inner sea-palace gate, old cinnabar posts and dark umber worn floor, outer kelp silhouettes visible through an indigo lattice. Frame just one dark-tipped gray-tawny hare sitting quietly close to the now closed inner gate, head turned to a thin blue-lit crack as if listening, no other animal visible, no ropes. Use layered frames within the architecture, but center the hare and the thin break in the gate within the middle 45 percent of the canvas. Stillness and worry, sparse surfaces, no arbitrary guards, no window bars that look like a prison.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png",
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-2c240e25-29dd-4b59-a597-d85e59e3cbe4.png"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json",
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "modification": "cwebp -q 80 -resize 640 0"
+  },
+  "web/dist/assets/scenes/tokki-solitary-shore-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. End of the sea journey from the hare's natural eye-height on land. Repaint the same small flat Korean softshell turtle from the reference with thin neck, raised sharply pointed snout, olive gray leathery oval disk without any scutes, tired dark eye. The turtle, now with drops of shore water on a forefoot and shell, pauses at the exact line where a thin wave recedes and looks up toward the unseen hare with quiet apprehension. Medium-close 3/4 view showing face and whole rounded shell, face slightly left of center at 46% and legs in natural stance on the uneven rock, mouth closed. Gray blue water planes and an out-of-focus pine ledge as a hint of land. No other creatures in frame, worn mineral-pigment texture, late gray daylight.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json",
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "modification": "기존 WebP를 바이트 변경 없이 복사"
+  },
+  "web/dist/assets/scenes/tokki-solitary-shore-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Single finished original illustration for a Korean classic picture-book, widescreen 16:9 and center-tight 4:5 survivable. Match the painted references' warm paper and rough dry-ink edges, use larger readable muted watercolor planes and selective facial detail, not microscopic fur or digital gloss. No typography, logo, borders or multiple panels. End of the sea journey from the hare's natural eye-height on land. Repaint the same small flat Korean softshell turtle from the reference with thin neck, raised sharply pointed snout, olive gray leathery oval disk without any scutes, tired dark eye. The turtle, now with drops of shore water on a forefoot and shell, pauses at the exact line where a thin wave recedes and looks up toward the unseen hare with quiet apprehension. Medium-close 3/4 view showing face and whole rounded shell, face slightly left of center at 46% and legs in natural stance on the uneven rock, mouth closed. Gray blue water planes and an out-of-focus pine ledge as a hint of land. No other creatures in frame, worn mineral-pigment texture, late gray daylight.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json",
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "modification": "cwebp -q 80 -resize 640 0"
+  },
+  "web/dist/assets/scenes/tokki-court-discussion-v1.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. Same gray-bearded human-faced Korean sea ruler with bronze headpiece and deep muted cinnabar robe; same reference turtle anatomy and room. This is a later moment when the sea ruler weighs whether to let the animals leave, at the near corner of his dais. He sits slightly more upright, planting one hand on a folded fabric knee and looking toward a small olive softshell turtle, considering the report. The turtle is a flat oval leathery disk with long snout and webbed claws, viewed in side profile near the center low on the floor. Both faces inside central 52%; diagonally framed from slightly behind a weathered post so it is a clearly different setup from the reference. The white wave screen behind stays consistent, the sea glimpsed through one doorway, no hare or extra courtiers in this tight scene. Heavy sick fatigue still visible in his face, no grin or grand royal gesture.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json",
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "modification": "기존 WebP를 바이트 변경 없이 복사"
+  },
+  "web/dist/assets/scenes/tokki-court-discussion-v1-640.webp": {
+    "category": "ai_image",
+    "tool": "OpenAI built-in imagegen",
+    "model": "실행 응답에 모델명 미표시",
+    "prompt": "Original Korean small-press classic novel illustration, 16:9 full bleed with meaningful subjects kept inside the central 50% for a tight vertical book-page crop. Real uneven paper grain, muted watercolor with a few opaque mineral pigment planes, quiet dry-brush ink lines and spatial depth, selectively detailed facial features, no anime eyes, CGI, typography or watermark. Same gray-bearded human-faced Korean sea ruler with bronze headpiece and deep muted cinnabar robe; same reference turtle anatomy and room. This is a later moment when the sea ruler weighs whether to let the animals leave, at the near corner of his dais. He sits slightly more upright, planting one hand on a folded fabric knee and looking toward a small olive softshell turtle, considering the report. The turtle is a flat oval leathery disk with long snout and webbed claws, viewed in side profile near the center low on the floor. Both faces inside central 52%; diagonally framed from slightly behind a weathered post so it is a clearly different setup from the reference. The white wave screen behind stays consistent, the sea glimpsed through one doorway, no hare or extra courtiers in this tight scene. Heavy sick fatigue still visible in his face, no grin or grand royal gesture.",
+    "reference_input": [
+      "/Users/yaco/Library/Application Support/orca/codex-accounts/4a49c11c-666c-4950-9881-a2dface2d9eb/home/generated_images/01a22555-fd2e-7721-8818-fe94a87c9ec7/exec-de56d42d-f809-49f2-91da-3c46134c0214.png"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "학생용 장면 및 결말 삽화",
+    "copyright": "프로젝트용 AI 생성 삽화",
+    "license": "생성 당시 서비스 약관 증빙은 미기록",
+    "evidence": [
+      "evidence/media/ensemble-ending-illustrations-20261202.json",
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ],
+    "modification": "cwebp -q 80 -resize 640 0"
+  },
+  "output/development/landing-portrait-flow-2026-12-02/original/flow-portrait.mp4": {
+    "category": "ai_video",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 Lite",
+    "prompt": "Use the uploaded artwork as the opening frame. Make one 8-second 9:16 silent loop for the opening of a Korean literary storybook. Hold the exact framing, palette and watercolor paper texture. Lock the camera and preserve the outlines and position of the open book, child, tiny figures, mountain ridgelines, pagoda, and sun. Include three clearly visible, gentle motions at phone size: a few orange leaves drift down near the outer edges, narrow reflections ripple continuously across the foreground stream, and thin wisps of mist move very slowly through the distant valley. Keep the sky and central title area calm and the sun's brightness steady. Retain crisp, hand-painted linework. No camera movement, zoom, shifting perspective, morphing paper, added characters or objects, text, lettering, or music. End with the same silhouettes and a similar position and brightness of the ambient elements so the cut back to the first frame is quiet.",
+    "reference_input": [
+      {
+        "path": "web/dist/assets/scene-portrait.png",
+        "bytes": 3366433,
+        "sha256": "90c6183aea28b29f309c4816ef61f816ae0ea4f906d952fe771150b78afcc037"
+      }
+    ],
+    "source_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/5dc728b3-204b-475b-81fd-d3180b06d666",
+    "evidence": [
+      "evidence/media/landing-portrait-flow-20261202.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "Google Flow 생성 원본 보관",
+    "copyright": "프로젝트용 AI 생성 영상",
+    "license": "별도의 배포 라이선스 증빙 미수집"
+  },
+  "web/dist/assets/landing-bg-portrait.mp4": {
+    "category": "ai_video",
+    "tool": "Google Flow",
+    "model": "Veo 3.1 Lite",
+    "prompt": "Use the uploaded artwork as the opening frame. Make one 8-second 9:16 silent loop for the opening of a Korean literary storybook. Hold the exact framing, palette and watercolor paper texture. Lock the camera and preserve the outlines and position of the open book, child, tiny figures, mountain ridgelines, pagoda, and sun. Include three clearly visible, gentle motions at phone size: a few orange leaves drift down near the outer edges, narrow reflections ripple continuously across the foreground stream, and thin wisps of mist move very slowly through the distant valley. Keep the sky and central title area calm and the sun's brightness steady. Retain crisp, hand-painted linework. No camera movement, zoom, shifting perspective, morphing paper, added characters or objects, text, lettering, or music. End with the same silhouettes and a similar position and brightness of the ambient elements so the cut back to the first frame is quiet.",
+    "reference_input": [
+      {
+        "path": "web/dist/assets/scene-portrait.png",
+        "bytes": 3366433,
+        "sha256": "90c6183aea28b29f309c4816ef61f816ae0ea4f906d952fe771150b78afcc037"
+      }
+    ],
+    "source_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/5dc728b3-204b-475b-81fd-d3180b06d666",
+    "evidence": [
+      "evidence/media/landing-portrait-flow-20261202.json"
+    ],
+    "created_at": "2026-12-02",
+    "usage": "다섯 작품 공통 세로 랜딩 배경",
+    "copyright": "프로젝트용 AI 생성 영상",
+    "license": "별도의 배포 라이선스 증빙 미수집",
+    "modification": "좌우 12px와 아래 42px 자르기, 540×960, 오디오 제거, 끝·시작 10프레임 교차 전환"
   }
 }

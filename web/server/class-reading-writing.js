@@ -67,7 +67,7 @@ export function normalizeReadingWriting(room, player, input, definition) {
   return { speeches: [], reflections };
 }
 
-export function readingWritingText(store, c, records, participation) {
+export function readingWritingText(c, records, participation) {
   const definition = readingWritingDefinition(c), episode = definition.episode;
   const role = roleFor(episode, c.role), label = action => choiceScene(c.episode, c.role)?.choices.find(v => v.id === action)?.label || '고르지 않음';
   const lines = [`${episode.title} · ${role.name} · 학생이 제출한 글`, `수업 코드 ${c.code} · 서버 보관 종료 ${new Date(c.retentionUntil).toISOString()}`,

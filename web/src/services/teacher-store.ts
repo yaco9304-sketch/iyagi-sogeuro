@@ -1,3 +1,4 @@
+import { newLocalId } from '../../dist/local-id.js';
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleReflectionForm } from '../../dist/ensemble-content.js';
 import { newHostKey } from '../../dist/friend-host-key.js';
 import { classCode, parseResult, parseSession, parseWriting, storedSession } from '../contracts/teacher.js';
@@ -84,7 +85,7 @@ export function createTeacherStore() {
     const credentials = state.session.credentials;
     if (!credentials || state.busy || state.session.pending) return;
     if (type === 'delete') {
-      if (confirm('서버에 모은 대사와 감상을 삭제할까요? 학생 기기의 초안은 남아요.')) await send({ kind: 'delete', path: `/api/classes/${credentials.code}/writing/delete`, body: { requestId: crypto.randomUUID() } });
+      if (confirm('서버에 모은 대사와 감상을 삭제할까요? 학생 기기의 초안은 남아요.')) await send({ kind: 'delete', path: `/api/classes/${credentials.code}/writing/delete`, body: { requestId: newLocalId() } });
       return;
     }
     if (type === 'json') { if (state.writing) download(state.writing.document, `수업-${credentials.code}-글.json`); return; }
@@ -110,12 +111,12 @@ export function createTeacherStore() {
       const returnTo = current === 'group' ? `[data-live-group="${state.group}"]` : `[data-teacher-view="${current}"]`;
       update({ navigation: state.navigation.slice(0, -1), navigationRevision: state.navigationRevision + 1, returnTo });
     },
-    create(episode: WorkId, groups: number) { return send({ kind: 'create', path: '/api/classes', body: { episode, role: workRoles[episode], groups, activityVersion: ensembleVersion, writingVersion: ensembleWritingVersion, reflectionForm: ensembleReflectionForm, teacherKey: newHostKey(), requestId: crypto.randomUUID() } }); },
-    async recover(code: string, key: string) { try { await send({ kind: 'recover', path: `/api/classes/${classCode(code)}/teacher`, body: { teacherKey: key, requestId: crypto.randomUUID() } }); } catch (error) { update({ error: errorMessage(error) }); } },
+    create(episode: WorkId, groups: number) { return send({ kind: 'create', path: '/api/classes', body: { episode, role: workRoles[episode], groups, activityVersion: ensembleVersion, writingVersion: ensembleWritingVersion, reflectionForm: ensembleReflectionForm, teacherKey: newHostKey(), requestId: newLocalId() } }); },
+    async recover(code: string, key: string) { try { await send({ kind: 'recover', path: `/api/classes/${classCode(code)}/teacher`, body: { teacherKey: key, requestId: newLocalId() } }); } catch (error) { update({ error: errorMessage(error) }); } },
     command(command: Command) {
       if (command.type === 'close' && !confirm('진행 중인 활동도 마칩니다. 수업을 마칠까요?')) return;
       const credentials = state.session.credentials;
-      if (credentials) return send({ kind: 'command', path: `/api/classes/${credentials.code}/commands`, body: { ...command, requestId: crypto.randomUUID() } });
+      if (credentials) return send({ kind: 'command', path: `/api/classes/${credentials.code}/commands`, body: { ...command, requestId: newLocalId() } });
     },
     // Teacher test mode: fills one group's empty seats. Not kept as a pending request, since sending it
     // again with a new id changes nothing once the group is full.
@@ -125,7 +126,7 @@ export function createTeacherStore() {
       mutation++;
       update({ busy: true, error: '' });
       try {
-        const raw = await request(`/api/classes/${credentials.code}/commands`, { type: 'test-students', group, requestId: crypto.randomUUID() }), result = parseResult(raw);
+        const raw = await request(`/api/classes/${credentials.code}/commands`, { type: 'test-students', group, requestId: newLocalId() }), result = parseResult(raw);
         if (state.session.credentials === credentials && result.snapshot) update({ snapshot: result.snapshot, test: parseTestMode(object(object(raw).snapshot).test) });
       } catch (error) { update({ error: errorMessage(error) }); }
       finally { update({ busy: false }); }

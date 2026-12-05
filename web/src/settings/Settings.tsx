@@ -14,7 +14,7 @@ export function Settings({ store, dialog, prince, turnNotice }: { store: Reading
     <div className="dialog-header"><h2 id="settings-title">설정</h2><button className="close-button" type="button" autoFocus aria-label="설정 닫기" onClick={() => dialog.close()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button></div>
     <div className="dialog-body">
       <p className="small-note" data-room-turn-notice data-react-turn-notice role="status" hidden={!message}>{message}</p>
-      <nav className="settings-pages" aria-label="설정 종류">{[['reading', '읽기'], ['screen', '화면'], ['sound', '소리']].map(([id, title]) => <button key={id} type="button" data-setting-page={id} aria-pressed={page === id} onClick={() => setPage(id || 'reading')}>{title}</button>)}</nav>
+      <nav className="settings-pages" aria-label="설정 종류">{[['reading', '읽기'], ['sound', '소리']].map(([id, title]) => <button key={id} type="button" data-setting-page={id} aria-pressed={page === id} onClick={() => setPage(id || 'reading')}>{title}</button>)}</nav>
       <section className="settings-reading" data-settings-section="reading" hidden={page !== 'reading'}>
         <div className="settings-range">
           <label htmlFor="text-size">글자 크기</label>
@@ -31,7 +31,6 @@ export function Settings({ store, dialog, prince, turnNotice }: { store: Reading
         </div>
         <p className="reading-preview">나는 잠시 멈췄어요.<br />다음 말을 골랐어요.</p>
       </section>
-      <section data-settings-section="screen" hidden={page !== 'screen'}><label className="setting-label" htmlFor="motion-preference">화면 움직임</label><select id="motion-preference" name="motion" value={p.motion} onChange={e => store.update({ ...p, motion: e.currentTarget.value })}><option value="system">기기 설정 따르기</option><option value="reduce">움직임 줄이기</option></select></section>
       <section className="settings-sound" data-settings-section="sound" hidden={page !== 'sound'} aria-label="소리 설정">
         <section className="sound-controls" aria-labelledby="settings-music-title">
           <div className="sound-heading">

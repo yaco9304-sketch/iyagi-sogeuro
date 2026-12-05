@@ -43,8 +43,6 @@
 :is(#settings-dialog,#prince-reading-settings) .settings-pages { margin-bottom: 10px; }
 :is(#settings-dialog,#prince-reading-settings) .settings-pages button { min-block-size: 44px; padding-block: 6px; line-height: 1.3; }
 :is(#settings-dialog,#prince-reading-settings) [hidden] { display: none !important; }
-:is(#settings-dialog,#prince-reading-settings) .setting-label { margin: 18px 0 8px; font-size: calc(15px * var(--read-scale)); }
-:is(#settings-dialog,#prince-reading-settings) section > .setting-label:first-child { margin-top: 0; }
 :is(#settings-dialog,#prince-reading-settings) output { font-weight: 700; padding: 0 6px; border-radius: 2px; background: var(--shell-wash); color: var(--shell-ink); }
 :is(#settings-dialog,#prince-reading-settings) .reading-preview { margin: 0; padding: 8px 12px; border: 0; border-left: 2px solid var(--shell-border); border-radius: 3px; background: var(--shell-paper-raised); font-size: calc(20px * var(--read-scale)); line-height: 1.55; }
 :root[data-spacing="wide"] :is(#settings-dialog,#prince-reading-settings) .reading-preview { line-height: 1.85; }
@@ -64,7 +62,6 @@
 :is(#settings-dialog,#prince-reading-settings) .dialog-header h2 { margin: 0; }
 :is(#settings-dialog,#prince-reading-settings) .close-button { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; padding: 12px; border: 0; border-radius: 3px; color: inherit; }
 :is(#settings-dialog,#prince-reading-settings) .close-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
-:is(#settings-dialog,#prince-reading-settings) .setting-label { display: block; }
 :is(#settings-dialog,#prince-reading-settings) input[type=range] { display: block; width: 100%; }
 :is(#settings-dialog,#prince-reading-settings) .dialog-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 :is(#settings-dialog,#prince-reading-settings) button { font: inherit; cursor: pointer; }

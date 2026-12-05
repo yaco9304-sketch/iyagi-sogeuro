@@ -14,6 +14,9 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const portrait = '/assets/scene-portrait.webp';
 const landscape = '/assets/landing-bg-poster.webp';
 const artwork = new Set([portrait, landscape, '/assets/scene-portrait.png', '/assets/landing-bg-poster.jpg']);
+const portraitVideo = '/assets/landing-bg-portrait.mp4';
+const landscapeVideo = /\/landing-bg\.(webm|mp4)$/;
+const isVideo = path => path === portraitVideo || landscapeVideo.test(path);
 const reports = [];
 
 async function renderedStill(page, path) {
@@ -27,6 +30,28 @@ async function renderedStill(page, path) {
   });
 }
 
+async function playing(page, portraitMode) {
+  await page.waitForFunction(portraitMode => {
+    const video = document.querySelector('.story-video');
+    return document.documentElement.dataset.bgVideo === 'playing' && !video.paused && video.currentTime > .15
+      && (video.videoWidth < video.videoHeight) === portraitMode;
+  }, portraitMode);
+  const path = await page.locator('.story-video').evaluate(video => new URL(video.currentSrc).pathname);
+  if (portraitMode) assert.equal(path, portraitVideo);
+  else assert.match(path, landscapeVideo);
+}
+
+async function startIfAutoplayBlocked(page) {
+  await page.waitForFunction(() => {
+    const root = document.documentElement;
+    return root.dataset.bgVideo === 'playing' || root.hasAttribute('data-landing-background-paused');
+  });
+  const play = page.getByRole('button', { name: '배경 재생', exact: true });
+  if (!await play.isVisible()) return false;
+  await play.click();
+  return true;
+}
+
 const engines = [
   ['Chromium', chromium, { executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }],
   ['WebKit', webkit, {}],
@@ -38,6 +63,8 @@ try {
       for (const [label, width, height, path, saveData] of [
         ['phone', 390, 844, portrait, false],
         ['tablet-portrait', 768, 1024, portrait, false],
+        ['phone-reduced-motion', 390, 844, portrait, false],
+        ['phone-save-data', 390, 844, portrait, true],
         ['desktop-reduced-motion', 1366, 768, landscape, false],
         ['desktop-save-data', 1366, 768, landscape, true],
       ]) {
@@ -46,7 +73,7 @@ try {
           deviceScaleFactor: label === 'phone' ? 3 : 1,
           isMobile: label === 'phone',
           hasTouch: width < 1000,
-          reducedMotion: label === 'desktop-reduced-motion' ? 'reduce' : 'no-preference',
+          reducedMotion: label.endsWith('reduced-motion') ? 'reduce' : 'no-preference',
         });
         if (saveData) await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
         const page = await context.newPage();
@@ -54,49 +81,77 @@ try {
         const requests = [], errors = [];
         page.on('request', request => {
           const path = new URL(request.url()).pathname;
-          if (artwork.has(path) || /\/landing-bg\.(webm|mp4)$/.test(path)) requests.push(path);
+          if (artwork.has(path) || isVideo(path)) requests.push(path);
         });
         page.on('pageerror', error => errors.push(error.message));
         page.on('requestfailed', request => {
           const path = new URL(request.url()).pathname;
-          if (artwork.has(path) || /\/landing-bg\.(webm|mp4)$/.test(path)) errors.push(`${path} ${request.failure()?.errorText}`);
+          if (artwork.has(path) || isVideo(path)) errors.push(`${path} ${request.failure()?.errorText}`);
         });
 
         await page.goto(origin);
         const image = await renderedStill(page, path);
         assert.deepEqual(image, path === portrait ? { width: 941, height: 1672 } : { width: 1694, height: 1080 });
-        assert(await page.locator('.story-video').evaluate(video => video.paused));
-        assert.deepEqual(requests, [path]);
+        const plays = label === 'phone' || label === 'tablet-portrait';
+        let neededPlaybackGesture = false;
+        if (plays) {
+          neededPlaybackGesture = await startIfAutoplayBlocked(page);
+          await playing(page, true);
+          assert(requests.includes(portraitVideo));
+          assert(!requests.some(path => landscapeVideo.test(path)));
+          assert.deepEqual(requests.filter(path => artwork.has(path)), [path]);
+        } else {
+          assert(await page.locator('.story-video').evaluate(video => video.paused));
+          assert.deepEqual(requests, [path]);
+        }
         assert.deepEqual(errors, []);
         const bytes = await page.evaluate(path => performance.getEntriesByName(location.origin + path).filter(entry => entry.encodedBodySize > 0).map(entry => entry.encodedBodySize), path);
         if (engine === 'Chromium') assert.equal(bytes.length, 1);
         await page.screenshot({ path: join(output, `${engine}-${label}.png`), animations: 'disabled' });
-        reports.push({ engine, label, image, requests: [...requests], encodedImageBytes: bytes[0] ?? null });
+        reports.push({ engine, label, image, requests: [...requests], encodedImageBytes: bytes[0] ?? null, neededPlaybackGesture });
 
-        if (engine === 'Chromium' && label === 'phone') {
+        if (label === 'phone') {
+          const toggle = page.getByRole('button', { name: '배경 멈추기', exact: true });
+          await toggle.focus();
+          await page.keyboard.press('Space');
+          await page.waitForFunction(() => document.querySelector('.story-video').paused &&
+            getComputedStyle(document.querySelector('.art-breathe')).animationPlayState === 'paused');
           await page.setViewportSize({ width: 844, height: 390 });
           await renderedStill(page, landscape);
-          await page.waitForFunction(() => document.documentElement.dataset.bgVideo === 'playing' && document.querySelector('.story-video').currentTime > .15);
+          assert(await page.locator('.story-video').evaluate(video => video.paused));
+          await page.getByRole('button', { name: '배경 재생', exact: true }).click();
+          await playing(page, false);
           await page.setViewportSize({ width: 390, height: 844 });
           await renderedStill(page, portrait);
+          await startIfAutoplayBlocked(page);
+          await playing(page, true);
+          await page.emulateMedia({ reducedMotion: 'reduce' });
           await page.waitForFunction(() => document.querySelector('.story-video').paused && !document.documentElement.dataset.bgVideo);
-          reports.push({ engine, label: 'phone-rotation', requests: [...requests], landscapeVideoPlayed: true, portraitVideoPaused: true });
+          assert(await page.locator('#landing-background-toggle').isHidden());
+          reports.push({ engine, label: 'phone-rotation', requests: [...requests], pausedWithKeyboard: true, landscapeVideoPlayed: true, portraitVideoPlayed: true, followsSystemMotion: true });
         }
         await context.close();
       }
-      if (engine === 'Chromium') {
-        const context = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+      for (const [label, width, height, still, clip] of [
+        ['portrait-video-failure', 390, 844, portrait, /\/landing-bg-portrait\.mp4$/],
+        ['landscape-video-failure', 1366, 768, landscape, landscapeVideo],
+      ]) {
+        const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'no-preference' });
         const page = await context.newPage();
-        await page.route(/\/landing-bg\.(webm|mp4)$/, route => route.abort());
+        await page.route(clip, route => route.abort());
         await page.goto(origin);
-        await renderedStill(page, landscape);
+        await renderedStill(page, still);
+        await page.waitForFunction(() => document.querySelector('.story-video').networkState === HTMLMediaElement.NETWORK_NO_SOURCE
+          || document.documentElement.hasAttribute('data-landing-background-paused'));
+        const play = page.getByRole('button', { name: '배경 재생', exact: true });
+        if (await play.isVisible()) await play.click();
         await page.waitForFunction(() => {
           const video = document.querySelector('.story-video');
           return video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE && !document.documentElement.dataset.bgVideo;
         });
         assert(await page.locator('.story-illustration').isVisible());
         assert(await page.locator('[data-mode="solo"]').isVisible());
-        reports.push({ engine, label: 'landscape-video-failure', landscapeStillVisible: true });
+        reports.push({ engine, label, stillVisible: true });
         await context.close();
       }
     } finally {

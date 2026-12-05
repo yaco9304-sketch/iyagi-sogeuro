@@ -1,3 +1,4 @@
+import { dialogueScene } from './ensemble-content-v13.js';
 import { isRevisedEdition } from './ensemble-content.js';
 // Dialogue for the role-play. Source passages and recorded choice labels keep their original wording.
 const rubyOffer = '오늘 밤은 제가 루비를 전할게요.';
@@ -74,6 +75,8 @@ const dialogue = {
 const actions = {
   'departure-witness/city': '왕자는 제비가 떠난 날에도 도시에 남은 사람들을 기억해 둔다.',
   'departure-witness/bird': '왕자는 제비가 남쪽으로 가려던 까닭을 떠올린다.',
+  'winter-window/watch': '왕자는 겨울 내내 그 작은 집의 창을 지켜본다.',
+  'winter-window/tell': '왕자는 제비가 돌아오면 그 창 이야기부터 하기로 한다.',
   'winter-memory/remember-town': '왕자는 겨울 동안 도시에 달라진 일을 기억해 둔다.',
   'winter-memory/hear-journey': '왕자는 다시 만나면 제비가 지낸 곳을 물어보기로 한다.',
   'ruby-request/withdraw': '루비는 왕자의 칼자루에 그대로 있다.',
@@ -109,6 +112,8 @@ const revisedDialogue = {
 
 export function sceneLine(episode, event, edition = '') {
   if (event.speech) return { speech: true, text: event.speech };
+  // At the dialogue fork an unvoiced response is the participant's chosen action.
+  if (dialogueScene(episode, edition)?.replyNode === event.node) return { speech: false, text: event.label };
   if (episode === 'happy-prince-v1') {
     const revised = isRevisedEdition(edition) ? revisedDialogue[event.node + '/' + event.action] : undefined;
     const line = revised ?? dialogue[event.node]?.[event.action];

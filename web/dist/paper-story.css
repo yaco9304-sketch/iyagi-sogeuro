@@ -257,6 +257,7 @@ body:not(.teacher-dashboard) :is(#ensemble, .classroom-paper-spread) .paper-spre
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+#ensemble .paper-scene-heading h1:focus-visible { outline: none; }
 .paper-page-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 1rem; }
 #ensemble .paper-page-meta p, #ensemble .paper-progress { margin: 0; font-size: .86em; }
 #ensemble .paper-progress { margin-block-end: clamp(.65rem, 1.6vw, 1.25rem); }
@@ -303,9 +304,62 @@ body:not(.teacher-dashboard) #ensemble .paper-copy #act label:has(:checked) {
   border-block-start: 1px solid color-mix(in srgb, var(--story-line) 55%, transparent);
   flex-wrap: wrap;
 }
-#ensemble .paper-copy .scene-passage { flex: 0 1 auto; gap: .65rem; }
-#ensemble .paper-copy .scene-progress-dots { display: none; }
-#ensemble .paper-copy .scene-progress-bar { padding-block-end: .35rem; }
+body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"] .paper-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+#ensemble [data-turn-phase="reading"] .scene-passage {
+  flex: 1 1 0;
+  min-block-size: 0;
+  justify-content: flex-start;
+  margin-block-start: .35rem;
+}
+.scene-passage-leaf {
+  position: relative;
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow: clip;
+}
+body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-passage-copy {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.scene-passage-probe {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+#ensemble .paper-right-page .scene-reading-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .35rem;
+}
+#ensemble .scene-reading-nav > button { min-block-size: 44px; padding: .35rem .7rem; }
+#ensemble .scene-reading-tools {
+  grid-column: 2;
+  justify-self: center;
+  text-align: center;
+  min-inline-size: 0;
+  line-height: 1.15;
+}
+#ensemble .scene-reading-tools .scene-progress-label { display: block; }
+#ensemble .compact-scene-choice { display: none; }
+#ensemble .scene-reading-context > .story-info-trigger {
+  min-block-size: 44px;
+  margin: 0;
+  padding: .2rem .3rem;
+  border: 0;
+  background: transparent;
+  font-size: .85rem;
+  text-decoration: underline;
+  color: var(--story-accent);
+}
+#ensemble .scene-reading-context > .story-info-trigger :is(svg, .story-info-view) { display: none; }
+#ensemble .scene-reading-nav > button:last-child { grid-column: 3; }
 #ensemble .paper-copy .scene-notes { margin-block: .4rem 0; }
 #ensemble .paper-copy .scene-notes summary { margin-block: 0; font-size: .9em; }
 #ensemble .paper-book--scene + :is(details, section), #ensemble .paper-book--scene + .waiting { margin-block-start: 1rem; }
@@ -442,6 +496,37 @@ body:not(.teacher-dashboard) #ensemble .paper-copy #act label:has(:checked) {
   .paper-page-meta .progress { padding: 0; }
   .paper-comparison { grid-template-columns: minmax(0, 1fr); }
   .paper-comparison .paper-original { border-inline-start: 0; border-block-start: 2px solid #a9957e; }
+}
+@media (max-height: 38rem) {
+  html:not([data-spacing="wide"]) body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-passage-copy {
+    line-height: 1.7;
+  }
+  body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"] .paper-copy {
+    padding-block: .35rem .5rem;
+  }
+  #ensemble [data-turn-phase="reading"] .paper-scene-heading h1 {
+    font-size: calc(clamp(1.28rem, 1rem + 1vw, 1.75rem) * var(--read-scale, 1));
+    margin-block: .12rem;
+  }
+  #ensemble [data-turn-phase="reading"] :is(.paper-progress, .scene-phase-nav) { display: none; }
+  #ensemble .compact-scene-choice { display: inline-block; margin-block-end: .75rem; }
+  #ensemble .paper-right-page .scene-reading-nav { padding-block: .25rem calc(.3rem + var(--paper-rise)); }
+}
+@media (max-width: 47.99rem) {
+  body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"] .paper-copy {
+    padding-inline: .9rem;
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 38rem) {
+  body:not(.teacher-dashboard) #ensemble .paper-book--scene:not(.paper-book--text) .paper-spread {
+    grid-template-rows: clamp(4.5rem, 20svh, 8rem) minmax(0, 1fr);
+  }
+  #ensemble .paper-right-page .scene-reading-nav { padding-inline: .8rem; }
+}
+@media (max-height: 26rem) {
+  html:not([data-spacing="wide"]) body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-passage-copy {
+    line-height: 1.6;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #ensemble .paper-book *, #ensemble .paper-book *::before, #ensemble .paper-book *::after { transition-duration: 0s; }
@@ -620,6 +705,9 @@ body:not(.teacher-dashboard) #ensemble .paper-spread .ending-book-copy {
   overflow: visible;
   scrollbar-gutter: auto;
 }
+#ensemble .paper-book--text .ending-book-copy > * {
+  inline-size: 100%;
+}
 body:not(.teacher-dashboard) #ensemble .ending-art[data-image-fit="contain"] img[data-scene-image]:not([hidden]) {
   object-fit: contain;
 }
@@ -668,6 +756,16 @@ body:not(.teacher-dashboard) #ensemble .ending-art[data-image-fit="contain"] img
   grid-template-rows: auto minmax(0, 1fr);
   min-block-size: 0;
   padding-block-start: clamp(.4rem, 4svh, 2.7rem);
+}
+#ensemble .ending-book-heading {
+  display: grid;
+}
+#ensemble .ending-book-heading > div {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+#ensemble .ending-heading-ruler {
+  visibility: hidden;
 }
 #ensemble .ending-overview-content {
   position: relative;
@@ -755,3 +853,21 @@ body:not(.teacher-dashboard) #ensemble .ending-art[data-image-fit="contain"] img
     grid-template-rows: 3.5rem minmax(0, 1fr);
   }
 }
+
+#ensemble fieldset.dialogue-choices { display: flex; flex-direction: column; }
+.dialogue-choices label span { white-space: pre-wrap; }
+.dialogue-choices label strong { font-weight: 650; }
+.dialogue-receipt { border-inline-start: 3px solid var(--accent); padding-inline-start: .8rem; margin-block: .35rem .65rem; }
+#ensemble [data-turn-phase="reading"] .dialogue-receipt { flex: 0 0 auto; max-block-size: min(8em, 25vh); overflow: auto; }
+.dialogue-line { margin-block: .3em; overflow-wrap: anywhere; }
+.dialogue-line strong { margin-inline-end: .25em; }
+.dialogue-editor { display: grid; gap: .35rem; margin-block: .7rem; }
+.dialogue-editor textarea { min-height: 3.5em; width: 100%; }
+body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"]:has(.dialogue-receipt) .paper-copy { overflow-y: auto; }
+#ensemble [data-turn-phase="reading"]:has(.dialogue-receipt) .scene-passage { min-block-size: 7em; }
+@media (max-width: 47.99rem) {
+  #ensemble .paper-book--scene .paper-spread[data-turn-phase="reading"]:has(.dialogue-receipt) { grid-template-rows: clamp(3rem, 12svh, 6rem) minmax(0, 1fr); }
+}
+
+body:not(.teacher-dashboard) .staged-turn #act:has(.dialogue-editor) { display: flex; flex-direction: column; align-items: stretch; }
+#ensemble .ending-overview-content:has(.ending-history, .ending-key-actions) { overflow-y: auto; }

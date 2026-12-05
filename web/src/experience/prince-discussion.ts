@@ -1,3 +1,4 @@
+import { hasSpringEdition } from '../../dist/ensemble-content.js';
 import { asksLensAtEnding, hasDeepEnsemble, isRevisedEdition } from '../../dist/ensemble-content.js';
 import { ensembleSourcePages } from '../../dist/ensemble-learning.js';
 import { array } from '../contracts/common.ts';
@@ -50,7 +51,13 @@ function otherWorksDiscussionFor(view: Current, pairs: readonly PairEntry[]): Tu
   const allDid = (matches: (event: StoryEvent) => boolean) => pairs.every(pair => pair.events.some(matches));
 
   if (view.episode === 'palace-draft-v4') {
-    if (view.edition === 'ensemble-v12' && split && pairs.some(pair => pair.ending?.id.startsWith('held-'))) {
+    if (view.edition === 'ensemble-v15' && pairs.every(pair => pair.ending?.id.startsWith('held-'))) {
+      return [
+        split + '두 쌍 모두 토끼가 용궁에 남았어요. 각 쌍의 토끼는 거기서 무엇을 하기로 했나요? 자라의 마지막 선택도 함께 짚어 보세요.',
+        '원작에서 자가사리는 토끼를 보내면 돌아오지 않을 거라고 해요. 용왕은 무엇을 믿고 둘을 함께 보냈나요?',
+      ];
+    }
+    if (hasSpringEdition(view.edition) && split && pairs.some(pair => pair.ending?.id.startsWith('held-'))) {
       return [
         split + '한 쌍에서는 토끼가 용궁에 남았어요. 토끼가 육지로 간 쌍과 비교하면서, 용왕의 명과 자라가 할 수 있었던 일이 어떻게 달랐는지 이야기해 보세요.',
         '원작에서는 자가사리가 토끼가 돌아오지 않을 거라고 해요. 용왕은 왜 토끼와 자라를 함께 보냈을까요? 두 사람의 말을 원작에서 찾아보세요.',
@@ -107,6 +114,15 @@ function otherWorksDiscussionFor(view: Current, pairs: readonly PairEntry[]): Tu
   }
 
   if (view.episode === 'everlasting-shirt-v1') {
+    if (view.edition === 'ensemble-v15') {
+      const kept = pairs.filter(pair => pair.ending?.id === 'kept').length;
+      const question = kept === 2
+        ? '두 쌍에서 창남이는 다 말하지 않았어요. 선생님이 본 것과 창남이에게 직접 들은 말을 짚어 보세요. 어디까지 알 수 있나요?'
+        : kept === 1
+          ? '각 쌍의 창남이가 어디까지 말했는지 짚어 보세요. 선생님이 듣지 못해 아직 모르는 일은 무엇인가요?'
+          : '각 쌍에서 창남이가 직접 들려준 말 하나를 골라 보세요. 그 말을 듣고 선생님은 창남이의 차림을 어떻게 바라봤을까요?';
+      return [split + question, '원작에서 창남이가 자기 이야기를 마쳤을 때 교실은 조용해져요. 친구들이 들은 말 중 무엇이 웃음을 멈추게 했을까요?'];
+    }
     if (split) {
       return [
         split + '두 쌍에서 창남이가 선생님께 말한 사정의 범위는 어떻게 달랐나요? 말하기로 한 까닭과 남겨 두기로 한 까닭을 서로 들어 보세요.',
@@ -120,6 +136,16 @@ function otherWorksDiscussionFor(view: Current, pairs: readonly PairEntry[]): Tu
   }
 
   if (view.episode === 'emperor-clothes-v1') {
+    if (view.edition === 'ensemble-v15') {
+      const parade = pairs.filter(pair => ['child-stop', 'late-stop', 'to-the-end'].includes(pair.ending?.id ?? '')).length;
+      const question = parade === 0
+        ? '새 옷을 입고 행진하기 전에 두 쌍의 임금은 어떤 결정을 내렸나요? 신하에게 들은 말과 직접 살펴본 일을 구별해 보세요.'
+        : parade === 1
+          ? '한 쌍은 새 옷을 입고 행진하기 전에 다른 결정을 내렸어요. 두 쌍의 임금이 각각 누구의 말을 듣고 결정했는지 이야기해 보세요.'
+          : '거리에서 아이의 말이 퍼졌을 때 각 쌍의 임금은 어떻게 했나요? 그때까지 임금이 듣거나 본 일에서 까닭을 찾아보세요.';
+      return [split + question,
+        '원작에서 임금은 사람들이 하는 말이 옳다고 느끼면서도 행진을 계속해요. 임금이 속으로 한 말에서 그 까닭을 찾아보세요.'];
+    }
     if (split) {
       return [
         split + '베틀 앞이나 행진 길에서 두 쌍의 신하와 임금은 어디서 다른 말을 골랐나요? 한번 꺼낸 칭찬이 다음 선택에 어떤 부담을 주었는지 나누어 보세요.',
@@ -140,6 +166,22 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
   if (solo || !asksLensAtEnding(view.edition) || !pairs) return null;
   if (view.episode !== 'happy-prince-v1') return otherWorksDiscussionFor(view, pairs);
 
+  const result = princeTurns(view, pairs);
+  if (view.edition !== 'ensemble-v15' || !result || pairs.length !== 2) return result;
+  const count = pairs.filter(departed).length;
+  const place = count === 1
+    ? '한 쌍에서는 제비가 남쪽으로 떠났어요. 다른 쌍에서는 제비가 이 도시에 남았어요. '
+    : count === 2 ? '두 쌍의 제비는 남쪽으로 떠났어요. ' : '두 쌍의 제비는 왕자 곁에 남았어요. ';
+  const summary = splitSummary(pairs, view.world);
+  const question = result[0].startsWith(summary) ? result[0].slice(summary.length) : result[0];
+  return [summary + (question.startsWith(place) ? question : place + question), result[1]];
+}
+
+function departed(pair: PairEntry) {
+  return pair.ending?.id === 'spring-return' || pair.ending?.id === 'spring-apart';
+}
+
+function princeTurns(view: Current, pairs: readonly PairEntry[]): Turns | null {
   const deep = hasDeepEnsemble(view.edition);
   const allDid = (matches: (event: StoryEvent) => boolean) =>
     pairs.length === 2 && pairs.every(pair => pair.events.some(matches));
@@ -147,8 +189,8 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
     pairs.length === 2 && pairs.some(pair => pair.events.some(matches));
   const myEvents = pairs.find(({ pair }) => pair === view.world)?.events ?? [];
 
-  const departed = (pair: PairEntry) => pair.ending?.id === 'spring-return' || pair.ending?.id === 'spring-apart';
-  if (view.edition === 'ensemble-v12' && someDid(event => hasAction(event, 'farewell-0', 'leave')) && !pairs.every(departed)) {
+  const mixed = pairs.some(departed) && !pairs.every(departed);
+  if (hasSpringEdition(view.edition) && someDid(event => hasAction(event, 'farewell-0', 'leave')) && !pairs.every(departed)) {
     return [
       splitSummary(pairs, view.world) + '한 쌍에서는 제비가 남쪽으로 떠났어요. 다른 쌍에서는 제비가 이 도시에 남았어요. 제비가 언제 무엇을 골랐고, 그 뒤 왕자가 직접 알 수 있었던 일이 어떻게 달라졌는지 비교해 보세요.',
       '원작에서 왕자는 이집트로 가라고 하고 제비는 곁에 있겠다고 해요. 두 인물이 서로를 걱정하는 말이나 행동을 찾아 각자의 체험과 견주어 보세요.',
@@ -179,7 +221,7 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
       '처음과 마지막에 머물겠다고 한 말은 어떻게 다르게 들리나요? 그렇게 들린 까닭을 이야기 속 장면을 들어 말해 보세요.',
     ];
   }
-  if (deep && allDid(event => hasAction(event, 'ruby-deliver', 'deliver')) &&
+  if (deep && (view.edition !== 'ensemble-v15' || mixed) && allDid(event => hasAction(event, 'ruby-deliver', 'deliver')) &&
       someDid(event => hasAction(event, 'last-answer', 'deliver'))) {
     const split = splitSummary(pairs, view.world);
     return [
@@ -196,7 +238,7 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
       '원작에서 작가는 “대단한 누군가가 내 글을 좋아해서 보냈나 봐.”라고 말해요. 작가는 왜 그렇게 생각했을까요? 우리는 작가가 모르는 어떤 일을 알고 있나요?',
     ];
   }
-  if (deep && allDid(event => hasAction(event, 'ruby-deliver', 'deliver')) &&
+  if (deep && (view.edition !== 'ensemble-v15' || mixed) && allDid(event => hasAction(event, 'ruby-deliver', 'deliver')) &&
       pairs[0]?.ending?.id && pairs[1]?.ending?.id && pairs[0].ending.id !== pairs[1].ending.id) {
     const split = splitSummary(pairs, view.world);
     return [
@@ -220,6 +262,12 @@ export function princeDiscussionFor(view: Current, solo: boolean): Turns | null 
     return [
       '루비를 전한 짝이 먼저 이야기해 주세요. 제비는 아이의 방에서 무엇을 봤나요? 왕자는 돌아온 제비에게 어떤 이야기를 들었나요?',
       '원작에서 제비는 “이상해요. 이렇게 추운데도 몸이 아주 따뜻하게 느껴져요.”라고 말해요. 제비는 왜 추운 밤에 따뜻하다고 했을까요? 그날 밤 제비가 겪은 일을 떠올리며 이야기해 보세요.',
+    ];
+  }
+  if (view.edition === 'ensemble-v15' && pairs.length === 2 && pairs.every(pair => pair.ending)) {
+    return [
+      '처음 만난 밤에 왕자와 제비는 서로에게 무엇을 부탁하거나 대답했나요? 우리 쌍에서 오간 말 하나를 떠올려 보세요.',
+      '원작에서 왕자는 제비에게 하룻밤만 머물러 달라고 해요. 그 부탁을 들은 제비는 무엇 때문에 마음이 흔들렸을까요?',
     ];
   }
   return null;

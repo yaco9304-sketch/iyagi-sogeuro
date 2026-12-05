@@ -67,13 +67,14 @@ npm start
 
 배포 묶음의 `usb/index.html`을 브라우저로 연다. Node.js 설치나 서버 실행 없이 혼자 하기를 사용할 수 있다. 교사·모둠 활동은 서버가 필요하다는 안내가 나온다. USB를 다른 기기로 옮겨도 브라우저에 남긴 글이 함께 옮겨지지는 않는다. 필요한 기록은 학생이 내려받는다.
 
-## 개발 파일에서 USB 묶음 만들기
+## 출품할 때 USB 묶음 만들기
 
-이 문서가 있는 소스 폴더에서 실행한다.
+평소 개발·검수·배포는 웹 서버를 기준으로 한다. 출품 준비 때 이 문서가 있는 소스 폴더에서 다음을 실행한다.
 
 ```sh
 npm ci
 npm run build:usb
+node tools/verify-usb.mjs
 ```
 
 `build/usb`는 브라우저로 여는 실행본이고, `build/source`는 `node server.js`로 여는 서버 소스다. `build/manifest.json`은 포함 파일의 SHA-256을 기록한다. 실제 수업 데이터 파일은 복사하지 않는다. 새 빌드는 이전 `build/usb`와 `build/source`를 교체한다.
