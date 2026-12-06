@@ -1003,34 +1003,36 @@
   "web/dist/assets/landing-bg.mp4": {
     "category": "ai_image",
     "tool": "Google Flow (Frames to Video)",
-    "model": "Veo — 정확한 모델·버전 미기록·미확인",
-    "reference_input": "output/video-background/story-background-landscape.png (= web/dist/assets/scene-landscape.png)",
-    "prompt": "Claude가 2026-10-30 대화에서 제안한 Frames to Video 프롬프트(정지 카메라·꽃잎·안개·물결·머리카락 등 미세한 움직임, 시작·끝 프레임에 같은 이미지). 사용자가 Flow에 실제로 입력한 최종 문구와 일치하는지는 미확인.",
-    "created_at": "미확인 (다운로드 파일 수정시각 2026-10-30)",
-    "copyright": "Google 생성형 AI 약관에 따름 — 공개 배포 조건 확인 전",
-    "license": "미확인",
+    "model": "Veo 3.1 Lite",
+    "reference_input": "web/dist/assets/landing-bg-poster.jpg",
+    "prompt": "Locked-off registered watercolor cinemagraph. The uploaded image is a flat immutable printed illustration; fix every landmark to the same screen coordinates for the entire shot. Zero camera motion, no pan tilt zoom roll drift parallax cuts or handheld shake. All paper, child, book, boat, trees and leaves, ink outlines, sky, sun and mountains perfectly still, exposure constant. Only the small existing water surface has gentle clearly visible glints and fine ripples flowing in place in a seamless cycle. Nothing new, no soundtrack or text. Preserve watercolor and exact composition.",
+    "source_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/888d9047-05d6-4ae7-84b4-60593f8fdb37",
+    "created_at": "2026-12-06",
     "evidence": [
-      "output/video-background/README.md"
+      "evidence/media/landing-flow-locked-20261206.json"
     ],
-    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
-    "modification": "채택 원본에서 우측 226px 크롭(워터마크 x≈1700–1780 제거, 1694×1080), 마지막 1초를 처음 1초와 크로스페이드해 이음새 없는 6.96초 루프로 재구성, 오디오 제거. ffmpeg로 가공.",
-    "usage": "랜딩 가로 화면 배경 영상 (H.264, CRF 28)"
+    "copyright": "프로젝트용 AI 생성 영상",
+    "license": "기존 프로젝트 삽화를 사용한 Flow 생성물. 별도 배포 라이선스 증빙 미수집.",
+    "usage": "가로 랜딩 배경 영상",
+    "source_file": "output/development/landing-flow-locked-2026-12-06/landscape-original.mp4",
+    "modification": "첫 프레임을 기존 삽화에 정합한 뒤 특징점으로 각 프레임 위치를 보정했다. 물 영역에서만 밝기와 색의 시간차를 부드러운 경계로 원래 삽화에 합성했다. 첫 6프레임, 마지막 14프레임 동안 변화량을 조절해 끝과 시작이 같은 삽화로 이어진다. 음성 트랙을 제외하고 가로 MP4에서 WebM도 인코딩했다."
   },
   "web/dist/assets/landing-bg.webm": {
     "category": "ai_image",
     "tool": "Google Flow (Frames to Video)",
-    "model": "Veo — 정확한 모델·버전 미기록·미확인",
-    "reference_input": "output/video-background/story-background-landscape.png (= web/dist/assets/scene-landscape.png)",
-    "prompt": "Claude가 2026-10-30 대화에서 제안한 Frames to Video 프롬프트(정지 카메라·꽃잎·안개·물결·머리카락 등 미세한 움직임, 시작·끝 프레임에 같은 이미지). 사용자가 Flow에 실제로 입력한 최종 문구와 일치하는지는 미확인.",
-    "created_at": "미확인 (다운로드 파일 수정시각 2026-10-30)",
-    "copyright": "Google 생성형 AI 약관에 따름 — 공개 배포 조건 확인 전",
-    "license": "미확인",
+    "model": "Veo 3.1 Lite",
+    "reference_input": "web/dist/assets/landing-bg-poster.jpg",
+    "prompt": "Locked-off registered watercolor cinemagraph. The uploaded image is a flat immutable printed illustration; fix every landmark to the same screen coordinates for the entire shot. Zero camera motion, no pan tilt zoom roll drift parallax cuts or handheld shake. All paper, child, book, boat, trees and leaves, ink outlines, sky, sun and mountains perfectly still, exposure constant. Only the small existing water surface has gentle clearly visible glints and fine ripples flowing in place in a seamless cycle. Nothing new, no soundtrack or text. Preserve watercolor and exact composition.",
+    "source_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/888d9047-05d6-4ae7-84b4-60593f8fdb37",
+    "created_at": "2026-12-06",
     "evidence": [
-      "output/video-background/README.md"
+      "evidence/media/landing-flow-locked-20261206.json"
     ],
-    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
-    "modification": "채택 원본에서 우측 226px 크롭(워터마크 x≈1700–1780 제거, 1694×1080), 마지막 1초를 처음 1초와 크로스페이드해 이음새 없는 6.96초 루프로 재구성, 오디오 제거. ffmpeg로 가공.",
-    "usage": "랜딩 가로 화면 배경 영상 (VP9, CRF 42)"
+    "copyright": "프로젝트용 AI 생성 영상",
+    "license": "기존 프로젝트 삽화를 사용한 Flow 생성물. 별도 배포 라이선스 증빙 미수집.",
+    "usage": "가로 랜딩 배경 영상",
+    "source_file": "output/development/landing-flow-locked-2026-12-06/landscape-original.mp4",
+    "modification": "첫 프레임을 기존 삽화에 정합한 뒤 특징점으로 각 프레임 위치를 보정했다. 물 영역에서만 밝기와 색의 시간차를 부드러운 경계로 원래 삽화에 합성했다. 첫 6프레임, 마지막 14프레임 동안 변화량을 조절해 끝과 시작이 같은 삽화로 이어진다. 음성 트랙을 제외하고 가로 MP4에서 WebM도 인코딩했다."
   },
   "web/dist/assets/landing-bg-loop-v2.webm": {
     "category": "ai_image",
@@ -539991,6 +539993,85 @@
     "license": "별도의 배포 라이선스 증빙 미수집"
   },
   "web/dist/assets/landing-bg-portrait.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow (Frames to Video)",
+    "model": "Veo 3.1 Lite",
+    "reference_input": "web/dist/assets/scene-portrait.png",
+    "prompt": "Locked-off registered watercolor cinemagraph. The uploaded image is a flat immutable printed illustration; fix every landmark to the same screen coordinates for the entire shot. Zero camera motion, no pan tilt zoom roll drift parallax cuts or handheld shake. All paper, child, book, boat, trees and leaves, ink outlines, sky, sun and mountains perfectly still, exposure constant. Only the small existing water surface has gentle clearly visible glints and fine ripples flowing in place in a seamless cycle. Nothing new, no soundtrack or text. Preserve watercolor and exact composition.",
+    "source_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/cdc9c597-c417-4cbc-8aff-582b40d3e187",
+    "created_at": "2026-12-06",
+    "evidence": [
+      "evidence/media/landing-flow-locked-20261206.json"
+    ],
+    "copyright": "프로젝트용 AI 생성 영상",
+    "license": "기존 프로젝트 삽화를 사용한 Flow 생성물. 별도 배포 라이선스 증빙 미수집.",
+    "usage": "세로 랜딩 배경 영상",
+    "source_file": "output/development/landing-flow-locked-2026-12-06/portrait-original.mp4",
+    "modification": "첫 프레임을 기존 삽화에 정합한 뒤 특징점으로 각 프레임 위치를 보정했다. 물 영역에서만 밝기와 색의 시간차를 부드러운 경계로 원래 삽화에 합성했다. 첫 6프레임, 마지막 14프레임 동안 변화량을 조절해 끝과 시작이 같은 삽화로 이어진다. 음성 트랙을 제외하고 가로 MP4에서 WebM도 인코딩했다."
+  },
+  "output/development/landing-flow-locked-2026-12-06/landscape-original.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow (Frames to Video)",
+    "model": "Veo 3.1 Lite",
+    "reference_input": "web/dist/assets/landing-bg-poster.jpg",
+    "prompt": "Locked-off registered watercolor cinemagraph. The uploaded image is a flat immutable printed illustration; fix every landmark to the same screen coordinates for the entire shot. Zero camera motion, no pan tilt zoom roll drift parallax cuts or handheld shake. All paper, child, book, boat, trees and leaves, ink outlines, sky, sun and mountains perfectly still, exposure constant. Only the small existing water surface has gentle clearly visible glints and fine ripples flowing in place in a seamless cycle. Nothing new, no soundtrack or text. Preserve watercolor and exact composition.",
+    "source_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/888d9047-05d6-4ae7-84b4-60593f8fdb37",
+    "created_at": "2026-12-06",
+    "evidence": [
+      "evidence/media/landing-flow-locked-20261206.json"
+    ],
+    "copyright": "프로젝트용 AI 생성 영상",
+    "license": "기존 프로젝트 삽화를 사용한 Flow 생성물. 별도 배포 라이선스 증빙 미수집.",
+    "usage": "Flow 생성 원본 (로컬 보관)"
+  },
+  "output/development/landing-flow-locked-2026-12-06/previous/landing-bg.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow (Frames to Video)",
+    "model": "Veo — 정확한 모델·버전 미기록·미확인",
+    "reference_input": "output/video-background/story-background-landscape.png (= web/dist/assets/scene-landscape.png)",
+    "prompt": "Claude가 2026-10-30 대화에서 제안한 Frames to Video 프롬프트(정지 카메라·꽃잎·안개·물결·머리카락 등 미세한 움직임, 시작·끝 프레임에 같은 이미지). 사용자가 Flow에 실제로 입력한 최종 문구와 일치하는지는 미확인.",
+    "created_at": "미확인 (다운로드 파일 수정시각 2026-10-30)",
+    "copyright": "Google 생성형 AI 약관에 따름 — 공개 배포 조건 확인 전",
+    "license": "미확인",
+    "evidence": [
+      "output/video-background/README.md"
+    ],
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "modification": "채택 원본에서 우측 226px 크롭(워터마크 x≈1700–1780 제거, 1694×1080), 마지막 1초를 처음 1초와 크로스페이드해 이음새 없는 6.96초 루프로 재구성, 오디오 제거. ffmpeg로 가공.",
+    "usage": "이전 랜딩 배경 영상 (교체 전 사본)"
+  },
+  "output/development/landing-flow-locked-2026-12-06/previous/landing-bg.webm": {
+    "category": "ai_image",
+    "tool": "Google Flow (Frames to Video)",
+    "model": "Veo — 정확한 모델·버전 미기록·미확인",
+    "reference_input": "output/video-background/story-background-landscape.png (= web/dist/assets/scene-landscape.png)",
+    "prompt": "Claude가 2026-10-30 대화에서 제안한 Frames to Video 프롬프트(정지 카메라·꽃잎·안개·물결·머리카락 등 미세한 움직임, 시작·끝 프레임에 같은 이미지). 사용자가 Flow에 실제로 입력한 최종 문구와 일치하는지는 미확인.",
+    "created_at": "미확인 (다운로드 파일 수정시각 2026-10-30)",
+    "copyright": "Google 생성형 AI 약관에 따름 — 공개 배포 조건 확인 전",
+    "license": "미확인",
+    "evidence": [
+      "output/video-background/README.md"
+    ],
+    "source_url": "output/video-background/flow/Girl_sitting_on_book_illustration_e78376ef_1080p.mp4",
+    "modification": "채택 원본에서 우측 226px 크롭(워터마크 x≈1700–1780 제거, 1694×1080), 마지막 1초를 처음 1초와 크로스페이드해 이음새 없는 6.96초 루프로 재구성, 오디오 제거. ffmpeg로 가공.",
+    "usage": "이전 랜딩 배경 영상 (교체 전 사본)"
+  },
+  "output/development/landing-flow-locked-2026-12-06/portrait-original.mp4": {
+    "category": "ai_image",
+    "tool": "Google Flow (Frames to Video)",
+    "model": "Veo 3.1 Lite",
+    "reference_input": "web/dist/assets/scene-portrait.png",
+    "prompt": "Locked-off registered watercolor cinemagraph. The uploaded image is a flat immutable printed illustration; fix every landmark to the same screen coordinates for the entire shot. Zero camera motion, no pan tilt zoom roll drift parallax cuts or handheld shake. All paper, child, book, boat, trees and leaves, ink outlines, sky, sun and mountains perfectly still, exposure constant. Only the small existing water surface has gentle clearly visible glints and fine ripples flowing in place in a seamless cycle. Nothing new, no soundtrack or text. Preserve watercolor and exact composition.",
+    "source_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/cdc9c597-c417-4cbc-8aff-582b40d3e187",
+    "created_at": "2026-12-06",
+    "evidence": [
+      "evidence/media/landing-flow-locked-20261206.json"
+    ],
+    "copyright": "프로젝트용 AI 생성 영상",
+    "license": "기존 프로젝트 삽화를 사용한 Flow 생성물. 별도 배포 라이선스 증빙 미수집.",
+    "usage": "Flow 생성 원본 (로컬 보관)"
+  },
+  "output/development/landing-flow-locked-2026-12-06/previous/landing-bg-portrait.mp4": {
     "category": "ai_video",
     "tool": "Google Flow",
     "model": "Veo 3.1 Lite",
@@ -540007,7 +540088,7 @@
       "evidence/media/landing-portrait-flow-20261202.json"
     ],
     "created_at": "2026-12-02",
-    "usage": "다섯 작품 공통 세로 랜딩 배경",
+    "usage": "이전 랜딩 배경 영상 (교체 전 사본)",
     "copyright": "프로젝트용 AI 생성 영상",
     "license": "별도의 배포 라이선스 증빙 미수집",
     "modification": "좌우 12px와 아래 42px 자르기, 540×960, 오디오 제거, 끝·시작 10프레임 교차 전환"

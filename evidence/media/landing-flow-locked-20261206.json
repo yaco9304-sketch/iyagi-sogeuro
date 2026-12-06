@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-06",
+  "tool": "Google Flow (Frames to Video)",
+  "model": "Veo 3.1 Lite",
+  "operator": "Codex GPT-6.1 Terra",
+  "prompt": "Locked-off registered watercolor cinemagraph. The uploaded image is a flat immutable printed illustration; fix every landmark to the same screen coordinates for the entire shot. Zero camera motion, no pan tilt zoom roll drift parallax cuts or handheld shake. All paper, child, book, boat, trees and leaves, ink outlines, sky, sun and mountains perfectly still, exposure constant. Only the small existing water surface has gentle clearly visible glints and fine ripples flowing in place in a seamless cycle. Nothing new, no soundtrack or text. Preserve watercolor and exact composition.",
+  "settings": "720p, 8초, 출력 1개씩, 각 화면의 첫 프레임과 마지막 프레임에 같은 삽화 선택",
+  "pricing": {
+    "requests": 2,
+    "displayed_credits_per_request": 10,
+    "verified_balance_delta": null
+  },
+  "license": "기존 프로젝트 삽화를 사용한 Flow 생성물. 별도 배포 라이선스 증빙 미수집.",
+  "generation_record": "output/development/landing-flow-locked-2026-12-06/record.md",
+  "compositing": {
+    "scripts": [
+      "output/development/landing-flow-locked-2026-12-06/finish.py",
+      "output/development/landing-flow-locked-2026-12-06/check.py"
+    ],
+    "tools": [
+      "OpenCV 5.0.0",
+      "ffmpeg"
+    ],
+    "method": "첫 프레임을 기존 삽화에 정합한 뒤 특징점으로 각 프레임 위치를 보정했다. 물 영역에서만 밝기와 색의 시간차를 부드러운 경계로 원래 삽화에 합성했다. 첫 6프레임, 마지막 14프레임 동안 변화량을 조절해 끝과 시작이 같은 삽화로 이어진다. 음성 트랙을 제외하고 가로 MP4에서 WebM도 인코딩했다.",
+    "reference_framing": "입력 삽화 비율로 복원. 물 이외의 픽셀은 같은 삽화에서 가져온다.",
+    "quality_measurement": "각 배포용 영상을 디코딩해 5프레임 간격으로 물 영역 외곽에서 24픽셀 이상 떨어진 기준점 최대 260개를 첫 프레임과 비교했다. stationary_corner_p95_worst_px는 매 표본의 이동량 95백분위 중 최댓값이다. seam_mean_abs는 첫 프레임과 마지막 프레임 사이 채널 절대차 평균(0~255)이다."
+  },
+  "clips": {
+    "landscape": {
+      "result_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/888d9047-05d6-4ae7-84b4-60593f8fdb37",
+      "local_reference": {
+        "path": "web/dist/assets/landing-bg-poster.jpg",
+        "bytes": 412159,
+        "sha256": "14504309907f088571edea3e795a284a1920fcf36784c7b1a73e98618811997a"
+      },
+      "reference_selection": "로컬 가로 포스터 업로드.",
+      "original": {
+        "path": "output/development/landing-flow-locked-2026-12-06/landscape-original.mp4",
+        "bytes": 2158257,
+        "sha256": "2bb7db70cf8a4b69858830e57ad819162d03645cf1ee391a0ad44078bd42ddce",
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0"
+          }
+        ],
+        "duration_seconds": 7.93
+      },
+      "previous_web_assets": [
+        {
+          "path": "output/development/landing-flow-locked-2026-12-06/previous/landing-bg.mp4",
+          "bytes": 2463938,
+          "sha256": "765e7f576550295814bc29a70b9ec8cb40ab3955b9e63f5935b361fd0c4f7d26"
+        },
+        {
+          "path": "output/development/landing-flow-locked-2026-12-06/previous/landing-bg.webm",
+          "bytes": 2413409,
+          "sha256": "3a9e13fadcc73cc1c20faa78ab4f6d66f979b05e5d7381a072f2b5255d2fedac"
+        }
+      ],
+      "web_assets": [
+        {
+          "path": "web/dist/assets/landing-bg.mp4",
+          "bytes": 549778,
+          "sha256": "8713ffc4bc2faa220033edec485bcc89549a33e8370b716338dd14a671f3256d",
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1280,
+              "height": 816,
+              "avg_frame_rate": "24/1"
+            }
+          ],
+          "duration_seconds": 7.916667
+        },
+        {
+          "path": "web/dist/assets/landing-bg.webm",
+          "bytes": 495127,
+          "sha256": "32f732f0bda2eb6f09ff1ad890e44735469167f2559918d85641eae1871cd266",
+          "streams": [
+            {
+              "codec_name": "vp9",
+              "codec_type": "video",
+              "width": 1280,
+              "height": 816,
+              "avg_frame_rate": "24/1"
+            }
+          ],
+          "duration_seconds": 7.917
+        }
+      ],
+      "checks": [
+        {
+          "file": "landing-bg.mp4",
+          "frames": 190,
+          "frame_size": [
+            1280,
+            816
+          ],
+          "stationary_corners": 260,
+          "sample_every": 5,
+          "stationary_corner_p95_worst_px": 0.003,
+          "fixed_mean_abs_max": 0.068,
+          "water_peak_mean_abs": 7.489,
+          "water_peak_p95_abs": 34.333,
+          "seam_mean_abs_fixed": 0.067,
+          "seam_mean_abs_water": 2.247
+        },
+        {
+          "file": "landing-bg.webm",
+          "frames": 190,
+          "frame_size": [
+            1280,
+            816
+          ],
+          "stationary_corners": 260,
+          "sample_every": 5,
+          "stationary_corner_p95_worst_px": 0.002,
+          "fixed_mean_abs_max": 0.121,
+          "water_peak_mean_abs": 7.167,
+          "water_peak_p95_abs": 34.0,
+          "seam_mean_abs_fixed": 0.012,
+          "seam_mean_abs_water": 1.759
+        }
+      ]
+    },
+    "portrait": {
+      "result_url": "https://flow.google.com/u/1/project/26961b2f-8975-4c92-9cd9-c51b22fe9997/edit/cdc9c597-c417-4cbc-8aff-582b40d3e187",
+      "local_reference": {
+        "path": "web/dist/assets/scene-portrait.png",
+        "bytes": 3366433,
+        "sha256": "90c6183aea28b29f309c4816ef61f816ae0ea4f906d952fe771150b78afcc037"
+      },
+      "reference_selection": "Flow 프로젝트에 있던 같은 파일명의 그림 선택. 로컬 파일과의 바이트 동일성은 미확인.",
+      "original": {
+        "path": "output/development/landing-flow-locked-2026-12-06/portrait-original.mp4",
+        "bytes": 3644784,
+        "sha256": "3bc1f45abcb22077ca21fd269074f37e6725ba3180aba9bfbd46b4bf489d1000",
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "avg_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0"
+          }
+        ],
+        "duration_seconds": 7.93
+      },
+      "previous_web_assets": [
+        {
+          "path": "output/development/landing-flow-locked-2026-12-06/previous/landing-bg-portrait.mp4",
+          "bytes": 1332603,
+          "sha256": "bdd5cc8db7381d4725c8663da50a7dcb981a014d1057f4286753f7cfb76f1220"
+        }
+      ],
+      "web_assets": [
+        {
+          "path": "web/dist/assets/landing-bg-portrait.mp4",
+          "bytes": 820633,
+          "sha256": "44f1a5d2b73085cfc057992e35a1d81dbd0c44dc6740e295b760fa7851ca9241",
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 720,
+              "height": 1280,
+              "avg_frame_rate": "24/1"
+            }
+          ],
+          "duration_seconds": 7.916667
+        }
+      ],
+      "checks": [
+        {
+          "file": "landing-bg-portrait.mp4",
+          "frames": 190,
+          "frame_size": [
+            720,
+            1280
+          ],
+          "stationary_corners": 260,
+          "sample_every": 5,
+          "stationary_corner_p95_worst_px": 0.003,
+          "fixed_mean_abs_max": 0.036,
+          "water_peak_mean_abs": 17.36,
+          "water_peak_p95_abs": 67.667,
+          "seam_mean_abs_fixed": 0.036,
+          "seam_mean_abs_water": 4.153
+        }
+      ]
+    }
+  }
+}

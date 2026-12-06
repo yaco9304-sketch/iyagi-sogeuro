@@ -92,6 +92,8 @@ try {
 
         await page.goto(origin);
         const image = await renderedStill(page, path);
+        assert.equal(await page.locator('.art-breathe').evaluate(layer => getComputedStyle(layer).animationName), 'none',
+          'the poster and video share a fixed camera, including while waiting for playback');
         assert.deepEqual(image, path === portrait ? { width: 941, height: 1672 } : { width: 1694, height: 1080 });
         const plays = ['desktop', 'phone', 'tablet-portrait'].includes(label);
         let neededPlaybackGesture = false;
@@ -153,6 +155,8 @@ try {
         await renderedStill(page, still);
         const resume = page.getByRole('button', { name: '배경 재생', exact: true });
         await resume.waitFor();
+        assert.equal(await page.locator('.art-breathe').evaluate(layer => getComputedStyle(layer).transform), 'none',
+          'a blocked first play keeps the same framing as the video');
         assert.equal(await page.locator('.story-illustration').evaluate(image => getComputedStyle(image).opacity), '1');
         assert.equal(await page.locator('.scene-picture').evaluate(picture => getComputedStyle(picture).opacity), '1');
         if (still === portrait) await resume.click();

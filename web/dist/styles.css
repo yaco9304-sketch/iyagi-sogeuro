@@ -28,14 +28,13 @@ h1 em { font-style: normal; color: var(--rust); }
 .subtitle { width: fit-content; max-width: min(100%, 355px); margin: 14px 0 0; color: #fff9eb; text-shadow: 0 1px 2px #25352a, 0 2px 6px #25352acc, 0 0 2px #25352a; font-family: var(--serif); font-weight: 600; font-size: calc(clamp(16px, 1.5vw, 21px) * var(--read-scale)); line-height: 1.8; letter-spacing: -.04em; word-break: keep-all; }
 .mobile-break { display: none; }
 .hero-art { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100svh; padding: 0; overflow: clip; pointer-events: none; }
-.art-drift { position: absolute; inset: -28px; height: calc(100% + 56px); }
-.art-breathe { position: relative; height: 100%; transform-origin: 60% 75%; animation: story-breathe 11s ease-in-out infinite; }
+.art-drift { position: absolute; inset: 0; }
+.art-breathe { position: relative; height: 100%; }
 .scene-picture { position: relative; display: block; width: 100%; height: 100%; }
 .story-illustration { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .story-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 html[data-bg-video="playing"] .scene-picture { opacity: 0; transition: opacity .45s ease; }
-html[data-bg-video="playing"] .art-breathe { animation: none; }
-html[data-bg-video="playing"] :is(.story-mist, .falling-leaf) { display: none; }
+html[data-bg-video="playing"] :is(.story-mist, .ambient-effects) { display: none; }
 .ambient-effects { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .story-mist { position: absolute; pointer-events: none; height: 9%; opacity: .35; background: radial-gradient(ellipse, #f8f5edb8, #f8f5ed00 72%); animation: mist-drift 17s ease-in-out infinite; }
 .mist-one { left: 41%; top: 47%; width: 38%; }
@@ -112,7 +111,6 @@ details p { margin-bottom: 0; color: #536168; word-break: keep-all; }
 .play-intro p { word-break: keep-all; }
 .coming-note { background: var(--surface); border-left: 2px solid var(--border-strong); padding: 18px; font-size: 15px; color: #536168; margin: 24px 0; }
 @keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes story-breathe { 0%, 100% { transform: translateY(3px) rotate(-.2deg) scale(1); } 50% { transform: translateY(-9px) rotate(.2deg) scale(1.025); } }
 @keyframes mist-drift { 0%, 100% { transform: translateX(-24px) scaleX(.9); opacity: .25; } 50% { transform: translateX(26px) scaleX(1.15); opacity: .75; } }
 @keyframes bird-flight { 0% { opacity: 0; transform: translate(-25px, 8px); } 15%, 75% { opacity: .65; } 100% { opacity: 0; transform: translate(110px, -26px); } }
 @keyframes wing-beat { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
