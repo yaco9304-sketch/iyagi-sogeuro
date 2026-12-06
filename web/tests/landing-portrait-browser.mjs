@@ -61,6 +61,7 @@ try {
     const browser = await driver.launch(launch);
     try {
       for (const [label, width, height, path, saveData] of [
+        ['desktop', 1366, 768, landscape, false],
         ['phone', 390, 844, portrait, false],
         ['tablet-portrait', 768, 1024, portrait, false],
         ['phone-reduced-motion', 390, 844, portrait, false],
@@ -92,13 +93,13 @@ try {
         await page.goto(origin);
         const image = await renderedStill(page, path);
         assert.deepEqual(image, path === portrait ? { width: 941, height: 1672 } : { width: 1694, height: 1080 });
-        const plays = label === 'phone' || label === 'tablet-portrait';
+        const plays = ['desktop', 'phone', 'tablet-portrait'].includes(label);
         let neededPlaybackGesture = false;
         if (plays) {
           neededPlaybackGesture = await startIfAutoplayBlocked(page);
-          await playing(page, true);
-          assert(requests.includes(portraitVideo));
-          assert(!requests.some(path => landscapeVideo.test(path)));
+          await playing(page, path === portrait);
+          assert(requests.some(path === portrait ? url => url === portraitVideo : url => landscapeVideo.test(url)));
+          assert(!requests.some(path === portrait ? url => landscapeVideo.test(url) : url => url === portraitVideo));
           assert.deepEqual(requests.filter(path => artwork.has(path)), [path]);
         } else {
           assert(await page.locator('.story-video').evaluate(video => video.paused));
@@ -127,7 +128,8 @@ try {
           await playing(page, true);
           await page.emulateMedia({ reducedMotion: 'reduce' });
           await page.waitForFunction(() => document.querySelector('.story-video').paused && !document.documentElement.dataset.bgVideo);
-          assert(await page.locator('#landing-background-toggle').isHidden());
+          await page.getByRole('button', { name: '배경 재생' }).click();
+          await playing(page, true);
           reports.push({ engine, label: 'phone-rotation', requests: [...requests], pausedWithKeyboard: true, landscapeVideoPlayed: true, portraitVideoPlayed: true, followsSystemMotion: true });
         }
         await context.close();
@@ -152,10 +154,16 @@ try {
         const resume = page.getByRole('button', { name: '배경 재생', exact: true });
         await resume.waitFor();
         assert.equal(await page.locator('.story-illustration').evaluate(image => getComputedStyle(image).opacity), '1');
-        assert.equal(await page.locator('.story-video').evaluate(video => getComputedStyle(video).opacity), '0');
-        await resume.click();
+        assert.equal(await page.locator('.scene-picture').evaluate(picture => getComputedStyle(picture).opacity), '1');
+        if (still === portrait) await resume.click();
+        else await page.locator('.landing').click({ position: { x: 12, y: 60 } });
+
         await playing(page, still === portrait);
-        reports.push({ engine, label, opaquePoster: true, manualPlayback: true });
+        await page.waitForFunction(() => getComputedStyle(document.querySelector('.scene-picture')).opacity === '0');
+        await page.getByRole('button', { name: '배경 멈추기' }).click();
+        await page.locator('.landing').click({ position: { x: 12, y: 60 } });
+        assert(await page.locator('.story-video').evaluate(video => video.paused));
+        reports.push({ engine, label, opaquePoster: true, playbackGesture: still === portrait ? 'play button' : 'landing click', respectedPause: true });
         await context.close();
       }
       for (const [label, width, height, still, clip] of [

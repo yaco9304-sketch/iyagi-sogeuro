@@ -428,7 +428,22 @@ export function createEnsembleStore(search: string) {
       refresh();
     },
     download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },
-    restart() { if (!solo || !soloId || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; } solo = { ...freshSolo(solo.world.members), previousId: solo.id }; currentKey = ''; prepare(); persistSolo(); refresh(); },
+    restart() {
+      if (!solo || !soloId) return;
+      const next = { ...freshSolo(solo.world.members), previousId: solo.id };
+      if (!keep(`iyagi-ensemble-archive:${solo.id}`, solo) || !keep(soloKey, next)) { refresh(); return; }
+      solo = next;
+      resumePending = false;
+      currentKey = '';
+      draft = emptyDraft();
+      opened = null;
+      browseSourceScene = null;
+      actionError = '';
+      localWarning = '';
+      prepare();
+      focusOn('#chapter-title');
+      refresh();
+    },
     previousChoice() {
       if (!solo || !soloId) return;
       const roleSeat = solo.world.members.indexOf('me');

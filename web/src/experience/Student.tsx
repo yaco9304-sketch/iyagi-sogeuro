@@ -182,13 +182,13 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
       </div>
     </div>;
 }
-function ResumeChoice({ title, resume }: { title: string; resume(): void }) {
+function ResumeChoice({ title, error, resume, restart }: { title: string; error: string; resume(): void; restart(): void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const primary = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal();
     const focusChoice = () => {
-      if (dialog.current?.open && !dialog.current.contains(document.activeElement)) {
+      if (dialog.current?.open && (document.activeElement === dialog.current || !dialog.current.contains(document.activeElement))) {
         primary.current?.focus({ preventScroll: true });
       }
     };
@@ -199,17 +199,15 @@ function ResumeChoice({ title, resume }: { title: string; resume(): void }) {
       window.removeEventListener('pageshow', focusChoice);
     };
   }, []);
-  return <dialog ref={dialog} className="resume-dialog" aria-labelledby="resume-title" aria-describedby="resume-description" onClose={event => {
-    if (event.currentTarget.returnValue === 'resume') resume();
-    else location.replace('index.html');
-  }}>
+  return <dialog ref={dialog} className="resume-dialog" aria-labelledby="resume-title" aria-describedby="resume-description" onCancel={() => location.replace('index.html')}>
     <p className="eyebrow">{title} · 혼자 하기</p>
     <h1 id="resume-title">읽던 이야기부터 이어 할까요?</h1>
-    <p id="resume-description">첫 화면으로 가도 지금까지의 이야기는 이 기기에 남아요.</p>
-    <form method="dialog" className="leave-class-actions">
-      <button type="submit" ref={primary} value="resume" className="primary" tabIndex={0} autoFocus>이어하기</button>
-      <button type="submit" value="home" tabIndex={0}>처음으로</button>
-    </form>
+    <p id="resume-description">같은 인물로 처음부터 읽을 수도 있어요. 이전 기록은 이 기기에 남아요.</p>
+    {error && <p role="alert">{error}</p>}
+    <div className="leave-class-actions">
+      <button type="button" ref={primary} value="resume" className="primary" tabIndex={0} autoFocus onClick={resume}>이어하기</button>
+      <button type="button" tabIndex={0} onClick={restart}>처음부터 읽기</button>
+    </div>
   </dialog>;
 }
 function Interlude({ children, titleId = 'stage-title' }: { children: ReactNode; titleId?: string }) {
@@ -222,7 +220,7 @@ function Body({ state, store }: { state: State; store: EnsembleStore }) {
   const screen = state.screen;
   switch (screen.kind) {
     case 'entry': return <Entry screen={screen} state={state} store={store} />;
-    case 'resume': return <ResumeChoice title={screen.title} resume={store.resume} />;
+    case 'resume': return <ResumeChoice title={screen.title} error={state.error} resume={store.resume} restart={store.restart} />;
     case 'roles': return <><p className="eyebrow">{screen.work.title} · 혼자 하기</p><h1>누가 되어 볼까요?</h1><p>내 선택으로 다음 사건을 이어 갑니다. 상대 인물은 정해진 반응으로 답합니다.</p><div className="actions">{screen.work.roles.map((name, index) => <button key={index} type="button" data-seat={index} onClick={() => store.chooseSeat(seat(index))}>{name} 되어 보기</button>)}</div></>;
     case 'first-reading': return <FirstReading screen={screen} state={state} store={store} />;
     case 'connecting': return <h1>이야기에 연결하고 있어요</h1>;

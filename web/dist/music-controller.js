@@ -10,12 +10,14 @@ export function createMusicController({ createAudio, volume = defaultMusicVolume
   let audio;
   let armed = false;
   let generation = 0;
+  let resumeAt = track.startAt ?? 0;
   let level = parseMusicVolume(volume);
   let message = '음악이 꺼져 있어요.';
   const state = () => ({ armed, volume: level, message });
   const emit = () => onChange(state());
 
   function stop(nextMessage = '음악이 꺼져 있어요.') {
+    if (armed && track.startAt && audio?.readyState >= 2 && audio.currentTime > 0) resumeAt = audio.currentTime;
     armed = false;
     generation++;
     message = nextMessage;
@@ -44,6 +46,7 @@ export function createMusicController({ createAudio, volume = defaultMusicVolume
       }
       audio.volume = level / 100;
       audio.src = track.src;
+      if (resumeAt > 0) audio.currentTime = resumeAt;
       await audio.play();
       if (request === generation && armed) {
         message = '음악이 켜져 있어요.';
@@ -66,15 +69,17 @@ export function createMusicController({ createAudio, volume = defaultMusicVolume
 
   function reset() {
     stop();
+    resumeAt = track.startAt ?? 0;
     setVolume(defaultMusicVolume);
   }
 
   function setTrack(nextTrack) {
     if (nextTrack === track) return;
+    const wasPlaying = armed;
+    if (wasPlaying) stop();
     track = nextTrack;
-    if (!armed) return;
-    stop();
-    void enable();
+    resumeAt = track.startAt ?? 0;
+    if (wasPlaying) void enable();
   }
 
   return { state, enable, stop, setVolume, setTrack, reset };

@@ -6,48 +6,73 @@ const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const bgVideo = document.querySelector('.story-video');
 const backgroundToggle = document.querySelector('#landing-background-toggle');
 const portraitQuery = window.matchMedia('(max-aspect-ratio: 3/4)');
-const canShowVideo = () => !motionQuery.matches && !navigator.connection?.saveData;
-const backgroundPaused = () => root.hasAttribute('data-landing-background-paused');
+const prefersStill = () => motionQuery.matches || navigator.connection?.saveData;
+let playbackChoice = 'auto';
+let needsGesture = false;
 let videoPlayAttempt = 0;
 
-function setBackgroundPaused(paused) {
-  root.toggleAttribute('data-landing-background-paused', paused);
-  if (backgroundToggle) backgroundToggle.textContent = paused ? '배경 재생' : '배경 멈추기';
+function wantsPlayback() {
+  return playbackChoice === 'play' || (playbackChoice === 'auto' && !prefersStill());
 }
 
-// Keep the matching illustration visible until the selected clip starts playing.
-function syncBackgroundVideo() {
-  if (backgroundToggle) backgroundToggle.hidden = motionQuery.matches;
-  if (!bgVideo) return;
-  const attempt = ++videoPlayAttempt;
-  const portraitSource = portraitQuery.matches ? bgVideo.dataset.portraitSrc ?? null : null;
-  const sourceChanged = bgVideo.getAttribute('src') !== portraitSource;
-  const shown = canShowVideo();
-  const active = shown && !backgroundPaused() && document.visibilityState === 'visible' && !document.body.classList.contains('in-story') && !document.querySelector('dialog[open]');
-  if (!shown || sourceChanged) delete root.dataset.bgVideo;
-  if (active) {
-    if (sourceChanged) {
-      if (portraitSource) bgVideo.setAttribute('src', portraitSource);
-      else bgVideo.removeAttribute('src');
-      bgVideo.load();
-    }
-    bgVideo.play().catch(error => {
-      if (attempt !== videoPlayAttempt || !bgVideo.paused) return;
-      delete root.dataset.bgVideo;
-      if (error?.name === 'NotAllowedError') setBackgroundPaused(true);
-    });
+function updateBackgroundControl() {
+  const paused = !wantsPlayback() || needsGesture;
+  root.toggleAttribute('data-landing-background-paused', paused);
+  if (backgroundToggle) {
+    backgroundToggle.hidden = !bgVideo;
+    backgroundToggle.textContent = paused ? '배경 재생' : '배경 멈추기';
   }
-  else bgVideo.pause();
+}
+
+function syncBackgroundVideo() {
+  if (!bgVideo) return;
+  updateBackgroundControl();
+  const attempt = ++videoPlayAttempt;
+  const src = portraitQuery.matches ? bgVideo.dataset.portraitSrc :
+    (bgVideo.canPlayType('video/mp4') ? bgVideo.dataset.landscapeSrc : bgVideo.dataset.webmSrc);
+  const sourceChanged = bgVideo.getAttribute('src') !== src;
+  if (sourceChanged || !wantsPlayback()) delete root.dataset.bgVideo;
+  if (!wantsPlayback() || needsGesture || document.hidden || document.body.classList.contains('in-story') || document.querySelector('dialog[open]')) {
+    bgVideo.pause();
+    return;
+  }
+  bgVideo.muted = true;
+  if (sourceChanged) bgVideo.src = src;
+  bgVideo.play().catch(error => {
+    if (attempt !== videoPlayAttempt || !bgVideo.paused) return;
+    delete root.dataset.bgVideo;
+    if (error.name === 'NotAllowedError') {
+      needsGesture = true;
+      updateBackgroundControl();
+    }
+  });
 }
 
 backgroundToggle?.addEventListener('click', () => {
-  setBackgroundPaused(!backgroundPaused());
+  playbackChoice = !wantsPlayback() || needsGesture ? 'play' : 'pause';
+  needsGesture = false;
   syncBackgroundVideo();
 });
-motionQuery.addEventListener('change', syncBackgroundVideo);
+function retryBlockedVideo(event) {
+  if (!needsGesture || !event.isTrusted || (event.target instanceof Element && event.target.closest('#landing-background-toggle'))) return;
+  needsGesture = false;
+  syncBackgroundVideo();
+}
+document.addEventListener('click', retryBlockedVideo);
+document.addEventListener('keydown', retryBlockedVideo);
+motionQuery.addEventListener('change', () => {
+  if (playbackChoice !== 'pause') playbackChoice = 'auto';
+  syncBackgroundVideo();
+});
 if (bgVideo) {
-  bgVideo.addEventListener('playing', () => { if (!bgVideo.paused && bgVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && canShowVideo() && !backgroundPaused()) root.dataset.bgVideo = 'playing'; });
-  bgVideo.addEventListener('error', () => delete root.dataset.bgVideo, true);
+  bgVideo.addEventListener('playing', () => {
+    if (!bgVideo.paused && wantsPlayback()) {
+      root.dataset.bgVideo = 'playing';
+      needsGesture = false;
+      updateBackgroundControl();
+    }
+  });
+  bgVideo.addEventListener('error', () => delete root.dataset.bgVideo);
   portraitQuery.addEventListener('change', syncBackgroundVideo);
   document.addEventListener('visibilitychange', syncBackgroundVideo);
   new MutationObserver(syncBackgroundVideo).observe(document.body, { attributes: true, attributeFilter: ['class'] });

@@ -13,6 +13,7 @@ export const landingMusic = Object.freeze({
   title: 'Amberlight',
   artist: 'Scott Buckley',
   src: 'assets/music/amberlight.mp3',
+  startAt: 120.70,
   sourcePage: 'https://www.scottbuckley.com.au/library/amberlight/',
   license: 'CC BY 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',

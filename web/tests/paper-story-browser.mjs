@@ -114,10 +114,6 @@ try {
     assert.equal(await firstSpread.count(), 0, 'the reading stays closed while the decision is open');
     await page.waitForFunction(() => document.activeElement?.matches('.resume-dialog button[value=resume]'));
     if (work === 'honggildong-v3') await page.screenshot({ path: `${out}/resume-phone.png` });
-    await resume.getByRole('button', { name: '처음으로' }).click();
-    await page.waitForURL(origin + '/index.html');
-    await page.locator('.landing').waitFor();
-    await page.goto(soloUrl);
     if (work === 'honggildong-v3') {
       await resume.waitFor();
       await page.keyboard.press('Escape');
@@ -207,8 +203,23 @@ try {
     }
 
     const beforeEnding = (await geometry(page)).book;
-    const world = finishWorld(work, seat);
     const key = `iyagi-ensemble-solo-v1:${work}:seat${seat}`;
+    const previous = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+    await page.reload();
+    await resume.getByRole('button', { name: '처음부터 읽기' }).click();
+    await firstSpread.waitFor();
+    assert.equal(page.url(), soloUrl);
+    assert.equal(await note.inputValue(), '');
+    const restarted = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+    assert.deepEqual(restarted.world.members, previous.world.members);
+    assert.equal(restarted.world.episode, work);
+    assert.equal(restarted.previousId, previous.id);
+    assert.equal(restarted.world.revision, 0);
+    assert.equal(restarted.entryReading.position, 0);
+    assert.deepEqual(await page.evaluate(id => JSON.parse(localStorage.getItem('iyagi-ensemble-archive:' + id)), previous.id), previous);
+    await page.reload();
+    await firstSpread.waitFor();
+    const world = finishWorld(work, seat);
     await page.evaluate(({ key, world }) => localStorage.setItem(key, JSON.stringify({ id: 'paper-ending-test', world })), { key, world });
     await page.reload();
     await resume.getByRole('button', { name: '이어하기' }).click();
@@ -256,7 +267,7 @@ try {
     assert.deepEqual(errors, []);
     results.push({ work, seat, landscape, tablet, phone, draftSurvivesRotation: true,
       stableFrame: true, sourceComparison: true, fullStoryNavigation: true, highContrast: true,
-      resumeChoice: true, homeKeepsNote: true,
+      resumedWithNote: true, restartedSameRoleAtOpening: true, previousAttemptArchived: true,
       ...(work === 'honggildong-v3' ? { escapeReturnsHome: true, newTabRetainsDecisionDraft: true } : {}) });
     await context.close();
   }

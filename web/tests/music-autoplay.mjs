@@ -18,13 +18,13 @@ try {
   const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:[`--autoplay-policy=${policy}`]});browsers.push(browser);
   const p=await open(browser);await p.goto(origin);await p.locator('#music-toggle:not([disabled])').waitFor({state:'attached'});
   if(policy==='no-user-gesture-required') {
-   await playing(p);const before=await audio(p);assert.equal(before.volume,.3);assert(before.src.endsWith(landingMusic.src));
+   await playing(p);const before=await audio(p);assert.equal(before.volume,.3);assert(before.src.endsWith(landingMusic.src));assert(Math.abs(before.time - landingMusic.startAt) < 5, 'the first audible phrase starts at the landing cue');
    const transform=()=>p.locator('.art-drift').evaluate(el=>getComputedStyle(el).transform);
    assert.equal(await transform(),'none');await p.mouse.move(60,200);await p.mouse.move(1250,500);await p.waitForTimeout(700);assert.equal(await transform(),'none');
    assert((await audio(p)).time>before.time);checks.push({policy,startupWithoutGesture:true,mouseParallaxRemoved:true,audio:await audio(p)});
    await settings(p);await p.locator('#music-volume').fill('47');await p.reload();await playing(p);assert.equal((await audio(p)).volume,.47);
-   await settings(p);await p.locator('#music-toggle').click();await off(p);await p.keyboard.press('Escape');await p.mouse.click(800,200);await off(p);
-   await settings(p);await p.locator('#music-toggle').click();await playing(p);await p.keyboard.press('Escape');
+   await settings(p);const pausedAt=(await audio(p)).time;await p.locator('#music-toggle').click();await off(p);await p.keyboard.press('Escape');await p.mouse.click(800,200);await off(p);
+   await settings(p);await p.locator('#music-toggle').click();await playing(p);assert((await audio(p)).time >= pausedAt - .1, 'enabling music again continues from the paused position');await p.keyboard.press('Escape');
    await p.locator('[data-class-entry]').click();await off(p);await p.mouse.click(800,200);await off(p);
    assert.equal((await audio(p)).src,null);checks.push({manualOffRespected:true,classEntryStopsMusic:true,volumeAfterReload:47});
    await p.goto(origin);await playing(p);
