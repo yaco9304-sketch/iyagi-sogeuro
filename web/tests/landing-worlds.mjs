@@ -49,7 +49,7 @@ try {
       return { width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,image:img.currentSrc, imageDimensions:[img.naturalWidth,img.naturalHeight],videoPaused:document.querySelector('.story-video').paused,controls:buttons.map(e => { const r=e.getBoundingClientRect();return {text:e.textContent.trim(),x:r.x,y:r.y,width:r.width,height:r.height,reachable:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}; }) };
     });
     assert(layout.scrollWidth <= width);
-    assert(layout.image.includes(width / height <= .75 ? 'scene-portrait.webp' : 'landing-bg-poster.webp'), layout.image);
+    assert(layout.image.includes(width / height <= .75 ? 'landing-bg-portrait-poster.webp' : 'landing-bg-poster.webp'), layout.image);
     assert(layout.videoPaused);
     assert(layout.controls.length >= 2 && layout.controls.every(c => c.reachable));
     await shot(name);
@@ -64,9 +64,12 @@ try {
   record('restored background plays without a page click', video);
   await shot('landscape-video');
   await page.setViewportSize({ width:820,height:1180 });
-  await page.waitForFunction(() => document.querySelector('.story-video').paused);
-  assert((await page.locator('.story-illustration').evaluate(i=>i.currentSrc)).includes('scene-portrait.webp'));
-  record('orientation changes use portrait still and stop wide video', true);
+  await page.waitForFunction(() => {
+    const clip = document.querySelector('.story-video');
+    return !clip.paused && clip.currentSrc.endsWith('/landing-bg-portrait.mp4') && clip.currentTime > .2;
+  });
+  assert((await page.locator('.story-illustration').evaluate(i=>i.currentSrc)).includes('landing-bg-portrait-poster.webp'));
+  record('orientation changes switch to the portrait clip and its matching still', true);
   await page.setViewportSize({ width:1180,height:820 });
   await page.emulateMedia({ reducedMotion:'reduce' });
   const requests=[];

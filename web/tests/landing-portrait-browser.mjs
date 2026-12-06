@@ -11,9 +11,9 @@ await mkdir(output, { recursive: true });
 const server = createServer({ store: new RoomStore() });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const portrait = '/assets/scene-portrait.webp';
+const portrait = '/assets/landing-bg-portrait-poster.webp';
 const landscape = '/assets/landing-bg-poster.webp';
-const artwork = new Set([portrait, landscape, '/assets/scene-portrait.png', '/assets/landing-bg-poster.jpg']);
+const artwork = new Set([portrait, landscape, '/assets/landing-bg-portrait-poster.jpg', '/assets/landing-bg-poster.jpg']);
 const portraitVideo = '/assets/landing-bg-portrait.mp4';
 const landscapeVideo = /\/landing-bg\.(webm|mp4)$/;
 const isVideo = path => path === portraitVideo || landscapeVideo.test(path);
@@ -94,7 +94,7 @@ try {
         const image = await renderedStill(page, path);
         assert.equal(await page.locator('.art-breathe').evaluate(layer => getComputedStyle(layer).animationName), 'none',
           'the poster and video share a fixed camera, including while waiting for playback');
-        assert.deepEqual(image, path === portrait ? { width: 941, height: 1672 } : { width: 1694, height: 1080 });
+        assert.deepEqual(image, path === portrait ? { width: 540, height: 960 } : { width: 1694, height: 1080 });
         const plays = ['desktop', 'phone', 'tablet-portrait'].includes(label);
         let neededPlaybackGesture = false;
         if (plays) {
@@ -114,6 +114,37 @@ try {
         reports.push({ engine, label, image, requests: [...requests], encodedImageBytes: bytes[0] ?? null, neededPlaybackGesture });
 
         if (label === 'phone') {
+          const firstFrameDifference = await page.locator('.story-video').evaluate(async video => {
+            video.pause();
+            const seeked = new Promise(resolve => video.addEventListener('seeked', resolve, { once: true }));
+            video.currentTime = 0;
+            await seeked;
+            const canvas = document.createElement('canvas');
+            canvas.width = 108;
+            canvas.height = 192;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const native = document.createElement('canvas');
+            native.width = video.videoWidth;
+            native.height = video.videoHeight;
+            const nativeCtx = native.getContext('2d');
+            ctx.imageSmoothingQuality = 'high';
+            const pixels = source => {
+              nativeCtx.drawImage(source, 0, 0, native.width, native.height);
+              ctx.drawImage(native, 0, 0, canvas.width, canvas.height);
+              return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            };
+            const frame = pixels(video);
+            const poster = pixels(document.querySelector('.story-illustration'));
+            let difference = 0;
+            for (let i = 0; i < frame.length; i += 4) {
+              difference += Math.abs(frame[i] - poster[i]) + Math.abs(frame[i + 1] - poster[i + 1])
+                + Math.abs(frame[i + 2] - poster[i + 2]);
+            }
+            await video.play();
+            return difference / (canvas.width * canvas.height * 3);
+          });
+          assert(firstFrameDifference < 10, `portrait poster must match the first frame, RGB difference ${firstFrameDifference}`);
+          reports.at(-1).firstFrameDifference = firstFrameDifference;
           const toggle = page.getByRole('button', { name: '배경 멈추기', exact: true });
           await toggle.focus();
           await page.keyboard.press('Space');

@@ -246,8 +246,12 @@ export const mediaCredits = {
   ],
   "landing": [
     {
-      "label": "세로 배경 그림",
+      "label": "세로 배경 원화",
       "tool": "OpenAI 이미지 생성(Codex 내장 도구)"
+    },
+    {
+      "label": "세로 배경 그림과 움직임",
+      "tool": "Google Flow"
     },
     {
       "label": "가로 배경 그림",

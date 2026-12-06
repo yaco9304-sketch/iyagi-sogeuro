@@ -12,7 +12,7 @@ const publicTools = [
   [/^Google Flow/, 'Google Flow'],
   [/^Local ffmpeg derivative or frame extraction from Google Flow output$/, 'Google Flow · FFmpeg 편집'],
   [/^Higgsfield · FFmpeg 편집$/, 'Higgsfield · FFmpeg 편집'],
-  [/image_gen/, 'OpenAI 이미지 생성(Codex 내장 도구)'],
+  [/image_gen|^OpenAI built-in imagegen$/, 'OpenAI 이미지 생성(Codex 내장 도구)'],
   [/^Kling/, 'Kling AI'],
   [/Antigravity/, 'Google Antigravity 이미지 생성'],
   [/SVG 코드/, 'SVG 코드 직접 작성'],
@@ -47,7 +47,8 @@ const media = {
   illustrations: groups.filter(item => item.label !== '배경 재질'),
   materials: groups.filter(item => item.label === '배경 재질'),
   landing: [
-    { label: '세로 배경 그림', tool: publicTool(provenance.fullscreen_backgrounds.find(item => item.file === 'dist/assets/scene-portrait.png').tool) },
+    { label: '세로 배경 원화', tool: publicTool(provenance.fullscreen_backgrounds.find(item => item.file === 'dist/assets/scene-portrait.png').tool) },
+    { label: '세로 배경 그림과 움직임', tool: publicTool(overrides['web/dist/assets/landing-bg-portrait.mp4'].tool) },
     { label: '가로 배경 그림', tool: publicTool(overrides['web/dist/assets/landing-bg-poster.jpg'].tool) },
     { label: '가로 배경 움직임', tool: publicTool(overrides['web/dist/assets/landing-bg.mp4'].tool) },
   ],

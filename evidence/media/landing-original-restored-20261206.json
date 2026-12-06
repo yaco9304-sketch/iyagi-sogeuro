@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-06",
+  "selection": "453a456에서 서비스하던 가로·세로 랜딩 영상 복원. 물결만 움직이는 7ea6070 판본은 Git에 보관.",
+  "new_flow_credits": 0,
+  "source_commits": {
+    "restored": "453a456",
+    "water_only": "7ea6070"
+  },
+  "inputs": [
+    {
+      "path": "output/development/landing-flow-locked-2026-12-06/previous/landing-bg.mp4",
+      "sha256": "765e7f576550295814bc29a70b9ec8cb40ab3955b9e63f5935b361fd0c4f7d26",
+      "bytes": 2463938
+    },
+    {
+      "path": "output/development/landing-flow-locked-2026-12-06/previous/landing-bg.webm",
+      "sha256": "3a9e13fadcc73cc1c20faa78ab4f6d66f979b05e5d7381a072f2b5255d2fedac",
+      "bytes": 2413409
+    },
+    {
+      "path": "output/development/landing-flow-locked-2026-12-06/previous/landing-bg-portrait.mp4",
+      "sha256": "bdd5cc8db7381d4725c8663da50a7dcb981a014d1057f4286753f7cfb76f1220",
+      "bytes": 1332603
+    }
+  ],
+  "outputs": [
+    {
+      "path": "web/dist/assets/landing-bg.mp4",
+      "sha256": "541ea17da157faf69fc7780ccec828fb927a6f8f9ccc5e39c911754bbe1d6b2a",
+      "bytes": 4989450,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1694,
+            "height": 1080,
+            "color_space": "smpte170m",
+            "color_transfer": "iec61966-2-1",
+            "color_primaries": "bt709",
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "167"
+          }
+        ],
+        "format": {
+          "duration": "6.958008"
+        }
+      }
+    },
+    {
+      "path": "web/dist/assets/landing-bg.webm",
+      "sha256": "a1c7064df05601f297a975fdaf43340fad3379e1a7841682f3ce1bcee5046116",
+      "bytes": 4376084,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "codec_type": "video",
+            "width": 1694,
+            "height": 1080,
+            "color_space": "smpte170m",
+            "color_transfer": "iec61966-2-1",
+            "color_primaries": "bt709",
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "167"
+          }
+        ],
+        "format": {
+          "duration": "6.958000"
+        }
+      }
+    },
+    {
+      "path": "web/dist/assets/landing-bg-portrait.mp4",
+      "sha256": "bdd5cc8db7381d4725c8663da50a7dcb981a014d1057f4286753f7cfb76f1220",
+      "bytes": 1332603,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 540,
+            "height": 960,
+            "color_space": "smpte170m",
+            "color_transfer": "iec61966-2-1",
+            "color_primaries": "bt709",
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "180"
+          }
+        ],
+        "format": {
+          "duration": "7.500000"
+        }
+      }
+    },
+    {
+      "path": "web/dist/assets/landing-bg-portrait-poster.webp",
+      "sha256": "3908dc1e08a7e41c165661fee16f124decbf0d75a04bbd1b57d8da38e3211062",
+      "bytes": 213148
+    },
+    {
+      "path": "web/dist/assets/landing-bg-portrait-poster.jpg",
+      "sha256": "c08c7d2647f52f3c94357496a304afc5aaa625ed8dcb444d3abc9dbf8bd9f1d6",
+      "bytes": 252472
+    }
+  ],
+  "prior_generation": [
+    "output/video-background/README.md",
+    "evidence/media/landing-portrait-flow-20261202.json"
+  ],
+  "historical_water_only": "evidence/media/landing-flow-locked-20261206.json",
+  "landscape": {
+    "method": "원래 가로 MP4 167프레임의 YUV 채널에서 고정된 10개 영역의 특징점을 첫 프레임의 좌표로 추적했다. 여덟 영역의 이동 중앙값으로 전체 위치를 맞추고 책장과 누각 주변에 부드럽게 감쇠하는 잔여 이동 보정을 더했다. 원래 매 프레임의 픽셀을 재표본화했다. 자르기·정지화면 합성·재생속도 변경 없음. 원본 음소거, 색공간 및 반복 유지.",
+    "fit": "cv2.calcOpticalFlowPyrLK, 23×23 window, 3 levels; forward/backward distance <0.8px; median displacements; residual ±4px; spatial Gaussian falloff x=.038, y=.020 normalized; YUV420p each channel bicubic, replicate edge.",
+    "encode": "FFmpeg libx264 CRF 21 slow +faststart, libvpx-vp9 CRF 34 cpu-used 3, 24 fps. TV range, SMPTE 170M matrix, BT.709 primaries, sRGB transfer.",
+    "normalized_landmarks": [
+      [
+        0.73,
+        0.86,
+        0.83,
+        0.97
+      ],
+      [
+        0.6,
+        0.4,
+        0.68,
+        0.47
+      ],
+      [
+        0.73,
+        0.27,
+        0.81,
+        0.35
+      ],
+      [
+        0.62,
+        0.21,
+        0.71,
+        0.35
+      ],
+      [
+        0.9,
+        0.13,
+        0.96,
+        0.28
+      ],
+      [
+        0.02,
+        0.42,
+        0.13,
+        0.55
+      ],
+      [
+        0.13,
+        0.53,
+        0.27,
+        0.64
+      ],
+      [
+        0.26,
+        0.8,
+        0.51,
+        0.89
+      ],
+      [
+        0.76,
+        0.39,
+        0.88,
+        0.47
+      ],
+      [
+        0.36,
+        0.32,
+        0.51,
+        0.41
+      ]
+    ],
+    "local_p95_displacement_px": {
+      "measurement": "동일한 원본 첫 프레임에서 뽑은 고정 영역별 특징점 이동 중앙값의 프레임별 길이, 167프레임에서 95백분위. 영역 번호는 0부터. 7=책 가장자리, 8=누각.",
+      "before": [
+        0.38,
+        0.5,
+        0.4,
+        0.34,
+        0.4,
+        0.47,
+        0.46,
+        2.97,
+        2.34,
+        0.3
+      ],
+      "after": [
+        0.31,
+        0.24,
+        0.14,
+        0.18,
+        0.3,
+        0.15,
+        0.22,
+        0.12,
+        0.08,
+        0.21
+      ]
+    },
+    "temporal_motion_in_sample_regions": {
+      "frames": 167,
+      "regions": {
+        "falling_leaves": {
+          "motion_ratio": 0.9742,
+          "motion_cosine_similarity": 0.9768,
+          "moving_samples": 825705
+        },
+        "hair": {
+          "motion_ratio": 0.9643,
+          "motion_cosine_similarity": 0.9758,
+          "moving_samples": 544630
+        },
+        "water": {
+          "motion_ratio": 0.6339,
+          "motion_cosine_similarity": 0.7575,
+          "moving_samples": 597569
+        }
+      }
+    },
+    "temporal_measurement": "원래 영상에서 프레임간 휘도가 10 이상 변한 픽셀을 표본으로 밝기 변화의 크기 비율과 코사인 유사도 계산. 광학적 이동 속도나 지각된 움직임의 백분율이 아님.",
+    "workspace_scripts": [
+      "output/development/landing-original-stabilized-2026-12-06/measure.py",
+      "output/development/landing-original-stabilized-2026-12-06/stabilize.py",
+      "output/development/landing-original-stabilized-2026-12-06/verify_content.py"
+    ]
+  },
+  "portrait": {
+    "method": "세로 MP4는 원본과 바이트 단위로 동일하다. 영상 첫 프레임을 FFmpeg로 추출하고 cwebp -q 90, MJPEG -q:v 2로 각각 정지 화면을 만들었다. 540×960, 추가 크롭 없음.",
+    "prior_poster_to_clip": {
+      "matrix": [
+        [
+          1.034060522501408,
+          0.00023214011000731186,
+          -9.330092749713357
+        ],
+        [
+          -0.00022467880991414169,
+          1.033469050579179,
+          -0.1450657732127286
+        ]
+      ],
+      "matched": 857,
+      "corner_shift_px": [
+        [
+          9.329999923706055,
+          9.069999694824219,
+          33.2599983215332,
+          33.189998626708984,
+          15.859999656677246
+        ]
+      ]
+    },
+    "poster_registration": "기존 세로 그림과 첫 프레임의 특징점 857개로 추정한 변환. 가로 1.034배, 세로 1.033배. 새 포스터는 동일 프레임에서 추출.",
+    "fixed_background_frame_steps": {
+      "p50": 0.011,
+      "p95": 0.098,
+      "max": 0.307
+    }
+  },
+  "rights": "가로·세로 각 원본의 기존 증빙을 승계. 이번 작업은 로컬 편집이며 별도 생성 및 권리 판단 없음.",
+  "browser_verification": {
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "cases": 24,
+    "phone_poster_vs_first_frame_mean_absolute_rgb_on_0_to_255": {
+      "Chromium": 2.13,
+      "WebKit": 1.53
+    },
+    "scope": "데스크톱과 휴대폰·태블릿 크기 에뮬레이션. 방향 전환, 재생 제한/오류, 일시 정지 후 재생 포함."
+  }
+}
