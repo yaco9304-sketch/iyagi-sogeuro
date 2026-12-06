@@ -540149,5 +540149,1068 @@
     "license": "별도의 배포 라이선스 증빙 미수집",
     "modification": "기존 세로 영상 첫 프레임을 원래 해상도 그대로 추출. FFmpeg MJPEG -q:v 2",
     "source_file": "web/dist/assets/landing-bg-portrait.mp4"
+  },
+  "web/dist/assets/scenes/gildong-storehouse.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/a7b54b56-9de9-432c-b181-bac55a1cbf7b",
+    "prompt": "Create a new wide 16:9 watercolor and fine-ink storybook illustration. Use the attached image only for its watercolor and ink texture. At night in a Joseon provincial government compound, THREE anonymous members of a band are carrying grain sacks OUT OF an open storehouse and walking AWAY from it. The storehouse is in the right background. The men are in the central midground, moving from right to left toward an open exit on the left. Their faces and leading feet point LEFT, away from the storehouse. One man has just stepped outside its threshold; two are already several steps farther left, each carrying a tied grain sack. Inside the open storehouse, a few sacks remain visible. There are no recipients, no distribution line, no guards, no other people, and no fire in this frame. A restrained, uneasy nighttime scene, without triumphant poses or fighting. Full figures, clear grounded feet and coherent architecture, all well away from the frame edges. The lower quarter is empty dirt courtyard; generous space around the entire scene. No written text.",
+    "reference_input": "output/assets/flow-recap-keyframes-2026-11-13/H03-aid-wide-v3.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-storehouse-reuse-20261206.json",
+      "output/development/recap-keyframes-2026-11-13/terra-simplified-scenes/generation.json",
+      "output/development/recap-keyframes-2026-11-13/crop-manifest.json"
+    ],
+    "usage": "홍길동전 길동 시점 감영 창고와 북문 대목",
+    "source_file": "output/assets/flow-recap-keyframes-2026-11-13/cropped/H03b-storehouse-exit-v2-16x9.png"
+  },
+  "web/dist/assets/scenes/gildong-storehouse-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana Pro",
+    "source_page": "https://flow.google.com/project/a7b54b56-9de9-432c-b181-bac55a1cbf7b",
+    "prompt": "Create a new wide 16:9 watercolor and fine-ink storybook illustration. Use the attached image only for its watercolor and ink texture. At night in a Joseon provincial government compound, THREE anonymous members of a band are carrying grain sacks OUT OF an open storehouse and walking AWAY from it. The storehouse is in the right background. The men are in the central midground, moving from right to left toward an open exit on the left. Their faces and leading feet point LEFT, away from the storehouse. One man has just stepped outside its threshold; two are already several steps farther left, each carrying a tied grain sack. Inside the open storehouse, a few sacks remain visible. There are no recipients, no distribution line, no guards, no other people, and no fire in this frame. A restrained, uneasy nighttime scene, without triumphant poses or fighting. Full figures, clear grounded feet and coherent architecture, all well away from the frame edges. The lower quarter is empty dirt courtyard; generous space around the entire scene. No written text.",
+    "reference_input": "output/assets/flow-recap-keyframes-2026-11-13/H03-aid-wide-v3.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-storehouse-reuse-20261206.json",
+      "output/development/recap-keyframes-2026-11-13/terra-simplified-scenes/generation.json",
+      "output/development/recap-keyframes-2026-11-13/crop-manifest.json"
+    ],
+    "usage": "홍길동전 길동 시점 감영 창고와 북문 대목",
+    "source_file": "output/assets/flow-recap-keyframes-2026-11-13/cropped/H03b-storehouse-exit-v2-16x9.png"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-hwalbin.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single storybook illustration, first-person viewpoint of Hong Gildong inside a spacious hidden mountain dwelling in Joseon Korea beyond a stone gate. Several ordinary commoners wearing plain cotton clothes and straw sandals sit together beneath wooden pillars, looking toward the viewer, waiting for his next words. No magistrate office, no food distribution, no aftermath. Match the attached project illustration references for Joseon setting, watercolor washes and fine ink lines, warm muted natural pigments, hand-painted literary picture book. Eye-level perspective, coherent architecture, natural figures, centered safe composition. No text, no lettering, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-north-gate.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single literary storybook illustration from Hong Gildong’s first-person viewpoint just beyond the northern gate of a provincial governor’s compound in Hamgyeong, Joseon Korea. A wooden cart holds rough sacks of grain outside a timber gate in the dim light before dawn. No signs, no writing, no pursuers and no distribution has happened. Match the attached project illustration for Joseon architecture and watercolor washes with fine ink lines. Warm restrained pigments, centered safe composition. No collage, no text, no lettering.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/shirt-exercise.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single literary watercolor and fine ink illustration, matching the attached Korean storybook reference. A winter school dirt playground in 1930s Korea: teenage pupils wearing thick winter coats stand in exercise rows, one empty place among the friends. At the front a pupil slowly lifts his arms to begin the exercise. Keep the appearance and historical period consistent with the reference. Natural full bodies, no emphasis on shoes, centered safe composition. No text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/tokki-threshold.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and ink illustration matching the attached Korean folktale reference. Inside the underwater dragon palace, a rabbit and a turtle have turned toward an open doorway, both still inside the room. Natural side profiles, clear spatial relation, eye level, calm storytelling moment before either crosses the threshold. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/emperor-weavers.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and ink storybook illustration, matching the attached medieval fairy tale reference. Seen from the position of a court official inside the palace workshop, two weavers stand on opposite sides of a wooden loom entirely without thread, still pointing at the empty space while explaining. Medieval fairy tale clothes, clear empty loom, no crowd, no procession, no response or outcome yet. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/emperor.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/prince-frosted-window.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single winter night literary watercolor and ink illustration matching the attached Victorian city reference. View from a high column in a town square across the distance toward a small seamstress home with a frosted window. Interior light is dim and blurred behind the frost; the child and mother cannot be seen at all. No swallow and no prince figure in view. Atmospheric snowy dark blue and warm light, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-mother-listens.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single Joseon Korean literary storybook illustration in watercolor and fine ink, matching the attached project reference. In a modest hanok mother’s room, immediately after Gildong finishes speaking, his mother sits by an oil lamp with her hands gathered quietly, listening toward the viewer. Intimate realistic period room, gentle expression, centered safe composition. No text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/tokki-shore-reply.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale picture book illustration in watercolor and fine ink, matching the attached project character reference. On land at a quiet shore, a turtle beside a rock at the water’s edge speaks to a rabbit at the nearby entrance of the forest. Both on dry land, clear natural eye contact and consistent character appearances; show the moment of speaking. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/shirt-classroom-bench.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single 1930s Korean literary storybook illustration in watercolor and fine ink, matching the attached project reference. Inside a winter school wooden classroom, Changnam and a classmate in winter outerwear sit at a wooden bench and quietly pass a classroom tool to the neighboring seat. Historically plausible clothing and classroom, natural hands, attentive faces. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/emperor-listening.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single medieval European fairy tale illustration in watercolor and fine ink matching the attached project reference. A group of onlookers who have watched a procession turn their heads toward a voice coming from outside the frame. Frame only the crowd, leave the speaker unseen and do not show the emperor or his clothing. Express listening without revealing whether a child has already spoken. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/emperor.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/prince-stone-ledge.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single close-up literary watercolor and ink picture book illustration matching the attached Victorian winter reference. The high rough stone ledge upon which the prince statue stands, wind moving a fallen leaf along the edge. The statue itself is entirely outside the frame. No face, sword, swallow, jewels or people. Quiet weather, evocative texture, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-empty-room.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean Joseon literary storybook illustration in watercolor and fine ink matching the attached reference. After his son has left, a father walking sees the threshold of a quiet empty sarangchae room. Moonlight falls on an empty shoe stone; a small oil lamp glows inside. No people visible. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/prince-wind.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single close-up watercolor and ink literary illustration matching the attached reference. Extreme close view of the metal feet of a statue resting on rough stone, one fallen leaf brushing past in the wind. Frame only feet and stone, no face, no jewels, no people and no swallow. Distinct low diagonal viewpoint. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/prince-nile-reeds.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink illustration matching the attached project’s painterly style. Warm Egyptian riverside, two tall reeds bend in a gentle breeze, their reflections visible in the water. Soft sun and still river. No statue, no European city, no people, no birds. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-morning.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached character reference. After a father protected his son overnight, clear morning sunlight falls across the courtyard of a hanok sarangchae. Gildong and his father in everyday period clothes face one another and wait quietly, relaxed natural poses and coherent setting. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-share.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached reference. Hong Gildong’s band carefully shares portions of grain with impoverished villagers, and the villagers actually receive the grain in their hands or bowls. Plain cotton period clothes, dignified expressions, natural hands, clear act of giving and receiving. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/prince-ruby-fan.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Victorian literary storybook illustration in watercolor and fine ink, matching the attached seamstress room reference. In the modest room a red ruby already rests beside a thimble on the table. A small swallow flies above a sick boy’s forehead and fans him with its wings. His mother remains asleep nearby. Natural anatomy, clearly readable spatial relationships and gentle atmosphere. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/seamstress.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/shirt-quiet-talk.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean 1930s literary storybook illustration in watercolor and fine ink matching the attached reference. At the edge of a winter school playground a teacher and teenage Changnam turn slightly toward each other and speak quietly; his coat is fastened closed. Classmates remain far away in the background. Period-accurate clothing, natural poses, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-mother-listens-b.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon literary watercolor and fine ink picture book illustration. Crucially match the attached reference woman exactly: same middle-aged mother with gray-streaked hair, same hairstyle and soft pink jeogori. Show her listening after Gildong speaks in her modest hanok room, a close view of her hands gathered beside an oil lamp with her mature side profile visible beyond, seen over Gildong’s shoulder. She is an adult mother, not a girl. Warm quiet interior, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/mother.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/prince-frosted-window-b.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink illustration matching the attached seamstress room reference. Almost straight-on exterior view of ONE upstairs glass window of a modest Victorian seamstress house. Frost along the edges of the glass, only a soft blurred orange glow beyond it. The window occupies most of the scene; intimate street-level facade detail. Absolutely no statue, pedestal, aerial cityscape, skyline, people, figures or birds. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/seamstress.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "web/dist/assets/scenes/emperor-listening.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single medieval European fairy tale illustration in watercolor and fine ink matching the attached project reference. A group of onlookers who have watched a procession turn their heads toward a voice coming from outside the frame. Frame only the crowd, leave the speaker unseen and do not show the emperor or his clothing. Express listening without revealing whether a child has already spoken. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/emperor.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/emperor-listening.png"
+  },
+  "web/dist/assets/scenes/emperor-listening-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single medieval European fairy tale illustration in watercolor and fine ink matching the attached project reference. A group of onlookers who have watched a procession turn their heads toward a voice coming from outside the frame. Frame only the crowd, leave the speaker unseen and do not show the emperor or his clothing. Express listening without revealing whether a child has already spoken. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/emperor.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/emperor-listening.png"
+  },
+  "web/dist/assets/scenes/emperor-weavers.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and ink storybook illustration, matching the attached medieval fairy tale reference. Seen from the position of a court official inside the palace workshop, two weavers stand on opposite sides of a wooden loom entirely without thread, still pointing at the empty space while explaining. Medieval fairy tale clothes, clear empty loom, no crowd, no procession, no response or outcome yet. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/emperor.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/emperor-weavers.png"
+  },
+  "web/dist/assets/scenes/emperor-weavers-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and ink storybook illustration, matching the attached medieval fairy tale reference. Seen from the position of a court official inside the palace workshop, two weavers stand on opposite sides of a wooden loom entirely without thread, still pointing at the empty space while explaining. Medieval fairy tale clothes, clear empty loom, no crowd, no procession, no response or outcome yet. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/emperor.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/emperor-weavers.png"
+  },
+  "web/dist/assets/scenes/gildong-empty-room.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean Joseon literary storybook illustration in watercolor and fine ink matching the attached reference. After his son has left, a father walking sees the threshold of a quiet empty sarangchae room. Moonlight falls on an empty shoe stone; a small oil lamp glows inside. No people visible. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-empty-room.png"
+  },
+  "web/dist/assets/scenes/gildong-empty-room-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean Joseon literary storybook illustration in watercolor and fine ink matching the attached reference. After his son has left, a father walking sees the threshold of a quiet empty sarangchae room. Moonlight falls on an empty shoe stone; a small oil lamp glows inside. No people visible. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-empty-room.png"
+  },
+  "web/dist/assets/scenes/gildong-hwalbin.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single storybook illustration, first-person viewpoint of Hong Gildong inside a spacious hidden mountain dwelling in Joseon Korea beyond a stone gate. Several ordinary commoners wearing plain cotton clothes and straw sandals sit together beneath wooden pillars, looking toward the viewer, waiting for his next words. No magistrate office, no food distribution, no aftermath. Match the attached project illustration references for Joseon setting, watercolor washes and fine ink lines, warm muted natural pigments, hand-painted literary picture book. Eye-level perspective, coherent architecture, natural figures, centered safe composition. No text, no lettering, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-hwalbin.png"
+  },
+  "web/dist/assets/scenes/gildong-hwalbin-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single storybook illustration, first-person viewpoint of Hong Gildong inside a spacious hidden mountain dwelling in Joseon Korea beyond a stone gate. Several ordinary commoners wearing plain cotton clothes and straw sandals sit together beneath wooden pillars, looking toward the viewer, waiting for his next words. No magistrate office, no food distribution, no aftermath. Match the attached project illustration references for Joseon setting, watercolor washes and fine ink lines, warm muted natural pigments, hand-painted literary picture book. Eye-level perspective, coherent architecture, natural figures, centered safe composition. No text, no lettering, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-hwalbin.png"
+  },
+  "web/dist/assets/scenes/gildong-morning.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached character reference. After a father protected his son overnight, clear morning sunlight falls across the courtyard of a hanok sarangchae. Gildong and his father in everyday period clothes face one another and wait quietly, relaxed natural poses and coherent setting. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-morning.png"
+  },
+  "web/dist/assets/scenes/gildong-morning-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached character reference. After a father protected his son overnight, clear morning sunlight falls across the courtyard of a hanok sarangchae. Gildong and his father in everyday period clothes face one another and wait quietly, relaxed natural poses and coherent setting. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-morning.png"
+  },
+  "web/dist/assets/scenes/gildong-mother-listens.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon literary watercolor and fine ink picture book illustration. Crucially match the attached reference woman exactly: same middle-aged mother with gray-streaked hair, same hairstyle and soft pink jeogori. Show her listening after Gildong speaks in her modest hanok room, a close view of her hands gathered beside an oil lamp with her mature side profile visible beyond, seen over Gildong’s shoulder. She is an adult mother, not a girl. Warm quiet interior, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/mother.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-mother-listens-b.png"
+  },
+  "web/dist/assets/scenes/gildong-mother-listens-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon literary watercolor and fine ink picture book illustration. Crucially match the attached reference woman exactly: same middle-aged mother with gray-streaked hair, same hairstyle and soft pink jeogori. Show her listening after Gildong speaks in her modest hanok room, a close view of her hands gathered beside an oil lamp with her mature side profile visible beyond, seen over Gildong’s shoulder. She is an adult mother, not a girl. Warm quiet interior, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/mother.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-mother-listens-b.png"
+  },
+  "web/dist/assets/scenes/gildong-north-gate.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single literary storybook illustration from Hong Gildong’s first-person viewpoint just beyond the northern gate of a provincial governor’s compound in Hamgyeong, Joseon Korea. A wooden cart holds rough sacks of grain outside a timber gate in the dim light before dawn. No signs, no writing, no pursuers and no distribution has happened. Match the attached project illustration for Joseon architecture and watercolor washes with fine ink lines. Warm restrained pigments, centered safe composition. No collage, no text, no lettering.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-north-gate.png"
+  },
+  "web/dist/assets/scenes/gildong-north-gate-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single literary storybook illustration from Hong Gildong’s first-person viewpoint just beyond the northern gate of a provincial governor’s compound in Hamgyeong, Joseon Korea. A wooden cart holds rough sacks of grain outside a timber gate in the dim light before dawn. No signs, no writing, no pursuers and no distribution has happened. Match the attached project illustration for Joseon architecture and watercolor washes with fine ink lines. Warm restrained pigments, centered safe composition. No collage, no text, no lettering.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-north-gate.png"
+  },
+  "web/dist/assets/scenes/gildong-share.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached reference. Hong Gildong’s band carefully shares portions of grain with impoverished villagers, and the villagers actually receive the grain in their hands or bowls. Plain cotton period clothes, dignified expressions, natural hands, clear act of giving and receiving. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-share.png"
+  },
+  "web/dist/assets/scenes/gildong-share-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached reference. Hong Gildong’s band carefully shares portions of grain with impoverished villagers, and the villagers actually receive the grain in their hands or bowls. Plain cotton period clothes, dignified expressions, natural hands, clear act of giving and receiving. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-share.png"
+  },
+  "web/dist/assets/scenes/prince-frosted-window.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink illustration matching the attached seamstress room reference. Almost straight-on exterior view of ONE upstairs glass window of a modest Victorian seamstress house. Frost along the edges of the glass, only a soft blurred orange glow beyond it. The window occupies most of the scene; intimate street-level facade detail. Absolutely no statue, pedestal, aerial cityscape, skyline, people, figures or birds. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/seamstress.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-frosted-window-b.png"
+  },
+  "web/dist/assets/scenes/prince-frosted-window-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink illustration matching the attached seamstress room reference. Almost straight-on exterior view of ONE upstairs glass window of a modest Victorian seamstress house. Frost along the edges of the glass, only a soft blurred orange glow beyond it. The window occupies most of the scene; intimate street-level facade detail. Absolutely no statue, pedestal, aerial cityscape, skyline, people, figures or birds. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/seamstress.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-frosted-window-b.png"
+  },
+  "web/dist/assets/scenes/prince-nile-reeds.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink illustration matching the attached project’s painterly style. Warm Egyptian riverside, two tall reeds bend in a gentle breeze, their reflections visible in the water. Soft sun and still river. No statue, no European city, no people, no birds. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-nile-reeds.png"
+  },
+  "web/dist/assets/scenes/prince-nile-reeds-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink illustration matching the attached project’s painterly style. Warm Egyptian riverside, two tall reeds bend in a gentle breeze, their reflections visible in the water. Soft sun and still river. No statue, no European city, no people, no birds. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-nile-reeds.png"
+  },
+  "web/dist/assets/scenes/prince-ruby-fan.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Victorian literary storybook illustration in watercolor and fine ink, matching the attached seamstress room reference. In the modest room a red ruby already rests beside a thimble on the table. A small swallow flies above a sick boy’s forehead and fans him with its wings. His mother remains asleep nearby. Natural anatomy, clearly readable spatial relationships and gentle atmosphere. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/seamstress.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-ruby-fan.png"
+  },
+  "web/dist/assets/scenes/prince-ruby-fan-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Victorian literary storybook illustration in watercolor and fine ink, matching the attached seamstress room reference. In the modest room a red ruby already rests beside a thimble on the table. A small swallow flies above a sick boy’s forehead and fans him with its wings. His mother remains asleep nearby. Natural anatomy, clearly readable spatial relationships and gentle atmosphere. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/seamstress.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-ruby-fan.png"
+  },
+  "web/dist/assets/scenes/prince-stone-ledge.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single close-up literary watercolor and ink picture book illustration matching the attached Victorian winter reference. The high rough stone ledge upon which the prince statue stands, wind moving a fallen leaf along the edge. The statue itself is entirely outside the frame. No face, sword, swallow, jewels or people. Quiet weather, evocative texture, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-stone-ledge.png"
+  },
+  "web/dist/assets/scenes/prince-stone-ledge-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single close-up literary watercolor and ink picture book illustration matching the attached Victorian winter reference. The high rough stone ledge upon which the prince statue stands, wind moving a fallen leaf along the edge. The statue itself is entirely outside the frame. No face, sword, swallow, jewels or people. Quiet weather, evocative texture, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-stone-ledge.png"
+  },
+  "web/dist/assets/scenes/prince-wind.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single close-up watercolor and ink literary illustration matching the attached reference. Extreme close view of the metal feet of a statue resting on rough stone, one fallen leaf brushing past in the wind. Frame only feet and stone, no face, no jewels, no people and no swallow. Distinct low diagonal viewpoint. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-wind.png"
+  },
+  "web/dist/assets/scenes/prince-wind-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single close-up watercolor and ink literary illustration matching the attached reference. Extreme close view of the metal feet of a statue resting on rough stone, one fallen leaf brushing past in the wind. Frame only feet and stone, no face, no jewels, no people and no swallow. Distinct low diagonal viewpoint. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/prince-wind.png"
+  },
+  "web/dist/assets/scenes/shirt-classroom-bench.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single 1930s Korean literary storybook illustration in watercolor and fine ink, matching the attached project reference. Inside a winter school wooden classroom, Changnam and a classmate in winter outerwear sit at a wooden bench and quietly pass a classroom tool to the neighboring seat. Historically plausible clothing and classroom, natural hands, attentive faces. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/shirt-classroom-bench.png"
+  },
+  "web/dist/assets/scenes/shirt-classroom-bench-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single 1930s Korean literary storybook illustration in watercolor and fine ink, matching the attached project reference. Inside a winter school wooden classroom, Changnam and a classmate in winter outerwear sit at a wooden bench and quietly pass a classroom tool to the neighboring seat. Historically plausible clothing and classroom, natural hands, attentive faces. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/shirt-classroom-bench.png"
+  },
+  "web/dist/assets/scenes/shirt-exercise.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single literary watercolor and fine ink illustration, matching the attached Korean storybook reference. A winter school dirt playground in 1930s Korea: teenage pupils wearing thick winter coats stand in exercise rows, one empty place among the friends. At the front a pupil slowly lifts his arms to begin the exercise. Keep the appearance and historical period consistent with the reference. Natural full bodies, no emphasis on shoes, centered safe composition. No text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/shirt-exercise.png"
+  },
+  "web/dist/assets/scenes/shirt-exercise-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "A single literary watercolor and fine ink illustration, matching the attached Korean storybook reference. A winter school dirt playground in 1930s Korea: teenage pupils wearing thick winter coats stand in exercise rows, one empty place among the friends. At the front a pupil slowly lifts his arms to begin the exercise. Keep the appearance and historical period consistent with the reference. Natural full bodies, no emphasis on shoes, centered safe composition. No text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/shirt-exercise.png"
+  },
+  "web/dist/assets/scenes/shirt-quiet-talk.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean 1930s literary storybook illustration in watercolor and fine ink matching the attached reference. At the edge of a winter school playground a teacher and teenage Changnam turn slightly toward each other and speak quietly; his coat is fastened closed. Classmates remain far away in the background. Period-accurate clothing, natural poses, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/shirt-quiet-talk.png"
+  },
+  "web/dist/assets/scenes/shirt-quiet-talk-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean 1930s literary storybook illustration in watercolor and fine ink matching the attached reference. At the edge of a winter school playground a teacher and teenage Changnam turn slightly toward each other and speak quietly; his coat is fastened closed. Classmates remain far away in the background. Period-accurate clothing, natural poses, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/shirt-quiet-talk.png"
+  },
+  "web/dist/assets/scenes/tokki-shore-reply.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale picture book illustration in watercolor and fine ink, matching the attached project character reference. On land at a quiet shore, a turtle beside a rock at the water’s edge speaks to a rabbit at the nearby entrance of the forest. Both on dry land, clear natural eye contact and consistent character appearances; show the moment of speaking. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-shore-reply.png"
+  },
+  "web/dist/assets/scenes/tokki-shore-reply-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale picture book illustration in watercolor and fine ink, matching the attached project character reference. On land at a quiet shore, a turtle beside a rock at the water’s edge speaks to a rabbit at the nearby entrance of the forest. Both on dry land, clear natural eye contact and consistent character appearances; show the moment of speaking. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-shore-reply.png"
+  },
+  "web/dist/assets/scenes/tokki-threshold.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and ink illustration matching the attached Korean folktale reference. Inside the underwater dragon palace, a rabbit and a turtle have turned toward an open doorway, both still inside the room. Natural side profiles, clear spatial relation, eye level, calm storytelling moment before either crosses the threshold. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-threshold.png"
+  },
+  "web/dist/assets/scenes/tokki-threshold-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and ink illustration matching the attached Korean folktale reference. Inside the underwater dragon palace, a rabbit and a turtle have turned toward an open doorway, both still inside the room. Natural side profiles, clear spatial relation, eye level, calm storytelling moment before either crosses the threshold. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-threshold.png"
+  },
+  "web/dist/assets/scenes/seamstress-lamp.webp": {
+    "source_type": "ai_generated_derived",
+    "source": "gpt candidate output/assets/first-person-coverage-2026-11-09/candidates/seamstress_departed_v3.png (sha256 aa2bfa872db64f939a1af61cf5714d8f494987a6238b63b07508abb4d3059c53), Pillow WebP quality88 method6, no pixel retouch",
+    "model": null,
+    "provenance": "output/development/first-person-coverage-2026-11-09/claude/seamstress-v3-final/deployment.json",
+    "rights": "원본 생성 이력·참조의 이용 조건 승계. 실제 합성 모델 ID/약관 증빙 미확인.",
+    "review": "output/development/first-person-coverage-2026-11-09/claude/seamstress-v3-final/candidate-verdicts.json",
+    "category": "ai_image",
+    "copyright": "원본 생성 이력·참조의 이용 조건 승계. 실제 합성 모델 ID/약관 증빙 미확인.",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/development/first-person-coverage-2026-11-09/claude/seamstress-v3-final/deployment.json",
+      "output/development/first-person-coverage-2026-11-09/claude/seamstress-v3-final/candidate-verdicts.json",
+      "output/development/first-person-coverage-2026-11-09/seamstress-v6-generation.json"
+    ],
+    "tool": "GPT built-in image_gen.imagegen; Pillow WebP conversion",
+    "source_file": "web/dist/assets/scenes/seamstress-departed-pov-v3.webp",
+    "usage": "바느질방 등잔 세부 컷"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-listens.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale literary watercolor and fine ink illustration, matching the attached dragon palace rabbit and turtle reference. Inside the underwater palace, immediately after the rabbit politely asks the turtle to accompany him, the turtle leans its head closer toward the rabbit and listens. Both remain inside the palace, not crossing the door. Express attentive listening, coherent eye contact and anatomy, centered safe composition. No text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-hesitates.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale literary watercolor and fine ink illustration matching the attached dragon palace character reference. Inside the underwater palace, immediately after the rabbit firmly says take me there, the turtle pauses mid-step and glances between the dragon king and the rabbit, quietly hesitant. Show the three in a distinct composition with natural anatomy and spatial relationships; no one has exited the palace. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/gildong-decoys.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary watercolor and fine ink storybook illustration matching the attached mountain dwelling reference. In the mountain band’s simple inner courtyard, Hong Gildong is setting up several straw scarecrows dressed in matching plain clothes. Show the act of arranging the decoys; only one Gildong is present. No magistrate office, courtroom, arrests, crowds or multiple identical faces. Natural straw and wooden supports, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "output/assets/expanded-scene-flow-2026-12-06/emperor-private-report.png": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink fairy tale illustration matching BOTH attached project character references, preserving the older white-haired minister and the emperor. Inside the palace, a senior white-haired minister who has returned from the weaving room cautiously reports to the emperor, who is fully clothed and listening closely. Exactly two people, natural attentive expressions and coherent eye contact, quiet private conversation. No loom or crowd in frame. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/e01.jpg, output/assets/expanded-scene-flow-2026-12-06/references/e02.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "작품 장면 삽화 제작 원본"
+  },
+  "web/dist/assets/scenes/emperor-private-report.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink fairy tale illustration matching BOTH attached project character references, preserving the older white-haired minister and the emperor. Inside the palace, a senior white-haired minister who has returned from the weaving room cautiously reports to the emperor, who is fully clothed and listening closely. Exactly two people, natural attentive expressions and coherent eye contact, quiet private conversation. No loom or crowd in frame. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/e01.jpg, output/assets/expanded-scene-flow-2026-12-06/references/e02.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/emperor-private-report.png"
+  },
+  "web/dist/assets/scenes/emperor-private-report-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single literary watercolor and fine ink fairy tale illustration matching BOTH attached project character references, preserving the older white-haired minister and the emperor. Inside the palace, a senior white-haired minister who has returned from the weaving room cautiously reports to the emperor, who is fully clothed and listening closely. Exactly two people, natural attentive expressions and coherent eye contact, quiet private conversation. No loom or crowd in frame. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/e01.jpg, output/assets/expanded-scene-flow-2026-12-06/references/e02.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/emperor-private-report.png"
+  },
+  "web/dist/assets/scenes/gildong-decoys.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary watercolor and fine ink storybook illustration matching the attached mountain dwelling reference. In the mountain band’s simple inner courtyard, Hong Gildong is setting up several straw scarecrows dressed in matching plain clothes. Show the act of arranging the decoys; only one Gildong is present. No magistrate office, courtroom, arrests, crowds or multiple identical faces. Natural straw and wooden supports, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-decoys.png"
+  },
+  "web/dist/assets/scenes/gildong-decoys-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary watercolor and fine ink storybook illustration matching the attached mountain dwelling reference. In the mountain band’s simple inner courtyard, Hong Gildong is setting up several straw scarecrows dressed in matching plain clothes. Show the act of arranging the decoys; only one Gildong is present. No magistrate office, courtroom, arrests, crowds or multiple identical faces. Natural straw and wooden supports, centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-decoys.png"
+  },
+  "web/dist/assets/scenes/gildong-morning-detail.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached character reference. After a father protected his son overnight, clear morning sunlight falls across the courtyard of a hanok sarangchae. Gildong and his father in everyday period clothes face one another and wait quietly, relaxed natural poses and coherent setting. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/gildong-morning.png"
+  },
+  "web/dist/assets/scenes/tokki-turtle-hesitates.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale literary watercolor and fine ink illustration matching the attached dragon palace character reference. Inside the underwater palace, immediately after the rabbit firmly says take me there, the turtle pauses mid-step and glances between the dragon king and the rabbit, quietly hesitant. Show the three in a distinct composition with natural anatomy and spatial relationships; no one has exited the palace. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-hesitates.png"
+  },
+  "web/dist/assets/scenes/tokki-turtle-hesitates-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale literary watercolor and fine ink illustration matching the attached dragon palace character reference. Inside the underwater palace, immediately after the rabbit firmly says take me there, the turtle pauses mid-step and glances between the dragon king and the rabbit, quietly hesitant. Show the three in a distinct composition with natural anatomy and spatial relationships; no one has exited the palace. Centered safe composition, no text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-hesitates.png"
+  },
+  "web/dist/assets/scenes/tokki-turtle-listens.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale literary watercolor and fine ink illustration, matching the attached dragon palace rabbit and turtle reference. Inside the underwater palace, immediately after the rabbit politely asks the turtle to accompany him, the turtle leans its head closer toward the rabbit and listens. Both remain inside the palace, not crossing the door. Express attentive listening, coherent eye contact and anatomy, centered safe composition. No text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-listens.png"
+  },
+  "web/dist/assets/scenes/tokki-turtle-listens-640.webp": {
+    "category": "ai_image",
+    "tool": "Google Flow",
+    "model": "Nano Banana 2.1",
+    "source_page": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+    "prompt": "Single Korean folktale literary watercolor and fine ink illustration, matching the attached dragon palace rabbit and turtle reference. Inside the underwater palace, immediately after the rabbit politely asks the turtle to accompany him, the turtle leans its head closer toward the rabbit and listens. Both remain inside the palace, not crossing the door. Express attentive listening, coherent eye contact and anatomy, centered safe composition. No text, no collage, no panels.",
+    "reference_input": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+    "license": "미확인",
+    "evidence": [
+      "evidence/media/ensemble-turn-flow-20261206.json",
+      "output/assets/expanded-scene-flow-2026-12-06/generation.json"
+    ],
+    "usage": "선택과 반응을 보여 주는 책 지면 삽화",
+    "source_file": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-listens.png"
   }
 }

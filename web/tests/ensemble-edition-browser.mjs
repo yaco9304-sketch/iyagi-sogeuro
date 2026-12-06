@@ -55,7 +55,7 @@ try{
     const prose=await paragraph.evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));assert(prose.scroll<=prose.height+1);
     await openDecision(p);
     await p.locator('#act .primary').scrollIntoViewIfNeeded();const button=await p.locator('#act .primary').boundingBox();if(!(button.y>=-1&&button.y+button.height<=viewport.height+1)){await p.screenshot({path:`${out}/layout-failure.png`,fullPage:true});throw Error(JSON.stringify({id,viewport,scale,button,scroll:await p.evaluate(()=>({y:scrollY,max:document.documentElement.scrollHeight-innerHeight}))}));}
-    await p.getByRole('button',{name:'장면 읽기',exact:true}).click();
+    await p.getByRole('button',{name:'장면 다시 읽기',exact:true}).click();
     assert.equal(await paragraph.textContent(),lastPage);
     report.layouts.push({id,node:sample.node,viewport,scale,fullText:true,keptReadingPage:true,actionReachable:true,horizontalOverflow:false});
    }

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "palace-draft-v4",
+    "node": "travel-condition",
+    "seat": 0,
+    "action": "ask-safety",
+    "before": "tokki-threshold-640.webp",
+    "after": "base-shore-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "palace-draft-v4",
+    "node": "escort",
+    "seat": 1,
+    "action": "mission",
+    "before": "tokki-departure-v1.webp",
+    "after": "tokki-threshold-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "palace-draft-v4",
+    "node": "palace-rabbit",
+    "seat": 0,
+    "action": "wait",
+    "before": "tokki-palace-wait-v1-640.webp",
+    "after": "chamber-v1.webp",
+    "framing": {
+      "ratio": 0.7028551203397829,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "palace-draft-v4",
+    "node": "court-presses",
+    "seat": 0,
+    "action": "swear-ask",
+    "before": "t03b-640.webp",
+    "after": "tokki-shore-reply-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "contain",
+      "whole": true
+    }
+  },
+  {
+    "id": "palace-draft-v4",
+    "node": "court-presses",
+    "seat": 0,
+    "action": "swear-demand",
+    "before": "t03b-640.webp",
+    "after": "base-shore-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "honggildong-v3",
+    "node": "hwalbin",
+    "seat": 0,
+    "action": "granary",
+    "before": "gildong-hwalbin-640.webp",
+    "after": "gildong-north-gate-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "honggildong-v3",
+    "node": "granary",
+    "seat": 0,
+    "action": "share",
+    "before": "gildong-north-gate-640.webp",
+    "after": "gildong-share-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "honggildong-v3",
+    "node": "father",
+    "seat": 1,
+    "action": "comfort",
+    "before": "base-gildong-640.webp",
+    "after": "base-gildong-mother-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "honggildong-v3",
+    "node": "next-step",
+    "seat": 0,
+    "action": "give",
+    "before": "gildong-hwalbin-640.webp",
+    "after": "gildong-share-640.webp",
+    "framing": {
+      "ratio": 0.7028551203397829,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "honggildong-v3",
+    "node": "next-step",
+    "seat": 0,
+    "action": "decoys",
+    "before": "gildong-hwalbin-640.webp",
+    "after": "gildong-decoys-640.webp",
+    "framing": {
+      "ratio": 0.7028551203397829,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "happy-prince-v1",
+    "node": "ruby-observe",
+    "seat": 1,
+    "action": "fan",
+    "before": "base-ruby-room-640.webp",
+    "after": "prince-ruby-fan-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "94% 50%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "happy-prince-v1",
+    "node": "eye-request",
+    "seat": 0,
+    "action": "request-tell",
+    "before": "base-ruby-returned-640.webp",
+    "after": "p02-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "happy-prince-v1",
+    "node": "prince-winter",
+    "seat": 0,
+    "action": "listen",
+    "before": "prince-stone-ledge-640.webp",
+    "after": "prince-wind-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "everlasting-shirt-v1",
+    "node": "teacher",
+    "seat": 1,
+    "action": "listen",
+    "before": "teacher-changnam-pov-v2.webp",
+    "after": "s04-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "everlasting-shirt-v1",
+    "node": "classroom-practice",
+    "seat": 0,
+    "action": "line",
+    "before": "shirt-exercise-640.webp",
+    "after": "shirt-class-v1.webp",
+    "framing": {
+      "ratio": 0.7028551203397829,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "everlasting-shirt-v1",
+    "node": "after-class",
+    "seat": 1,
+    "action": "wait",
+    "before": "shirt-class-v1.webp",
+    "after": "shirt-classroom-bench-640.webp",
+    "framing": {
+      "ratio": 0.7028551203397829,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "emperor-clothes-v1",
+    "node": "weavers-press",
+    "seat": 0,
+    "action": "demand",
+    "before": "emperor-weavers-640.webp",
+    "after": "e03b-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "emperor-clothes-v1",
+    "node": "inspection",
+    "seat": 1,
+    "action": "praise",
+    "before": "base-loom-640.webp",
+    "after": "emperor-listening-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "emperor-clothes-v1",
+    "node": "king-hears",
+    "seat": 1,
+    "action": "ask",
+    "before": "emperor-listening-640.webp",
+    "after": "base-procession-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  },
+  {
+    "id": "emperor-clothes-v1",
+    "node": "report",
+    "seat": 0,
+    "action": "truth",
+    "before": "emperor-private-report-640.webp",
+    "after": "base-loom-640.webp",
+    "framing": {
+      "ratio": 0.6822491983508933,
+      "focus": "50% 45%",
+      "fit": "cover",
+      "whole": false
+    }
+  }
+]

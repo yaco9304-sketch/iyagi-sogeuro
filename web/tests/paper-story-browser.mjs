@@ -38,6 +38,7 @@ async function dimensions(page) {
       bottom: Math.round(bookRect.bottom - spread.bottom),
       columns: getComputedStyle(book.querySelector('.paper-spread')).gridTemplateColumns.split(' ').length,
       width: Math.round(spread.width),
+      artWidth: book.querySelector('.paper-illustration').getBoundingClientRect().width,
       overflow: document.documentElement.scrollWidth - innerWidth,
       paper: copy.backgroundImage,
     };
@@ -64,6 +65,20 @@ async function assertPageButton(page, button, label) {
   }), `${label}: the button is in view without scrolling`);
 }
 
+async function swipe(page, locator, dx, dy, whileHeld) {
+  const box = await locator.boundingBox();
+  const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
+  const session = await page.context().newCDPSession(page);
+  try {
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx, y: y + dy }] });
+    if (whileHeld) await whileHeld();
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } finally {
+    await session.detach();
+  }
+}
+
 function finishWorld(work, seat) {
   const members = seat === 0 ? ['me', 'partner'] : ['partner', 'me'];
   let world = createEnsembleWorld(work, members, ensembleVersion);
@@ -76,7 +91,7 @@ function finishWorld(work, seat) {
 
 try {
   for (const work of Object.keys(ensembleWorks)) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, hasTouch: true, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     const errors = [];
@@ -132,18 +147,46 @@ try {
     await page.locator('[data-scene-image]').evaluate(img => img.decode());
     const landscape = await dimensions(page);
     assert(landscape.columns === 2 && landscape.side > landscape.bottom && landscape.overflow === 0, work);
+    assert(Math.abs(landscape.artWidth * 2 - landscape.width) <= 1, work + ' equal leaves');
+    assert.equal(await page.locator('.scene-phase-nav').count(), 0);
+    assert.deepEqual(await page.locator('.scene-folios [aria-hidden]').allTextContents(), ['1', '2']);
     const reading = await geometry(page);
-    await assertPageButton(page, page.locator('.scene-reading-nav .primary'), `${work} first scene`);
+    await assertPageButton(page, page.locator('.scene-reading-nav button:last-child'), `${work} first scene`);
     assert.equal(await page.locator('.paper-illustration .paper-work-title').count(), 0);
     assert(await page.locator('[data-scene-passage]').evaluate(text =>
       text.getBoundingClientRect().bottom <= text.parentElement.getBoundingClientRect().bottom + .5),
     `${work}: whole passage fits on the page`);
     assert.deepEqual(reading.book, opening, `${work}: opening and scene use the same book frame`);
-    if (await page.locator('.scene-reading-nav .primary').textContent() === '다음 쪽') {
-      await page.locator('.scene-reading-nav .primary').click();
+    if (await page.getByRole('button', { name: '다음 쪽', exact: true }).count()) {
+      await page.locator('.scene-reading-nav button:last-child').click();
+      assert.deepEqual(await page.locator('.scene-folios [aria-hidden]').allTextContents(), ['3', '4']);
       assert.deepEqual(await geometry(page), reading, `${work}: turning a page keeps the illustration and book in place`);
       assert.equal(await page.locator('.paper-right-page .paper-copy').evaluate(pane => pane.scrollTop), 0,
         `${work}: a new page keeps the chapter heading in view on desktop`);
+    }
+    if (engine === chromium && await page.locator('.scene-reading-nav button:first-child').isEnabled()) {
+      const folios = page.locator('.scene-folios [aria-hidden]');
+      const passage = page.locator('[data-scene-passage]');
+      const text = await passage.textContent();
+      await swipe(page, passage, 4, -70);
+      assert.deepEqual(await folios.allTextContents(), ['3', '4'], 'a vertical gesture keeps the page');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      const fold = page.locator('.paper-turn');
+      await swipe(page, passage, 35, 2, async () => {
+        await fold.waitFor({ state: 'attached' });
+        assert.equal(await passage.textContent(), text, 'a preview keeps the current reading position');
+        assert.notEqual(await fold.locator('.paper-turn-under').textContent(), await fold.locator('.paper-turn-over').textContent());
+      });
+      await fold.waitFor({ state: 'detached' });
+      assert.deepEqual(await folios.allTextContents(), ['3', '4'], 'short drag settles back onto the same spread');
+      await swipe(page, passage, 180, 4);
+      await page.waitForFunction(() => document.querySelector('.scene-folios span')?.textContent === '1');
+      await swipe(page, page.locator('.paper-illustration'), -125, 2);
+      await page.waitForFunction(() => document.querySelector('.scene-folios span')?.textContent === '3');
+      assert.equal(await passage.textContent(), text);
+      assert.equal(await page.locator('#reading[open]').count(), 0, 'swiping the picture does not zoom it');
+      await fold.waitFor({ state: 'detached' });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
     }
     await page.screenshot({ path: `${out}/${work}-scene.png` });
     await openDecision(page);
@@ -161,14 +204,14 @@ try {
     await phonePane.evaluate(pane => pane.scrollTop = pane.scrollHeight);
     assert(await phonePane.evaluate(pane => pane.scrollTop > 0), `${work}: the phone's right-hand page scrolls internally`);
     assert.deepEqual(await geometry(page), phoneDecision, `${work}: scrolling a long page keeps the book still`);
-    await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
+    await page.getByRole('button', { name: '장면 다시 읽기', exact: true }).click();
     assert.deepEqual(await geometry(page), phoneDecision, `${work}: returning to reading keeps the same mobile frame`);
     await openDecision(page);
     assert.deepEqual(await geometry(page), phoneDecision, `${work}: opening choices keeps the same mobile frame`);
     await page.screenshot({ path: `${out}/${work}-phone.png`, fullPage: true });
     await page.setViewportSize({ width: 320, height: 568 });
     const compactFrame = await geometry(page);
-    await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
+    await page.getByRole('button', { name: '장면 다시 읽기', exact: true }).click();
     assert.deepEqual(await geometry(page), compactFrame);
     assert(await page.locator('[data-scene-passage]').evaluate(passage => {
       const paneTop = passage.closest('.paper-copy').getBoundingClientRect().top;

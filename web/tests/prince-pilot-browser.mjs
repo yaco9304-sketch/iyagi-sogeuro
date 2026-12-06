@@ -79,7 +79,7 @@ try {
         for (const [width, height, scale] of [[1024, 768, 1], [1180, 820, 1], [820, 1180, 2], [1366, 620, 1], [320, 720, 2]]) {
           await page.setViewportSize({ width, height });
           await page.evaluate(value => document.documentElement.style.setProperty('--read-scale', String(value)), scale);
-          await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
+          await page.getByRole('button', { name: '장면 다시 읽기', exact: true }).click();
           assert.equal(await passage.textContent(), lastPage);
           assert(await passage.evaluate(element => element.scrollHeight <= element.clientHeight + 1));
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -92,7 +92,7 @@ try {
           cases.push({ name, seat, scene, width, height, scale, proseEdition: proseEdition ?? 'legacy', fullText: true, pagePreserved: true, draftPreserved: true });
         }
 
-        await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
+        await page.getByRole('button', { name: '장면 다시 읽기', exact: true }).click();
         await page.reload();
         assert.equal(await passage.textContent(), lastPage);
         assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).world, key), world);

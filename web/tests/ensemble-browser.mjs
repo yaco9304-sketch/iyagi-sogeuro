@@ -424,7 +424,7 @@ try {
             const readingText = await page.locator('[data-scene-passage]').textContent();
             await openDecision(page);
             await page.setViewportSize({ width: 768, height: 1024 });
-            await page.getByRole('button', { name: '장면 읽기', exact: true }).click();
+            await page.getByRole('button', { name: '장면 다시 읽기', exact: true }).click();
             assert.equal(await page.locator('[data-scene-passage]').textContent(), readingText);
             await page.reload();
             await page.getByRole('button', { name: '이어하기', exact: true }).click();

@@ -1,0 +1,1141 @@
+{
+  "date": "2026-12-06",
+  "tool": "Google Flow",
+  "project_url": "https://flow.google.com/project/a50436a9-489e-40c9-99ce-599db3c6e51c",
+  "model_display": "🍌 Nano Banana 2.1",
+  "settings": {
+    "mode": "image",
+    "aspect_ratio": "4:3",
+    "outputs": 1,
+    "thinking": "높음",
+    "displayed_cost": "0 크레딧"
+  },
+  "notice": "Google Flow 크레딧이 부족합니다. 크레딧은 매월 재설정됩니다. 또는 지금 충전하여 더 많은 크레딧을 받아 보세요. 이미지 모드는 생성 시 0 크레딧 표시; 실제 생성 및 다운로드 성공.",
+  "references": {
+    "stone": {
+      "source": "web/dist/assets/full-story/gildong-stone-gate.webp",
+      "source_sha256": "d6b031c83aabbc2357b6e86e320f10100a491c1a8c0babd316551d64cff58434",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/gildong-stone-gate.jpg",
+      "uploaded_sha256": "efddeebe7c58710b650e4364ab1d4f58317d32ba3e846a6c0e2509eed00e2b1d",
+      "conversion": "sips -s format jpeg"
+    },
+    "father": {
+      "source": "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+      "source_sha256": "86b9fbbf22f80a99add464188c879eabbe2e52533bf62703b602641e6537389f",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/father-gildong-pov-v1.jpg",
+      "uploaded_sha256": "cc0856bf34d22f163ba5d45599060568fa83d9f98146ec604d7441b68bed8c35",
+      "conversion": "sips -s format jpeg"
+    },
+    "shirt": {
+      "source": "web/dist/assets/ensemble/s04.webp",
+      "source_sha256": "0904ac7ec102e5fbf64647322a98c691c103a8e47f2232d28d44f312a250003c",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/shirt.jpg",
+      "uploaded_sha256": "714853baadf6997991a44fc6a0a017ef3cb5ae6c302f260de07f347bb048c5d8",
+      "conversion": "sips -s format jpeg"
+    },
+    "tokki": {
+      "source": "web/dist/assets/scenes/king-rabbit-pov-v1.webp",
+      "source_sha256": "89430d5d7368cd5f2c47b081610df3399f88490cd50b1ba00c8ab105e545da1d",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/tokki.jpg",
+      "uploaded_sha256": "c04f39d217ae520742b133aed9a40ae7f9b6ab55dabad61cda4fd37c66a2cd32",
+      "conversion": "sips -s format jpeg"
+    },
+    "emperor": {
+      "source": "web/dist/assets/scenes/emperor-check-v1.webp",
+      "source_sha256": "d9d379ab63a6f2496bd6bcb06fe4dfe72c470c5c2c40f262c4eaa68c95bb4f74",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/emperor.jpg",
+      "uploaded_sha256": "c05a7b47c9732fa87c022652c611e82c33a8d520db54c5466fee2adb33562ad0",
+      "conversion": "sips -s format jpeg"
+    },
+    "prince": {
+      "source": "web/dist/assets/scenes/prince-winter-v1.webp",
+      "source_sha256": "aed7884f1145207fa19443017dfbad46b5a145a354a4b9aace400523914cdd92",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/prince.jpg",
+      "uploaded_sha256": "ec378a7047291831718ae2e0b40d6b4184da7033daacbec70c28ae48f829ded5",
+      "conversion": "sips -s format jpeg"
+    },
+    "seamstress": {
+      "source": "web/dist/assets/reading/seamstress-room-v1.webp",
+      "source_sha256": "fbf2a277629bcd1c4f22eedfc0342357a8c2569c167582a660a51ac27ee226e9",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/seamstress.jpg",
+      "uploaded_sha256": "578ee8ec533ceda17df54353b47b6df4d6e76a4cd582d40c469119946bffa745",
+      "conversion": "sips -s format jpeg"
+    },
+    "mother": {
+      "source": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+      "source_sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/mother.jpg",
+      "uploaded_sha256": "4e7ba98c6441e196d70fea2e1c2f4e3eb11652922712c072282957d342a9bdda",
+      "conversion": "sips -s format jpeg"
+    },
+    "e01": {
+      "source": "web/dist/assets/ensemble/e01.webp",
+      "source_sha256": "758494aa4428e57ca24057879973856383bbac99e0cabeb0427b87cc6054dedc",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/e01.jpg",
+      "uploaded_sha256": "c3ad4fa7bccdd010a536988a60475b0979df12531efbd8f3be387d8fa45f8e70",
+      "conversion": "sips -s format jpeg"
+    },
+    "e02": {
+      "source": "web/dist/assets/ensemble/e02.webp",
+      "source_sha256": "f7ed8f39440d90814395d26b20296d74b85db38144ecafd9f5a5a92f76b6e156",
+      "uploaded_jpeg": "output/assets/expanded-scene-flow-2026-12-06/references/e02.jpg",
+      "uploaded_sha256": "b8444d74a84e3fc525ff5a45517b00f878e038f75a754701109a3f5e7d8adfb1",
+      "conversion": "sips -s format jpeg"
+    }
+  },
+  "images": [
+    {
+      "id": "gildong-hwalbin",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-hwalbin.png",
+      "sha256": "b6c6a06065e88e5ca3c3529e015d2a6c990d6e8526637f4bf3aaf00ca729fb25",
+      "prompt": "A single storybook illustration, first-person viewpoint of Hong Gildong inside a spacious hidden mountain dwelling in Joseon Korea beyond a stone gate. Several ordinary commoners wearing plain cotton clothes and straw sandals sit together beneath wooden pillars, looking toward the viewer, waiting for his next words. No magistrate office, no food distribution, no aftermath. Match the attached project illustration references for Joseon setting, watercolor washes and fine ink lines, warm muted natural pigments, hand-painted literary picture book. Eye-level perspective, coherent architecture, natural figures, centered safe composition. No text, no lettering, no collage, no panels.",
+      "reference_key": "stone",
+      "use": "selected"
+    },
+    {
+      "id": "gildong-north-gate",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-north-gate.png",
+      "sha256": "f6b20653b44a4d6aaee6d736aee791c9ab020fb2c42889632849bbbb89713a81",
+      "prompt": "A single literary storybook illustration from Hong Gildong’s first-person viewpoint just beyond the northern gate of a provincial governor’s compound in Hamgyeong, Joseon Korea. A wooden cart holds rough sacks of grain outside a timber gate in the dim light before dawn. No signs, no writing, no pursuers and no distribution has happened. Match the attached project illustration for Joseon architecture and watercolor washes with fine ink lines. Warm restrained pigments, centered safe composition. No collage, no text, no lettering.",
+      "reference_key": "father",
+      "use": "selected"
+    },
+    {
+      "id": "shirt-exercise",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/shirt-exercise.png",
+      "sha256": "f6e4abdd78725f771814fa3054e956571a9667cbb57b86552cb9e99c69866713",
+      "prompt": "A single literary watercolor and fine ink illustration, matching the attached Korean storybook reference. A winter school dirt playground in 1930s Korea: teenage pupils wearing thick winter coats stand in exercise rows, one empty place among the friends. At the front a pupil slowly lifts his arms to begin the exercise. Keep the appearance and historical period consistent with the reference. Natural full bodies, no emphasis on shoes, centered safe composition. No text, no collage, no panels.",
+      "reference_key": "shirt",
+      "use": "selected"
+    },
+    {
+      "id": "tokki-threshold",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/tokki-threshold.png",
+      "sha256": "a506215487734521cdbec444295225ac1d13f8bd2b354cff70547a6056264f5b",
+      "prompt": "Single literary watercolor and ink illustration matching the attached Korean folktale reference. Inside the underwater dragon palace, a rabbit and a turtle have turned toward an open doorway, both still inside the room. Natural side profiles, clear spatial relation, eye level, calm storytelling moment before either crosses the threshold. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "tokki",
+      "use": "selected"
+    },
+    {
+      "id": "emperor-weavers",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/emperor-weavers.png",
+      "sha256": "13b7f577a33af6a468836bc7de17407a1024227e5b6f516cde67da9ca7aea420",
+      "prompt": "Single literary watercolor and ink storybook illustration, matching the attached medieval fairy tale reference. Seen from the position of a court official inside the palace workshop, two weavers stand on opposite sides of a wooden loom entirely without thread, still pointing at the empty space while explaining. Medieval fairy tale clothes, clear empty loom, no crowd, no procession, no response or outcome yet. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "emperor",
+      "use": "selected"
+    },
+    {
+      "id": "prince-frosted-window",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/prince-frosted-window.png",
+      "sha256": "5519373f1409e3744773bc6ef5a27c4afeaf911b85720c3850f8c764f0cdff89",
+      "prompt": "A single winter night literary watercolor and ink illustration matching the attached Victorian city reference. View from a high column in a town square across the distance toward a small seamstress home with a frosted window. Interior light is dim and blurred behind the frost; the child and mother cannot be seen at all. No swallow and no prince figure in view. Atmospheric snowy dark blue and warm light, centered safe composition, no text, no collage, no panels.",
+      "reference_key": "prince",
+      "use": "retained candidate",
+      "reason": "창보다 빈 기둥이 화면을 차지해 창문을 정면으로 다시 생성했다."
+    },
+    {
+      "id": "gildong-mother-listens",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-mother-listens.png",
+      "sha256": "2017385cf455c613e38d2988d22c3f9fc26e8de7a8f01c5d1f5d09c3eb7de303",
+      "prompt": "A single Joseon Korean literary storybook illustration in watercolor and fine ink, matching the attached project reference. In a modest hanok mother’s room, immediately after Gildong finishes speaking, his mother sits by an oil lamp with her hands gathered quietly, listening toward the viewer. Intimate realistic period room, gentle expression, centered safe composition. No text, no collage, no panels.",
+      "reference_key": "father",
+      "use": "retained candidate",
+      "reason": "기존 어머니의 나이와 머리 모양이 달라 분홍 저고리의 기존 삽화를 참조해 재생성했다."
+    },
+    {
+      "id": "tokki-shore-reply",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/tokki-shore-reply.png",
+      "sha256": "16d8cf80eb2da2c078fd8eb89585a0674b19575d4501b3895cf306b0a9818c75",
+      "prompt": "Single Korean folktale picture book illustration in watercolor and fine ink, matching the attached project character reference. On land at a quiet shore, a turtle beside a rock at the water’s edge speaks to a rabbit at the nearby entrance of the forest. Both on dry land, clear natural eye contact and consistent character appearances; show the moment of speaking. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "tokki",
+      "use": "selected"
+    },
+    {
+      "id": "shirt-classroom-bench",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/shirt-classroom-bench.png",
+      "sha256": "d4f9060b980fc768f5c884bdbd7e57f984e2459bcc5af4a982972854f4dc5722",
+      "prompt": "Single 1930s Korean literary storybook illustration in watercolor and fine ink, matching the attached project reference. Inside a winter school wooden classroom, Changnam and a classmate in winter outerwear sit at a wooden bench and quietly pass a classroom tool to the neighboring seat. Historically plausible clothing and classroom, natural hands, attentive faces. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "shirt",
+      "use": "selected"
+    },
+    {
+      "id": "emperor-listening",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/emperor-listening.png",
+      "sha256": "4c8a8be957fb6923f561cd88925668820af5b23c89b0cfba0d33c57f67c52aec",
+      "prompt": "Single medieval European fairy tale illustration in watercolor and fine ink matching the attached project reference. A group of onlookers who have watched a procession turn their heads toward a voice coming from outside the frame. Frame only the crowd, leave the speaker unseen and do not show the emperor or his clothing. Express listening without revealing whether a child has already spoken. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "emperor",
+      "use": "selected"
+    },
+    {
+      "id": "prince-stone-ledge",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/prince-stone-ledge.png",
+      "sha256": "63160df19fd5ed0ff2943febf87c1b405a329cb1984f4edf78f822eba15ab4ad",
+      "prompt": "Single close-up literary watercolor and ink picture book illustration matching the attached Victorian winter reference. The high rough stone ledge upon which the prince statue stands, wind moving a fallen leaf along the edge. The statue itself is entirely outside the frame. No face, sword, swallow, jewels or people. Quiet weather, evocative texture, centered safe composition, no text, no collage, no panels.",
+      "reference_key": "prince",
+      "use": "selected"
+    },
+    {
+      "id": "gildong-empty-room",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-empty-room.png",
+      "sha256": "058e9af15b77a4e8b04d22cf0e6baeb7f01c9e6a8e0c9800d774aac6e02b0e32",
+      "prompt": "Single Korean Joseon literary storybook illustration in watercolor and fine ink matching the attached reference. After his son has left, a father walking sees the threshold of a quiet empty sarangchae room. Moonlight falls on an empty shoe stone; a small oil lamp glows inside. No people visible. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "father",
+      "use": "selected"
+    },
+    {
+      "id": "prince-wind",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/prince-wind.png",
+      "sha256": "0b23744340674a43766dbaa211bade26e5fe14f80dc26b1381f5c7dae4471342",
+      "prompt": "Single close-up watercolor and ink literary illustration matching the attached reference. Extreme close view of the metal feet of a statue resting on rough stone, one fallen leaf brushing past in the wind. Frame only feet and stone, no face, no jewels, no people and no swallow. Distinct low diagonal viewpoint. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "prince",
+      "use": "selected"
+    },
+    {
+      "id": "prince-nile-reeds",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/prince-nile-reeds.png",
+      "sha256": "4d666f4f79c7aa1d5ad324ea258f7c74bf364516efb809ff99ee17c22f2d6e8d",
+      "prompt": "Single literary watercolor and fine ink illustration matching the attached project’s painterly style. Warm Egyptian riverside, two tall reeds bend in a gentle breeze, their reflections visible in the water. Soft sun and still river. No statue, no European city, no people, no birds. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "prince",
+      "use": "selected"
+    },
+    {
+      "id": "gildong-morning",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-morning.png",
+      "sha256": "ae9ff85ec4c01f7b963552b987d91efe5a9cc6be1f5474c2d78c75739b77cdad",
+      "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached character reference. After a father protected his son overnight, clear morning sunlight falls across the courtyard of a hanok sarangchae. Gildong and his father in everyday period clothes face one another and wait quietly, relaxed natural poses and coherent setting. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "father",
+      "use": "selected"
+    },
+    {
+      "id": "gildong-share",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-share.png",
+      "sha256": "d87f2bd16a663985078086728d85d761b9c2dfe9fad9948016caefc95aee578b",
+      "prompt": "Single Joseon Korean literary storybook illustration in watercolor and fine ink matching the attached reference. Hong Gildong’s band carefully shares portions of grain with impoverished villagers, and the villagers actually receive the grain in their hands or bowls. Plain cotton period clothes, dignified expressions, natural hands, clear act of giving and receiving. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "stone",
+      "use": "selected"
+    },
+    {
+      "id": "prince-ruby-fan",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/prince-ruby-fan.png",
+      "sha256": "34ae21897b3955204f4ad96c9ffc6b5810c18a47aa9aa342b19adb508194b1e7",
+      "prompt": "Single Victorian literary storybook illustration in watercolor and fine ink, matching the attached seamstress room reference. In the modest room a red ruby already rests beside a thimble on the table. A small swallow flies above a sick boy’s forehead and fans him with its wings. His mother remains asleep nearby. Natural anatomy, clearly readable spatial relationships and gentle atmosphere. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "seamstress",
+      "use": "selected"
+    },
+    {
+      "id": "shirt-quiet-talk",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/shirt-quiet-talk.png",
+      "sha256": "84e000a86f128a1038f7ef82af09b5a4a7693d9a9cf0ff30a3712c9578ed6f29",
+      "prompt": "Single Korean 1930s literary storybook illustration in watercolor and fine ink matching the attached reference. At the edge of a winter school playground a teacher and teenage Changnam turn slightly toward each other and speak quietly; his coat is fastened closed. Classmates remain far away in the background. Period-accurate clothing, natural poses, centered safe composition, no text, no collage, no panels.",
+      "reference_key": "shirt",
+      "use": "selected"
+    },
+    {
+      "id": "gildong-mother-listens-b",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-mother-listens-b.png",
+      "sha256": "e560932f7f905a548fa6651520df936335f75efaa06a7d713eee9817df0f4e2b",
+      "prompt": "Single Joseon literary watercolor and fine ink picture book illustration. Crucially match the attached reference woman exactly: same middle-aged mother with gray-streaked hair, same hairstyle and soft pink jeogori. Show her listening after Gildong speaks in her modest hanok room, a close view of her hands gathered beside an oil lamp with her mature side profile visible beyond, seen over Gildong’s shoulder. She is an adult mother, not a girl. Warm quiet interior, centered safe composition, no text, no collage, no panels.",
+      "reference_key": "mother",
+      "use": "selected"
+    },
+    {
+      "id": "prince-frosted-window-b",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/prince-frosted-window-b.png",
+      "sha256": "b4c34b4180ca59ee08180b65a5e39855e52bc002015dcf3990d904595bb15399",
+      "prompt": "Single literary watercolor and fine ink illustration matching the attached seamstress room reference. Almost straight-on exterior view of ONE upstairs glass window of a modest Victorian seamstress house. Frost along the edges of the glass, only a soft blurred orange glow beyond it. The window occupies most of the scene; intimate street-level facade detail. Absolutely no statue, pedestal, aerial cityscape, skyline, people, figures or birds. Centered safe composition, no text, no collage, no panels.",
+      "reference_key": "seamstress",
+      "use": "selected"
+    },
+    {
+      "id": "tokki-turtle-listens",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-listens.png",
+      "sha256": "c534586979843fcf20f744d2e0b0c6b0582d4c351f65155513a73a2f298fd279",
+      "prompt": "Single Korean folktale literary watercolor and fine ink illustration, matching the attached dragon palace rabbit and turtle reference. Inside the underwater palace, immediately after the rabbit politely asks the turtle to accompany him, the turtle leans its head closer toward the rabbit and listens. Both remain inside the palace, not crossing the door. Express attentive listening, coherent eye contact and anatomy, centered safe composition. No text, no collage, no panels.",
+      "reference_keys": [
+        "tokki"
+      ],
+      "use": "selected"
+    },
+    {
+      "id": "tokki-turtle-hesitates",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-hesitates.png",
+      "sha256": "64c55ed5990c94c1515227c5285ef89746c207566502801828f22f17e92911fe",
+      "prompt": "Single Korean folktale literary watercolor and fine ink illustration matching the attached dragon palace character reference. Inside the underwater palace, immediately after the rabbit firmly says take me there, the turtle pauses mid-step and glances between the dragon king and the rabbit, quietly hesitant. Show the three in a distinct composition with natural anatomy and spatial relationships; no one has exited the palace. Centered safe composition, no text, no collage, no panels.",
+      "reference_keys": [
+        "tokki"
+      ],
+      "use": "selected"
+    },
+    {
+      "id": "gildong-decoys",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/gildong-decoys.png",
+      "sha256": "52b5e5decae566ba6c7a9d801b68578ca17a58990ac8b7958028878a2e5632f9",
+      "prompt": "Single Joseon Korean literary watercolor and fine ink storybook illustration matching the attached mountain dwelling reference. In the mountain band’s simple inner courtyard, Hong Gildong is setting up several straw scarecrows dressed in matching plain clothes. Show the act of arranging the decoys; only one Gildong is present. No magistrate office, courtroom, arrests, crowds or multiple identical faces. Natural straw and wooden supports, centered safe composition, no text, no collage, no panels.",
+      "reference_keys": [
+        "stone"
+      ],
+      "use": "selected"
+    },
+    {
+      "id": "emperor-private-report",
+      "file": "output/assets/expanded-scene-flow-2026-12-06/emperor-private-report.png",
+      "sha256": "d0681c0085992b478cd697b306f5d37cbcc2e26604c67d4bbca9599d05913190",
+      "prompt": "Single literary watercolor and fine ink fairy tale illustration matching BOTH attached project character references, preserving the older white-haired minister and the emperor. Inside the palace, a senior white-haired minister who has returned from the weaving room cautiously reports to the emperor, who is fully clothed and listening closely. Exactly two people, natural attentive expressions and coherent eye contact, quiet private conversation. No loom or crowd in frame. Centered safe composition, no text, no collage, no panels.",
+      "reference_keys": [
+        "e01",
+        "e02"
+      ],
+      "use": "selected"
+    }
+  ],
+  "editing_tool": "Pillow (Lanczos resize, WebP method 6); coordinates are left/top/right/bottom, in source pixels.",
+  "derivatives": [
+    {
+      "key": "emperor-listening",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/emperor-listening.png",
+      "sha256": "4c8a8be957fb6923f561cd88925668820af5b23c89b0cfba0d33c57f67c52aec",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/emperor-listening.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "f1464625ecf286bd6e2c56721670f27dce3c881690601fab7a1c8182f8ae0630",
+          "bytes": 284246
+        },
+        {
+          "path": "web/dist/assets/scenes/emperor-listening-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "5002476bbfefd95c599c3edc8b8bd16ee17525989c35bd7fb69b3290d097f665",
+          "bytes": 96884
+        }
+      ]
+    },
+    {
+      "key": "emperor-private-report",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/emperor-private-report.png",
+      "sha256": "d0681c0085992b478cd697b306f5d37cbcc2e26604c67d4bbca9599d05913190",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/emperor-private-report.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "34cfaa2e57434d4bfef4dc36f3b60d349ccc742920f3f9173abd1c251b333005",
+          "bytes": 175192
+        },
+        {
+          "path": "web/dist/assets/scenes/emperor-private-report-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "be6f04f8f2a72c9d3e3eda4cd98d10bbe9b5ef52ab368a653fba52e340372120",
+          "bytes": 58832
+        }
+      ]
+    },
+    {
+      "key": "emperor-weavers",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/emperor-weavers.png",
+      "sha256": "13b7f577a33af6a468836bc7de17407a1024227e5b6f516cde67da9ca7aea420",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/emperor-weavers.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "a8237050fd2980cafef719cdd5b559c6cc42507521c6ca201db6e16388fb1c91",
+          "bytes": 194012
+        },
+        {
+          "path": "web/dist/assets/scenes/emperor-weavers-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "a933eac38ad9c3f19b7504f104176a7a6aa81b09a31c28d76ef4d9469b880e2b",
+          "bytes": 61738
+        }
+      ]
+    },
+    {
+      "key": "gildong-decoys",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/gildong-decoys.png",
+      "sha256": "52b5e5decae566ba6c7a9d801b68578ca17a58990ac8b7958028878a2e5632f9",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/gildong-decoys.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "37ad5782b031cb60ccd818fe6c277eafcc69e6758b63d0a8dde7e57162ba9825",
+          "bytes": 300900
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-decoys-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "086caaabcee65e3bc5423d7989e5d4d7a6da57042eaa16da884e7285005428fb",
+          "bytes": 98920
+        }
+      ]
+    },
+    {
+      "key": "gildong-empty-room",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/gildong-empty-room.png",
+      "sha256": "058e9af15b77a4e8b04d22cf0e6baeb7f01c9e6a8e0c9800d774aac6e02b0e32",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/gildong-empty-room.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "ec05962dfe4cd95286b5a9115e9888948e0f462511ae5fb24606ac248efcb846",
+          "bytes": 188864
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-empty-room-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "edab996659039e7816f74ffc9adcd4ded6eeec164656cf710fa94e56505f870e",
+          "bytes": 61266
+        }
+      ]
+    },
+    {
+      "key": "gildong-hwalbin",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/gildong-hwalbin.png",
+      "sha256": "b6c6a06065e88e5ca3c3529e015d2a6c990d6e8526637f4bf3aaf00ca729fb25",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/gildong-hwalbin.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "341277645e7faf89553d332d76c18d2034554462369012e60598a1ffc593ff48",
+          "bytes": 278974
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-hwalbin-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "64c6c5d3792be07e7e6d20a90676fb1add5c21ff2333402a4a7b709391116423",
+          "bytes": 89234
+        }
+      ]
+    },
+    {
+      "key": "gildong-morning",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/gildong-morning.png",
+      "sha256": "ae9ff85ec4c01f7b963552b987d91efe5a9cc6be1f5474c2d78c75739b77cdad",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/gildong-morning.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "f8d40de09806d871eba0bb120603c2f384e8fff002cdc47cb03cb1b6bff39a35",
+          "bytes": 200594
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-morning-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "5f39a5b313034503bc944219f4398d2090e4ecc07f98fe7c0b1b92389d3069e1",
+          "bytes": 70448
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-morning-detail.webp",
+          "size": [
+            576,
+            432
+          ],
+          "quality": 83,
+          "crop_xyxy": [
+            500,
+            285,
+            1076,
+            717
+          ],
+          "sha256": "0b46d1f580ee06b36eb5f275ab0b03982b609812ac36692de6b16e55d11684db",
+          "bytes": 61304
+        }
+      ]
+    },
+    {
+      "key": "gildong-mother-listens",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/gildong-mother-listens-b.png",
+      "sha256": "e560932f7f905a548fa6651520df936335f75efaa06a7d713eee9817df0f4e2b",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        375,
+        75,
+        1143,
+        651
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-listens.webp",
+          "size": [
+            768,
+            576
+          ],
+          "quality": 83,
+          "sha256": "b58d4f1c8ef64a3c23f8e780c6bf8d75248025033bc456679acb805901cca8bb",
+          "bytes": 67682
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-listens-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "0874abd5ad9f14bc5df8583e2c53cebdedc132ef2233d83c6e271f2a1c06020b",
+          "bytes": 43970
+        }
+      ]
+    },
+    {
+      "key": "gildong-north-gate",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/gildong-north-gate.png",
+      "sha256": "f6b20653b44a4d6aaee6d736aee791c9ab020fb2c42889632849bbbb89713a81",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/gildong-north-gate.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "c22baba551559fb4815d26727b58736a2abe006cc3b2a8f347a088dee7a3cc55",
+          "bytes": 167124
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-north-gate-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "8a7d58c2fe582780ca4a1fc948644ef655d7bedfb9f903b662400efed20e83bb",
+          "bytes": 51990
+        }
+      ]
+    },
+    {
+      "key": "gildong-share",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/gildong-share.png",
+      "sha256": "d87f2bd16a663985078086728d85d761b9c2dfe9fad9948016caefc95aee578b",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/gildong-share.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "f8307fe3f50d9705ba6fc513aaa7bb3711bb422b23bccd112de500b0b0bc9659",
+          "bytes": 288690
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-share-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "d8a461dbee0f01d1fe83ba5b9c692bf904c8e6d3e0c6131f362112113f021c48",
+          "bytes": 95984
+        }
+      ]
+    },
+    {
+      "key": "prince-frosted-window",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/prince-frosted-window-b.png",
+      "sha256": "b4c34b4180ca59ee08180b65a5e39855e52bc002015dcf3990d904595bb15399",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/prince-frosted-window.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "d7a498fc3bfb2e6d8170a83e55a2cb25b7b3662801d16548219a1af34bb53444",
+          "bytes": 281064
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-frosted-window-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "de06be7e56a94cba14324e21c008f94d8c84c294997e31af1c91d39612c1bd7e",
+          "bytes": 84622
+        }
+      ]
+    },
+    {
+      "key": "prince-nile-reeds",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/prince-nile-reeds.png",
+      "sha256": "4d666f4f79c7aa1d5ad324ea258f7c74bf364516efb809ff99ee17c22f2d6e8d",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/prince-nile-reeds.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "065113a9211d104615bb0aef548d8f1f0af401761d12da24a52dcea530621ba5",
+          "bytes": 181138
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-nile-reeds-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "c710a8b622f4762daf0f5f7af6cfa2397285f48155fce3270b58be5ea8440eb0",
+          "bytes": 58100
+        }
+      ]
+    },
+    {
+      "key": "prince-ruby-fan",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/prince-ruby-fan.png",
+      "sha256": "34ae21897b3955204f4ad96c9ffc6b5810c18a47aa9aa342b19adb508194b1e7",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/prince-ruby-fan.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "88da2abc025029dcc574c428c91de0e5a344276097923e65b4ff60461aeb6e61",
+          "bytes": 196476
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-ruby-fan-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "d375fc91498d96354b52b8e9edba15e46799eaa0cde6229f897114998f579d5f",
+          "bytes": 54128
+        }
+      ]
+    },
+    {
+      "key": "prince-stone-ledge",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/prince-stone-ledge.png",
+      "sha256": "63160df19fd5ed0ff2943febf87c1b405a329cb1984f4edf78f822eba15ab4ad",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        105,
+        800,
+        705
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/prince-stone-ledge.webp",
+          "size": [
+            800,
+            600
+          ],
+          "quality": 83,
+          "sha256": "f0ca53ca177363b5befb9357b450785f77397c9f38003b6361f26ab5a6dab778",
+          "bytes": 135776
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-stone-ledge-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "936b6ecfa7d0b6554715dfc0d7baee06d0dc0c1fc0188e25cb41aa22d2bb2e95",
+          "bytes": 79238
+        }
+      ]
+    },
+    {
+      "key": "prince-wind",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/prince-wind.png",
+      "sha256": "0b23744340674a43766dbaa211bade26e5fe14f80dc26b1381f5c7dae4471342",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/prince-wind.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "835b43c91c9c68498e20f134f74afea3fed821f145c684d28591f66e92c0c6a1",
+          "bytes": 269766
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-wind-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "45f963c294b76dc5ff7fe09ab0334321ec8a436cdb2e3a74fe19cfaf7fc08491",
+          "bytes": 80082
+        }
+      ]
+    },
+    {
+      "key": "shirt-classroom-bench",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/shirt-classroom-bench.png",
+      "sha256": "d4f9060b980fc768f5c884bdbd7e57f984e2459bcc5af4a982972854f4dc5722",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/shirt-classroom-bench.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "107e5526a13d9c50e18d07f3c855796b455e438ad43d5feaf2509d61c656d84f",
+          "bytes": 204854
+        },
+        {
+          "path": "web/dist/assets/scenes/shirt-classroom-bench-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "5a3d61d229feda16929964a20af503e47b61937d0bbb161ceca206d649ec3a8d",
+          "bytes": 66270
+        }
+      ]
+    },
+    {
+      "key": "shirt-exercise",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/shirt-exercise.png",
+      "sha256": "f6e4abdd78725f771814fa3054e956571a9667cbb57b86552cb9e99c69866713",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/shirt-exercise.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "e4b5dca566f564da6a2ea0a5733efab74c36aeaf9598879134620c6c836d6843",
+          "bytes": 177802
+        },
+        {
+          "path": "web/dist/assets/scenes/shirt-exercise-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "cf004868c84800ddd4127635de4074fd5ff49f14c2230b1e7b52091efce77912",
+          "bytes": 63150
+        }
+      ]
+    },
+    {
+      "key": "shirt-quiet-talk",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/shirt-quiet-talk.png",
+      "sha256": "84e000a86f128a1038f7ef82af09b5a4a7693d9a9cf0ff30a3712c9578ed6f29",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/shirt-quiet-talk.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "cb28164228988c18c3172608f2cf39fff6b4b26080f49aff5c556c33ad1cc49c",
+          "bytes": 169394
+        },
+        {
+          "path": "web/dist/assets/scenes/shirt-quiet-talk-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "e72a867909ec944d9576237c6896848530a1354cdd7b13436665b75b79d8aab4",
+          "bytes": 60030
+        }
+      ]
+    },
+    {
+      "key": "tokki-shore-reply",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/tokki-shore-reply.png",
+      "sha256": "16d8cf80eb2da2c078fd8eb89585a0674b19575d4501b3895cf306b0a9818c75",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/tokki-shore-reply.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "b6411365257be15db110e149e31a66341fa07d552326b630fab86bfc03f81fd0",
+          "bytes": 218288
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-shore-reply-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "6ac1ec751cb4d475536b952c050ff6eb888f3552b2c9dbc2aee47d8f0a35fe1c",
+          "bytes": 75630
+        }
+      ]
+    },
+    {
+      "key": "tokki-threshold",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/tokki-threshold.png",
+      "sha256": "a506215487734521cdbec444295225ac1d13f8bd2b354cff70547a6056264f5b",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "a8b3b9d2be6c3f986e9f2ff24ae1f098bcd1fa927206e2159b4f63f0b7d1c9e2",
+          "bytes": 133696
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "247b9dc44ac2c35555d5594d80da53b486c19bad951eb09e89affa3ff6e919c9",
+          "bytes": 47922
+        }
+      ]
+    },
+    {
+      "key": "tokki-turtle-hesitates",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-hesitates.png",
+      "sha256": "64c55ed5990c94c1515227c5285ef89746c207566502801828f22f17e92911fe",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        60,
+        40,
+        1116,
+        832
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/tokki-turtle-hesitates.webp",
+          "size": [
+            1056,
+            792
+          ],
+          "quality": 83,
+          "sha256": "84db887319991c66c633b4a174dd48a8af5700c5eedf4d5fdf9b21d282f0b59a",
+          "bytes": 190810
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-turtle-hesitates-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "61b34fd94087390d1ac4c064694b331228e470b368db2a401b0eb7b7508125a9",
+          "bytes": 74322
+        }
+      ]
+    },
+    {
+      "key": "tokki-turtle-listens",
+      "original": "output/assets/expanded-scene-flow-2026-12-06/tokki-turtle-listens.png",
+      "sha256": "c534586979843fcf20f744d2e0b0c6b0582d4c351f65155513a73a2f298fd279",
+      "source_size": [
+        1200,
+        896
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1120,
+        840
+      ],
+      "derivatives": [
+        {
+          "path": "web/dist/assets/scenes/tokki-turtle-listens.webp",
+          "size": [
+            1120,
+            840
+          ],
+          "quality": 83,
+          "sha256": "1b78c70d0b750df01850e540ac9bc8fe14f302dcafbc6275d3aca036a7d865dd",
+          "bytes": 108232
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-turtle-listens-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "quality": 80,
+          "sha256": "2126b68acf4b1c19edecaee8b5847085a1aeeba3638c9faf0318e608ce0a2159",
+          "bytes": 40478
+        }
+      ]
+    }
+  ],
+  "existing_art_detail": {
+    "source": "web/dist/assets/scenes/seamstress-departed-pov-v3.webp",
+    "source_sha256": "3e2ff682542d8aa313f5e1544d2ec23224279730ac74332272e16b73b17d7e80",
+    "crop_xyxy": [
+      0,
+      357,
+      576,
+      789
+    ],
+    "path": "web/dist/assets/scenes/seamstress-lamp.webp",
+    "sha256": "2975adbad8851f169725a29d3e9c5e58953ce5c476f6d7e4b6c9aaa018c05bae",
+    "size": [
+      576,
+      432
+    ],
+    "quality": 86
+  }
+}

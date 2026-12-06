@@ -1,3 +1,5 @@
+import { ensembleArtCatalog } from './ensemble-art-catalog.js';
+import { turnPlates } from './ensemble-turn-plates.js';
 // Presentation-only overrides: manuscript objects and saved script hashes stay unchanged.
 // Each role maps the picture its manuscript names to what the student sees, so a node with its own picture
 // (Gildong at his mother's room) is never covered by the role's main scene. A picture may instead name moments: the
@@ -36,7 +38,75 @@ const roleScenes = {
 };
 
 export function roleSceneArt(work, fallback, moment = 'play') {
+  if (work?.episode === 'palace-draft-v4' && work.role === 'king') {
+    if (moment === 'check') return ensembleArtCatalog.t01b;
+    if (moment === 'sent') return turnPlates['tokki-threshold'];
+    if (moment === 'waiting') return turnPlates['tokki-court-v1'];
+  }
   const mapped = roleScenes[`${work?.episode}/${work?.role}`]?.[fallback.src];
   if (mapped?.moments) return mapped.moments[moment] ?? mapped.moments.play;
   return mapped ?? fallback;
+}
+
+// Scene-only mode and class dialogue use the shorter role manuscripts.
+// Rebuild their illustration sequence from the same history used by rewind.
+function rolePlates(role, node, moment, base, last) {
+  const a = ensembleArtCatalog, p = turnPlates;
+  switch (role) {
+    case 'king':
+    case 'minister':
+    case 'turtle':
+      if (moment === 'sent') return [p['tokki-threshold'], a['tokki-doorway']];
+      if (moment === 'waiting') return [p['tokki-court-v1'], a.rabbit];
+      return [base, last?.speaker === 'rabbit' ? a.t01b : a.t02b, p['tokki-court-v1']];
+    case 'gildong':
+      if (base.src === a.mother.src) return [base, p['gildong-mother-listens']];
+      return [base, a.h01, a.gildong];
+    case 'father': return [base, a.h01, a.gildong];
+    case 'mother': return [base, p['gildong-mother-listens'], a.mother];
+    case 'brother': return [base, a['gildong-annex']];
+    case 'prince-statue':
+      if (node === 'returned') return [a['ruby-returned'], a['prince-night-roofs']];
+      return [base, a['prince-night-roofs']];
+    case 'prince-swallow':
+      if (moment === 'delivered') return [a['prince-writer-look'], p['prince-writer-observation-v1']];
+      if (node === 'garret') return [base, p['sapphire-roof-v2']];
+      return [base, p['prince-pov-v2']];
+    case 'prince-mother': return [base, p['seamstress-lamp']];
+    case 'prince-mayor': return [base, a['prince-winter']];
+    case 'shirt-teacher':
+    case 'shirt-changnam':
+    case 'shirt-friend': return [base, p['shirt-class-v1'], a.s04];
+    case 'emperor-minister':
+      if (node === 'report' || node === 'asked-again') return [p['emperor-private-report'], a.king];
+      return [base, p['emperor-weavers'], p['emperor-empty-loom']];
+    case 'emperor-king': return [base, p['emperor-weavers'], p['emperor-empty-loom']];
+    case 'emperor-child':
+    case 'emperor-parent': return [base, p['emperor-listening']];
+    default: return [base];
+  }
+}
+
+export function characterTurnIllustration(work, node, end, history) {
+  function at(id, moment, last, previous) {
+    const base = roleSceneArt(work, work.nodes[id]?.image || work.art, moment);
+    if (!last || !base.src) return base;
+    const plates = rolePlates(work.role, id, moment, base, last);
+    return plates.find(plate => plate.src !== previous?.src) ?? base;
+  }
+  let before;
+  for (const [i, event] of history.entries()) before = at(event.node, event.node, history[i - 1], before);
+  const last = history.at(-1);
+  const current = at(node, end || node, last, before);
+  const previous = work.nodes[node]?.sceneChangeAfterReply && last && last.node !== node
+    ? at(last.node, last.node, last, before) : null;
+  return { current, previous };
+}
+
+export function rabbitTurnIllustration(place, history, base) {
+  if (place === 'departure') return turnPlates['tokki-threshold'];
+  const actions = history.filter(event => event.place === place);
+  if (!actions.length || actions.length % 2 === 0) return base;
+  if (place === 'foyer') return turnPlates['tokki-foyer'];
+  return actions.at(-1).speaker === 'king' ? turnPlates['tokki-king-ill-v1'] : ensembleArtCatalog.t02b;
 }

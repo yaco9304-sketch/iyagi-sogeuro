@@ -298,5 +298,42 @@ export const ensembleArtCatalog = {
     "width": 1376,
     "height": 768,
     "alt": "해진 바지 아래 맨발에 짚신을 신은 창남의 두 발."
+  },
+  "tokki-doorway": {
+    "src": "assets/reading/tokki-departure-v1.webp",
+    "width": 1448,
+    "height": 1086,
+    "alt": "물길이 보이는 열린 용궁 문 앞에 토끼와 자라가 마주 서 있다."
+  },
+  "gildong-camp": {
+    "src": "assets/full-story/gildong-stone-gate.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "산속 돌문 너머 초가 앞에 무리 사람들이 모여 있다."
+  },
+  "gildong-annex": {
+    "src": "assets/full-story/gildong-annex.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "길동이 있는 별채에 불이 켜져 있고 아버지가 뜰 건너편에 서 있다."
+  },
+  "gildong-storehouse": {
+    "src": "assets/scenes/gildong-storehouse.webp",
+    "small": "assets/scenes/gildong-storehouse-640.webp",
+    "width": 1216,
+    "height": 684,
+    "alt": "달밤에 무리 사람들이 곡식 자루를 메고 감영 창고에서 나온다."
+  },
+  "prince-night-roofs": {
+    "src": "assets/reading/prince-distant-window-v2.webp",
+    "width": 1536,
+    "height": 1024,
+    "alt": "왕자의 발치 아래로 달빛 비친 도시의 지붕과 먼 집의 불빛이 보인다."
+  },
+  "shirt-repaired-shoe": {
+    "src": "assets/full-story/shirt-repaired-shoe.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "학교에 오던 창남이가 길가에 앉아 해진 구두에 새끼줄을 맨다."
   }
 };

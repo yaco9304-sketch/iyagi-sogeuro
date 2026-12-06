@@ -38,8 +38,8 @@ export function SceneImage({ art, role = '', store, scopeKey = '' }: { art: Art 
   const active = shown && shown.scopeKey === scopeKey ? shown.art : art;
   const pending = active.src !== art.src ? art : null;
   return <figure className="scene-figure">
-    <button id="open-scene" type="button" className="scene-open" data-do="scene" aria-label={`장면 크게 보기: ${art.alt}`} aria-haspopup="dialog" disabled={failed} onClick={() => store.open('scene')}>
-      <img data-scene-image src={active.small ?? active.src} srcSet={active.small ? `${active.small} 640w, ${active.src} ${active.width}w` : undefined} sizes={active.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} width={active.width} height={active.height} alt={active.alt} fetchPriority="high" hidden={failed}
+    <button id="open-scene" type="button" className="scene-open" data-do="scene" aria-label={`장면 크게 보기: ${active.alt}`} aria-haspopup="dialog" disabled={failed} onClick={() => store.open('scene', active)}>
+      <img data-scene-image data-whole-composition={active.keepTogether || undefined} style={active.focus ? { objectPosition: active.focus } : undefined} src={active.small ?? active.src} srcSet={active.small ? `${active.small} 640w, ${active.src} ${active.width}w` : undefined} sizes={active.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} width={active.width} height={active.height} alt={active.alt} fetchPriority="high" hidden={failed}
         onLoad={() => { if (scopeKey) lastLoadedArt = { scopeKey, art: active }; setShown({ scopeKey, art: active }); }}
         onError={() => setFailed(true)} />
       {pending ? <img key={pending.src} className="scene-image-preload" src={pending.small ?? pending.src} srcSet={pending.small ? `${pending.small} 640w, ${pending.src} ${pending.width}w` : undefined} sizes={pending.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} alt="" aria-hidden="true"

@@ -4,7 +4,7 @@ import { characterChoices, characterResult, retryExchangeRead, retryCharacter, v
 import { applyAction, availableActions, enterCourt, outcome, turnPrompt, observe, retryExperience } from '../../dist/tokki-experience-engine.js';
 import { actions, opening, sceneArt } from '../../dist/tokki-experience-data-v5.js';
 import { stageFor, splitLine } from '../../dist/tokki-stage.js';
-import { roleSceneArt } from '../../dist/role-scene-art.js';
+import { characterTurnIllustration, rabbitTurnIllustration, roleSceneArt } from '../../dist/role-scene-art.js';
 import { editorialData, editorialText } from '../../dist/editorial-copy.js';
 import { displayReadingText } from '../../dist/reading-support.js';
 import { getEpisode } from '../../dist/episode-registry.js';
@@ -14,7 +14,7 @@ import { playEffect } from '../../dist/sound-effects.js';
 import { array, object, text, numeric } from '../contracts/common.ts';
 import { briefing, firstConfig, firstReadingState } from '../contracts/ensemble.ts';
 import { art, choice, heard, presentation } from '../contracts/legacy.ts';
-import type { Frame, SceneArt } from '../contracts/legacy.ts';
+import type { Frame } from '../contracts/legacy.ts';
 import * as readingData from './legacy-reading.ts';
 
 type CharacterOwner = CharacterExperience & { attempt: NonNullable<CharacterExperience["attempt"]> };
@@ -28,9 +28,8 @@ export function characterScene(owner: CharacterOwner) {
   const work = object(editorialData(owner.work)), state = object(owner.attempt.state), node = object(object(work.nodes)[text(state.node)]);
   const ending = characterResult(owner.work, owner.attempt) ?? (retryExchangeRead(owner.attempt) ? { title: work.hasActions ? '바꾼 행동 뒤의 상황' : '바꾼 말에 돌아온 답', text: work.hasActions ? '같은 갈림길에서 앞서 한 말·행동과 비교해 보아요.' : '이 한 번의 대화를 앞선 말과 비교해 보아요.' } : null);
   const history = array(state.history, heard), previous = history.at(-1), opening = owner.page === 'opening', frames: Frame[] = [];
-  const currentArt = art(roleSceneArt(owner.work, node.image || work.art, typeof state.end === 'string' ? state.end : 'play'));
-  let previousArt: SceneArt | null = null;
-  if (node.sceneChangeAfterReply && history.length) { const old = object(array(state.history, object).at(-1)), oldNode = object(object(work.nodes)[text(old.node)]); if (old.node !== state.node) previousArt = art(roleSceneArt(owner.work, oldNode.image || work.art, 'play')); }
+  const images = characterTurnIllustration(owner.work, state.node, state.end, array(state.history, object));
+  const currentArt = art(images.current), previousArt = images.previous ? art(images.previous) : null;
   if (opening) frames.push({ kind: 'introduction', paragraphs: array(work.opening, text) });
   else {
     const line = state.last || node.line, l = line ? object(line) : null;
@@ -71,7 +70,7 @@ function rabbitScene(owner: RabbitOwner) {
   const history = array(state.history, heard), mine = scene.mine ? object(scene.mine) : null;
   return {
     title: text(open ? opening.title : scene.title), role: '토끼', workTitle: '토끼전', frames, previousArt: null,
-    art: open ? art(sceneArt.arrival) : art({ src: scene.background, alt: scene.label, width: 1672, height: 941 }),
+    art: open ? art(sceneArt.arrival) : art(rabbitTurnIllustration(scene.place, array(state.history, object), { src: scene.background, alt: scene.label, width: 1672, height: 941 })),
     history: history.map(h => ({ ...h, speaker: h.speaker === 'king' ? '용왕' : '자라' })), mine: !open && mine ? { text: text(mine.speech), action: false } : null,
     question: text(object(turnPrompt(owner.attempt) ?? {}).question ?? ''), choices: array(availableActions(owner.attempt), id => choice({ ...object(object(actions)[text(id)]), id })), flexible: true,
     ending: owner.page === 'ending', enter: state.place === 'foyer', beginLabel: owner.readReturn ? '내 장면으로 돌아가기' : owner.firstReading && !owner.firstReading.entered ? '원작 대목 먼저 읽기' : '토끼가 되어 말해 보기 →',

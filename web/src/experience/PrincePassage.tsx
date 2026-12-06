@@ -13,13 +13,18 @@ export function ScenePassage({ text, layout, sample }: { text: string; layout: R
   </article>;
 }
 
-export function ScenePageNavigation({ count, index, turnPage, onChoose, details }: { count: number; index: number; turnPage(index: number): void; onChoose(): void; details: ReactNode }) {
-  const last = index === count - 1;
-  return <nav className="scene-reading-nav" aria-label="장면의 쪽 넘기기">
-    {count > 1 ? <button type="button" disabled={index === 0} onClick={() => turnPage(index - 1)}>앞쪽</button> : null}
-    <div className="scene-reading-tools"><span className="scene-progress-label" aria-live="polite" aria-atomic="true">{index + 1} / {count}쪽</span>{details}</div>
-    <button type="button" className="primary" onClick={last ? onChoose : () => turnPage(index + 1)}>{last ? '행동 고르기' : '다음 쪽'}</button>
-  </nav>;
+export function ScenePageNavigation({ count, index, previous, next }: { count: number; index: number; previous(): void; next(): void }) {
+  const left = index * 2 + 1;
+  return <>
+    <nav className="scene-reading-nav" aria-label="장면의 쪽 넘기기">
+      <button type="button" disabled={index === 0} onClick={previous}><span aria-hidden="true">‹ </span>앞쪽</button>
+      <button type="button" onClick={next}>{index === count - 1 ? '행동 고르기' : '다음 쪽'}<span aria-hidden="true"> ›</span></button>
+    </nav>
+    <div className="scene-folios" role="status" aria-atomic="true">
+      <span aria-hidden="true">{left}</span><span aria-hidden="true">{left + 1}</span>
+      <span className="sr-only">이 장면 전체 {count * 2}쪽 중 {left}쪽과 {left + 1}쪽</span>
+    </div>
+  </>;
 }
 
 export function SceneComposer({ modal, filled, children }: { modal: boolean; filled: boolean; children: ReactNode }) {

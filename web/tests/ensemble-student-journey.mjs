@@ -1,15 +1,10 @@
 export async function openDecision(page) {
-  const phase = page.locator('.scene-phase-nav:visible').getByRole('button', { name: '행동 고르기', exact: true });
   await page.locator('#act, [data-turn-phase=reading]').first().waitFor();
-  if (!await page.locator('#act').count()) {
-    const lastPage = page.locator('.scene-reading-nav').getByRole('button', { name: '행동 고르기', exact: true });
-    if (await phase.count()) await phase.click();
-    else if (await lastPage.count()) await lastPage.click();
-    else {
-      await page.getByRole('button', { name: '장면 기록' }).click();
-      await page.getByRole('button', { name: '행동 고르기로 이동' }).click();
-    }
-  }
+  if (await page.locator('#act').count()) return;
+  const nav = page.getByRole('navigation', { name: '장면의 쪽 넘기기' });
+  const next = nav.getByRole('button', { name: '다음 쪽', exact: true });
+  while (await next.count()) await next.click();
+  await nav.getByRole('button', { name: '행동 고르기', exact: true }).click();
   await page.locator('#act').waitFor();
 }
 

@@ -1,0 +1,263 @@
+{
+  "edition": "ensemble-v15",
+  "survey": {
+    "palace-draft-v4": {
+      "authored": 22,
+      "reachable": 22,
+      "unreachable": []
+    },
+    "honggildong-v3": {
+      "authored": 30,
+      "reachable": 30,
+      "unreachable": []
+    },
+    "happy-prince-v1": {
+      "authored": 63,
+      "reachable": 63,
+      "unreachable": []
+    },
+    "everlasting-shirt-v1": {
+      "authored": 27,
+      "reachable": 27,
+      "unreachable": []
+    },
+    "emperor-clothes-v1": {
+      "authored": 26,
+      "reachable": 26,
+      "unreachable": []
+    }
+  },
+  "browser": [
+    {
+      "episode": "palace-draft-v4",
+      "node": "escort",
+      "seat": 1,
+      "src": "assets/reading/tokki-departure-v1.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "node": "travel-condition",
+      "seat": 0,
+      "src": "assets/reading/tokki-departure-v1.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "palace-draft-v4",
+      "node": "turtle-condition",
+      "seat": 1,
+      "src": "assets/reading/tokki-departure-v1.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "den",
+      "seat": 0,
+      "src": "assets/full-story/gildong-stone-gate.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "hwalbin",
+      "seat": 0,
+      "src": "assets/full-story/gildong-stone-gate.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "granary",
+      "seat": 0,
+      "src": "assets/scenes/gildong-storehouse.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "name",
+      "seat": 0,
+      "src": "assets/scenes/gildong-storehouse.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "father-rumor",
+      "seat": 1,
+      "src": "assets/scenes/gildong-empty-courtyard-v1.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "household",
+      "seat": 1,
+      "src": "assets/full-story/gildong-annex.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "household-gildong",
+      "seat": 0,
+      "src": "assets/full-story/gildong-annex.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "household-evening",
+      "seat": 1,
+      "src": "assets/full-story/gildong-annex.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "node": "next-step",
+      "seat": 0,
+      "src": "assets/full-story/gildong-stone-gate.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "node": "departure-witness",
+      "seat": 0,
+      "src": "assets/reading/prince-distant-window-v2.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "node": "winter-window",
+      "seat": 0,
+      "src": "assets/scenes/prince-winter-v1.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "node": "explain",
+      "seat": 0,
+      "src": "assets/full-story/shirt-repaired-shoe.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "node": "classroom-reply",
+      "seat": 1,
+      "src": "assets/ensemble/s04.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "node": "classroom-practice",
+      "seat": 0,
+      "src": "assets/ensemble/s01.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "node": "after-class",
+      "seat": 1,
+      "src": "assets/ensemble/s04.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "node": "report",
+      "seat": 0,
+      "src": "assets/ensemble/e02.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "node": "weavers-press",
+      "seat": 0,
+      "src": "assets/scenes/emperor-check-v1.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "node": "exposed-weavers",
+      "seat": 0,
+      "src": "assets/scenes/emperor-check-v1.webp",
+      "displayed": [
+        465,
+        682
+      ],
+      "zoom": true
+    }
+  ]
+}

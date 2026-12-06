@@ -452,3 +452,5 @@ Phase32 적용: V18–V20의 수채 배치·문자 분리·높이가 다른 책�
 - [분기 서사 후속 문헌 조사](branch-design-papers/follow-up-2026-11-30/README.md)에 박사학위논문과 학술지 논문 7편, 원문 PDF 5편을 추가했다.
 
 - [다섯 작품의 문학 연구](work-specific-literature-2026-11-30/README.md)에 박사학위논문 1편, 학술지 논문 9편과 공개 원문 PDF 8편을 추가했다.
+
+- 2026-12-06 Apple Books의 책장 말림, StPageFlip·DearFlip의 가로 드래그와 취소, W3C의 버튼 대체 입력을 확인해 다섯 작품의 본문 넘김에 적용했다. [적용과 확인 범위](../../docs/development/읽기-화면-피드백-2026-12-06.md) · [Hydrogen 조사](../development/page-turn-references-2026-12-06/hydrogen.md)

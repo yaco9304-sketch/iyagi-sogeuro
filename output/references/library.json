@@ -6,6 +6,92 @@
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
   "records": [
     {
+      "id": "BOOK-TURN-APPLE-BOOKS-CURL-20261206",
+      "category": "ui_reference",
+      "organization": "Apple",
+      "title": "iPad용 도서 사용 설명서 및 UIKit pageCurl",
+      "year": null,
+      "urls": [
+        "https://support.apple.com/guide/ipad/read-books-ipadc8494b6b/ipados",
+        "https://developer.apple.com/documentation/uikit/uipageviewcontroller/transitionstyle-swift.enum/pagecurl"
+      ],
+      "accessed_on": "2026-12-06",
+      "read_level": "official_reference_and_documented_scope",
+      "read_scope": "공식 iPad 안내와 UIKit 페이지 넘김 문서 열람. Apple Books 앱 실기기 조작은 미실시.",
+      "design_use": "펼침면에서 종이의 움직임으로 앞뒤 방향을 표시한다.",
+      "application_status": "다섯 작품의 장면 본문 페이지에 적용",
+      "limitations": "교육 효과와 iPad 실기기에서의 반응 속도는 측정하지 않았다.",
+      "rights": "동작 참고. 제품에 해당 서비스의 이미지 및 코드를 배포하지 않음.",
+      "evidence_paths": [
+        "docs/development/읽기-화면-피드백-2026-12-06.md",
+        "output/development/page-turn-references-2026-12-06/hydrogen.md"
+      ]
+    },
+    {
+      "id": "BOOK-TURN-STPAGEFLIP-20261206",
+      "category": "ui_reference",
+      "organization": "Nodlik",
+      "title": "StPageFlip 공식 HTML 데모",
+      "year": null,
+      "urls": [
+        "https://nodlik.github.io/StPageFlip/demo.html",
+        "https://github.com/Nodlik/StPageFlip"
+      ],
+      "accessed_on": "2026-12-06",
+      "read_level": "official_reference_and_documented_scope",
+      "read_scope": "공식 데모 가로 모드에서 메인이 다음 버튼 전환과 드래그 중 user_fold 후 원래 쪽 복귀를 확인했다. Hydrogen이 긴 드래그도 확인했다.",
+      "design_use": "손을 움직이는 동안 다음 본문을 드러내고, 되돌리면 원래 읽던 쪽을 유지한다.",
+      "application_status": "다섯 작품의 장면 본문 페이지에 적용",
+      "limitations": "교육 효과와 iPad 실기기에서의 반응 속도는 측정하지 않았다.",
+      "rights": "동작 참고. 제품에 해당 서비스의 이미지 및 코드를 배포하지 않음.",
+      "evidence_paths": [
+        "docs/development/읽기-화면-피드백-2026-12-06.md",
+        "output/development/page-turn-references-2026-12-06/hydrogen.md"
+      ]
+    },
+    {
+      "id": "BOOK-TURN-DEARFLIP-20261206",
+      "category": "ui_reference",
+      "organization": "DearFlip",
+      "title": "PDF Embed Flipbook Example",
+      "year": null,
+      "urls": [
+        "https://dearflip.com/pdf-embed-flipbook-example/"
+      ],
+      "accessed_on": "2026-12-06",
+      "read_level": "official_reference_and_documented_scope",
+      "read_scope": "Hydrogen이 공식 가로 데모에서 버튼, 짧은 드래그와 긴 드래그 결과를 관찰했다. 메인은 공식 소개 페이지를 열람했다.",
+      "design_use": "입체감은 종이가 말리는 가장자리와 그림자에 집중하고, 글은 기존 HTML로 렌더링한다.",
+      "application_status": "다섯 작품의 장면 본문 페이지에 적용",
+      "limitations": "교육 효과와 iPad 실기기에서의 반응 속도는 측정하지 않았다.",
+      "rights": "동작 참고. 제품에 해당 서비스의 이미지 및 코드를 배포하지 않음.",
+      "evidence_paths": [
+        "docs/development/읽기-화면-피드백-2026-12-06.md",
+        "output/development/page-turn-references-2026-12-06/hydrogen.md"
+      ]
+    },
+    {
+      "id": "BOOK-TURN-WAI-POINTER-GESTURES-20261206",
+      "category": "ui_reference",
+      "organization": "W3C Web Accessibility Initiative",
+      "title": "Understanding SC 2.5.1 Pointer Gestures",
+      "year": null,
+      "urls": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures"
+      ],
+      "accessed_on": "2026-12-06",
+      "read_level": "official_reference_and_documented_scope",
+      "read_scope": "공식 설명의 가로 스와이프와 양쪽 버튼 예시를 열람했다.",
+      "design_use": "상단 앞쪽과 다음 쪽 버튼을 터치 및 키보드의 동등한 조작으로 유지한다.",
+      "application_status": "다섯 작품의 장면 본문 페이지에 적용",
+      "limitations": "교육 효과와 iPad 실기기에서의 반응 속도는 측정하지 않았다.",
+      "rights": "동작 참고. 제품에 해당 서비스의 이미지 및 코드를 배포하지 않음.",
+      "evidence_paths": [
+        "docs/development/읽기-화면-피드백-2026-12-06.md",
+        "output/development/page-turn-references-2026-12-06/hydrogen.md"
+      ]
+    },
+    {
       "id": "ENDING-HYDROGEN-PENTIMENT-20261201",
       "category": "visual_reference",
       "organization": "Obsidian Entertainment / Xbox Game Studios",

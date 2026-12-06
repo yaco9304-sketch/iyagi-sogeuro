@@ -25,6 +25,7 @@ export function ensembleArt(view) {
  const hasSceneMotion=view.edition==='ensemble-v8'||view.edition==='ensemble-v9'||isRevisedEdition(view.edition);
  switch(view.episode){
   case 'palace-draft-v4':
+   if(revised && ['escort','travel-condition','turtle-condition'].includes(view.node))return pick('tokki-doorway');
    if(revised && (view.node==='palace-rabbit'||ending?.startsWith('held-'))){
     if(view.seat===0)return endingIllustration('palaceWait');
     return endingIllustration(has('palace-kept','plead-king')?'courtDiscussion':'solitaryShore');
@@ -42,12 +43,18 @@ export function ensembleArt(view) {
    return pick(view.seat===0?'court':'rabbit');
   case 'honggildong-v3':
    if(revised && view.node==='end') {
-    if(ending==='home-study')return {src:'assets/full-story/gildong-annex.webp',width:1200,height:800,alt:'별채 밖의 아버지와 창 안에서 글을 읽는 길동.'};
+    if(ending==='home-study')return pick('gildong-annex');
     if(ending==='home-mother' && view.seat===0)return pick('mother');
     if(view.seat===1)return endingIllustration('courtyard');
-    if(view.scene===3)return {src:'assets/full-story/gildong-stone-gate.webp',width:1200,height:800,alt:'길동이 산속 돌문 앞에 서 있다.'};
+    if(view.scene===3)return pick('gildong-camp');
    }
-   if(view.scene===3)return null; // Original-reading bridge; no invented outside outcome.
+   if(view.scene===3){
+    if(!revised)return null; // Earlier editions use an original-reading bridge here.
+    if(view.node?.startsWith('household'))return pick('gildong-annex');
+    if(view.seat===1)return endingIllustration('courtyard');
+    if(['granary','name'].includes(view.node))return pick('gildong-storehouse');
+    return pick('gildong-camp');
+   }
    if(view.scene===1)return pick(view.seat===0?'mother':'gildong-mother');
    if(view.scene===0){
     const reply=events.find(e=>e.node==='father');
@@ -58,6 +65,7 @@ export function ensembleArt(view) {
   case 'happy-prince-v1': {
    if (revised) {
     const blind = has('last-answer','deliver') || /아무것도 볼 수 없|앞을 볼 수 없/.test(view.text);
+    if(view.node==='departure-witness' && view.seat===0 && !blind)return pick('prince-night-roofs');
     if ((ending==='spring-apart'||view.node==='spring-alone') && view.seat===1) return null;
     if (ending?.startsWith('spring-') || ['spring-meeting','spring-answer','spring-alone'].includes(view.node)) {
      return view.seat===0 && blind ? null : endingIllustration('springSquare');
@@ -94,6 +102,8 @@ export function ensembleArt(view) {
    return pick(view.seat===0?'ruby-before':'statue');
   }
   case 'everlasting-shirt-v1':
+   if(revised && view.node==='explain' && view.seat===0)return pick('shirt-repaired-shoe');
+   if(revised && ['classroom-reply','classroom-practice','after-class'].includes(view.node))return pick(view.seat===0?'s01':'s04');
    if(view.scene===2)return pick('s05');
    if(view.scene===1){
     const reply=events.find(e=>e.node==='teacher');
@@ -101,6 +111,8 @@ export function ensembleArt(view) {
    }
    return pick(view.seat===0?'teacher':'s04');
   case 'emperor-clothes-v1':
+   if(revised && view.node==='report')return pick(view.seat===0?'king':'minister');
+   if(revised && view.seat===0 && ['weavers-press','exposed-weavers'].includes(view.node))return pick('loom');
    if(revised && ending==='spoke-plainly')return endingIllustration('palaceSteps');
    if(revised && ['to-the-end','child-stop','late-stop'].includes(ending))return pick('e04d');
    // ensemble-v11: after the empty loom is named there is no procession, so the palace image stays.

@@ -133,3 +133,30 @@ test('a role never loses its manuscript picture to a replacement meant for anoth
   const other = { src: 'assets/scenes/other.webp', alt: 'x' };
   assert.equal(roleSceneArt(gildong, other), other);
 });
+
+test('short role scenes change the plate on each spoken action and preserve the nonvisual role', async () => {
+  const { characterTurnIllustration } = await import('../dist/role-scene-art.js');
+  const { rolePaths } = await import('../dist/role-paths.js');
+  for (const [workId, roles] of Object.entries(rolePaths)) {
+    for (const role of [roles.main, ...roles.contrast, ...roles.reading]) {
+      const work = characterWorkFor(workId, role);
+      if (!work) continue;
+      const shot = state => characterTurnIllustration(work, state.node, state.end, state.history);
+      function walk(attempt) {
+        const before = shot(attempt.state).current;
+        for (const choice of characterChoices(work, attempt)) {
+          const next = speakAsCharacter(work, attempt, choice.id);
+          const { current, previous } = shot(next.state);
+          if (before.senses) assert.deepEqual(current.senses, before.senses);
+          else {
+            assert(current.src);
+            assert.notEqual(current.src, before.src, role + '/' + choice.id);
+            if (previous) assert.notEqual(previous.src, before.src);
+          }
+          walk(next);
+        }
+      }
+      walk(createCharacterAttempt(work));
+    }
+  }
+});

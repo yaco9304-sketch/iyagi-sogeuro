@@ -4,7 +4,7 @@ import { princeProseText } from '../../dist/prince-pilot-prose.js';
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding, hasDeepEnsemble, canReflectIndividually } from '../../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleNode, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene, lastReflectionChoice } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
-import { ensembleArt } from '../../dist/ensemble-art.js';
+import { turnIllustration } from '../../dist/ensemble-turn-art.js';
 import { ensembleLearning, ensembleSourcePages, ensembleEvidence, workReflectionQuestion } from '../../dist/ensemble-learning.js';
 import { ensembleLiteraryLinksFor, ensembleAuthorQuestions, ensembleSelfQuestion, ensembleCritiqueQuestion } from '../../dist/ensemble-literary-data.js';
 import { connectedReadingConfig } from '../../dist/ensemble-entry-reading.js';
@@ -182,6 +182,29 @@ export function createEnsembleStore(search: string) {
     });
     return items;
   }
+  // Keep one plate per visible turn, including during typing, room polls and reloads.
+  let displayed: { key: string; turn: string; art: Art | null } | null = null;
+  function turnArt(v: Current, attempt: string) {
+    const key = `ensemble-illustration:${attempt}:${v.episode}:${v.seat}`;
+    const last = v.events.at(-1);
+    const turn = JSON.stringify([v.myTurn || v.node === 'end' ? v.node : 'waiting', v.scene, v.role, last?.id, last?.node, last?.action, v.ending?.id]);
+    if (displayed?.key === key && displayed.turn === turn) return displayed.art;
+    let previous = displayed?.key === key ? displayed.art?.src : undefined;
+    let restored: string | undefined;
+    if (displayed?.key !== key) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+        if (typeof saved?.src === 'string') {
+          if (saved.turn === turn) restored = saved.src;
+          else previous = saved.src;
+        }
+      } catch { /* Artwork can be chosen without device storage. */ }
+    }
+    const art = parse.art(turnIllustration(v, previous, restored));
+    displayed = { key, turn, art };
+    try { sessionStorage.setItem(key, JSON.stringify({ turn, src: art?.src })); } catch { /* The in-memory plate still works. */ }
+    return art;
+  }
   function screen(): Screen {
     if (soloId && resumePending) return { kind: 'resume', id: soloId, title: parse.work(ensembleWorks[soloId]).title };
     const initialReading = firstReading();
@@ -200,7 +223,7 @@ export function createEnsembleStore(search: string) {
     const v = view(); if (!v) return { kind: 'finished' };
     loadDraft(v, s);
     const work = parse.work(ensembleWork(v.episode, v.edition));
-    const scene: Scene = { readingKey: JSON.stringify([solo?.id ?? s?.round, v.seat, v.revision, v.node]), view: v, work, art: parse.art(ensembleArt(v)), solo: Boolean(solo), closed: !solo && s?.phase === 'closed', paused: !solo && s?.paused === true, group: solo ? null : s?.group ?? null, upgrade: Boolean(solo && solo.world.edition !== ensembleVersion), partner: s?.players.find(p => p.id === v.partner) ?? null };
+    const scene: Scene = { readingKey: JSON.stringify([solo?.id ?? s?.round, v.seat, v.revision, v.node]), view: v, work, art: turnArt(v, solo?.id ?? `${roomClient.session?.code}:${s?.round}:${s?.me}`), solo: Boolean(solo), closed: !solo && s?.phase === 'closed', paused: !solo && s?.paused === true, group: solo ? null : s?.group ?? null, upgrade: Boolean(solo && solo.world.edition !== ensembleVersion), partner: s?.players.find(p => p.id === v.partner) ?? null };
     const roleKey = `ensemble-role:${solo ? solo.id : s?.round}:${v.seat}`, previousRole = read(roleKey);
     if (!previousRole) keep(roleKey, v.role);
     if (previousRole && previousRole !== v.role && v.node !== 'end') return { kind: 'role-change', scene, roleKey };
@@ -386,7 +409,7 @@ export function createEnsembleStore(search: string) {
       const action = ensemblePartnerChoice(solo.world);
       if (action) return act(action);
     }); },
-    open(kind: OpenDialog['kind']) {
+    open(kind: OpenDialog['kind'], visibleArt?: Art) {
       const v = view(); if (!v) return;
       returnId = kind === 'history' ? 'open-history' : kind === 'scene' ? 'open-scene' : 'open-reading';
       if (kind === 'reading') {
@@ -401,7 +424,7 @@ export function createEnsembleStore(search: string) {
         }
         readingDialog();
       } else if (kind === 'history') opened = { kind, view: v, solo: Boolean(solo) };
-      else { const art = parse.art(ensembleArt(v)); if (art) opened = { kind, art }; }
+      else { const art = visibleArt ?? displayed?.art; if (art) opened = { kind, art }; }
       refresh();
     },
     setReadingScope(scope: 'scene' | 'all') {

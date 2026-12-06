@@ -20,12 +20,23 @@ body[data-book-theme="modern-literature"]:has(.conversation-stage.paper-spread, 
   --story-ink: #292b27;
   --story-accent: #3e4e43;
 }
+body:not(.teacher-dashboard):has(#ensemble .paper-book) {
+  --book-header-height: max(50px, 3.125rem);
+  --book-top-gap: .375rem;
+  --book-bottom-gap: max(.375rem, env(safe-area-inset-bottom, 0px));
+}
+body:not(.teacher-dashboard):has(#ensemble .paper-book) > .top.ui-chapter-nav {
+  min-block-size: var(--book-header-height);
+  block-size: var(--book-header-height);
+  margin-block: 0;
+  padding-block: 0;
+}
 body:not(.teacher-dashboard) #ensemble:has(.paper-book) {
   max-inline-size: min(112rem, 100%);
-  padding: .4rem clamp(.55rem, 1.55vw, 1.5rem) 2rem;
+  padding: var(--book-top-gap) clamp(.55rem, 1.55vw, 1.5rem) var(--book-bottom-gap);
 }
-body:not(.teacher-dashboard) #ensemble:has(.paper-book):not(:has(.paper-ending)) {
-  padding-block-end: .8rem;
+#ensemble .paper-book {
+  --paper-spread-height: max(15rem, calc(100svh - var(--book-header-height) - var(--book-top-gap) - var(--book-bottom-gap) - var(--paper-bottom)));
 }
 
 .paper-book {
@@ -39,14 +50,6 @@ body:not(.teacher-dashboard) #ensemble:has(.paper-book):not(:has(.paper-ending))
   isolation: isolate;
   padding-inline: var(--paper-side);
   padding-block-end: var(--paper-bottom);
-}
-.paper-book--opening {
-  --paper-columns: minmax(0, 42fr) minmax(0, 58fr);
-  --paper-seam: 42%;
-}
-.paper-book--scene {
-  --paper-columns: minmax(0, 1.34fr) minmax(0, 1fr);
-  --paper-seam: 57.265%;
 }
 .paper-edges {
   position: absolute;
@@ -187,6 +190,13 @@ body:not(.teacher-dashboard) #ensemble .paper-illustration img[data-scene-image]
   object-fit: cover;
   object-position: var(--scene-crop, 50% 45%);
 }
+#ensemble .paper-illustration .scene-figure { container: illustration / size; }
+@container illustration (max-aspect-ratio: 9 / 10) {
+  body:not(.teacher-dashboard) #ensemble .paper-illustration img[data-whole-composition]:not([hidden]) {
+    object-fit: contain;
+    background: var(--story-leaf) var(--ui-texture, none) center / cover;
+  }
+}
 #ensemble .paper-illustration :is(.scene-open, .scene-open img):focus-visible { outline-offset: -5px; }
 #ensemble .paper-illustration .scene-open:focus-visible { outline-color: #fff6d5; }
 #ensemble .paper-illustration .scene-expand {
@@ -271,7 +281,7 @@ body:not(.teacher-dashboard) :is(#ensemble, .classroom-paper-spread) .paper-spre
   text-underline-offset: .2em;
   font-size: .86em;
 }
-#ensemble :is(.paper-right-page .scene-reading-nav .primary, .paper-copy #act > .primary,
+#ensemble :is(.paper-copy #act > .primary,
     .paper-copy .turn-handoff .primary, .paper-copy .footer-actions .primary) {
   background: var(--story-accent);
   border: 1px solid var(--story-accent);
@@ -298,12 +308,6 @@ body:not(.teacher-dashboard) #ensemble .paper-copy #act label:has(:checked) {
   box-shadow: inset 2px 0 var(--story-accent);
 }
 #ensemble .paper-copy #act input { accent-color: var(--story-accent); }
-#ensemble .paper-right-page .scene-reading-nav {
-  margin: 0;
-  padding: .45rem clamp(1.25rem, 3.7vw, 4.1rem) calc(.65rem + var(--paper-rise));
-  border-block-start: 1px solid color-mix(in srgb, var(--story-line) 55%, transparent);
-  flex-wrap: wrap;
-}
 body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"] .paper-copy {
   display: flex;
   flex-direction: column;
@@ -333,33 +337,129 @@ body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-p
   visibility: hidden;
   pointer-events: none;
 }
-#ensemble .paper-right-page .scene-reading-nav {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: .35rem;
+/* The outer corners stay fixed as the passage is fitted to the available leaf. */
+#ensemble .scene-reading-nav, #ensemble .scene-folios {
+  position: absolute;
+  z-index: 3;
+  inset-inline: clamp(.7rem, 1.6vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
 }
-#ensemble .scene-reading-nav > button { min-block-size: 44px; padding: .35rem .7rem; }
-#ensemble .scene-reading-tools {
-  grid-column: 2;
-  justify-self: center;
-  text-align: center;
-  min-inline-size: 0;
-  line-height: 1.15;
+#ensemble .scene-reading-nav { inset-block-start: .4rem; }
+#ensemble .scene-reading-nav button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .2rem .65rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--story-leaf);
+  color: var(--story-accent);
+  font-size: .94em;
+  pointer-events: auto;
 }
-#ensemble .scene-reading-tools .scene-progress-label { display: block; }
-#ensemble .compact-scene-choice { display: none; }
-#ensemble .scene-reading-context > .story-info-trigger {
-  min-block-size: 44px;
+#ensemble .scene-reading-nav button:first-child,
+#ensemble .scene-folios > span:first-child {
+  background: #17202bd9;
+  color: #fff9eb;
+}
+#ensemble .scene-reading-nav button:disabled { opacity: .75; }
+#ensemble .scene-folios {
+  /* Leave room for the fixed reading-settings button beside the left page number. */
+  inset-inline-start: max(clamp(.7rem, 1.6vw, 1.5rem), calc(4rem - var(--paper-side)));
+  inset-block-end: calc(.3rem + var(--paper-rise));
+  font: 500 .85em/1.45 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--story-ink);
+}
+#ensemble .scene-folios > span[aria-hidden] { padding: .05em .5em; border-radius: 2px; }
+.scene-folios .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#ensemble .paper-spread[data-turn-phase="reading"] { touch-action: pan-y pinch-zoom; }
+/* Reveal the neighbouring text under a slightly slanted paper fold.
+   The illustration and chapter tools stay anchored to the spread. */
+#ensemble .paper-right-page { position: relative; }
+.paper-right-page:has(> .paper-turn) #scene-passage { opacity: 0; }
+.paper-turn, .paper-turn .paper-turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.paper-turn { z-index: 2; }
+.paper-turn .paper-turn-face .scene-passage-copy {
+  position: absolute;
+  top: var(--ink-top);
+  left: var(--ink-left);
+  width: var(--ink-width);
+}
+.paper-turn-over {
+  clip-path: polygon(0 0, var(--fold-top) 0, var(--fold-bottom) 100%, 0 100%);
+}
+.paper-turn-under {
+  clip-path: polygon(var(--fold-top) 0, 100% 0, 100% 100%, var(--fold-bottom) 100%);
+}
+.paper-turn::before, .paper-turn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--fold-top);
+  width: var(--fold-width);
+  transform-origin: left top;
+  opacity: var(--fold-light);
+}
+.paper-turn::before {
+  transform: skewX(var(--fold-angle)) translateX(-8%);
+  background: linear-gradient(90deg, #432d1d40, #5a402619 32%, transparent 76%);
+}
+.paper-turn::after {
+  transform: skewX(var(--fold-angle)) translateX(-100%);
+  clip-path: polygon(68% 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #59422230 0%, transparent 33%, #fffcf277 72%, #6c543337 100%),
+    var(--story-leaf) var(--ui-texture, none);
+}
+#ensemble .paper-spread[data-turn-phase="reading"] .scene-expand { inset-inline: auto 1rem; }
+#ensemble .scene-chapter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 .75rem;
+  padding-block-end: .35rem;
+  margin: 0 0 .4rem;
+  border-block-end: 1px solid var(--story-line);
+}
+#ensemble .scene-chapter-progress {
+  margin: 0 0 .2rem;
+  color: var(--story-accent);
+  font-size: .85em;
+  line-height: 1.35;
+}
+#ensemble .scene-chapter h1 {
   margin: 0;
-  padding: .2rem .3rem;
+  font: 700 calc(clamp(1.35rem, 1.1rem + 1.05vw, 2.15rem) * var(--read-scale, 1))/1.3 Reading, serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#ensemble .scene-chapter-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .7rem; }
+#ensemble :is(.scene-chapter-tools > button, .scene-reading-context > .story-info-trigger) {
+  min-height: 44px;
+  margin: 0;
+  padding: .2em 0;
   border: 0;
   background: transparent;
-  font-size: .85rem;
-  text-decoration: underline;
   color: var(--story-accent);
+  font-size: .85em;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 #ensemble .scene-reading-context > .story-info-trigger :is(svg, .story-info-view) { display: none; }
-#ensemble .scene-reading-nav > button:last-child { grid-column: 3; }
+@media (min-width: 48rem) {
+  body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"] .paper-copy {
+    padding-block: 3.5rem calc(1.8rem + var(--paper-rise));
+  }
+}
 #ensemble .paper-copy .scene-notes { margin-block: .4rem 0; }
 #ensemble .paper-copy .scene-notes summary { margin-block: 0; font-size: .9em; }
 #ensemble .paper-book--scene + :is(details, section), #ensemble .paper-book--scene + .waiting { margin-block-start: 1rem; }
@@ -448,14 +548,11 @@ body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-p
 }
 @media (max-width: 64rem) {
   body:not(.teacher-dashboard) :is(#ensemble, .classroom-paper-spread) .paper-spread .paper-copy { padding: 1.15rem 1.5rem 1.6rem; }
-  #ensemble .paper-right-page .scene-reading-nav { padding-inline: 1.5rem; }
 }
 @media (min-width: 48rem) and (max-height: 52rem) {
   body:not(.teacher-dashboard) :is(#ensemble, .classroom-paper-spread) .paper-spread[data-turn-phase="decision"] .paper-copy {
     padding-block: .8rem 1.05rem;
   }
-  #ensemble .paper-spread[data-turn-phase="decision"] .paper-progress { margin-block-end: .55rem; }
-  #ensemble .paper-spread[data-turn-phase="decision"] .scene-phase-nav { margin-block-end: .4rem; }
   #ensemble .paper-spread[data-turn-phase="decision"] .decision-exchange { margin-block: .15rem .4rem; }
   body:not(.teacher-dashboard) :is(#ensemble, .classroom-paper-spread) .paper-spread[data-turn-phase="decision"] #act .actions {
     margin-block-end: .38rem;
@@ -465,7 +562,6 @@ body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-p
   .paper-book { --paper-side: 5px; --paper-bottom: 12px; --paper-columns: minmax(0, 1fr); }
   body:not(.teacher-dashboard) #ensemble:has(.paper-book) {
     padding-inline: .65rem;
-    padding-block-end: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
   body:not(.teacher-dashboard) :is(#ensemble, .classroom-paper-spread) .paper-spread,
   .conversation-stage.paper-spread {
@@ -487,9 +583,8 @@ body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-p
   body:not(.teacher-dashboard) :is(#ensemble, .classroom-paper-spread) .paper-spread .paper-copy {
     padding: .85rem clamp(.9rem, 4vw, 1.7rem) 1.25rem max(.9rem, calc(64px - .65rem - var(--paper-side)));
   }
-  #ensemble .paper-right-page .scene-reading-nav {
-    padding-inline: max(.9rem, calc(64px - .65rem - var(--paper-side))) clamp(.9rem, 4vw, 1.7rem);
-  }
+  #ensemble .scene-folios > span:first-child { color: var(--story-ink); background: transparent; }
+  #ensemble .scene-reading-nav button:last-child { background: #17202bd9; color: #fff9eb; }
   #ensemble .paper-illustration .scene-expand { inset: auto 1rem 1rem auto; }
   .paper-spread::after, .paper-layer::after, .paper-binding { display: none; }
   .paper-fore-edges::before, .paper-fore-edges::after { clip-path: none; }
@@ -501,27 +596,17 @@ body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-p
   html:not([data-spacing="wide"]) body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-passage-copy {
     line-height: 1.7;
   }
-  body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"] .paper-copy {
-    padding-block: .35rem .5rem;
-  }
-  #ensemble [data-turn-phase="reading"] .paper-scene-heading h1 {
-    font-size: calc(clamp(1.28rem, 1rem + 1vw, 1.75rem) * var(--read-scale, 1));
-    margin-block: .12rem;
-  }
-  #ensemble [data-turn-phase="reading"] :is(.paper-progress, .scene-phase-nav) { display: none; }
-  #ensemble .compact-scene-choice { display: inline-block; margin-block-end: .75rem; }
-  #ensemble .paper-right-page .scene-reading-nav { padding-block: .25rem calc(.3rem + var(--paper-rise)); }
 }
 @media (max-width: 47.99rem) {
   body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"] .paper-copy {
     padding-inline: .9rem;
+    padding-block: .6rem 1.9rem;
   }
 }
 @media (max-width: 47.99rem) and (max-height: 38rem) {
   body:not(.teacher-dashboard) #ensemble .paper-book--scene:not(.paper-book--text) .paper-spread {
-    grid-template-rows: clamp(4.5rem, 20svh, 8rem) minmax(0, 1fr);
+    grid-template-rows: max(6rem, 5.75em, 20svh) minmax(0, 1fr);
   }
-  #ensemble .paper-right-page .scene-reading-nav { padding-inline: .8rem; }
 }
 @media (max-height: 26rem) {
   html:not([data-spacing="wide"]) body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-leaf .scene-passage-copy {
@@ -688,13 +773,6 @@ html[data-contrast="contrast"] .classroom-paper-spread .palace-compare-grid[data
 }
 
 /* A running credit roll and its paged record share the same ending spread. */
-body:not(.teacher-dashboard) #ensemble:has(.ending-book) {
-  padding-block-end: .8rem;
-}
-#ensemble .ending-book {
-  --paper-columns: minmax(0, 51fr) minmax(0, 49fr);
-  --paper-seam: 51%;
-}
 #ensemble .ending-book.paper-book--text {
   --paper-columns: minmax(0, 1fr);
 }
@@ -866,7 +944,7 @@ body:not(.teacher-dashboard) #ensemble .ending-art[data-image-fit="contain"] img
 body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"]:has(.dialogue-receipt) .paper-copy { overflow-y: auto; }
 #ensemble [data-turn-phase="reading"]:has(.dialogue-receipt) .scene-passage { min-block-size: 7em; }
 @media (max-width: 47.99rem) {
-  #ensemble .paper-book--scene .paper-spread[data-turn-phase="reading"]:has(.dialogue-receipt) { grid-template-rows: clamp(3rem, 12svh, 6rem) minmax(0, 1fr); }
+  #ensemble .paper-book--scene .paper-spread[data-turn-phase="reading"]:has(.dialogue-receipt) { grid-template-rows: max(6rem, 5.75em, 12svh) minmax(0, 1fr); }
 }
 
 body:not(.teacher-dashboard) .staged-turn #act:has(.dialogue-editor) { display: flex; flex-direction: column; align-items: stretch; }

@@ -1,3 +1,4 @@
+import { openDecision } from './ensemble-student-journey.mjs';
 import { ensembleWorks } from '../dist/ensemble-content.js';
 import { getEpisode } from '../dist/episode-registry.js';
 
@@ -51,7 +52,11 @@ export async function toFirstChoice(page) {
   await page.locator('#stage-title').waitFor();
   for (let i = 0; i < 6; i++) {
     if (await page.locator('input[name="action"]:visible').count()) return;
-    await page.locator('button:visible').filter({ hasText: /반응 보기|행동 고르기/ }).first().click();
+    if (await page.locator('[data-turn-phase=reading]').count()) {
+      await openDecision(page);
+      return;
+    }
+    await page.getByRole('button', { name: /반응 보기/ }).click();
     await page.waitForTimeout(350);
   }
   throw new Error('first choice never appeared');

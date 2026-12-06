@@ -108,8 +108,13 @@ export type Learning = ReturnType<typeof learning>;
 export function art(value: unknown) {
   if (value == null) return null;
   const a = object(value);
-  return { src: text(a.src), small: a.small == null ? null : text(a.small), width: numeric(a.width),
-    height: numeric(a.height), alt: text(a.alt), ...(a.motion == null ? {} : { motion: text(a.motion) }) };
+  return {
+    src: text(a.src), small: a.small == null ? null : text(a.small),
+    width: numeric(a.width), height: numeric(a.height), alt: text(a.alt),
+    ...(a.keepTogether === true ? { keepTogether: true } : {}),
+    ...(typeof a.focus === 'string' ? { focus: a.focus } : {}),
+    ...(a.motion == null ? {} : { motion: text(a.motion) }),
+  };
 }
 export type Art = NonNullable<ReturnType<typeof art>>;
 export function firstConfig(value: unknown) {

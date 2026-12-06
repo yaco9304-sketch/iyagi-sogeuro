@@ -85,21 +85,6 @@ body:not(.teacher-dashboard) :is(#ensemble, #reading-body) { overflow-wrap: anyw
 .staged-turn .scene-open { aspect-ratio: auto; }
 .staged-turn .scene-open img { block-size: auto; max-block-size: min(54dvh, 31rem); object-fit: contain; }
 .staged-turn .scene-aside { position: static; }
-.staged-turn .scene-phase-nav, .staged-turn .scene-reading-nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.staged-turn .scene-phase-nav { border-block-end: 1px solid var(--line); margin-block-end: 12px; }
-body:not(.teacher-dashboard) .staged-turn .scene-phase-nav button {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding-inline: 6px;
-  min-block-size: 48px;
-}
-.staged-turn .scene-phase-nav button[aria-pressed=true] { box-shadow: inset 0 -3px var(--accent); font-weight: 700; }
 body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-copy {
   margin-block: 0 16px;
   white-space: pre-wrap;
@@ -150,9 +135,6 @@ body:not(.teacher-dashboard) .staged-turn .decision-exchange { margin-block: 0 8
  .staged-turn .scene-open img { max-block-size: 29dvh; }
  .staged-turn[data-turn-phase=decision] .scene-open img { max-block-size: 18dvh; }
  body:not(.teacher-dashboard) .staged-turn #act > .primary { min-inline-size: 0; inline-size: 100%; }
-}
-@media (forced-colors: active) {
- .staged-turn .scene-phase-nav button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 #reflection-title { scroll-margin-top: 16px; }
 #reflection-meaning-hint { margin: -4px 0 0; }
@@ -264,30 +246,8 @@ body:not(.teacher-dashboard) .staged-turn .turn-main {
 }
 body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-copy {
   margin: auto 0;
-  font-size: calc(clamp(1.15rem, 0.95rem + 0.55vw, 1.38rem) * var(--read-scale, 1));
+  font-size: calc(clamp(1rem, .91rem + .32vw, 1.15rem) * var(--read-scale, 1));
   line-height: 1.9;
-}
-body:not(.teacher-dashboard) .staged-turn .scene-reading-nav {
-  padding-top: 16px;
-  border-top: 1px solid rgba(30, 36, 33, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-body:not(.teacher-dashboard) .staged-turn .scene-reading-nav button {
-  border-radius: 10px;
-}
-body:not(.teacher-dashboard) .staged-turn .scene-reading-nav .primary {
-  margin-inline-start: auto;
-  padding: 11px 22px;
-}
-body:not(.teacher-dashboard) .staged-turn .scene-reading-nav .scene-early-choice {
-  background: transparent;
-  border: 1px solid rgba(30, 36, 33, 0.18);
-  color: #5c564c;
-  font-size: 0.9rem;
-  padding: 10px 14px;
 }
 @media (max-width: 999px), (orientation: portrait) {
   body:not(.teacher-dashboard) .stage.scene-stage.staged-turn {

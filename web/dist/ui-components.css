@@ -126,7 +126,7 @@ html[data-contrast="contrast"] body:not(.in-story):has(.first-reading-stage) { b
 .full-story-content > article { padding: 20px clamp(16px, 4vw, 32px); }
 .full-story-reader article p {
   margin: 0 0 .75em;
-  font-size: calc(1.15rem * var(--read-scale, 1));
+  font-size: calc(1.08rem * var(--read-scale, 1));
   line-height: 1.8;
   white-space: normal;
   word-break: keep-all;

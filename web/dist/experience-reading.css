@@ -27,7 +27,7 @@
 .first-reading-memory { margin-block: 1rem; }
 .first-reading-memory .first-reading-passage { font-size: calc(1rem * var(--read-scale, 1)); }
 body:not(.teacher-dashboard) #ensemble { font-size: calc(1rem * var(--read-scale, 1)); }
-body:not(.teacher-dashboard) #ensemble .prose { font-size: calc(1.35rem * var(--read-scale, 1)); line-height: var(--reader-line-height, 1.7); }
+body:not(.teacher-dashboard) #ensemble .prose { font-size: calc(1.22rem * var(--read-scale, 1)); line-height: var(--reader-line-height, 1.7); }
 body:not(.teacher-dashboard) #ensemble :is(button,input,select,textarea) { font: inherit; }
 body:not(.teacher-dashboard) #ensemble .actions label { font-size: calc(1.1rem * var(--read-scale, 1)); }
 html[data-spacing="wide"] { --reader-line-height: 1.95; }
@@ -78,6 +78,7 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
 }
 
 .first-reading-stage.first-reading-spread {
+  font-size: calc(1rem * var(--read-scale, 1));
   display: grid;
   grid-template-columns: var(--paper-columns);
   grid-template-rows: minmax(0, 1fr) auto;
@@ -125,20 +126,20 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
 .first-reading-passage-head h2 {
   margin: 0;
   color: inherit;
-  font-size: calc(clamp(1.65rem, 1.2rem + 1.23vw, 2.35rem) * var(--read-scale, 1));
+  font-size: calc(clamp(1.45rem, 1.08rem + .85vw, 1.95rem) * var(--read-scale, 1));
   line-height: 1.3;
 }
 .first-reading-situation-title {
   margin: 0;
   padding-block-end: .65rem;
   border-block-end: 1px solid var(--opening-rule);
-  font: 700 calc(.95rem * var(--read-scale, 1))/1.5 system-ui, sans-serif;
+  font: 700 calc(.9rem * var(--read-scale, 1))/1.5 system-ui, sans-serif;
   color: var(--opening-muted);
 }
 .first-reading-situation .role-briefing-facts {
   margin: 0;
   display: grid;
-  font: 400 calc(clamp(.97rem, .82rem + .24vw, 1.08rem) * var(--read-scale, 1))/1.65 system-ui, sans-serif;
+  font: 400 calc(clamp(.94rem, .8rem + .18vw, 1rem) * var(--read-scale, 1))/1.65 system-ui, sans-serif;
 }
 .first-reading-situation .role-briefing-facts > div {
   display: grid;
@@ -170,7 +171,7 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
   color: var(--opening-muted);
 }
 .first-reading-spread .first-reading-passage {
-  font-size: calc(clamp(1.13rem, .98rem + .37vw, 1.4rem) * var(--read-scale, 1));
+  font-size: calc(clamp(1rem, .9rem + .26vw, 1.14rem) * var(--read-scale, 1));
   line-height: max(1.78, var(--reader-line-height, 1.7));
 }
 .first-reading-context > span {
@@ -183,7 +184,7 @@ body:not(.teacher-dashboard) #ensemble { padding-inline-start: 76px; }
   margin-block: .95rem .7rem;
   padding-inline-start: 1em;
   border-inline-start: 1px solid var(--opening-rule);
-  font-size: 1.08em;
+  font-size: 1em;
   line-height: inherit;
 }
 .first-reading-spread .first-reading-passage .palace-speaker {

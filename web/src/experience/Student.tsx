@@ -5,8 +5,10 @@ import { dialogueExchange } from '../services/dialogue-exchange.js';
 import { SpokenExchange } from './DialogueExchange.js';
 import { sceneLine } from '../../dist/prince-scene-lines.js';
 import { reactionVideoForEvent } from '../../dist/reaction-videos.js';
+import { passageIllustration } from '../../dist/ensemble-turn-art.js';
 import { useReactionFilm } from './ReactionFilm.js';
 import { ScenePassage, ScenePageNavigation, SceneComposer, useFittedScenePassages } from './PrincePassage.js';
+import { usePaperTurn } from './usePaperTurn.js';
 import { passagePages } from './prince-passages.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
@@ -87,6 +89,8 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   const afterAnchor = layout.pages.findIndex(page => page.page > authoredPage || (page.page === authoredPage && page.offset > position.offset));
   const index = Math.max(0, (afterAnchor < 0 ? layout.pages.length : afterAnchor) - 1);
   const active = layout.pages[index];
+  const passageStart = active ? passages.slice(0, active.page).join('').length + active.offset : 0;
+  const illustratedPage = reading && (index > 0 || !view.revision) ? passageIllustration(view, passageStart, art) : art;
   const focusNext = useRef('');
   const paper = useRef<HTMLElement>(null);
   const updatePosition = (next: ScenePosition, target: string) => {
@@ -96,6 +100,11 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   };
   const choose = () => updatePosition({ ...position, choosing: true }, 'action-title');
   const read = () => updatePosition({ ...position, choosing: false }, 'scene-passage');
+  const turnPage = (next: number) => {
+    const page = layout.pages[next];
+    if (page) updatePosition({ page: page.page, offset: page.offset, choosing: false }, 'scene-passage');
+  };
+  const turn = usePaperTurn(paper, cacheKey, layout.pages, index, reading, turnPage, choose);
   useLayoutEffect(() => {
     const pane = paper.current;
     if (!pane) return;
@@ -130,19 +139,33 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
 
   return <div className="paper-book paper-book--scene">
       <PaperEdges />
-      <div className={`stage${art ? ' scene-stage' : ''}${staged ? ' staged-turn' : ''} paper-spread`} data-turn-phase={staged ? phase : undefined}>
+      <div className={`stage${art ? ' scene-stage' : ''}${staged ? ' staged-turn' : ''} paper-spread`} data-turn-phase={staged ? phase : undefined} {...(reading ? turn.handlers : {})}>
+        {reading && <ScenePageNavigation count={layout.pages.length} index={index} previous={turn.previous} next={turn.next} />}
         <aside className={`scene-aside paper-leaf paper-illustration${art ? '' : ' paper-portrait'}`} aria-label={work.title}>
-          {art ? <SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} />
+          {illustratedPage ? <SceneImage art={illustratedPage} scopeKey={`${view.episode}:${view.seat}`} store={store} />
             : image ? <img src={`assets/portraits/${image}`} alt="" /> : null}
         </aside>
         <div className="paper-leaf paper-right-page">
           <section className="turn-main paper-copy" ref={paper} aria-label="장면 본문" tabIndex={0}>
-            <Heading scene={scene} inBook />
-            {paused ? <p className="waiting">선생님이 잠시 멈췄어요.</p> : null}
-            {staged && view.myTurn ? <nav className="scene-phase-nav" aria-label="지금의 장면">
-              <button type="button" aria-pressed={!choosing} onClick={read}>장면 읽기</button>
-              <button type="button" aria-pressed={choosing} onClick={choose}>행동 고르기</button>
-            </nav> : null}
+            <header className="scene-chapter">
+              <div>
+                <p className="scene-chapter-progress">{view.scene + 1} / {work.scenes.length} 사건 · 가상 체험{!solo && ` · ${scene.group}모둠 ${view.world}쌍`}</p>
+                <h1 id="stage-title" tabIndex={-1}>{view.title}</h1>
+              </div>
+              <div className="scene-chapter-tools">
+                {choosing && view.myTurn && <button type="button" onClick={read}>장면 다시 읽기</button>}
+                <FullStoryButton work={view.episode} title={work.title} />
+                {reading && <div className="scene-reading-context"><InformationDialog title="장면 기록">
+                  <StateChangeNote board={board} motionKey={String(view.revision)} />
+                  {view.events.length ? <RecentExchange view={view} solo={solo} /> : null}
+                  <StateBoard board={board} motionKey={String(view.revision)} folded />
+                  {referenceLinks}
+                  {closed && <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></div>}
+                </InformationDialog></div>}
+              </div>
+            </header>
+            {closed && <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p>}
+            {paused && <p className="waiting">선생님이 잠시 멈췄어요.</p>}
             {recent && <section className="dialogue-receipt" tabIndex={0} aria-label="이 장면에서 오간 말"><SpokenExchange view={view} solo={solo} exchange={exchange} /></section>}
             {reading ? passage : <>
               <StateBoard board={board} motionKey={String(view.revision)} compact={staged && (view.myTurn ? choosing : streamlinedTurn)} folded={choosing && hasDeepEnsemble(view.edition)} />
@@ -167,19 +190,6 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
             {!reading && referenceLinks}
             {!reading && closed && <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></div>}
           </section>
-          {reading ? <ScenePageNavigation count={layout.pages.length} index={index}
-            turnPage={next => {
-              const page = layout.pages[next];
-              if (page) updatePosition({ page: page.page, offset: page.offset, choosing: false }, 'scene-passage');
-            }} onChoose={choose}
-            details={<div className="scene-reading-context"><InformationDialog title="장면 기록">
-              <button className="compact-scene-choice" type="button" onClick={choose}>행동 고르기로 이동</button>
-              <StateChangeNote board={board} motionKey={String(view.revision)} />
-              {view.events.length ? <RecentExchange view={view} solo={solo} /> : null}
-              <StateBoard board={board} motionKey={String(view.revision)} folded />
-              {referenceLinks}
-              {closed && <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></div>}
-            </InformationDialog></div>} /> : null}
         </div>
       </div>
     </div>;
@@ -212,10 +222,10 @@ function ResumeChoice({ title, error, resume, restart }: { title: string; error:
     </div>
   </dialog>;
 }
-function Interlude({ children, titleId = 'stage-title' }: { children: ReactNode; titleId?: string }) {
-  return <div className="paper-book paper-book--scene paper-book--text paper-interlude">
+function Interlude({ children, titleId = 'stage-title', illustration }: { children: ReactNode; titleId?: string; illustration?: ReactNode }) {
+  return <div className={`paper-book paper-book--scene paper-interlude${illustration ? '' : ' paper-book--text'}`}>
     <PaperEdges />
-    <div className="paper-spread"><section className="paper-leaf paper-copy" aria-labelledby={titleId} tabIndex={0}>{children}</section></div>
+    <div className="paper-spread">{illustration && <aside className="paper-leaf paper-illustration">{illustration}</aside>}<section className="paper-leaf paper-copy" aria-labelledby={titleId} tabIndex={0}>{children}</section></div>
   </div>;
 }
 function Body({ state, store }: { state: State; store: EnsembleStore }) {
@@ -243,7 +253,7 @@ function Body({ state, store }: { state: State; store: EnsembleStore }) {
     case 'role-change': {
       const { scene, roleKey } = screen;
       const { view } = scene;
-      return <Interlude>
+      return <Interlude illustration={view.edition === 'ensemble-v15' && scene.art && <SceneImage art={scene.art} scopeKey={scene.readingKey} store={store} />}>
         <div className="paper-scene-heading"><Heading scene={scene} /></div>
         <p className="eyebrow">시간과 인물이 달라졌어요</p>
         <h2>지금부터 {view.role} 역할을 맡아요</h2>

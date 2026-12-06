@@ -1,0 +1,85 @@
+[
+  {
+    "id": "palace-draft-v4",
+    "node": "claim",
+    "actor": 0,
+    "private": false,
+    "before": [
+      "base-court-640.webp",
+      "base-rabbit-640.webp"
+    ],
+    "after": [
+      "t01b-640.webp",
+      "t01b-640.webp"
+    ]
+  },
+  {
+    "id": "honggildong-v3",
+    "node": "moon",
+    "actor": 0,
+    "private": false,
+    "before": [
+      "base-father-640.webp",
+      "base-gildong-640.webp"
+    ],
+    "after": [
+      "base-gildong-640.webp",
+      "base-father-640.webp"
+    ]
+  },
+  {
+    "id": "happy-prince-v1",
+    "node": "ruby-request",
+    "actor": 0,
+    "private": false,
+    "before": [
+      "base-ruby-before-640.webp",
+      "base-statue-640.webp"
+    ],
+    "after": [
+      "prince-ruby-request-v1.webp",
+      "prince-ruby-request-v1.webp"
+    ]
+  },
+  {
+    "id": "everlasting-shirt-v1",
+    "node": "shoes",
+    "actor": 1,
+    "before": [
+      "s03.webp",
+      "s04-640.webp"
+    ],
+    "after": [
+      "shirt-repaired-shoe.webp",
+      "s03.webp"
+    ]
+  },
+  {
+    "id": "emperor-clothes-v1",
+    "node": "loom",
+    "actor": 0,
+    "private": true,
+    "before": [
+      "base-loom-640.webp",
+      "e02.webp"
+    ],
+    "after": [
+      "emperor-private-report-640.webp",
+      "e02.webp"
+    ]
+  },
+  {
+    "id": "emperor-clothes-v1",
+    "node": "report",
+    "actor": 0,
+    "private": false,
+    "before": [
+      "emperor-private-report-640.webp",
+      "e02.webp"
+    ],
+    "after": [
+      "e01-640.webp",
+      "e01-640.webp"
+    ]
+  }
+]

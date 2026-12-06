@@ -1,0 +1,49 @@
+{
+  "linked_on": "2026-12-06",
+  "type": "reuse of previously generated Google Flow image",
+  "generation_record": "output/development/recap-keyframes-2026-11-13/terra-simplified-scenes/generation.json",
+  "crop_record": "output/development/recap-keyframes-2026-11-13/crop-manifest.json",
+  "model_label": "Nano Banana Pro",
+  "internal_model": "미확인",
+  "prompt": "Create a new wide 16:9 watercolor and fine-ink storybook illustration. Use the attached image only for its watercolor and ink texture. At night in a Joseon provincial government compound, THREE anonymous members of a band are carrying grain sacks OUT OF an open storehouse and walking AWAY from it. The storehouse is in the right background. The men are in the central midground, moving from right to left toward an open exit on the left. Their faces and leading feet point LEFT, away from the storehouse. One man has just stepped outside its threshold; two are already several steps farther left, each carrying a tied grain sack. Inside the open storehouse, a few sacks remain visible. There are no recipients, no distribution line, no guards, no other people, and no fire in this frame. A restrained, uneasy nighttime scene, without triumphant poses or fighting. Full figures, clear grounded feet and coherent architecture, all well away from the frame edges. The lower quarter is empty dirt courtyard; generous space around the entire scene. No written text.",
+  "reference": {
+    "path": "output/assets/flow-recap-keyframes-2026-11-13/H03-aid-wide-v3.jpg",
+    "sha256": "c98dcbf9e63748ac7449607f26d0a2062f2aefdb467b158a4ed7d73a511a86c3"
+  },
+  "original": {
+    "path": "output/assets/flow-recap-keyframes-2026-11-13/H03b-storehouse-exit-v2.jpg",
+    "sha256": "c5a2b9cd873b4673c2167da13cbcb48a773adf7bb6db869c6e7c5e46fbc5051c"
+  },
+  "crop": {
+    "path": "output/assets/flow-recap-keyframes-2026-11-13/cropped/H03b-storehouse-exit-v2-16x9.png",
+    "sha256": "2f80a0a21df0bf7f3be300e180347639066c84a2923eddaabd1f3a2f5cc55ea0",
+    "xywh": [
+      0,
+      0,
+      1216,
+      684
+    ]
+  },
+  "derivatives": [
+    {
+      "path": "web/dist/assets/scenes/gildong-storehouse.webp",
+      "sha256": "6b7f1ab66a78ac8d8d91594b606b624dc4fa58b915702665a7f9e44254878abd",
+      "bytes": 139798,
+      "size": [
+        1216,
+        684
+      ],
+      "cwebp_quality": 83
+    },
+    {
+      "path": "web/dist/assets/scenes/gildong-storehouse-640.webp",
+      "sha256": "eb1d5ceade6048d9109694a6ce7fd09f3faa0ad30d9c4108494830949b631a97",
+      "bytes": 36510,
+      "size": [
+        640,
+        360
+      ],
+      "cwebp_quality": 80
+    }
+  ]
+}
