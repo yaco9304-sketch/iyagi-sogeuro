@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fullStories } from '../dist/full-story.js';
 import { fullStoryPages } from '../src/books/full-story-pages.ts';
 import { ensembleWork } from '../dist/ensemble-content.js';
@@ -22,6 +22,27 @@ test('every book paginates the whole manuscript in chapter order', () => {
       assert(chapter.every(page => page.title === title && page.paragraphs.length > 0));
       assert.equal(noWhitespace(chapter.flatMap(page => page.paragraphs).join('')), noWhitespace(text));
     }
+  }
+});
+
+test('the original reader includes each whole work and every manuscript leaf', () => {
+  const originals = new URL('../dist/originals/', import.meta.url);
+  for (const [file, first, last] of [
+    ['honggildong', '화셜 됴션국', '누리더라.'],
+    ['prince', 'High above the city', 'shall praise me.”'],
+    ['shirt', '1\n\n박물 시간이었다.', '조용히 들렸다.'],
+    ['emperor', 'For mange Aar siden', 'slet ikke var.'],
+  ]) {
+    const source = readFileSync(new URL(file + '.txt', originals), 'utf8').trim();
+    assert(source.startsWith(first) && source.endsWith(last), file);
+    const pages = fullStoryPages([[file, source]]);
+    assert.equal(noWhitespace(pages.flatMap(page => page.paragraphs).join('')), noWhitespace(source));
+  }
+  const folios = new URL('tosaeng/', originals);
+  assert.equal(readdirSync(folios).length, 69);
+  for (let n = 1; n <= 69; n++) {
+    const leaf = readFileSync(new URL(n + '.webp', folios));
+    assert.equal(leaf.toString('ascii', 8, 12), 'WEBP');
   }
 });
 

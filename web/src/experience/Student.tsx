@@ -1,3 +1,5 @@
+import { books } from '../contracts/books.js';
+import { FullStoryButton } from '../books/FullStory.js';
 import { dialogueLine, dialogueScene } from '../../dist/ensemble-content-v13.js';
 import { dialogueExchange } from '../services/dialogue-exchange.js';
 import { SpokenExchange } from './DialogueExchange.js';
@@ -290,7 +292,7 @@ function DialogBody({ state, store }: { state: State; store: EnsembleStore }) {
   const scopeLabel = d.scope === 'scene' ? '이번 장면 원작' : editorialText(d.page.label);
   const turtleQuestion = d.view.node === 'end' && d.view.episode === 'palace-draft-v4' &&
     (d.scope === 'scene' ? d.index === 0 : d.page.title === '돌아갈 조건') && dialogueExchange(d.view)?.reply;
-  const original = <><p className="eyebrow">{scopeLabel} · {d.index + 1}/{d.count}쪽</p><h2 id="reading-title" tabIndex={-1}>{d.page.title}</h2>{d.view.node === 'end' && supportsEnsembleEvidence(d.view.edition) ? <SourceBlocks view={d.view} page={d.page} index={d.pageIndex} sourceScene={d.sourceScene} sourceMark={state.draft.sourceMark} sceneCount={d.sceneCount} store={store} prefix="dialog" {...(canWrite ? { afterMark: () => store.closeDialog('#reflection-title') } : {})} /> : <p className="prose">{editorialText(d.page.text)}</p>}
+  const original = <>{d.view.node === 'end' && <FullStoryButton work={d.view.episode} title={books.find(book => book.id === d.view.episode)?.title ?? d.view.title} />}<p className="eyebrow">{scopeLabel} · {d.index + 1}/{d.count}쪽</p><h2 id="reading-title" tabIndex={-1}>{d.page.title}</h2>{d.view.node === 'end' && supportsEnsembleEvidence(d.view.edition) ? <SourceBlocks view={d.view} page={d.page} index={d.pageIndex} sourceScene={d.sourceScene} sourceMark={state.draft.sourceMark} sceneCount={d.sceneCount} store={store} prefix="dialog" {...(canWrite ? { afterMark: () => store.closeDialog('#reflection-title') } : {})} /> : <p className="prose">{editorialText(d.page.text)}</p>}
     {turtleQuestion && <p>원작에서 자라는 뭍으로 가는 길에 한 번 더 수고하겠다고 해요. 자라가 생각한 “서로 좋은 일”은 토끼에게도 좋은 일이었을까요?</p>}
     <div className="footer-actions"><button type="button" data-page="-1" disabled={d.index === 0} onClick={() => store.page(-1)}>앞 대목</button><button type="button" data-page="1" disabled={d.index === d.count - 1} onClick={() => store.page(1)}>다음 대목</button>{explicitWriting && d.view.node === 'end' && d.totalCount > d.count ? <button type="button" data-reading-scope="all" onClick={() => store.setReadingScope('all')}>전체 원작 둘러보기 ({d.totalCount}쪽)</button> : null}{explicitWriting && d.view.node === 'end' && d.scope === 'all' ? <button type="button" data-reading-scope="scene" onClick={() => store.setReadingScope('scene')}>이번 장면 원작만 보기</button> : null}</div>
     {explicitWriting && d.canContinueToWriting ? <div className="footer-actions"><button type="button" className="primary" disabled={waitingToWrite} onClick={() => { void store.continueToWriting(); }}>읽기를 마치고 글 쓰기</button>{state.error ? <p role="alert">{state.error}</p> : null}</div> : null}

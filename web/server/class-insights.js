@@ -89,7 +89,7 @@ function ensembleInsight(room) {
     pairs,
     original: [
       { label: '원작 읽음', count: seats.filter(s => s.world.readers.includes(s.id)).length },
-      { label: '원작 대목을 짚어 감상 제출', count: seats.filter(s => s.world.reflections[s.id]).length },
+      { label: '원작 대목을 짚어 감상 제출', count: seats.filter(s => s.world.reflections[s.id] && s.world.reflections[s.id].kind !== 'choice').length },
     ],
   };
 }

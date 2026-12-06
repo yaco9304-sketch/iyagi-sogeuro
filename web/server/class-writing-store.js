@@ -182,6 +182,7 @@ function writingText(store, c) {
    lines.push('', `${r.group}모둠 ${r.pair}쌍 · ${r.nickname} · ${r.role}`);
    for (const speech of r.speeches) lines.push(`[${speech.meaning}]`, speech.text);
    for (const reflection of r.reflections) {
+    if (!reflection.source) { lines.push(`[${reflection.title}] 내 선택을 돌아본 감상`, reflection.text); continue; }
     if (!reflection.meaning) { lines.push(`[${reflection.title}]`, reflection.text, '함께 읽은 원작 요약', reflection.source.text); continue; }
     lines.push(`[${reflection.title}]`, ...(reflection.lens ? [`행동을 고른 까닭 · ${reflection.lens}`] : []), `짚은 말 · ${reflection.source.label}`, reflection.source.text, '이 말에서 알 수 있는 것', reflection.meaning, '그래서 이 인물을 어떻게 생각하나요', reflection.text);
     if (reflection.extra) lines.push(reflection.extra.kind === 'author' ? '더 생각해 보기 · 작가의 뜻' : '더 생각해 보기 · 내 삶과 견주기', reflection.extra.text);

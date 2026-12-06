@@ -10,6 +10,7 @@ import { PairMeters, StateBoard } from '../components/StateBoard.js';
 import { PrinceDiscussion, princeDiscussionFor } from './PrinceDiscussion.js';
 import { commonOriginal } from './prince-discussion.js';
 import { PaperEdges } from '../components/PaperEdges.js';
+import { lastReflectionChoice } from '../../dist/ensemble-engine.js';
 import { EndingBook } from './EndingBook.js';
 
 const lensOptions = Object.entries(choiceLensButtons).filter((entry): entry is [LensKind, string] => lensKind(entry[0]) !== '');
@@ -41,6 +42,10 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const reflection = view.reflection;
   const currentEnding = hasSpringEdition(view.edition) && view.ending !== null;
   const [study, setStudy] = useState(view.read || reflection !== null || closed);
+  const [writingFromPlay, setWritingFromPlay] = useState(false);
+  const choice = evidenceForm ? lastReflectionChoice(view.episode, view.edition, view.events, view.seat) : null;
+  const choiceInput = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => { if (writingFromPlay) choiceInput.current?.focus(); }, [writingFromPlay]);
   const [changingMark, setChangingMark] = useState(false);
   const sourcePicker = useRef<HTMLSelectElement>(null);
   const lastReflectionFocus = useRef(0);
@@ -132,7 +137,24 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     <h2 id="ending-card-title">{view.ending.title}</h2>
     {view.ending.text.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
   </section> : null;
-  if (currentEnding && !study) return <EndingBook screen={screen} store={store} onRead={() => {
+  const endingIllustration = art && <div className="paper-leaf paper-illustration ending-art" data-image-fit={art.src.endsWith('/gildong-annex.webp') ? 'contain' : undefined}>
+          <p className="paper-work-title">{work.title}</p>
+          <SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} />
+        </div>;
+  if (writingFromPlay && !reflection && choice) return <div className={`paper-book paper-book--scene ending-book${!art ? ' paper-book--text' : ''}`}>
+    <PaperEdges /><div className="paper-spread paper-ending">{endingIllustration}
+    <section className="paper-leaf paper-copy choice-reflection"><form id="reflection" onSubmit={event => {
+      event.preventDefault();
+      void store.reflectOnChoice();
+    }}>
+      <h1 id="reflection-title">{choice.actor === view.seat ? '내 선택을 돌아보며' : '이 장면을 돌아보며'}</h1>
+      <p className="small">{choice.actor === view.seat ? '내가 고른 행동' : '상대가 한 행동'}</p><blockquote>{choice.speech || choice.label}</blockquote>
+      <label htmlFor="reflection-text">{choice.actor === view.seat ? '왜 이 행동을 골랐나요? 그때 어떤 마음이었는지도 좋아요.' : '상대의 행동을 보고 어떤 생각이 들었나요?'}</label>
+      <textarea ref={choiceInput} id="reflection-text" required maxLength={2000} value={draft.text} onChange={event => store.setText(event.currentTarget.value)} />
+      <p className="small">{solo ? '이 기기에 보관해요.' : '제출하면 선생님에게만 보여요.'}</p>
+      <div className="footer-actions"><button type="button" onClick={() => { setWritingFromPlay(false); setStudy(false); requestAnimationFrame(() => document.getElementById('write-from-play')?.focus()); }}>결말로 돌아가기</button>{submit}</div>
+    </form></section></div></div>;
+  if (currentEnding && !study && !(writingFromPlay && reflection)) return <EndingBook screen={screen} store={store} onWrite={choice && !reflection ? () => setWritingFromPlay(true) : undefined} onRead={() => {
     setStudy(true);
     store.open('reading');
   }} />;
@@ -140,17 +162,15 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     <div className={`paper-book paper-book--scene${!art ? ' paper-book--text' : ''}`}>
       <PaperEdges />
       <div className="paper-spread paper-ending ending-overview">
-        {art && <div className="paper-leaf paper-illustration ending-art" data-image-fit={art.src.endsWith('/gildong-annex.webp') ? 'contain' : undefined}>
-          <p className="paper-work-title">{work.title}</p>
-          <SceneImage art={art} scopeKey={`${view.episode}:${view.seat}`} store={store} />
-        </div>}
+        {endingIllustration}
         <section className="paper-leaf paper-copy ending-main" aria-label="체험 결과" tabIndex={0}>
           <Heading scene={scene} inBook />
           <p className="prose">{princeEnding ? learning?.aftermath ?? view.text : view.text}</p>
           {!princeEnding && endingCard}
           <div className="footer-actions">
             {readingActions}
-            {currentEnding && <button type="button" className="text-button" onClick={() => setStudy(false)}>결말과 내 선택 다시 보기</button>}
+            {choice && !reflection && <button type="button" onClick={() => setWritingFromPlay(true)}>감상 쓰기</button>}
+            {currentEnding && <button type="button" className="text-button" onClick={() => { setWritingFromPlay(false); setStudy(false); }}>결말과 내 선택 다시 보기</button>}
             {solo && view.events.some(event => event.actor === view.seat) &&
               <button type="button" className="text-button" onClick={store.previousChoice}>← 이전 선택으로</button>}
           </div>
@@ -175,7 +195,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
       <blockquote>{commonPassage.blocks.map(block => <p key={block}>{block}</p>)}</blockquote>
       <p>{commonPassage.question}</p>
     </details> : null}
-    {view.read && !view.comparisons ? <p className="waiting">{princeEnding ? '모두 원작을 읽으면 모둠에서 이야기할 질문이 열려요.' : '다른 쌍도 원작을 읽으면 결과를 함께 비교해요.'}</p> : null}
+    {view.read && !view.comparisons ? <p className="waiting">{princeEnding ? view.edition === 'ensemble-v15' ? '친구들도 원작 대목을 읽거나 감상을 제출하면 모둠 질문이 열려요.' : '모두 원작을 읽으면 모둠에서 이야기할 질문이 열려요.' : '다른 쌍도 원작을 읽으면 결과를 함께 비교해요.'}</p> : null}
     {view.comparisons ? (
       connected ? <>
         {princeEnding && !solo ? <section aria-labelledby="pair-discussion-title">
@@ -189,7 +209,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
         </details>
       </> : <><h2>{solo ? '내 선택과 남은 일' : '두 쌍의 선택과 결과'}</h2><Comparisons screen={screen} /><p className="prose">{view.question}</p></>
     ) : null}
-    {view.comparisons || (princeEnding && view.read) ? <>
+    {view.comparisons || (princeEnding && (view.read || reflection)) ? <>
       {submission ?? (connected ? (
         evidenceForm && evidence && !changingMark ? form :
         <div className={evidenceForm ? 'learning-picker' : 'learning-workspace'}>

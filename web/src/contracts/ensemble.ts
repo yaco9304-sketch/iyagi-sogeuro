@@ -28,7 +28,7 @@ export type ExtraKind = 'author' | 'self';
 export const extraKind = (value: unknown): ExtraKind | '' => (value === 'author' || value === 'self' ? value : '');
 function reflection(value: unknown) {
   const r = object(value), extra = r.extra == null ? null : object(r.extra), kind = extraKind(extra?.kind), lens = lensKind(r.lens);
-  return { ...r, text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }), ...(r.meaning == null ? {} : { meaning: text(r.meaning) }), ...(extra && kind ? { extra: { kind, text: text(extra.text) } } : {}), ...(lens ? { lens, lensEvent: numeric(r.lensEvent) } : {}) };
+  return { ...r, ...(r.kind === 'choice' ? {kind: 'choice' as const} : {}), text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }), ...(r.meaning == null ? {} : { meaning: text(r.meaning) }), ...(extra && kind ? { extra: { kind, text: text(extra.text) } } : {}), ...(lens ? { lens, lensEvent: numeric(r.lensEvent) } : {}) };
 }
 export type Reflection = ReturnType<typeof reflection>;
 // Meters and key facts (ensemble-v5). A meter is a character's cost, not a score.

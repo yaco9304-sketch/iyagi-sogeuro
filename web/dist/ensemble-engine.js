@@ -110,6 +110,20 @@ export function ensembleEnding(world, seat) {
  const ending=world.node==='end' ? ensembleWork(world.episode,world.edition).endings?.find(e=>matches(world.facts,e.when)) : null;
  return ending ? {id:ending.id,title:studentWording(world.edition,world.episode,ending.title),text:studentEndingText(world,ending,seat)} : null;
 }
+// Prefer the student’s last decision. A role whose turn never came may reflect on an observed action.
+export function lastReflectionChoice(episode, edition, events, seat) {
+ if (edition !== 'ensemble-v15') return null;
+ const nodes = ensembleWork(episode, edition).nodes;
+ return events.findLast(e => e.actor === seat && nodes[e.node]?.kind !== 'bridge' && nodes[e.node]?.choices.length > 1)
+  ?? events.findLast(e => e.actor !== seat && !e.private) ?? null;
+}
+function reflectionReady(world, id, r) {
+ if (r?.kind !== 'choice') return world.readers.includes(id);
+ const seat = world.members.indexOf(id);
+ const choice = lastReflectionChoice(world.episode, world.edition, world.events, seat);
+ return seat >= 0 && world.node === 'end' && choice && choice.scene === r.scene
+  && r.sourceMark === undefined && r.meaning === undefined && r.extra === undefined;
+}
 // From ensemble-v5 the lens question is asked at the ending about one of the student's own actions.
 export function validEndingLens(world, participant, reflection) {
  if(reflection.lens===undefined && reflection.lensEvent===undefined)return true;
@@ -162,7 +176,7 @@ function checkedWorld(world, repairLegacyDoubt) {
   if (!(work.meters||[]).every(m=>Number.isInteger(world.facts[m.key]) && world.facts[m.key]>=m.min && world.facts[m.key]<=m.max)) return null;
   if (!Array.isArray(world.readers) || new Set(world.readers).size!==world.readers.length || world.readers.some(id=>!world.members.includes(id)) || (world.readers.length && world.node!=='end')) return null;
   if (!world.reflections || typeof world.reflections!=='object' || Array.isArray(world.reflections)) return null;
-  const reflectionsValid = Object.entries(world.reflections).every(([id,r])=>world.readers.includes(id) && r && typeof r.text==='string' && r.text.trim() && [...r.text].length<=2000 && Number.isInteger(r.scene) && r.scene>=0 && r.scene<ensembleWork(world.episode, world.edition).scenes.length && (r.sourceMark===undefined || Boolean(ensembleEvidence(world.episode,world.edition,r.scene,r.sourceMark))) && validReflectionParts(r) && validEndingLens(world,id,r));
+  const reflectionsValid = Object.entries(world.reflections).every(([id,r])=>reflectionReady(world,id,r) && r && typeof r.text==='string' && r.text.trim() && [...r.text].length<=2000 && Number.isInteger(r.scene) && r.scene>=0 && r.scene<ensembleWork(world.episode, world.edition).scenes.length && (r.sourceMark===undefined || Boolean(ensembleEvidence(world.episode,world.edition,r.scene,r.sourceMark))) && validReflectionParts(r) && validEndingLens(world,id,r));
   return reflectionsValid ? world : null;
  } catch { return null; }
 }

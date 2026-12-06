@@ -2,7 +2,7 @@ import { newLocalId } from '../../dist/local-id.js';
 import { dialogueLine, dialogueScene, soloDialogueSpeech } from '../../dist/ensemble-content-v13.js';
 import { princeProseText } from '../../dist/prince-pilot-prose.js';
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding, hasDeepEnsemble, canReflectIndividually } from '../../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleNode, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene } from '../../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleNode, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene, lastReflectionChoice } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
 import { ensembleArt } from '../../dist/ensemble-art.js';
 import { ensembleLearning, ensembleSourcePages, ensembleEvidence, workReflectionQuestion } from '../../dist/ensemble-learning.js';
@@ -122,7 +122,7 @@ export function createEnsembleStore(search: string) {
         text: princeProseText(raw, solo.proseEdition),
         form: supportsEnsembleEvidence(world.edition) ? 'evidence-v1' : null,
         question: parse.work(work).question,
-        comparisons: world.readers.includes('me') ? [{
+        comparisons: world.readers.includes('me') || world.reflections.me?.kind === 'choice' ? [{
           pair: 1,
           outcome: world.facts.outcome ?? '',
           events: world.events.filter(event => !event.private).map(event => ensembleObservedEvent(work, event)),
@@ -208,7 +208,7 @@ export function createEnsembleStore(search: string) {
     const markedScene = v.reflection?.scene ?? draft.sourceScene, sourceScene = v.reflection ? markedScene : browseSourceScene ?? markedScene;
     const learning = parse.learning(ensembleLearning(v));
     const links = array(ensembleLiteraryLinksFor(v.episode, v.edition), object), question = links[markedScene]?.question;
-    const evidence = parse.evidence(ensembleEvidence(v.episode, v.edition, markedScene, v.reflection?.sourceMark ?? draft.sourceMark));
+    const evidence = v.reflection?.kind === 'choice' ? null : parse.evidence(ensembleEvidence(v.episode, v.edition, markedScene, v.reflection?.sourceMark ?? draft.sourceMark));
     const resolvedQuestion = canReflectIndividually(v.episode, v.edition)
       ? workReflectionQuestion(v, learning, evidence, markedScene) || (typeof question === 'string' ? question : work.question)
       : learning?.scene === markedScene ? learning.question : typeof question === 'string' ? question : work.question;
@@ -253,7 +253,7 @@ export function createEnsembleStore(search: string) {
     const v = view(); if (!v) return;
     if (solo) {
       if (action === 'read-original') solo = { ...solo, world: { ...solo.world, readers: ['me'] } };
-      else if (action === 'reflect') { if (sourceScene === undefined || speech === undefined) return; solo = { ...solo, world: { ...solo.world, reflections: { ...solo.world.reflections, me: { text: speech, scene: sourceScene, ...(sourceMark ? { sourceMark } : {}), ...parts } } } }; }
+      else if (action === 'reflect' || action === 'reflect-choice') { if (sourceScene === undefined || speech === undefined) return; solo = { ...solo, world: { ...solo.world, reflections: { ...solo.world.reflections, me: { ...(action === 'reflect-choice' ? {kind: 'choice' as const} : {}), text: speech, scene: sourceScene, ...(sourceMark ? { sourceMark } : {}), ...parts } } } }; }
       else {
         let next = ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, v.myTurn ? speech : soloDialogueSpeech(solo.world, action), solo.world.revision, null, parts.lens);
         if (v.myTurn && hasDeepEnsemble(v.edition)) {
@@ -270,7 +270,7 @@ export function createEnsembleStore(search: string) {
       persistSolo();
     } else if (!await roomClient.command('ensemble-action', { action, ensembleRevision: v.revision, ...(speech === undefined ? {} : { speech }), ...(sourceScene === undefined ? {} : { sourceScene }), ...(sourceMark ? { sourceMark } : {}), ...parts })) return;
     const sourcePicker = canReflectIndividually(v.episode, v.edition) && v.form === 'evidence-v1' && !draft.sourceMark;
-    focusOn(action === 'read-original' ? (sourcePicker ? '#source-picker-title' : '#reflection-title') : action === 'reflect' ? '#submitted-thought' : '#stage-title');
+    focusOn(action === 'read-original' ? (sourcePicker ? '#source-picker-title' : '#reflection-title') : action.startsWith('reflect') ? '#submitted-thought' : '#stage-title');
   }
   function replayBefore(index: number) {
     if (!solo) throw new Error('혼자 하기 기록을 확인해 주세요.');
@@ -352,6 +352,13 @@ export function createEnsembleStore(search: string) {
       const speech = solo && line ? soloDialogueSpeech(solo.world, draft.selected) : draft.text.trim();
       if (line && !speech) throw new Error('친구에게 전할 말을 적어 주세요.');
       return act(draft.selected, speech || undefined, undefined, undefined, ask && draft.lens ? { lens: draft.lens } : {});
+    }); },
+    reflectOnChoice() { return run(() => {
+      const v = view();
+      if (!v || v.node !== 'end' || v.reflection) return;
+      const choice = lastReflectionChoice(v.episode, v.edition, v.events, v.seat);
+      if (!choice || !draft.text.trim()) throw new Error('내가 고른 행동에 대한 생각을 적어 주세요.');
+      return act('reflect-choice', draft.text.trim(), choice.scene);
     }); },
     reflect() { return run(() => {
       const v = view(), form = v?.form === 'evidence-v1', lensEvent = v ? endingLensEvent(v, parse.learning(ensembleLearning(v))) : null;

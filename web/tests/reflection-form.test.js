@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {RoomStore} from '../server/room-store.js';
 import {createClassroom,joinClassroom,classroomCommand} from '../server/classroom-store.js';
 import {ensembleWorks,ensembleVersion,ensembleWritingVersion,ensembleReflectionForm} from '../dist/ensemble-content.js';
-import {validEnsembleWorld,validReflectionParts,lensScene,createEnsembleWorld,ensembleStep,ensembleChoices,ensembleNode} from '../dist/ensemble-engine.js';
+import {validEnsembleWorld,validReflectionParts,lensScene,createEnsembleWorld,ensembleStep,ensembleChoices,ensembleNode,lastReflectionChoice} from '../dist/ensemble-engine.js';
 import {getTeacherWriting,teacherWritingText} from '../server/class-writing-store.js';
 import {ensembleSourcePages} from '../dist/ensemble-learning.js';
 import {ensembleAuthorQuestions} from '../dist/ensemble-literary-data.js';
@@ -13,7 +13,7 @@ const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince
 const clean=o=>JSON.parse(JSON.stringify(o));
 
 // Play both pairs to the end and let everyone read, so reflections are accepted.
-function finished(episode,form,lens,edition=ensembleVersion){
+function finished(episode,form,lens,edition=ensembleVersion,read=true){
  const store=new RoomStore(), t=createClassroom(store,{episode,role:roles[episode],groups:1,activityVersion:edition,writingVersion:ensembleWritingVersion,...(form?{reflectionForm:form}:{}),requestId:randomUUID()});
  const students=Array.from({length:4},(_,i)=>joinClassroom(store,t.snapshot.code,{group:1,nickname:`학생${i+1}`,protocol:9,requestId:randomUUID()}));
  const state=i=>store.get(students[i].snapshot.code,students[i].token,9);
@@ -22,12 +22,29 @@ function finished(episode,form,lens,edition=ensembleVersion){
  students.forEach((_,i)=>cmd(i,clean({...body(i,{type:'ready',ready:true}),ensembleRevision:undefined})));
  classroomCommand(store,t.snapshot.code,t.token,{type:'start',requestId:randomUUID()});
  for(let pair=0;pair<2;pair++)for(let n=0;state(pair*2).current.node!=='end';n++){assert(n<60);const i=pair*2+state(pair*2).current.actor,c=state(i).current;const ask=lens&&lensScene(episode,c.scene)&&!c.events.some(e=>e.actor===c.seat&&e.scene===c.scene&&e.lens);cmd(i,body(i,{action:c.choices[0].id,speech:c.choices[0].label,...(ask?{lens}:{})}));}
- for(let i=0;i<4;i++)cmd(i,body(i,{action:'read-original'}));
+ if(read)for(let i=0;i<4;i++)cmd(i,body(i,{action:'read-original'}));
  const page=ensembleSourcePages(episode,edition,0)[0], block=page.blocks.findIndex(b=>b!=='……'&&!b.startsWith('‘……’은'));
  return {store,t,state,body,cmd,mark:{page:page.index,block}};
 }
 
 for(const episode of Object.keys(ensembleWorks)){
+ test(`${episode}: optional reading keeps a choice-based reflection separate from a marked passage`,()=>{
+  const f=finished(episode,ensembleReflectionForm,null,ensembleVersion,false);
+  const current=f.state(0).current;
+  const choice=lastReflectionChoice(episode,ensembleVersion,current.events,current.seat);
+  const response={action:'reflect-choice',speech:'그때의 내 마음을 떠올렸다.',sourceScene:choice.scene};
+  assert.throws(()=>f.cmd(0,f.body(0,{...response,sourceMark:f.mark})));
+  f.cmd(0,f.body(0,response));
+  assert.equal(f.state(0).current.read,false);
+  assert.equal(f.state(0).current.reflection.kind,'choice');
+  const record=getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.find(r=>r.nickname==='학생1').reflections[0];
+  assert.equal(record.text,response.speech);
+  assert.equal(record.source,undefined);
+  assert.match(teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text,/내 선택을 돌아본 감상/);
+  for(let i=1;i<4;i++)f.cmd(i,f.body(i,{action:'read-original'}));
+  assert.equal(f.state(0).current.comparisons.length,2);
+  for(const room of Object.values(f.store.rooms))for(const world of room.worlds||[])assert(validEnsembleWorld(world));
+ });
  test(`${episode}: evidence-v1 class requires a marked line and its meaning`,()=>{
   const f=finished(episode,ensembleReflectionForm);
   assert.equal(f.state(0).current.form,'evidence-v1');

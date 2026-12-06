@@ -1,6 +1,7 @@
 import { Fragment, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { fullStories, fullStoryEdition } from '../../dist/full-story.js';
+import { OriginalPages } from './OriginalPages.js';
 import { fullStoryPages } from './full-story-pages.js';
 import type { WorkId } from '../contracts/common.js';
 
@@ -17,6 +18,7 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
   const key = `iyagi-${fullStoryEdition}:${work}`;
   const pages = useMemo(() => fullStoryPages(book.chapters), [book]);
   const [index, setIndex] = useState(0);
+  const [original, setOriginal] = useState(false);
   const [opened, setOpened] = useState(false);
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -33,9 +35,10 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
     reader.scrollTop = 0;
     if (storyContent.current) storyContent.current.scrollTop = 0;
     heading.current?.focus({ preventScroll: true });
-  }, [opened, index, work]);
+  }, [opened, index, work, original]);
 
   function open() {
+    setOriginal(false);
     setIndex(savedPage(key, pages.length));
     setOpened(true);
   }
@@ -49,14 +52,16 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
 
   return <>
     <button className="story-button quiet" type="button" data-full-story={work} ref={trigger}
-      aria-haspopup="dialog" aria-controls={id} onClick={open}>전체 이야기 읽기</button>
+      aria-haspopup="dialog" aria-controls={id} onClick={open}>원작 전체 읽기</button>
     {createPortal(<dialog className="full-story-reader" id={id} ref={dialog} aria-labelledby={`${id}-title`}
       onClose={() => { setOpened(false); trigger.current?.focus({ preventScroll: true }); }}>
       <header>
-        <h2 id={`${id}-title`}>{title} · 원작 이야기</h2>
+        <h2 id={`${id}-title`}>{title} · {original ? '판본 원문' : '현대어판'}</h2>
+        <button type="button" className="original-switch" onClick={() => setOriginal(!original)}>{original ? '현대어로 읽기' : '판본 원문 보기'}</button>
         <button type="button" onClick={() => dialog.current?.close()}>닫기</button>
       </header>
-      {opened && page && <>
+      {opened && original && <OriginalPages key={work} work={work} close={() => dialog.current?.close()} />}
+      {opened && !original && page && <>
         <div className="full-story-content" ref={storyContent} role="region" aria-label="이야기 본문과 목차" tabIndex={0}>
           <article key={index} aria-labelledby={`${id}-chapter`}>
             <h3 id={`${id}-chapter`} aria-label={`${page.title}, ${index + 1}쪽`} tabIndex={-1} ref={heading}>{page.title}</h3>

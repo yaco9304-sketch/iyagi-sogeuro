@@ -7,14 +7,14 @@ import { SceneImage } from './Elements.js';
 import { useFittedPassages } from './useFittedPassages.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 
-type Props = Pick<ScreenProps<ExtractScreen<'ending'>>, 'screen' | 'store'> & { onRead(): void };
+type Props = Pick<ScreenProps<ExtractScreen<'ending'>>, 'screen' | 'store'> & { onRead(): void; onWrite?: (() => void) | undefined };
 type Page = { kind: 'ending' } | { kind: 'outcome' | 'source'; offset: number; text: string } | { kind: 'history'; start: number; end: number };
 
 function isReducedMotion() {
   return document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function EndingBook({ screen, store, onRead }: Props) {
+export function EndingBook({ screen, store, onRead, onWrite }: Props) {
   const { learning, scene } = screen;
   const { view, work, art } = scene;
   const { episode, edition, events, seat } = view;
@@ -173,6 +173,7 @@ export function EndingBook({ screen, store, onRead }: Props) {
         {reading ? <nav className="ending-book-nav" aria-label="결말 쪽 넘기기">
           <button type="button" disabled={index === 0} onClick={() => turn(pages[index - 1])}>앞쪽</button>
           <span aria-live="polite">{index + 1} / {pages.length}쪽</span>
+          {last && onWrite && <button type="button" onClick={onWrite}>감상 쓰기</button>}
           {last
             ? <button type="button" className="primary" key="open-reading" id="open-reading" onClick={onRead}>원작 더 읽기</button>
             : <button type="button" className="primary" key="next-page" onClick={() => turn(pages[index + 1])}>다음 쪽</button>}
@@ -183,7 +184,8 @@ export function EndingBook({ screen, store, onRead }: Props) {
             setPlaying(!playing);
           }}>{playing ? '일시 정지' : ended ? '다시 재생' : '이어서 재생'}</button>
           <button type="button" id="open-reading" className="ending-reading-shortcut" onClick={onRead}>원작 읽기</button>
-          <button type="button" className="primary" onClick={readOverview}>전체 기록 보기</button>
+          <button type="button" onClick={readOverview}>전체 기록 보기</button>
+          {onWrite && <button type="button" className="primary" id="write-from-play" onClick={onWrite}>감상 쓰기</button>}
         </div>}
       </section>
     </div>

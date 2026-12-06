@@ -23,6 +23,9 @@ for r in read('output/background-references/references.json'):
  key='output/background-references/'+r['image'];known.setdefault(key,{}).update({'category':'download','source_page':r['source']})
 for n in ['03','05']:known[f'output/development/phase-4/reference-minalima-{n}.jpg']={'category':'download','source_page':'https://minalima.com/product/book-snow-white-and-other-grimms-fairy-tales-uk-edition/','source_url':f'https://media.minalima.com/2024/04/book-gallery-{n}-b15-snow-white-1300x1300.jpg','credit':'MinaLima; 권리자 세부 표기 미확인'}
 known['output/development/phase-4/reference-bori-cover.jpg']={'category':'download','source_page':'https://www.boribook.com/books/57','source_url':'https://www.boribook.com/uploads/books/front_image/57_110084_large.jpg','credit':'서정오 글 / 박경진 그림 / 보리출판사; 이미지 권리 귀속 미확인'}
+tosaeng = read('evidence/literature/tokki-metadata.json')
+for leaf in (root/'web/dist/originals/tosaeng').glob('*.webp'):
+ known[str(leaf.relative_to(root))]={'category':'download','source_page':tosaeng['url'],'source_url':tosaeng['scanUrl'],'tool':'Poppler pdftoppm, cwebp','copyright':tosaeng['provider'],'license':tosaeng['license'],'evidence':['evidence/literature/original-editions.md'],'usage':'토끼전 선택 읽기 · 필사본 원문'}
 if (out/'overrides.json').exists():
  for key, value in read('evidence/media/overrides.json').items():known[key]={**known.get(key,{}),**value}
 items=[];byhash={}

@@ -988,8 +988,7 @@ function ReadingRoute() {
     <details className="work-reading-route">
       <summary>책으로 더 읽고 싶다면</summary>
       <p>
-        이 앱에서는 전체 줄거리와 고른 대목을 읽어요. 작품 전문을 모두 싣지는
-        않았어요.
+        책장에서 작품을 고르면 원작 전체도 읽을 수 있어요.
       </p>
       <p>{r.next}</p>
       <p>
