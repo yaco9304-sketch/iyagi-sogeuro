@@ -9237,7 +9237,7 @@ Error generating stack: ` + a2.message + `
   }
   function Qe() {
     let e = workReadingRoutes["happy-prince-v1"];
-    return (0, n2.jsxs)("details", { className: "work-reading-route", children: [(0, n2.jsx)("summary", { children: "\uCC45\uC73C\uB85C \uB354 \uC77D\uACE0 \uC2F6\uB2E4\uBA74" }), (0, n2.jsx)("p", { children: "\uC774 \uC571\uC5D0\uC11C\uB294 \uC804\uCCB4 \uC904\uAC70\uB9AC\uC640 \uACE0\uB978 \uB300\uBAA9\uC744 \uC77D\uC5B4\uC694. \uC791\uD488 \uC804\uBB38\uC744 \uBAA8\uB450 \uC2E3\uC9C0\uB294 \uC54A\uC558\uC5B4\uC694." }), (0, n2.jsx)("p", { children: e.next }), (0, n2.jsxs)("p", { children: ["\uD559\uAD50\uB098 \uB3C4\uC11C\uAD00\uC5D0\uC11C ", (0, n2.jsx)("strong", { children: e.book }), "\uC744 \uCC3E\uC544\uBCF4\uC138\uC694. ", e.bookNote] })] });
+    return (0, n2.jsxs)("details", { className: "work-reading-route", children: [(0, n2.jsx)("summary", { children: "\uCC45\uC73C\uB85C \uB354 \uC77D\uACE0 \uC2F6\uB2E4\uBA74" }), (0, n2.jsx)("p", { children: "\uCC45\uC7A5\uC5D0\uC11C \uC791\uD488\uC744 \uACE0\uB974\uBA74 \uC6D0\uC791 \uC804\uCCB4\uB3C4 \uC77D\uC744 \uC218 \uC788\uC5B4\uC694." }), (0, n2.jsx)("p", { children: e.next }), (0, n2.jsxs)("p", { children: ["\uD559\uAD50\uB098 \uB3C4\uC11C\uAD00\uC5D0\uC11C ", (0, n2.jsx)("strong", { children: e.book }), "\uC744 \uCC3E\uC544\uBCF4\uC138\uC694. ", e.bookNote] })] });
   }
   function Dt({ kind: e, ...t }) {
     let { store: i3, state: r2 } = t;
