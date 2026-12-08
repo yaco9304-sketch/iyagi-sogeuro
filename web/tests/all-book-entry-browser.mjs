@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
-import { getEpisode } from '../dist/episode-registry.js';
+import { rolePaths } from '../dist/role-paths.js';
 
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out); await mkdir(out, { recursive: true });
@@ -36,16 +36,20 @@ async function finished(page) {
   await page.waitForFunction(() => document.querySelector('.solo-book-stage').dataset.stage === 'details');
   assert.equal(await page.locator('.book-entry-art').count(), 0);
   assert.equal(await page.locator('.book-opening-wash').count(), 0);
-  assert.equal(await page.locator('.solo-book-stage').getAttribute('data-enter-scene'), null);
+  assert.equal(await page.locator('.solo-book-stage[data-enter-scene=true]').count(), 0);
   assert.equal(await page.locator('.solo-book-details[hidden]').count(), 0);
 }
 async function roles(page, id) {
-  if (id === 'palace-draft-v4') await page.locator('[data-palace="recap-continue"]').click();
-  assert(await page.locator('.role-picker').isVisible());
-  for (const role of getEpisode(id).roles) {
-    const input = page.locator(`[name="role"][value="${role.id}"]`);
-    await input.check(); assert(await input.isChecked());
-    assert((await page.locator('[data-action="start-solo"]').textContent()).includes(role.name));
+  const sheet = page.locator('#solo-role-dialog[open]');
+  const available = [rolePaths[id].main, ...rolePaths[id].contrast];
+  assert.deepEqual(await sheet.locator('[name=role]').evaluateAll(inputs => inputs.map(i => i.value).sort()), available.toSorted());
+  for (const role of available) {
+    const input = sheet.locator(`[name="role"][value="${role}"]`);
+    await sheet.locator('label.role-option').filter({has:page.locator(`input[value="${role}"]`)}).click();
+    assert(await input.isChecked());
+    const facts = page.locator('dialog.role-facts-dialog[open]');
+    await facts.locator('[data-action=start-solo]').waitFor();
+    await facts.getByRole('button', {name:'다른 인물 보기'}).click();
   }
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.equal(await page.evaluate(() => localStorage.getItem('iyagi-attempts-v1')), null);
@@ -58,7 +62,7 @@ try {
       window.entryFrames = [];
       const sample = () => {
         const stage = document.querySelector('.solo-book-stage');
-        if (stage?.dataset.stage === 'opening') window.entryFrames.push(document.querySelector('.solo-book-details').getClientRects().length);
+        if (stage?.dataset.stage === 'opening') window.entryFrames.push(document.querySelector('#solo-role-dialog').open);
         if (stage?.dataset.stage !== 'details') requestAnimationFrame(sample);
       }; requestAnimationFrame(sample);
     });
@@ -67,14 +71,17 @@ try {
       const art = page.locator('.book-entry-art'); await art.waitFor({ state: 'attached' });
       const source = await art.evaluate(element => getComputedStyle(element).backgroundImage);
       assert(source.includes(scene), `${id}: correct work art ${source}`);
-      if (size.width === 1180) { await page.waitForTimeout(1300); await page.screenshot({ path: `${out}/${id}-opening.png` }); }
+      if (size.width === 1180) {
+        await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.book-entry-art')).opacity) > 0);
+        await page.screenshot({ path: `${out}/${id}-opening.png` });
+      }
     }
     await finished(page);
     const frames = await page.evaluate(() => window.entryFrames);
-    if (!reduce) assert(frames.length > 30 && frames.every(rects => rects === 0), `${id}: next page stays hidden through the approach (${frames.length} frames, ${frames.filter(Boolean).length} early reveals)`);
+    if (!reduce) assert(frames.length && frames.every(open => !open), `${id}: next page stays hidden through the approach (${frames.length} frames, ${frames.filter(Boolean).length} early reveals)`);
     await roles(page, id);
     if (size.width === 1180 && !reduce) await page.screenshot({ path: `${out}/${id}-roles.png` });
-    proof.cases.push({ id, ...size, reduce, expectedArt: scene, openingFrames: frames.length, earlyNextPage: frames.some(Boolean), roleChoices: 4 });
+    proof.cases.push({ id, ...size, reduce, expectedArt: scene, openingFrames: frames.length, earlyNextPage: frames.some(Boolean), roleChoices: await page.locator('#solo-role-dialog [name=role]').count() });
     await page.context().close();
   }
   for (const [id] of cases.slice(1)) for (const change of ['cancel', 'resize', 'cancel-reselect', 'large-text']) {

@@ -1,32 +1,34 @@
 import { build } from "esbuild";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { relative, resolve } from "node:path";
+import { basename, resolve } from "node:path";
 
 const web = fileURLToPath(new URL("..", import.meta.url));
 const output = resolve(web, "dist/react");
 const development = process.env.IYAGI_UI_DEV === "1";
+const entries = {
+  "perspective-panel": "src/overlays/perspective.tsx",
+  "teacher-panel": "src/overlays/TeacherPanel.tsx",
+  "credits-panel": "src/overlays/credits.tsx",
+  "archive-story": "src/archive/mount.tsx",
+  "prince-workspace": "src/prince/mount.tsx",
+  "class-teacher": "src/teacher/class-mount.tsx",
+  "teacher-workspace": "src/teacher/mount.tsx",
+  "ensemble-workspace": "src/experience/mount.tsx",
+  "reading-settings": "src/settings/mount.tsx",
+  "book-workspace": "src/books/mount.tsx",
+  "legacy-scene": "src/legacy/mount.tsx",
+  "record-workspace": "src/records/mount.tsx",
+  "entry-workspace": "src/entry/mount.tsx",
+  "room-workspace": "src/room/mount.tsx",
+  "deep-reading": "src/deep-reading/mount.tsx",
+  "class-dialogue": "src/classroom/mount.tsx",
+  "story-runtime": "dist/story-app.js",
+};
 await mkdir(output, { recursive: true });
 const result = await build({
   absWorkingDir: web,
-  entryPoints: {
-    "perspective-panel": "src/overlays/perspective.tsx",
-    "teacher-panel": "src/overlays/TeacherPanel.tsx",
-    "credits-panel": "src/overlays/credits.tsx",
-    "archive-story": "src/archive/mount.tsx",
-    "prince-workspace": "src/prince/mount.tsx",
-    "class-teacher": "src/teacher/class-mount.tsx",
-    "teacher-workspace": "src/teacher/mount.tsx",
-    "ensemble-workspace": "src/experience/mount.tsx",
-    "reading-settings": "src/settings/mount.tsx",
-    "book-workspace": "src/books/mount.tsx",
-    "legacy-scene": "src/legacy/mount.tsx",
-    "record-workspace": "src/records/mount.tsx",
-    "entry-workspace": "src/entry/mount.tsx",
-    "room-workspace": "src/room/mount.tsx",
-    "deep-reading": "src/deep-reading/mount.tsx",
-    "class-dialogue": "src/classroom/mount.tsx",
-  },
+  entryPoints: entries,
   loader: { ".vtt": "text" },
   splitting: true,
   chunkNames: "shared-[hash]",
@@ -61,16 +63,15 @@ const result = await build({
       },
     },
     {
-      name: "preserve-legacy-modules",
+      name: "shared-browser-modules",
       setup(builder) {
-        builder.onResolve({ filter: /dist\/.*\.js$/ }, (args) => ({
-          path:
-            "../" +
-            relative(
-              resolve(web, "dist"),
-              resolve(args.resolveDir, args.path),
-            ).replaceAll("\\", "/"),
-          external: true,
+        builder.onResolve({ filter: /^\.\/react\/.+\.js$/ }, ({ path }) => ({
+          path: resolve(web, entries[basename(path, ".js")]),
+        }));
+        // These readers resolve assets beside their own module. The landing also
+        // subscribes to the same turn-notice instance before the story starts.
+        builder.onResolve({ filter: /\/(book-selection|literary-reader|turn-notice)\.js$/ }, ({ path }) => ({
+          path: "../" + basename(path), external: true,
         }));
       },
     },

@@ -4,35 +4,21 @@ mountReadingSettings({ autoplay: true, turnNotice: { getSnapshot: currentTurnNot
 const root = document.documentElement;
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const bgVideo = document.querySelector('.story-video');
-const backgroundToggle = document.querySelector('#landing-background-toggle');
 const portraitQuery = window.matchMedia('(max-aspect-ratio: 3/4)');
 const prefersStill = () => motionQuery.matches || navigator.connection?.saveData;
-let playbackChoice = 'auto';
 let needsGesture = false;
 let videoPlayAttempt = 0;
 
-function wantsPlayback() {
-  return playbackChoice === 'play' || (playbackChoice === 'auto' && !prefersStill());
-}
-
-function updateBackgroundControl() {
-  const paused = !wantsPlayback() || needsGesture;
-  root.toggleAttribute('data-landing-background-paused', paused);
-  if (backgroundToggle) {
-    backgroundToggle.hidden = !bgVideo;
-    backgroundToggle.textContent = paused ? '배경 재생' : '배경 멈추기';
-  }
-}
-
 function syncBackgroundVideo() {
   if (!bgVideo) return;
-  updateBackgroundControl();
+  const still = prefersStill();
+  root.toggleAttribute('data-landing-background-paused', still || needsGesture);
   const attempt = ++videoPlayAttempt;
   const src = portraitQuery.matches ? bgVideo.dataset.portraitSrc :
     (bgVideo.canPlayType('video/mp4') ? bgVideo.dataset.landscapeSrc : bgVideo.dataset.webmSrc);
   const sourceChanged = bgVideo.getAttribute('src') !== src;
-  if (sourceChanged || !wantsPlayback()) delete root.dataset.bgVideo;
-  if (!wantsPlayback() || needsGesture || document.hidden || document.body.classList.contains('in-story') || document.querySelector('dialog[open]')) {
+  if (sourceChanged || still) delete root.dataset.bgVideo;
+  if (still || needsGesture || document.hidden || (location.hash && location.hash !== '#play-modes') || document.querySelector('dialog[open]')) {
     bgVideo.pause();
     return;
   }
@@ -43,40 +29,33 @@ function syncBackgroundVideo() {
     delete root.dataset.bgVideo;
     if (error.name === 'NotAllowedError') {
       needsGesture = true;
-      updateBackgroundControl();
+      root.setAttribute('data-landing-background-paused', '');
     }
   });
 }
 
-backgroundToggle?.addEventListener('click', () => {
-  playbackChoice = !wantsPlayback() || needsGesture ? 'play' : 'pause';
-  needsGesture = false;
-  syncBackgroundVideo();
-});
 function retryBlockedVideo(event) {
-  if (!needsGesture || !event.isTrusted || (event.target instanceof Element && event.target.closest('#landing-background-toggle'))) return;
+  if (!needsGesture || !event.isTrusted) return;
   needsGesture = false;
   syncBackgroundVideo();
 }
 document.addEventListener('click', retryBlockedVideo);
 document.addEventListener('keydown', retryBlockedVideo);
-motionQuery.addEventListener('change', () => {
-  if (playbackChoice !== 'pause') playbackChoice = 'auto';
-  syncBackgroundVideo();
-});
 if (bgVideo) {
+  motionQuery.addEventListener('change', syncBackgroundVideo);
+  navigator.connection?.addEventListener?.('change', syncBackgroundVideo);
   bgVideo.addEventListener('playing', () => {
-    if (!bgVideo.paused && wantsPlayback()) {
+    if (!bgVideo.paused && !prefersStill()) {
       root.dataset.bgVideo = 'playing';
       needsGesture = false;
-      updateBackgroundControl();
+      root.removeAttribute('data-landing-background-paused');
     }
   });
   bgVideo.addEventListener('error', () => delete root.dataset.bgVideo);
   portraitQuery.addEventListener('change', syncBackgroundVideo);
+  window.addEventListener('hashchange', syncBackgroundVideo);
   document.addEventListener('visibilitychange', syncBackgroundVideo);
-  new MutationObserver(syncBackgroundVideo).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  document.querySelectorAll('dialog').forEach(dialog => new MutationObserver(syncBackgroundVideo).observe(dialog, { attributes: true, attributeFilter: ['open'] }));
+  new MutationObserver(syncBackgroundVideo).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 }
 syncBackgroundVideo();
 document.querySelectorAll('[data-dialog]:not([data-dialog="settings-dialog"])').forEach((button) => {

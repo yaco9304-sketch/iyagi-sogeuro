@@ -81,7 +81,14 @@ try {
  await unlocked(p); assert.equal(await p.evaluate(()=>window.qaHeadingFocus),1);
  assert.equal(await p.locator('[name="role"]:checked').inputValue(),'rabbit');
  assert.deepEqual(await p.evaluate(()=>window.qaWrites),[]);
- for(const [name,delay]of[['cover',850],['leaves',1040],['expansion',1240]]){await action(p,'pick-book');await p.locator('[data-book="palace-draft-v4"]').click();await p.waitForTimeout(delay);assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'opening');await shot(p,'transition-'+name);await unlocked(p);}
+ for (const [name, part] of [['cover','.book-cover'], ['leaves','.p2'], ['expansion','.book-entry-art']]) {
+  await action(p,'pick-book'); await p.locator('[data-book="palace-draft-v4"]').click();
+  await p.waitForFunction(part => document.querySelector('.pile-book[data-work="palace-draft-v4"] '+part)?.getAnimations().some(animation => {
+   const progress = animation.effect.getComputedTiming().progress;
+   return progress > 0 && progress < 1;
+  }), part);
+  await shot(p,'transition-'+name); await unlocked(p);
+ }
  // Space/Enter are the native button actions; Tab alone stays on pick.
  await action(p,'pick-book'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'pick'); await p.keyboard.press('Space'); await unlocked(p); assert.equal(await p.locator('[name="role"]:checked').inputValue(),'prince-statue');
  proof.checks.push('Both books, native Enter/Space, Tab does not activate, hidden/inert body, default role, one heading focus, motion storage writes zero');

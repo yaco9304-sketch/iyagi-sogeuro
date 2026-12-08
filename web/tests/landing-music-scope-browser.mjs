@@ -17,7 +17,7 @@ async function open(viewport, storyApp) {
   const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
   await context.addInitScript(() => { HTMLMediaElement.prototype.play = function () { window.__played = this.getAttribute('src'); return Promise.resolve(); }; });
   const page = await context.newPage(); page.setDefaultTimeout(12000); page.on('pageerror', e => errors.push(e.message));
-  if (storyApp) await page.route('**/story-app.js', storyApp);
+  if (storyApp) await page.route('**/react/story-runtime.js', storyApp);
   return page;
 }
 const ready = page => page.waitForFunction(() => { const t = document.querySelector('#music-toggle'); return t && !t.disabled; });

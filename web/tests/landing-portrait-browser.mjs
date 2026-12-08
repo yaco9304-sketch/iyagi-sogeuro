@@ -46,9 +46,8 @@ async function startIfAutoplayBlocked(page) {
     const root = document.documentElement;
     return root.dataset.bgVideo === 'playing' || root.hasAttribute('data-landing-background-paused');
   });
-  const play = page.getByRole('button', { name: '배경 재생', exact: true });
-  if (!await play.isVisible()) return false;
-  await play.click();
+  if (!await page.locator('html[data-landing-background-paused]').count()) return false;
+  await page.locator('.landing').click({ position: { x: 12, y: 60 } });
   return true;
 }
 
@@ -91,6 +90,7 @@ try {
         });
 
         await page.goto(origin);
+        assert.equal(await page.getByRole('button', { name: /^배경 (재생|멈추기)$/ }).count(), 0);
         const image = await renderedStill(page, path);
         assert.equal(await page.locator('.art-breathe').evaluate(layer => getComputedStyle(layer).animationName), 'none',
           'the poster and video share a fixed camera, including while waiting for playback');
@@ -145,15 +145,9 @@ try {
           });
           assert(firstFrameDifference < 10, `portrait poster must match the first frame, RGB difference ${firstFrameDifference}`);
           reports.at(-1).firstFrameDifference = firstFrameDifference;
-          const toggle = page.getByRole('button', { name: '배경 멈추기', exact: true });
-          await toggle.focus();
-          await page.keyboard.press('Space');
-          await page.waitForFunction(() => document.querySelector('.story-video').paused &&
-            getComputedStyle(document.querySelector('.art-breathe')).animationPlayState === 'paused');
           await page.setViewportSize({ width: 844, height: 390 });
           await renderedStill(page, landscape);
-          assert(await page.locator('.story-video').evaluate(video => video.paused));
-          await page.getByRole('button', { name: '배경 재생', exact: true }).click();
+          await startIfAutoplayBlocked(page);
           await playing(page, false);
           await page.setViewportSize({ width: 390, height: 844 });
           await renderedStill(page, portrait);
@@ -161,9 +155,12 @@ try {
           await playing(page, true);
           await page.emulateMedia({ reducedMotion: 'reduce' });
           await page.waitForFunction(() => document.querySelector('.story-video').paused && !document.documentElement.dataset.bgVideo);
-          await page.getByRole('button', { name: '배경 재생' }).click();
+          await page.locator('.landing').click({ position: { x: 12, y: 60 } });
+          assert(await page.locator('.story-video').evaluate(video => video.paused));
+          await page.emulateMedia({ reducedMotion: 'no-preference' });
+          await startIfAutoplayBlocked(page);
           await playing(page, true);
-          reports.push({ engine, label: 'phone-rotation', requests: [...requests], pausedWithKeyboard: true, landscapeVideoPlayed: true, portraitVideoPlayed: true, followsSystemMotion: true });
+          reports.push({ engine, label: 'phone-rotation', requests: [...requests], landscapeVideoPlayed: true, portraitVideoPlayed: true, followsSystemMotion: true });
         }
         await context.close();
       }
@@ -184,21 +181,27 @@ try {
         const page = await context.newPage();
         await page.goto(origin);
         await renderedStill(page, still);
-        const resume = page.getByRole('button', { name: '배경 재생', exact: true });
-        await resume.waitFor();
+        await page.locator('html[data-landing-background-paused]').waitFor({ state: 'attached' });
         assert.equal(await page.locator('.art-breathe').evaluate(layer => getComputedStyle(layer).transform), 'none',
           'a blocked first play keeps the same framing as the video');
         assert.equal(await page.locator('.story-illustration').evaluate(image => getComputedStyle(image).opacity), '1');
         assert.equal(await page.locator('.scene-picture').evaluate(picture => getComputedStyle(picture).opacity), '1');
-        if (still === portrait) await resume.click();
-        else await page.locator('.landing').click({ position: { x: 12, y: 60 } });
+        await page.locator('.landing').click({ position: { x: 12, y: 60 } });
 
         await playing(page, still === portrait);
         await page.waitForFunction(() => getComputedStyle(document.querySelector('.scene-picture')).opacity === '0');
-        await page.getByRole('button', { name: '배경 멈추기' }).click();
-        await page.locator('.landing').click({ position: { x: 12, y: 60 } });
+        await page.getByRole('button', {name:'개인정보처리방침', exact:true}).click();
+        await page.waitForFunction(() => document.querySelector('.story-video').paused);
+        await page.keyboard.press('Escape');
+        await startIfAutoplayBlocked(page);
+        await playing(page, still === portrait);
+        await page.locator('[data-mode=solo]').click();
+        await page.locator('.solo-book-stage').waitFor();
         assert(await page.locator('.story-video').evaluate(video => video.paused));
-        reports.push({ engine, label, opaquePoster: true, playbackGesture: still === portrait ? 'play button' : 'landing click', respectedPause: true });
+        await page.goBack();
+        await startIfAutoplayBlocked(page);
+        await playing(page, still === portrait);
+        reports.push({ engine, label, opaquePoster: true, playbackGesture: 'landing click', pausedInDialogAndOnShelf: true });
         await context.close();
       }
       for (const [label, width, height, still, clip] of [
@@ -212,8 +215,7 @@ try {
         await renderedStill(page, still);
         await page.waitForFunction(() => document.querySelector('.story-video').networkState === HTMLMediaElement.NETWORK_NO_SOURCE
           || document.documentElement.hasAttribute('data-landing-background-paused'));
-        const play = page.getByRole('button', { name: '배경 재생', exact: true });
-        if (await play.isVisible()) await play.click();
+        await page.locator('.landing').click({ position: { x: 12, y: 60 } });
         await page.waitForFunction(() => {
           const video = document.querySelector('.story-video');
           return video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE && !document.documentElement.dataset.bgVideo;

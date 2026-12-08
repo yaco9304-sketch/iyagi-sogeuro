@@ -25,13 +25,13 @@ try {
   await page.getByRole('button', { name: '설정', exact: true }).click();
   await page.locator('#settings-dialog[open]').waitFor();
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: '저작권 및 출처', exact: true }).click();
-  await page.locator('#all-sources details').first().waitFor();
+  await page.getByRole('button', { name: '개인정보처리방침', exact: true }).click();
+  await page.locator('#privacy-dialog[open]').waitFor();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: '메뉴 모음', exact: true }).click();
   await page.locator('#teacher-dialog[open]').waitFor();
   await page.keyboard.press('Escape');
-  assert(!paths.includes('/story-app.js'), 'The landing tools do not load the activity runtime');
+  assert(!paths.includes('/react/story-runtime.js'), 'The landing tools do not load the activity runtime');
   assert(!paths.includes('/room-client.js'), 'Fresh landing does not start the room client');
   assert(!paths.some(path => /\/(binding-.*|study-room-empty-v2)\.webp$/.test(path)), 'Shelf artwork waits for shelf entry');
 
@@ -40,13 +40,14 @@ try {
   await page.locator('[data-action="open-book"]').first().waitFor();
   await page.locator('.solo-book-stage[data-shelf-art="true"]').waitFor();
   assert.equal(new URL(page.url()).hash, '#solo');
-  assert(paths.includes('/story-app.js'));
+  assert(paths.includes('/react/story-runtime.js'));
+  assert(!paths.some(path => /^\/ensemble-content-v\d+\.js$/.test(path)), 'The shelf loads bundled story editions');
   assert(paths.includes('/assets/shelf/binding-tokki-v1.webp'));
   await page.goBack();
   await page.waitForFunction(() => document.activeElement === document.querySelector('[data-mode="solo"]'));
   await page.locator('[data-class-entry]').press('Enter');
   await page.locator('#class-code-input').waitFor();
-  assert.equal(paths.filter(path => path === '/story-app.js').length, 1);
+  assert.equal(paths.filter(path => path === '/react/story-runtime.js').length, 1);
   await page.context().close();
 
   const saved = await freshPage();
@@ -66,7 +67,7 @@ try {
       kind: 'entry', entry: 'join', code: '123456', body: { nickname: '친구', requestId: crypto.randomUUID() },
     }));
   });
-  const startup = pending.waitForResponse(response => new URL(response.url()).pathname === '/story-app.js');
+  const startup = pending.waitForResponse(response => new URL(response.url()).pathname === '/react/story-runtime.js');
   await pending.goto(origin);
   await startup;
   await pending.goto(`${origin}/#group`);
@@ -77,20 +78,22 @@ try {
   let releaseImport;
   const delayedImport = new Promise(resolve => { releaseImport = resolve; });
   let importRequests = 0;
-  await slow.route('**/story-app.js', async route => {
+  await slow.route('**/react/story-runtime.js', async route => {
     importRequests++;
     await delayedImport;
     await route.continue();
   });
   await slow.goto(origin);
-  const loading = slow.getByText('이야기 화면을 열고 있어요.', { exact: true });
+  const loading = slow.locator('[aria-busy=true] .mode-loading');
   await slow.locator('[data-mode="solo"]').press('Enter');
   await slow.locator('[data-mode="solo"]').press('Enter');
   await loading.waitFor();
+  assert.equal(await loading.innerText(), '책장을 열고 있어요.');
   await slow.goBack();
   await loading.waitFor({ state: 'hidden' });
   await slow.goto(`${origin}/#class:123456`);
   await loading.waitFor();
+  assert.equal(await loading.innerText(), '수업 입구를 열고 있어요.');
   releaseImport();
   await slow.locator('#class-code-input').waitFor();
   assert.equal(await slow.locator('#class-code-input').inputValue(), '123456');
@@ -98,8 +101,19 @@ try {
   assert.equal(importRequests, 1);
   await slow.context().close();
 
+  const early = await freshPage();
+  let releaseStartup;
+  const delayedStartup = new Promise(resolve => { releaseStartup = resolve; });
+  await early.route('**/story-startup.js', async route => { await delayedStartup; await route.continue(); });
+  await early.goto(origin, {waitUntil:'commit'});
+  await early.locator('[data-mode=solo]').click();
+  assert.equal(new URL(early.url()).hash, '#solo', 'First tap navigates even before startup is downloaded');
+  releaseStartup();
+  await early.locator('[data-action=open-book]').first().waitFor();
+  await early.context().close();
+
   const retry = await freshPage();
-  await retry.route('**/story-app.js', route => route.abort(), { times: 1 });
+  await retry.route('**/react/story-runtime.js', route => route.abort(), { times: 1 });
   await retry.goto(`${origin}/#class`);
   await retry.getByText('이야기 화면을 열지 못했어요.', { exact: false }).waitFor();
   await retry.getByRole('button', { name: '새로고침' }).click();

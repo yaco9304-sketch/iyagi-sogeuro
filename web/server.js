@@ -71,7 +71,8 @@ export function requestHandler(store) {
       if (!file.startsWith(root.endsWith(sep) ? root : root + sep)) throw new RoomError(404, '파일을 찾을 수 없어요.');
       const content = await readFile(file);
       const etag = '"' + createHash('sha256').update(content).digest('base64url') + '"';
-      const headers = { ETag: etag, 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' };
+      const cacheControl = /^\/react\/shared-[A-Z0-9]+\.js$/.test(url.pathname) ? 'public, max-age=31536000, immutable' : 'no-cache';
+      const headers = { ETag: etag, 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': cacheControl, 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' };
       const matches = request.headers['if-none-match']?.split(',').some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === etag);
       if (matches) { response.writeHead(304, headers); return response.end(); }
       // A stale or weak If-Range validator must return the complete representation.

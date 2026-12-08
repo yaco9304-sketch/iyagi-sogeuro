@@ -69,7 +69,8 @@ html[data-bg-video="playing"] :is(.story-mist, .falling-leaf) { display: none; }
   .mode-entry:hover .mode-title::after { transform: scaleX(1); height: 7px; }
   .utility-button:hover { color: #f6d393; }
 }
-.mode-entry:active .mode-title::after { transform: scaleX(1); background: linear-gradient(#fff9eb 0 65%, #24352f 65%); height: 8px; }
+.mode-entry:active .mode-title::after, .mode-entry[aria-busy="true"] .mode-title::after { transform: scaleX(1); background: linear-gradient(#fff9eb 0 65%, #24352f 65%); height: 8px; }
+.mode-entry[aria-busy="true"] .mode-description:not(.mode-loading) { display: none; }
 dialog { width: min(540px, calc(100% - 32px)); max-height: calc(100svh - 40px); padding: 0; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--surface); color: var(--ink); box-shadow: 0 32px 100px #282b2340; overflow-y: auto; }
 dialog[open] { animation: dialog-in .25s both; }
 dialog::backdrop { background: rgb(31 38 32 / 35%); backdrop-filter: blur(5px); }

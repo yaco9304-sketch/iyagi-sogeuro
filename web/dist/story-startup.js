@@ -3,6 +3,16 @@ import { attemptStorageKey, roomSessionKey, roomPendingKey } from './story-stora
 const onLanding = () => !location.hash || location.hash === '#play-modes';
 const notice = document.querySelector('#story-save-status');
 const feedback = document.createElement('span');
+const solo = document.querySelector('[data-mode="solo"]');
+const together = document.querySelector('[data-class-entry]');
+
+function prepareModule(file) {
+  if (navigator.connection?.saveData || document.querySelector('link[rel="modulepreload"][href="' + file + '"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'modulepreload';
+  link.href = file;
+  document.head.append(link);
+}
 
 function hasSavedState() {
   try {
@@ -19,11 +29,10 @@ function hasSavedState() {
 }
 
 let status = 'idle';
-let loadingTimer;
 function loadStory() {
   if (status !== 'idle') return;
   status = 'loading';
-  import('./story-app.js').then(() => {
+  import('./react/story-runtime.js').then(() => {
     status = 'ready';
     clearFeedback();
   }, error => {
@@ -34,8 +43,9 @@ function loadStory() {
 }
 
 function clearFeedback() {
-  clearTimeout(loadingTimer);
+  if (feedback.parentElement?.matches('.mode-entry')) feedback.parentElement.removeAttribute('aria-busy');
   feedback.remove();
+  feedback.className = '';
 }
 
 function syncStartup() {
@@ -51,13 +61,25 @@ function syncStartup() {
     return;
   }
   loadStory();
-  loadingTimer = setTimeout(() => {
+  const mode = location.hash === '#solo' ? solo : location.hash.startsWith('#class') ? together : null;
+  if (mode) {
+    mode.setAttribute('aria-busy', 'true');
+    feedback.className = 'mode-description mode-loading';
+    feedback.textContent = mode === solo ? '책장을 열고 있어요.' : '수업 입구를 열고 있어요.';
+    mode.append(feedback);
+  } else {
     feedback.textContent = '이야기 화면을 열고 있어요.';
     notice.append(feedback);
-  }, 250);
+  }
 }
 
-document.querySelector('[data-mode="solo"]').addEventListener('click', () => { location.hash = '#solo'; });
+const modes = document.querySelector('.play-modes');
+for (const type of ['pointerover', 'focusin']) modes.addEventListener(type, event => {
+  if (status === 'idle' && event.target.closest('.mode-entry')) prepareModule('./react/story-runtime.js');
+});
+document.querySelector('#experience').addEventListener('click', event => {
+  if (event.target.closest('[data-action="open-book"]')) prepareModule('./react/ensemble-workspace.js');
+});
 window.addEventListener('hashchange', syncStartup);
 if (!onLanding()) syncStartup();
 else if (hasSavedState()) loadStory();
