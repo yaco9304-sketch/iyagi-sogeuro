@@ -53,7 +53,8 @@ export function parseSnapshot(value: unknown) {
               waitingFor: p.waitingFor == null ? null : text(p.waitingFor),
               members: p.members == null ? [] : list(p.members, item => {
                 const member = object(item);
-                return { id: text(member.id), read: boolean(member.read), submitted: boolean(member.submitted) };
+                const basis = member.basis === 'source' || member.basis === 'choice' ? member.basis : null;
+                return { id: text(member.id), read: boolean(member.read), submitted: boolean(member.submitted), basis };
               }),
             };
           }),

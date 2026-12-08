@@ -961,6 +961,17 @@ body:not(.teacher-dashboard) #ensemble .ending-art[data-image-fit="contain"] img
 .dialogue-editor textarea { min-height: 3.5em; width: 100%; }
 body:not(.teacher-dashboard) #ensemble .paper-spread[data-turn-phase="reading"]:has(.dialogue-receipt) .paper-copy { overflow-y: auto; }
 #ensemble [data-turn-phase="reading"]:has(.dialogue-receipt) .scene-passage { min-block-size: 7em; }
+#ensemble [data-turn-phase="reading"] .scene-passage:has(> .scene-first-reply) {
+  display: grid;
+  grid-template: auto minmax(7em, 1fr) / minmax(0, 1fr);
+  min-block-size: min-content;
+  gap: 0;
+}
+.scene-first-reply { display: flow-root; grid-area: 1 / 1; }
+.scene-first-reply + .scene-passage-leaf { grid-area: 2 / 1; }
+.scene-first-reply + .scene-passage-leaf > [data-scene-passage] { position: absolute; inset: 0 0 auto; }
+.scene-first-reply[inert] { visibility: hidden; }
+.scene-first-reply[inert] + .scene-passage-leaf { grid-row: 1 / -1; }
 @media (max-width: 47.99rem) and (orientation: portrait) {
   #ensemble .paper-book--scene .paper-spread[data-turn-phase="reading"]:has(.dialogue-receipt) { grid-template-rows: max(6rem, 5.75em, 12svh) minmax(0, 1fr); }
 }

@@ -67,6 +67,10 @@ export function ensembleObservedEvent(work, event) {
  const label=work.nodes[event.node]?.choices.find(choice=>choice.id===event.action)?.observedLabel;
  return label ? {...event,label} : event;
 }
+export function hasReadEndingExcerpt(world, participant) {
+ const reflection = world.reflections[participant];
+ return world.readers.includes(participant) || (reflection?.kind === 'choice' && Boolean(reflection.addition));
+}
 export function ensembleWorldView(world, participant) {
  const work=ensembleWork(world.episode, world.edition), seat=world.members.indexOf(participant), n=ensembleNode(world);
  if(seat<0) throw Error('이 사건의 인물이 아니에요.');
@@ -80,7 +84,7 @@ export function ensembleWorldView(world, participant) {
    const event=structuredClone(e.actor===seat?e:ensembleObservedEvent(work,e));
    return {...event,label:wording(event.label)};
   }),
-  read:world.readers.includes(participant), reflection:world.reflections[participant]||null,
+  read:hasReadEndingExcerpt(world,participant), reflection:world.reflections[participant]||null,
   ...(work.meters||work.keyFacts?{board:ensembleBoard(world)}:{}), ...(work.endings?{ending:ensembleEnding(world,seat)}:{})};
 }
 

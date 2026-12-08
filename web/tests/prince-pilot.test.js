@@ -43,6 +43,20 @@ test('a scene reflows across old page breaks without losing an old bookmark', ()
  }
 });
 
+test('the first spread fits the response above the text and later pages use the full height', () => {
+ const source = ['자라에게 물었다. '.repeat(10), '들은 대답을 떠올렸다. '.repeat(12)];
+ const fits = (text, index) => text.length <= (index === 0 ? 22 : 80);
+ const pages = fitPassages(source, fits, true);
+ assert(pages.every((p, i) => fits(p.text, i)));
+ assert(pages.some((p, i) => i > 0 && !fits(p.text, 0)));
+ assert.equal(pages.map(p => p.text).join(''), source.join(''));
+ let offset = 0;
+ for (const page of pages) {
+   assert.equal(source.slice(0, page.page).join('').length + page.offset, offset);
+   offset += page.text.length;
+ }
+});
+
 test('a final short sentence shares a page with its preceding context in a wide spread', () => {
  const sentence = '길동은 아버지가 문을 열고 나올 때까지 마당에서 조용히 기다렸다. ';
  const text = sentence.repeat(6).trim();

@@ -1110,7 +1110,7 @@ export function WritingTools({ state, store }: Props) {
     </section>
   );
   const note = state.room.teacherFeedback;
-  const reply = note ? <StudentFeedback key={state.room.round + state.room.me + note.revision} notice={note} read={store.readFeedback} round={state.room.round}
+  const reply = note ? <StudentFeedback key={state.room.round + state.room.me + note.revision} notice={note} read={store.readFeedback} round={state.room.round} participant={state.room.me}
     revision={w.own?.revision} send={store.sendFeedbackReply}/> : null;
   return <>{reply}{["compare", "wrap"].includes(state.room.stage) ? (
     <details

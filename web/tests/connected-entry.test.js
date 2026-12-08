@@ -66,6 +66,40 @@ for (const entry of Object.values(connectedEntriesV1)) {
     assert.equal(ending.previous.outcome, previous.world.facts.outcome ?? '');
   });
 
+  test(entry.work + '/' + entry.role + ': an opening note in another tab preserves accepted events and cannot revive a restarted attempt', async () => {
+    values.clear();
+    const key = keyFor(entry), playing = open(entry);
+    const other = open(entry);
+    other.resume();
+    playing.firstNote('처음 든 생각');
+    playing.begin();
+    let screen = playing.getSnapshot().screen;
+    if (screen.kind === 'role-change') {
+      playing.confirmRole(screen.roleKey, screen.scene.view.role);
+      screen = playing.getSnapshot().screen;
+    }
+    assert.equal(screen.kind, 'turn');
+    if (screen.scene.view.myTurn) {
+      playing.select(screen.scene.view.choices[0].id);
+      if (screen.askLens) playing.setLens('character');
+      await playing.submit();
+    } else await playing.npc();
+    const accepted = read(key);
+    assert(accepted.world.events.length > 0);
+    await other.firstNote(' 그리고 다른 생각', '');
+    const merged = read(key);
+    assert.deepEqual(merged.world, accepted.world);
+    assert(merged.entryReading.entered);
+    assert.equal(merged.entryReading.note, '처음 든 생각 그리고 다른 생각');
+
+    playing.restart();
+    const restarted = read(key);
+    assert.notEqual(restarted.id, accepted.id);
+    other.firstNote('앞 회차에서 적던 말');
+    assert.deepEqual(read(key), restarted);
+    assert.deepEqual(read('iyagi-ensemble-archive:' + accepted.id), merged);
+  });
+
   test(`${entry.work}/${entry.role}: old and mixed UI records retain their own excerpts and metadata`, () => {
     values.clear(); const key = keyFor(entry), old = { id: 'old', world: createEnsembleWorld(entry.work, members(entry)), firstReading: { version: 'first-reading-v1', key: entry.config.key, position: 0, note: '旧版のメモ', entered: false, extra: { page: 'old-only' } }, future: { kept: true } };
     values.set(key, JSON.stringify(old)); const store = open(entry); store.resume();

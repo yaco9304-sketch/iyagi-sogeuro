@@ -162,8 +162,8 @@ try {
         const completed = panel.getByRole('list', { name: '2쌍 읽기와 제출 상태' });
         const rows = completed.getByRole('listitem');
         assert.equal(await rows.count(), 2);
-        assert.match(await rows.nth(0).innerText(), /확인1024-1-3.*원작 읽음, 감상 제출/s);
-        assert.match(await rows.nth(1).innerText(), /확인1024-1-4.*원작 읽기 전, 감상 미제출/s);
+        assert.match(await rows.nth(0).innerText(), /확인1024-1-3.*결말 원작 대목 확인함, (?:원작 연결 )?감상 제출/s);
+        assert.match(await rows.nth(1).innerText(), /확인1024-1-4.*결말 원작 대목 확인 전, 감상 미제출/s);
         assert.equal(await completed.getByRole('button').count(), 0);
         assert(!((await completed.innerText()).includes('끝낸 학생 개인 감상')));
         assert.equal(await panel.getByRole('list', { name: '1쌍 읽기와 제출 상태' }).count(), 0);
@@ -221,8 +221,13 @@ try {
         const quote = await word.innerText(); await word.click();
         await dialog.getByText('한 줄 덧붙이기',{exact:true}).click();
         await dialog.getByRole('textbox').fill('다시 읽으니 이 말이 마음에 남아요.');
+        await student.reload();
+        await student.getByRole('button',{name:'선생님 답장 보기'}).click();
+        assert.equal(await dialog.getByRole('textbox').inputValue(), '다시 읽으니 이 말이 마음에 남아요.');
+        assert((await dialog.locator('form blockquote').innerText()).includes(quote));
         await dialog.getByRole('button',{name:'선생님께 전하기'}).click();
         await dialog.locator('.feedback-response').waitFor();
+        assert.equal(await student.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('iyagi-feedback-draft:')).length),0);
         const record = getTeacherWriting(store,f.code,f.token).records[0];
         assert.equal(record.feedback.responses[0].quote,quote);
         assert.equal(record.feedback.responses[0].writingRevision,1);

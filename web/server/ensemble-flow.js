@@ -4,7 +4,7 @@ import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleEvidence, ensembleSourceExcerpt, ensembleSourcePages } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
 import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, canReflectIndividually, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens, isRecalledQuote, ownDecisions, reflectionChoices, reflectionChoice, validSourceAddition } from '../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, hasReadEndingExcerpt, validEnsembleWorld, validReflectionParts, validEndingLens, isRecalledQuote, ownDecisions, reflectionChoices, reflectionChoice, validSourceAddition } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 import { choiceLenses } from '../dist/reading-support.js';
 const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',status=409)=>{if(!ok)throw new RoomError(status,text);};
@@ -62,6 +62,7 @@ export function ensembleCommand(room,player,input){
   const addition = {scene: input.sourceScene, sourceMark: input.sourceMark, ...(input.speech === undefined ? {} : {text: input.speech})};
   need(validSourceAddition(world.episode, world.edition, addition), '원작에서 짚은 말과 덧붙일 생각을 확인해 주세요.', 400);
   first.addition = structuredClone(addition);
+  if (!world.readers.includes(player.id)) world.readers.push(player.id);
  }else if(input.action==='reflect'||input.action==='reflect-choice'){
   const aboutChoice=input.action==='reflect-choice';
   need((input.lens===undefined&&input.lensEvent===undefined) || (asksLensAtEnding(room.activityVersion)&&validEndingLens(world,player.id,input)),'행동을 고른 까닭을 다시 골라 주세요.',400);
@@ -116,9 +117,12 @@ export function ensembleTeacherProgress(room){
    title: ensembleSceneTitle(work, world),
    ended,
    waitingFor: node ? world.members[node.actor] : null,
-   ...(ended ? { members: world.members.map(id => ({
-    id, read: world.readers.includes(id), submitted: Boolean(room.acks.done[id]),
-   })) } : {}),
+   ...(ended ? { members: world.members.map(id => {
+    const reflection = world.reflections[id];
+    const basis = reflection?.kind === 'choice' && !reflection.addition ? 'choice'
+      : reflection?.addition || reflection?.sourceMark ? 'source' : null;
+    return {id, read: hasReadEndingExcerpt(world, id), submitted: Boolean(room.acks.done[id]), ...(basis ? {basis} : {})};
+   }) } : {}),
   };
  });
  return { pairs, done: room.roster.filter(p => room.acks.done[p.id]).length };

@@ -245,6 +245,7 @@ try {
       await reopened.close();
     }
     await sendAction(page);
+    await page.locator('#act').waitFor({state: 'detached'});
     if (await page.locator('[data-do=npc]').count()) await page.locator('[data-do=npc]').click();
     if (work === 'emperor-clothes-v1') {
       await openDecision(page);
@@ -322,9 +323,10 @@ try {
     await dialog.getByRole('button', { name: '다음 쪽', exact: true }).click();
     assert.deepEqual((await geometry(page, '.full-story-reader[open]')).book, wholeStoryFrame,
       `${work}: the whole-story reader's bounds are stable`);
-    const next = await dialog.locator('nav span').textContent();
+    const bookmark = await dialog.locator('article').getAttribute('data-source-page');
     await page.setViewportSize({ width: 390, height: 844 });
-    assert.equal(await dialog.locator('nav span').textContent(), next);
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    assert.equal(await dialog.locator('article').getAttribute('data-source-page'), bookmark);
     await page.keyboard.press('Escape');
     await page.locator('#ensemble').evaluate(() => document.documentElement.dataset.contrast = 'contrast');
     const highContrast = await page.locator('.paper-copy').evaluate(copy => getComputedStyle(copy).backgroundColor);

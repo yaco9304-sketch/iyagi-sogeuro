@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { quoteFragments } from '../../dist/feedback-exchange.js';
+import { containsQuote, quoteFragments } from '../../dist/feedback-exchange.js';
 import { newLocalId } from '../../dist/local-id.js';
 import { object } from '../contracts/common.ts';
 import { parseNote } from '../contracts/writing-feedback.ts';
@@ -41,39 +41,91 @@ function ExchangeLines({exchange}: {exchange: Exchange}) {
   return <dl className="remembered-exchange">{exchange.lines.map((line, i) => <div key={i}><dt>{line.speaker}</dt><dd className="student-text">{line.text}</dd></div>)}</dl>;
 }
 
-export function StudentFeedback({notice, round, revision, read, send}: {
-  notice: FeedbackNotice; round: string; revision?: number | undefined;
+function feedbackError(error: unknown, fallback: string) {
+  if (error instanceof TypeError || (error instanceof DOMException && ['AbortError', 'TimeoutError'].includes(error.name))) {
+    return '연결을 확인하고 다시 시도해 주세요.';
+  }
+  return error instanceof Error ? error.message : fallback;
+}
+
+export function StudentFeedback({notice, round, participant, revision, read, send}: {
+  notice: FeedbackNotice; round: string; participant: string; revision?: number | undefined;
   read(round: string): Promise<unknown>; send(reply: Reply): Promise<void>;
 }) {
-  const [note, setNote] = useState<WritingNote | null>(), [error, setError] = useState(''), [attempt, setAttempt] = useState(0);
+  const request = JSON.stringify([round, participant, notice.revision]);
+  const [loaded, setLoaded] = useState<{request: string; note: WritingNote | null}>();
+  const [error, setError] = useState(''), [attempt, setAttempt] = useState(0);
+  const note = loaded?.request === request ? loaded.note : undefined;
   useEffect(() => {
     let active = true;
     setError('');
     void read(round).then(result => {
       const value = parseNote(object(result).feedback);
-      if (active) setNote(value);
-    }).catch(err => { if (active) setError(err instanceof Error ? err.message : '답장을 다시 열어 주세요.'); });
+      if (active) setLoaded({request, note: value});
+    }).catch(err => { if (active) setError(feedbackError(err, '답장을 다시 열어 주세요.')); });
     return () => { active = false; };
-  }, [round, notice.revision, notice.answered, read, attempt]);
+  }, [request, round, notice.answered, read, attempt]);
   if (error) return <p role="status">{error} <button type="button" onClick={() => setAttempt(n => n + 1)}>답장 다시 불러오기</button></p>;
   if (note === undefined) return <p role="status">선생님 답장을 불러오고 있어요.</p>;
   if (!note) return <p role="status">지금 볼 답장이 없어요.</p>;
   if (!note.text) return <ResponseHistory responses={note.responses}/>;
-  return <FeedbackNote key={note.revision} note={note} round={round} revision={revision} send={send}/>;
+  const scope = 'iyagi-feedback-draft:' + JSON.stringify([round, participant, note.writingRevision]).slice(0, -1) + ',';
+  const draftKey = scope + note.revision + ']';
+  return <FeedbackNote key={draftKey} scope={scope} draftKey={draftKey} note={note} round={round} revision={revision} send={send}/>;
 }
-function FeedbackNote({note, round, revision, send}: {note: WritingNote; round: string; revision?: number | undefined; send(reply: Reply): Promise<void>}) {
-  const [quote, setQuote] = useState(''), [thought, setThought] = useState(''), [status, setStatus] = useState(''), [busy, setBusy] = useState(false);
+function savedDraft(key: string) {
+  try {
+    const value = object(JSON.parse(localStorage.getItem(key) ?? '{}'));
+    return {quote: typeof value.quote === 'string' ? value.quote : '', thought: typeof value.thought === 'string' ? value.thought : ''};
+  } catch { return {quote: '', thought: ''}; }
+}
+function olderDraftKeys(scope: string, revision: number) {
+  try {
+    return Object.keys(localStorage).filter(key => key.startsWith(scope) && /^\d+\]$/.test(key.slice(scope.length)))
+      .map(key => ({key, revision: Number(key.slice(scope.length, -1))}))
+      .filter(draft => draft.revision < revision).sort((a, b) => b.revision - a.revision);
+  } catch { return []; }
+}
+function clearSentDrafts(scope: string, revision: number, current: string) {
+  try {
+    for (const {key} of olderDraftKeys(scope, revision)) localStorage.removeItem(key);
+    localStorage.removeItem(current);
+  } catch { /* The server has already accepted the reply. */ }
+}
+function FeedbackNote({note, round, scope, draftKey, revision, send}: {note: WritingNote; round: string; scope: string; draftKey: string; revision?: number | undefined; send(reply: Reply): Promise<void>}) {
+  const [{quote, thought}, setDraft] = useState(() => savedDraft(draftKey));
+  const [older, setOlder] = useState(() => olderDraftKeys(scope, note.revision)
+    .filter(d => !note.responses.some(r => r.feedbackRevision === d.revision))
+    .map(d => ({...d, ...savedDraft(d.key)})).find(d => d.thought || d.quote));
+  const [openDraft, setOpenDraft] = useState(() => Boolean(thought));
+  const [status, setStatus] = useState(''), [busy, setBusy] = useState(false);
   const pending = useRef<Reply | null>(null), lock = useRef(false), id = useId();
   const answered = note.responses.some(r => r.feedbackRevision === note.revision);
   const [sent, setSent] = useState(false);
+  useEffect(() => {
+    if (answered) clearSentDrafts(scope, note.revision, draftKey);
+  }, [answered, scope, note.revision, draftKey]);
+  function edit(next: {quote: string; thought: string}) {
+    setDraft(next);
+    try {
+      if (next.quote || next.thought) localStorage.setItem(draftKey, JSON.stringify(next));
+      else localStorage.removeItem(draftKey);
+      setStatus('');
+      return true;
+    } catch { setStatus('이 기기에 초안을 저장하지 못했어요. 창을 닫기 전에 보내 주세요.'); return false; }
+  }
   async function respond(keep: boolean) {
     if (lock.current || sent || answered) return;
     const reply = {round, feedbackRevision: note.revision, quote: keep ? '' : quote, text: keep ? '' : thought.trim(), keep};
     const last = pending.current;
     const requestId = last && last.text === reply.text && last.quote === reply.quote && last.keep === keep ? last.requestId : newLocalId();
     pending.current = {...reply, requestId}; lock.current = true; setBusy(true); setStatus('');
-    try { await send(pending.current); setSent(true); setStatus('선생님께 전했어요.'); }
-    catch (error) { setStatus(error instanceof Error ? error.message : '전송을 확인하지 못했어요. 다시 보내 주세요.'); }
+    try {
+      await send(pending.current);
+      clearSentDrafts(scope, note.revision, draftKey);
+      setSent(true); setStatus('선생님께 전했어요.');
+    }
+    catch (error) { setStatus(feedbackError(error, '전송을 확인하지 못했어요. 다시 보내 주세요.')); }
     finally { lock.current = false; setBusy(false); }
   }
   return <section className="teacher-feedback-received" data-teacher-feedback-received aria-label="선생님 답장">
@@ -85,12 +137,28 @@ function FeedbackNote({note, round, revision, send}: {note: WritingNote; round: 
     {note.exchange && <details className="feedback-context"><summary>{note.exchange.id.startsWith('mark-') ? '그때 짚은 구절 보기' : '그때 대화 보기'}</summary>
       <ExchangeLines exchange={note.exchange}/>
     </details>}
-    {note.exchange && !answered && !sent && <QuotePicker exchange={note.exchange} selected={quote} onChoose={setQuote}/>}
+    {older && !sent && !answered && <details className="feedback-context">
+      <summary>선생님이 답장을 고쳤어요. 이전 초안 보기</summary>
+      {older.quote && <blockquote>{older.quote}</blockquote>}
+      {older.thought && <p className="student-text">{older.thought}</p>}
+      {older.quote && !containsQuote(note.exchange, older.quote) && <p>지금 장면에서 구절을 다시 골라 주세요.</p>}
+      {!quote && !thought && (older.thought || containsQuote(note.exchange, older.quote)) && <button type="button" onClick={() => {
+        const restoredQuote = containsQuote(note.exchange, older.quote) ? older.quote : '';
+        if (edit({quote: restoredQuote, thought: older.thought})) {
+          setOpenDraft(Boolean(older.thought));
+          if (restoredQuote === older.quote) {
+            try { localStorage.removeItem(older.key); } catch { /* The new draft is saved. */ }
+            setOlder(undefined);
+          }
+        }
+      }}>이 초안으로 이어 쓰기</button>}
+    </details>}
+    {note.exchange && !answered && !sent && <QuotePicker exchange={note.exchange} selected={quote} onChoose={quote => edit({quote, thought})}/>}
     <ResponseHistory responses={note.responses} currentRevision={note.revision}/>
     {!answered && !sent && <form onSubmit={e => {e.preventDefault(); void respond(false);}}>
-      {quote && <blockquote aria-live="polite">짚은 구절 · {quote}</blockquote>}
-      <details><summary>한 줄 덧붙이기</summary><label htmlFor={id}>다시 읽고 든 생각</label>
-        <textarea id={id} maxLength={500} rows={2} value={thought} onChange={e => setThought(e.currentTarget.value)}/></details>
+      {quote && <div><blockquote aria-live="polite">짚은 구절 · {quote}</blockquote><button type="button" className="text-button" disabled={busy} onClick={() => edit({quote: '', thought})}>고른 구절 지우기</button></div>}
+      <details open={openDraft} onToggle={e => setOpenDraft(e.currentTarget.open)}><summary>한 줄 덧붙이기</summary><label htmlFor={id}>다시 읽고 든 생각</label>
+        <textarea id={id} maxLength={500} rows={2} value={thought} disabled={busy} onChange={e => edit({quote, thought: e.currentTarget.value})}/></details>
       <div className="footer-actions">{(quote || thought.trim()) ? <button type="submit" disabled={busy}>선생님께 전하기</button> :
         <button type="button" disabled={busy} onClick={() => void respond(true)}>처음 생각 그대로 두기</button>}</div>
     </form>}

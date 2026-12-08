@@ -34,7 +34,7 @@ export function RecordContent({ state, store }: { state: RecordsState; store: Re
   const s=state.screen;
   const inbox = state.inbox;
   const reply = inbox && <InformationDialog title={inbox.title + ' 수업에서 받은 답장'} label="선생님 답장">
-    <StudentFeedback key={inbox.round + inbox.participant + inbox.notice.revision} notice={inbox.notice} round={inbox.round} read={store.readFeedback} send={store.sendFeedback}/>
+    <StudentFeedback key={inbox.round + inbox.participant + inbox.notice.revision} notice={inbox.notice} round={inbox.round} participant={inbox.participant} read={store.readFeedback} send={store.sendFeedback}/>
   </InformationDialog>;
   if(s.kind==='experience')return <>{inbox?.recordId === s.record.id && reply}<Experience scene={s} store={store}/></>;
   if(s.kind==='perspectives')return <Perspectives scene={s} store={store}/>;

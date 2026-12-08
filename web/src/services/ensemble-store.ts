@@ -26,7 +26,7 @@ export type Screen =
   | { kind: 'entry'; classCode: string }
   | { kind: 'resume'; id: WorkId; title: string }
   | { kind: 'roles'; id: WorkId; work: Work }
-  | { kind: 'first-reading'; config: FirstConfig; reading: FirstReadingState | parse.ConnectedReadingState; briefing: Briefing; legacyReading: boolean }
+  | { kind: 'first-reading'; attempt: string; config: FirstConfig; reading: FirstReadingState | parse.ConnectedReadingState; briefing: Briefing; legacyReading: boolean }
   | { kind: 'connecting' }
   | { kind: 'other' }
   | { kind: 'changed' }
@@ -52,12 +52,16 @@ export function createEnsembleStore(search: string) {
   const requestedSeat = /^[01]$/.test(params.get('seat') ?? '') ? parse.seat(Number(params.get('seat'))) : null;
   const oldSoloKey = `iyagi-ensemble-solo-v1:${soloId}`, soloKey = requestedSeat === null ? oldSoloKey : `${oldSoloKey}:seat${requestedSeat}`;
   let localWarning = '', actionError = '', solo: Solo | null = null, config: FirstConfig | null = null;
-  let resumePending = false;
+  let resumePending = false, editingOlderOpening = false;
   let currentKey = '', draft = emptyDraft(), opened: OpenDialog | null = null, returnId = 'open-reading';
   let browseSourceScene: number | null = null;
   let readingScope: 'scene' | 'all' = 'all';
   let focus = { revision: 0, selector: '', preventScroll: true }, active = false, unsubscribe: (() => void) | null = null;
   const listeners = new Set<() => void>();
+  let lastSoloRecord: string | null = null;
+  function storedSoloRecord() {
+    try { return localStorage.getItem(soloKey); } catch { return lastSoloRecord; }
+  }
   function freshSolo(members: [string, string]): Solo {
     if (!soloId) throw new Error('작품을 확인해 주세요.');
     const world = parse.world(createEnsembleWorld(soloId, members)), role = connectedReadingConfig(soloId, members.indexOf('me'))?.key.split('/')[1];
@@ -65,7 +69,14 @@ export function createEnsembleStore(search: string) {
     return { id: newLocalId(), world, ...(entry ? { entryReading: parse.connectedReadingState(entry) } : {}) };
   }
   const firstReading = () => solo?.entryReading ?? solo?.firstReading;
-  function keep(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { localWarning = '이 기기에 저장하지 못했어요. 이 탭을 열어 두고 글을 내려받아 주세요.'; return false; } }
+  function keep(key: string, value: unknown) {
+    try {
+      const raw = JSON.stringify(value);
+      localStorage.setItem(key, raw);
+      if (key === soloKey) lastSoloRecord = raw;
+      return true;
+    } catch { localWarning = '이 기기에 저장하지 못했어요. 이 탭을 열어 두고 글을 내려받아 주세요.'; return false; }
+  }
   function prepare() {
     if (!solo || !soloId) { config = null; return; }
     if (solo.entryReading) {
@@ -75,10 +86,10 @@ export function createEnsembleStore(search: string) {
     config = parse.firstConfig(editorialData(connectedReadingConfig(soloId, solo.world.members.indexOf('me'))));
     if (config && (!solo.world.revision || solo.firstReading)) {
       if (!solo.firstReading) solo = { ...solo, firstReading: { version: 'first-reading-v1', key: config.key, position: 0, note: '', entered: false } };
-      keep(soloKey, solo);
     } else config = null;
   }
   if (soloId) {
+    lastSoloRecord = storedSoloRecord();
     const saved = read(soloKey);
     if (saved) try { solo = parse.solo(saved); if (solo.world.episode !== soloId || requestedSeat !== null && solo.world.members.indexOf('me') !== requestedSeat) throw Error(); }
     catch { keep(`iyagi-ensemble-incompatible:${soloId}:${Date.now()}`, saved); localWarning = '이 기기의 이전 체험을 읽지 못했어요. 기록은 남겨 두고 새 체험을 시작할 수 있어요.'; solo = null; }
@@ -124,7 +135,7 @@ export function createEnsembleStore(search: string) {
         text: princeProseText(raw, solo.proseEdition),
         form: supportsEnsembleEvidence(world.edition) ? 'evidence-v1' : null,
         question: parse.work(work).question,
-        comparisons: world.readers.includes('me') || world.reflections.me?.kind === 'choice' ? [{
+        comparisons: raw.read || world.reflections.me?.kind === 'choice' ? [{
           pair: 1,
           outcome: world.facts.outcome ?? '',
           events: world.events.filter(event => !event.private).map(event => ensembleObservedEvent(work, event)),
@@ -214,9 +225,9 @@ export function createEnsembleStore(search: string) {
   function screen(): Screen {
     if (soloId && resumePending) return { kind: 'resume', id: soloId, title: parse.work(ensembleWorks[soloId]).title };
     const initialReading = firstReading();
-    if (solo && initialReading && config && !initialReading.entered && (!solo.entryReading || solo.world.revision === 0)) {
+    if (solo && initialReading && config && (editingOlderOpening || (!initialReading.entered && (!solo.entryReading || solo.world.revision === 0)))) {
       const [id, role] = config.key.split('/');
-      return { kind: 'first-reading', config, reading: initialReading, briefing: parse.briefing(connectedEntry(id, role)?.briefing ?? soloRoleBriefing(id, role)), legacyReading: !solo.entryReading };
+      return { kind: 'first-reading', attempt: solo.id, config, reading: initialReading, briefing: parse.briefing(connectedEntry(id, role)?.briefing ?? soloRoleBriefing(id, role)), legacyReading: !solo.entryReading };
     }
     if (soloId && !solo) return { kind: 'roles', id: soloId, work: parse.work(ensembleWorks[soloId]) };
     if (!solo && !roomClient.session) return { kind: 'entry', classCode: params.get('class') ?? '' };
@@ -260,6 +271,57 @@ export function createEnsembleStore(search: string) {
   function focusOn(selector: string, preventScroll = false) { focus = { revision: focus.revision + 1, selector, preventScroll }; }
   async function run(action: () => unknown | Promise<unknown>) { actionError = ''; try { await action(); } catch (error) { actionError = message(error); } refresh(); }
   function persistSolo() { if (solo) keep(soloKey, solo); }
+  function syncSolo(raw = storedSoloRecord()) {
+    if (raw === lastSoloRecord) return;
+    const latest = raw === null ? null : parse.solo(JSON.parse(raw));
+    if (latest && (latest.world.episode !== soloId || (requestedSeat !== null && latest.world.members.indexOf('me') !== requestedSeat))) {
+      throw new Error('저장된 체험의 작품과 인물을 확인해 주세요.');
+    }
+    solo = latest;
+    lastSoloRecord = raw;
+    prepare();
+  }
+  function changeSolo(change: () => void, allowProgress = false) {
+    const attempt = solo?.id, revision = solo?.world.revision;
+    const commit = () => {
+      try {
+        syncSolo();
+        if (solo?.id !== attempt || (!allowProgress && solo?.world.revision !== revision)) {
+          opened = null;
+          editingOlderOpening = false;
+          actionError = '다른 창에서 이야기가 바뀌었어요. 지금 보이는 장면에서 이어가세요.';
+          return false;
+        }
+        actionError = '';
+        change();
+        return true;
+      } catch (error) { actionError = message(error); return false; }
+      finally { refresh(); }
+    };
+    const locks = globalThis.window?.navigator?.locks;
+    return locks ? locks.request('ending:' + soloKey, commit).catch(error => {
+      actionError = message(error);
+      refresh();
+      return false;
+    }) : commit();
+  }
+  function syncOpenNote(event: StorageEvent) {
+    if (!solo || state.screen.kind !== 'first-reading' || event.key !== soloKey || !event.newValue) return;
+    try {
+      const raw = storedSoloRecord();
+      if (!raw || JSON.parse(raw).id !== solo.id) return;
+      syncSolo(raw);
+      if (firstReading()?.entered) editingOlderOpening = true;
+      refresh();
+    } catch { /* A later valid save can still be opened. */ }
+  }
+  function updateOpening(patch: Partial<Pick<FirstReadingState, 'note' | 'entered' | 'position'>>) {
+    if (!solo) return;
+    if (solo.entryReading) solo = { ...solo, entryReading: { ...solo.entryReading, ...patch } };
+    else if (solo.firstReading) solo = { ...solo, firstReading: { ...solo.firstReading, ...patch } };
+    else return;
+    persistSolo();
+  }
   const canContinueToWriting = (v: Current) => v.node === 'end' && !v.reflection && canReflectIndividually(v.episode, v.edition) && Boolean(ensembleEvidence(v.episode, v.edition, draft.sourceScene, draft.sourceMark));
   const isPrinceScopedEnding = (v: Current) => v.node === 'end' && canReflectIndividually(v.episode, v.edition);
   const scopedEndingPages = (v: Current) => array(ensembleSourcePages(v.episode, v.edition, browseSourceScene ?? draft.sourceScene), parse.linkedPage);
@@ -286,48 +348,39 @@ export function createEnsembleStore(search: string) {
   async function act(action: string, speech?: string, sourceScene?: number, sourceMark?: SourceMark, parts: Parts = {}) {
     const v = view(); if (!v) return;
     if (solo) {
-      if (action === 'read-original' || action === 'reflect' || action === 'reflect-choice' || action === 'reflect-add-source') {
-        const attempt = solo.id;
-        const saveEnding = () => {
-          if (!solo || solo.id !== attempt) return;
-          const saved = read(soloKey);
-          if (saved) {
-            const latest = parse.solo(saved);
-            if (latest.id !== attempt || latest.world.revision !== solo.world.revision)
-              throw new Error('다른 창에서 체험이 바뀌었어요. 다시 열어 현재 기록을 확인해 주세요.');
-            solo = latest;
-          }
+      const committed = await changeSolo(() => {
+        if (!solo) return;
+        if (action === 'read-original' || action === 'reflect' || action === 'reflect-choice' || action === 'reflect-add-source') {
           const world = solo.world, first = world.reflections.me;
           if (world.node !== 'end') return;
-          if (action === 'read-original') solo = { ...solo, world: { ...world, readers: ['me'] } };
+          const readers = world.readers.includes('me') ? world.readers : [...world.readers, 'me'];
+          if (action === 'read-original') solo = { ...solo, world: { ...world, readers } };
           else if (action === 'reflect-add-source') {
             if (first?.kind !== 'choice' || first.addition || sourceScene === undefined || !sourceMark) return;
             const addition = {scene: sourceScene, sourceMark, ...(speech ? {text: speech} : {})};
             if (!validSourceAddition(v.episode, v.edition, addition)) throw new Error('덧붙일 원작 대목을 확인해 주세요.');
-            solo = { ...solo, world: { ...world, reflections: { ...world.reflections, me: { ...first, addition } } } };
+            solo = { ...solo, world: { ...world, readers, reflections: { ...world.reflections, me: { ...first, addition } } } };
           } else {
             if (first || sourceScene === undefined || speech === undefined) return;
             const answer = { ...(action === 'reflect-choice' ? {kind: 'choice' as const} : {}), text: speech, scene: sourceScene, ...(sourceMark ? {sourceMark} : {}), ...parts };
             solo = { ...solo, world: { ...world, reflections: { ...world.reflections, me: answer } } };
           }
-          persistSolo();
-        };
-        if (globalThis.navigator?.locks) await navigator.locks.request('ending:' + soloKey, saveEnding);
-        else saveEnding();
-      } else {
-        let next = ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, v.myTurn ? speech : soloDialogueSpeech(solo.world, action), solo.world.revision, null, parts.lens);
-        if (v.myTurn && hasDeepEnsemble(v.edition)) {
-          const partnerSeat = 1 - v.seat;
-          while (ensembleNode(next)?.actor === partnerSeat) {
-            const reply = ensemblePartnerChoice(next);
-            if (!reply) break;
-            next = ensembleStep(next, partnerSeat, reply, soloDialogueSpeech(next, reply));
-            if (v.episode !== 'happy-prince-v1') break;
+        } else {
+          let next = ensembleStep(solo.world, v.myTurn ? v.seat : 1 - v.seat, action, v.myTurn ? speech : soloDialogueSpeech(solo.world, action), solo.world.revision, null, parts.lens);
+          if (v.myTurn && hasDeepEnsemble(v.edition)) {
+            const partnerSeat = 1 - v.seat;
+            while (ensembleNode(next)?.actor === partnerSeat) {
+              const reply = ensemblePartnerChoice(next);
+              if (!reply) break;
+              next = ensembleStep(next, partnerSeat, reply, soloDialogueSpeech(next, reply));
+              if (v.episode !== 'happy-prince-v1') break;
+            }
           }
+          solo = { ...solo, world: parse.world(next) };
         }
-        solo = { ...solo, world: parse.world(next) };
         persistSolo();
-      }
+      });
+      if (!committed) return;
     } else if (!await roomClient.command('ensemble-action', { action, ensembleRevision: v.revision, ...(speech === undefined ? {} : { speech }), ...(sourceScene === undefined ? {} : { sourceScene }), ...(sourceMark ? { sourceMark } : {}), ...parts })) return;
     const sourcePicker = canReflectIndividually(v.episode, v.edition) && v.form === 'evidence-v1' && !draft.sourceMark;
     focusOn(action === 'read-original' ? (sourcePicker ? '#source-picker-title' : '#reflection-title') : action.startsWith('reflect') ? '#submitted-thought' : '#stage-title');
@@ -345,14 +398,15 @@ export function createEnsembleStore(search: string) {
     getSnapshot: () => state,
     resume() {
       if (!resumePending) return;
+      try { syncSolo(); } catch (error) { actionError = message(error); refresh(); return; }
       resumePending = false;
       prepare();
       focusOn('#chapter-title');
       refresh();
     },
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
-    start() { if (active) return; active = true; if (!soloId) { unsubscribe = roomClient.subscribe(refresh); roomClient.start(); } else { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } refresh(); },
-    stop() { active = false; unsubscribe?.(); unsubscribe = null; if (!soloId) { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } },
+    start() { if (active) return; active = true; if (!soloId) { unsubscribe = roomClient.subscribe(refresh); roomClient.start(); } else { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; globalThis.window?.addEventListener?.('storage', syncOpenNote); } refresh(); },
+    stop() { active = false; globalThis.window?.removeEventListener?.('storage', syncOpenNote); unsubscribe?.(); unsubscribe = null; if (!soloId) { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } },
     setText(value: string) { draft = { ...draft, text: value }; if (value.trim()) actionError = ''; saveDraft(); refresh(); },
     setMeaning(value: string) { draft = { ...draft, meaning: value }; if (value.trim()) actionError = ''; saveDraft(); refresh(); },
     setExtraKind(value: ExtraKind | '') { draft = { ...draft, extraKind: value }; saveDraft(); refresh(); },
@@ -390,10 +444,41 @@ export function createEnsembleStore(search: string) {
     },
     pickSource(scene: number, mark: SourceMark, selector: string) { const v = view(); if (!v || v.node !== 'end' || (v.reflection && !parse.canAddChoiceSource(v)) || !(v.reflection ? ensembleSourceExcerpt : ensembleEvidence)(v.episode, v.edition, scene, mark)) return; browseSourceScene = null; draft = { ...draft, sourceScene: scene, sourceMark: mark }; saveDraft(); if (opened?.kind === 'reading') readingDialog(); focusOn(selector, true); refresh(); },
     clearMark() { draft = { ...draft, sourceScene: browseSourceScene ?? draft.sourceScene, sourceMark: null }; browseSourceScene = null; saveDraft(); focusOn('#reflection-text', true); refresh(); },
-    chooseSeat(seat: Seat) { if (!soloId) return; solo = freshSolo(seat === 0 ? ['me', 'partner'] : ['partner', 'me']); prepare(); persistSolo(); refresh(); },
-    firstNote(note: string) { if (!solo || !firstReading()) return; solo = solo.entryReading ? { ...solo, entryReading: { ...solo.entryReading, note } } : solo.firstReading ? { ...solo, firstReading: { ...solo.firstReading, note } } : solo; persistSolo(); refresh(); },
-    firstPage(delta: number) { const reading = firstReading(); if (!solo || !reading || !config) return; const position = Math.max(0, Math.min(config.pages.length, reading.position + delta)); if (position !== reading.position) playEffect('page'); solo = solo.entryReading ? { ...solo, entryReading: { ...solo.entryReading, position } } : solo.firstReading ? { ...solo, firstReading: { ...solo.firstReading, position } } : solo; persistSolo(); focusOn('#chapter-title'); refresh(); },
-    begin() { if (!solo || !firstReading()) return; solo = solo.entryReading ? { ...solo, entryReading: { ...solo.entryReading, entered: true } } : solo.firstReading ? { ...solo, firstReading: { ...solo.firstReading, entered: true } } : solo; persistSolo(); focusOn('#stage-title'); refresh(); },
+    chooseSeat(seat: Seat) {
+      if (!soloId) return;
+      return changeSolo(() => { solo = freshSolo(seat === 0 ? ['me', 'partner'] : ['partner', 'me']); prepare(); persistSolo(); });
+    },
+    firstNote(note: string, previous?: string) {
+      const commit = changeSolo(() => {
+        const reading = firstReading();
+        if (!reading) return;
+        if (state.screen.kind === 'first-reading' && reading.entered) editingOlderOpening = true;
+        const saved = reading.note;
+        let merged = note;
+        if (previous !== undefined && previous !== saved && note !== saved) {
+          if (note === previous) merged = saved;
+          else if (saved.endsWith(previous)) merged = saved.slice(0, saved.length - previous.length) + note;
+          else if (note.startsWith(previous)) merged = saved + note.slice(previous.length);
+          else merged = [saved, note].filter(Boolean).join('\n');
+          actionError = '다른 창에서 쓴 생각도 함께 남겼어요.';
+        }
+        updateOpening({note: merged});
+      }, true);
+      return Promise.resolve(commit).then(() => firstReading()?.note ?? '');
+    },
+    firstPage(delta: number) {
+      return changeSolo(() => {
+        const reading = firstReading();
+        if (!reading || !config || reading.entered) return;
+        const position = Math.max(0, Math.min(config.pages.length, reading.position + delta));
+        if (position !== reading.position) playEffect('page');
+        updateOpening({position});
+        focusOn('#chapter-title');
+      });
+    },
+    begin() {
+      return changeSolo(() => { editingOlderOpening = false; updateOpening({entered: true}); focusOn('#stage-title'); }, true);
+    },
     confirmRole(key: string, role: string) { keep(key, role); focusOn('#stage-title'); refresh(); },
     join(code: string, group: number, nickname: string) { return run(() => roomClient.enter('class', nickname, code, null, undefined, group, ensembleVersion, ensembleWritingVersion)); },
     recover(code: string, recoveryCode: string) { return run(() => roomClient.recover(code, recoveryCode)); },
@@ -530,65 +615,68 @@ export function createEnsembleStore(search: string) {
     },
     download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },
     restart() {
-      if (!solo || !soloId) return;
-      const next = { ...freshSolo(solo.world.members), previousId: solo.id };
-      if (!keep(`iyagi-ensemble-archive:${solo.id}`, solo) || !keep(soloKey, next)) { refresh(); return; }
-      solo = next;
-      resumePending = false;
-      currentKey = '';
-      draft = emptyDraft();
-      opened = null;
-      browseSourceScene = null;
-      actionError = '';
-      localWarning = '';
-      prepare();
-      focusOn('#chapter-title');
-      refresh();
+      return changeSolo(() => {
+        if (!solo || !soloId) return;
+        const next = { ...freshSolo(solo.world.members), previousId: solo.id };
+        if (!keep(`iyagi-ensemble-archive:${solo.id}`, solo) || !keep(soloKey, next)) return;
+        solo = next;
+        resumePending = false;
+        currentKey = '';
+        draft = emptyDraft();
+        opened = null;
+        browseSourceScene = null;
+        actionError = '';
+        localWarning = '';
+        prepare();
+        focusOn('#chapter-title');
+      });
     },
     previousChoice() {
-      if (!solo || !soloId) return;
-      const roleSeat = solo.world.members.indexOf('me');
-      const choice = solo.world.events.filter(event => event.actor === roleSeat).at(-1);
-      if (!choice || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; }
-      const oldId = solo.id;
-      const world = replayBefore(choice.id - 1);
-      const id = newLocalId();
-      const key = (attempt: string) => `ensemble-scene-position:${JSON.stringify([attempt, roleSeat, world.revision, world.node])}`;
-      try {
-        const old = JSON.parse(sessionStorage.getItem(key(oldId)) ?? 'null');
-        sessionStorage.setItem(key(id), JSON.stringify({ page: old?.page ?? 0, choosing: true }));
-      } catch { /* The choice and speech are also saved in the local draft. */ }
-      solo = { ...solo, id, world: parse.world(world), ...(solo.world.node === 'end' ? { previousId: oldId } : {}) };
-      currentKey = '';
-      opened = null;
-      const restored = view();
-      if (restored) {
-        loadDraft(restored, null);
-        draft = { ...draft, selected: choice.action, text: choice.speech ?? '', lens: choice.lens ?? '' };
-        saveDraft();
-      }
-      persistSolo();
-      focusOn('#action-title');
-      refresh();
+      return changeSolo(() => {
+        if (!solo || !soloId) return;
+        const roleSeat = solo.world.members.indexOf('me');
+        const choice = solo.world.events.filter(event => event.actor === roleSeat).at(-1);
+        if (!choice || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) return;
+        const oldId = solo.id;
+        const world = replayBefore(choice.id - 1);
+        const id = newLocalId();
+        const key = (attempt: string) => `ensemble-scene-position:${JSON.stringify([attempt, roleSeat, world.revision, world.node])}`;
+        try {
+          const old = JSON.parse(sessionStorage.getItem(key(oldId)) ?? 'null');
+          sessionStorage.setItem(key(id), JSON.stringify({ page: old?.page ?? 0, choosing: true }));
+        } catch { /* The choice and speech are also saved in the local draft. */ }
+        solo = { ...solo, id, world: parse.world(world), ...(solo.world.node === 'end' ? { previousId: oldId } : {}) };
+        currentKey = '';
+        opened = null;
+        const restored = view();
+        if (restored) {
+          loadDraft(restored, null);
+          draft = { ...draft, selected: choice.action, text: choice.speech ?? '', lens: choice.lens ?? '' };
+          saveDraft();
+        }
+        persistSolo();
+        focusOn('#action-title');
+      });
     },
     restartFromScene(sceneIndex: number) {
-      if (!solo || !soloId || solo.world.node !== 'end') return;
-      const firstIndex = solo.world.events.findIndex(event => event.scene === sceneIndex);
-      if (firstIndex <= 0 || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) { refresh(); return; }
-      const world = replayBefore(firstIndex);
-      solo = {
-        id: newLocalId(),
-        previousId: solo.id,
-        world: parse.world(world),
-        ...(solo.proseEdition ? { proseEdition: solo.proseEdition } : {}),
-        ...(solo.entryReading ? { entryReading: { ...solo.entryReading, entered: true } } : {}),
-        ...(solo.firstReading ? { firstReading: { ...solo.firstReading, entered: true } } : {}),
-      };
-      currentKey = '';
-      opened = null;
-      persistSolo();
-      focusOn('#stage-title');
-      refresh();
+      return changeSolo(() => {
+        if (!solo || !soloId || solo.world.node !== 'end') return;
+        const firstIndex = solo.world.events.findIndex(event => event.scene === sceneIndex);
+        if (firstIndex <= 0 || !keep(`iyagi-ensemble-archive:${solo.id}`, solo)) return;
+        const world = replayBefore(firstIndex);
+        solo = {
+          id: newLocalId(),
+          previousId: solo.id,
+          world: parse.world(world),
+          ...(solo.proseEdition ? { proseEdition: solo.proseEdition } : {}),
+          ...(solo.entryReading ? { entryReading: { ...solo.entryReading, entered: true } } : {}),
+          ...(solo.firstReading ? { firstReading: { ...solo.firstReading, entered: true } } : {}),
+        };
+        currentKey = '';
+        opened = null;
+        persistSolo();
+        focusOn('#stage-title');
+      });
     },
   };
 }

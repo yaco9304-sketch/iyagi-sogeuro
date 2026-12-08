@@ -124,10 +124,10 @@ html[data-contrast="contrast"] body:not(.in-story):has(.first-reading-stage) { b
 .full-story-reader h3:focus-visible,
 .full-story-reader :is(button, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .full-story-content > article { padding: 20px clamp(16px, 4vw, 32px); }
-.full-story-reader article p {
+.full-story-reader :is(article, .full-story-probe) p {
   margin: 0 0 .75em;
   font-size: calc(1.08rem * var(--read-scale, 1));
-  line-height: 1.8;
+  line-height: var(--reader-line-height, 1.8);
   white-space: normal;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -145,9 +145,68 @@ html[data-contrast="contrast"] body:not(.in-story):has(.first-reading-stage) { b
 .full-story-reader :is(button, summary) { min-block-size: 44px; }
 .full-story-reader summary { align-content: center; cursor: pointer; }
 .full-story-reader li button { text-align: start; }
+/* The visible page and measuring copy share the same typography, padding and paragraph gaps. */
+.modern-story-content { position: relative; min-block-size: 0; }
+.modern-story-content .modern-story-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  padding: clamp(8px, 2vh, 20px) clamp(16px, 4vw, 32px);
+}
+.modern-story-content > article { block-size: 100%; }
+.modern-story-page p:lang(ko) { text-wrap-style: pretty; }
+.modern-story-content .modern-story-page :is(h3, p) { flex: none; margin: 0; }
+.modern-story-measure {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.modern-story-font { position: absolute; font-size: calc(1.08rem * var(--read-scale, 1)); line-height: var(--reader-line-height, 1.8); block-size: 1lh; }
+.modern-story-plate {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+.modern-story-plate .full-story-illustration {
+  flex: 1 1 0;
+  min-block-size: 0;
+  inline-size: min(100%, 27rem);
+  margin: 0;
+  object-fit: contain;
+}
+.modern-story-plate button { flex: none; }
+.full-story-reader .modern-story-plate .original-switch { margin: 0; }
+.full-story-reader > nav { position: relative; }
+.modern-story-contents > ol {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 100%;
+  max-block-size: min(54dvh, 25rem);
+  overflow: auto;
+  margin: 0;
+  padding: .65rem 2.5rem;
+  border: 1px solid var(--book-border, #8d958b);
+  background: var(--book-paper, #fffdf7);
+}
+@media (orientation: landscape) and (max-height: 32rem) {
+  .full-story-reader > header, .full-story-reader > nav { padding-block: 3px; }
+}
+
 html[data-contrast="contrast"] .full-story-reader { color: #000; background: #fff; }
 
 @media (max-height: 17rem) {
   .full-story-reader[open] { display: block; }
   .full-story-content { overflow: visible; }
+  .full-story-reader[open]:has(.modern-story-content) {
+    display: grid;
+    grid-template-rows: auto minmax(6rem, 1fr) auto;
+  }
+  .modern-story-content { overflow: auto; }
 }

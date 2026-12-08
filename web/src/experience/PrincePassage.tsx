@@ -4,9 +4,12 @@ import { useFittedPassages as useFittedScenePassages } from './useFittedPassages
 
 export { useFittedScenePassages };
 
-export function ScenePassage({ text, layout, sample }: { text: string; layout: ReturnType<typeof useFittedScenePassages>; sample: string }) {
-  return <article className="scene-passage" aria-label="장면 읽기">
-    <div className="scene-passage-leaf" ref={layout.leaf}>
+export function ScenePassage({ text, layout, sample, first, firstPageReply }: {
+  text: string; layout: ReturnType<typeof useFittedScenePassages>; sample: string; first: boolean; firstPageReply: ReactNode;
+}) {
+  return <article className="scene-passage" aria-label="장면 읽기" ref={layout.leaf}>
+    {firstPageReply && <div className="scene-first-reply" ref={layout.firstPageHeader} inert={!first}>{firstPageReply}</div>}
+    <div className="scene-passage-leaf">
       <p className="prose scene-passage-copy" id="scene-passage" data-scene-passage tabIndex={-1}>{text}</p>
       <p className="prose scene-passage-copy scene-passage-probe" ref={layout.probe} aria-hidden="true">{sample}</p>
     </div>

@@ -72,7 +72,7 @@ function Monitor({ state, store, locked, group, studentBase }: { state: State; s
             if (!student) return null;
             return <li key={member.id}>
               <strong>{student.nickname}</strong>
-              <span>{member.read ? '원작 읽음' : '원작 읽기 전'}, {member.submitted ? '감상 제출' : '감상 미제출'}</span>
+              <span>결말 원작 대목 {member.read ? '확인함' : '확인 전'}, {!member.submitted ? '감상 미제출' : member.basis === 'source' ? '원작 연결 감상 제출' : member.basis === 'choice' ? '선택 감상 제출' : '감상 제출'}</span>
             </li>;
           })}
         </ul> : null}

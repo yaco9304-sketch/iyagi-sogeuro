@@ -47,7 +47,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const reflection = view.reflection;
   const inbox = scene.feedback;
   const teacherReply = inbox && <InformationDialog title="선생님이 보낸 답장" label="선생님 답장">
-    <StudentFeedback key={inbox.round + inbox.participant + inbox.notice.revision} round={inbox.round} notice={inbox.notice} read={store.readFeedback} send={store.sendFeedbackReply}/>
+    <StudentFeedback key={inbox.round + inbox.participant + inbox.notice.revision} round={inbox.round} participant={inbox.participant} notice={inbox.notice} read={store.readFeedback} send={store.sendFeedbackReply}/>
   </InformationDialog>;
   const currentEnding = hasSpringEdition(view.edition) && view.ending !== null;
   const [study, setStudy] = useState(view.read || reflection !== null || closed);
@@ -143,7 +143,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     : connected ? '관련 원작 대목 읽기' : '원작 이어 읽기';
   const readingActions = <>
     <Button action="reading" store={store} primary>{readingTitle}</Button>
-    {draft.originalFinished && !view.read ? <Button action="read" store={store} disabled={blocked}>{connected ? '이 대목을 읽었어요' : '원작을 읽었어요'}</Button> : null}
+    {draft.originalFinished && !view.read ? <Button action="read" store={store} disabled={blocked}>{connected ? '결말과 이어지는 원작 대목을 읽었어요' : '원작을 읽었어요'}</Button> : null}
   </>;
   const exchange = focus ? <dl className="learning-exchange"><Exchange title={learning?.own ? '내가 한 행동' : '상대가 한 행동'} event={focus} lens={reflection?.lensEvent === focus.id ? reflection.lens : undefined} /><Exchange title="그 뒤 상대의 행동" event={learning?.reply ?? null} /></dl> : null;
   const initialThought = firstThought ? <details id="initial-thought"><summary>체험 전 내 생각</summary><p className="student-text">{firstThought}</p></details> : null;

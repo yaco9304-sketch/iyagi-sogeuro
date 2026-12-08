@@ -4,7 +4,9 @@ import {randomUUID} from 'node:crypto';
 import {RoomStore} from '../server/room-store.js';
 import {createClassroom,joinClassroom,classroomCommand} from '../server/classroom-store.js';
 import {ensembleWorks,ensembleVersion,ensembleWritingVersion,ensembleReflectionForm} from '../dist/ensemble-content.js';
-import {validEnsembleWorld,validReflectionParts,lensScene,createEnsembleWorld,ensembleStep,ensembleChoices,ensembleNode,lastReflectionChoice,reflectionChoices,reflectionChoice} from '../dist/ensemble-engine.js';
+import {ensembleWorldView,validEnsembleWorld,validReflectionParts,lensScene,createEnsembleWorld,ensembleStep,ensembleChoices,ensembleNode,lastReflectionChoice,reflectionChoices,reflectionChoice} from '../dist/ensemble-engine.js';
+import {ensembleTeacherProgress} from '../server/ensemble-flow.js';
+import {classInsight} from '../server/class-insights.js';
 import {getTeacherWriting,teacherWritingText} from '../server/class-writing-store.js';
 import {ensembleSourcePages,ensembleEvidence, ensembleSourceExcerpt} from '../dist/ensemble-learning.js';
 import {ensembleAuthorQuestions} from '../dist/ensemble-literary-data.js';
@@ -60,6 +62,10 @@ for(const episode of Object.keys(ensembleWorks)){
   send(0, first);
   const initial = structuredClone(f.state(0).current.reflection);
   assert.equal(initial.choiceEvent, selected.id);
+  const savedRoom = () => Object.values(f.store.rooms).find(room => room.worlds?.length);
+  const member = f.state(0).me;
+  const progress = saved => ensembleTeacherProgress(saved).pairs.flatMap(p => p.members).find(m => m.id === member);
+  assert.equal(progress(savedRoom()).basis, 'choice');
   const scene = (selected.scene + 1) % ensembleWorks[episode].scenes.length;
   const page = ensembleSourcePages(episode, ensembleVersion, scene)[0];
   const block = page.blocks.findIndex((_,i) => ensembleSourceExcerpt(episode, ensembleVersion, scene, {page:page.index, block:i}));
@@ -68,6 +74,7 @@ for(const episode of Object.keys(ensembleWorks)){
   assert.throws(() => send(1, update), /먼저/);
   assert.throws(() => send(0, {...update, sourceMark:{page:-1,block:0}}));
   assert.throws(() => send(0, {...update, speech:'가'.repeat(501)}));
+  assert.equal(f.state(0).current.read, false);
   const body = f.body(0, update);
   f.cmd(0, body);
   f.cmd(0, body);
@@ -77,7 +84,22 @@ for(const episode of Object.keys(ensembleWorks)){
   assert.throws(() => send(0, update), /이미/);
   const other = JSON.stringify(f.state(2).current);
   assert(!other.includes(text) && !other.includes(update.speech));
-  assert.equal(f.state(0).current.read, false);
+  assert.equal(f.state(0).current.read, true);
+  assert.equal(f.state(1).current.read, false);
+  const room = savedRoom();
+  const world = room.worlds.find(w => w.members.includes(member));
+  assert.deepEqual(world.readers, [member], 'one confirmation even when delivery is retried');
+  const legacy = structuredClone(room);
+  legacy.worlds.find(w => w.members.includes(member)).readers = [];
+  for (const saved of [room, legacy]) {
+    const pair = saved.worlds.find(w => w.members.includes(member));
+    assert(validEnsembleWorld(pair));
+    assert(ensembleWorldView(pair, member).read);
+    assert(progress(saved).read);
+    assert.equal(progress(saved).basis, 'source');
+    assert.deepEqual(classInsight(saved).original.map(row => row.count), [1, 1]);
+  }
+  assert.deepEqual(legacy.worlds.find(w => w.members.includes(member)).readers, [], 'reading an old record does not rewrite it');
   const mine = getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.find(r=>r.nickname==='학생1');
   assert.equal(mine.revision,2);
   const excerpt = ensembleSourceExcerpt(episode, ensembleVersion, scene, mark).text;

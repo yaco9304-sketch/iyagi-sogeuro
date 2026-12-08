@@ -156,7 +156,7 @@ for (const [episode, role] of [['palace-draft-v4', 'rabbit'], ['everlasting-shir
     assert(g.pairs.every(p => work.endings.some(e => e.title === p.ending)));
     for (let i = 0; i < 4; i++) ensembleAction(f, i, 'read-original');
     ensembleAction(f, 0, 'reflect', { speech: '원작의 말을 근거로 한 내 생각', sourceScene: 0 });
-    assert.deepEqual(f.insight(1).original, [{ label: '원작 읽음', count: 4 }, { label: '원작 대목을 짚어 감상 제출', count: 1 }]);
+    assert.deepEqual(f.insight(1).original, [{ label: '결말 원작 대목 확인함', count: 4 }, { label: '원작 대목을 짚어 감상 제출', count: 1 }]);
     assert.equal(f.insight(2), null, 'the second group has not started');
     assert(!JSON.stringify(f.insight(1)).includes('원작의 말을 근거로'), 'no written words in the panel');
     assertStudentsBlind(f);

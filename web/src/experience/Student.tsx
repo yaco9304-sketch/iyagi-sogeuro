@@ -85,7 +85,13 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   const position = positionState.key === cacheKey ? positionState.value : restoreScene(cacheKey, solo);
   const choosing = staged && position.choosing;
   const reading = staged && view.myTurn && !choosing;
-  const layout = useFittedScenePassages(passages, reading, true);
+  const exchange = dialogueExchange(view);
+  const lastOwn = view.events.filter(event => event.actor === view.seat).at(-1);
+  const recent = exchange && (exchange.reply ? (lastOwn?.id ?? 0) <= exchange.reply.id : view.node === exchange.scene.replyNode);
+  const reply = view.events.at(-1);
+  const showActionReply = reading && !recent && lastOwn && reply && !reply.private && !lastOwn.private
+    && reply.actor !== view.seat && reply.id === lastOwn.id + 1 && reply.scene === lastOwn.scene;
+  const layout = useFittedScenePassages(passages, reading, true, Boolean(showActionReply));
   const authoredPage = Math.min(position.page, passages.length - 1);
   const afterAnchor = layout.pages.findIndex(page => page.page > authoredPage || (page.page === authoredPage && page.offset > position.offset));
   const index = Math.max(0, (afterAnchor < 0 ? layout.pages.length : afterAnchor) - 1);
@@ -130,17 +136,12 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   const dialogue = dialogueScene(view.episode, view.edition);
   const atFork = dialogue?.node === view.node;
   const chosenLine = dialogueLine(view.episode, view.edition, view.node, draft.selected);
-  const exchange = dialogueExchange(view);
   const answering = exchange && !exchange.reply && view.myTurn && view.node === exchange.scene.replyNode;
-  const lastOwn = view.events.filter(event => event.actor === view.seat).at(-1);
-  const recent = exchange && (exchange.reply ? (lastOwn?.id ?? 0) <= exchange.reply.id : view.node === exchange.scene.replyNode);
-  const reply = view.events.at(-1);
-  const showActionReply = reading && index === 0 && !recent && lastOwn && reply && !reply.private && !lastOwn.private
-    && reply.actor !== view.seat && reply.id === lastOwn.id + 1 && reply.scene === lastOwn.scene;
   const showActions = view.myTurn && (!staged || choosing);
   const RightPage = showActions ? 'form' : 'div';
   const phase = view.myTurn ? choosing ? 'decision' : 'reading' : 'partner';
-  const passage = <ScenePassage text={active?.text ?? ''} layout={layout} sample={passages[0] ?? ''} />;
+  const passage = <ScenePassage text={active?.text ?? ''} layout={layout} sample={passages[0] ?? ''} first={index === 0}
+    firstPageReply={showActionReply && <section className="dialogue-receipt" tabIndex={0} aria-label="내 행동에 돌아온 반응"><RecentExchange view={view} solo={solo} /></section>} />;
   const referenceLinks = <div className="footer-actions">{upgrade ? <Button action="restart" store={store}>확장판으로 새로 시작</Button> : null}<Button action="history" store={store}>지금까지 오간 말</Button><Button action="reading" store={store}>원작 찾아보기</Button>{canGoBack && <button type="button" onClick={store.previousChoice}>← 이전 선택으로</button>}</div>;
 
   return <div className="paper-book paper-book--scene">
@@ -178,7 +179,6 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
             {closed && <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p>}
             {paused && <p className="waiting">선생님이 잠시 멈췄어요.</p>}
             {recent && <section className="dialogue-receipt" tabIndex={0} aria-label="이 장면에서 오간 말"><SpokenExchange view={view} solo={solo} exchange={exchange} /></section>}
-            {showActionReply && <section className="dialogue-receipt" tabIndex={0} aria-label="내 행동에 돌아온 반응"><RecentExchange view={view} solo={solo} /></section>}
             {reading ? passage : <>
               <StateBoard board={board} motionKey={String(view.revision)} compact={staged && (view.myTurn ? choosing : streamlinedTurn)} folded={choosing && hasDeepEnsemble(view.edition)} />
               {recent ? null : staged && choosing && view.myTurn && view.events.length ? <details className="decision-exchange"><summary>방금 오간 말과 행동</summary><RecentExchange view={view} solo={solo} /></details> : <RecentExchange view={view} solo={solo} />}

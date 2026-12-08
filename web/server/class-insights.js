@@ -5,7 +5,7 @@
 // and written words stay out: the teacher reads labels, and the writing panel holds the words.
 import { readFileSync } from 'node:fs';
 import { isEnsemble, ensembleWork } from '../dist/ensemble-content.js';
-import { ensembleNode, ensembleEnding } from '../dist/ensemble-engine.js';
+import { ensembleNode, ensembleEnding, hasReadEndingExcerpt } from '../dist/ensemble-engine.js';
 import { dialogueDefinitionFor, isDialogueActivity } from '../dist/dialogue-activity.js';
 import { isReadingActivity } from '../dist/reading-activity.js';
 import { choiceScene } from '../dist/discussion-engine.js';
@@ -88,7 +88,7 @@ function ensembleInsight(room) {
     endings: (work.endings || []).map(e => e.title),
     pairs,
     original: [
-      { label: '원작 읽음', count: seats.filter(s => s.world.readers.includes(s.id)).length },
+      { label: '결말 원작 대목 확인함', count: seats.filter(s => hasReadEndingExcerpt(s.world, s.id)).length },
       { label: '원작 대목을 짚어 감상 제출', count: seats.filter(s => s.world.reflections[s.id] && (s.world.reflections[s.id].kind !== 'choice' || s.world.reflections[s.id].addition)).length },
     ],
   };

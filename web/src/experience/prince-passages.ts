@@ -21,7 +21,7 @@ export function passagePages(text: string, target = 220): string[] {
 
 export type FittedPassage = { page: number; offset: number; text: string };
 
-export function fitPassages(pages: readonly string[], fits: (text: string) => boolean, continuous = false): FittedPassage[] {
+export function fitPassages(pages: readonly string[], fits: (text: string, leaf: number) => boolean, continuous = false): FittedPassage[] {
   const fitted: FittedPassage[] = [];
   if (continuous && pages.length > 1) {
     // Reflow scene prose across its old page breaks, keeping saved (page, offset) bookmarks.
@@ -35,7 +35,7 @@ export function fitPassages(pages: readonly string[], fits: (text: string) => bo
     });
   }
   pages.forEach((text, page) => {
-    if (fits(text) || !text.trim()) {
+    if (fits(text, fitted.length) || !text.trim()) {
       fitted.push({ page, offset: 0, text });
       return;
     }
@@ -46,7 +46,7 @@ export function fitPassages(pages: readonly string[], fits: (text: string) => bo
       let low = 0, high = remaining.length;
       while (low < high) {
         const middle = Math.floor((low + high) / 2);
-        if (fits(text.slice(offset, remaining[middle]))) low = middle + 1;
+        if (fits(text.slice(offset, remaining[middle]), fitted.length)) low = middle + 1;
         else high = middle;
       }
       // Keep words intact whenever they fit. A long unbroken word still has to turn a page.
@@ -55,7 +55,7 @@ export function fitPassages(pages: readonly string[], fits: (text: string) => bo
         const characters = Array.from(text.slice(offset, remaining[0]));
         let prefix = characters[0] ?? '';
         for (const character of characters.slice(1)) {
-          if (!fits(prefix + character)) break;
+          if (!fits(prefix + character, fitted.length)) break;
           prefix += character;
         }
         end = offset + Math.max(1, prefix.length);
@@ -64,14 +64,14 @@ export function fitPassages(pages: readonly string[], fits: (text: string) => bo
       const maxEnd = end;
       const tail = text.slice(maxEnd).trim();
       const sentenceEnd = (cut: number) => /[.!?。！？][”’"'」』)]*\s*$/u.test(text.slice(offset, cut));
-      if (tail && (tail.length < Math.max(28, (maxEnd - offset) / 4) || tail.split(/\s+/u).length < 4) && fits(text.slice(end))) {
+      if (tail && (tail.length < Math.max(28, (maxEnd - offset) / 4) || tail.split(/\s+/u).length < 4) && fits(text.slice(end), fitted.length + 1)) {
         const middle = (offset + text.length) / 2;
         const cuts = remaining.slice(0, low).filter(cut => cut < maxEnd && cut > offset);
         cuts.sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle));
         const balanced = cuts.filter(cut => Math.min(cut - offset, text.length - cut) >= (text.length - offset) / 4);
         const substantial = balanced.filter(cut => text.slice(offset, cut).trim().split(/\s+/u).length >= 3
           && text.slice(cut).trim().split(/\s+/u).length >= 3);
-        const cut = [...substantial.filter(sentenceEnd), ...substantial, ...balanced].find(cut => fits(text.slice(cut)));
+        const cut = [...substantial.filter(sentenceEnd), ...substantial, ...balanced].find(cut => fits(text.slice(cut), fitted.length + 1));
         if (cut !== undefined) end = cut;
       } else if (tail && low > 1) {
         const nearby = remaining.slice(0, low).filter(cut => cut - offset >= (maxEnd - offset) * 0.75);

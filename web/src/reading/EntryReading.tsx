@@ -1,8 +1,9 @@
+import { useLayoutEffect, useRef } from 'react';
 import { PaperEdges } from "../components/PaperEdges.js";
 import { Button } from "../components/Button.js";
 import type { Briefing, FirstConfig, FirstReadingState } from '../contracts/ensemble.js';
 
-export type EntryReadingProps = { config: FirstConfig; reading: Pick<FirstReadingState, 'note'>; briefing: Briefing; legacyReading: boolean; compact?: boolean; onBegin(): void; onNote(note: string): void };
+export type EntryReadingProps = { config: FirstConfig; reading: Pick<FirstReadingState, 'note'>; briefing: Briefing; legacyReading: boolean; compact?: boolean; continuing?: boolean; onBegin(): void; onNote(note: string, previous: string): void | Promise<string> };
 type Page = FirstConfig['pages'][number];
 function Passage({ page }: { page: Page }) {
   return <section className="first-reading-passage">
@@ -17,7 +18,38 @@ function Passage({ page }: { page: Page }) {
       </p>)}
   </section>;
 }
-export function EntryReading({ config, reading, briefing, legacyReading, compact = false, onBegin, onNote }: EntryReadingProps) {
+function OpeningNote({note, onNote}: {note: string; onNote: EntryReadingProps['onNote']}) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const displayed = useRef(note), pending = useRef(0), composing = useRef(false);
+  function show(value: string) {
+    if (field.current && field.current.value !== value) field.current.value = value;
+    displayed.current = value;
+  }
+  useLayoutEffect(() => {
+    if (!pending.current && !composing.current) show(note);
+  }, [note]);
+  function save(value: string) {
+    const previous = displayed.current;
+    if (previous === value) return;
+    displayed.current = value;
+    const result = onNote(value, previous);
+    if (result) {
+      const request = ++pending.current;
+      void result.then(saved => {
+        if (request !== pending.current) return;
+        pending.current = 0;
+        if (!composing.current) show(saved);
+      });
+    }
+  }
+  return <textarea ref={field} id="first-reading-note" name="initialThought" rows={2} maxLength={1000}
+    aria-describedby="first-reading-help" defaultValue={note}
+    onCompositionStart={() => { composing.current = true; }}
+    onCompositionEnd={event => { composing.current = false; save(event.currentTarget.value); }}
+    onChange={event => { if (!composing.current) save(event.currentTarget.value); }} />;
+}
+
+export function EntryReading({ config, reading, briefing, legacyReading, compact = false, continuing = false, onBegin, onNote }: EntryReadingProps) {
   const [first, ...rest] = config.pages;
   const frame = briefing?.frame;
   const simplified = compact && !legacyReading;
@@ -48,8 +80,7 @@ export function EntryReading({ config, reading, briefing, legacyReading, compact
             <details className="first-reading-more first-reading-note-box">
               <summary id="first-reading-note-summary">떠오른 생각 쓰기 (선택)</summary>
               <label htmlFor="first-reading-note">떠오른 생각</label>
-              <textarea id="first-reading-note" name="initialThought" rows={2} maxLength={1000}
-                aria-describedby="first-reading-help" value={reading.note} onChange={event => onNote(event.currentTarget.value)} />
+              <OpeningNote note={reading.note} onNote={onNote} />
               <p id="first-reading-help" className="small-note">이 기기에 저장해요. 같은 기기를 쓰는 사람도 볼 수 있어요. 교사나 친구에게 자동 전송하지 않아요.</p>
             </details>
           </form>
@@ -66,7 +97,7 @@ export function EntryReading({ config, reading, briefing, legacyReading, compact
         </section>
       </div>
       <div className="first-reading-actions">
-        <Button type="submit" form="first-reading-form" variant="primary" data-first-reading="start">인물이 되어 시작하기</Button>
+        <Button type="submit" form="first-reading-form" variant="primary" data-first-reading="start">{continuing ? '읽던 장면으로' : '인물이 되어 시작하기'}</Button>
       </div>
     </section>
   </div>;

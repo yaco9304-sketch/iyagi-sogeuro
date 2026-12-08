@@ -83,7 +83,9 @@ try {
       await page.getByRole('button', {name: '내 생각 보관하기', exact: true}).click();
       const check = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)).world.reflections.me, key);
       await page.locator('#submitted-thought').waitFor();
+      const readers = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)).world.readers, key);
       const first = await check();
+      assert.deepEqual(await readers(), [], 'writing about a choice does not confirm reading');
       assert.deepEqual([first.choiceEvent, first.text, first.reasonMode], [selected.id, seat ? replyText : quote, seat ? 'written' : 'quoted']);
       if (seat) assert.equal(first.quote, quote);
       await page.reload();
@@ -99,6 +101,7 @@ try {
       await resume.click();
       const later = await check(), { addition, ...unchanged } = later;
       assert.deepEqual(unchanged, first);
+      assert.deepEqual(await readers(), ['me'], 'marking an original passage survives reopening');
       assert.equal(addition.text ?? '', extra);
       const excerpt = ensembleSourceExcerpt(episode, world.edition, addition.scene, addition.sourceMark);
       assert.equal(await page.getByRole('region', {name:'덧붙인 원작 대목'}).locator('blockquote').innerText(), excerpt.text);
