@@ -1,5 +1,9 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { ExchangeSelect, ResponseHistory } from '../components/FeedbackNote.js';
+import { canRecoverReply } from '../contracts/writing-feedback.js';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
+import { ClassArrival } from "./ClassArrival.tsx";
+import { ClassInvitation } from "./ClassInvitation.tsx";
 import { LiveGroups } from "./LiveGroups.tsx";
 import { ChoiceDistribution } from "./ChoiceDistribution.tsx";
 import { TeacherPrinceSynopsis } from "./TeacherPrinceSynopsis.tsx";
@@ -91,7 +95,7 @@ function Task({
       type="button"
       className="teacher-task"
       data-class-view={view}
-      onClick={() => store.navigate(view)}
+      onClick={() => view === "writing" ? void store.openWriting() : store.navigate(view)}
     >
       <span>
         <strong>{children ?? classViews[view]}</strong>
@@ -230,6 +234,7 @@ function Setup({ state: s, store }: StateProps) {
           <span>모둠</span>
         </div>
         <p id="group-capacity">
+          {m.work} · {m.roles.find(role => role.id === f.role)?.name} · {f.groups}모둠<br />
           한 모둠 4명 · 총{" "}
           {Number.isInteger(Number(f.groups)) ? Number(f.groups) * 4 : "—"}명
         </p>
@@ -344,23 +349,24 @@ function Recover({ state: s, store }: StateProps) {
   );
 }
 type Group = ClassSnapshot["groups"][number];
-function During({ state, store }: StateProps) {
+function During({ state, store, checkOnly, onFilter }: StateProps & { checkOnly: boolean; onFilter: (value: boolean) => void }) {
   const snapshot = state.snapshot;
   if (!snapshot) return null;
   const definition = dialogueDefinitionFor(snapshot);
   const reading = isReadingActivity(snapshot);
   return (
     <>
-      <LiveGroups groups={snapshot.groups.map(group => {
+      <LiveGroups checkOnly={checkOnly} onFilter={onFilter} groups={snapshot.groups.map(group => {
         const playing = group.phase === "playing";
         const waiting = group.waiting.join(", ");
         const facilitator = group.players.find(player => player.facilitator);
         const activity = definition?.work.title ?? (reading ? "제비로 읽는 두 번의 부탁" : "");
         const status = group.phase === "closed" ? "수업 마침" : group.paused ? "잠시 멈춤" : playing ? labels[group.stage] ?? "체험 중" : group.canStart ? "시작 준비됨" : "입장 중";
-        const detail = waiting ? `다음 행동 · ${waiting}` : group.canAdvance ? "다음 장을 여는 선생님 차례" : !definition && !reading && facilitator ? `${facilitator.nickname} · 쪽 넘김` : "";
+        const detail = waiting ? `다음 행동 · ${waiting}` : !group.canAdvance && !definition && !reading && facilitator ? `${facilitator.nickname} · 쪽 넘김` : "";
         return {
           number: group.number,
           status,
+          teacherTurn: playing && !group.paused && group.canAdvance,
           progress: playing ? [{ label: activity, detail }].filter(item => item.label || item.detail) : [],
           disconnected: group.phase === "closed" ? [] : group.players.filter(player => !player.connected && !group.participation?.excluded.some(seat => seat.id === player.id)).map(player => player.nickname),
           writing: !snapshot.writingVersion ? "학생 기기에 글 보관" : group.writingSubmitted === null ? "학생 글 보기에서 제출 확인" : `학생 글 ${group.writingSubmitted}명 제출`,
@@ -702,12 +708,15 @@ const lensLabel = (lens: string) => {
   const label = object(choiceLenses)[lens];
   return typeof label === "string" ? label : lens;
 };
-function Reflection({ value }: { value: RecordView["reflections"][number] }) {
+export function Reflection({ value }: { value: RecordView["reflections"][number] }) {
   const change = object(thoughtChanges)[value.change],
     discussion = object(discussionChanges)[value.discussionChange];
   return (
     <>
       <p>{value.title}</p>
+      {value.choiceLabel && <p>돌아본 선택 · {value.choiceLabel}</p>}
+      {value.quote && <blockquote>체험에서 짚은 구절 · {value.quote}</blockquote>}
+      {value.reasonMode && <p className="small">{value.reasonMode === 'picked' ? '예시 문장을 고름' : value.reasonMode === 'quoted' ? '체험에서 읽은 구절을 짚음' : '자기 말로 씀'}</p>}
       {value.lens ? <p>고른 까닭 · {lensLabel(value.lens)}</p> : null}
       {value.mark ? <blockquote>표시한 말 · {value.mark}</blockquote> : null}
       {value.meaning ? (
@@ -744,13 +753,14 @@ function Reflection({ value }: { value: RecordView["reflections"][number] }) {
       ) : null}
       {value.source.length ? (
         <details>
-          <summary>함께 제출한 근거 대목</summary>
+          <summary>{value.choiceLabel ? '나중에 짚은 원작 대목' : '함께 제출한 근거 대목'}</summary>
           {value.source.map((b, i) => (
             <div key={i}>
               <p className="small">{b.label}</p>
               <p>{b.text}</p>
             </div>
           ))}
+          {value.additionText && <><p className="small">다시 읽고 든 생각</p><p className="user-text">{value.additionText}</p></>}
         </details>
       ) : null}
     </>
@@ -779,9 +789,17 @@ export function FeedbackForm({
       method="post"
       action={`/api/classes/${s.session?.code}/feedback`}
       aria-labelledby={`${id}-label`}
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (!s.revoked && !s.unavailable) void store.feedbackSend(key);
+        if (s.revoked || s.unavailable) return;
+        const form = e.currentTarget, writing = form.closest("#teacher-writing");
+        await store.feedbackSend(key);
+        requestAnimationFrame(() => {
+          if (writing?.isConnected && !form.isConnected &&
+            (document.activeElement === document.body || document.activeElement === writing.closest("dialog"))) {
+            writing.querySelector<HTMLElement>('.teacher-filters [aria-pressed="true"]')?.focus({ preventScroll: true });
+          }
+        });
       }}
     >
       <label id={`${id}-label`} htmlFor={id}>
@@ -791,6 +809,8 @@ export function FeedbackForm({
         {draft.writingRevision}회째 제출한 글을 읽고 남기는 의견입니다. 이
         학생에게만 보입니다. 예: 어느 말이 그 생각을 뒷받침하나요?
       </p>
+      <ExchangeSelect exchanges={record.exchanges ?? []} selected={draft.exchangeId} onSelect={id => store.feedbackExchange(key, id)} />
+      {record.note && <ResponseHistory responses={record.note.responses}/>}
       {note?.text ? (
         <>
           <p className="small">
@@ -867,8 +887,13 @@ function WritingPanel(props: StateProps) {
     w = s.writing,
     group = s.navigation.at(-1) === "writing" ? s.writingGroup : null,
     records = w?.records.filter(record => group === null || record.group === group) ?? [];
+  const [filter, setFilter] = useState<'all' | 'pending' | 'sent'>('all');
+  const hasFeedback = (record: RecordView) => Boolean(record.document.feedback?.text && record.document.feedback.writingRevision === record.document.revision);
+  const sent = records.filter(hasFeedback).length;
+  const visible = records.filter(record => filter === 'all' || hasFeedback(record) === (filter === 'sent'));
   return (
     <section id="teacher-writing">
+      {s.recovery && s.snapshot?.groups.some(g => g.number === s.recovery?.group && g.phase === 'closed') && <RecoveryCode {...props}/>}
       <button
         type="button"
         id="writing-load"
@@ -939,14 +964,20 @@ function WritingPanel(props: StateProps) {
               </p>
             ) : null}
             {records.length ? null : <p>아직 제출한 글이 없습니다.</p>}
-            {records.map((r) => (
+            {records.length > 0 && <div className="teacher-filters" role="group" aria-label="학생 글 표시">
+              <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>전체 글 {records.length}</button>
+              <button type="button" aria-pressed={filter === 'pending'} onClick={() => setFilter('pending')}>피드백 전 {records.length - sent}</button>
+              <button type="button" aria-pressed={filter === 'sent'} onClick={() => setFilter('sent')}>피드백 보냄 {sent}</button>
+            </div>}
+            {records.length > 0 && !visible.length && <p role="status">{filter === 'pending' ? '모든 글의 최신 제출본에 피드백을 보냈습니다.' : '최신 제출본에 피드백을 보낸 글이 없습니다.'}</p>}
+            {visible.map((r) => (
               <details
                 key={`${r.document.round}:${r.document.participant}`}
                 id={`writing-${r.document.round}-${r.document.participant}`}
               >
                 <summary>
                   {r.group}모둠 {r.document.nickname} · 제출{" "}
-                  {r.document.revision}회
+                  {r.document.revision}회 · {hasFeedback(r) ? '피드백 보냄' : '피드백 전'}
                 </summary>
                 {s.snapshot?.writingVersion !== readingWritingVersion ? (
                   <>
@@ -990,6 +1021,8 @@ function WritingPanel(props: StateProps) {
                   </>
                 ) : null}
                 <FeedbackForm {...props} record={r} />
+                {canRecoverReply(s.snapshot?.groups,r.group,r.document.participant,r.note) &&
+                  <Command {...props} command={{type:"recover",group:r.group,player:r.document.participant}}>답장을 다시 열 복구코드 받기</Command>}
               </details>
             ))}
           </>
@@ -1013,6 +1046,7 @@ function RecoveryCode({ state, store }: StateProps) {
   ) : null;
 }
 export function ClassTeacher({ store, studentBase = "" }: Props) {
+  const [checkClass, setCheckClass] = useState<string | null>(null);
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot),
     view = state.navigation.at(-1) ?? "home",
     root = useRef<HTMLDivElement>(null),
@@ -1094,7 +1128,7 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
         </button>
       </>
     );
-  else if (view === "during") body = <During {...props} />;
+  else if (view === "during") body = <During {...props} checkOnly={checkClass === s.code} onFilter={value => setCheckClass(value ? s.code : null)} />;
   else if (view === "group") {
     const group = s.groups.find(item => item.number === state.group);
     body = group ? <>
@@ -1121,9 +1155,9 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
     body = (
       <>
         <p>
-          학생들에게 위 수업 코드 하나를 알려 주세요. 참가와 준비 상태는 모둠
-          진행에서 확인합니다.
+          모둠 번호를 누르면 어떤 학생이 들어왔는지 볼 수 있어요.
         </p>
+        <ClassArrival groups={s.groups} openGroup={group => store.navigate("group", group)} />
         <Assignments {...props} />
         <Task store={store} view="monitor" />
       </>
@@ -1226,21 +1260,14 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
                 {s.groups.length}모둠
               </p>
             </div>
-            <div>
-              <span className="small">학생에게 알려 줄 수업 코드</span>
-              <div className="join-code">{s.code}</div>
-              <button
-                type="button"
-                id="class-copy"
-                onClick={() => {
-                  void store.copy("link", studentBase);
-                }}
-              >
-                참가 링크 복사
-              </button>
-            </div>
+            {!s.closed && <ClassInvitation key={s.code} code={s.code} title={work.title} studentBase={studentBase} />}
           </header>
           <nav className="class-section-links" aria-label="수업 기능">
+            {view === "monitor" && s.groups.some(g => g.phase === "lobby") && (
+              <button type="button" data-class-view="prepare" onClick={() => store.navigate("prepare")}>
+                참가 준비
+              </button>
+            )}
             <button
               type="button"
               data-class-view="monitor"

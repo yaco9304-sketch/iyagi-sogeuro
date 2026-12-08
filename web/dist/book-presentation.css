@@ -89,9 +89,9 @@ html[data-contrast="contrast"] .experience .chapter-nav { background: #fff; }
  text-align: start;
  word-break: keep-all;
  overflow-wrap: anywhere;
- text-wrap: pretty;
 }
 .experience :where(.scene-text, .response-block p, .event-page > p, .reader-prose p) { max-inline-size: 40em; max-inline-size: 40ic; }
-.experience :where(h1, h2, .choice-card span, .reader-choices label > span) { text-wrap: balance; }
+.experience :where(.choice-card span, .reader-choices label > span) { text-wrap-style: balance; }
+.experience textarea { text-wrap-style: pretty; }
 .experience :is(.choice-card, .reader-choices label) { text-align: start; align-items: flex-start; }
 .experience :is(.choice-card, .reader-choices label) > input { margin-block-start: .35em; }

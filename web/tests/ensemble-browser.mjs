@@ -302,6 +302,11 @@ try {
     for (const page of students.slice(1)) await openOriginal(page);
     for (const [index, page] of students.entries()) {
       if (discussion) {
+        const olderPrompts = page.getByText('결말과 원작도 함께 이야기하기', {exact: true});
+        if (await olderPrompts.count()) {
+          await page.locator('[data-class-fork]').waitFor();
+          await olderPrompts.click();
+        }
         await page.locator('.pair-discussion').waitFor();
         assert.equal(await page.locator('.learning-comparisons').evaluate(element => element.open), false);
         if (index === 0) assert(await page.locator('#submitted-thought').isVisible());

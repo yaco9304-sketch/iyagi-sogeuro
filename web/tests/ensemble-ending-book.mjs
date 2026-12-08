@@ -64,7 +64,7 @@ try {
       }
 
       const viewportResults = [];
-      for (const [width, height] of [[1024,768], [390,844], [320,568]]) {
+      for (const [width, height] of [[1024,768], [844,390], [667,375], [390,844], [320,568]]) {
         await page.setViewportSize({ width, height });
         if (viewportResults.length) {
           const earlier = page.getByRole('button', { name: '앞쪽', exact: true });

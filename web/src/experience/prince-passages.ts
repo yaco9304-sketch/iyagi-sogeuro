@@ -64,7 +64,7 @@ export function fitPassages(pages: readonly string[], fits: (text: string) => bo
       const maxEnd = end;
       const tail = text.slice(maxEnd).trim();
       const sentenceEnd = (cut: number) => /[.!?。！？][”’"'」』)]*\s*$/u.test(text.slice(offset, cut));
-      if (tail && (tail.length < 28 || tail.split(/\s+/u).length < 4) && fits(text.slice(end))) {
+      if (tail && (tail.length < Math.max(28, (maxEnd - offset) / 4) || tail.split(/\s+/u).length < 4) && fits(text.slice(end))) {
         const middle = (offset + text.length) / 2;
         const cuts = remaining.slice(0, low).filter(cut => cut < maxEnd && cut > offset);
         cuts.sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle));
@@ -75,7 +75,8 @@ export function fitPassages(pages: readonly string[], fits: (text: string) => bo
         if (cut !== undefined) end = cut;
       } else if (tail && low > 1) {
         const nearby = remaining.slice(0, low).filter(cut => cut - offset >= (maxEnd - offset) * 0.75);
-        end = nearby.reverse().find(sentenceEnd) ?? maxEnd;
+        nearby.reverse();
+        end = nearby.find(cut => /\n[\t ]*\n\s*$/u.test(text.slice(offset, cut))) ?? nearby.find(sentenceEnd) ?? maxEnd;
       }
       fitted.push({ page, offset, text: text.slice(offset, end) });
       offset = end;

@@ -1,9 +1,10 @@
+import { choiceExchange } from '../dist/feedback-exchange.js';
 import { dialogueLine } from '../dist/ensemble-content-v13.js';
 import { ensembleReadings } from '../dist/ensemble-readings.js';
-import { ensembleEvidence, ensembleSourcePages } from '../dist/ensemble-learning.js';
+import { ensembleEvidence, ensembleSourceExcerpt, ensembleSourcePages } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
 import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, canReflectIndividually, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens, lastReflectionChoice } from '../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, validEnsembleWorld, validReflectionParts, validEndingLens, isRecalledQuote, ownDecisions, reflectionChoices, reflectionChoice, validSourceAddition } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 import { choiceLenses } from '../dist/reading-support.js';
 const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',status=409)=>{if(!ok)throw new RoomError(status,text);};
@@ -49,15 +50,27 @@ export function ensembleCommand(room,player,input){
  const index=room.worlds.findIndex(w=>w.members.includes(player.id));need(index>=0,'이 모둠의 인물이 아니에요.',403);
  const world=room.worlds[index];
  need(input.ensembleRevision===world.revision,'상대의 응답이 도착했어요. 현재 상황을 확인해 주세요.');
+ if (input.action !== 'reflect-choice') need(input.choiceEvent === undefined && input.reasonMode === undefined && input.quote === undefined, '요청 형식을 확인해 주세요.', 400);
  if(input.action==='read-original'){
   need(input.speech===undefined&&input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined&&input.lens===undefined&&input.lensEvent===undefined,'요청 형식을 확인해 주세요.',400);
   need(world.node==='end');if(!world.readers.includes(player.id))world.readers.push(player.id);
+ }else if(input.action==='reflect-add-source'){
+  const first = world.reflections[player.id];
+  need(world.node === 'end' && room.reflectionForm === reflectionForm && first?.kind === 'choice', '먼저 내 선택에 대한 감상을 남겨 주세요.');
+  need(!first.addition, '이 감상에 이미 원작을 덧붙였어요.');
+  need(input.meaning === undefined && input.extra === undefined && input.lens === undefined && input.lensEvent === undefined, '요청 형식을 확인해 주세요.', 400);
+  const addition = {scene: input.sourceScene, sourceMark: input.sourceMark, ...(input.speech === undefined ? {} : {text: input.speech})};
+  need(validSourceAddition(world.episode, world.edition, addition), '원작에서 짚은 말과 덧붙일 생각을 확인해 주세요.', 400);
+  first.addition = structuredClone(addition);
  }else if(input.action==='reflect'||input.action==='reflect-choice'){
   const aboutChoice=input.action==='reflect-choice';
   need((input.lens===undefined&&input.lensEvent===undefined) || (asksLensAtEnding(room.activityVersion)&&validEndingLens(world,player.id,input)),'행동을 고른 까닭을 다시 골라 주세요.',400);
   if(aboutChoice){
-   const choice=lastReflectionChoice(world.episode,world.edition,world.events,world.members.indexOf(player.id));
+   const choice=reflectionChoice(world.episode,world.edition,world.events,world.members.indexOf(player.id),input.choiceEvent);
    need(room.reflectionForm===reflectionForm && world.node==='end' && choice && choice.scene===input.sourceScene,'체험에서 고른 행동을 확인해 주세요.');
+   if (input.quote !== undefined) need(input.reasonMode !== 'quoted' && isRecalledQuote(world, player.id, choice.id, input.quote), '이 장면에 나온 구절을 골라 주세요.', 400);
+   if (input.reasonMode === 'quoted') need(choice && isRecalledQuote(world, player.id, choice.id, input.speech), '이 장면에서 실제로 읽은 구절을 골라 주세요.', 400);
+   need(input.reasonMode === undefined || ['picked', 'written', 'quoted'].includes(input.reasonMode), '감상을 남긴 방법을 확인해 주세요.', 400);
    need(input.sourceMark===undefined && input.meaning===undefined && input.extra===undefined,'요청 형식을 확인해 주세요.',400);
   }else if(canReflectIndividually(room.episode,room.activityVersion)){
    need(world.node==='end' && world.readers.includes(player.id),'원작을 읽은 뒤 내 생각을 제출할 수 있어요.');
@@ -71,7 +84,18 @@ export function ensembleCommand(room,player,input){
   need(aboutChoice || room.reflectionForm!==reflectionForm || (input.sourceMark!==undefined && input.meaning!==undefined),'작품에서 말을 짚고, 그 말에서 알 수 있는 것을 적어 주세요.',400);
   need(room.reflectionForm===reflectionForm || (input.meaning===undefined && input.extra===undefined),'요청 형식을 확인해 주세요.',400);
   need(!world.reflections[player.id],'이미 제출한 생각이에요. 내 기록에서 확인해 주세요.');
-  world.reflections[player.id]={...(aboutChoice?{kind:'choice'}:{}),text:input.speech.trim(),scene:input.sourceScene,...(input.sourceMark===undefined?{}:{sourceMark:structuredClone(input.sourceMark)}),...(input.meaning===undefined?{}:{meaning:input.meaning.trim()}),...(input.extra===undefined?{}:{extra:{kind:input.extra.kind,text:input.extra.text.trim()}}),...(input.lens===undefined?{}:{lens:input.lens,lensEvent:input.lensEvent}),requestId:input.requestId};room.acks.done[player.id]=true;
+  world.reflections[player.id] = {
+   text: input.speech.trim(), scene: input.sourceScene, requestId: input.requestId,
+   ...(aboutChoice ? {kind: 'choice'} : {}),
+   ...(input.choiceEvent === undefined ? {} : {choiceEvent: input.choiceEvent}),
+   ...(input.quote === undefined ? {} : {quote: input.quote}),
+   ...(input.reasonMode === undefined ? {} : {reasonMode: input.reasonMode}),
+   ...(input.sourceMark === undefined ? {} : {sourceMark: structuredClone(input.sourceMark)}),
+   ...(input.meaning === undefined ? {} : {meaning: input.meaning.trim()}),
+   ...(input.extra === undefined ? {} : {extra: {kind: input.extra.kind, text: input.extra.text.trim()}}),
+   ...(input.lens === undefined ? {} : {lens: input.lens, lensEvent: input.lensEvent}),
+  };
+  room.acks.done[player.id] = true;
  }else{
   need(input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined&&input.lensEvent===undefined,'요청 형식을 확인해 주세요.',400);
   need(input.lens===undefined||room.reflectionForm===reflectionForm,'요청 형식을 확인해 주세요.',400);
@@ -101,8 +125,40 @@ export function ensembleTeacherProgress(room){
 }
 // v1–v4 keep the lens on each event; from v5 the reflection names the one action it asks about.
 const lensSummary=(room,w,seat)=>{const scenes=ensembleWork(room.episode,room.activityVersion).scenes,ending=w.reflections[w.members[seat]],chosen=ending?.lens?w.events.filter(e=>e.id===ending.lensEvent).map(e=>({...e,lens:ending.lens})):[];const lenses=[...w.events.filter(e=>e.actor===seat&&e.lens),...chosen].map(e=>`${scenes[e.scene].title}: ${choiceLenses[e.lens]}`);return lenses.length?{lens:lenses.join(' / ')}:{};};
+function submittedReflection(room, world, id, seat) {
+ const first = world.reflections[id];
+ if (!first) return [];
+ const work = ensembleWork(room.episode, room.activityVersion);
+ const entry = {title: work.scenes[first.scene].title, text: first.text, ...lensSummary(room, world, seat)};
+ if (first.kind === 'choice') {
+  const choice = reflectionChoice(room.episode, room.activityVersion, world.events, seat, first.choiceEvent);
+  const addition = first.addition;
+  return [{...entry, kind: 'choice', choiceLabel: choice ? choice.role + ' · ' + (choice.speech || choice.label) : '',
+   ...(first.quote ? {quote: first.quote} : {}),
+   ...(first.reasonMode ? {reasonMode: first.reasonMode} : {}),
+   ...(addition ? {source: ensembleSourceExcerpt(room.episode, room.activityVersion, addition.scene, addition.sourceMark), additionText: addition.text ?? ''} : {})}];
+ }
+ return [{...entry, ...(first.meaning ? {meaning: first.meaning} : {}), ...(first.extra ? {extra: structuredClone(first.extra)} : {}),
+  source: ensembleEvidence(room.episode, room.activityVersion, first.scene, first.sourceMark) || {label: '원작 요약', text: work.scenes[first.scene].original}}];
+}
+function exchangesForReflection(room, world, id, seat) {
+ const first = world.reflections[id];
+ if (!first) return [];
+ const work = ensembleWork(room.episode, room.activityVersion);
+ const seen = ensembleWorldView(world, id).events;
+ const choices = room.activityVersion === 'ensemble-v15' ? reflectionChoices(room.episode, room.activityVersion, seen, seat) : ownDecisions(room.episode, room.activityVersion, seen, seat);
+ const selected = first.kind === 'choice' ? reflectionChoice(room.episode, room.activityVersion, seen, seat, first.choiceEvent) : null;
+ const ordered = selected ? [selected, ...choices.filter(e => e.id !== selected.id)] : choices;
+ const exchanges = ordered.map(choice => choiceExchange(room.episode, room.activityVersion, seen, choice, work.scenes[choice.scene].title));
+ const marked = first.kind === 'choice' ? first.addition : first;
+ if (marked?.sourceMark) {
+  const source = ensembleSourceExcerpt(room.episode, room.activityVersion, marked.scene, marked.sourceMark);
+  if (source) exchanges.push({id: 'mark-source-' + marked.scene, title: source.title, lines: [{speaker: '내가 짚은 구절', text: source.text}]});
+ }
+ return exchanges;
+}
 export function ensembleWritingRecords(store,c){
- return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.map((id,seat)=>({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWork(room.episode,room.activityVersion).roles[seat],episode:room.episode,round:room.round,revision:1,
+ return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.map((id,seat)=>({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWork(room.episode,room.activityVersion).roles[seat],episode:room.episode,round:room.round,revision:w.reflections[id]?.addition?2:1,
  speeches:w.events.filter(e=>e.actor===seat&&e.speech).map(e=>({text:e.speech,meaning:e.label,speaker:e.role,response:(()=>{const reply=w.events.find(next=>next.id>e.id&&next.actor!==seat&&!next.private);return reply?[reply.label,reply.speech].filter(Boolean).join(' · '):'이후 상대의 응답 없음';})(),requestId:e.requestId})),
- reflections:w.reflections[id]?[{title:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].title,text:w.reflections[id].text,...lensSummary(room,w,seat),...(w.reflections[id].meaning?{meaning:w.reflections[id].meaning}:{}),...(w.reflections[id].extra?{extra:structuredClone(w.reflections[id].extra)}:{}),...(w.reflections[id].kind==='choice'?{}:{source:ensembleEvidence(room.episode,room.activityVersion,w.reflections[id].scene,w.reflections[id].sourceMark)||{label:'원작 요약',text:ensembleWork(room.episode,room.activityVersion).scenes[w.reflections[id].scene].original}})}]:[],history:[]})));});
+ exchanges:exchangesForReflection(room,w,id,seat),reflections:submittedReflection(room,w,id,seat),history:[]})));});
 }

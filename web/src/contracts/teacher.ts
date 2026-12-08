@@ -1,3 +1,5 @@
+import { parseExchange, parseNote } from './writing-feedback.ts';
+import { parseReflection } from './class-reflection.ts';
 import { isWorkId, object, text, workId } from './common.ts';
 import { parseClassInsight } from './class-insight.ts';
 import type { WorkId } from './common.js';
@@ -79,9 +81,10 @@ export function parseWriting(value: unknown) {
     records: list(w.records, item => {
       const r = object(item);
       return {
+        round: text(r.round), revision: number(r.revision), feedback: parseNote(r.feedback), exchanges: list(r.exchanges ?? [], parseExchange),
         participant: text(r.participant), group: number(r.group), pair: r.pair == null ? null : number(r.pair), nickname: text(r.nickname),
         speeches: list(r.speeches, item => { const s = object(item); return { meaning: text(s.meaning), text: text(s.text) }; }),
-        reflections: list(r.reflections, item => { const f = object(item), extra = f.extra == null ? null : object(f.extra), source = f.source == null ? null : object(f.source); return { title: text(f.title), text: text(f.text), meaning: typeof f.meaning === 'string' ? f.meaning : '', lens: typeof f.lens === 'string' ? f.lens : '', extra: extra ? { kind: text(extra.kind), text: text(extra.text) } : null, source: source && typeof f.meaning === 'string' ? { label: text(source.label), text: text(source.text) } : null }; }),
+        reflections: list(r.reflections, parseReflection),
       };
     }),
   };

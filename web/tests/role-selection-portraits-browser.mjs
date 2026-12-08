@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import {rolePaths} from '../dist/role-paths.js';
-import {selectSoloRole} from './book-selection-journey.mjs';
+import { connectedEntry } from '../dist/connected-entry.js';
+import { soloRoleBriefing } from '../dist/solo-role-briefing.js';
+import { editorialData } from '../dist/editorial-copy.js';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
-import { chromium } from 'playwright-core';
+import { chromium, webkit } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { getEpisode } from '../dist/episode-registry.js';
@@ -17,10 +19,11 @@ const selection = candidate && JSON.parse(await readFile(join(candidate, 'gpt/pr
 const server = createServer({ store: new RoomStore() });
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
-const proof = { origin, candidate: candidate || null, scope: 'Chrome viewport and touch emulation; no actual device or visual-review claim', cases: [], errors: [], screenshots: [] };
+const useWebKit = process.env.IYAGI_BROWSER === 'webkit';
+const browser = useWebKit ? await webkit.launch() : await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const proof = { origin, candidate: candidate || null, scope: (useWebKit ? 'WebKit' : 'Chrome') + ' viewport and touch emulation', cases: [], errors: [], screenshots: [] };
 try {
-  for (const [width, height] of [[1180, 820], [820, 1180], [1366, 768]]) for (const scale of [100, 125]) {
+  for (const [width, height] of [[1180, 820], [820, 1180], [1366, 768], [390, 844]]) for (const scale of [100, 125]) {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 1300, reducedMotion: 'reduce' });
     await context.addInitScript(scale => localStorage.setItem('iyagi-reading-settings', JSON.stringify({ scale })), scale);
     const page = await context.newPage();
@@ -40,7 +43,19 @@ try {
       const roles = getEpisode(id).roles.filter(r=>!rolePaths[id].reading.includes(r.id));
       for (const role of roles) {
         const input = page.locator(`[name="role"][value="${role.id}"]`);
-        await selectSoloRole(page,role.id);
+        const profile = page.getByRole('dialog', { name: role.name + '의 처지', exact: true });
+        assert.equal(await page.locator('.role-option').getByText('걸리는 것', { exact: true }).count(), 0);
+        if (width < 1300) await input.tap();
+        else { await input.focus(); await page.keyboard.press('Enter'); }
+        await profile.waitFor();
+        const facts = editorialData(connectedEntry(id, role.id)?.briefing ?? soloRoleBriefing(id, role.id)).frame;
+        assert.deepEqual(await profile.locator('dt').allTextContents(), ['내가 아는 일', '걸리는 것']);
+        assert.deepEqual(await profile.locator('dd').allTextContents(), [facts.known, facts.constraint]);
+        assert(await profile.locator('[data-action=start-solo]').isVisible());
+        if (width === 1366) await page.keyboard.press('Escape');
+        else await profile.getByRole('button', { name: '다른 인물 보기' }).click();
+        await profile.waitFor({ state: 'hidden' });
+        assert(await input.evaluate(el => document.activeElement === el));
         const result = await page.locator(`.solo-book-details [data-portrait="${role.id}"]`).evaluate(async element => {
           const style = getComputedStyle(element);
           const src = style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
@@ -67,6 +82,17 @@ try {
     }
     await context.close();
   }
+  const tablet = await browser.newPage({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+  await tablet.goto(origin + '/#solo');
+  await openSoloBook(tablet, 'palace-draft-v4');
+  await tablet.evaluate(() => document.fonts.ready);
+  const card = tablet.locator('.role-option:has(input:checked)');
+  const introduction = card.locator('.role-card-stake');
+  assert(await introduction.isVisible());
+  assert.equal(await tablet.getByText(await introduction.innerText(), { exact: true }).count(), 1,
+    'the selected introduction appears once in the role picker');
+  assert(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  await tablet.close();
   assert.deepEqual(proof.errors, []);
   proof.result = 'pass';
 } catch (error) {

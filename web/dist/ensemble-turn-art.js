@@ -28,6 +28,7 @@ function rabbit(view, base, last) {
   if (['travel-condition', 'turtle-condition', 'escort'].includes(node)) {
     return node === 'escort' ? [art['tokki-doorway'], plate['tokki-threshold']] : [plate['tokki-threshold'], art['tokki-doorway']];
   }
+  if (last?.node === 'relay' && seat === 1) return [plate['turtle-court-pov-v1'], plate['tokki-court-v1']];
   if (last?.actor === 0) return [art.t01b, plate['turtle-court-pov-v1'], art.rabbit];
   if (last?.actor === 1) return [last.action === 'quote' ? art.t02b : plate['turtle-court-pov-v1'], plate['tokki-court-v1'], art.court];
   return [base, plate['tokki-court-v1']];
@@ -110,6 +111,7 @@ function prince(view, base, last) {
     const jewelChanged = [art.p03b, art.p04, art.p05].includes(base);
     if (clip && !jewelChanged) return [{ src: clip.poster, width: clip.width, height: clip.height, alt: clip.description }, base, plate['prince-stone-ledge']];
   }
+  if (node === 'ruby-request' && seat === 0 && !last) return [art['ruby-before'], base];
   if (base === art['prince-night-roofs']) return [base, plate['sapphire-roof-v2']];
   if (base === art.p03b) return [base, plate['prince-one-eye']];
   if (base === art.p05) return [base, plate['prince-gold-shoulder']];
@@ -157,7 +159,7 @@ const passageCues = {
     relay: [['왕이 왜 나를 보냈는지', plate['tokki-rabbit-ride-v2']], ['토끼가 입을 열자', null]],
   },
   'happy-prince-v1': {
-    'ruby-request': [['해가 진 뒤', plate['prince-swallow-pov-v1']], ['사람들은 높은 기둥', plate['prince-pov-v2']], ['작은 집에 창 하나', art['prince-night-roofs']], ['내 발치에 작은 제비', null]],
+    'ruby-request': [['해가 진 뒤', plate['prince-swallow-pov-v1']], ['사람들은 높은 기둥', plate['prince-pov-v2']], ['작은 집에 창 하나', art['prince-night-roofs']], ['내 발치에 작은 제비', art['ruby-before']]],
   },
   'everlasting-shirt-v1': {
     shoes: [['그렇다고 뭐든', plate['shirt-class-v1']], ['추운 아침', plate['shirt-exercise']], ['처음에는 신발', null]],

@@ -1,4 +1,4 @@
-import {putTeacherFeedback, getStudentWriting,putStudentWriting,getTeacherWriting,deleteTeacherWriting,teacherWritingText} from './server/class-writing-store.js';
+import {getFeedbackNote,putFeedbackResponse,putTeacherFeedback, getStudentWriting,putStudentWriting,getTeacherWriting,deleteTeacherWriting,teacherWritingText} from './server/class-writing-store.js';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { createClassroom, classroomInfo, getClassroom, joinClassroom, classroomCommand, recoverTeacher } from './server/classroom-store.js';
@@ -37,10 +37,11 @@ export function requestHandler(store) {
         if (request.headers.origin && ![`http://${host}`, `https://${host}`, 'https://iyagi-sogeuro-teacher.vercel.app'].includes(request.headers.origin)) throw new RoomError(403, '이 화면에서 다시 요청해 주세요.');
         const token = request.headers.authorization?.replace(/^Bearer /, '') || '';
         if (request.method === 'POST' && url.pathname === '/api/classes') return send(response, 201, createClassroom(store, await body(request)));
-        const feedbackPath = url.pathname.match(/^\/api\/classes\/(\d{6})\/feedback$/);
+        const feedbackPath = url.pathname.match(/^\/api\/(classes|rooms)\/(\d{6})\/feedback$/);
         if (feedbackPath) {
+          if (feedbackPath[1] === 'rooms' && request.method === 'GET') return send(response, 200, getFeedbackNote(store, feedbackPath[2], token));
           if (request.method !== 'POST') throw new RoomError(405, '요청 방법을 확인해 주세요.');
-          return send(response, 200, putTeacherFeedback(store, feedbackPath[1], token, await body(request)));
+          return send(response, 200, (feedbackPath[1] === 'classes' ? putTeacherFeedback : putFeedbackResponse)(store, feedbackPath[2], token, await body(request)));
         }
         const writingText = url.pathname.match(/^\/api\/classes\/(\d{6})\/writing\/text$/);
         if (writingText) { if (request.method !== 'GET') throw new RoomError(405, '요청 방법을 확인해 주세요.'); return send(response, 200, teacherWritingText(store, writingText[1], token)); }

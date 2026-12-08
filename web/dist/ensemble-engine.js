@@ -1,6 +1,7 @@
 import { ensembleWork, ensembleVersion, isEnsemble, supportsEnsembleEvidence, hasPartnerResponses, asksLensAtEnding } from './ensemble-content.js';
+import { choiceExchange, containsQuote } from './feedback-exchange.js';
 import { rememberedDialogueReply } from './ensemble-content-v13.js';
-import { ensembleEvidence } from './ensemble-learning.js';
+import { ensembleEvidence, ensembleSourceExcerpt } from './ensemble-learning.js';
 import { ensembleLensScenes } from './ensemble-literary-data.js';
 import { choiceLenses } from './reading-support.js';
 import { studentEndingText, studentSceneText, studentWording } from './ensemble-v12-editorial.js';
@@ -110,18 +111,46 @@ export function ensembleEnding(world, seat) {
  const ending=world.node==='end' ? ensembleWork(world.episode,world.edition).endings?.find(e=>matches(world.facts,e.when)) : null;
  return ending ? {id:ending.id,title:studentWording(world.edition,world.episode,ending.title),text:studentEndingText(world,ending,seat)} : null;
 }
-// Prefer the student’s last decision. A role whose turn never came may reflect on an observed action.
-export function lastReflectionChoice(episode, edition, events, seat) {
- if (edition !== 'ensemble-v15') return null;
+export function ownDecisions(episode, edition, events, seat) {
  const nodes = ensembleWork(episode, edition).nodes;
- return events.findLast(e => e.actor === seat && nodes[e.node]?.kind !== 'bridge' && nodes[e.node]?.choices.length > 1)
-  ?? events.findLast(e => e.actor !== seat && !e.private) ?? null;
+ return events.filter(e => e.actor === seat && nodes[e.node]?.kind !== 'bridge' && nodes[e.node]?.choices.length > 1);
+}
+export function reflectionChoices(episode, edition, events, seat) {
+ if (edition !== 'ensemble-v15') return [];
+ const choices = ownDecisions(episode, edition, events, seat);
+ if (choices.length) return choices;
+ // Some paths end before this seat has a decision. Only offer an action the student saw.
+ const observed = events.findLast(e => e.actor !== seat && !e.private);
+ return observed ? [observed] : [];
+}
+export function reflectionChoice(episode, edition, events, seat, eventId) {
+ const choices = reflectionChoices(episode, edition, events, seat);
+ // Existing submissions and older clients identify the last decision by scene alone.
+ return (eventId === undefined ? choices.at(-1) : choices.find(e => e.id === eventId)) ?? null;
+}
+export function lastReflectionChoice(episode, edition, events, seat) {
+ return reflectionChoice(episode, edition, events, seat, undefined);
+}
+export function validSourceAddition(episode, edition, addition) {
+ return edition === 'ensemble-v15' && isObject(addition) && Number.isInteger(addition.scene)
+  && Object.keys(addition).every(key => ['scene', 'sourceMark', 'text'].includes(key))
+  && Boolean(ensembleWork(episode, edition)?.scenes[addition.scene])
+  && Boolean(ensembleSourceExcerpt(episode, edition, addition.scene, addition.sourceMark))
+  && (addition.text === undefined || writtenText(addition.text, 500));
+}
+export function isRecalledQuote(world, id, eventId, text) {
+ const seen = ensembleWorldView(world, id).events, choice = seen.find(e => e.id === eventId);
+ return choice && containsQuote(choiceExchange(world.episode, world.edition, seen, choice, ''), text);
 }
 function reflectionReady(world, id, r) {
- if (r?.kind !== 'choice') return world.readers.includes(id);
+ if (r?.kind !== 'choice') return world.readers.includes(id) && r?.addition === undefined && r?.choiceEvent === undefined && r?.reasonMode === undefined && r?.quote === undefined;
  const seat = world.members.indexOf(id);
- const choice = lastReflectionChoice(world.episode, world.edition, world.events, seat);
+ const choice = reflectionChoice(world.episode, world.edition, world.events, seat, r.choiceEvent);
  return seat >= 0 && world.node === 'end' && choice && choice.scene === r.scene
+  && (r.reasonMode === undefined || ['picked', 'written', 'quoted'].includes(r.reasonMode))
+  && (r.quote === undefined || (r.reasonMode !== 'quoted' && isRecalledQuote(world, id, choice.id, r.quote)))
+  && (r.reasonMode !== 'quoted' || isRecalledQuote(world, id, choice.id, r.text))
+  && (r.addition === undefined || validSourceAddition(world.episode, world.edition, r.addition))
   && r.sourceMark === undefined && r.meaning === undefined && r.extra === undefined;
 }
 // From ensemble-v5 the lens question is asked at the ending about one of the student's own actions.

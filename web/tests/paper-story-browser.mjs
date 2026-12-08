@@ -193,6 +193,14 @@ try {
     assert.deepEqual(await geometry(page), reading, `${work}: opening choices keeps the book in place`);
     await page.locator('[name=action]').first().check();
     const selection = await page.locator('[name=action]:checked').inputValue();
+    for (const [width, height] of [[667, 375], [844, 390], [1024, 768], [1366, 768]]) {
+      await page.setViewportSize({width, height});
+      const spread = await dimensions(page);
+      assert.equal(spread.columns, 2);
+      assert(Math.abs(spread.artWidth * 2 - spread.width) <= 1, work);
+      assert.equal(await page.locator('[name=action]:checked').inputValue(), selection);
+      await assertPageButton(page, page.locator('#act button[type=submit]'), work + ' landscape decision');
+    }
     await openSpeech(page);
     await page.locator('#speech').fill('화면을 돌려도 선택과 함께 남는 말');
     await page.keyboard.press('Escape');
@@ -267,6 +275,20 @@ try {
     await page.reload();
     await resume.getByRole('button', { name: '이어하기' }).click();
     await page.locator('.paper-ending #stage-title').waitFor();
+    await page.locator('#write-from-play').click();
+    const picker = page.locator('#reflection-choice');
+    if (!await picker.inputValue()) await picker.selectOption({index: 1});
+    const reasons = page.locator('.reflection-reasons button');
+    assert.equal(await reasons.count(), 2, work + ' offers two optional reasons');
+    const reason = await reasons.first().innerText();
+    await reasons.first().click();
+    assert.equal(await page.locator('#reflection-text').inputValue(), reason);
+    const ownWords = reason + ' 다시 읽어 보니 다른 마음도 이해돼요.';
+    await page.locator('#reflection-text').fill(ownWords);
+    await page.getByRole('button', {name:'결말로 돌아가기'}).click();
+    await page.locator('#write-from-play').click();
+    assert.equal(await page.locator('#reflection-text').inputValue(), ownWords);
+    await page.getByRole('button', {name:'결말로 돌아가기'}).click();
     assert.deepEqual((await geometry(page)).book, beforeEnding, `${work}: results keep the same book frame`);
     await page.locator('#open-reading').click();
     await page.locator('.paper-comparison').waitFor();
@@ -292,7 +314,7 @@ try {
     await page.keyboard.press('Escape');
 
     await page.setViewportSize({ width: 844, height: 390 });
-    await page.locator(`[data-full-story="${work}"]`).click();
+    await page.locator(`[data-full-story="${work}"]:visible`).click();
     const dialog = page.locator('.full-story-reader[open]');
     const nav = await dialog.locator('nav').boundingBox();
     assert(nav && nav.y + nav.height <= 390, work);
@@ -307,6 +329,13 @@ try {
     await page.locator('#ensemble').evaluate(() => document.documentElement.dataset.contrast = 'contrast');
     const highContrast = await page.locator('.paper-copy').evaluate(copy => getComputedStyle(copy).backgroundColor);
     assert.equal(highContrast, 'rgb(255, 255, 255)');
+    await page.reload();
+    await resume.getByRole('button', { name: '이어하기' }).click();
+    await page.locator('#write-from-play').click();
+    await page.locator('#reflection-text').fill(ownWords);
+    await page.getByRole('button', {name:'내 생각 보관하기'}).click();
+    await page.getByRole('heading', {name:'내가 남긴 생각'}).waitFor();
+    assert(await page.getByText(ownWords, {exact:true}).isVisible());
     assert.deepEqual(errors, []);
     results.push({ work, seat, landscape, tablet, phone, draftSurvivesRotation: true,
       stableFrame: true, sourceComparison: true, fullStoryNavigation: true, highContrast: true,

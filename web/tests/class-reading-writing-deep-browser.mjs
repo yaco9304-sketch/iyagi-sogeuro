@@ -1,3 +1,4 @@
+import { openRoomRecovery } from './room-entry-journey.mjs';
 import { waitForAsyncCondition } from './wait-async-condition.mjs';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
@@ -37,7 +38,7 @@ try {
   for (let i = 0; i < 4; i++) {
     const p = await page(i === 0 ? 390 : i === 1 ? 320 : i === 2 ? 820 : 1280); students.push(p);
     if (i === 1) await p.route('**/literary-reader-data.json', route => failReaderLoad ? route.fulfill({ status: 503, body: 'unavailable' }) : route.continue());
-    await p.goto(`${origin}/#class:${code}`); await p.locator('#class-code button').click();
+    await p.goto(`${origin}/#class:${code}`);
     await p.locator('#class-name').fill(`학생${i}`); await p.locator('#class-group').selectOption('1');
     await p.getByRole('button', { name: '참가', exact: true }).click();
     await p.locator('[data-reading-room="ready"]').click(); await idle(p);
@@ -84,7 +85,7 @@ try {
       await teacher.locator('#hide-class-recovery').click();
       assert.equal(await teacher.locator('.recovery').count(), 0);
       const returned = await page(390); students[0] = returned;
-      await returned.goto(`${origin}/#group`); await returned.locator('[data-action="entry-recover"]').click();
+      await returned.goto(`${origin}/#group`); await openRoomRecovery(returned);
       await returned.locator('#room-code').fill(codes[0]); await returned.locator('#recovery-code').fill(codes[1]);
       await returned.getByRole('button', { name: '자리로 돌아가기' }).click();
       await returned.getByRole('heading', { name: '내 생각을 먼저 골랐어요' }).waitFor();

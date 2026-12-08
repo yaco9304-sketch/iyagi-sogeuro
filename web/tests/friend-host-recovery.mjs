@@ -5,7 +5,7 @@ import { resolve, join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
-import { openRoomCreate } from './room-entry-journey.mjs';
+import { openRoomCreate, openRoomRecovery } from './room-entry-journey.mjs';
 import { waitForAsyncCondition } from './wait-async-condition.mjs';
 import { prepareDiscussion, chooseInterpretation } from './reading-steps.mjs';
 
@@ -79,7 +79,7 @@ try {
   assert.match(await guests[0].locator('#experience').innerText(), /진행자 연결이 끊겼어요/);
   await shot(guests[0], 'guest-host-away');
   host = await open(390);
-  await host.locator('[data-action="entry-host-recover"]').click();
+  await openRoomRecovery(host, true);
   await host.fill('#room-code', code); await host.fill('#host-recovery-key', key.toLowerCase());
   assert.equal(await host.locator('#room-nickname').count(), 0); await fit(host); await shot(host, 'new-device-recovery-form');
   const requests = [];

@@ -1,45 +1,45 @@
+import type { ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ensembleWork } from '../../dist/ensemble-content.js';
+import { ownDecisions } from '../../dist/ensemble-engine.js';
 import { ensembleEndingPassage } from '../../dist/ensemble-learning.js';
-import { object } from '../contracts/common.js';
+import { KeepLastWords } from '../components/KeepLastWords.js';
 import { PaperEdges } from '../components/PaperEdges.js';
 import { SceneImage } from './Elements.js';
 import { useFittedPassages } from './useFittedPassages.js';
+import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 
-type Props = Pick<ScreenProps<ExtractScreen<'ending'>>, 'screen' | 'store'> & { onRead(): void; onWrite?: (() => void) | undefined };
 type Page = { kind: 'ending' } | { kind: 'outcome' | 'source'; offset: number; text: string } | { kind: 'history'; start: number; end: number };
+export type EndingPosition = { page: Page | null; top: number; trigger: string };
+type Props = Pick<ScreenProps<ExtractScreen<'ending'>>, 'screen' | 'store'> & {
+  teacherReply?: ReactNode;
+  position: EndingPosition | null;
+  onRead(): void;
+  onWrite?: ((position: EndingPosition) => void) | undefined;
+  onRemember?: ((id: number, position: EndingPosition) => void) | undefined;
+};
 
 function isReducedMotion() {
   return document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function EndingBook({ screen, store, onRead, onWrite }: Props) {
+export function EndingBook({ screen, store, position, onRead, onWrite, onRemember, teacherReply }: Props) {
   const { learning, scene } = screen;
   const { view, work, art } = scene;
   const { episode, edition, events, seat } = view;
   const title = view.ending?.title ?? view.title;
+  const endingTitle = <KeepLastWords text={title} />;
   const outcome = view.ending?.text || learning?.aftermath || view.text;
   const source = ensembleEndingPassage(episode, edition, view.ending?.id) ?? screen.pages[0];
   const excerpt = source?.text.trim() ?? '';
   const passages = useMemo(() => [outcome, excerpt], [outcome, excerpt]);
-  const choices = useMemo(() => {
-    const manuscript = ensembleWork(episode, edition);
-    const nodes = manuscript ? object(manuscript.nodes) : {};
-    return events.filter(event => {
-      if (event.actor !== seat) return false;
-      const definition = nodes[event.node];
-      if (!definition) return true;
-      const node = object(definition);
-      return node.kind !== 'bridge' && Array.isArray(node.choices) && node.choices.length > 1;
-    });
-  }, [edition, episode, events, seat]);
+  const choices = useMemo<StoryEvent[]>(() => ownDecisions(episode, edition, events, seat), [edition, episode, events, seat]);
   const highlights = [...new Set([learning?.own?.id, choices.at(-1)?.id])];
   const keyChoices = choices.filter(event => highlights.includes(event.id));
-  const [reading, setReading] = useState(false);
-  const [playing, setPlaying] = useState(() => !isReducedMotion());
+  const [reading, setReading] = useState(Boolean(position?.page));
+  const [playing, setPlaying] = useState(() => !position && !isReducedMotion());
   const [ended, setEnded] = useState(false);
-  const [selected, setSelected] = useState<Page>({ kind: 'ending' });
+  const [selected, setSelected] = useState<Page>(position?.page ?? { kind: 'ending' });
   const [rows, setRows] = useState(2);
   const track = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -137,10 +137,17 @@ export function EndingBook({ screen, store, onRead, onWrite }: Props) {
     setPlaying(false);
     setReading(true);
   }
-  const recapTitle = page.kind === 'ending' ? title : page.kind === 'history' ? '내 선택들' : page.kind === 'outcome' ? '그 뒤에 일어난 일' : '원작과 비교하기';
+  const recapTitle = page.kind === 'ending' ? endingTitle : page.kind === 'history' ? '내 선택들' : page.kind === 'outcome' ? '그 뒤에 일어난 일' : '원작과 비교하기';
   const actions = keyChoices.length ? <ul className="ending-key-actions">{keyChoices.map(choice => <li key={choice.id}>{choice.speech ? '“' + choice.speech + '”' : choice.label}</li>)}</ul> : null;
+  useLayoutEffect(() => {
+    if (position && !position.page && track.current) track.current.scrollTop = position.top;
+  }, [position]);
+  const currentPosition = (trigger: string): EndingPosition => ({page: reading ? page : null, top: track.current?.scrollTop ?? 0, trigger});
   function history(start: number, end: number) {
-    return <ol className="ending-history" start={start + 1}>{choices.slice(start, end).map(choice => <li key={choice.id}><span>{work.scenes[choice.scene]?.title}{episode === 'honggildong-v3' && seat === 1 ? ` · ${choice.role}` : ''}</span>{choice.speech ? '“' + choice.speech + '”' : choice.label}</li>)}</ol>;
+    return <ol className="ending-history" start={start + 1}>{choices.slice(start, end).map(choice => {
+      const entry = <><span>{work.scenes[choice.scene]?.title}{episode === 'honggildong-v3' && seat === 1 ? ` · ${choice.role}` : ''}</span>{choice.speech ? '“' + choice.speech + '”' : choice.label}</>;
+      return <li key={choice.id}>{onRemember ? <button type="button" className="ending-memory-link" data-remember-choice={choice.id} id={'remember-' + choice.id} onClick={() => onRemember(choice.id, currentPosition('remember-' + choice.id))}>{entry}</button> : entry}</li>;
+    })}</ol>;
   }
   return <div className={`paper-book paper-book--scene ending-book${!art ? ' paper-book--text' : ''}`}>
     <PaperEdges />
@@ -152,9 +159,11 @@ export function EndingBook({ screen, store, onRead, onWrite }: Props) {
         {reading ? <div className="ending-book-pages">
           <header className="ending-book-heading">
             <div className="ending-heading-ruler" aria-hidden="true">
-              <h1>{title}</h1>{source && <p className="ending-source-label">{source.title}</p>}
+              <h1>{endingTitle}</h1>{source && <p className={onWrite ? 'ending-source-label ending-source-link' : 'ending-source-label'}>{source.title}{onWrite ? ' ↗' : ''}</p>}
             </div>
-            <div><h1 ref={heading} id="stage-title" tabIndex={-1}>{recapTitle}</h1>{page.kind === 'source' && source ? <p className="ending-source-label">{source.title}</p> : null}</div>
+            <div><h1 ref={heading} id="stage-title" tabIndex={-1}>{recapTitle}</h1>{page.kind === 'source' && source ? onWrite
+              ? <button className="ending-source-label ending-source-link" id="open-reading" type="button" onClick={onRead} aria-label={source.title + ' 원작 대목 읽기'}>{source.title} ↗</button>
+              : <p className="ending-source-label">{source.title}</p> : null}</div>
           </header>
           <div className="ending-overview-content" ref={layout.leaf}>
             {page.kind === 'ending' ? <><h2>내가 고른 행동</h2>{actions}</> : null}
@@ -162,9 +171,9 @@ export function EndingBook({ screen, store, onRead, onWrite }: Props) {
             {page.kind === 'history' ? history(page.start, page.end) : null}
             <p ref={layout.probe} className="ending-roll-prose ending-fit-probe" aria-hidden="true" />
           </div>
-        </div> : <div className="ending-roll" ref={track} tabIndex={0} role="region" aria-label="결말 읽기" data-playing={playing || undefined} onFocus={event => { if (event.currentTarget === event.target) setPlaying(false); }} onWheel={() => setPlaying(false)} onTouchStart={() => setPlaying(false)}>
+        </div> : <div className="ending-roll" ref={track} tabIndex={0} role="region" aria-label="결말 읽기" data-playing={playing || undefined} onFocus={e => { if (e.target === e.currentTarget || e.target instanceof HTMLButtonElement) setPlaying(false); }} onWheel={() => setPlaying(false)} onTouchStart={() => setPlaying(false)}>
           <div className="ending-roll-content">
-            <header className="ending-roll-intro"><p>이번 이야기의 {view.role}</p><h1 id="stage-title" tabIndex={-1}>{title}</h1></header>
+            <header className="ending-roll-intro"><p>이번 이야기의 {view.role}</p><h1 id="stage-title" tabIndex={-1}>{endingTitle}</h1></header>
             <section><h2>내가 고른 행동</h2>{actions}<p className="ending-roll-prose">{outcome}</p></section>
             {choices.length ? <section><h2>내 선택들</h2>{history(0, choices.length)}</section> : null}
             {excerpt ? <section><h2>원작과 비교하기</h2><p className="ending-source-label">{source?.title}</p><blockquote className="ending-roll-prose">{excerpt}</blockquote></section> : null}
@@ -172,10 +181,10 @@ export function EndingBook({ screen, store, onRead, onWrite }: Props) {
         </div>}
         {reading ? <nav className="ending-book-nav" aria-label="결말 쪽 넘기기">
           <button type="button" disabled={index === 0} onClick={() => turn(pages[index - 1])}>앞쪽</button>
-          <span aria-live="polite">{index + 1} / {pages.length}쪽</span>
-          {last && onWrite && <button type="button" onClick={onWrite}>감상 쓰기</button>}
-          {last
-            ? <button type="button" className="primary" key="open-reading" id="open-reading" onClick={onRead}>원작 더 읽기</button>
+          {teacherReply}<span aria-live="polite">{index + 1} / {pages.length}쪽</span>
+          {last && onWrite && source
+            ? <button type="button" className="primary" key="write" id="write-from-play" onClick={() => onWrite(currentPosition('write-from-play'))}>감상 쓰기</button>
+            : last ? <button type="button" className="primary" key="open-reading" id="open-reading" onClick={onRead}>원작 더 읽기</button>
             : <button type="button" className="primary" key="next-page" onClick={() => turn(pages[index + 1])}>다음 쪽</button>}
         </nav> : <div className="ending-book-nav">
           <button type="button" onClick={() => {
@@ -183,9 +192,9 @@ export function EndingBook({ screen, store, onRead, onWrite }: Props) {
             setEnded(false);
             setPlaying(!playing);
           }}>{playing ? '일시 정지' : ended ? '다시 재생' : '이어서 재생'}</button>
-          <button type="button" id="open-reading" className="ending-reading-shortcut" onClick={onRead}>원작 읽기</button>
+          {teacherReply}<button type="button" id="open-reading" className="ending-reading-shortcut" onClick={onRead}>원작 읽기</button>
           <button type="button" onClick={readOverview}>전체 기록 보기</button>
-          {onWrite && <button type="button" className="primary" id="write-from-play" onClick={onWrite}>감상 쓰기</button>}
+          {onWrite && <button type="button" className="primary" id="write-from-play" onClick={() => onWrite(currentPosition('write-from-play'))}>감상 쓰기</button>}
         </div>}
       </section>
     </div>

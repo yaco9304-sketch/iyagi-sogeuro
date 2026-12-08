@@ -1229,10 +1229,10 @@ function Header({
 }) {
   return (
     <header className="top">
-      <span>행복한 왕자 · 세 밤</span>
+      <span>행복한 왕자 · 왕자의 세 밤</span>
       {store.production ? (
         <>
-          <a href="../index.html#solo">책장으로</a>
+          <a href="../index.html#solo">다섯 작품 책장으로</a>
           <a href="../index.html#records">전체 기록</a>
         </>
       ) : (

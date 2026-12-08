@@ -1,10 +1,11 @@
+import type { Reply } from '../contracts/writing-feedback.js';
 import { recordInput, event } from '../contracts/records.ts';
 import type { SavedAttempt } from '../contracts/records.ts';
 import { perspectivePartners, experienceComparisonIds, experienceComparisonHref } from '../../dist/experience-comparison.js';
 import { comparisonCandidates, comparisonPartner, compareAttempts, roleComparisonParent } from '../../dist/attempt-comparison.js';
 import { array, object, text } from '../contracts/common.ts';
 
-export type RecordBridge = { read(): unknown; navigate(hash: string, options?: {replace: boolean}): void; resume(id: string): void; remove(id: string): boolean; download(kind: 'experience' | 'attempt', id: string): void; update(id: string, values: { reflection?: string; stance?: string }): boolean; retrySave(): void };
+export type RecordBridge = { read(): unknown; readFeedback(round: string): Promise<unknown>; sendFeedback(reply: Reply): Promise<void>; navigate(hash: string, options?: {replace: boolean}): void; resume(id: string): void; remove(id: string): boolean; download(kind: 'experience' | 'attempt', id: string): void; update(id: string, values: { reflection?: string; stance?: string }): boolean; retrySave(): void };
 export const recordsRoute = (hash: string) => hash === '#records' || ['#experience-record:', '#experience-compare:', '#record:', '#compare:'].some(prefix => hash.startsWith(prefix));
 const label = (r: SavedAttempt) => `시도 ${r.number} · ${r.preview ? '한 기기 미리보기' : `${r.group ? '함께 · ' : ''}${r.role}`}`;
 export function createRecordsStore(bridge: RecordBridge, initialHash: string) {
@@ -46,7 +47,7 @@ export function createRecordsStore(bridge: RecordBridge, initialHash: string) {
     page = Math.max(0,Math.min(page,rows.length - 1));const row = rows[page]; if (!row) return missing('비교할 기록이 없어요');
     return { kind: 'comparison', record, partner, candidates, currentLabel: label(record), previousLabel: label(partner), roleChange: object(roleComparisonParent(raw,peers) ?? {}).id === partner.id, row, page, count: rows.length } satisfies { kind: 'comparison' } & Record<string, unknown>;
   }
-  const snapshot = () => ({ screen: screen(), warning: data.warning, discussionWarning: data.discussionWarning, canRetry: data.canRetry, focus, hash });
+  const snapshot = () => ({ inbox: data.inbox, screen: screen(), warning: data.warning, discussionWarning: data.discussionWarning, canRetry: data.canRetry, focus, hash });
   let state = snapshot();
   function refresh(nextHash = hash) { data = recordInput(bridge.read()); if(nextHash !== hash) { hash = nextHash; page = 0; deletion = 'idle'; selected = experienceComparisonIds(hash)[1] ?? ''; focusOn(keepPartnerFocus?'[name="comparison-partner"]:checked':'#chapter-title');keepPartnerFocus=false; } state = snapshot(); listeners.forEach(l=>l()); }
   function focusOn(selector: string) { focus = { revision: focus.revision + 1, selector }; }
@@ -62,6 +63,7 @@ export function createRecordsStore(bridge: RecordBridge, initialHash: string) {
     delete() { const s=state.screen;if(s.kind!=='experience'||deletion==='idle')return;if(bridge.remove(s.record.id)){deleted=true;deletion='idle';bridge.navigate('#records');}else{deletion='failed';focusOn('[data-record-action="delete-cancel"]');refresh();} },
     download() { const s=state.screen;if(s.kind==='experience')bridge.download('experience',s.record.id);else if(s.kind==='attempt')bridge.download('attempt',s.record.id); },
     resume() { const s=state.screen;if(s.kind==='experience'&&s.record.kind!=='classroom-dialogue'&&s.record.status==='active'&&s.record.current)bridge.resume(s.record.id); },
+    readFeedback: bridge.readFeedback, sendFeedback: bridge.sendFeedback,
     retrySave() { bridge.retrySave();refresh(); },
   };
 }

@@ -1,3 +1,5 @@
+import { readFeedbackNote, sendFeedbackReply } from '../../dist/student-feedback.js';
+import { parseNotice, type Reply } from '../contracts/writing-feedback.ts';
 import { ClassroomDialogue } from "../../dist/classroom-dialogue.js";
 import {
   characterMoment,
@@ -54,6 +56,31 @@ const lensOrExtra = (v: unknown, allowed: string[]) =>
   typeof v === "string" && allowed.includes(v) ? v : "";
 const options = (v: unknown) =>
   Object.entries(object(v)).map(([id, label]) => ({ id, label: text(label) }));
+export function sharedReplies(paths: unknown, me: unknown, speakers: unknown, firstNode: string) {
+  const participants = array(paths ?? [], object).map(path => ({
+    mine: path.id === me, name: text(path.nickname),
+    turns: array(path.steps, object).flatMap((step, i) => {
+      // Old snapshots only establish a shared scene for the opening decision.
+      const node = copy(step.node) || (i === 0 ? firstNode : '');
+      if (!node || !copy(step.response)) return [];
+      return [{ node, gist: text(step.gist), response: text(step.response),
+        speaker: copy(object(speakers)[copy(step.speaker)]) }];
+    }),
+  }));
+  const own = participants.find(p => p.mine);
+  const peers = participants.filter(p => !p.mine && p.turns.length);
+  if (!own?.turns.length || !peers.length) return null;
+  for (const mine of own.turns) {
+    for (const peer of peers) {
+      const other = peer.turns.find(t => t.node === mine.node && t.response !== mine.response);
+      if (other) return { examples: [{ ...mine, mine: true, name: own.name }, { ...other, mine: false, name: peer.name }], same: false };
+    }
+  }
+  const opening = own.turns[0]!;
+  if (!peers.every(p => p.turns[0]?.node === opening.node && p.turns[0].response === opening.response)) return null;
+  return { examples: [{ ...opening, mine: true, name: own.name }], same: true };
+}
+
 export function classDialogueModel(owner: ClassroomDialogue) {
   const s = object(owner.room.snapshot),
     c = object(s.current ?? {}),
@@ -68,6 +95,9 @@ export function classDialogueModel(owner: ClassroomDialogue) {
     me = players.find((p) => p.id === s.me);
   const room = {
     instance: text(s.instanceId),
+    me: text(s.me),
+    teacherFeedback: parseNotice(s.teacherFeedback),
+    legacyFeedback: s.teacherFeedback === undefined,
     round: text(s.round),
     stage: copy(s.stage),
     phase: text(s.phase),
@@ -241,6 +271,7 @@ export function classDialogueModel(owner: ClassroomDialogue) {
       screen: {
         ...data,
         peers: [...groups.values()],
+        fork: sharedReplies(c.paths, s.me, owner.work.speakers, owner.work.start),
         support: data.supportLines.filter(
           (m) =>
             m.part !== "said" ||
@@ -759,6 +790,8 @@ export function createClassDialogueStore(owner: ClassroomDialogue) {
       if (value && !Object.hasOwn(thoughtChanges, value)) return;
       annotate({ change: value || undefined });
     },
+    readFeedback(round: string): Promise<unknown> { return readFeedbackNote(owner.room, round); },
+    sendFeedbackReply(reply: Reply) { return sendFeedbackReply(owner.room, reply); },
     async submitWriting() {
       const pending = owner.submitWriting();
       refresh();

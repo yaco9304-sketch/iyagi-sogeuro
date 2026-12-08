@@ -67,6 +67,21 @@ export function ensembleEvidence(episode, edition, scene, mark) {
  return {title:page.title,label:page.label,text,location:page.source,page:mark.page,block:mark.block};
 }
 
+// These pages interleave an editor's summary with translated passages in the v15 manuscript.
+const quotedBlocksOnMixedPages = {
+ 'palace-draft-v4': {7: [1]},
+ 'honggildong-v3': {9: [0, 2], 10: [0], 11: [1], 13: [1]},
+ 'happy-prince-v1': {12: [0, 2]},
+};
+export function ensembleSourceExcerpt(episode, edition, scene, mark) {
+ const passage = ensembleEvidence(episode, edition, scene, mark);
+ if (!passage || edition !== 'ensemble-v15' || passage.text.startsWith('중간 생략 ·')) return null;
+ if (!passage.label.includes('요약')) return passage;
+ if (!quotedBlocksOnMixedPages[episode]?.[mark.page]?.includes(mark.block)) return null;
+ const headingEnd = passage.text.indexOf('\n');
+ return headingEnd < 0 ? passage : {...passage, text: passage.text.slice(headingEnd + 1)};
+}
+
 function princeAftermath(view, last) {
  if(view.node!=='end' || !asksLensAtEnding(view.edition) || view.episode!=='happy-prince-v1')return '';
  const isPrince=view.seat===0;

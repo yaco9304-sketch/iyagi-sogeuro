@@ -108,14 +108,14 @@ try {
           key: `iyagi-ensemble-solo-v1:${work}:seat0`, world,
         });
         await page.goto(`${base}/ensemble.html?solo=${work}&seat=0`);
-        await page.locator('#open-reading').waitFor();
-        await trigger.click();
+        await page.getByRole('button', { name: '이어하기', exact: true }).click();
+        await page.locator('#open-reading').click();
+        const excerpt = page.locator('#reading:modal');
+        await excerpt.getByRole('button', { name: '원작 전체 읽기 · 현대어판', exact: true }).click();
         await dialog.waitFor();
         assert(!await dialog.getByText(book.source, { exact: true }).count());
         assert.deepEqual(await paragraphs.allTextContents(), pages.at(-1).paragraphs);
         await page.keyboard.press('Escape');
-        await page.locator('#open-reading').click();
-        const excerpt = page.locator('#reading:modal');
         await excerpt.waitFor();
         assert((await excerpt.locator('#reading-title').innerText()).length);
         assert.doesNotMatch(await excerpt.textContent(), /보관 전사|스캔 PDF|Project Gutenberg|원작 위치|출처/);

@@ -1,3 +1,4 @@
+import { parseNotice } from './writing-feedback.ts';
 import { array, logical, numeric, object, text, workId } from './common.ts';
 import type { WorkId } from './common.js';
 import { ensembleEditions, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
@@ -28,7 +29,12 @@ export type ExtraKind = 'author' | 'self';
 export const extraKind = (value: unknown): ExtraKind | '' => (value === 'author' || value === 'self' ? value : '');
 function reflection(value: unknown) {
   const r = object(value), extra = r.extra == null ? null : object(r.extra), kind = extraKind(extra?.kind), lens = lensKind(r.lens);
-  return { ...r, ...(r.kind === 'choice' ? {kind: 'choice' as const} : {}), text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }), ...(r.meaning == null ? {} : { meaning: text(r.meaning) }), ...(extra && kind ? { extra: { kind, text: text(extra.text) } } : {}), ...(lens ? { lens, lensEvent: numeric(r.lensEvent) } : {}) };
+  const addition = r.addition == null ? null : object(r.addition);
+  return { ...r, ...(typeof r.choiceEvent === 'number' ? {choiceEvent: r.choiceEvent} : {}),
+    ...(typeof r.quote === 'string' ? {quote: r.quote} : {}),
+    ...(r.reasonMode === 'picked' || r.reasonMode === 'written' || r.reasonMode === 'quoted' ? {reasonMode: r.reasonMode} : {}),
+    ...(addition ? {addition: {scene: numeric(addition.scene), sourceMark: mark(addition.sourceMark), ...(typeof addition.text === 'string' ? {text: addition.text} : {})}} : {}),
+    ...(r.kind === 'choice' ? {kind: 'choice' as const} : {}), text: text(r.text), scene: numeric(r.scene), ...(r.sourceMark === undefined ? {} : { sourceMark: mark(r.sourceMark) }), ...(r.meaning == null ? {} : { meaning: text(r.meaning) }), ...(extra && kind ? { extra: { kind, text: text(extra.text) } } : {}), ...(lens ? { lens, lensEvent: numeric(r.lensEvent) } : {}) };
 }
 export type Reflection = ReturnType<typeof reflection>;
 // Meters and key facts (ensemble-v5). A meter is a character's cost, not a score.
@@ -82,10 +88,13 @@ export function current(value: unknown) {
   return { form: v.form === 'evidence-v1' ? 'evidence-v1' as const : null, edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private), ...(c.costs == null ? {} : { costs: array(c.costs, cost) }) }; }), board: board(v.board), ending: ending(v.ending), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event), ...(p.meters == null ? {} : { meters: array(p.meters, meter) }), ...(p.ending == null ? {} : { ending: ending(p.ending) }) }; }) };
 }
 export type Current = ReturnType<typeof current>;
+export function canAddChoiceSource(view: Current) {
+  return view.edition === 'ensemble-v15' && view.reflection?.kind === 'choice' && !view.reflection.addition;
+}
 export function roomSnapshot(value: unknown) {
   const s = object(value);
   if (!isEdition(s.activityVersion)) return { kind: 'other' } satisfies { kind: 'other' };
-  return { kind: 'ensemble', episode: workId(s.episode), edition: edition(s.activityVersion), code: text(s.code), group: numeric(s.group), round: text(s.round), me: text(s.me), phase: text(s.phase), paused: logical(s.paused), contentChanged: s.contentChanged === true, players: array(s.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: logical(p.ready), connected: p.connected !== false }; }), current: s.current == null ? null : current(s.current) } satisfies { kind: 'ensemble'; episode: WorkId; edition: Edition; code: string; group: number; round: string; me: string; phase: string; paused: boolean; contentChanged: boolean; players: { id: string; nickname: string; ready: boolean; connected: boolean }[]; current: Current | null };
+  return { kind: 'ensemble', teacherFeedback: parseNotice(s.teacherFeedback), episode: workId(s.episode), edition: edition(s.activityVersion), code: text(s.code), group: numeric(s.group), round: text(s.round), me: text(s.me), phase: text(s.phase), paused: logical(s.paused), contentChanged: s.contentChanged === true, players: array(s.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: logical(p.ready), connected: p.connected !== false }; }), current: s.current == null ? null : current(s.current) } satisfies { kind: 'ensemble'; teacherFeedback: ReturnType<typeof parseNotice>; episode: WorkId; edition: Edition; code: string; group: number; round: string; me: string; phase: string; paused: boolean; contentChanged: boolean; players: { id: string; nickname: string; ready: boolean; connected: boolean }[]; current: Current | null };
 }
 export type RoomSnapshot = Extract<ReturnType<typeof roomSnapshot>, { kind: 'ensemble' }>;
 export function work(value: unknown) {
@@ -129,7 +138,8 @@ export function briefing(value: unknown) {
   return { lines: array(b.lines, text), frame: f ? { known: text(f.known), purpose: text(f.purpose), constraint: text(f.constraint), unknown: text(f.unknown) } : null };
 }
 export type Briefing = ReturnType<typeof briefing>;
-export type Draft = { speechDrafts: Record<string, string>; selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null; meaning: string; extraKind: ExtraKind | ''; extraText: string; lens: LensKind | '' };
+type ChoiceNote = { quote?: string; text: string; mode: 'picked' | 'written' | 'quoted' };
+export type Draft = { choiceEvent: number | null; choiceNotes: Record<string, ChoiceNote>; additionText: string; speechDrafts: Record<string, string>; selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null; meaning: string; extraKind: ExtraKind | ''; extraText: string; lens: LensKind | '' };
 export function draft(value: unknown, defaults: Draft): Draft {
   if (value == null) return defaults;
   const d = object(value);
@@ -141,5 +151,13 @@ export function draft(value: unknown, defaults: Draft): Draft {
       if (/^[a-z][a-z-]*$/.test(key) && typeof value === 'string') speechDrafts[key] = value;
     }
   }
-  return { speechDrafts, lens: lensKind(d.lens), meaning: typeof d.meaning === 'string' ? d.meaning : '', extraKind: extraKind(d.extraKind), extraText: typeof d.extraText === 'string' ? d.extraText : '', selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };
+  const choiceNotes: Draft['choiceNotes'] = {};
+  if (d.choiceNotes && typeof d.choiceNotes === 'object') {
+    for (const [id, note] of Object.entries(d.choiceNotes)) {
+      if (!/^\d+$/.test(id) || !note || typeof note !== 'object') continue;
+      const n = object(note);
+      if (typeof n.text === 'string' && (n.mode === 'picked' || n.mode === 'written' || n.mode === 'quoted')) choiceNotes[id] = {text: n.text, mode: n.mode, ...(typeof n.quote === 'string' ? {quote: n.quote} : {})};
+    }
+  }
+  return { choiceNotes, choiceEvent: typeof d.choiceEvent === 'number' ? d.choiceEvent : null, additionText: typeof d.additionText === 'string' ? d.additionText : '', speechDrafts, lens: lensKind(d.lens), meaning: typeof d.meaning === 'string' ? d.meaning : '', extraKind: extraKind(d.extraKind), extraText: typeof d.extraText === 'string' ? d.extraText : '', selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };
 }

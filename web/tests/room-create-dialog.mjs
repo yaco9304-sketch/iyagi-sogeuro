@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { episodes } from '../dist/episode-registry.js';
-import { openRoomCreate } from './room-entry-journey.mjs';
+import { openRoomCreate, openRoomRecovery, showRoomShelf } from './room-entry-journey.mjs';
 const run = process.argv[2]; assert(run, 'isolated run ID required');
 const state = join(process.env.TMPDIR || tmpdir(), 'iyagi-verify', run);
 const origin = `http://127.0.0.1:${(await readFile(join(state, 'port'), 'utf8')).trim()}`;
@@ -26,11 +26,12 @@ async function settled(p) { await waitForAsyncCondition(p, async () => !(await i
 async function snapshot(p) { const s = await p.evaluate(() => JSON.parse(sessionStorage.getItem('iyagi-room-v1'))); return (await (await fetch(`${origin}/api/rooms/${s.code}?protocol=4`, { headers: { Authorization: `Bearer ${s.token}` } })).json()).snapshot; }
 try {
  const direct = await open();const beforeHistory = await direct.evaluate(()=>history.length);
- await direct.goto(origin+'/#room');await work(direct,episodes[0].id).waitFor();assert.equal(new URL(direct.url()).hash,'#group');assert.equal(await direct.evaluate(()=>history.length),beforeHistory+1);
- await direct.locator('.chapter-nav a[href="#"]').click();await direct.goBack();await work(direct,episodes[0].id).waitFor();assert.equal(new URL(direct.url()).hash,'#group');await openRoomCreate(direct);await direct.keyboard.press('Escape');
+ await direct.goto(origin+'/#room');await showRoomShelf(direct);await work(direct,episodes[0].id).waitFor();assert.equal(new URL(direct.url()).hash,'#group');assert.equal(await direct.evaluate(()=>history.length),beforeHistory+1);
+ await direct.locator('.chapter-nav a[href="#"]').click();await direct.goBack();await showRoomShelf(direct);await work(direct,episodes[0].id).waitFor();assert.equal(new URL(direct.url()).hash,'#group');await openRoomCreate(direct);await direct.keyboard.press('Escape');
  proof.checks.push('Direct sessionless #room replaces hash with #group, adds no extra history, and back restores working work buttons.');
  const p = await open();
  assert.equal(await p.locator('[name="work"]').count(), 0); assert.equal(await p.locator('#room-entry').count(), 0);
+ await showRoomShelf(p);
  for (const e of episodes) { await showShelfWork(p, `[data-action="room-work"][data-work="${e.id}"]`); assert.equal(await work(p,e.id).getAttribute('aria-haspopup'), 'dialog'); assert.equal(await work(p,e.id).getAttribute('aria-expanded'), 'false'); }
  for (const [width,height] of [[1440,900],[1180,820],[820,1180],[390,844]]) for (const scale of [1,1.25,2]) {
   await p.setViewportSize({width,height}); await p.evaluate(s=>document.documentElement.style.setProperty('--read-scale',s),scale);await p.waitForFunction(s=>document.querySelector('#work-choice')?.dataset.large===String(s>1.2),scale);
@@ -63,7 +64,7 @@ try {
  await openRoomCreate(lost,episodes[1].id);await lost.fill('#room-nickname','복구별명');await submit(lost).click();await lost.locator('[data-action="retry-room"]').waitFor();await settled(lost);assert.equal(bodies.length,1);assert(await submit(lost).isDisabled());assert.equal(await lost.locator('#room-nickname').getAttribute('readonly'),'');
  await click(lost,'close-room-dialog');assert.equal(await lost.locator('[data-action="retry-room"]').count(),1);assert.match(await lost.locator('.room-pending-summary').innerText(),/홍길동전/);assert(await work(lost,episodes[0].id).isDisabled());assert(await work(lost,episodes[1].id).isEnabled());
  await openRoomCreate(lost,episodes[1].id);assert.equal(await lost.inputValue('#room-nickname'),'복구별명');assert.equal(await lost.locator('[data-action="retry-room"]').count(),1);await lost.keyboard.press('Escape');
- await click(lost,'entry-join');assert.equal(await lost.locator('#room-nickname').getAttribute('readonly'),'');await lost.fill('#room-code','123456');assert(await submit(lost).isDisabled());await lost.locator('#room-code').press('Enter');assert.equal(bodies.length,1);await click(lost,'entry-recover');await lost.fill('#recovery-code','654321');await lost.locator('#recovery-code').press('Enter');assert.equal(bodies.length,1);await click(lost,'entry-create');
+ await click(lost,'entry-join');assert.equal(await lost.locator('#room-nickname').getAttribute('readonly'),'');await lost.fill('#room-code','123456');assert(await submit(lost).isDisabled());await lost.locator('#room-code').press('Enter');assert.equal(bodies.length,1);await openRoomRecovery(lost);await lost.fill('#recovery-code','654321');await lost.locator('#recovery-code').press('Enter');assert.equal(bodies.length,1);await click(lost,'entry-create');
  assert.deepEqual(await lost.evaluate(()=>JSON.parse(sessionStorage.getItem('iyagi-room-pending-v1')).body),bodies[0]);
  await lost.reload();await work(lost,episodes[1].id).waitFor();assert.equal(await dialog(lost).count(),0);assert.equal(await lost.locator('[data-action="retry-room"]').count(),1);assert.match(await lost.locator('.room-pending-summary').innerText(),/홍길동전/);await shot(lost,'pending-reload');await lost.goto(origin+'/#room');await work(lost,episodes[1].id).waitFor();assert.equal(new URL(lost.url()).hash,'#group');assert.deepEqual(await lost.evaluate(()=>JSON.parse(sessionStorage.getItem('iyagi-room-pending-v1')).body),bodies[0]);
  await openRoomCreate(lost,episodes[1].id);assert.equal(await lost.inputValue('#room-nickname'),'복구별명');await click(lost,'retry-room');await lost.waitForURL('**/#room');assert.deepEqual(bodies[0],bodies[1]);assert.equal((await snapshot(lost)).code,code);assert.equal(await lost.locator('dialog[open]').count(),0);

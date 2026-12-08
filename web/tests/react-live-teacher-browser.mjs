@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { classroomCommand, createClassroom, joinClassroom } from '../server/classroom-store.js';
+import { openReplyFromNewBrowser } from './feedback-recovery-browser.mjs';
 import { getTeacherWriting, putStudentWriting, writingVersion } from '../server/class-writing-store.js';
 import { dialogueForRole, rosterVersion } from '../dist/dialogue-activity.js';
 import { ensembleVersion, ensembleWritingVersion } from '../dist/ensemble-content.js';
+import { roomSessionKey } from '../dist/story-storage-keys.js';
+import { dialogueScene } from '../dist/ensemble-content-v13.js';
 
 const out = process.env.IYAGI_QA_OUTPUT;
 assert(out);
@@ -45,16 +48,26 @@ function fixture(mode, width, definition) {
   for (const pupil of teams.flat()) send(pupil, 'ready', { ready: true });
   classroomCommand(store, code, teacher.token, { type: 'start', requestId: randomUUID() });
 
+  let writingUpdate;
   if (pairMode) {
     const actor = teams[0][snapshot(teams[0][0]).current.actor], current = snapshot(actor).current;
     send(actor, 'ensemble-action', { action: current.choices[0].id, ensembleRevision: current.revision, speech: privateText });
     if (definition.episode === 'happy-prince-v1') {
-      const [prince, swallow] = teams[0].slice(2);
+      const pair = teams[0].slice(2);
+      const [prince, swallow] = pair;
       const act = (pupil, action, fields = {}) => {
         send(pupil, 'ensemble-action', { action, ensembleRevision: snapshot(pupil).current.revision, ...fields });
       };
-      act(prince, 'withdraw');
-      act(swallow, 'leave');
+      let turns = 0;
+      const spoken = dialogueScene(definition.episode, ensembleVersion);
+      while (snapshot(prince).current.node !== 'end') {
+        assert(++turns < 60, 'pair must reach its ending');
+        const current = snapshot(pair[snapshot(prince).current.actor]).current;
+        const line = spoken.lines[0];
+        if (current.node === spoken.node) act(pair[current.actor], line.id, {speech: spoken.opening + line.end});
+        else if (current.node === spoken.replyNode) act(pair[current.actor], line.reply, {speech: line.answer});
+        else act(pair[current.actor], current.choices[0].id);
+      }
       act(prince, 'read-original');
       act(prince, 'reflect', { speech: '끝낸 학생 개인 감상', sourceScene: 0 });
       // Submission metadata belongs to the authorized teacher view only.
@@ -67,6 +80,7 @@ function fixture(mode, width, definition) {
       for (const pupil of teams[0]) send(pupil, type, type === 'discussion-done' ? {} : { action });
     }
     const pupil = teams[0][0], current = snapshot(pupil);
+    writingUpdate = { room: current.code, token: pupil.token, round: current.round, digest: current.contentDigest, passage: definition.work.readings[0].passage };
     putStudentWriting(store, current.code, pupil.token, {
       round: current.round, contentDigest: current.contentDigest, requestId: randomUUID(), expectedRevision: 0,
       reflections: { [definition.work.readings[0].passage]: privateText }, speeches: [],
@@ -79,7 +93,7 @@ function fixture(mode, width, definition) {
   store.seen.set(targetId, Date.now() - store.disconnectMs - 2000);
   const writing = getTeacherWriting(store, code, teacher.token);
   assert(JSON.stringify(writing.records).includes(privateText));
-  return { code, token: teacher.token, targetId, nickname, roomCode: target.snapshot.code, event: pairMode ? waitingSnapshot.current.title : definition.work.title };
+  return { code, token: teacher.token, targetId, nickname, roomCode: target.snapshot.code, event: pairMode ? waitingSnapshot.current.title : definition.work.title, recipient: teams[0][0], peer: teams[0][1], writingUpdate };
 }
 
 try {
@@ -105,7 +119,15 @@ try {
       await team2.getByText(`연결 끊김 · ${f.nickname}`, { exact: true }).waitFor();
       await team2.getByText(f.event, { exact: !pairMode }).first().waitFor();
       await team2.getByText(pairMode ? `${f.nickname} 차례 · 연결 끊김` : /^다음 행동 · 확인/, { exact: pairMode }).waitFor();
-      assert.match(await list.innerText(), /연결 확인이 필요한 모둠 · 2모둠/);
+      const filter = list.getByRole('button', { name: /^확인할 모둠/ });
+      await filter.click();
+      assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+      assert.equal(await list.locator('.live-group').count(), Number((await filter.innerText()).split(' ').at(-1)));
+      await team2.getByText(`연결 끊김 · ${f.nickname}`, {exact:true}).waitFor();
+      if (pairMode && episode === 'honggildong-v3' && width === 1024) {
+        await page.screenshot({path:out+'/groups-needing-attention.png'});
+      }
+      await list.getByRole('button',{name:/^전체 모둠/}).click();
       const submitted = pairMode && episode === 'happy-prince-v1' ? 1 : 0;
       assert((await list.innerText()).includes(pairMode ? `감상 ${submitted}/4명 제출` : '학생 글 1명 제출'));
       assert(!(await list.innerText()).includes(privateText));
@@ -147,12 +169,92 @@ try {
         assert.equal(await panel.getByRole('list', { name: '1쌍 읽기와 제출 상태' }).count(), 0);
       }
       await panel.getByRole('button', { name: '1모둠 학생 글 확인', exact: true }).click();
+      if (!pairMode) await panel.getByRole('button', {name:'피드백 전 1', exact:true}).click();
       const excerpt = panel.locator('#teacher-writing').getByText(privateText, { exact: true });
       await excerpt.locator('xpath=ancestor::details[1]/summary').click();
       await excerpt.waitFor();
+      if (!pairMode) {
+        const note = '어떤 대사를 듣고 생각이 달라졌나요?';
+        await panel.locator('[data-feedback-text]').fill(note);
+        await panel.getByRole('button', {name:'피드백 보내기',exact:true}).click();
+        const pending = panel.getByRole('button', {name:'피드백 전 0',exact:true});
+        await pending.waitFor();
+        await page.waitForFunction(() => document.activeElement?.textContent === '피드백 전 0');
+        await panel.getByRole('button',{name:'피드백 보냄 1',exact:true}).click();
+        await panel.getByText(/제출 1회 · 피드백 보냄/).click();
+        await panel.getByRole('blockquote').filter({hasText:note}).waitFor();
+        const edit = f.writingUpdate;
+        putStudentWriting(store,edit.room,edit.token,{round:edit.round,contentDigest:edit.digest,requestId:randomUUID(),expectedRevision:1,reflections:{[edit.passage]:'상대의 마지막 말을 다시 읽었어요.'},speeches:[]});
+        await panel.getByRole('button',{name:/학생 글 새로 불러오기/}).click();
+        await panel.getByRole('button',{name:'피드백 전 1',exact:true}).click();
+        await panel.getByText(/제출 2회 · 피드백 전/).click();
+        await panel.getByText('상대의 마지막 말을 다시 읽었어요.',{exact:true}).waitFor();
+        await panel.getByRole('blockquote').filter({hasText:note}).waitFor();
+        if (episode === 'palace-draft-v4' && width === 1024) {
+          await panel.locator('#teacher-writing').screenshot({path:out+'/feedback-new-revision.png'});
+        }
+      }
       await page.keyboard.press('Escape');
       await panel.waitFor({ state: 'hidden' });
       assert(await entry.evaluate(button => button === document.activeElement));
+      if (!pairMode && width === 1024) {
+        classroomCommand(store, f.code, f.token, {type:'close', requestId:randomUUID()});
+        const openWork = async (student, hash) => {
+          const ctx = await browser.newContext({viewport:{width:1024,height:768},hasTouch:true});
+          const p = await ctx.newPage();
+          p.on('pageerror', error => pageErrors.push(error.message));
+          await p.addInitScript(({key, seat}) => sessionStorage.setItem(key, JSON.stringify(seat)), {key:roomSessionKey, seat:{code:student.snapshot.code,token:student.token,protocol:7}});
+          await p.goto(origin + '/' + hash);
+          return p;
+        };
+        const student = await openWork(f.recipient, '#records'), peer = await openWork(f.peer, '#room');
+        await student.getByRole('button',{name:'선생님 답장 보기'}).click();
+        const dialog = student.getByRole('dialog',{name:/수업에서 받은 답장/});
+        await dialog.getByText(privateText,{exact:true}).waitFor();
+        await dialog.getByText('그때 대화 보기',{exact:true}).click();
+        const lines = await dialog.locator('dl dd').allTextContents();
+        const exchange = getTeacherWriting(store,f.code,f.token).records[0].feedback.exchange;
+        assert.deepEqual(lines, exchange.lines.map(l => l.text));
+        await dialog.getByText('한 구절 고르기',{exact:true}).click();
+        await dialog.getByRole('button',{name:'낱말로 고르기'}).click();
+        const word = dialog.locator('fieldset').last().getByRole('button').first();
+        const quote = await word.innerText(); await word.click();
+        await dialog.getByText('한 줄 덧붙이기',{exact:true}).click();
+        await dialog.getByRole('textbox').fill('다시 읽으니 이 말이 마음에 남아요.');
+        await dialog.getByRole('button',{name:'선생님께 전하기'}).click();
+        await dialog.locator('.feedback-response').waitFor();
+        const record = getTeacherWriting(store,f.code,f.token).records[0];
+        assert.equal(record.feedback.responses[0].quote,quote);
+        assert.equal(record.feedback.responses[0].writingRevision,1);
+        assert.equal(record.revision,2);
+        assert.equal(record.history[0].reflections[0].text,privateText);
+        await student.goto(origin + '/#room');
+        await student.locator('[data-teacher-feedback-received] .feedback-response').getByText('다시 읽으니 이 말이 마음에 남아요.').waitFor();
+        await peer.getByRole('heading',{name:/수업을 마쳤어요/}).first().waitFor();
+        assert.equal(await peer.locator('[data-teacher-feedback-received]').count(),0);
+        assert(!(await peer.locator('body').textContent()).includes(record.feedback.text));
+        await student.context().close(); await peer.context().close();
+        store.seen.delete(f.recipient.snapshot.me);
+        await page.goto(origin + '/');
+        await entry.click();
+        await panel.getByRole('button',{name:/수업 관리/}).click();
+        await panel.getByRole('button',{name:/^수업 후/}).click();
+        await panel.locator('[data-class-view="writing"]').click();
+        const writing = panel.locator('#teacher-writing');
+        await writing.locator('#writing-load').click();
+        await writing.locator('#writing-content details > summary').first().click();
+        await openReplyFromNewBrowser(browser,writing,origin,f.recipient.snapshot.code,record.feedback.text);
+        assert(store.classrooms[f.code].closed);
+        if (episode === 'palace-draft-v4') {
+          const downloaded = page.waitForEvent('download');
+          const refreshed = page.waitForResponse(response => response.url().endsWith('/api/classes/' + f.code + '/writing') && response.request().method() === 'GET');
+          await writing.locator('#writing-download').click();
+          const [file, response] = await Promise.all([downloaded, refreshed]);
+          assert.equal(response.status(),200);
+          const exported = JSON.parse(await readFile(await file.path(),'utf8'));
+          assert.equal(exported.records.find(r=>r.participant===f.recipient.snapshot.me).feedback.responses[0].text,'다시 읽으니 이 말이 마음에 남아요.');
+        }
+      }
       results.push({ mode, episode, width, liveEvent: true, nextAction: true, disconnectedSeat: true, scopedRecovery: true, scopedWriting: true, returnFocus: true });
       await context.close();
     }

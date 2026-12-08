@@ -29,6 +29,8 @@ export async function selectSoloRole(page, role) {
   const input = page.locator(`[name="role"][value="${role}"]`);
   if (await input.count() && !await input.isVisible()) await page.locator('.role-alternatives > summary').click();
   await input.check();
+  const profile = page.locator('.role-facts-dialog[open]');
+  if (await profile.isVisible()) await profile.getByRole('button', { name: '다른 인물 보기' }).click();
 }
 
 export async function startLegacyScene(page, work, role) {

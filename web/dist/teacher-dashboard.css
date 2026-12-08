@@ -37,7 +37,7 @@ body.teacher-dashboard{margin:0}
 .teacher-task>span:last-child{color:var(--teacher-action)}
 .teacher-dashboard .form-grid{display:grid;gap:10px;max-width:600px;margin-top:20px}
 .teacher-dashboard .form-grid :is(input,select){display:block;width:100%;max-width:100%;min-width:0;min-height:50px;color:var(--teacher-ink);border:1px solid var(--shell-border);border-radius:4px;background:var(--shell-paper-raised);padding:10px 12px;font:inherit}
-.teacher-dashboard .form-grid select {
+.teacher-dashboard :is(.form-grid, .feedback-context) select {
   appearance: none;
   padding-inline-end: 40px;
   background-image:
@@ -47,7 +47,7 @@ body.teacher-dashboard{margin:0}
   background-repeat: no-repeat;
   background-size: 7px 7px;
 }
-.teacher-dashboard .form-grid select:focus-visible {
+.teacher-dashboard :is(.form-grid, .feedback-context) select:focus-visible {
   outline: 2px solid var(--teacher-ink);
   outline-offset: -2px;
 }
@@ -138,7 +138,7 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 .teacher-dashboard button,.teacher-group,.teacher-invite{border-color:CanvasText}
 .teacher-dashboard button.primary{background:ButtonFace;color:ButtonText}
 .teacher-dashboard #teacher-view-title:focus-visible{outline-color:Highlight}
-.teacher-dashboard .form-grid select{appearance:auto;background-image:none}
+.teacher-dashboard :is(.form-grid, .feedback-context) select{appearance:auto;background-image:none}
 .teacher-dashboard .form-grid select:focus-visible{outline-color:Highlight}
 }
 
@@ -330,3 +330,77 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 .teacher-synopsis-dialog::backdrop{background:rgb(37 42 38 / 45%);overflow:hidden;overscroll-behavior:contain}
 .teacher-synopsis-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--teacher-line)}
 .teacher-synopsis-dialog section{margin-bottom:16px}
+
+.teacher-filters,
+.teacher-invite-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.teacher-filters { margin-block: 8px 16px; }
+.teacher-dashboard .teacher-filters button {
+  min-height:44px;
+  padding:6px 14px;
+  font-size:.92em;
+}
+.teacher-dashboard .teacher-filters [aria-pressed=true] {
+  background:var(--teacher-action);
+  border-color:var(--teacher-action);
+  color:var(--teacher-paper);
+  font-weight:700;
+}
+.teacher-invite { text-align:start; }
+.teacher-invite-actions [role=status], .teacher-invite-actions label { flex-basis:100%; }
+.teacher-invite-actions input { width:100%; }
+.teacher-dashboard .class-invite-board {
+  position:fixed;
+  inset:0;
+  margin:0;
+  width:100%;
+  max-width:none;
+  height:100%;
+  max-height:none;
+  padding:clamp(16px,4vw,64px);
+  border:0;
+  background:var(--teacher-paper);
+  color:var(--teacher-ink);
+  overflow:auto;
+}
+.teacher-dashboard .class-invite-board[open] {
+  display:grid;
+  animation:none;
+  grid-template-rows:1fr auto;
+  gap:12px;
+}
+.class-invite-board::backdrop {background:var(--teacher-paper);backdrop-filter:none}
+.class-invite-layout {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  column-gap:clamp(32px,6vw,120px);
+}
+.teacher-dashboard .class-invite-layout h2 {font:600 clamp(1.2rem,3.5vw,3.3rem)/1.3 var(--shell-display)}
+.teacher-dashboard .class-invite-layout p {margin:8px 0;font-size:clamp(1rem,2vw,1.5rem)}
+.class-invite-digits {font:600 clamp(3rem,9vw,9rem)/1.25 ui-monospace,monospace;letter-spacing:.07em}
+.class-join-qr {display:block;width:min(36vw,54dvh,22rem);height:auto;image-rendering:pixelated;forced-color-adjust:none}
+.class-invite-board form {justify-self:end;margin:0}
+@media (orientation:landscape) {
+  .class-invite-layout {display:grid;grid-template-columns:minmax(0,max-content) auto}
+  .teacher-dashboard .class-invite-layout p {max-width:27ch;word-break:keep-all}
+}
+@media (forced-colors:active) {
+  .teacher-dashboard .teacher-filters [aria-pressed=true] {border:3px solid Highlight}
+}
+
+.class-arrival {width:100%;border-collapse:collapse;margin:12px 0 20px;text-align:start;font-variant-numeric:tabular-nums}
+.class-arrival caption {text-align:start;font-weight:700;padding-block:4px 8px}
+.class-arrival :is(td,th) {padding:4px 8px;border-block-end:1px solid var(--teacher-line);text-align:start}
+.class-arrival thead {color:var(--teacher-muted);font-size:.9em}
+.teacher-dashboard .class-arrival button {min-height:44px;padding:4px 8px;border:0;background:transparent;text-decoration:underline;text-underline-offset:.2em}
+
+.teacher-dashboard .teacher-feedback-form { display: grid; gap: .65rem; margin-block-start: 1rem; padding-block: 1rem; border-block-start: 1px solid var(--teacher-line); }
+.teacher-feedback-form :is(textarea, select) { font: inherit; inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; }
+.teacher-dashboard .feedback-context select { min-block-size: 44px; border: 1px solid var(--shell-border); border-radius: 4px; background-color: var(--shell-paper-raised); color: inherit; }
+.teacher-dashboard .feedback-context blockquote, .teacher-dashboard .feedback-context dd { white-space: pre-wrap; overflow-wrap: anywhere; }

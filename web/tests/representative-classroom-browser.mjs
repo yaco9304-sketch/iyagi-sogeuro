@@ -102,6 +102,15 @@ try{
   assert((await visibleOwnLine.innerText()).includes(privateText));
   for(let i=0;i<4;i++){const p=students[i];for(let n=1;n<picked[i].length;n++)await choose(p,picked[i][n].action);await readToAction(p);await p.locator('[data-dialogue=read]').waitFor();assert.equal(await p.locator('[data-original-kind]').count(),0);if(i===0)await p.fill('#character-reflection',thought);await action(p,'read');}
   for(const p of students)await stage(p,'compare');assert.equal(await a.locator('#character-reflection').count(),0);assert.equal(await a.locator('.palace-comparison').count(),1);const compared=characterMoment(d.work,replayDialogue(picked[0],(_item,n)=>n===0?privateText:undefined,d),d.work.readings[0].passage);await a.locator('[data-comparison-pane=experience]').click();const shown=await a.locator('.palace-comparison').innerText();await a.locator('[data-comparison-pane=source]').click();assert(shown.includes(compared.speech)&&shown.includes(compared.response));assert.equal(await a.locator('.dialogue-peer-moments').count(),1);
+  const shared = a.locator('[data-class-fork]');
+  assert.equal(await shared.count(), 1);
+  const shownReplies = await shared.locator('blockquote').allTextContents();
+  const pathSteps = (await snap(a)).current.paths.map(path => path.steps);
+  assert(pathSteps.some(steps => steps.some(mine => shownReplies.every(reply =>
+    pathSteps.some(other => other.some(turn => turn.node === mine.node && reply.endsWith(turn.response)))))));
+  if (shownReplies.length === 1) assert(pathSteps.every(steps => shownReplies[0].endsWith(steps[0].response)));
+  else assert.equal(shownReplies.length, 2);
+
   if(d.work.readings[0].context){const note=a.locator('.palace-source-lead');assert.equal(await note.count(),1,'one labelled production context at the actual comparison page');assert((await note.innerText()).includes('안내'));}
   if(paper) {
     assert.deepEqual(await paperFrame(a,d.role+'-compare'),lobbyFrame);

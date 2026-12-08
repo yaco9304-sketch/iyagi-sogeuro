@@ -1,4 +1,4 @@
-import { openRoomCreate } from './room-entry-journey.mjs';
+import { openRoomCreate, openRoomRecovery } from './room-entry-journey.mjs';
 import {chromium} from 'playwright-core';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -10,7 +10,7 @@ const browser=await chromium.launch({executablePath:'/Applications/Google Chrome
 try{
  const p=await browser.newPage();p.on('pageerror',e=>evidence.errors.push(e.message));
  for(const [width,height]of[[1440,900],[1024,768],[390,844],[360,740]])for(const scale of[1,2]){
-  await p.setViewportSize({width,height});await p.goto(origin);await p.locator('[data-class-entry]').click();await p.locator('.class-entry-footer a[href="#group"]').click();await p.evaluate(s=>document.documentElement.style.setProperty('--read-scale',s),scale);await p.locator('[data-action="entry-recover"]').click();await p.locator('#recovery-code').waitFor();assert.equal(await p.locator('#recovery-code').getAttribute('inputmode'),'numeric');await p.fill('#room-code','123456');await p.fill('#recovery-code','654321');await p.locator('#recovery-code').focus();await p.waitForTimeout(1600);assert.equal(await p.inputValue('#recovery-code'),'654321');
+  await p.setViewportSize({width,height});await p.goto(origin);await p.locator('[data-class-entry]').click();await p.locator('.class-entry-footer a[href="#group"]').click();await p.evaluate(s=>document.documentElement.style.setProperty('--read-scale',s),scale);await openRoomRecovery(p);await p.locator('#recovery-code').waitFor();assert.equal(await p.locator('#recovery-code').getAttribute('inputmode'),'numeric');await p.fill('#room-code','123456');await p.fill('#recovery-code','654321');await p.locator('#recovery-code').focus();await p.waitForTimeout(1600);assert.equal(await p.inputValue('#recovery-code'),'654321');
   for(const screen of['recovery','create','lobby']){
    if(screen==='create'){await p.locator('[data-action="entry-create"]').click();await openRoomCreate(p);await p.fill('#room-nickname','학생');}
    if(screen==='lobby'){await p.locator('#room-entry button[type="submit"]').click();await p.locator('.lobby-list').waitFor();}

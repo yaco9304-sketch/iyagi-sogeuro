@@ -44,6 +44,7 @@ export const classViews = {
 };
 export type ClassView = keyof typeof classViews;
 type FeedbackView = {
+  exchangeId: string;
   key: string;
   id: string;
   text: string;
@@ -235,6 +236,7 @@ export function createClassTeacherStore({
               return {
                 key,
                 id: `feedback-${r.document.round}-${r.document.participant}`,
+                exchangeId: typeof d.exchangeId === "string" ? d.exchangeId : "",
                 text: text(d.text),
                 message: typeof d.message === "string" ? d.message : "",
                 busy: d.busy === true,
@@ -552,15 +554,6 @@ export function createClassTeacherStore({
       state.pending
     )
       return;
-    if (action === "json") {
-      if (state.writing)
-        download(
-          state.writing.document,
-          `수업-${session.code}-학생글.json`,
-          "application/json",
-        );
-      return;
-    }
     if (
       action === "delete" &&
       (!state.snapshot?.closed ||
@@ -614,8 +607,10 @@ export function createClassTeacherStore({
           seq === writingEpoch &&
           readLife === life &&
           !state.revoked
-        )
+        ) {
           publish({ writing: value });
+          if (action === "json") download(value.document, `수업-${session.code}-학생글.json`, "application/json");
+        }
       }
     } catch (e) {
       if (
@@ -880,6 +875,7 @@ export function createClassTeacherStore({
         cursors.set(key, { start, end });
       return cursors.get(key);
     },
+    feedbackExchange(key: string, value: string) { feedback.selectExchange(key, value); },
     feedbackWrite(key: string, value: string) {
       if (value.length > 1000) return;
       feedback.write(key, value);

@@ -42,3 +42,13 @@ test('a scene reflows across old page breaks without losing an old bookmark', ()
   }
  }
 });
+
+test('a final short sentence shares a page with its preceding context in a wide spread', () => {
+ const sentence = '길동은 아버지가 문을 열고 나올 때까지 마당에서 조용히 기다렸다. ';
+ const text = sentence.repeat(6).trim();
+ const limit = text.length - sentence.length;
+ const pages = fitPassages([text], part => part.length <= limit);
+ assert.equal(pages.length, 2);
+ assert.equal(pages.map(page => page.text).join(''), text);
+ assert(pages.every(page => page.text.length >= text.length / 3 && page.text.length <= limit));
+});

@@ -26,7 +26,7 @@ export function guardDiscussion(room) { need(discussionContentMatches(room), '�
 export const recoveryError = () => new RoomError(400, '방과 복구코드를 확인해 주세요.');
 const seat = (name, key) => ({ id: randomUUID(), nickname: name, token: randomBytes(32).toString('hex'), joinKey: key, ready: false, left: false });
 const fields = {
-  'ensemble-action': ['action', 'ensembleRevision', 'speech', 'sourceScene', 'sourceMark', 'meaning', 'extra', 'lens', 'lensEvent'],
+  'ensemble-action': ['action', 'ensembleRevision', 'speech', 'sourceScene', 'sourceMark', 'meaning', 'extra', 'lens', 'lensEvent', 'choiceEvent', 'reasonMode', 'quote'],
   'dialogue-action': ['action', 'dialogueRevision'],
   'reading-action': ['action', 'value', 'page', 'capacity', 'readingRevision'], 'reading-advance': [],
   'set-role': ['role'], ready: ['ready'], start: [], first: ['action'], 'discussion-done': [], 'open-final': [], final: ['action'], read: [],
@@ -58,13 +58,20 @@ function publicRound(room, player) {
 }
 // The teacher's stage timer, shown to students of a playing class group. Only the deadline is stored.
 const classTimer = (store, room) => { const deadline = room.classroom && room.phase === 'playing' ? store.classrooms?.[room.classroom]?.deadline : null; return deadline ? { timer: { deadline } } : {}; };
+function savedFeedback(store, room, playerId) {
+  const lesson = room.writingVersion && store.classrooms[room.classroom];
+  const note = lesson?.feedback?.[`${room.round}:${playerId}`];
+  return !lesson?.writingDeleted && (note?.text || note?.responses?.length) ? note : null;
+}
 export function discussionView(store, room, player) {
   if (!discussionContentMatches(room)) return { activityVersion: room.activityVersion, protocol: roomProtocol(room), instanceId: room.instanceId, contentDigest: room.contentDigest, code: room.code, episode: room.episode, version: room.version, phase: room.phase, round: room.round, host: room.hostId === player.id, me: player.id, contentChanged: true, current: null, records: [], prelude: null, players: [] };
+  const note = savedFeedback(store, room, player.id);
   return { activityVersion: room.activityVersion, protocol: roomProtocol(room), instanceId: room.instanceId, contentDigest: room.contentDigest, code: room.code, episode: room.episode, version: room.version,
     ...(room.hostRecovery ? { hostRecoveryVersion: room.hostRecovery.version } : {}),
     ...(room.writingVersion ? {writingVersion:room.writingVersion,retentionUntil:room.retentionUntil} : {}), ...(room.reflectionForm ? {reflectionForm:room.reflectionForm} : {}), ...(room.rosterVersion ? { rosterVersion: room.rosterVersion, participation: participationView(room, player) } : {}), classroom: room.classroom || null, group: room.group || null, phase: room.phase, stage: room.stage, round: room.round, beat: room.beat, configEpoch: room.configEpoch, sharedRole: room.sharedRole,
     paused: room.paused, pauseReason: room.pauseReason, host: room.hostId === player.id, me: player.id,
     ...classTimer(store, room),
+    ...(room.writingVersion ? {teacherFeedback: note ? {revision: note.revision, answered: !note.text || Boolean(note.responses?.some(r => r.feedbackRevision === note.revision))} : null} : {}),
     players: livePlayers(room).map(item => ({ id: item.id, nickname: item.nickname, ready: item.ready, connected: store.connected(item), host: item.id === room.hostId, role: isEnsemble(room) ? ensemblePublic(room, item)?.role || null : room.sharedRole, done: Boolean(room.acks.done[item.id]) })),
     current: isEnsemble(room) ? ensemblePublic(room, player) : isDialogueActivity(room) ? room.roster.length ? publicDialogueRound(room, player) : null : isReadingActivity(room) ? readingPublic(room, player) : room.roster.length ? publicRound(room, player) : null,
     records: isEnsemble(room) ? [] : isDialogueActivity(room) ? [] : isReadingActivity(room) ? [] : [...room.archivedRounds, ...(room.roster.length ? [room] : [])].filter(item => item.roster.some(member => member.id === player.id)).map(item => roundRecord(item, player)),
@@ -138,7 +145,8 @@ function reclaim(store, room, input) {
   const found = Object.entries(room.recoveries).find(([, value]) => value.hash === codeHash);
   if (!found) return failed();
   const [id, value] = found, candidate = room.players.find(item => item.id === id);
-  if (room.phase !== 'playing' || !room.roster.some(item => item.id === id) || !candidate || (!room.classroom && candidate.id === room.hostId) || candidate.left || value.expires <= now || value.round !== room.round || value.instanceId !== room.instanceId) return failed();
+  const closedFeedback = room.phase === 'closed' && value.forFeedback && savedFeedback(store, room, id);
+  if ((room.phase !== 'playing' && !closedFeedback) || !room.roster.some(item => item.id === id) || !candidate || (!room.classroom && candidate.id === room.hostId) || candidate.left || value.expires <= now || value.round !== room.round || value.instanceId !== room.instanceId) return failed();
   if (value.receipt) {
     if (value.receipt.requestId !== input.requestId || value.receipt.signature !== signature || value.receipt.tokenHash !== hash(candidate.token)) return failed();
     store.seen.set(id, now);
@@ -179,7 +187,8 @@ export function discussionCommand(store, room, player, input, teacher = false, {
   need(acceptsDialogueProtocol(room, input.protocol) && input.activityVersion === room.activityVersion && input.instanceId === room.instanceId && input.contentDigest === room.contentDigest, '화면과 작품 판본을 새로고침해 주세요.');
   const key = `${player.id}:${input.requestId}`, stamp = fingerprint(input);
   if (room.receipts[key]) { need(room.receipts[key] === stamp, '이미 쓴 요청이에요.', 400); return discussionView(store, room, player); }
-  need(room.phase !== 'closed', '끝난 방이에요.');
+  const recoverFeedback = room.phase === 'closed' && teacher && input.type === 'reclaim-seat' && savedFeedback(store, room, input.player);
+  need(room.phase !== 'closed' || recoverFeedback, '끝난 방이에요.');
   need(input.round === room.round);
   if (room.phase === 'lobby') need(input.configEpoch === room.configEpoch);
   else need(input.beat === room.beat);
@@ -232,8 +241,8 @@ export function discussionCommand(store, room, player, input, teacher = false, {
       break;
     case 'remove': { host(); lobby(); const other = next.players.find(item => item.id === input.player && !item.left); need(other && (teacher || other.id !== next.hostId) && !store.connected(other), '연결이 끊긴 친구만 자리를 비울 수 있어요.'); other.left = true; break; }
     case 'reclaim-seat': {
-      host(); need(next.phase === 'playing' && next.roster.some(item => item.id === input.player)); const other = next.players.find(item => item.id === input.player && !item.left); need(other && (teacher || other.id !== next.hostId) && !store.connected(other), '연결이 끊긴 친구에게만 복구코드를 줄 수 있어요.');
-      do { recoveryCode = String(randomInt(100000, 1000000)); } while (Object.values(store.rooms).some(item => Object.values(item.recoveries || {}).some(value => value.expires > store.clock() && value.hash === hash(recoveryCode)))); next.recoveries[other.id] = { hash: hash(recoveryCode), round: next.round, instanceId: next.instanceId, expires: store.clock() + 5 * 60 * 1000 }; break;
+      host(); need((next.phase === 'playing' || recoverFeedback) && next.roster.some(item => item.id === input.player)); const other = next.players.find(item => item.id === input.player && !item.left); need(other && (teacher || other.id !== next.hostId) && !store.connected(other), '연결이 끊긴 친구에게만 복구코드를 줄 수 있어요.');
+      do { recoveryCode = String(randomInt(100000, 1000000)); } while (Object.values(store.rooms).some(item => Object.values(item.recoveries || {}).some(value => value.expires > store.clock() && value.hash === hash(recoveryCode)))); next.recoveries[other.id] = { hash: hash(recoveryCode), round: next.round, instanceId: next.instanceId, expires: store.clock() + 5 * 60 * 1000, ...(recoverFeedback ? {forFeedback: true} : {}) }; break;
     }
   }
   next.version++; next.receipts[key] = stamp;

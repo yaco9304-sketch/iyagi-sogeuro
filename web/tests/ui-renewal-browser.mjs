@@ -17,7 +17,7 @@ try {
   await p.goto(base+'/#class');await p.locator('#class-code-input').fill('012345');
   assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)));
   await p.screenshot({path:`${out}/class-${width}.png`,fullPage:true});
-  await p.locator('.class-entry-footer a[href="#group"]').click();await p.locator('[data-action=room-work]').first().waitFor();await p.goto(base+'/#class');
+  await p.locator('.class-entry-footer a[href="#group"]').click();await p.locator('[data-action=entry-create]').click();await p.locator('[data-action=room-work]').first().waitFor();await p.goto(base+'/#class');
   await p.getByRole('button',{name:'활동 기록·도움',exact:true}).click();const popup=p.waitForEvent('popup');await p.locator('.tools-teacher-link').click();const teacherTab=await popup;await teacherTab.locator('#create').waitFor();await teacherTab.close();await p.keyboard.press('Escape');await p.goto(base+'/teacher.html');await p.locator('#create').waitFor();await p.screenshot({path:`${out}/teacher-${width}.png`,fullPage:true});
   assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)));
   await p.goto(base+'/#character-experience:honggildong-v3/gildong');

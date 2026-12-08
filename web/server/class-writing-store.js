@@ -1,3 +1,4 @@
+import { containsQuote } from '../dist/feedback-exchange.js';
 import { ensembleWritingVersion } from '../dist/ensemble-content.js';
 import { ensembleWritingRecords } from './ensemble-flow.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
@@ -128,32 +129,114 @@ export function getTeacherWriting(store, code, token) {
  const c = teacher(store, code, token);
  return { ...teacherWriting(store, c), ...(lessonRooms(store, c).some(r => r.players.some(p => p.test)) ? { includesTest: true } : {}) };
 }
+function dialogueExchanges(store, c, r) {
+ const room = lessonRooms(store, c).find(group => group.group === r.group && group.round === r.round);
+ const definition = room && dialogueDefinitionFor(room);
+ const speeches = new Map(r.speeches.map(s => [s.requestId, s]));
+ const actions = room?.dialogue?.[r.participant]?.actions || [];
+ const history = definition?.digest === r.script ? replayDialogue(actions, undefined, definition).state.history : [];
+ const exchanges = history.map((turn, index) => {
+  const id = actions[index].requestId, spoken = speeches.get(id);
+  return {id, title: turn.gist, lines: [
+   {speaker: spoken ? '내가 전한 말' : '내가 고른 행동', text: spoken?.text || turn.gist},
+   {speaker: definition.work.speakers?.[turn.speaker] || turn.speaker, text: turn.response}
+  ]};
+ });
+ if (!exchanges.length) for (const speech of r.speeches) {
+  exchanges.push({id: speech.requestId, title: speech.meaning, lines: [
+   {speaker: '내가 전한 말', text: speech.text}, {speaker: speech.speaker, text: speech.response}
+  ]});
+ }
+ return exchanges;
+}
+function writingRecords(store, c) {
+ if (c.writingDeleted) return [];
+ if (c.writingVersion === ensembleWritingVersion) return ensembleWritingRecords(store, c);
+ return Object.values(c.writings || {}).map(r => ({
+  ...r, exchanges: [
+   ...(c.writingVersion === writingVersion ? dialogueExchanges(store, c, r) : []),
+   ...r.reflections.filter(v => v.mark?.text).map(v => ({
+    id: 'mark-' + v.passage, title: v.title, lines: [{speaker: '내가 짚은 구절', text: v.mark.text}]
+   }))
+  ]
+ }));
+}
 function teacherWriting(store, c) {
- const records = flagTestRecords(c.writingVersion === ensembleWritingVersion ? (c.writingDeleted ? [] : ensembleWritingRecords(store,c)) : Object.values(c.writings || {}).map(r => withFeedback(c, r)), lessonRooms(store, c));
+ const records = flagTestRecords(writingRecords(store, c).map(r => withFeedback(c, r)), lessonRooms(store, c));
  if (!c.rosterVersion) return { version: c.writingVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), records };
  return { version: c.writingVersion, rosterVersion: c.rosterVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), participation: groupParticipation(store, c), records: records.map(r => ({ ...r, participation: recordParticipation(store, c, r) || null })) };
 }
 export function putTeacherFeedback(store, code, token, input) {
- fields(input, ['requestId', 'round', 'participant', 'writingRevision', 'expectedRevision', 'text']);
+ fields(input, ['requestId', 'round', 'participant', 'writingRevision', 'expectedRevision', 'text', 'exchangeId']);
  requestId(input.requestId);
  const c = teacher(store, code, token);
  need(!c.writingDeleted, '선생님이 이 수업의 수집 글을 지웠어요.', 410);
  need(typeof input.round === 'string' && typeof input.participant === 'string' && input.round.length <= 100 && input.participant.length <= 100, '제출한 학생 글을 확인해 주세요.', 400);
  need(typeof input.text === 'string' && input.text.length <= 1000, '피드백은 1000자 안으로 작성해 주세요.', 400);
- const key = `${input.round}:${input.participant}`, record = c.writings?.[key], signature = digest(input), receipt = c.feedbackReceipts?.[input.requestId];
+ const key = `${input.round}:${input.participant}`, signature = digest(input), receipt = c.feedbackReceipts?.[input.requestId];
  if (receipt) {
   need(receipt.signature === signature, '같은 요청으로 다른 피드백을 보낼 수 없어요.', 400);
   return { feedback: c.feedback?.[key] || null, acceptedRevision: receipt.revision };
  }
- need(record && Number.isInteger(input.writingRevision) && record.revision === input.writingRevision, '학생이 글을 다시 제출했어요. 학생 글을 새로 불러온 뒤 확인해 주세요.');
+ const record = writingRecords(store, c).find(r => r.round === input.round && r.participant === input.participant);
+ need(record && (c.writingVersion !== ensembleWritingVersion || record.reflections.length) && Number.isInteger(input.writingRevision) && record.revision === input.writingRevision, '학생이 글을 다시 제출했어요. 학생 글을 새로 불러온 뒤 확인해 주세요.');
  const old = c.feedback?.[key];
  need(Number.isInteger(input.expectedRevision) && input.expectedRevision === (old?.revision || 0), '다른 화면에서 피드백이 바뀌었어요. 학생 글을 새로 불러와 주세요.');
- const feedback = { revision: (old?.revision || 0) + 1, writingRevision: record.revision, text: input.text.trim(), updatedAt: store.clock() };
+ const exchange = input.exchangeId === undefined ? record.exchanges?.[0] : record.exchanges?.find(e => e.id === input.exchangeId);
+ need(input.exchangeId === undefined || exchange, '이 학생이 실제로 읽은 장면을 골라 주세요.', 400);
+ const reflection = record.reflections.find(r => r.text && exchange?.id === 'mark-' + r.passage) || record.reflections.find(r => r.text);
+ const thought = reflection?.text;
+ const text = input.text.trim();
+ const responses = text ? old?.responses : old?.responses?.map(r => r.feedbackRevision === old.revision ? {...r, question: ''} : r);
+ const feedback = { ...(text && exchange ? {exchange} : {}), ...(text && thought ? {thought, ...(reflection.reasonMode === 'quoted' ? {thoughtIsQuote: true} : {})} : {}),
+  ...(responses?.length ? {responses} : {}), revision: (old?.revision || 0) + 1, writingRevision: record.revision, text, updatedAt: store.clock() };
  const receipts = { ...c.feedbackReceipts, [input.requestId]: { signature, revision: feedback.revision } };
  for (const id of Object.keys(receipts).slice(0, Math.max(0, Object.keys(receipts).length - 1000))) delete receipts[id];
  const next = { ...c, feedback: { ...c.feedback, [key]: feedback }, feedbackReceipts: receipts };
  store.commitClassrooms(store.rooms, { ...store.classrooms, [code]: next });
  return { feedback, acceptedRevision: feedback.revision };
+}
+export function getFeedbackNote(store, code, token) {
+ const {c, key} = student(store, code, token);
+ const note = c.feedback?.[key];
+ return {feedback: note?.text || note?.responses?.length ? structuredClone(note) : null};
+}
+export function putFeedbackResponse(store, code, token, input) {
+ fields(input, ['requestId', 'round', 'feedbackRevision', 'quote', 'text', 'keep']);
+ requestId(input.requestId);
+ const {room, c, key} = student(store, code, token);
+ need(input.round === room.round && Number.isInteger(input.feedbackRevision), '이 수업의 답장을 다시 열어 주세요.');
+ need(typeof input.quote === 'string' && typeof input.text === 'string' && input.text.length <= 500 && typeof input.keep === 'boolean', '덧붙이는 생각은 500자 안으로 적어 주세요.', 400);
+ const note = c.feedback?.[key], responses = note?.responses || [];
+ const signature = digest([input.round, input.feedbackRevision, input.quote, input.text, input.keep]);
+ const previous = responses.find(r => r.requestId === input.requestId);
+ if (previous) {
+  need(previous.signature === signature, '이미 보낸 응답을 확인해 주세요.', 409);
+  return {saved: true};
+ }
+ need(note?.text && note.revision === input.feedbackRevision, '선생님 답장이 바뀌었어요. 새 답장을 읽어 주세요.');
+ need(!responses.some(r => r.feedbackRevision === note.revision), '이 답장에 이미 생각을 남겼어요.');
+ const text = input.text.trim(), quote = input.quote;
+ need(!quote || containsQuote(note.exchange, quote), '그때 대화에 나온 구절을 골라 주세요.', 400);
+ need(input.keep ? !text && !quote : text || quote, '남길 구절이나 생각을 골라 주세요.', 400);
+ const response = {requestId: input.requestId, signature, feedbackRevision: note.revision, writingRevision: note.writingRevision,
+  question: note.text, quote, text, keep: input.keep, updatedAt: store.clock()};
+ const next = {...c, feedback: {...c.feedback, [key]: {...note, responses: [...responses, response]}}};
+ store.commitClassrooms(store.rooms, {...store.classrooms, [c.code]: next});
+ return {saved: true};
+}
+function appendFeedbackContext(lines, note) {
+ if (note?.text && note.exchange) {
+  lines.push('함께 다시 본 대목 · ' + note.exchange.title);
+  for (const line of note.exchange.lines) lines.push(line.speaker + ' · ' + line.text);
+ }
+
+ for (const response of note?.responses || []) {
+  if (response.question && response.feedbackRevision !== note.revision) lines.push('선생님 답장 · ' + response.question);
+  if (response.quote) lines.push('다시 짚은 구절 · ' + response.quote);
+  if (response.text) lines.push('덧붙인 생각 · ' + response.text);
+  if (response.keep) lines.push('처음 생각을 그대로 둠');
+ }
 }
 export function deleteTeacherWriting(store, code, token, input) {
  fields(input, ['requestId']); requestId(input.requestId); const c = teacher(store, code, token);
@@ -182,11 +265,21 @@ function writingText(store, c) {
    lines.push('', `${r.group}모둠 ${r.pair}쌍 · ${r.nickname} · ${r.role}`);
    for (const speech of r.speeches) lines.push(`[${speech.meaning}]`, speech.text);
    for (const reflection of r.reflections) {
-    if (!reflection.source) { lines.push(`[${reflection.title}] 내 선택을 돌아본 감상`, reflection.text); continue; }
+    if (reflection.kind === 'choice') {
+     lines.push(`[${reflection.title}] 내 선택을 돌아본 감상`, reflection.choiceLabel, reflection.text);
+     if (reflection.quote) lines.push('체험에서 짚은 구절 · ' + reflection.quote);
+     if (reflection.reasonMode) lines.push(reflection.reasonMode === 'picked' ? '예시 문장을 고름' : reflection.reasonMode === 'quoted' ? '체험에서 읽은 구절을 짚음' : '자기 말로 씀');
+     if (reflection.source) lines.push('나중에 짚은 원작 대목 · ' + reflection.source.title, reflection.source.text);
+     if (reflection.additionText) lines.push('다시 읽고 든 생각', reflection.additionText);
+     continue;
+    }
     if (!reflection.meaning) { lines.push(`[${reflection.title}]`, reflection.text, '함께 읽은 원작 요약', reflection.source.text); continue; }
     lines.push(`[${reflection.title}]`, ...(reflection.lens ? [`행동을 고른 까닭 · ${reflection.lens}`] : []), `짚은 말 · ${reflection.source.label}`, reflection.source.text, '이 말에서 알 수 있는 것', reflection.meaning, '그래서 이 인물을 어떻게 생각하나요', reflection.text);
     if (reflection.extra) lines.push(reflection.extra.kind === 'author' ? '더 생각해 보기 · 작가의 뜻' : '더 생각해 보기 · 내 삶과 견주기', reflection.extra.text);
    }
+   const note = c.feedback?.[`${r.round}:${r.participant}`];
+   if (note?.text) lines.push('[선생님 답장]', note.text);
+   appendFeedbackContext(lines, note);
   }
   return {filename:`수업-${c.code}-학생글.txt`, text:lines.join('\n')+'\n'};
  }
@@ -232,6 +325,7 @@ function writingText(store, c) {
   }
   const teacherNote = c.feedback?.[`${r.round}:${r.participant}`];
   if (teacherNote?.text) lines.push('', `[교사 피드백 · ${teacherNote.writingRevision}회째 제출 글에 대한 의견]`, teacherNote.text);
+  appendFeedbackContext(lines, teacherNote);
   if (r.history?.length) {
    lines.push('', '[앞서 제출한 글 · 고친 과정]');
    for (const h of r.history) {

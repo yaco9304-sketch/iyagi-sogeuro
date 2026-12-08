@@ -107,7 +107,9 @@ test('the current prince activity accepts an individual submission without openi
    assert.equal(f.state(i).current.reflection,null);
    assert(!JSON.stringify(f.state(i)).includes(text));
   }
-  assert(getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.some(record=>record.reflections.some(reflection=>reflection.text===text)));
+  const record=getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.find(record=>record.participant===f.state(0).me);
+  assert.equal(record.reflections[0].text,text);
+  assert(record.exchanges.some(e=>e.id==='event-'+f.state(0).current.events[0].id));
   const restored=new RoomStore({snapshot:{version:3,rooms:f.store.rooms,classrooms:f.store.classrooms},pauseOnRestore:false});
   assert.equal(restored.get(f.students[0].snapshot.code,f.students[0].token,9).current.reflection.text,text);
   f.cmd(2,f.body(2,'withdraw'));f.cmd(3,f.body(3,'leave'));

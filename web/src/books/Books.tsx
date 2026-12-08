@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { books } from '../contracts/books.js';
 import type { Book, Role } from '../contracts/books.js';
@@ -30,6 +30,12 @@ function Facts({ facts, role, preview, lines }: { facts: { known: string; purpos
     : <p>{role.situation}</p>;
 }
 function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookState; store: BookStore; onSynopsis(): void; onPerspective(role: Role): void }) {
+  const detailsId = useId(), dialog = useRef<HTMLDialogElement>(null);
+  const [showFacts, setShowFacts] = useState(false);
+  const trigger = useRef<HTMLInputElement>(null), arrowNavigation = useRef(false);
+  useLayoutEffect(() => {
+    if (showFacts && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [showFacts]);
   if (state.phase.kind !== 'details' || (state.phase.entry !== 'roles' && state.phase.entry !== 'scene-briefing')) return null;
   const { work, role, parent } = state, isScene = state.phase.entry === 'scene-briefing';
   const preview = !parent && !isScene && role.connected ? connectedResume({ work: work.id, role: role.id }) : null;
@@ -43,39 +49,53 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
   const heading = isScene ? `지금, 나 · ${role.name}` : parent ? `지난번에는 ${parent.name}${particle(parent.name) === '이' ? '이었어요' : '였어요'}` : '누가 되어 볼까요?';
   const nav = <ChapterNav to="shelf" onBack={store.pick} backAttributes={{ 'data-action': 'pick-book' }} label="인물 고르기 이동" titleClassName="chapter-eyebrow" title={`${work.title}${isScene ? ' · 한 장면' : ''}`} />;
   const startLabel = preview ? '저장한 이야기 열기' : isScene ? '이 장면에서 시작' : `${role.name}${particle(role.name)} 되어 시작`;
-  const start = <StoryButton action={isScene ? 'start-scene' : 'start-solo'} onClick={() => store.start(isScene ? 'scene' : 'story')} quiet={false} disabled={state.started}>{startLabel}</StoryButton>;
+  const frame = (role.connectedBriefing ?? role.briefing)?.frame;
+  const start = <StoryButton action={isScene ? 'start-scene' : 'start-solo'} onClick={() => { dialog.current?.close(); store.start(isScene ? 'scene' : 'story'); }} quiet={false} disabled={state.started}>{startLabel}</StoryButton>;
   if (isScene) return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1></header>
     <div className="role-briefing-portrait" aria-hidden="true"><span className="portrait-stamp" data-portrait={role.id}>{role.name[0]}</span><span>{role.name}</span></div><div className="role-briefing-layout"><section className="role-detail" aria-label="인물의 처지"><Facts facts={briefing?.frame} role={role} preview={null} lines={briefing?.lines ?? []} />{others}</section></div>
     <nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav><div className="chapter-actions" data-ui-layer="start"><StoryButton action="choose-role" variant="secondary" onClick={() => store.entry('roles')}>← 인물 다시 고르기</StoryButton>{start}</div><p role="status">{state.error}</p></>;
-  return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1>{!parent && streamlinedPicker ? <p className="role-picker-subtitle">고른 인물의 눈으로 이야기를 마주하고, 중요한 순간마다 직접 선택을 내립니다.</p> : null}</header>
+  return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1>{!parent && streamlinedPicker ? <p className="role-picker-subtitle">인물을 눌러 어떤 처지에 있는지 살펴보세요.</p> : null}</header>
     {!parent && !streamlinedPicker && work.intro.hook.length ? <p className="role-card-hook">{work.intro.hook.join(' ')}</p> : null}
-    <fieldset className="role-picker"><legend className="sr-only">내 인물</legend><div className="role-options role-selection-options role-card-options" data-count={available.length}>{available.map(item => {
+    <fieldset className="role-picker" onKeyDownCapture={event => { arrowNavigation.current = event.key.startsWith('Arrow'); }}
+      onKeyUpCapture={() => { arrowNavigation.current = false; }} onPointerDownCapture={() => { arrowNavigation.current = false; }}>
+      <legend className="sr-only">내 인물</legend><div className="role-options role-selection-options role-card-options" data-count={available.length}>{available.map(item => {
       const itemFrame = (item.connectedBriefing ?? item.briefing)?.frame;
       return <label key={item.id} className="role-option">
-        <input type="radio" name="role" value={item.id} checked={item.id === role.id} onChange={() => store.chooseRole(item.id)} />
+        <input type="radio" name="role" value={item.id} aria-label={item.name} aria-describedby={`role-intro-${item.id}`} checked={item.id === role.id}
+          aria-haspopup={itemFrame ? 'dialog' : undefined} onChange={() => store.chooseRole(item.id)}
+          onKeyDown={event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) event.currentTarget.click(); }
+          }}
+          onClick={event => {
+            if (!itemFrame || arrowNavigation.current) return;
+            trigger.current = event.currentTarget;
+            event.currentTarget.focus({ preventScroll: true });
+            setShowFacts(true);
+          }} />
         <span className="role-card-top">
           <span className="role-card-portrait"><span className="portrait-stamp" data-portrait={item.id} aria-hidden="true">{item.name[0]}</span></span>
           <span className="role-card-identity">
             <span className="role-card-head"><span className="choice-title">{item.name}</span><span className="role-selected-chip" aria-hidden="true">선택됨</span></span>
-            <span className="role-card-stake">{openingLine(item)}</span>
+            <span className={item.id === role.id ? 'role-card-stake prince-role-stakes' : 'role-card-stake'} id={`role-intro-${item.id}`}>{openingLine(item)}</span>
           </span>
         </span>
-        {streamlinedPicker && itemFrame ? <span className="role-card-facts">
-          <span className="role-fact"><span className="role-fact-label">내가 아는 일</span><span className="role-fact-val">{itemFrame.known}</span></span>
-          <span className="role-fact"><span className="role-fact-label">걸리는 것</span><span className="role-fact-val">{itemFrame.constraint}</span></span>
-        </span> : null}
       </label>;
     })}</div></fieldset>
     <div className="role-footer-bar">
-      <section className="role-detail role-card-detail" aria-label={`${displayRole.name}의 처지`}>
-        {streamlinedPicker
-          ? <><strong className="role-footer-heading">{displayRole.name}의 시점으로 시작합니다</strong><p className="prince-role-stakes">{openingLine(displayRole)}</p></>
-          : <><h2 className="role-card-name">지금, 나 · {displayRole.name}</h2>
-            <Facts facts={briefing?.frame} role={role} preview={preview} lines={briefing?.lines ?? []} />
-            <div className="role-card-links"><nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav>{others}</div></>}
-      </section>
-      <div className="chapter-actions" data-ui-layer="start">{parent ? <StoryButton action="cancel-retry" variant="secondary" onClick={store.cancelRetry}>취소</StoryButton> : <><FullStoryButton key={work.id} work={work.id} title={work.title} />{recapLink}</>}{start}</div>
+      {preview && <section className="role-detail role-card-detail" aria-label="저장한 장면">
+        <strong className="role-footer-heading">{displayRole.name} · {preview.title}</strong>
+      </section>}
+      <div className="chapter-actions" data-ui-layer="start">{parent ? <StoryButton action="cancel-retry" variant="secondary" onClick={store.cancelRetry}>취소</StoryButton> : <><FullStoryButton key={work.id} work={work.id} title={work.title} />{recapLink}</>}{!showFacts && start}</div>
     </div>
+    {showFacts && frame && createPortal(<dialog className="story-info-dialog role-facts-dialog" ref={dialog} aria-labelledby={detailsId}
+      onClose={() => { setShowFacts(false); trigger.current?.focus({ preventScroll: true }); }}>
+      <header className="story-info-header"><h2 id={detailsId} tabIndex={-1} autoFocus>{role.name}의 처지</h2></header>
+      <div className="story-info-body"><dl className="role-briefing-facts">
+        <div><dt>내가 아는 일</dt><dd>{frame.known}</dd></div>
+        <div><dt>걸리는 것</dt><dd>{frame.constraint}</dd></div>
+      </dl></div>
+      <footer className="story-info-footer"><button type="button" className="role-facts-back" onClick={() => dialog.current?.close()}>다른 인물 보기</button>{start}</footer>
+    </dialog>, document.body)}
     {!parent && !streamlinedPicker && role.connected ? <details className="short-experience"><summary>한 장면만 체험하려면</summary><StoryButton action="show-scene-situation" onClick={() => store.entry('scene-briefing')}>한 장면의 상황 보기</StoryButton></details> : null}<p role="status">{state.error}</p></>;
 }
 function Synopsis({ book, close }: { book: Book; close(): void }) {
@@ -134,7 +154,7 @@ export function Books({ store, roleDialog, readingDialog, utility, notice }: { s
       </section>
       {opened && !roles ? <section className="solo-book-details"><button type="button" className="story-button quiet book-back" data-action="pick-book" onClick={store.pick}>← 책 고르기</button>{entry === 'recap' ? <Recap onContinue={() => store.entry('roles')} /> : null}</section> : null}<div ref={attachRole} />{state.phase.kind === 'opening' ? <div className="book-opening-wash" aria-hidden="true" /> : null}
     </div></div></div>{state.resume ? <aside data-react-books className="resume-card"><button type="button" className="story-button quiet" data-action={state.resume.kind === 'record' ? 'read-record' : 'resume'} data-id={state.resume.id} onClick={store.resume}>{state.resume.title} · {state.resume.kind === 'record' ? '지난 기록 보기' : '지난 이야기 이어하기'}</button></aside> : null}
-    {createPortal(<RoleSheet state={state} store={store} onSynopsis={() => setReading({kind:'synopsis'})} onPerspective={onPerspective} />, roleDialog)}
+    {roles && createPortal(<RoleSheet key={`${state.work.id}:${entry}`} state={state} store={store} onSynopsis={() => setReading({kind:'synopsis'})} onPerspective={onPerspective} />, roleDialog)}
     {createPortal(reading?.kind === 'synopsis' ? <Synopsis book={state.work} close={() => setReading(null)} /> : reading?.kind === 'perspective' ? <Perspective book={state.work} reading={reading} close={() => setReading(null)} turn={index => { positions.set(`${state.work.id}:${reading.role.id}`,index); setReading({...reading,index}); readingDialog.scrollTop = 0; }} /> : null, readingDialog)}
   </>;
 }

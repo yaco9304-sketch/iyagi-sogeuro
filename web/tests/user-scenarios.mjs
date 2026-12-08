@@ -163,7 +163,7 @@ try {
     if (!teacher || !await teacher.locator('#teacher-create').count()) { teacher = await page(); await teacher.goto(`${origin}/classroom.html`); }
     await teacher.locator('[name="episode"][value="honggildong-v3"]').check(); await teacher.locator('#teacher-groups').fill('2'); await teacher.locator('#teacher-groups').press('Tab');
     await teacher.getByRole('button', { name: '수업 열기' }).click(); code = (await teacher.locator('.join-code').innerText()).trim();
-    async function join(name) { const p = await page(820, 1180); await p.goto(`${origin}/#class:${code}`); await p.getByRole('button', { name: '수업 찾기', exact: true }).click(); await p.locator('#class-name').fill(name); await p.locator('#class-group').selectOption('1'); await p.getByRole('button', { name: '참가', exact: true }).click(); await p.locator('[data-command="ready"]').click(); return p; }
+    async function join(name) { const p = await page(820, 1180); await p.goto(`${origin}/#class:${code}`);  await p.locator('#class-name').fill(name); await p.locator('#class-group').selectOption('1'); await p.getByRole('button', { name: '참가', exact: true }).click(); await p.locator('[data-command="ready"]').click(); return p; }
     for (let i = 0; i < 3; i++) members.push(await join(`시나리오학생${i + 1}`));
     await teacher.waitForFunction(() => document.querySelector('.class-group')?.textContent.includes('3'));
     const three = { startDisabled: await teacher.locator('[data-class-command="start"]').isDisabled(), groupText: await teacher.locator('.class-group').first().innerText() };

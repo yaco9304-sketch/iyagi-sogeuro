@@ -5,6 +5,23 @@
   font-display: swap;
 }
 
+/* Reflow Korean copy at the reader's current width and font size. Use the
+   style longhand so explicit line breaks and single-line controls keep their modes. */
+:lang(ko):where(h1, h2, h3, h4, p, blockquote, figcaption, dt, dd, li, legend, summary, label, button,
+    .role-card-stake, .role-footer-heading, .mode-description) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap-style: balance;
+}
+
+.reading-last-words { display: inline-block; max-inline-size: 100%; }
+
+/* Continuous reading has longer paragraphs. Keep the last few words together
+   while letting the preceding lines use the full measure. */
+:lang(ko):is(.full-story-content article p, .first-reading-passage blockquote, .ending-roll-prose) {
+  text-wrap-style: pretty;
+}
+
 :root {
   --shell-paper: #fcf9ef;
   --shell-paper-raised: #fffdf7;

@@ -1,3 +1,4 @@
+import { StudentFeedback } from '../components/FeedbackNote.js';
 import { PaperEdges } from "../components/PaperEdges.js";
 import { getEpisode } from "../../dist/episode-registry.js";
 import { InformationDialog } from "../components/InformationDialog.js";
@@ -689,6 +690,16 @@ function Peers({ state }: Props) {
   const peers = (
     <section className="dialogue-peer-moments">
       <h2>친구의 체험에서 · 가상</h2>
+      {s.fork && <section className="shared-fork" data-class-fork>
+        <h3>같은 갈림길에서 들은 대답</h3>
+        {s.fork.same && <p>모두 같은 대답을 들었어요.</p>}
+        {s.fork.examples.map(turn => <div key={turn.mine ? 'mine' : 'peer'}>
+          <p><strong>{turn.mine ? '나' : turn.name}</strong> · 고른 뜻</p><p>{turn.gist}</p>
+          <blockquote><strong>{turn.speaker}</strong> {turn.response}</blockquote>
+        </div>)}
+        <p>대답의 어느 말에서 그 인물의 마음을 짐작했나요?</p>
+      </section>}
+
       <p className="small-note">
         친구가 고른 뜻이에요. 누르면 들은 대답을 읽어요. 친구가 쓴 말과 까닭은
         직접 들어 보세요.
@@ -1048,7 +1059,7 @@ export function WritingTools({ state, store }: Props) {
       {w.own ? (
         <details data-writing-own-record open>
           <summary>선생님께 제출한 내 글 · {w.own.revision}회 제출</summary>
-          {w.own.feedback ? (
+          {w.own.feedback && state.room.legacyFeedback && !w.cleared ? (
             <section
               className="teacher-feedback-received"
               data-teacher-feedback-received
@@ -1098,7 +1109,10 @@ export function WritingTools({ state, store }: Props) {
       ) : null}
     </section>
   );
-  return ["compare", "wrap"].includes(state.room.stage) ? (
+  const note = state.room.teacherFeedback;
+  const reply = note ? <StudentFeedback key={state.room.round + state.room.me + note.revision} notice={note} read={store.readFeedback} round={state.room.round}
+    revision={w.own?.revision} send={store.sendFeedbackReply}/> : null;
+  return <>{reply}{["compare", "wrap"].includes(state.room.stage) ? (
     <details
       className="class-writing-disclosure"
       open={w.failed || state.writingBusy || w.own !== null || w.pending}
@@ -1108,7 +1122,7 @@ export function WritingTools({ state, store }: Props) {
     </details>
   ) : (
     content
-  );
+  )}</>;
 }
 export function DialogueContent({ state, store }: Props) {
   const s = state.screen;

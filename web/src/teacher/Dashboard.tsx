@@ -1,4 +1,9 @@
-import {ClassTeacher, ObservationGuide} from './ClassTeacher.tsx';
+import { ExchangeSelect, ResponseHistory } from '../components/FeedbackNote.js';
+import { canRecoverReply } from '../contracts/writing-feedback.js';
+import type { Writing } from '../contracts/teacher.js';
+import {ClassTeacher, ObservationGuide, Reflection} from './ClassTeacher.tsx';
+import { ClassArrival } from "./ClassArrival.tsx";
+import { ClassInvitation } from './ClassInvitation.tsx';
 import { LiveGroups } from './LiveGroups.tsx';
 import { TeacherPrinceSynopsis } from './TeacherPrinceSynopsis.tsx';
 import { TestSeats } from './TestSeats.tsx';
@@ -28,10 +33,10 @@ function pairProgress(group: TeacherGroup, pair: NonNullable<TeacherGroup['ensem
   const player = group.players.find(member => member.id === pair.waitingFor);
   return player ? `${player.nickname} 차례${player.connected ? '' : ' · 연결 끊김'}` : '다음 차례 확인 중';
 }
-function During({ state, store }: { state: State; store: TeacherStore }) {
+function During({ state, store, checkOnly, onFilter }: { state: State; store: TeacherStore; checkOnly: boolean; onFilter: (value: boolean) => void }) {
   const groups = state.snapshot?.groups ?? [];
   return <>
-    <LiveGroups groups={groups.map(group => ({
+    <LiveGroups checkOnly={checkOnly} onFilter={onFilter} groups={groups.map(group => ({
       number: group.number,
       status: groupStatus(group),
       progress: group.ensemble?.pairs.map(pair => ({ label: `${pair.number}쌍 · ${pair.title}`, detail: pairProgress(group, pair) })) ?? [],
@@ -52,7 +57,6 @@ function Monitor({ state, store, locked, group, studentBase }: { state: State; s
   return <>
     <button id="teacher-live-writing" type="button" data-teacher-view="writing" onClick={() => {
       store.navigate('writing', group?.number);
-      if (group) void store.writingAction('load');
     }}>{group ? `${group.number}모둠 학생 글 확인` : '학생 글 바로 확인'}</button>
     {!group ? <nav className="teacher-controls" aria-label="전체 수업 진행">{!s.closed ? <><Controls store={store} locked={locked} command={{ type: 'pause' }}>전체 잠시 멈춤</Controls><Controls store={store} locked={locked} command={{ type: 'resume' }}>전체 계속하기</Controls><Controls store={store} locked={locked} command={{ type: 'close' }}>수업 마치기</Controls></> : <p>수업을 마쳤습니다. 글을 내려받은 뒤 새 수업을 준비할 수 있습니다.</p>}</nav> : null}
     {state.recovery && (!group || state.recovery.group === group.number) ? <aside className="recovery-result" role="status"><strong>{state.recovery.group}모둠 {state.recovery.nickname} 자리 복구</strong><p>방 코드 {state.recovery.room} / 복구코드 {state.recovery.code} · 5분 안에 입력</p></aside> : null}
@@ -78,20 +82,69 @@ function Monitor({ state, store, locked, group, studentBase }: { state: State; s
     </section>)}</div>
   </>;
 }
+function PairFeedback({record, store, locked}: {record: Writing['records'][number]; store: TeacherStore; locked: boolean}) {
+  const key = record.round + ':' + record.participant, draft = store.feedbackDraft(record), id = 'feedback-' + record.round + '-' + record.participant;
+  return <form className="teacher-feedback-form" data-teacher-feedback={key} onSubmit={e => {e.preventDefault(); void store.feedbackSend(key);}}>
+    <label htmlFor={id}>{record.nickname}에게 답장 쓰기</label>
+    <p className="small">학생이 남긴 구절이나 생각 하나를 짚고, 다시 읽어 볼 질문을 건네세요. 이 학생에게만 보여요.</p>
+    <ExchangeSelect exchanges={record.exchanges} selected={draft.exchangeId} onSelect={value => store.feedbackExchange(key, value)}/>
+    {record.feedback?.text && <><p className="small">앞서 보낸 답장</p><blockquote>{record.feedback.text}</blockquote></>}
+    <ResponseHistory responses={record.feedback?.responses ?? []}/>
+    {draft.changed && <button type="button" data-feedback-review={key} onClick={() => store.feedbackReview(key)}>최신 글과 답장 확인 후 이어 쓰기</button>}
+    <textarea id={id} data-feedback-text maxLength={1000} rows={3} value={draft.text} onChange={e => store.feedbackWrite(key, e.currentTarget.value)}
+      onCompositionStart={() => store.feedbackComposition(true)} onBlur={() => store.feedbackComposition(false)}
+      onCompositionEnd={e => {store.feedbackWrite(key, e.currentTarget.value); store.feedbackComposition(false);}}/>
+    <button type="submit" disabled={locked || draft.busy || (!draft.text.trim() && !record.feedback?.text)}>{draft.pending ? '같은 답장 다시 보내기' : !draft.text.trim() && record.feedback?.text ? '보낸 답장 지우기' : '학생에게 답장 보내기'}</button>
+    <p role="status" data-feedback-status>{draft.message}</p>
+  </form>;
+}
 function WritingPanel({ state, store, locked }: { state: State; store: TeacherStore; locked: boolean }) {
   const writing = state.writing, group = state.writingGroup;
   const records = writing?.records.filter(record => group === null || record.group === group) ?? [];
-  return <section className="teacher-writing" id="teacher-writing" tabIndex={-1}><div className="teacher-section-heading"><div><p>전한 대사와 원작을 읽고 남긴 생각</p></div><button type="button" data-do="writing-load" disabled={locked} onClick={() => { void store.writingAction('load'); }}>{writing ? '새로 불러오기' : '학생 글 보기'}</button></div>
-    {writing ? writing.deleted ? <p>서버 수집 글을 지웠습니다.</p> : <>{group === null ? <div className="footer-actions"><button type="button" data-do="writing-download" disabled={locked} onClick={() => { void store.writingAction('json'); }}>전체 기록 내려받기</button><button type="button" data-do="writing-text" disabled={locked} onClick={() => { void store.writingAction('text'); }}>읽기용 문서 내려받기</button></div> : null}
-      {records.some(r => r.reflections.some(x => x.meaning)) ? <ObservationGuide /> : null}{records.length ? records.map(r => <details key={r.participant} className="student-writing" id={`teacher-writing-${r.participant}`}><summary>{r.group}모둠 {r.pair ? `${r.pair}쌍 · ` : ''}{r.nickname}<span>대사 {r.speeches.length} · 감상 {r.reflections.length}</span></summary>{r.speeches.map((x, i) => <div key={i}><p className="small">{x.meaning}</p><blockquote>{x.text}</blockquote></div>)}{r.reflections.map((x, i) => <div key={i}><h2>{x.title}</h2>{x.lens ? <p className="small">행동을 고른 까닭 · {x.lens}</p> : null}{x.source ? <><p className="small">짚은 말 · {x.source.label}</p><blockquote>{x.source.text}</blockquote></> : null}{x.meaning ? <><p className="small">이 말에서 알 수 있는 것</p><p className="student-text">{x.meaning}</p><p className="small">그래서 이 인물을 어떻게 생각하나요</p></> : null}<p className="student-text">{x.text}</p>{x.extra ? <><p className="small">{x.extra.kind === 'author' ? '더 생각해 보기 · 작가의 뜻' : '더 생각해 보기 · 내 삶과 견주기'}</p><p className="student-text">{x.extra.text}</p></> : null}</div>)}</details>) : <p>아직 제출한 글이 없습니다. 학생이 제출한 뒤 새로 불러오세요.</p>}</> : <p className="small">작성 중인 초안은 수집하지 않습니다.</p>}
+  const [filter, setFilter] = useState<'all' | 'submitted' | 'waiting'>('all');
+  const submitted = records.filter(record => record.reflections.length).length;
+  const visible = records.filter(record => filter === 'all' || Boolean(record.reflections.length) === (filter === 'submitted'));
+  return <section className="teacher-writing" id="teacher-writing" tabIndex={-1}>
+    {state.recovery && state.snapshot?.groups.some(g => g.number === state.recovery?.group && g.phase === 'closed') && <aside className="recovery-result" role="status">
+      <strong>{state.recovery.group}모둠 {state.recovery.nickname}의 답장 복구</strong>
+      <p>방 코드 {state.recovery.room} / 복구코드 {state.recovery.code}</p>
+      <p>학생이 5분 안에 ‘함께 하기’의 ‘복구코드로 이어하기’에서 입력하면 내 기록이 열립니다.</p>
+    </aside>}
+    <div className="teacher-section-heading"><p>학생이 전한 대사와 결말에서 남긴 생각</p><button type="button" data-do="writing-load" disabled={locked} onClick={() => { void store.writingAction('load'); }}>{writing ? '새로 불러오기' : '학생 글 보기'}</button></div>
+    {!writing ? <p className="small">{locked ? '학생 글을 불러오고 있어요.' : '작성 중인 초안은 수집하지 않습니다.'}</p> : writing.deleted ? <p>서버 수집 글을 지웠습니다.</p> : <>
+      {group === null && <div className="footer-actions">
+        <button type="button" data-do="writing-download" disabled={locked} onClick={() => { void store.writingAction('json'); }}>전체 기록 내려받기</button>
+        <button type="button" data-do="writing-text" disabled={locked} onClick={() => { void store.writingAction('text'); }}>읽기용 문서 내려받기</button>
+      </div>}
+      {records.some(r => r.reflections.some(x => x.meaning)) && <ObservationGuide />}
+      {records.length > 0 && <div className="teacher-filters" role="group" aria-label="학생 글 표시">
+        <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>전체 학생 {records.length}</button>
+        <button type="button" aria-pressed={filter === 'submitted'} onClick={() => setFilter('submitted')}>감상 제출 {submitted}</button>
+        <button type="button" aria-pressed={filter === 'waiting'} onClick={() => setFilter('waiting')}>감상 제출 전 {records.length - submitted}</button>
+      </div>}
+      {!visible.length && <p role="status">{filter === 'waiting' && records.length ? '모든 학생이 감상을 제출했습니다.' : '아직 제출한 글이 없습니다. 학생이 제출한 뒤 새로 불러오세요.'}</p>}
+      {visible.map(record => <details key={record.participant} className="student-writing" id={`teacher-writing-${record.participant}`}>
+        <summary>{record.group}모둠 {record.pair ? `${record.pair}쌍 · ` : ''}{record.nickname}<span>대사 {record.speeches.length} · 감상 {record.reflections.length}</span></summary>
+        {record.speeches.map((speech, i) => <div key={i}><p className="small">{speech.meaning}</p><blockquote>{speech.text}</blockquote></div>)}
+        {record.reflections.map((value, i) => <Reflection value={value} key={i} />)}
+        {!record.speeches.length && !record.reflections.length && <p>아직 전한 대사나 제출한 감상이 없습니다.</p>}
+        {record.reflections.length > 0 && <PairFeedback store={store} record={record} locked={locked}/>}
+        {canRecoverReply(state.snapshot?.groups,record.group,record.participant,record.feedback) && <Controls store={store} locked={locked}
+          command={{type:'recover',group:record.group,player:record.participant}}>답장을 다시 열 복구코드 받기</Controls>}
+      </details>)}
+    </>}
   </section>;
 }
+
 type Forms = { episode: WorkId; groups: string; code: string; key: string };
 export function Dashboard({ classStore,store, container, errorElement, studentBase, onError }: Props) {
+  const [checkClass, setCheckClass] = useState<string | null>(null);
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const shared = useSyncExternalStore(classStore.subscribe, classStore.getSnapshot);
-  const [mode,setMode]=useState<'ensemble'|'classroom'>(()=>classStore.getSnapshot().pending||(classStore.getSnapshot().session&&!state.session.credentials)?'classroom':'ensemble');
-  const [page, setPage] = useState<'menu'|'management'|'teacher-manual'|'student-manual'>(() => state.session.pending || shared.pending ? 'management' : 'menu');
+  const studentMenu = Boolean(container.closest('#teacher-dialog'));
+  const directSetup = !studentMenu && new URLSearchParams(location.search).get('setup') === 'ensemble';
+  const [mode,setMode]=useState<'ensemble'|'classroom'>(()=>shared.pending || (!directSetup && shared.session && !state.session.credentials) ? 'classroom' : 'ensemble');
+  const [page, setPage] = useState<'menu'|'management'|'teacher-manual'|'student-manual'>(() => directSetup || state.session.pending || shared.pending ? 'management' : 'menu');
   const view = state.navigation.at(-1) ?? 'home', parent = state.navigation.at(-2), s = state.snapshot;
   const credentials = state.session.credentials, locked = state.busy || state.session.pending !== null;
   const [forms, setForms] = useState<Forms>({ episode: 'palace-draft-v4', groups: '1', code: '', key: '' });
@@ -111,11 +164,14 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
     (backTarget ?? container.querySelector<HTMLElement>('#teacher-view-title'))?.focus({ preventScroll: true });
     backTarget?.scrollIntoView({ block: 'nearest' });
   }, [container, view, state.navigationRevision, state.returnTo, mode, page]);
+  useLayoutEffect(() => {
+    if (directSetup && !state.session.pending && !shared.pending) store.navigate('before');
+  }, [directSetup, store]);
   function openPage(next: typeof page) {
     setPage(next);
     requestAnimationFrame(() => {
       container.scrollTop = 0;
-      container.querySelector<HTMLElement>(next === 'menu' ? '#teacher-management' : '#teacher-section-title')?.focus();
+      container.querySelector<HTMLElement>(next === 'menu' ? '.teacher-home button' : '#teacher-section-title')?.focus();
     });
   }
   const modePicker=<fieldset className="teacher-mode"><legend>수업 방식</legend>{([{id:'ensemble',label:'서로 다른 인물 맡기'},{id:'classroom',label:'같은 인물 맡기'}] satisfies {id:'ensemble'|'classroom';label:string}[]).map(item=><label key={item.id}><input type="radio" name="teacher-mode" value={item.id} checked={mode===item.id} data-teacher-mode={item.id} onChange={()=>setMode(item.id)}/>{item.label}</label>)}</fieldset>;
@@ -130,22 +186,25 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
       <button type="button" onClick={() => {
         const task = lesson.closed ? 'writing' : 'monitor';
         if (mode === 'ensemble') store.navigate(task);
+        else if (task === 'writing') void classStore.openWriting();
         else classStore.navigate(task);
         if (page === 'menu') openPage('management');
       }}>{lesson.closed ? '학생 글 바로 보기' : '모둠 진행 바로 보기'}</button>
     </div>
   ) : null;
+  const studentHelp = <button type="button" onClick={() => openPage('student-manual')}>
+    <strong>학생용 매뉴얼</strong><span>혼자 하기, 수업 참가, 내 자리로 돌아가기</span>
+  </button>;
   if (page === 'menu') return (
     <>{quick}<nav className="teacher-home" aria-label="메뉴 모음">
+      {studentMenu && studentHelp}
       <button id="teacher-management" type="button" onClick={() => openPage('management')}>
         <strong>수업 관리</strong><span>수업 열기, 모둠 진행, 학생 글 확인</span>
       </button>
       <button type="button" onClick={() => openPage('teacher-manual')}>
         <strong>교사용 매뉴얼</strong><span>수업 운영, 토의 이끌기, 학생 글 관리</span>
       </button>
-      <button type="button" onClick={() => openPage('student-manual')}>
-        <strong>학생용 매뉴얼</strong><span>혼자 하기, 수업 참가, 내 자리로 돌아가기</span>
-      </button>
+      {!studentMenu && studentHelp}
     </nav></>
   );
   const back = <button type="button" className="teacher-menu-back" onClick={() => openPage('menu')}>← 메뉴 모음</button>;
@@ -198,20 +257,20 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
       <TeacherPrinceSynopsis episode={episode} />
     </details>;
   };
-  const creationForm = <><form id="create" className="form-grid" onSubmit={event => { event.preventDefault(); void store.create(forms.episode, Number(forms.groups)); }}><label htmlFor="dashboard-episode">함께 읽을 작품</label><select id="dashboard-episode" name="episode" value={forms.episode} onChange={event => setForms({ ...forms, episode: workId(event.currentTarget.value) })}>{works.map(w => <option key={w.id} value={w.id}>{w.title}</option>)}</select><label htmlFor="dashboard-groups">모둠 수 (한 모둠에 4명)</label><input id="dashboard-groups" name="groups" type="number" min="1" max="10" required value={forms.groups} onChange={event => setForms({ ...forms, groups: event.currentTarget.value })} /><button type="submit" className="primary" disabled={locked}>수업 열기</button><p className="small">한 모둠의 네 명이 두 쌍으로 나뉩니다. 대사는 같은 쌍의 상대와 교사에게, 감상은 교사에게 보입니다. 제출한 글은 30일 보관합니다.</p></form>{workGuide(forms.episode)}</>;
+  const creationForm = <><form id="create" className="form-grid" onSubmit={event => { event.preventDefault(); void store.create(forms.episode, Number(forms.groups)); }}><label htmlFor="dashboard-episode">함께 읽을 작품</label><select id="dashboard-episode" name="episode" value={forms.episode} onChange={event => setForms({ ...forms, episode: workId(event.currentTarget.value) })}>{works.map(w => <option key={w.id} value={w.id}>{w.title}</option>)}</select><label htmlFor="dashboard-groups">모둠 수 (한 모둠에 4명)</label><input id="dashboard-groups" name="groups" type="number" min="1" max="10" required value={forms.groups} onChange={event => setForms({ ...forms, groups: event.currentTarget.value })} /><p className="small">{works.find(w => w.id === forms.episode)?.title} · 서로 다른 인물 · {forms.groups || '0'}모둠</p><button type="submit" className="primary" disabled={locked}>수업 열기</button><p className="small">한 모둠의 네 명이 두 쌍으로 나뉩니다. 대사는 같은 쌍의 상대와 교사에게, 감상은 교사에게 보입니다. 제출한 글은 30일 보관합니다.</p></form>{workGuide(forms.episode)}</>;
   let body;
   if (view === 'home') body = <div className="teacher-task-menu"><Task view="before" description="수업 열기·참가 준비" store={store} /><Task view="during" description="모둠 진행·연결 복구" store={store} /><Task view="after" description="제출 글·기록 관리" store={store} /></div>;
   else if (view === 'before') body = credentials
     ? <div className="teacher-task-menu"><Task view="prepare" description="참가 코드와 시작 준비" store={store} /><Task view="key" description="다른 기기에서 이어받기" store={store} /></div>
     : <>{creationForm}<Task view="recover" description="수업 코드와 복구 열쇠 입력" store={store} /></>;
   else if (view === 'create') body = creationForm;
-  else if (view === 'during' && s) body = <During state={state} store={store} />;
+  else if (view === 'during' && s) body = <During checkOnly={checkClass === s.code} onFilter={value => setCheckClass(value ? s.code : null)} state={state} store={store} />;
   else if (view === 'after') body = credentials ? <div className="teacher-task-menu"><Task view="writing" description="대사·감상 확인과 내려받기" store={store} /><Task view="storage" description="수집 글 삭제·새 수업 준비" store={store} /></div> : <Unavailable store={store} />;
 
   else if (view === 'recover') body = <form id="recover-teacher" className="form-grid" onSubmit={event => { event.preventDefault(); void store.recover(forms.code, forms.key); }}><label htmlFor="dashboard-class-code">수업 코드</label><input id="dashboard-class-code" name="class-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={forms.code} onChange={event => setForms({ ...forms, code: event.currentTarget.value })} /><label htmlFor="dashboard-teacher-key">교사 복구 열쇠</label><input id="dashboard-teacher-key" name="teacher-key" autoComplete="off" required value={forms.key} onChange={event => setForms({ ...forms, key: event.currentTarget.value })} /><button type="submit" disabled={locked}>이어받기</button></form>;
   else if (!credentials) body = <Unavailable store={store} />;
   else if (!s) body = <><p>수업에 연결하고 있습니다.</p><button type="button" data-do="teacher-refresh" onClick={() => { void store.refresh(); }}>다시 연결</button></>;
-  else if (view === 'prepare') body = <><div className="teacher-preparation-grid"><div><p>{s.groups.filter(g => g.canStart).length}/{s.groups.length}모둠 시작 준비됨</p>{!s.closed ? <Controls store={store} locked={locked} command={{ type: 'start' }} disabled={!s.groups.some(g => g.canStart)}>준비된 모둠 시작</Controls> : <p>마친 수업입니다.</p>}</div><div className="teacher-invite"><span>학생 수업 코드</span><strong className="code">{s.code}</strong><a href={s.groups.length === 1 ? `${studentBase}ensemble.html?class=${s.code}` : `${studentBase}index.html#class:${s.code}`} target="_blank" rel="noopener">학생 참가 화면 열기</a></div>{state.test && !s.closed ? <div className="teacher-test-groups">{s.groups.map(g => <GroupTest key={g.number} state={state} store={store} locked={locked} group={g} studentBase={studentBase} />)}</div> : null}</div>{workGuide(s.episode)}</>;
+  else if (view === 'prepare') body = <><div className="teacher-preparation-grid"><div><p>{s.groups.filter(g => g.canStart).length}/{s.groups.length}모둠 시작 준비됨</p>{!s.closed ? <Controls store={store} locked={locked} command={{ type: 'start' }} disabled={!s.groups.some(g => g.canStart)}>준비된 모둠 시작</Controls> : <p>마친 수업입니다.</p>}</div>{!s.closed && <ClassInvitation key={s.code} code={s.code} title={works.find(work => work.id === s.episode)?.title ?? '함께 읽는 수업'} studentBase={studentBase} previewHref={s.groups.length === 1 ? `${studentBase}ensemble.html?class=${s.code}` : `${studentBase}index.html#class:${s.code}`} />}{state.test && !s.closed ? <div className="teacher-test-groups">{s.groups.map(g => <GroupTest key={g.number} state={state} store={store} locked={locked} group={g} studentBase={studentBase} />)}</div> : null}</div><ClassArrival groups={s.groups} openGroup={group => store.navigate('group', group)} />{workGuide(s.episode)}</>;
   else if (view === 'key') body = <section id="teacher-recovery-key">{credentials.key ? <><p><strong>{credentials.key}</strong></p><p className="small">다른 기기에서 수업을 이어받을 때 필요합니다. 교사만 보관해 주세요.</p></> : <p>복구 열쇠 없이 연 수업입니다. 현재 교사 탭을 유지해 주세요.</p>}</section>;
   else if (view === 'monitor') body = <><Monitor state={state} store={store} locked={locked} studentBase={studentBase} />{workGuide(s.episode)}</>;
   else if (view === 'group') {

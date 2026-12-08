@@ -1,9 +1,10 @@
+import { canAddChoiceSource } from '../contracts/ensemble.js';
 import { Fragment, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Art, Current, Reading, SourceMark } from '../contracts/ensemble.js';
 import { array } from '../contracts/common.ts';
 import { linkedPage } from '../contracts/ensemble.ts';
-import { ensembleSourcePages, ensembleEvidence } from '../../dist/ensemble-learning.js';
+import { ensembleSourcePages, ensembleEvidence, ensembleSourceExcerpt } from '../../dist/ensemble-learning.js';
 import type { EnsembleStore, Scene } from '../services/ensemble-store.js';
 import { FullStoryButton } from '../books/FullStory.js';
 
@@ -73,7 +74,7 @@ export function SourceBlocks({ view, page, index, sourceScene, sourceMark, scene
   const linked = (scene: number) => array(ensembleSourcePages(view.episode, view.edition, scene), linkedPage).some(p => p.index === index);
   const linkedScene = linked(sourceScene) ? sourceScene : Array.from({ length: sceneCount }, (_, i) => i).find(linked);
   return <>{page.text.split(/\n\s*\n/).filter(Boolean).map((text, block) => {
-    const mark = { page: index, block }, allowed = !view.reflection && linkedScene !== undefined && Boolean(ensembleEvidence(view.episode, view.edition, linkedScene, mark)), picked = sourceMark?.page === index && sourceMark.block === block;
+    const mark = { page: index, block }, allowed = (!view.reflection || canAddChoiceSource(view)) && linkedScene !== undefined && Boolean((view.reflection ? ensembleSourceExcerpt : ensembleEvidence)(view.episode, view.edition, linkedScene, mark)), picked = sourceMark?.page === index && sourceMark.block === block;
     const id = `${prefix}-pick-${index}-${block}`;
     return <Fragment key={block}><p id={`${prefix}-source-${index}-${block}`} className="prose">{text}</p>{allowed && linkedScene !== undefined ? <button id={id} type="button" className="source-pick" data-source-pick={`${index}:${block}`} data-source-scene={linkedScene} aria-pressed={picked} aria-describedby={`${prefix}-source-${index}-${block}`} onClick={() => { store.pickSource(linkedScene, mark, focusAfterMark ?? '#' + id); afterMark?.(); }}>{picked ? '짚은 말' : '이 말 짚기'}</button> : null}</Fragment>;
   })}</>;

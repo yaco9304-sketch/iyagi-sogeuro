@@ -1,4 +1,4 @@
-import { openRoomCreate } from './room-entry-journey.mjs';
+import { openRoomCreate, openRoomRecovery } from './room-entry-journey.mjs';
 import { prepareDiscussion, chooseInterpretation } from './reading-steps.mjs';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
@@ -28,7 +28,7 @@ try{
   // Restart the isolated process while all contexts retain their session/storage.
   await restart();await host.reload();await host.locator('[data-command="resume"]').waitFor({state:'attached'});await cmd(host,'resume');assert.equal((await snapshot(host)).stage,stage);
   const old=students[1],oldContext=old.context(),id=(await snapshot(old)).me;await oldContext.setOffline(true);await host.waitForTimeout(13000);await host.reload();await cmd(host,'reclaim-seat',`[data-player="${id}"]`);const code=await host.locator('.recovery-code strong').innerText();assert.match(code,/^\d{6}$/);const room=(await snapshot(host)).code;
-  const recovered=await open();await recovered.goto(origin);await recovered.locator('[data-class-entry]').click();await recovered.locator('.class-entry-footer a[href="#group"]').click();await click(recovered,'entry-recover');assert.equal(await recovered.locator('#recovery-code').getAttribute('inputmode'),'numeric');await recovered.fill('#room-code',room);await recovered.fill('#recovery-code',code);await recovered.locator('#room-entry button[type="submit"]').click();await recovered.waitForURL('**/#room');assert.equal((await snapshot(recovered)).me,id);assert.equal((await snapshot(recovered)).stage,stage);students[1]=recovered;
+  const recovered=await open();await recovered.goto(origin);await recovered.locator('[data-class-entry]').click();await recovered.locator('.class-entry-footer a[href="#group"]').click();await openRoomRecovery(recovered);assert.equal(await recovered.locator('#recovery-code').getAttribute('inputmode'),'numeric');await recovered.fill('#room-code',room);await recovered.fill('#recovery-code',code);await recovered.locator('#room-entry button[type="submit"]').click();await recovered.waitForURL('**/#room');assert.equal((await snapshot(recovered)).me,id);assert.equal((await snapshot(recovered)).stage,stage);students[1]=recovered;
   const stale=old;await oldContext.setOffline(false);await stale.reload();await stale.locator('.room-error').waitFor();assert.match(await stale.locator('.room-error').innerText(),/다른 기기로/);await stale.close();
   await host.screenshot({path:join(out,`${stage}-recovered.png`)});proof.steps.push({stage,hostOffline:true,explicitResume:true,isolatedRestart:true,numericUIRecovery:true,oldTokenRejected:true});console.log('recovery',stage);
   if(stage==='first'||stage==='final'){for(const p of students){await p.locator('[name="discussion-choice"]').first().waitFor();await p.locator('[name="discussion-choice"]').first().check();await cmd(p,stage);}}

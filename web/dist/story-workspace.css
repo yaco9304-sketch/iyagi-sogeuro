@@ -88,7 +88,7 @@ body:not(.teacher-dashboard) :is(#ensemble, #reading-body) { overflow-wrap: anyw
 body:not(.teacher-dashboard) #ensemble .staged-turn .scene-passage-copy {
   margin-block: 0 16px;
   white-space: pre-wrap;
-  text-wrap: pretty;
+  text-wrap-style: pretty;
 }
 .staged-turn #act .actions label { min-block-size: 48px; word-break: keep-all; overflow-wrap: anywhere; }
 body:not(.teacher-dashboard) #ensemble .staged-turn #write-own { margin-block: 0 8px; }

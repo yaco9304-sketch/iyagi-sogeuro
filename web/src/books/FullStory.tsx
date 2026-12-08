@@ -1,6 +1,7 @@
 import { Fragment, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { fullStories, fullStoryEdition } from '../../dist/full-story.js';
+import { KeepLastWords } from '../components/KeepLastWords.js';
 import { OriginalPages } from './OriginalPages.js';
 import { fullStoryPages } from './full-story-pages.js';
 import type { WorkId } from '../contracts/common.js';
@@ -52,7 +53,7 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
 
   return <>
     <button className="story-button quiet" type="button" data-full-story={work} ref={trigger}
-      aria-haspopup="dialog" aria-controls={id} onClick={open}>원작 전체 읽기</button>
+      aria-haspopup="dialog" aria-controls={id} onClick={open}>원작 전체 읽기 <small>· 현대어판</small></button>
     {createPortal(<dialog className="full-story-reader" id={id} ref={dialog} aria-labelledby={`${id}-title`}
       onClose={() => { setOpened(false); trigger.current?.focus({ preventScroll: true }); }}>
       <header>
@@ -70,7 +71,7 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
               const motion = illustration && 'motion' in illustration && typeof illustration.motion === 'string'
                 ? illustration.motion : null;
               return <Fragment key={number}>
-                <p>{paragraph}</p>
+                <p><KeepLastWords text={paragraph} /></p>
                 {illustration && <img className="full-story-illustration" src={illustration.src} alt={illustration.alt}
                   width={illustration.width} height={illustration.height} decoding="async" />}
                 {motion && illustration && <details onToggle={({ currentTarget }) => {

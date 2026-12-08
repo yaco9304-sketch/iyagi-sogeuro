@@ -1,3 +1,4 @@
+import { readFeedbackNote, sendFeedbackReply } from './student-feedback.js';
 import { discussionReadLimit } from './discussion-ui.js';
 import { recordText } from './literature.js';
 import { createAttempt, validAttempt, episodeFor } from './story-engine.js';
@@ -335,7 +336,12 @@ function saveRoomRecords() {
 
 function recordsConfiguration() {
   const experiences = [...experienceRecords.list(), ...classroomDialogue.store.list()];
-  return { experiences, attempts: allAttempts(), currentIds: experiences.filter(experienceRestorable).map(r=>r.id),
+  const seat = room.session && room.snapshot;
+  const inbox = seat?.teacherFeedback && seat.classroom ? {
+    notice: seat.teacherFeedback, round: seat.round, participant: seat.me, title: ensembleWorks[seat.episode]?.title ?? '함께 읽은 작품',
+    recordId: experiences.find(r => r.classroom?.round === seat.round && r.classroom?.participant === seat.me)?.id ?? null,
+  } : null;
+  return { inbox, experiences, attempts: allAttempts(), currentIds: experiences.filter(experienceRestorable).map(r=>r.id),
     blockedIds: allAttempts().filter(unreadBranch).map(r=>r.id), warning: [statusText(experienceRecords),statusText(classroomDialogue.store)].filter(Boolean).join(' '),
     discussionWarning: discussionLog.warning || '', canRetry: discussionLog.dirty && !discussionLog.preserve, prince: princeRecordSummary(safeLocalStorage()) };
 }
@@ -368,7 +374,7 @@ function renderRecords() {
   if (!recordWorkspace) {
     utilityNav.remove();notice.remove();container.replaceChildren();
     recordWorkspace=mountRecordWorkspace(container,{ hash:location.hash,utility:utilityNav,notice,bridge:{
-      read:recordsConfiguration,navigate(hash,options){if(options?.replace){history.replaceState(null,'',hash);render({focus:false});}else go(hash);},resume:resumeExperienceRecord,
+      read:recordsConfiguration,readFeedback:round=>readFeedbackNote(room,round),sendFeedback:reply=>sendFeedbackReply(room,reply),navigate(hash,options){if(options?.replace){history.replaceState(null,'',hash);render({focus:false});}else go(hash);},resume:resumeExperienceRecord,
       remove(id){const record=experienceById(id);return Boolean(record && (record.kind==='classroom-dialogue'?classroomDialogue.forget(id):experienceRecords.remove([id])));},
       download(kind,id){if(kind==='attempt')downloadOldRecord(id);else{const record=experienceById(id);if(record)downloadRecordText(record);}},
       update(id,values){const record=findAttempt(id);return Boolean(record&&!unreadBranch(record)&&updateAttempt({...record,...values}));},
@@ -451,9 +457,9 @@ function render() {
   container.hidden = isLanding;
   document.body.classList.toggle('in-story', !isLanding);
   applyPresentation(document.body, episode.presentation);
-  const musicContext = isLanding ? 'landing' : ['#group', '#room', '#lobby'].includes(hash) ? 'group' : 'solo';
+  const musicContext = isLanding ? 'landing' : (hash.startsWith('#group:') || ['#group', '#room', '#lobby'].includes(hash)) ? 'group' : 'solo';
   document.body.dataset.bgmDiscussion = hash === '#room' && room.session && !room.snapshot ? 'unknown' : String(hash === '#room' && ['discuss', 'compare'].includes(room.snapshot?.stage));
-  const musicWork = isLanding || ['#group', '#lobby', '#records', '#reading-records'].includes(hash) || (hash === '#solo' && (!bookWorkspace || bookWorkspace.store.getSnapshot().phase.kind === 'pick')) || (hash === '#room' && !room.snapshot) ? '' : episode.id;
+  const musicWork = isLanding || (hash.startsWith('#group:') || ['#group', '#lobby', '#records', '#reading-records'].includes(hash)) || (hash === '#solo' && (!bookWorkspace || bookWorkspace.store.getSnapshot().phase.kind === 'pick')) || (hash === '#room' && !room.snapshot) ? '' : episode.id;
   if (document.body.dataset.bgmWork !== musicWork) document.body.dataset.bgmWork = musicWork;
   if (document.body.dataset.bgmContext !== musicContext) document.body.dataset.bgmContext = musicContext;
   document.querySelector('.skip-link').href = isLanding ? '#play-modes' : '#chapter-title';
@@ -499,9 +505,10 @@ room.subscribe(function onRoomEvent(reason) {
     return;
   }
   if (reason === 'snapshot') saveRoomRecords();
+  if (recordsRoute(location.hash) && recordWorkspace && (reason === 'snapshot' || reason === 'forget')) recordWorkspace.refresh();
   if (reason === 'snapshot' && location.hash === '#story' && active()?.mode === 'group' && active()?.stage === 'finish') { render({ focus: false }); return; }
   if (location.hash === '#reading-records' && ['snapshot','status'].includes(reason)) { render({ focus: false }); return; }
-  if (!['#room', '#group'].includes(location.hash) && !location.hash.startsWith('#class')) {
+  if (!['#room', '#group'].includes(location.hash) && !location.hash.startsWith('#group:') && !location.hash.startsWith('#class')) {
     if ((reason === 'snapshot' || reason === 'status') && (location.hash.startsWith('#record:') || location.hash.startsWith('#compare:')) && !document.querySelector('#comparison-reflection')) render({ focus: false });
     return;
   }

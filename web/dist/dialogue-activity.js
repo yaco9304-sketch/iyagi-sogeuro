@@ -121,5 +121,5 @@ export const dialogueEnded = (actions, definition = legacy) => actions.length > 
 export const dialogueStartIds = (definition = legacy) => definition.work.nodes[definition.work.start].choices.map(choice => choice.id);
 export const dialogueNextIds = (actions, definition = legacy) => characterChoices(definition.work, replayDialogue(actions, undefined, definition)).map(choice => choice.id);
 export function dialogueSteps(actions, definition = legacy) {
-  return replayDialogue(actions, undefined, definition).state.history.map(({ action, gist, speaker, response, origin, transition }) => ({ action, gist, speaker, response, ...(origin ? { origin } : {}), transition }));
+  return replayDialogue(actions, undefined, definition).state.history.map(({ node, action, gist, speaker, response, origin, transition }) => ({ node, action, gist, speaker, response, ...(origin ? { origin } : {}), transition }));
 }

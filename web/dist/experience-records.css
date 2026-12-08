@@ -71,9 +71,9 @@
 .experience-finish:has([data-shared-device-note]) > textarea,
 .experience-finish:has([data-shared-device-note]) > [role="status"],
 .experience-finish:has([data-shared-device-note]) > [data-shared-device-note] { flex-basis: 100%; }
-.class-writing-tools .teacher-feedback-received { margin-block: 24px; padding: 8px 0 8px 18px; border-inline-start: 3px solid var(--book-accent, #345747); font-size: calc(20px * var(--read-scale, 1)); line-height: 1.7; overflow-wrap: anywhere; }
-.class-writing-tools .teacher-feedback-received h3 { font-size: inherit; margin: 0 0 12px; }
-.class-writing-tools .teacher-feedback-received .user-text { font: inherit; white-space: pre-wrap; }
-.class-writing-tools .teacher-feedback-received .small-note { font-size: calc(16px * var(--read-scale, 1)); }
+.teacher-feedback-received { margin-block: 24px; padding: 8px 0 8px 18px; border-inline-start: 3px solid var(--book-accent, #345747); font-size: calc(20px * var(--read-scale, 1)); line-height: 1.7; overflow-wrap: anywhere; }
+.teacher-feedback-received h3 { font-size: inherit; margin: 0 0 12px; }
+.teacher-feedback-received .user-text { font: inherit; white-space: pre-wrap; }
+.teacher-feedback-received .small-note { font-size: calc(16px * var(--read-scale, 1)); }
 
 [data-solo-memory-dialog] { background:var(--book-paper,var(--paper,#faf8ef)); color:var(--book-ink,var(--ink,#263b34)); }

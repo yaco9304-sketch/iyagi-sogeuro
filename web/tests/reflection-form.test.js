@@ -4,9 +4,9 @@ import {randomUUID} from 'node:crypto';
 import {RoomStore} from '../server/room-store.js';
 import {createClassroom,joinClassroom,classroomCommand} from '../server/classroom-store.js';
 import {ensembleWorks,ensembleVersion,ensembleWritingVersion,ensembleReflectionForm} from '../dist/ensemble-content.js';
-import {validEnsembleWorld,validReflectionParts,lensScene,createEnsembleWorld,ensembleStep,ensembleChoices,ensembleNode,lastReflectionChoice} from '../dist/ensemble-engine.js';
+import {validEnsembleWorld,validReflectionParts,lensScene,createEnsembleWorld,ensembleStep,ensembleChoices,ensembleNode,lastReflectionChoice,reflectionChoices,reflectionChoice} from '../dist/ensemble-engine.js';
 import {getTeacherWriting,teacherWritingText} from '../server/class-writing-store.js';
-import {ensembleSourcePages} from '../dist/ensemble-learning.js';
+import {ensembleSourcePages,ensembleEvidence, ensembleSourceExcerpt} from '../dist/ensemble-learning.js';
 import {ensembleAuthorQuestions} from '../dist/ensemble-literary-data.js';
 
 const roles={'palace-draft-v4':'rabbit','honggildong-v3':'gildong','happy-prince-v1':'prince-statue','everlasting-shirt-v1':'shirt-changnam','emperor-clothes-v1':'emperor-minister'};
@@ -44,6 +44,56 @@ for(const episode of Object.keys(ensembleWorks)){
   for(let i=1;i<4;i++)f.cmd(i,f.body(i,{action:'read-original'}));
   assert.equal(f.state(0).current.comparisons.length,2);
   for(const room of Object.values(f.store.rooms))for(const world of room.worlds||[])assert(validEnsembleWorld(world));
+ });
+ test(`${episode}: a student can return to an earlier decision and append one original passage without replacing the first answer`,()=>{
+  const f = finished(episode, ensembleReflectionForm, null, ensembleVersion, false);
+  const v = f.state(0).current, choices = reflectionChoices(episode, ensembleVersion, v.events, v.seat);
+  const selected = choices[0], text = '그때 가장 마음에 걸린 일이었어요.';
+  assert(selected);
+  const send = (i, data) => f.cmd(i, f.body(i, data));
+  const first = {action:'reflect-choice', choiceEvent:selected.id, reasonMode:'picked', sourceScene:selected.scene, speech:text};
+  const partner = v.events.find(e => e.actor !== v.seat);
+  if (partner && selected.actor === v.seat)
+    assert.throws(() => send(0, {...first, choiceEvent:partner.id, sourceScene:partner.scene}));
+  assert.throws(() => send(0, {...first, choiceEvent:99999}));
+  assert.throws(() => send(0, {...first, reasonMode:'scored'}));
+  send(0, first);
+  const initial = structuredClone(f.state(0).current.reflection);
+  assert.equal(initial.choiceEvent, selected.id);
+  const scene = (selected.scene + 1) % ensembleWorks[episode].scenes.length;
+  const page = ensembleSourcePages(episode, ensembleVersion, scene)[0];
+  const block = page.blocks.findIndex((_,i) => ensembleSourceExcerpt(episode, ensembleVersion, scene, {page:page.index, block:i}));
+  const mark = {page:page.index, block};
+  const update = {action:'reflect-add-source', sourceScene:scene, sourceMark:mark, speech:'원작의 그 말을 다시 읽었어요.'};
+  assert.throws(() => send(1, update), /먼저/);
+  assert.throws(() => send(0, {...update, sourceMark:{page:-1,block:0}}));
+  assert.throws(() => send(0, {...update, speech:'가'.repeat(501)}));
+  const body = f.body(0, update);
+  f.cmd(0, body);
+  f.cmd(0, body);
+  const {addition, ...preserved} = f.state(0).current.reflection;
+  assert.deepEqual(preserved, initial);
+  assert.deepEqual(addition, {scene, sourceMark:mark, text:update.speech});
+  assert.throws(() => send(0, update), /이미/);
+  const other = JSON.stringify(f.state(2).current);
+  assert(!other.includes(text) && !other.includes(update.speech));
+  assert.equal(f.state(0).current.read, false);
+  const mine = getTeacherWriting(f.store,f.t.snapshot.code,f.t.token).records.find(r=>r.nickname==='학생1');
+  assert.equal(mine.revision,2);
+  const excerpt = ensembleSourceExcerpt(episode, ensembleVersion, scene, mark).text;
+  assert.equal(mine.reflections[0].source.text, excerpt);
+  assert(mine.reflections[0].choiceLabel.includes(selected.speech || selected.label));
+  assert.equal(mine.reflections[0].reasonMode,'picked');
+  assert.equal(mine.reflections[0].additionText,update.speech);
+  const printed = teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text;
+  for (const line of [text, update.speech, excerpt, '예시 문장을 고름']) assert(printed.includes(line));
+  for (const room of Object.values(f.store.rooms)) for (const world of room.worlds || []) assert(validEnsembleWorld(world));
+  // A submission made by the previous client stores only the scene.
+  const old = f.state(1).current;
+  const last = reflectionChoice(episode, ensembleVersion, old.events, old.seat, undefined);
+  send(1, {action:'reflect-choice',sourceScene:last.scene,speech:'이전에 남긴 생각'});
+  send(1, {action:'reflect-add-source',sourceScene:scene,sourceMark:mark});
+  assert.equal(f.state(1).current.reflection.addition.text,undefined);
  });
  test(`${episode}: evidence-v1 class requires a marked line and its meaning`,()=>{
   const f=finished(episode,ensembleReflectionForm);
@@ -141,3 +191,11 @@ for(const episode of Object.keys(ensembleWorks)){
   assert.match(teacherWritingText(f.store,f.t.snapshot.code,f.t.token).text,/행동을 고른 까닭 · .+내가 하고 싶어서/);
  });
 }
+
+test('a later original excerpt may quote the Dragon King, while the surrounding summary stays part of the reader',()=>{
+ const ep='palace-draft-v4', scene=1, mark={page:7,block:0};
+ assert(ensembleEvidence(ep,ensembleVersion,scene,mark));
+ assert.equal(ensembleSourceExcerpt(ep,ensembleVersion,scene,mark),null);
+ assert.match(ensembleSourceExcerpt(ep,ensembleVersion,scene,{page:7,block:1}).text,/은인이로다/);
+ assert.equal(ensembleSourceExcerpt(ep,ensembleVersion,scene,{page:7,block:2}),null);
+});

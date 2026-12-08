@@ -161,6 +161,13 @@ export function createLegacySceneStore(owner: LegacyOwner, onBoundary: () => voi
     },
     pane(value: 'source' | 'experience') { owner.comparisonPane = value; focusOn(`[data-comparison-panel="${value}"]`); refresh(); },
     response(value: string) { owner.responses = { ...object(owner.responses), [readingData.topicKey(owner)]: value }; save(); },
+    rememberTurn(turn: number, value: string, saved = false) {
+      const s = state.screen;
+      if (s.kind !== 'reflection' || s.memory?.saved || !s.history[turn] || !Number.isInteger(turn) || value.length > 1000 || (saved && !value.trim())) return;
+      const key = readingData.topicKey(owner);
+      owner.annotations = { ...object(owner.annotations), [key]: { ...object(object(owner.annotations)[key] ?? {}), memory: { turn, text: value, saved } } };
+      save();
+    },
     markSource(page: number, block: number) { if (owner.page !== 'finish' || !owner.markSourceLine({ page, block })) return; refresh(); },
     clearMark() { if (owner.page !== 'finish') return; owner.markSourceLine(null); refresh(); },
     markConversation(turn: number, part: string) {

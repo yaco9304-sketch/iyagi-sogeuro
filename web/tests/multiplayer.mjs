@@ -202,7 +202,7 @@ try {
  releaseCold();
  coldPage.once('dialog',dialog=>dialog.accept());await coldPage.locator('[data-action="leave-room"]').click();
  await waitRoomEntry(coldPage);
- assert(!(await coldPage.locator('[data-action="room-work"]').first().isDisabled()));await cold.close();
+ assert(!(await coldPage.locator('[data-action="entry-create"]').isDisabled()));await cold.close();
  // Leaving an already closed room clears the local session without a failing command.
  await enter(pages[2],'닫는방');
  const closedCode=await pages[2].evaluate(()=>JSON.parse(sessionStorage.getItem('iyagi-room-v1')).code);

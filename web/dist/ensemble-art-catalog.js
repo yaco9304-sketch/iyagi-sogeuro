@@ -273,6 +273,7 @@ export const ensembleArtCatalog = {
     "alt": "궁전 안에서 신하가 임금 앞에 서 있다."
   },
   "loom": {
+    "keepTogether": true,
     "src": "assets/scenes/emperor-check-v1.webp",
     "width": 1168,
     "height": 658,

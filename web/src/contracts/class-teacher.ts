@@ -1,3 +1,5 @@
+import { parseExchange, parseNote } from './writing-feedback.ts';
+import { parseReflection } from "./class-reflection.ts";
 import { array, object, text, numeric, logical, workId, isWorkId } from "./common.ts";
 import { classCode, teacherToken } from "./teacher.ts";
 import { parseClassInsight } from "./class-insight.ts";
@@ -367,31 +369,6 @@ function isFeedbackRecord(value: unknown): value is FeedbackRecord {
     (r.feedback == null || isFeedback(r.feedback))
   );
 }
-function reflection(value: unknown) {
-  const r = object(value),
-    source = r.source == null ? null : object(r.source),
-    mark = r.mark == null ? null : object(r.mark),
-    extra = r.extra == null ? null : object(r.extra);
-  return {
-    title: text(r.title),
-    text: text(r.text),
-    meaning: optional(r.meaning),
-    lens: optional(r.lens),
-    extra: extra ? { kind: text(extra.kind), text: text(extra.text) } : null,
-    mark: mark ? text(mark.text) : "",
-    change: optional(r.change),
-    discussionChange: optional(r.discussionChange),
-    discussionReason: optional(r.discussionReason),
-    source: source
-      ? source.blocks == null
-        ? [{ label: text(source.label), text: text(source.text) }]
-        : array(source.blocks, (v) => {
-            const b = object(v);
-            return { label: text(b.label), text: text(b.text) };
-          })
-      : [],
-  };
-}
 function speech(value: unknown) {
   const s = object(value);
   return {
@@ -412,15 +389,17 @@ export function parseClassWriting(value: unknown) {
       const r = object(v);
       return {
         document: v,
+        exchanges: array(r.exchanges ?? [], parseExchange),
+        note: parseNote(r.feedback),
         group: numeric(r.group),
         speeches: array(r.speeches ?? [], speech),
-        reflections: array(r.reflections ?? [], reflection),
+        reflections: array(r.reflections ?? [], parseReflection),
         history: array(r.history ?? [], (v) => {
           const h = object(v);
           return {
             revision: numeric(h.revision),
             speeches: array(h.speeches ?? [], speech),
-            reflections: array(h.reflections ?? [], reflection),
+            reflections: array(h.reflections ?? [], parseReflection),
           };
         }),
       };

@@ -1,3 +1,4 @@
+import { parseNotice } from './writing-feedback.ts';
 import { validExperienceRecord, validClassroomDialogueRecord } from '../../dist/experience-records.js';
 import { validAttempt, historyOf, episodeFor } from '../../dist/story-engine.js';
 import { literatureFor } from '../../dist/literature.js';
@@ -36,6 +37,8 @@ export function oldAttempt(value: unknown, all: unknown[], blockedIds: string[])
 export type SavedAttempt = ReturnType<typeof oldAttempt>;
 export function recordInput(value: unknown) {
   const input = object(value), currentIds = array(input.currentIds, text), attempts = array(input.attempts, v => v), blockedIds = array(input.blockedIds, text), prince = input.prince == null ? null : object(input.prince);
-  return { experiences: array(input.experiences, v => experience(v,currentIds)).sort((a,b) => b.updatedAt - a.updatedAt), attempts: attempts.map(v => oldAttempt(v,attempts,blockedIds)), rawAttempts: attempts, warning: text(input.warning), discussionWarning: text(input.discussionWarning), canRetry: input.canRetry === true, prince: prince ? { count: numeric(prince.count ?? 0), unreadable: prince.unreadable === true } : null };
+  const box = input.inbox == null ? null : object(input.inbox), notice = parseNotice(box?.notice);
+  const inbox = box && notice ? {notice, title: text(box.title), round: text(box.round), participant: text(box.participant), recordId: typeof box.recordId === 'string' ? box.recordId : null} : null;
+  return { inbox, experiences: array(input.experiences, v => experience(v,currentIds)).sort((a,b) => b.updatedAt - a.updatedAt), attempts: attempts.map(v => oldAttempt(v,attempts,blockedIds)), rawAttempts: attempts, warning: text(input.warning), discussionWarning: text(input.discussionWarning), canRetry: input.canRetry === true, prince: prince ? { count: numeric(prince.count ?? 0), unreadable: prince.unreadable === true } : null };
 }
 export type RecordInput = ReturnType<typeof recordInput>;

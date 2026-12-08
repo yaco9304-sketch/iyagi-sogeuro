@@ -15351,7 +15351,7 @@
     },
     {
       "id": "AGY-DAR-DAY-2025",
-      "title": "Examining an Interactive E-Book With Branching Storylines for Teaching Comprehension Strategies and Vocabulary to Elementary Students",
+      "title": "Choose Your Own Adventure: Interactive E-Books to Improve Word Knowledge and Comprehension Skills",
       "authors": [
         "Stephanie L. Day",
         "Jin Kyoung Hwang",
@@ -15381,7 +15381,8 @@
         "output/development/digital-affordance-research-2026-11-15/agy/report.md",
         "output/development/digital-affordance-research-2026-11-15/main-decision.md",
         "output/development/digital-affordance-research-2026-11-15/agy/evidence/day2024_arxiv.pdf.txt",
-        "output/development/digital-affordance-research-2026-11-15/agy/errata.md"
+        "output/development/digital-affordance-research-2026-11-15/agy/errata.md",
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
       ],
       "access_history": [
         {
@@ -15395,6 +15396,16 @@
             "output/development/digital-affordance-research-2026-11-15/agy/report.md",
             "output/development/digital-affordance-research-2026-11-15/main-decision.md",
             "output/development/digital-affordance-research-2026-11-15/agy/evidence/day2024_arxiv.pdf.txt"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "investigator": "Agy Gemini 4 Hydrogen High (Dispatched Worker)",
+          "read_level": "full_text",
+          "read_scope": "arXiv:2403.02496 원문 PDF 전편(pp. 1–39) 직접 열람. 초록 N=425 vs 방법·Table 1 N=421 차이, Dragon's Lair vs Hurricane! 경로별 노출 균형과 반복 읽기 효과 차이 확인.",
+          "status": "full-text verified; design candidate in 관련연구와-적용제안.md; not product-efficacy proof",
+          "evidence_paths": [
+            "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
           ]
         }
       ]
@@ -19767,6 +19778,1260 @@
         "output/development/revision-2026-11-07/phase-k-branch-grounding/remaining-main/audit-verification.json"
       ],
       "limitations": "새 문학해석 추가 없음. 그림 교체만 새판본. 기존 N3의 직접작성 글 유지 요구를 적용. 실제학생/학습효과/네이티브 미검증."
+    },
+    {
+      "id": "LIT-EVAL-20261207-SEO-2010",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "서민정"
+      ],
+      "year": 2010,
+      "title": "초등 학습독자의 문학 반응 쓰기 양상 분석 연구－자유 반응 쓰기와 관점 선택 반응 쓰기를 중심으로-",
+      "journal": "청람어문교육",
+      "issue": "41",
+      "pages": "169–207",
+      "doi": "10.26589/jockle..41.201006.169",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001453773"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "KCI 공식 랜딩 페이지 서지 메타데이터 및 국문 초록 열람(본문 미열람).",
+      "design_use": "감상 쓰기에서 관점 선택 카드형과 자유 해석형 이중 진입 경로를 제공하는 근거 후보.",
+      "limitations": "본문 미열람으로 구체적 학년·표본 수·통계 수치는 미확인. 본 앱의 교육 효과를 입증하지 않음.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md",
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-KIMPARK-2026",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "김준성",
+        "박정애"
+      ],
+      "year": 2026,
+      "title": "초등 국어과 5･6학년군 연극 단원의 정동적 구조 분석",
+      "journal": "아동청소년문학연구",
+      "issue": "39",
+      "pages": "217–260",
+      "doi": "10.24993/jklcy.2026.5.39.217",
+      "urls": [
+        "https://doi.org/10.24993/jklcy.2026.5.39.217"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "DBpia·OpenAlex 공식 서지 및 국문 초록 열람(본문 미열람).",
+      "design_use": "초등 5~6학년 연극 단원의 체화된 읽기·관계적 공명 구조를 대면 낭독·역할 토의 연계 근거로 참고.",
+      "limitations": "교육과정·교과서 활동 구조 분석 연구이며 실제 6학년 학생 효과 측정이 아님.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-LEEKIM-2022",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "이재호",
+        "김희주"
+      ],
+      "year": 2022,
+      "title": "초등학생의 추론적 이해와 독서 활동 및 태도와의 관계",
+      "journal": "학습자중심교과교육연구",
+      "volume": "22",
+      "issue": "14",
+      "pages": "841–852",
+      "doi": "10.22251/jlcci.2022.22.14.841",
+      "urls": [
+        "https://scholar.kyobobook.co.kr/article/detail/4010036714170"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "교보문고 스콜라·OpenAlex 공식 서지 및 한영 초록 열람(본문 미열람).",
+      "design_use": "초등 고학년 추론적 이해에서 독서 몰입 변인의 중요성을 확인하고 선택 순간 단서 짚기·몰입 유지 설계에 참고.",
+      "limitations": "초3~6(N=235) 횡단 상관·회귀 연구로 인과 미입증. 본문 미열람으로 6학년 세부 수치·텍스트 유형 미확인.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-AHNYOON-2013",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "안인자",
+        "윤석윤"
+      ],
+      "year": 2013,
+      "title": "독서토론 프로그램 효과성 요인에 관한 연구 - 인천광역시 지역아동센터 프로그램을 중심으로",
+      "journal": "한국문헌정보학회지",
+      "volume": "47",
+      "issue": "1",
+      "pages": "377–398",
+      "doi": "10.4275/KSLIS.2013.47.1.377",
+      "urls": [
+        "https://koreascience.or.kr/article/JAKO201319850773800.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "full_text",
+      "read_scope": "KoreaScience 공개 원문 PDF 전편(pp. 377–398) 직접 열람.",
+      "design_use": "주요 문장 발췌-개방형/찬반형 논제-글 정리 연계와 입장 정리·논리 전달 난점 보완 스캐폴딩 근거.",
+      "limitations": "초5~중2 15명(수행평가 11명) 단일 기관 사례로 통계적 일반화에 한계가 있음(저자 명시).",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-KIMHA-2025",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "김소영",
+        "하요상"
+      ],
+      "year": 2025,
+      "title": "질문 중심 독서토론 하브루타 프로그램이 초등학생의 자기효능감과 자기결정성에 미치는 효과",
+      "journal": "학습자중심교과교육연구",
+      "volume": "25",
+      "issue": "12",
+      "pages": "207–222",
+      "doi": "10.22251/jlcci.2025.25.12.207",
+      "urls": [
+        "https://scholar.kyobobook.co.kr/article/detail/4010071261442"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "교보문고 스콜라·OpenAlex 공식 서지 및 한영 초록 열람(본문 미열람).",
+      "design_use": "학생 질문 생성 중심 토의와 활동 노트·소감문 병행 평가 참고.",
+      "limitations": "초3~6학년 11명 단일집단 사전-사후 설계(통제집단 없음)이며 문학 이해력 직접 측정이 아님.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-KIMJEONG-2020",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "김영란",
+        "정재림"
+      ],
+      "year": 2020,
+      "title": "실제 독자 독서토론의 가능성과 문제점, 그리고 대응 방안 - ‘한 학기 한 권 읽기’ 수업을 중심으로 -",
+      "journal": "문학교육학",
+      "issue": "69",
+      "pages": "9–49",
+      "doi": "10.37192/kler.69.1",
+      "urls": [
+        "https://www.kerd.co.kr/papers/D7rThPgJEZaF"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "KERD·OpenAlex 공식 서지 및 한영 초록 열람(원문 PDF 링크 404로 미열람).",
+      "design_use": "독서토론 현장의 세 문제(만남 불발, 텍스트 오독, 토론 활기·밀도 부족)에 대한 교사 대응 전략 참고.",
+      "limitations": "중등·예비교사 교육 맥락 연구로 초등 6학년 실증 표본 수치는 미확인.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-CHOI-2007",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "최인자"
+      ],
+      "year": 2007,
+      "title": "‘서사적 대화’를 활용한 문학 토의 수업 연구",
+      "journal": "국어교육학연구",
+      "issue": "29",
+      "pages": "283–310",
+      "doi": "10.20880/kler.2007..29.283",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001076641"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "KCI 공식 랜딩 페이지 서지 및 국문 초록 열람(본문 미열람).",
+      "design_use": "도식적 찬반 대립 대신 텍스트의 빈틈과 독자 경험을 공동 탐색하는 서사적 대화 설계 근거.",
+      "limitations": "실증 실험 수치가 없는 이론·수업 모형 연구.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-NOHSO-2023",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "노경국",
+        "소병문"
+      ],
+      "year": 2023,
+      "title": "매체 유형에 따른 초등학생의 읽기 성과에 관한 연구",
+      "journal": "한국도서관·정보학회지",
+      "volume": "54",
+      "issue": "1",
+      "pages": "221–240",
+      "doi": "10.16981/kliss.54.1.202303.221",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002942874"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "KCI 공식 랜딩 페이지 서지 및 국문 초록 열람(본문 미열람).",
+      "design_use": "초6 디지털 읽기 속독·이해도 저하 위험을 보완하는 선택 중 단서 핀 고정 및 인쇄 원작 병행 제안 근거.",
+      "limitations": "초6 144명 단일 기사 실험으로 일반화 한계(저자 명시). 문학 서사가 아닌 기사 텍스트 사용.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-NAMGUNG-2011",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "남궁정"
+      ],
+      "year": 2011,
+      "title": "인터랙티브 스토리텔링을 활용한 서책형 현대시 교육의 디지털 교과서화",
+      "journal": "국어교육연구",
+      "issue": "49",
+      "pages": "203–238",
+      "doi": "10.17247/jklle.2011..49.203",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001580923"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "KCI 공식 랜딩 페이지 서지 및 영문 초록 열람(본문 미열람).",
+      "design_use": "국어 문학 교육에서 분기 서사 구조 기반 디지털 콘텐츠 설계 맥락 참고.",
+      "limitations": "실증 효과 검증이 없는 현대시 디지털 교과서 설계안.",
+      "application_status": "background reference; not effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-CHOIKIM-2022",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "최소연",
+        "김혜련"
+      ],
+      "year": 2022,
+      "title": "초등영어 수업에서 디지털스토리텔링을 활용한 만화짓기 활동의 효과 연구",
+      "journal": "초등영어교육",
+      "volume": "28",
+      "issue": "1",
+      "pages": "33–54",
+      "doi": "10.25231/pee.2022.28.1.33",
+      "urls": [
+        "https://doi.org/10.25231/pee.2022.28.1.33"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "교보문고 스콜라·OpenAlex 공식 서지 및 영문 초록 열람(본문 미열람).",
+      "design_use": "초6의 인물 대사 작성·목소리 입히기형 디지털 스토리텔링 참여 양상 보조 참고.",
+      "limitations": "초등 6학년 22명 영어(EFL) 교과 수업 연구로 국어 문학 수용에 직접 일반화 불가.",
+      "application_status": "auxiliary reference only; not effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-GUARISCO-2017",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Martha S. Guarisco",
+        "Celine Brooks",
+        "Louise M. Freeman"
+      ],
+      "year": 2017,
+      "title": "Reading Books and Reading Minds: Differential Effects of Wonder and The Crossover on Empathy and Theory of Mind",
+      "journal": "Study and Scrutiny: Research on Young Adult Literature",
+      "volume": "2",
+      "issue": "2",
+      "pages": "24–54",
+      "doi": "10.15763/issn.2376-5275.2017.3.1.24-54",
+      "urls": [
+        "https://journals.shareok.org/studyandscrutiny/article/download/966/907"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "full_text",
+      "read_scope": "오픈액세스 원문 PDF 전편(pp. 24–46) 직접 열람(PDF 꼬리말 Vol.2(2) vs DOI 문자열 3.1 차이 확인).",
+      "design_use": "다중 화자 대조와 관점 채택·실언 탐지 연관성 및 디지털(iPad) 매체 대비 인쇄·낭독 병행 필요성 근거.",
+      "limitations": "미국 단일 사립학교 6학년(유효 N=78), 부분 선택 배정, 단원 종료 1주 후 단기 평가.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-KIM-2023",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Saetbyul Kim",
+        "Tzu-Jung Lin",
+        "Michael Glassman",
+        "Seung Yon Ha",
+        "Ziye Wen",
+        "Manisha N. Nagpal",
+        "Trent N. Cash",
+        "Elizabeth Kraatz"
+      ],
+      "year": 2023,
+      "title": "Linking knowledge justification with peers to the learning of social perspective taking",
+      "journal": "Journal of Moral Education",
+      "volume": "53",
+      "issue": "2",
+      "pages": "321–341",
+      "doi": "10.1080/03057240.2023.2185597",
+      "urls": [
+        "https://doi.org/10.1080/03057240.2023.2185597"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "OpenAlex 공식 서지 및 영문 초록 열람(유료 장벽으로 본문 미열람).",
+      "design_use": "또래 토의에서 지식 정당화 빈도·관점 다양성을 높이는 30초 정당화 프로토콜 설계 근거.",
+      "limitations": "초5(N=129) 사회-도덕 쟁점 토의 연구이며 문학 허구 텍스트와 직접 비교가 아님.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-LARUSSO-2016",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Maria D. LaRusso",
+        "Ha Yeon Kim",
+        "Robert L. Selman",
+        "Paola Uccelli",
+        "Theo Linda Dawson",
+        "Stephanie M. Jones",
+        "Suzanne Donovan",
+        "Catherine Elizabeth Snow"
+      ],
+      "year": 2016,
+      "title": "Contributions of Academic Language, Perspective Taking, and Complex Reasoning to Deep Reading Comprehension",
+      "journal": "Journal of Research on Educational Effectiveness",
+      "volume": "9",
+      "issue": "2",
+      "pages": "201–222",
+      "doi": "10.1080/19345747.2015.1116035",
+      "urls": [
+        "https://doi.org/10.1080/19345747.2015.1116035"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "OpenAlex 공식 서지·영문 초록 및 웹 검색 교차확인 표본(4~7학년 N=2,933) 열람(본문 미열람).",
+      "design_use": "관점 채택·복합 추론을 텍스트 근거 기반 깊은 독해(GISA) 및 향후 평가 문항 설계에 연결.",
+      "limitations": "예측·상관 연구이며 각 변인의 추가 설명량이 작음. 원문 미열람으로 개별 계수 미확인.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-RYDLAND-2018",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Veslemøy Rydland",
+        "Vibeke Grøver"
+      ],
+      "year": 2018,
+      "title": "Argumentative peer discussions following individual reading increase comprehension",
+      "journal": "Language and Education",
+      "volume": "33",
+      "issue": "4",
+      "pages": "379–394",
+      "doi": "10.1080/09500782.2018.1545786",
+      "urls": [
+        "https://doi.org/10.1080/09500782.2018.1545786"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "OpenAlex 공식 서지 및 영문 초록 열람(원문 미열람).",
+      "design_use": "개인/쌍 체험 직후 논증과 반론 발화를 끌어내는 토의 구조 및 형성평가 준거 근거.",
+      "limitations": "노르웨이 다언어 초5(N=102) 관찰 연구로 무선 배정 실험이 아님.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-SNELL-2018",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Julia Snell",
+        "Adam Lefstein"
+      ],
+      "year": 2018,
+      "title": "“Low Ability,” Participation, and Identity in Dialogic Pedagogy",
+      "journal": "American Educational Research Journal",
+      "volume": "55",
+      "issue": "1",
+      "pages": "40–78",
+      "doi": "10.3102/0002831217730010",
+      "urls": [
+        "https://eprints.whiterose.ac.uk/id/eprint/120225/"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "full_text",
+      "read_scope": "White Rose Research Online 오픈액세스 저자 승인 원고 PDF 전편(pp. 1–56) 직접 열람.",
+      "design_use": "교사 탐침 질문·충분한 대기 시간·대기 차례 참여 역할 부여 및 수준별 고정 배제 예방 설계 근거.",
+      "limitations": "영국 단일 초등학교(Year 5 중심) 질적 민족지학 연구로 양적 효과크기 일반화 불가.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-SHAO-2025",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Jiawei Shao",
+        "Siti Nazleen Abdul Rabu",
+        "Chuang Chen"
+      ],
+      "year": 2025,
+      "title": "The impact of gamified interactive e-books incorporating metacognitive reading strategies on Chinese elementary students’ mathematical reading comprehension, word problem-solving performance, and general reading motivation",
+      "journal": "Education and Information Technologies",
+      "volume": "30",
+      "pages": "22893–22929",
+      "doi": "10.1007/s10639-025-13660-z",
+      "urls": [
+        "https://link.springer.com/content/pdf/10.1007/s10639-025-13660-z.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "full_text",
+      "read_scope": "Springer 오픈액세스 원문 PDF 전편(pp. 22893–22929) 직접 열람.",
+      "design_use": "읽기 전(예측·핵심 단서 표시)-중(자기점검)-후(성찰) 메타인지 루프 및 비경쟁적 SDT 설계 참고.",
+      "limitations": "초5(N=60) 수학 문장제 맥락, 단일 학교 8주 단기(신기성 효과·지연 사후검사 없음).",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-LONDONO-2026",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Cristián Londoño-Proaño",
+        "Verónica Pérez-Gavilanes"
+      ],
+      "year": 2026,
+      "title": "Digital science fiction as a narrative mediator for STEM motivation in elementary education: a mixed-methods study",
+      "journal": "Frontiers in Education",
+      "volume": "10",
+      "pages": "1720987",
+      "doi": "10.3389/feduc.2025.1720987",
+      "urls": [
+        "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2025.1720987/full"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "full_text",
+      "read_scope": "Frontiers 오픈액세스 원문 PDF 전편(pp. 1–12) 직접 열람.",
+      "design_use": "단기 리커트 설문의 천장 효과를 보완하는 관찰·산출물·로그 삼각검증 수업 평가 설계 근거.",
+      "limitations": "에콰도르 사립학교 6~7학년(남학생 70%) 표본이며 익명 설문으로 개인별 사전-사후 매칭 불가.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "LIT-EVAL-20261207-SON-2020",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Seung-Hee Claire Son",
+        "Kirsten R. Butcher",
+        "Lauren Aimonette Liang"
+      ],
+      "year": 2020,
+      "title": "The Influence of Interactive Features in Storybook Apps on Children's Reading Comprehension and Story Enjoyment",
+      "journal": "The Elementary School Journal",
+      "volume": "120",
+      "issue": "3",
+      "pages": "422–454",
+      "doi": "10.1086/707009",
+      "urls": [
+        "https://eric.ed.gov/?id=EJ1245464"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_level": "official_abstract",
+      "read_scope": "ERIC·OpenAlex 공식 서지 및 영문 초록 열람(원문 미열람).",
+      "design_use": "단순 재미 요소보다 이야기 의미와 암묵적으로 연결된 상호작용이 추론 이해를 돕는다는 설계 원칙 참고.",
+      "limitations": "유치원·초2(N=91) 대상 실험으로 초6 문학 수업에 직접 일반화 불가.",
+      "application_status": "design proposal only; not implemented or effect-validated",
+      "evidence_paths": [
+        "report/학습설계-실행평가-2026-12-07/관련연구와-적용제안.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-HILEARNING-20261207",
+      "category": "product_reference",
+      "title": "하이러닝 수업 운영 참고자료",
+      "publisher": "경기도교육청",
+      "urls": [
+        "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/02/2aba9a54-5de3-48ee-9639-6b105931709a.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "초등 수업 설계 사례집의 6학년 국어 「인물의 삶을 찾아서」와 모둠 활동",
+      "design_use": "모둠에서 정리한 의견을 클래스보드에 올리고 작품에 비추어 생각을 고친다. 학생별로 처음 쓴 감상과 다시 읽고 보탠 원작 대목을 한 기록에서 확인한다.",
+      "application_status": "학생별로 처음 쓴 감상과 다시 읽고 보탠 원작 대목을 한 기록에서 확인한다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md",
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-CHAEUM-20261207",
+      "category": "product_reference",
+      "title": "다채움·채움모니터 수업 운영 참고자료",
+      "publisher": "충청북도교육청",
+      "urls": [
+        "https://www.cbe.go.kr/upload/dept-27/na/bbs_2010/2026/04/E9B0FACF-7E49-99FB-61F4-73E513716AFF.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "2026년 채움모니터 매뉴얼의 초대, 운영 상태, 응답 확인",
+      "design_use": "교사가 입장 정보를 띄우고 참여자의 접속 상태를 살핀다. 현재 접속한 인원과 준비를 마친 인원을 따로 세고 연결이 끊긴 모둠을 골라 본다.",
+      "application_status": "현재 접속한 인원과 준비를 마친 인원을 따로 세고 연결이 끊긴 모둠을 골라 본다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-ZEPQUIZ-20261207",
+      "category": "product_reference",
+      "title": "ZEP QUIZ 수업 운영 참고자료",
+      "publisher": "ZEP",
+      "urls": [
+        "https://docs.channel.io/zepquiz/ko/articles/수업-시작하기-88b13714"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 수업 시작 안내 및 실제 교사용 도움말의 QR 확대 동선",
+      "design_use": "교사가 코드나 링크를 공유하고 학생용 QR을 확대한다. 두 수업 방식에 작품명과 큰 참가 코드, QR을 담은 교실용 화면을 만들었다.",
+      "application_status": "두 수업 방식에 작품명과 큰 참가 코드, QR을 담은 교실용 화면을 만들었다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-WHALE-20261207",
+      "category": "product_reference",
+      "title": "웨일북 수업관리 수업 운영 참고자료",
+      "publisher": "네이버 웨일",
+      "urls": [
+        "https://help.whale.naver.com/ko/whalebook/classmanagement/startend/",
+        "https://help.whale.naver.com/ko/whaleclass/teacher/status/learning-progress/"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "교사·학생의 수업 시작 및 종료, 학생 추가, 연결 상태 관련 도움말",
+      "design_use": "교사가 입장을 확인하고 기기 연결 상태를 따로 살핀다. 모둠 번호에서 그 모둠의 학생 명단과 자리 복구로 들어간다.",
+      "application_status": "모둠 번호에서 그 모둠의 학생 명단과 자리 복구로 들어간다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-TOCTOC-20261207",
+      "category": "product_reference",
+      "title": "똑똑! 수학탐험대 수업 운영 참고자료",
+      "publisher": "똑똑! 수학탐험대",
+      "urls": [
+        "https://www.toctocmath.kr/board/faq/5252140e-ff1a-4b0b-9ab9-3a0f5c016f18"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "교사 FAQ의 학습 현황 및 2025년 공식 매뉴얼의 교실 입장과 구성원",
+      "design_use": "교실에 들어온 학생과 학생별 학습 현황을 따로 확인한다. 입장 준비표와 수업 중 진행표의 목적을 나눴다.",
+      "application_status": "입장 준비표와 수업 중 진행표의 목적을 나눴다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-CLS-20261207",
+      "category": "product_reference",
+      "title": "e학습터 수업 운영 참고자료",
+      "publisher": "경상남도교육청 배포",
+      "urls": [
+        "https://www.gne.go.kr/component/file/ND_fileDownload.do?q_fileSn=181306133&q_fileId=1585732"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "교사용·학생용 화상수업 간편 매뉴얼의 입장, 참석, 재입장",
+      "design_use": "수업에 들어온 학생을 확인하고 진행 중 다시 들어오는 학생을 받는다. 연결이 끊긴 자리를 찾아 기존 복구 기능으로 들어가는 흐름을 점검했다.",
+      "application_status": "연결이 끊긴 자리를 찾아 기존 복구 기능으로 들어가는 흐름을 점검했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-ALLO-20261207",
+      "category": "product_reference",
+      "title": "알로 수업 운영 참고자료",
+      "publisher": "ALLO",
+      "urls": [
+        "https://allo.io/use-cases/education/ko"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 교육용 활용 가이드의 조별 방과 피드백",
+      "design_use": "교사가 조별 작업 공간을 오가며 기록과 댓글을 읽는다. 모둠을 열어 글을 확인하고 돌아오면 원래 모둠 버튼으로 키보드 초점이 돌아간다.",
+      "application_status": "모둠을 열어 글을 확인하고 돌아오면 원래 모둠 버튼으로 키보드 초점이 돌아간다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-CLASSCARD-20261207",
+      "category": "product_reference",
+      "title": "클래스카드 수업 운영 참고자료",
+      "publisher": "러너스마인드",
+      "urls": [
+        "https://www.classcard.net/classcard_quick_guide.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "2018년 공식 빠른 시작 가이드의 클래스 등록과 교사 리포트",
+      "design_use": "초대코드로 클래스를 찾고 교사는 학생 학습 기록을 확인한다. 코드로 참여하는 경로를 점검했다. 이 자료는 당시 화면의 사례다.",
+      "application_status": "코드로 참여하는 경로를 점검했다. 이 자료는 당시 화면의 사례다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-THINKERBELL-20261207",
+      "category": "product_reference",
+      "title": "띵커벨 수업 운영 참고자료",
+      "publisher": "한국과학창의재단·부산광역시교육청 수업 자료",
+      "urls": [
+        "https://home.pen.go.kr/upload/becs/na/bbs_3146/ntt_740406/doc_b92avcfa9-aav1d-46vc0-b7v5d-1165v887bv311a_v7358.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "초등 수업 자료의 방번호·닉네임 입장 사례 및 부산교육청 자료집 37쪽",
+      "design_use": "학생이 교사가 알려 준 방번호나 보드 링크로 활동에 들어간다. 친구 초대 링크에 방을 연결하고, 수업 링크에서는 별명과 모둠을 바로 고르게 했다.",
+      "application_status": "친구 초대 링크에 방을 연결하고, 수업 링크에서는 별명과 모둠을 바로 고르게 했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-CLASSTING-20261207",
+      "category": "product_reference",
+      "title": "클래스팅 수업 운영 참고자료",
+      "publisher": "클래스팅·부산명장초등학교 배포",
+      "urls": [
+        "https://school.busanedu.net/upload/bbs/files/2022/elesch/myungjang-e/ntt/5157681/07/b6435406b642331bc292a6a8687c8d68.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "학교 배포 학생 매뉴얼 6쪽의 클래스에 질문하기. 일부 교사 도움말은 접속 제한으로 색인만 확인",
+      "design_use": "학생이 활동과 연결해 질문하면 교사가 답글을 남긴다. 학생 글과 교사 의견을 같은 자리에서 확인하는 국내 사례로 비교했다.",
+      "application_status": "학생 글과 교사 의견을 같은 자리에서 확인하는 국내 사례로 비교했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-CLASSTOOL-20261207",
+      "category": "product_reference",
+      "title": "클래스툴 수업 운영 참고자료",
+      "publisher": "아이스크림미디어",
+      "urls": [
+        "https://i-screammedia.com/www/business_classtool.html"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 제품 소개의 코드 생성 화면, 링크 전송, 실시간 상호작용",
+      "design_use": "학생이 같은 코드로 입장하고 교사가 활동을 보낸다. 코드를 직접 입력하는 학생과 링크를 받은 학생 양쪽의 참가 동선을 확인했다.",
+      "application_status": "코드를 직접 입력하는 학생과 링크를 받은 학생 양쪽의 참가 동선을 확인했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-DAHANDI-20261207",
+      "category": "product_reference",
+      "title": "다했니? 다했어요! 수업 운영 참고자료",
+      "publisher": "에듀테크 수업 활용 가이드북",
+      "urls": [
+        "https://kr.object.ncloudstorage.com/moe/product-usecase/6900557e36b3e5214e2fb674_2023%20%EC%97%90%EB%93%80%ED%85%8C%ED%81%AC%20%EC%88%98%EC%97%85%20%ED%99%9C%EC%9A%A9%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8B%A4%ED%96%88%EB%8B%88.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "2023년 수업 활용 가이드북 322–323쪽의 교사 화면과 과제 확인·환류",
+      "design_use": "교사가 과제별 제출 현황을 열고 제출한 내용에 의견을 남긴다. 최신 제출본의 피드백 유무로 목록을 거른다. 학생이 고쳐 내면 이전 의견은 원래 제출 차수에 남는다.",
+      "application_status": "최신 제출본의 피드백 유무로 목록을 거른다. 학생이 고쳐 내면 이전 의견은 원래 제출 차수에 남는다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-KR-MATHFLAT-20261207",
+      "category": "product_reference",
+      "title": "매쓰플랫 수업 운영 참고자료",
+      "publisher": "프리윌린",
+      "urls": [
+        "https://www.mathflat.com/service/note/"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 오답노트 기능 소개의 학생별 기록 선택",
+      "design_use": "교사가 학생 기록 중 다시 살펴볼 문항을 골라 묶는다. 특정 기록만 찾아보는 사례로 비교했다. 문학 수업에서는 접속과 실제 제출만 목록을 거르는 기준으로 썼다.",
+      "application_status": "특정 기록만 찾아보는 사례로 비교했다. 문학 수업에서는 접속과 실제 제출만 목록을 거르는 기준으로 썼다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-PEARDECK-20261207",
+      "category": "product_reference",
+      "title": "Pear Deck 수업 운영 참고자료",
+      "publisher": "GoGuardian",
+      "urls": [
+        "https://docs.goguardian.com/products/pear-deck/use-the-teacher-dashboard"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 대시보드 및 교실 투사 안내",
+      "design_use": "학생에게 보여 주는 화면과 교사가 실명으로 보는 응답 화면을 구분한다. 공개 참가 화면의 표시 범위를 정하는 데 참고했다.",
+      "application_status": "공개 참가 화면의 표시 범위를 정하는 데 참고했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-FORMATIVE-20261207",
+      "category": "product_reference",
+      "title": "Formative 수업 운영 참고자료",
+      "publisher": "Formative",
+      "urls": [
+        "https://help.formative.com/en/articles/6023282-live-presence-indicator"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 실시간 접속 표시 및 응답 검토 도움말",
+      "design_use": "접속 여부와 제출한 응답 상태를 각각 표시한다. 접속 인원과 제출 인원을 구분하는 근거로 삼았다.",
+      "application_status": "접속 인원과 제출 인원을 구분하는 근거로 삼았다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-PADLET-20261207",
+      "category": "product_reference",
+      "title": "Padlet 수업 운영 참고자료",
+      "publisher": "Padlet",
+      "urls": [
+        "https://padlet.help/l/en/article/9l0pv8a2si-breakout-links"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 공유 메뉴 및 모둠별 공유 링크 안내",
+      "design_use": "공유 대상에 따라 보이는 공간이 달라진다. 한 쌍에서 직접 쓴 대사와 개인 감상의 열람 범위를 확인했다.",
+      "application_status": "한 쌍에서 직접 쓴 대사와 개인 감상의 열람 범위를 확인했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-NEARPOD-20261207",
+      "category": "product_reference",
+      "title": "Nearpod 수업 운영 참고자료",
+      "publisher": "Nearpod",
+      "urls": [
+        "https://nearpod.com/frequently-asked-questions"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 FAQ 및 교육기관 활용 자료의 코드 입장과 진행 방식",
+      "design_use": "학생이 안내받은 코드로 활동에 들어간다. 학생이 선택한 뒤 참가하고, 교사가 운영 화면을 열어도 읽기 위치가 유지되는 경로를 비교했다.",
+      "application_status": "학생이 선택한 뒤 참가하고, 교사가 운영 화면을 열어도 읽기 위치가 유지되는 경로를 비교했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-DESMOS-20261207",
+      "category": "product_reference",
+      "title": "Desmos Classroom / Amplify Classroom 수업 운영 참고자료",
+      "publisher": "Desmos·Amplify",
+      "urls": [
+        "https://cl.desmos.com/t/new-name-lists-in-teacher-dashboards-anonymize-mode/8791"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 포럼의 익명 표시 안내 및 대시보드 활용 자료",
+      "design_use": "교실에 보이는 이름과 교사가 확인하는 기록을 구별한다. 교실용 화면을 설계할 때 공개 범위를 정하는 데 참고했다.",
+      "application_status": "교실용 화면을 설계할 때 공개 범위를 정하는 데 참고했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-CLASSKICK-20261207",
+      "category": "product_reference",
+      "title": "Classkick 수업 운영 참고자료",
+      "publisher": "The FLTMAG",
+      "urls": [
+        "https://fltmag.com/classkick/"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "교사 활용 리뷰. 공식 도움말 원문은 접근 제한",
+      "design_use": "교사가 학생의 도움 요청을 찾아 응답하는 사례가 소개된다. 도움 요청 기능은 후속 후보로 남겼다.",
+      "application_status": "도움 요청 기능은 후속 후보로 남겼다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-CLASSROOM-20261207",
+      "category": "product_reference",
+      "title": "Google Classroom 수업 운영 참고자료",
+      "publisher": "Google",
+      "urls": [
+        "https://support.google.com/edu/classroom/answer/16643267?hl=en"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 교사 도움말의 제출 상태 필터와 개별 피드백",
+      "design_use": "교사가 과제 상태별로 명단을 좁혀 글을 확인한다. 감상 제출 여부, 최신 제출본 피드백 여부를 활동 방식에 맞춰 표시했다.",
+      "application_status": "감상 제출 여부, 최신 제출본 피드백 여부를 활동 방식에 맞춰 표시했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md"
+      ]
+    },
+    {
+      "id": "UI-DASH-INT-KAHOOT-20261207",
+      "category": "product_reference",
+      "title": "Kahoot! 수업 운영 참고자료",
+      "publisher": "Kahoot!",
+      "urls": [
+        "https://support.kahoot.com/hc/en-us/articles/360039422694-How-to-host-a-live-kahoot"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "공식 교사 진행 안내의 PIN·QR·직접 링크 입장",
+      "design_use": "교사가 큰 화면에서 학생들에게 참가 방법을 안내한다. 코드·QR·초대 링크로 같은 수업에 도착하는지 비교했다.",
+      "application_status": "코드·QR·초대 링크로 같은 수업에 도착하는지 비교했다.",
+      "limitations": "공개 문서 기준. 외부 제품의 교사 계정 실행과 실제 수업 효과는 미확인.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md"
+      ]
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-SONG",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "송미진",
+        "김세연"
+      ],
+      "year": 2025,
+      "title": "교사 피드백 유형에 따른 초등학생의 고쳐쓰기 특성 분석 연구 - 쓰기 결과물과 피드백 반영 어려움을 중심으로",
+      "journal": "리터러시 연구",
+      "urls": [
+        "https://kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003225060"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "KCI·교보스콜라 서지와 초록",
+      "design_use": "6학년 학생이 다시 생각할 수 있는 짧은 후속 질문",
+      "limitations": "논증글의 고쳐쓰기 과제. 문학 감상의 효과는 미측정.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md",
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ],
+      "volume": "16",
+      "issue": "3",
+      "pages": "167–203",
+      "doi": "10.37736/KJLR.2025.06.16.3.06"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-SIM",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "심영택",
+        "고미령",
+        "윤어진",
+        "박효진",
+        "조윤영"
+      ],
+      "year": 2022,
+      "title": "온작품 읽기 수업 연구 -교사의 피드백 유형을 중심으로-",
+      "journal": "학교와 수업 연구",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002815333"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "KCI 국문 초록·서지",
+      "design_use": "학생의 감상, 사실의 확인, 서로 다른 해석에 따라 교사의 응답을 선택",
+      "limitations": "유형 분석. 지도 방식별 학습 효과 실험이 아님.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md",
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ],
+      "volume": "7",
+      "issue": "1",
+      "pages": "97–140",
+      "doi": "10.23041/jsst.2022.7.1.005"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-AHN",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "안상희",
+        "심유나"
+      ],
+      "year": 2014,
+      "title": "초등학생의 동료 논평이 고쳐 쓰기에 미치는 영향",
+      "journal": "새국어교육",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001884484"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "KCI·DBpia 서지와 초록",
+      "design_use": "짝이 다르게 알아들은 말은 구두 확인 기회를 주기",
+      "limitations": "5학년 글쓰기 세 집단의 질적 비교. 앱으로 전이할 때 확인 필요.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md",
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ],
+      "issue": "99",
+      "pages": "123–147",
+      "doi": "10.15734/koed..99.201406.123"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-LEE",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "이창덕"
+      ],
+      "year": 2018,
+      "title": "국어 수업대화에서 교사 피드백 방식 분석 연구",
+      "journal": "국어교육연구",
+      "urls": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002319761"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "KCI 서지·국문 초록",
+      "design_use": "학생 발화와 다음 교사 발화를 함께 보는 답장 설계",
+      "limitations": "초등 국어 수업 20편의 전사 분석. 앱 내 답장의 인과 효과 미측정.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md"
+      ],
+      "issue": "66",
+      "pages": "173–206",
+      "doi": "10.17247/jklle.2018..66.173"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-BUTLER",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Butler, Ruth"
+      ],
+      "year": 1988,
+      "title": "Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance",
+      "journal": "British Journal of Educational Psychology",
+      "urls": [
+        "https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/j.2044-8279.1988.tb00874.x"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "출판사 서지와 초록",
+      "design_use": "점수 없이 구체적인 말에 의견을 주기",
+      "limitations": "수렴·발산 과제의 결과이며 문학 감상 수업의 효과를 직접 다루지 않음.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md"
+      ],
+      "volume": "58",
+      "issue": "1",
+      "pages": "1–14",
+      "doi": "10.1111/j.2044-8279.1988.tb00874.x"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-EEF",
+      "category": "education_material",
+      "document_type": "guidance_or_report",
+      "authors": [
+        "Education Endowment Foundation"
+      ],
+      "year": 2021,
+      "title": "Teacher Feedback to Improve Pupil Learning: Guidance Report",
+      "publisher": "Education Endowment Foundation",
+      "urls": [
+        "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "메인 공식 지침 소개와 권고 1장, 하이드로젠 공식 PDF 본문",
+      "design_use": "학생이 답장을 읽고 사용할 자리와 시간을 설계",
+      "limitations": "여러 교과에 관한 영국 권고. 고정된 수업 시간량 근거는 아님.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/학생에게-돌아가는-피드백.md",
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ]
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-GOE-A",
+      "category": "education_material",
+      "document_type": "guidance_or_report",
+      "authors": [
+        "경기도교육청"
+      ],
+      "year": 2023,
+      "title": "2023 초등 성장중심평가 이렇게 실천해요",
+      "publisher": "경기도교육청",
+      "urls": [
+        "https://www.goe.go.kr/resource/old/BBSMSTR_000000030136/BBS_202302030405076400.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "하이드로젠 공식 PDF 목차·총론·5장 74~81쪽",
+      "design_use": "학생에게 개선 질문 한 가지를 주고 활용 장면 마련",
+      "limitations": "교원용 안내서. 효과 연구가 아님.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ]
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-GOE-B",
+      "category": "education_material",
+      "document_type": "guidance_or_report",
+      "authors": [
+        "경기도교육청"
+      ],
+      "year": 2023,
+      "title": "학생 맞춤형 피드백으로 함께 하는 초등 성장중심평가",
+      "publisher": "경기도교육청",
+      "urls": [
+        "https://padlet-uploads.storage.googleapis.com/650563047/476a8b86974b678ecc2f6b7649a3b463/2023__________________________________.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "하이드로젠 재배포 PDF 일러두기 및 5~6학년군 국어 99~109쪽",
+      "design_use": "학생이 의견 차이를 본문으로 돌아가 다루는 발문",
+      "limitations": "교육청 지침에서 인용한 자료의 재배포 사본. 수업 예시.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ]
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-CBE",
+      "category": "education_material",
+      "document_type": "guidance_or_report",
+      "authors": [
+        "충청북도교육청"
+      ],
+      "year": 2019,
+      "title": "충청북도 초등학교 성장과 발달을 돕는 과정 중심 평가 길라잡이",
+      "publisher": "충청북도교육청",
+      "urls": [
+        "https://www.cbe.go.kr/dept-19/na/ntt/selectNttInfo.do?nttSn=581358&mi=11134"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "하이드로젠 길라잡이 4~6장 22~28쪽",
+      "design_use": "자기 점검 및 짝과의 구술 대화, 교사의 선별 지원",
+      "limitations": "운영 안내. 프로그램 적용 효과 미확인.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ]
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-KICE",
+      "category": "education_material",
+      "document_type": "guidance_or_report",
+      "authors": [
+        "박지현",
+        "진경애",
+        "김수진",
+        "이상아"
+      ],
+      "year": 2018,
+      "title": "과정 중심 평가 적용에 따른 학교수준 학생평가 체제 개선 방안",
+      "publisher": "한국교육과정평가원",
+      "urls": [
+        "https://www.nkis.re.kr/subject_view1.do?otpId=OTP_0000000000001484&otpSeq=0&popup=P"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "NKIS 공식 서지와 참여자 목록. 본문 미열람",
+      "design_use": "교사 수업 운영 및 부담에 관한 후속 참고문헌",
+      "limitations": "서지 확인 범위. 본문 근거로 개별 효과를 해석하지 않음.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ]
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-BROOKS",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Brooks, Cam",
+        "Carroll, Annemaree",
+        "Gillies, Robyn M.",
+        "Hattie, John"
+      ],
+      "year": 2019,
+      "title": "A Matrix of Feedback for Learning",
+      "journal": "Australian Journal of Teacher Education",
+      "urls": [
+        "https://ro.ecu.edu.au/ajte/vol44/iss4/2/"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "하이드로젠 원문 PDF 14~32쪽, 메인 발행기관 초록",
+      "design_use": "지금 받은 의견 뒤에 실행할 행동을 추가",
+      "limitations": "호주 한 학급의 설득 글쓰기 관찰, 효과 인과 추론 불가.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ],
+      "volume": "44",
+      "issue": "4",
+      "pages": "14–32",
+      "doi": "10.14221/ajte.2018v44n4.2"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-FISKERSTRAND",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Fiskerstrand, Pernille",
+        "Gamlem, Siv M."
+      ],
+      "year": 2023,
+      "title": "Instructional feedback to support self-regulated writing in primary school",
+      "journal": "Frontiers in Education",
+      "urls": [
+        "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2023.1232529/full"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "하이드로젠 출판사 공개 전문 HTML",
+      "design_use": "학생이 직접 해 볼 수 있는 짧은 자기 점검",
+      "limitations": "노르웨이 2학년 쓰기 관찰. 국내 6학년 독서와 맥락이 다름.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ],
+      "volume": "8",
+      "pages": "1232529",
+      "doi": "10.3389/feduc.2023.1232529"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-ZHANG",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Zhang, H.",
+        "Magooda, A.",
+        "Litman, D.",
+        "Correnti, R.",
+        "Wang, E.",
+        "Matsmura, L. C.",
+        "Howe, E.",
+        "Quintana, R."
+      ],
+      "year": 2019,
+      "title": "eRevise: Using Natural Language Processing to Provide Formative Feedback on Text Evidence Usage in Student Writing",
+      "journal": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "urls": [
+        "https://files.eric.ed.gov/fulltext/ED598633.pdf"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "하이드로젠 ERIC 공개 원문 PDF, 메인 초판 표제. 저자명과 이니셜은 인쇄본 표제 따름.",
+      "design_use": "근거 활용을 묻는 질문과 자동 판정 오류의 한계 검토",
+      "limitations": "영문 텍스트 근거 쓰기 상황. 문학 속 인물의 마음을 자동 판정할 근거가 아님.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ],
+      "volume": "33",
+      "issue": "01",
+      "pages": "9619–9625",
+      "doi": "10.1609/aaai.v33i01.33019619"
+    },
+    {
+      "id": "STUDENT-FEEDBACK-20261207-WILSON",
+      "category": "research_paper",
+      "document_type": "journal_article",
+      "authors": [
+        "Wilson, Joshua",
+        "Huang, Yue",
+        "Palermo, Corey",
+        "Beard, Gaysha",
+        "MacArthur, Charles A."
+      ],
+      "year": 2021,
+      "title": "Automated Feedback and Automated Scoring in the Elementary Grades: Usage, Attitudes, and Associations with Writing Outcomes in a Districtwide Implementation of MI Write",
+      "journal": "International Journal of Artificial Intelligence in Education",
+      "urls": [
+        "https://link.springer.com/article/10.1007/s40593-020-00236-w"
+      ],
+      "accessed_on": "2026-12-07",
+      "read_scope": "하이드로젠 ERIC 공개 원문 PDF, 메인 출판사 서지",
+      "design_use": "단순 수정 횟수를 학습성과 지표로 쓰는 방식의 한계 검토",
+      "limitations": "초등 영어 쓰기 관찰 자료. 수정 횟수와 성취의 인과를 추론할 수 없음.",
+      "application_status": "설계 참고 및 제안. 이 조사로 구현하거나 학습 효과를 검증하지 않음.",
+      "evidence_paths": [
+        "report/학생-피드백-조사-2026-12-07/하이드로젠-조사.md"
+      ],
+      "volume": "31",
+      "issue": "2",
+      "pages": "234–276",
+      "doi": "10.1007/s40593-020-00236-w"
     }
   ],
   "archived_catalogs": [
@@ -20323,7 +21588,7 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-07T22:51:29+09:00",
   "implementation_records": [
     {
       "id": "FULL-STORY-20261129",
@@ -21043,6 +22308,42 @@
         "output/development/illustration-audit-2026-12-01/report.md",
         "output/development/illustration-audit-2026-12-01/catalog.json"
       ]
+    },
+    {
+      "id": "CLASS-DASHBOARD-20261207",
+      "date": "2026-12-07",
+      "reference_ids": [
+        "UI-DASH-KR-HILEARNING-20261207",
+        "UI-DASH-KR-CHAEUM-20261207",
+        "UI-DASH-KR-ZEPQUIZ-20261207",
+        "UI-DASH-KR-WHALE-20261207",
+        "UI-DASH-KR-TOCTOC-20261207",
+        "UI-DASH-KR-CLS-20261207",
+        "UI-DASH-KR-ALLO-20261207",
+        "UI-DASH-KR-CLASSCARD-20261207",
+        "UI-DASH-KR-THINKERBELL-20261207",
+        "UI-DASH-KR-CLASSTING-20261207",
+        "UI-DASH-KR-CLASSTOOL-20261207",
+        "UI-DASH-KR-DAHANDI-20261207",
+        "UI-DASH-KR-MATHFLAT-20261207",
+        "UI-DASH-INT-PEARDECK-20261207",
+        "UI-DASH-INT-FORMATIVE-20261207",
+        "UI-DASH-INT-PADLET-20261207",
+        "UI-DASH-INT-NEARPOD-20261207",
+        "UI-DASH-INT-DESMOS-20261207",
+        "UI-DASH-INT-CLASSKICK-20261207",
+        "UI-DASH-INT-CLASSROOM-20261207",
+        "UI-DASH-INT-KAHOOT-20261207"
+      ],
+      "implemented": "다섯 작품에 공통 참가 코드와 QR 투사, 초대 링크 입장, 모둠별 접속·준비 확인, 연결 복구, 제출·피드백 상태 필터 적용. 같은 인물과 서로 다른 인물 수업의 실제 기록에 맞춰 표시한다.",
+      "evidence_paths": [
+        "report/교사대시보드-레퍼런스-2026-12-07/적용과-검증.md",
+        "report/교사대시보드-레퍼런스-2026-12-07/레퍼런스-조사.md",
+        "web/tests/teacher-invitation-browser.mjs",
+        "web/tests/react-live-teacher-browser.mjs",
+        "web/tests/remembered-class-browser.mjs"
+      ],
+      "limits": "로컬 서버 및 Chrome 가로 화면 검증. 공식·학교 자료와 교사 리뷰의 근거 수준을 구분함."
     }
   ]
 }

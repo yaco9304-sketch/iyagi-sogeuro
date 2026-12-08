@@ -1,3 +1,6 @@
+import { TeacherFeedback } from '../../dist/teacher-feedback.js';
+import { parseFeedbackResult } from '../contracts/class-teacher.ts';
+import { parseNote } from '../contracts/writing-feedback.ts';
 import { newLocalId } from '../../dist/local-id.js';
 import { ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleReflectionForm } from '../../dist/ensemble-content.js';
 import { newHostKey } from '../../dist/friend-host-key.js';
@@ -35,7 +38,7 @@ export function createTeacherStore() {
     try { sessionStorage.setItem(sessionKey, JSON.stringify(storedSession(session))); }
     catch { update({ error: '교사 복구 열쇠를 적어 두세요. 이 탭에 수업 정보를 보관하지 못했어요.' }); }
   }
-  async function request(path: string, body?: Pending['body'] | { type: 'test-students'; group: number; requestId: string }, token = state.session.credentials?.token): Promise<unknown> {
+  async function request(path: string, body?: unknown, token = state.session.credentials?.token): Promise<unknown> {
     const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 5000);
     try {
       const response = await fetch(path, { method: body ? 'POST' : 'GET', signal: controller.signal, cache: 'no-store', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
@@ -47,6 +50,15 @@ export function createTeacherStore() {
       throw error;
     } finally { clearTimeout(timeout); }
   }
+  const feedback = new TeacherFeedback({
+    context: () => state.session.credentials ? {code: state.session.credentials.code, key: state.session.credentials.token} : null,
+    records: () => state.writing?.records ?? [],
+    request: async (path: string, body: unknown) => {
+      const result = parseFeedbackResult(await request(path, body));
+      return {...result, feedback: parseNote(result.feedback)};
+    },
+    render: () => update({}), focus: (selector: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(selector)?.focus()),
+  });
   async function poll() {
     const credentials = state.session.credentials;
     if (!active || !credentials || polling || state.busy) return;
@@ -88,10 +100,11 @@ export function createTeacherStore() {
       if (confirm('서버에 모은 대사와 감상을 삭제할까요? 학생 기기의 초안은 남아요.')) await send({ kind: 'delete', path: `/api/classes/${credentials.code}/writing/delete`, body: { requestId: newLocalId() } });
       return;
     }
-    if (type === 'json') { if (state.writing) download(state.writing.document, `수업-${credentials.code}-글.json`); return; }
+
     update({ busy: true, error: '' });
     try {
-      if (type === 'load') update({ writing: parseWriting(await request(`/api/classes/${credentials.code}/writing`)) });
+      if (type === 'json') { const fresh = parseWriting(await request(`/api/classes/${credentials.code}/writing`, undefined, credentials.token)); if (state.session.credentials === credentials) { update({writing: fresh}); download(fresh.document, `수업-${credentials.code}-글.json`); } }
+      else if (type === 'load') update({ writing: parseWriting(await request(`/api/classes/${credentials.code}/writing`)) });
       else { const file = object(await request(`/api/classes/${credentials.code}/writing/text`)); download(text(file.text), text(file.filename)); }
     } catch (error) { update({ error: errorMessage(error) }); }
     finally { update({ busy: false }); }
@@ -104,6 +117,7 @@ export function createTeacherStore() {
     navigate(view: TeacherView, group?: number) {
       if (state.navigation.at(-1) === view) return;
       update({ navigation: [...state.navigation, view], ...(view === 'group' ? { group: group ?? null } : {}), ...(view === 'writing' ? { writingGroup: group ?? null } : {}), navigationRevision: state.navigationRevision + 1, returnTo: null });
+      if (view === 'writing') void writingAction('load');
     },
     back() {
       if (state.navigation.length < 2) return;
@@ -131,6 +145,16 @@ export function createTeacherStore() {
       } catch (error) { update({ error: errorMessage(error) }); }
       finally { update({ busy: false }); }
     },
+    feedbackDraft(record: Writing['records'][number]) {
+      const d = object(feedback.entry(record));
+      return {text: text(d.text), exchangeId: typeof d.exchangeId === 'string' ? d.exchangeId : '', message: typeof d.message === 'string' ? d.message : '',
+        busy: d.busy === true, pending: Boolean(d.pending), changed: feedback.changed(d, record)};
+    },
+    feedbackExchange(key: string, id: string) { feedback.selectExchange(key, id); },
+    feedbackWrite(key: string, value: string) { feedback.write(key, value); update({}); },
+    feedbackComposition(active: boolean) { feedback.composing = active; },
+    feedbackReview(key: string) { feedback.review(key); },
+    feedbackSend(key: string) { return feedback.send(key); },
     notify(error: string) { update({ error }); },
     retry: () => send(), refresh: poll, writingAction,
     newClass() { if (state.busy || state.session.pending) return; remember({ credentials: null, pending: null }); update({ snapshot: null, test: null, writing: null, recovery: null, group: null, writingGroup: null, navigation: ['home', 'before'], navigationRevision: state.navigationRevision + 1, returnTo: null }); },

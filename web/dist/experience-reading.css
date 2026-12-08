@@ -236,7 +236,7 @@ html:not([data-contrast="contrast"]) .first-reading-spread .first-reading-action
 }
 :is(.first-reading-left, .first-reading-right):focus-visible { outline-offset: -3px; }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 47.99rem) and (orientation: portrait) {
   .first-reading-stage.first-reading-spread {
     grid-template-columns: minmax(0, 1fr);
     min-block-size: 0;

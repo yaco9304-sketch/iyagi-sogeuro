@@ -220,15 +220,13 @@ test('solo reads a pinned old partner turn and archives it before using the new 
     assert.match(store.getSnapshot().draft.text, /제비가 잠깐 쉬었지만/);
     store.cancelSourceBrowse();
     assert.equal(store.getSnapshot().screen.sourceScene, end.sourceScene);
-    await store.reflect();
-    assert.match(store.getSnapshot().error, /까닭/);
     assert.equal(end.lensEvent, end.learning.own.id);
-    store.setLens('both');
     await store.reflect();
+    assert.equal(store.getSnapshot().error, '');
     const saved = parseSolo(JSON.parse(stored.get(key)));
     assert.equal(saved.world.reflections.me.sourceMark.page, page.index);
     assert.equal(saved.world.reflections.me.text, '체험에서는 제비가 잠깐 쉬었지만 작품에서는 일을 맡았다.');
-    assert.deepEqual([saved.world.reflections.me.lens, saved.world.reflections.me.lensEvent], ['both', end.learning.own.id]);
+    assert.equal(saved.world.reflections.me.lens, undefined);
   } finally {
     if (priorStorage) Object.defineProperty(globalThis, 'localStorage', priorStorage);
     else delete globalThis.localStorage;

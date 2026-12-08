@@ -17,6 +17,11 @@ dialog.story-info-dialog::backdrop{background:#16251d80;backdrop-filter:blur(3px
 .story-info-dialog .role-briefing-facts dt{font:600 .85em/1.5 system-ui,sans-serif;margin:0 0 8px}
 .story-info-dialog .role-briefing-facts dd{margin:0;line-height:1.8;overflow-wrap:anywhere;word-break:keep-all}
 .story-info-dialog .story-info-body :is(.small-note,.writing-help){font:.85em/1.8 system-ui,sans-serif}
+.story-info-dialog .teacher-feedback-received{margin:0;padding:0;border:0}
+.story-info-dialog .teacher-feedback-received :is(h3,.small-note){margin:0 0 .35em;color:var(--muted,var(--ink,#35473e));font:600 .88em/1.5 system-ui,sans-serif}
+.story-info-dialog .teacher-feedback-received>blockquote{margin:.15em 0 1em;padding-inline-start:.75em;border-inline-start:2px solid var(--book-border,#baaa90)}
+.story-info-dialog .teacher-feedback-received .remembered-exchange{margin:.5em 0}
+.story-info-dialog .teacher-feedback-received [role="status"]:empty{display:none}
 .story-info-dialog .story-info-footer{flex:none;display:flex;justify-content:end;padding:12px 24px 20px;border-top:1px solid var(--book-border,var(--line,#bdc5b6))}
 .story-info-dialog .story-info-footer button{min-height:48px;padding:10px 20px;background:var(--ink,#253831);color:var(--paper,#fffdf6);border:1px solid currentColor;border-radius:4px;font:1rem/1.5 system-ui,sans-serif;cursor:pointer}
 @media(max-width:600px){.story-info-dialog .story-info-header{padding:16px;gap:10px}.story-info-dialog .story-info-body{padding:20px}.story-info-dialog .story-info-footer{padding:12px 20px 16px}button.story-info-trigger{width:100%;margin-inline-end:0}button.story-info-trigger .story-info-view{margin-inline-start:auto}}

@@ -25,7 +25,7 @@ try {
  for (let i = 0; i < 8; i++) {
   const p = await page(i === 0 ? 390 : 1280); students.push(p);
   if (i === 0) { let loseJoin = true; await p.route(`**/api/classes/${code}/join`, async r => { if (loseJoin) { loseJoin = false; await r.fetch(); await r.abort('failed'); } else await r.continue(); }); }
-  await p.goto(`${origin}/#class:${code}`); await p.locator('#class-code button').click(); await p.fill('#class-name', `친구${i + 1}`); await p.selectOption('#class-group', String(Math.floor(i / 4) + 1));
+  await p.goto(`${origin}/#class:${code}`);  await p.fill('#class-name', `친구${i + 1}`); await p.selectOption('#class-group', String(Math.floor(i / 4) + 1));
   if (i === 0) await p.screenshot({ path: `${out}/student-join-390.png` });
   await p.locator('#class-join button').click();
   if (i === 0) { await p.locator('[data-action="retry-room"]').waitFor(); await p.reload(); await p.locator('[data-action="retry-room"]').click(); }

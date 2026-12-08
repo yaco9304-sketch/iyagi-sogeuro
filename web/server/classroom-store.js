@@ -154,7 +154,7 @@ export function classroomCommand(store, code, token, input) {
   need(input.players === undefined || input.type === 'start-three', '요청 형식을 확인해 주세요.', 400);
   const signature = stamp(input), receipt = value.receipts[input.requestId];
   if (receipt) { need(receipt.stamp === signature, '이미 쓴 요청이에요.', 400); return { snapshot: classroomView(store, value), ...(receipt.recovery ? { recovery: receipt.recovery } : {}), ...(receipt.results ? { results: receipt.results } : {}) }; }
-  need(!value.closed, '끝난 수업이에요.');
+  need(!value.closed || input.type === 'recover', '끝난 수업이에요.');
   if (rosterCommands.includes(input.type)) return rosterCommand(store, code, value, input, signature);
   if (['recover', 'remove', 'reading-advance'].includes(input.type)) need(Number.isInteger(input.group) && input.group >= 1 && input.group <= value.groups.length && (input.type === 'reading-advance' ? input.player === undefined : typeof input.player === 'string'), '모둠과 학생을 확인해 주세요.', 400);
   else if ((isEnsemble(value) || isDialogueActivity(value) || value.rosterVersion) && ['pause', 'resume', 'close'].includes(input.type) && input.group !== undefined) need(Number.isInteger(input.group) && input.group >= 1 && input.group <= value.groups.length && input.player === undefined, '모둠을 확인해 주세요.', 400);
@@ -183,7 +183,7 @@ export function classroomCommand(store, code, token, input) {
       const result = discussionCommand(draft, room, host, { type: input.type === 'recover' ? 'reclaim-seat' : input.type, requestId: input.requestId, protocol: roomProtocol(room), activityVersion: room.activityVersion, instanceId: room.instanceId, contentDigest: room.contentDigest, version: room.version, round: room.round, beat: room.beat, configEpoch: room.configEpoch, ...(input.type === 'recover' ? { player: input.player } : {}) }, true);
       if (result.recoveryCode) recovery = { code: result.recoveryCode, room: room.code, group: room.group, nickname: room.players.find(p => p.id === input.player).nickname };
     }
-    next.closed = input.type === 'close' && input.group === undefined; next.version++;
+    next.closed ||= input.type === 'close' && input.group === undefined; next.version++;
     next.receipts[input.requestId] = { stamp: signature, ...(recovery ? { recovery } : {}), ...(results.length ? { results } : {}) };
     const keys = Object.keys(next.receipts); if (keys.length > 256) delete next.receipts[keys[0]];
     return { snapshot: classroomView(draft, next), ...(recovery ? { recovery } : {}), ...(results.length ? { results } : {}) };

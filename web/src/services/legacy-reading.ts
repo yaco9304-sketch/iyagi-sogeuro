@@ -79,6 +79,7 @@ export function reflection(owner: LegacyOwner) {
     topics: rabbit ? array(owner.originalPages, object).filter(p => topicOf(p) === p.id).map(p => ({ id: text(p.id), title: p.id === 'doubt' ? '용왕의 말' : p.id === 'claim' ? '토끼의 장담' : '육지에서 한 행동' })) : Array.from({ length: owner.work.readings.length }, (_, i) => ({ id: String(i), title: text(object(owner.passage(i)).title) })),
     topic: rabbit ? text(owner.topic) : String(owner.topic), extraReadingsLabel: rabbit ? '' : text(owner.work.extraReadingsLabel ?? '원작의 다른 대목도 읽기'), response: text(object(owner.responses)[key] ?? ''), change: typeof annotation.change === 'string' ? annotation.change : null,
     marked: mark(owner.selectedReadingMark()), markNotice: copy(owner.markNotice), legend: copy(owner.reflectionLegend()),
+    memory: annotation.memory == null ? null : (() => { const m = object(annotation.memory); return { turn: numeric(m.turn), text: text(m.text), saved: m.saved === true }; })(),
     moment, momentContext: copy(rawMoment?.context), momentLabel: copy(rawMoment?.label ?? '내 체험에서 · 가상'), meaning: copy(rawMoment?.gist),
     help: help ? { character: copy(help.character), reader: copy(help.reader) } : null,
     travellingWords: !rabbit && owner.work.episode === 'emperor-clothes-v1' && /parade|voice|parent|child/.test(text(p.passage)),
