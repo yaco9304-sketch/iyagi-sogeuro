@@ -195,12 +195,15 @@ try {
         await page.keyboard.press('Escape');
         await startIfAutoplayBlocked(page);
         await playing(page, still === portrait);
+        const previousTime = await page.locator('.story-video').evaluate(video => video.currentTime);
         await page.locator('[data-mode=solo]').click();
         await page.locator('.solo-book-stage').waitFor();
         assert(await page.locator('.story-video').evaluate(video => video.paused));
+        assert.equal(await page.locator('.story-video').getAttribute('src'), null);
         await page.goBack();
         await startIfAutoplayBlocked(page);
         await playing(page, still === portrait);
+        assert(await page.locator('.story-video').evaluate((v,t) => v.currentTime >= t - .1, previousTime));
         reports.push({ engine, label, opaquePoster: true, playbackGesture: 'landing click', pausedInDialogAndOnShelf: true });
         await context.close();
       }

@@ -6,24 +6,27 @@ import { basename, resolve } from "node:path";
 const web = fileURLToPath(new URL("..", import.meta.url));
 const output = resolve(web, "dist/react");
 const development = process.env.IYAGI_UI_DEV === "1";
+const workspaceExports = {
+  "perspective-panel": "openPerspectiveReading",
+  "archive-story": "mountArchiveStory, mountArchiveNotice, openSynopsis",
+  "book-workspace": "mountBookWorkspace",
+  "record-workspace": "mountRecordWorkspace, recordsRoute, mountActivityTools",
+  "room-workspace": "mountRoomWorkspace, supportsRoom, mountClassTimer",
+  "deep-reading": "mountDeepReading",
+  "class-dialogue": "mountClassDialogue",
+  "legacy-scene": "mountLegacyScene, supportsLegacyScene",
+  "entry-workspace": "createEntryStore, entryRoute, mountEntryWorkspace",
+};
 const entries = {
-  "perspective-panel": "src/overlays/perspective.tsx",
   "teacher-panel": "src/overlays/TeacherPanel.tsx",
   "credits-panel": "src/overlays/credits.tsx",
-  "archive-story": "src/archive/mount.tsx",
   "prince-workspace": "src/prince/mount.tsx",
   "class-teacher": "src/teacher/class-mount.tsx",
   "teacher-workspace": "src/teacher/mount.tsx",
   "ensemble-workspace": "src/experience/mount.tsx",
   "reading-settings": "src/settings/mount.tsx",
-  "book-workspace": "src/books/mount.tsx",
-  "legacy-scene": "src/legacy/mount.tsx",
-  "record-workspace": "src/records/mount.tsx",
-  "entry-workspace": "src/entry/mount.tsx",
-  "room-workspace": "src/room/mount.tsx",
-  "deep-reading": "src/deep-reading/mount.tsx",
-  "class-dialogue": "src/classroom/mount.tsx",
   "story-runtime": "dist/story-app.js",
+  "story-workspaces": "src/story-workspaces.ts",
 };
 await mkdir(output, { recursive: true });
 const result = await build({
@@ -65,9 +68,13 @@ const result = await build({
     {
       name: "shared-browser-modules",
       setup(builder) {
-        builder.onResolve({ filter: /^\.\/react\/.+\.js$/ }, ({ path }) => ({
-          path: resolve(web, entries[basename(path, ".js")]),
-        }));
+        // These panels all open through the same router. Give them one entry so
+        // the browser can fetch their shared code in a single group.
+        builder.onResolve({ filter: /^\.\/react\/.+\.js$/ }, ({ path }) => {
+          const name = basename(path, ".js");
+          const entry = Object.hasOwn(workspaceExports, name) ? "story-workspaces" : name;
+          return { path: resolve(web, entries[entry]) };
+        });
         // These readers resolve assets beside their own module. The landing also
         // subscribes to the same turn-notice instance before the story starts.
         builder.onResolve({ filter: /\/(book-selection|literary-reader|turn-notice)\.js$/ }, ({ path }) => ({
@@ -77,6 +84,10 @@ const result = await build({
     },
   ],
 });
+// Keep the existing module URLs usable by older pages and saved browser tabs.
+for (const [name, names] of Object.entries(workspaceExports)) {
+  await writeFile(resolve(output, name + ".js"), `export { ${names} } from "./story-workspaces.js";\n`);
+}
 const generated = new Set(
   Object.keys(result.metafile.outputs).map((path) => resolve(web, path)),
 );

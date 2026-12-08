@@ -50,6 +50,16 @@ try {
   assert.equal(paths.filter(path => path === '/react/story-runtime.js').length, 1);
   await page.context().close();
 
+  const oldStartup = await freshPage();
+  await oldStartup.route('**/story-startup.js', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: "import './story-app.js';",
+  }));
+  await oldStartup.goto(origin + '/#solo');
+  await oldStartup.getByRole('button', { name: '토끼전', exact: true }).click();
+  await oldStartup.locator('#solo-role-dialog[open] .role-option').first().waitFor();
+  await oldStartup.context().close();
+
   const saved = await freshPage();
   const attempt = createAttempt('solo', 'rabbit', null, 'palace-draft-v4');
   await saved.addInitScript(attempt => {

@@ -8,17 +8,29 @@ const portraitQuery = window.matchMedia('(max-aspect-ratio: 3/4)');
 const prefersStill = () => motionQuery.matches || navigator.connection?.saveData;
 let needsGesture = false;
 let videoPlayAttempt = 0;
+let suspendedVideo;
 
 function syncBackgroundVideo() {
   if (!bgVideo) return;
   const still = prefersStill();
   root.toggleAttribute('data-landing-background-paused', still || needsGesture);
   const attempt = ++videoPlayAttempt;
+  if (location.hash && location.hash !== '#play-modes') {
+    const src = bgVideo.getAttribute('src');
+    if (src) {
+      if (bgVideo.readyState >= HTMLMediaElement.HAVE_METADATA) suspendedVideo = { src, time: bgVideo.currentTime };
+      bgVideo.pause();
+      bgVideo.removeAttribute('src');
+      bgVideo.load();
+      delete root.dataset.bgVideo;
+    }
+    return;
+  }
   const src = portraitQuery.matches ? bgVideo.dataset.portraitSrc :
     (bgVideo.canPlayType('video/mp4') ? bgVideo.dataset.landscapeSrc : bgVideo.dataset.webmSrc);
   const sourceChanged = bgVideo.getAttribute('src') !== src;
   if (sourceChanged || still) delete root.dataset.bgVideo;
-  if (still || needsGesture || document.hidden || (location.hash && location.hash !== '#play-modes') || document.querySelector('dialog[open]')) {
+  if (still || needsGesture || document.hidden || document.querySelector('dialog[open]')) {
     bgVideo.pause();
     return;
   }
@@ -44,6 +56,12 @@ document.addEventListener('keydown', retryBlockedVideo);
 if (bgVideo) {
   motionQuery.addEventListener('change', syncBackgroundVideo);
   navigator.connection?.addEventListener?.('change', syncBackgroundVideo);
+  bgVideo.addEventListener('loadedmetadata', () => {
+    if (suspendedVideo?.src === bgVideo.getAttribute('src') && suspendedVideo.time > 0 && suspendedVideo.time < bgVideo.duration) {
+      bgVideo.currentTime = suspendedVideo.time;
+    }
+    suspendedVideo = undefined;
+  });
   bgVideo.addEventListener('playing', () => {
     if (!bgVideo.paused && !prefersStill()) {
       root.dataset.bgVideo = 'playing';
