@@ -14,6 +14,17 @@ function prepareModule(file) {
   document.head.append(link);
 }
 
+let warming = false;
+function warmStory() {
+  if (warming || status !== 'idle' || navigator.connection?.saveData) return;
+  warming = true;
+  prepareModule('./react/story-runtime.js');
+  // Start the imports together even on browsers that only preload the entry file.
+  import('./react/story-intent.js').then(({ dependencies }) => {
+    for (const file of dependencies) prepareModule(file);
+  }).catch(() => { /* The normal import still resolves its own dependencies. */ });
+}
+
 function hasSavedState() {
   try {
     if (localStorage.getItem(attemptStorageKey) !== null) return true;
@@ -62,20 +73,31 @@ function syncStartup() {
   }
   loadStory();
   const mode = location.hash === '#solo' ? solo : location.hash.startsWith('#class') ? together : null;
-  if (mode) {
-    mode.setAttribute('aria-busy', 'true');
-    feedback.className = 'mode-description mode-loading';
-    feedback.textContent = mode === solo ? '책장을 열고 있어요.' : '수업 입구를 열고 있어요.';
-    mode.append(feedback);
-  } else {
+  if (mode) showModeFeedback(mode);
+  else {
     feedback.textContent = '이야기 화면을 열고 있어요.';
     notice.append(feedback);
   }
 }
 
+function showModeFeedback(mode) {
+  mode.setAttribute('aria-busy', 'true');
+  feedback.className = 'mode-description mode-loading';
+  feedback.textContent = mode === solo ? '책장을 열고 있어요.' : '수업 입구를 열고 있어요.';
+  mode.append(feedback);
+}
+
 const modes = document.querySelector('.play-modes');
-for (const type of ['pointerover', 'focusin']) modes.addEventListener(type, event => {
-  if (status === 'idle' && event.target.closest('.mode-entry')) prepareModule('./react/story-runtime.js');
+for (const type of ['pointerover', 'focusin', 'pointerdown']) modes.addEventListener(type, event => {
+  if (event.target.closest('.mode-entry')) warmStory();
+});
+modes.addEventListener('click', event => {
+  const mode = event.target.closest('.mode-entry');
+  if (!mode || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || status === 'ready' || status === 'failed') return;
+  clearFeedback();
+  showModeFeedback(mode);
+  warmStory();
+  loadStory();
 });
 document.querySelector('#experience').addEventListener('click', event => {
   if (event.target.closest('[data-action="open-book"]')) prepareModule('./react/ensemble-workspace.js');

@@ -16,6 +16,7 @@ import type {
   ClassDialogueStore,
 } from "../services/class-dialogue-store.ts";
 import { FrameContent } from "../legacy/LegacyScene.tsx";
+import { SceneListening } from "../legacy/SceneListening.js";
 import { Illustration } from "../legacy/LegacyElements.tsx";
 import {
   sharedDeviceNote,
@@ -499,6 +500,11 @@ function Conversation({ state, store, before, after }: Props & { before?: ReactN
   const frame = s.frames[state.index],
     choosing = state.index >= s.frames.length - 1,
     mine = s.mine && (state.index === 0 || frame?.kind === "speech");
+  const previous = state.room.stage === "branch" && choosing && !mine && !s.ending
+    ? s.history.at(-1) : undefined;
+  const illustration = <Illustration value={frame?.kind === "speech" && s.previousArt ? s.previousArt : s.art} />;
+  const canExplore = state.roleLearning && !s.opening && !s.ending && !s.editing && !state.room.done
+    && !state.room.paused && !state.locked && (state.room.stage === "first" || state.room.stage === "branch");
   return (
     <div
       className="conversation-stage paper-spread"
@@ -507,11 +513,14 @@ function Conversation({ state, store, before, after }: Props & { before?: ReactN
     >
       <div className="conversation-art paper-leaf paper-illustration">
         <p className="paper-work-title">{getEpisode(state.room.work)?.title}</p>
-        <Illustration
-          value={
-            frame?.kind === "speech" && s.previousArt ? s.previousArt : s.art
-          }
-        />
+        {previous ? <>
+          <div className="conversation-picture">{illustration}</div>
+          <section className="class-choice-moment" aria-label="앞선 선택과 돌아온 반응">
+            <p><strong>{s.unknownSpeech || !previous.speech ? "내가 고른 뜻" : s.mine?.action ? "내가 고른 행동" : "내가 전한 말"}</strong> {s.unknownSpeech ? previous.gist : previous.speech || previous.gist}</p>
+            <p><strong>{previous.speaker || "그 뒤에 일어난 일"}</strong> {previous.response}</p>
+          </section>
+        </> : illustration}
+        {canExplore && <SceneListening frames={s.frames} index={state.index} move={store.frame} />}
       </div>
       <section className="paper-leaf paper-copy" aria-label="장면 본문" tabIndex={0}>
         <header className="conversation-heading">
@@ -593,6 +602,8 @@ function Conversation({ state, store, before, after }: Props & { before?: ReactN
               >
                 계속 읽기 →
               </button>
+              {canExplore && s.choices.length > 0 && <button type="button" className="story-button" data-conversation="act-now"
+                onClick={() => store.frame(s.frames.length - 1 - state.index)}>지금 행동 고르기</button>}
             </nav>
           ) : null}
         </div>

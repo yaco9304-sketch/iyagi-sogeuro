@@ -1,0 +1,136 @@
+{
+  "실행환경": "로컬, 1024×768, Chrome 및 WebKit 가로 에뮬레이션",
+  "검사": "같은 진행 기록에서 실제 UI로 두 행동을 전송하고 도착 장면, 이미지 로드, 선택 질문과 선택지를 확인",
+  "작품": {
+    "토끼전": [
+      {
+        "action": "go-with",
+        "destination": "shore",
+        "result": "자라가 등을 내주었다. 토끼는 바다를 건너 제 발로 뭍에 섰다.",
+        "illustration": "assets/ensemble/base-shore-640.webp",
+        "question": "뭍에 닿았어요. 자라에게 뭐라고 할까요?",
+        "nextChoices": [
+          "간을 몸 밖에 둘 수 없다고 밝히기",
+          "용궁으로 돌아가지 않겠다고 말하기",
+          "자라가 빈손으로 돌아가면 어떻게 되는지 묻기"
+        ]
+      },
+      {
+        "action": "hold-out",
+        "destination": "palace-rabbit",
+        "result": "토끼는 용궁에 남게 됐다. 간을 찾으러 갈 몫은 자라에게 돌아갔다.",
+        "illustration": "assets/scenes/tokki-palace-wait-v1-640.webp",
+        "question": "용궁에 남은 지금, 무엇을 할까요?",
+        "nextChoices": [
+          "자라의 소식이 올 때까지 기다리기",
+          "육지로 보내 달라고 용왕께 다시 청하기",
+          "문을 지키는 군졸에게 말을 걸어 바깥 소식을 묻기"
+        ]
+      }
+    ],
+    "홍길동전": [
+      {
+        "action": "stay",
+        "destination": "morning-gildong",
+        "result": "길동은 아버지가 사람을 세워 지키는 방에서 하룻밤을 보냈다.",
+        "illustration": "assets/scenes/gildong-morning-640.webp",
+        "question": "날이 밝았어요. 이 집에 더 머물까요?",
+        "nextChoices": [
+          "이 집에서 받는 대우가 그대로라 떠나겠다고 말하기",
+          "두 사람의 죽음을 지고 이 집에 머물 수 없다고 말하기",
+          "아버지 곁에 더 머물겠다고 말하기"
+        ]
+      },
+      {
+        "action": "leave",
+        "destination": "farewell",
+        "result": "길동은 집을 나서기로 했다. 떠나기 전에 아버지께 작별을 고할 차례가 왔다.",
+        "illustration": "assets/ensemble/h03-640.webp",
+        "question": "떠나기 전, 아버지께 어떤 말을 남길까요?",
+        "nextChoices": [
+          "허락에 고마움을 전하고 떠나기",
+          "떠나도 남는 염려를 전하기",
+          "다시 만날 바람을 전하기"
+        ]
+      }
+    ],
+    "행복한 왕자": [
+      {
+        "action": "deliver",
+        "destination": "ruby-observe",
+        "result": "제비가 루비를 들고 재봉사의 방으로 향했다. 아이 곁에서 무엇을 할지 고를 수 있게 됐다.",
+        "illustration": "assets/ensemble/base-ruby-room-640.webp",
+        "question": "루비를 놓았어요. 아이 곁에서 무엇을 할까요?",
+        "nextChoices": [
+          "날개로 아이에게 바람을 보내기",
+          "아이의 모습을 살펴보고 돌아가기"
+        ]
+      },
+      {
+        "action": "return",
+        "destination": "ruby-next-answer",
+        "result": "제비는 재봉사의 집까지 가지 않고 왕자 곁으로 돌아섰다. 부탁은 다음 밤까지 남았다.",
+        "illustration": "assets/ensemble/p01-640.webp",
+        "question": "다시 만난 왕자에게 어떻게 답할까요?",
+        "nextChoices": [
+          "이번에는 하룻밤 머물러 루비를 전하겠다고 답하기",
+          "그래도 이집트로 떠나겠다고 답하기"
+        ]
+      }
+    ],
+    "만년 샤쓰": [
+      {
+        "action": "quiet",
+        "destination": "quiet-question",
+        "result": "창남은 친구들과 떨어져 선생님과 이야기할 시간을 얻었다.",
+        "illustration": "assets/scenes/shirt-quiet-talk-640.webp",
+        "question": "창남과 단둘이 무엇을 이야기할까요?",
+        "nextChoices": [
+          "신발을 고쳐 신으며 불편했던 점을 묻기",
+          "먼 길을 와서 수업에 함께하기 어려운 점이 있는지 묻기"
+        ]
+      },
+      {
+        "action": "ask",
+        "destination": "teacher-movement",
+        "result": "운동장에서 신발 이야기가 시작됐다. 친구들도 선생님의 물음을 들을 수 있는 자리였다.",
+        "illustration": "assets/scenes/teacher-changnam-pov-v2.webp",
+        "question": "창남의 움직임을 보았어요. 이제 어떻게 할까요?",
+        "nextChoices": [
+          "움직임을 확인하고 수업에 함께하도록 하기",
+          "그래도 불편한 점이 있는지 더 묻기"
+        ]
+      }
+    ],
+    "벌거벗은 임금님": [
+      {
+        "action": "inspect",
+        "destination": "inspection",
+        "result": "행진에 나서기 전에 임금이 직접 베틀 앞으로 갔다.",
+        "illustration": "assets/full-story/emperor-empty-loom.webp",
+        "question": "베틀 앞에 선 지금, 뭐라고 할까요?",
+        "nextChoices": [
+          "아름답다고 말하고 행진 준비를 계속하기",
+          "옷감이 보이지 않는다고 밝히기",
+          "칭찬하기 전에 옷감 자체를 다시 확인하기"
+        ]
+      },
+      {
+        "action": "march",
+        "destination": "king-hears",
+        "result": "임금은 베틀을 다시 보지 않고 행진 날을 맞았다. 이제 거리에 선 사람들과 마주하게 됐다.",
+        "illustration": "assets/scenes/emperor-listening-640.webp",
+        "question": "거리에서 들려온 말에 어떻게 답할까요?",
+        "nextChoices": [
+          "신하가 직접 본 것과 사람들에게서 들은 말을 나누어 묻기",
+          "지금 들은 말을 바탕으로 내 행동을 정하기"
+        ]
+      }
+    ]
+  },
+  "결말다시하기": {
+    "다섯 작품": "Chrome 및 WebKit에서 결말의 특정 선택으로 되돌아가 다른 행동을 선택하고 원래 기록이 보관됐는지 확인했다.",
+    "토끼전": "두 번째 결말까지 진행하고 새로고침한 뒤에도 지난번 행동과 결과, 이번 행동과 결과가 나란히 나왔다.",
+    "가로 화면": "1024×768과 844×390 모두에서 두 행동과 그 결과가 패널 안에 온전히 보였고 다시 해 보기 버튼을 바로 누를 수 있었다."
+  }
+}

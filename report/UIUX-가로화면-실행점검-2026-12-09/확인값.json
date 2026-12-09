@@ -1,0 +1,799 @@
+{
+  "date_kst": "2026-12-09",
+  "revision": "93e8b1dbb4e20eb66f10c452ccca9c8bcda74121",
+  "production": "https://iyagi-sogeuro.vercel.app",
+  "scope": "가로 화면 브라우저 에뮬레이션. 혼자 하기는 대표 인물 1명씩 직접 진행. 임시 수업과 복원한 결말로 교차확인.",
+  "served_assets": [
+    {
+      "path": "/index.html",
+      "equal": true,
+      "sha256": "73e5960b03454db534aa52f6476b3b2217ce8e4f7a50d33e3106f94b9e797195"
+    },
+    {
+      "path": "/app.js",
+      "equal": true,
+      "sha256": "e88c5fff2bfcdb50c1e6b5bebd6541370e832c419b3e3aa2e16820d001ac0620"
+    },
+    {
+      "path": "/ensemble.html",
+      "equal": true,
+      "sha256": "90980440c1bcb8915acbbda98ef1a0ac0ccfe1bf06972d9c59d51590f562ad39"
+    },
+    {
+      "path": "/react/story-runtime.js",
+      "equal": true,
+      "sha256": "72f4e7e536c5665212b8d4db59d6e1949459ea0faf06c8684ed2a783e5640f18"
+    },
+    {
+      "path": "/react/ensemble-workspace.js",
+      "equal": true,
+      "sha256": "b32ae41b4b1d54386e7a8861ca9fa7272546c0df2aa17707aaa513dbef99f623"
+    }
+  ],
+  "solo": [
+    {
+      "work": "토끼전",
+      "viewport": [
+        1024,
+        768
+      ],
+      "role": "토끼",
+      "ending": "믿고 기다리는 용궁, 빈손의 자라",
+      "player_choices": 5,
+      "review_pages": 5,
+      "completed": true,
+      "attached_source": true,
+      "saved_document_height": 1647
+    },
+    {
+      "work": "홍길동전",
+      "viewport": [
+        844,
+        390
+      ],
+      "role": "길동",
+      "ending": "쫓기는 활빈당",
+      "player_choices": 10,
+      "review_pages": 11,
+      "completed": true,
+      "attached_source": true,
+      "saved_document_height": 1269,
+      "first_choice_view": {
+        "choices": 4,
+        "fully_visible": 2,
+        "labels": [
+          "부르고 싶은 호칭을 말하기",
+          "서러운 까닭을 설명하기",
+          "아버지가 나를 어떻게 보는지 묻기",
+          "호칭을 금하는 까닭을 아버지에게 직접 묻기"
+        ],
+        "content_height": 264,
+        "additional_scroll": 230
+      }
+    },
+    {
+      "work": "행복한 왕자",
+      "viewport": [
+        1366,
+        768
+      ],
+      "role": "왕자",
+      "ending": "봄에 돌아온 제비",
+      "player_choices": 10,
+      "review_pages": 6,
+      "completed": true,
+      "attached_source": true,
+      "saved_document_height": 1621
+    },
+    {
+      "work": "만년 샤쓰",
+      "viewport": [
+        1024,
+        768
+      ],
+      "role": "창남",
+      "ending": "들은 만큼 달라 보이는 차림",
+      "player_choices": 6,
+      "review_pages": 5,
+      "completed": true,
+      "attached_source": true,
+      "saved_document_height": 1647
+    },
+    {
+      "work": "벌거벗은 임금님",
+      "viewport": [
+        844,
+        390
+      ],
+      "role": "신하",
+      "ending": "붙잡힌 두 직공",
+      "player_choices": 7,
+      "review_pages": 12,
+      "completed": true,
+      "attached_source": true,
+      "saved_document_height": 1238,
+      "first_choice_view": {
+        "choices": 4,
+        "fully_visible": 2,
+        "labels": [
+          "베틀에 실제로 무엇이 있는지 다시 보기",
+          "직공들이 말하는 무늬를 물어보기",
+          "본 것을 기억하고 임금에게 돌아가기",
+          "내 눈에 보인 것과 직공에게 들은 설명을 나누어 기억하기"
+        ],
+        "content_height": 264,
+        "additional_scroll": 258
+      }
+    }
+  ],
+  "reflection_save": [
+    {
+      "engine": "chromium",
+      "episode": "palace-draft-v4",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": false,
+      "saved_after_inner_scroll": true,
+      "saved": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "honggildong-v3",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": false,
+      "saved_after_inner_scroll": true,
+      "saved": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "happy-prince-v1",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": false,
+      "saved_after_inner_scroll": true,
+      "saved": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "happy-prince-v1",
+      "viewport": [
+        1024,
+        768
+      ],
+      "control_center_in_view_and_unobscured": true,
+      "saved_at_initial_center": true,
+      "saved": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "happy-prince-v1",
+      "viewport": [
+        844,
+        390
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": false,
+      "saved_after_inner_scroll": true,
+      "saved": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "everlasting-shirt-v1",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": false,
+      "saved_after_inner_scroll": true,
+      "saved": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "emperor-clothes-v1",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": true,
+      "saved_at_initial_center": true,
+      "saved": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "palace-draft-v4",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": true,
+      "saved": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "honggildong-v3",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": true,
+      "saved": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "happy-prince-v1",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": true,
+      "saved": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "happy-prince-v1",
+      "viewport": [
+        1024,
+        768
+      ],
+      "control_center_in_view_and_unobscured": true,
+      "saved_at_initial_center": true,
+      "saved": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "happy-prince-v1",
+      "viewport": [
+        844,
+        390
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": false,
+      "saved_after_inner_scroll": true,
+      "saved": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "everlasting-shirt-v1",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": false,
+      "saved_at_initial_center": true,
+      "saved": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "emperor-clothes-v1",
+      "viewport": [
+        1366,
+        768
+      ],
+      "control_center_in_view_and_unobscured": true,
+      "saved_at_initial_center": true,
+      "saved": true
+    }
+  ],
+  "production_click_to_element_and_next_frame_ms": [
+    {
+      "trial": 1,
+      "key": "shelf",
+      "ms": 4044
+    },
+    {
+      "trial": 1,
+      "key": "roles",
+      "ms": 43
+    },
+    {
+      "trial": 2,
+      "key": "shelf",
+      "ms": 1216
+    },
+    {
+      "trial": 2,
+      "key": "roles",
+      "ms": 37
+    },
+    {
+      "trial": 3,
+      "key": "shelf",
+      "ms": 1077
+    },
+    {
+      "trial": 3,
+      "key": "roles",
+      "ms": 41
+    }
+  ],
+  "production_classroom_entry_initial_layout": [
+    {
+      "engine": "chromium",
+      "size": [
+        844,
+        390
+      ],
+      "items": {
+        "input": {
+          "bounds": [
+            185,
+            286,
+            338,
+            73
+          ],
+          "center": false,
+          "top": true
+        },
+        "submit": {
+          "bounds": [
+            535,
+            295,
+            124,
+            64
+          ],
+          "center": false,
+          "top": true
+        },
+        "friend": {
+          "bounds": [
+            185,
+            400,
+            142,
+            48
+          ],
+          "center": false,
+          "top": false
+        },
+        "scroll": [
+          [
+            "experience",
+            0,
+            318,
+            259
+          ]
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "size": [
+        1024,
+        768
+      ],
+      "items": {
+        "input": {
+          "bounds": [
+            275,
+            289,
+            338,
+            73
+          ],
+          "center": true,
+          "top": true
+        },
+        "submit": {
+          "bounds": [
+            625,
+            298,
+            124,
+            64
+          ],
+          "center": true,
+          "top": true
+        },
+        "friend": {
+          "bounds": [
+            275,
+            403,
+            142,
+            48
+          ],
+          "center": true,
+          "top": true
+        },
+        "scroll": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "size": [
+        844,
+        390
+      ],
+      "items": {
+        "input": {
+          "bounds": [
+            185,
+            286,
+            338,
+            73
+          ],
+          "center": false,
+          "top": true
+        },
+        "submit": {
+          "bounds": [
+            535,
+            295,
+            124,
+            64
+          ],
+          "center": false,
+          "top": true
+        },
+        "friend": {
+          "bounds": [
+            185,
+            400,
+            142,
+            48
+          ],
+          "center": false,
+          "top": false
+        },
+        "scroll": [
+          [
+            "experience",
+            0,
+            318,
+            259
+          ]
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "size": [
+        1024,
+        768
+      ],
+      "items": {
+        "input": {
+          "bounds": [
+            275,
+            289,
+            338,
+            73
+          ],
+          "center": true,
+          "top": true
+        },
+        "submit": {
+          "bounds": [
+            625,
+            297,
+            124,
+            64
+          ],
+          "center": true,
+          "top": true
+        },
+        "friend": {
+          "bounds": [
+            275,
+            402,
+            142,
+            48
+          ],
+          "center": true,
+          "top": true
+        },
+        "scroll": []
+      }
+    }
+  ],
+  "tablet_horizontal_swipe": {
+    "body": {
+      "before": [
+        "1",
+        "2"
+      ],
+      "after": [
+        "3",
+        "4"
+      ],
+      "afterReverse": [
+        "1",
+        "2"
+      ]
+    },
+    "ending": {
+      "before": "1 / 7쪽",
+      "after": "1 / 7쪽",
+      "afterButton": "2 / 7쪽"
+    }
+  },
+  "live_edited_dialogue": [
+    {
+      "episode": "palace-draft-v4",
+      "partnerSawOriginal": true,
+      "speakerSawReply": true
+    },
+    {
+      "episode": "honggildong-v3",
+      "partnerSawOriginal": true,
+      "speakerSawReply": true
+    },
+    {
+      "episode": "happy-prince-v1",
+      "partnerSawOriginal": true,
+      "speakerSawReply": true
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "partnerSawOriginal": true,
+      "speakerSawReply": true
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "partnerSawOriginal": true,
+      "speakerSawReply": true
+    }
+  ],
+  "dashboard_checks": {
+    "cases": [
+      {
+        "mode": "ensemble",
+        "episode": "honggildong-v3",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "ensemble",
+        "episode": "palace-draft-v4",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "ensemble",
+        "episode": "happy-prince-v1",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "ensemble",
+        "episode": "everlasting-shirt-v1",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "ensemble",
+        "episode": "emperor-clothes-v1",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "classroom",
+        "episode": "honggildong-v3",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "classroom",
+        "episode": "palace-draft-v4",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "classroom",
+        "episode": "happy-prince-v1",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "classroom",
+        "episode": "everlasting-shirt-v1",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      },
+      {
+        "mode": "classroom",
+        "episode": "emperor-clothes-v1",
+        "width": 1024,
+        "liveEvent": true,
+        "nextAction": true,
+        "disconnectedSeat": true,
+        "scopedRecovery": true,
+        "scopedWriting": true,
+        "returnFocus": true
+      }
+    ],
+    "page_errors": []
+  },
+  "teacher_operations": {
+    "passed": true,
+    "checks": [
+      "teacher opened a same-character class with three groups",
+      "two students joined group 1 with the class code",
+      "teacher moved 나래 from group 1 to group 2; the student screen followed to 2모둠",
+      "auto-arrange spread six waiting students into 3 + 3 and the moved student followed",
+      "groups 1 and 3 started with four each",
+      "pause all paused both playing groups and reported group 2 as not started",
+      "resume all resumed both groups and the student screen cleared the pause",
+      "both groups reached the discussion step; 나래 has not finished talking",
+      "a five-minute timer shows on the teacher and student screens",
+      "advance all opened group 3 and reported why groups 1 and 2 stayed",
+      "when time ran out the teacher got a prompt, the student a note, and no group moved",
+      "a listed student joined without choosing and landed in the listed group"
+    ]
+  },
+  "feedback_roundtrip": [
+    "palace-draft-v4",
+    "honggildong-v3",
+    "happy-prince-v1",
+    "everlasting-shirt-v1",
+    "emperor-clothes-v1"
+  ],
+  "invitation": {
+    "chromium": [
+      "classroom shared QR, focus, student entry, group and readiness verified",
+      "ensemble shared QR, focus, student entry, group and readiness verified",
+      "friend host public link and independent guest verified"
+    ],
+    "webkit": [
+      "classroom shared QR, focus, student entry, group and readiness verified",
+      "ensemble shared QR, focus, student entry, group and readiness verified",
+      "friend host public link and independent guest verified"
+    ]
+  },
+  "original_reader": [
+    {
+      "engine": "chromium",
+      "episode": "palace-draft-v4",
+      "forward_changed_text": true,
+      "last_chapter_selected": "용왕이 신하들의 청을 물리치다",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "honggildong-v3",
+      "forward_changed_text": true,
+      "last_chapter_selected": "조선에 보낸 글과 긴 작별",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "happy-prince-v1",
+      "forward_changed_text": true,
+      "last_chapter_selected": "가장 귀한 두 가지",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "everlasting-shirt-v1",
+      "forward_changed_text": true,
+      "last_chapter_selected": "두 벌이 남았다는 말",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "chromium",
+      "episode": "emperor-clothes-v1",
+      "forward_changed_text": true,
+      "last_chapter_selected": "아이의 목소리",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "palace-draft-v4",
+      "forward_changed_text": true,
+      "last_chapter_selected": "용왕이 신하들의 청을 물리치다",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "honggildong-v3",
+      "forward_changed_text": true,
+      "last_chapter_selected": "조선에 보낸 글과 긴 작별",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "happy-prince-v1",
+      "forward_changed_text": true,
+      "last_chapter_selected": "가장 귀한 두 가지",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "everlasting-shirt-v1",
+      "forward_changed_text": true,
+      "last_chapter_selected": "두 벌이 남았다는 말",
+      "returned_to_excerpt": true
+    },
+    {
+      "engine": "webkit",
+      "episode": "emperor-clothes-v1",
+      "forward_changed_text": true,
+      "last_chapter_selected": "아이의 목소리",
+      "returned_to_excerpt": true
+    }
+  ],
+  "reading_preferences": {
+    "initial": "100",
+    "focusBack": true,
+    "persist": [
+      "125",
+      "wide",
+      "contrast"
+    ]
+  },
+  "teacher_guide": [
+    {
+      "width": 844,
+      "guideFromManual": true,
+      "teacherSetupAndRecoveryReachable": true,
+      "guideHorizontalOverflow": 0
+    },
+    {
+      "width": 1024,
+      "guideFromManual": true,
+      "teacherSetupAndRecoveryReachable": true,
+      "guideHorizontalOverflow": 0
+    },
+    {
+      "width": 1366,
+      "guideFromManual": true,
+      "teacherSetupAndRecoveryReachable": true,
+      "guideHorizontalOverflow": 0
+    }
+  ]
+}

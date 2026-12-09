@@ -1,4 +1,4 @@
-import { ensembleWork } from '../../dist/ensemble-content.js';
+import { hasClassroomDialogue, ensembleWork } from '../../dist/ensemble-content.js';
 import { dialogueLine, dialogueScene } from '../../dist/ensemble-content-v13.js';
 import { sceneLine } from '../../dist/prince-scene-lines.js';
 import type { Current, StoryEvent } from '../contracts/ensemble.ts';
@@ -6,7 +6,7 @@ import type { Current, StoryEvent } from '../contracts/ensemble.ts';
 type Exchange = { choice: StoryEvent; response: StoryEvent };
 
 export function sharedPairFork(view: Current) {
-  if (view.edition !== 'ensemble-v15' || view.comparisons?.length !== 2) return null;
+  if (!hasClassroomDialogue(view.edition) || view.comparisons?.length !== 2) return null;
   const own = view.comparisons.find(pair => pair.pair === view.world);
   const peer = view.comparisons.find(pair => pair.pair !== view.world);
   if (!own || !peer) return null;

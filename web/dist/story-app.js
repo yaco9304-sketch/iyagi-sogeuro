@@ -269,8 +269,9 @@ function renderLegacyScene(owner) {
 function startBook(work, role, mode) {
   selectedEpisodeId = work; chosenRole = role; episode = getEpisode(work);
   const seat = ensembleWorks[work]?.roles.indexOf(roleById(role).name) ?? -1;
-  if (mode === 'story' && !pendingParent && seat >= 0) {
-    location.assign(`ensemble.html?solo=${encodeURIComponent(work)}&seat=${seat}`); return;
+  if ((mode === 'story' || mode === 'play') && !pendingParent && seat >= 0) {
+    const target = `ensemble.html?solo=${encodeURIComponent(work)}&seat=${seat}`;
+    location.assign(mode === 'play' ? target + '&opening=play' : target); return;
   }
   if (work === defaultEpisode.id && role === 'rabbit' && !pendingParent) {
     tokkiExperience.reset(); tokkiExperience.page = 'opening'; go('#tokki-experience');

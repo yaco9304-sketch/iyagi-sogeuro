@@ -1,6 +1,12 @@
 export async function openDecision(page) {
   await page.locator('#act, [data-turn-phase=reading]').first().waitFor();
   if (await page.locator('#act').count()) return;
+  const act = page.locator('[data-act-now]');
+  if (await act.isVisible()) {
+    await act.click();
+    await page.locator('#act').waitFor();
+    return;
+  }
   const nav = page.getByRole('navigation', { name: '장면의 쪽 넘기기' });
   const next = nav.getByRole('button', { name: '다음 쪽', exact: true });
   while (await next.count()) await next.click();

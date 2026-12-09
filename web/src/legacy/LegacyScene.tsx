@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { ReadingCycle, ReadingDialogs } from './ReadingCycle.js';
 import type { ReadingDialogShells } from './ReadingCycle.js';
 import { EntryReading } from '../reading/EntryReading.js';
+import { SceneListening } from './SceneListening.js';
 import type { LegacySceneState, LegacySceneStore } from '../services/legacy-scene-store.js';
 import type { Frame } from '../contracts/legacy.js';
 import { sourceRelationLabels } from '../../dist/gildong-reading.js';
@@ -61,6 +62,7 @@ export function SceneBody({state,store,onPerspective}:{state:LegacySceneState;st
   const page = scene.kind === 'conversation' ? scene.page : scene.kind === 'reflection' ? 'finish' : scene.kind;
   const frame = scene.kind === 'conversation' ? scene.frames[state.index] : undefined, choosing = scene.kind === 'conversation' && state.index >= scene.frames.length - 1;
   const mine = scene.kind === 'conversation' && scene.mine && (state.index === 0 || frame?.kind === 'speech');
+  const canExplore = scene.kind === 'conversation' && !scene.opening && !scene.enter && !scene.ending && !scene.editing;
   return <article className={`palace-sheet${state.rabbit ? '' : ' character-work'}`} data-react-legacy-scene data-character-work={state.rabbit ? undefined : state.work} data-character-version={state.rabbit ? undefined : state.version} data-character-page={state.rabbit ? undefined : page} data-palace-page={state.rabbit ? page : undefined} data-conversation-mounted="true" data-conversation-editing={scene.kind === 'conversation' && scene.editing} data-character-revision={!state.rabbit && scene.kind === 'conversation' ? scene.revision : undefined} data-palace-revision={state.rabbit && scene.kind === 'conversation' ? scene.revision : undefined}>
     {state.warning ? <div className="experience-save-status" data-experience-save="warning"><p role="status">{state.warning}</p>{!state.saved ? <button type="button" className="story-button" data-record-action="download-text" onClick={store.download}>글 내려받기</button> : null}</div> : null}
     {scene.kind !== 'conversation' && scene.kind !== 'first-reading' ? <ReadingCycle state={state} store={store} onPerspective={onPerspective} /> : scene.kind === 'first-reading' ? <EntryReading config={scene.config} reading={scene.reading} briefing={scene.briefing} legacyReading={false} onNote={store.firstNote} onBegin={store.firstBegin} /> : <div className="paper-book paper-book--scene">
@@ -69,6 +71,7 @@ export function SceneBody({state,store,onPerspective}:{state:LegacySceneState;st
         <div className="conversation-art paper-leaf paper-illustration">
           <p className="paper-work-title">{scene.workTitle}</p>
           <Illustration value={frame?.kind === 'speech' && scene.previousArt ? scene.previousArt : scene.art} />
+          {canExplore && <SceneListening frames={scene.frames} index={state.index} move={store.frame} />}
         </div>
         <div className="paper-leaf paper-copy" role="region" aria-label="장면 본문" tabIndex={0}>
           <header className="conversation-heading">
@@ -99,6 +102,7 @@ export function SceneBody({state,store,onPerspective}:{state:LegacySceneState;st
             {choosing && !scene.editing ? <Actions state={state} store={store} /> : null}
             {!choosing ? <nav className="conversation-navigation" aria-label="대화 읽기">
               <button type="button" className="story-button" data-conversation="next" onClick={() => store.frame(1)}>계속 읽기 →</button>
+              {canExplore && scene.choices.length > 0 && <button type="button" className="story-button" data-conversation="act-now" onClick={() => store.frame(scene.frames.length - 1 - state.index)}>지금 행동 고르기</button>}
             </nav> : null}
           </div>
         </div>

@@ -39,14 +39,21 @@ for (const [edition, catalogue] of Object.entries(ensembleEditions)) {
       const world = pending.pop();
       const choices = ensembleChoices(world).map(choice => choice.id);
       const state = {node: world.node, facts: world.facts, choices, partnerChoice: ensemblePartnerChoice(world)};
-      histories.push(world.events.map(({node, actor, action}) => ({node, actor, action})));
+      histories.push(world.events.map(({node, actor, action, speech}) => ({node, actor, action, speech})));
       expected.push(state);
       if (histories.length === 256) compareBatch();
 
       const key = JSON.stringify([world.node, state.partnerChoice, ...Array.from(branchKeys, key => world.facts[key])]);
       if (visited.has(key)) continue;
       visited.add(key);
-      for (const choice of choices) pending.push(ensembleStep(world, ensembleNode(world).actor, choice));
+      const turn = ensembleNode(world);
+      if (!turn) continue;
+      for (const actor of turn.paired ? [0, 1] : [turn.actor]) {
+        for (const choice of ensembleChoices(world, actor)) {
+          pending.push(ensembleStep(world, actor, choice.id));
+          if (choice.spokenSet) pending.push(ensembleStep(world, actor, choice.id, '아이와 직접 나눈 말'));
+        }
+      }
     }
     if (histories.length) compareBatch();
     works++;

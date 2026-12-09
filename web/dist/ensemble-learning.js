@@ -1,4 +1,4 @@
-import { hasSpringEdition } from './ensemble-content.js';
+import { hasClassroomDialogue, hasSpringEdition } from './ensemble-content.js';
 import { ensembleWork, supportsEnsembleEvidence, hasPartnerResponses, asksLensAtEnding, hasDeepEnsemble } from './ensemble-content.js';
 import { ensembleReadings } from './ensemble-readings.js';
 import { ensembleLiteraryLinksFor } from './ensemble-literary-data.js';
@@ -75,7 +75,7 @@ const quotedBlocksOnMixedPages = {
 };
 export function ensembleSourceExcerpt(episode, edition, scene, mark) {
  const passage = ensembleEvidence(episode, edition, scene, mark);
- if (!passage || edition !== 'ensemble-v15' || passage.text.startsWith('중간 생략 ·')) return null;
+ if (!passage || !hasClassroomDialogue(edition) || passage.text.startsWith('중간 생략 ·')) return null;
  if (!passage.label.includes('요약')) return passage;
  if (!quotedBlocksOnMixedPages[episode]?.[mark.page]?.includes(mark.block)) return null;
  const headingEnd = passage.text.indexOf('\n');

@@ -1,5 +1,5 @@
 import { books } from '../contracts/books.js';
-import type { Book, BookActions, BookConfig, Role } from '../contracts/books.js';
+import type { Book, BookActions, BookStartMode, BookConfig, Role } from '../contracts/books.js';
 import { isShelfReady, subscribeShelfReady } from '../../dist/book-selection.js';
 import { playEffect } from '../../dist/sound-effects.js';
 type Phase = { kind: 'pick' } | { kind: 'opening'; lift: number } | { kind: 'details'; entry: 'recap' | 'roles' | 'scene-briefing' };
@@ -47,7 +47,7 @@ export function createBookStore({ config, actions }: { config: BookConfig; actio
       playEffect('confirm'); update({ role }); actions.select(state.work.id, role.id);
       const announcement = document.querySelector('#role-announcement'); if (announcement) announcement.textContent = `${role.name} 선택`;
     },
-    start(mode: 'story' | 'scene') {
+    start(mode: BookStartMode) {
       if (state.phase.kind !== 'details' || state.phase.entry !== 'roles' && state.phase.entry !== 'scene-briefing' || state.started) return;
       update({ started: true });
       try { actions.start(state.work.id, state.role.id, mode); }

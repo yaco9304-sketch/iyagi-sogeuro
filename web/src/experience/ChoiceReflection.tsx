@@ -115,11 +115,12 @@ export function ChoiceReflection({ screen, state, store, choices, onBack }: Prop
           {choices.map((c, i) => <option key={c.id} value={c.id}>{i + 1}. {c.role} · {c.speech || c.label}</option>)}
         </select>
         {choice && <><p className="small">{work.scenes[choice.scene]?.title}</p><RememberedExchange view={view} choice={choice} /></>}
+        {solo && choice?.actor === view.seat && <button type="button" className="text-button" data-replay-choice={choice.id} onClick={() => store.replayChoice(choice.id)}>이 선택부터 다시 해 보기</button>}
         <button type="button" className="text-button memory-back" onClick={onBack}>결말로 돌아가기</button>
       </section>
-      {choice && !readOnly ? <section className="paper-leaf paper-copy choice-reflection"><form id="reflection" aria-labelledby="memory-question" onSubmit={event => {
+      {choice && !readOnly ? <form className="paper-leaf choice-reflection" id="reflection" aria-labelledby="memory-question" onSubmit={event => {
         event.preventDefault(); void store.reflectOnChoice();
-      }}>
+      }}><div className="paper-copy reflection-fields">
         {solo && <p className="small">읽기 도움</p>}
         <h2 id="memory-question">{solo ? readingQuestions[view.episode] : choice.actor === view.seat ? '그때 무슨 생각이 들었나요?' : '이 장면이 왜 기억에 남나요?'}</h2>
         <fieldset className="reflection-reasons"><legend>마음에 가까운 문장 고르기</legend>
@@ -132,8 +133,7 @@ export function ChoiceReflection({ screen, state, store, choices, onBack }: Prop
         <label htmlFor="reflection-text">내 말로 써도 좋아요</label>
         <textarea id="reflection-text" name="reflection" required={!note?.quote} maxLength={2000} rows={2} value={note?.text ?? ''} onChange={e => store.setChoiceNote(choice.id, e.currentTarget.value, 'written')} />
         <p className="small">{solo ? '이 기기에 보관해요.' : '제출하면 선생님에게만 보여요.'}</p>
-        <div className="footer-actions"><button type="submit" className="primary" disabled={state.blocked}>{solo ? '내 생각 보관하기' : '선생님에게 제출하기'}</button>{solo && <a href="index.html#solo">이대로 마치기</a>}</div>
-      </form></section> : art ? <div className="paper-leaf paper-illustration ending-art"><SceneImage art={art} scopeKey={screen.scene.readingKey} store={store} /></div> : <div className="paper-leaf" aria-hidden="true" />}
+      </div><footer className="footer-actions reflection-save"><button type="submit" className="primary" disabled={state.blocked}>{solo ? '내 생각 보관하기' : '선생님에게 제출하기'}</button>{solo && <a href="index.html#solo">이대로 마치기</a>}</footer></form> : art ? <div className="paper-leaf paper-illustration ending-art"><SceneImage art={art} scopeKey={screen.scene.readingKey} store={store} /></div> : <div className="paper-leaf" aria-hidden="true" />}
     </div>
   </div>;
 }

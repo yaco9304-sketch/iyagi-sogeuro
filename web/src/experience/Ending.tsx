@@ -1,7 +1,7 @@
 import { InformationDialog } from '../components/InformationDialog.js';
 import { StudentFeedback } from '../components/FeedbackNote.js';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { canReflectIndividually, hasSpringEdition, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { hasClassroomDialogue, canReflectIndividually, hasSpringEdition, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
 import { Button, Heading, SceneImage, SourceBlocks } from './Elements.js';
@@ -55,6 +55,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const [writingFromPlay, setWritingFromPlay] = useState<'write' | 'review' | null>(null);
   const choices: StoryEvent[] = evidenceForm ? reflectionChoices(view.episode, view.edition, view.events, view.seat) : [];
   const savedChoice: StoryEvent | null = reflection?.kind === 'choice' ? reflectionChoice(view.episode, view.edition, view.events, view.seat, reflection.choiceEvent) : null;
+  const [showStudyRecord, setShowStudyRecord] = useState(false);
   const [changingMark, setChangingMark] = useState(false);
   const sourcePicker = useRef<HTMLSelectElement>(null);
   const lastReflectionFocus = useRef(0);
@@ -79,22 +80,24 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     }
   }, [state.focus, state.dialog]);
   const submission = reflection ? <><h2 id="submitted-thought" tabIndex={-1}>{solo ? '내가 남긴 생각' : '선생님께 제출한 생각'}</h2>
-    {savedChoice && <RememberedExchange view={view} choice={savedChoice} />}
+
     {reflection.kind !== 'choice' && evidence ? <><p className="small">{reflection.meaning ? '내가 짚은 말' : '함께 짚은 말'} (〈{evidence.title}〉)</p><blockquote>{evidence.text}</blockquote></> : null}
     {reflection.meaning ? <><p className="small">이 말에서 알 수 있는 것</p><blockquote className="student-text">{reflection.meaning}</blockquote><p className="small">이 인물에 대한 내 생각</p></> : null}
     {reflection.quote && <blockquote>체험에서 짚은 구절 · {reflection.quote}</blockquote>}
     {savedChoice && <p className="small">{reflection.reasonMode === 'quoted' ? '체험에서 내가 짚은 구절' : '선택을 돌아보며 남긴 생각'}</p>}
     <blockquote className="student-text">{reflection.text}</blockquote>
+    <p className="small">{solo ? '이 기기에 보관했어요.' : '선생님에게 제출했어요. 상대에게는 보이지 않아요.'}</p>
+    {savedChoice && <details><summary>이 생각을 남긴 선택</summary><RememberedExchange view={view} choice={savedChoice} /></details>}
     {reflection.addition && evidence && <section className="source-selection" aria-label="덧붙인 원작 대목"><p className="small">나중에 짚은 말 · {evidence.title}</p>
       <blockquote>{evidence.text}</blockquote>{reflection.addition.text && <><p className="small">다시 읽고 든 생각</p><p className="student-text">{reflection.addition.text}</p></>}</section>}
     {!closed && canAddChoiceSource(view) && <button type="button" id="append-reading" onClick={() => store.open('reading', undefined, 'append-reading')}>원작 한 줄 덧붙이기</button>}
     {reflection.extra ? <><p className="small">{extraTitles[reflection.extra.kind]}</p><blockquote className="student-text">{reflection.extra.text}</blockquote></> : null}
-    <p className="small">{solo ? '이 기기에 보관했어요.' : '선생님에게 제출했어요. 상대에게는 보이지 않아요.'}</p></> : null;
+    </> : null;
   const sceneSelect = <><label htmlFor="source-scene">{connected ? '함께 읽을 장면' : '근거로 삼을 대목'}</label><select ref={sourcePicker} id="source-scene" name="sourceScene" value={sourceScene} onChange={event => store.sourceScene(Number(event.currentTarget.value))}>{work.scenes.map((scene, index) => <option key={index} value={index}>{scene.title}</option>)}</select></>;
   const submit = <button type="submit" className="primary" disabled={blocked}>{solo ? '내 생각 보관하기' : '선생님에게 제출하기'}</button>;
   const onSubmit = (event: { preventDefault(): void }) => { event.preventDefault(); void store.reflect(); };
   const lensAction = view.events.find(event => event.id === lensEvent);
-  const lens = lensEvent !== null && !reflection ? <div className="ending-lens" role="group" aria-labelledby="ending-lens-question"><p id="ending-lens-question" tabIndex={-1}>{view.edition === 'ensemble-v15' ? '이 행동을 고른 까닭은? (선택)' : '이 행동을 고른 까닭은?'}</p>{princeEnding && lensAction ? <p className="small">{lensAction.label}</p> : null}<div className="ending-lens__options">{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} aria-pressed={draft.lens === id} disabled={blocked} onClick={() => store.setLens(id)}>{label}</button>)}</div></div> : null;
+  const lens = lensEvent !== null && !reflection ? <div className="ending-lens" role="group" aria-labelledby="ending-lens-question"><p id="ending-lens-question" tabIndex={-1}>{hasClassroomDialogue(view.edition) ? '이 행동을 고른 까닭은? (선택)' : '이 행동을 고른 까닭은?'}</p>{princeEnding && lensAction ? <p className="small">{lensAction.label}</p> : null}<div className="ending-lens__options">{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} aria-pressed={draft.lens === id} disabled={blocked} onClick={() => store.setLens(id)}>{label}</button>)}</div></div> : null;
   const secondPromptLabel = deep && evidence && sceneMeaningTitles.has(evidence.title)
     ? '이 표현을 근거로 인물이나 장면의 뜻에 대한 내 생각 쓰기 (필수)'
     : princeEnding ? '이 표현을 근거로 인물에 대한 내 생각 쓰기 (필수)' : '이 말을 읽고 인물을 어떻게 보게 됐나요? (필수)';
@@ -111,7 +114,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
           <blockquote id="reflection-evidence">{evidence.text}</blockquote>
         </div> : null}
         <p id="reflection-question">{question}</p>
-        <label htmlFor="reflection-meaning">{view.edition === 'ensemble-v15' ? '이 대목에서 누가 무엇을 말하거나 했나요?' : '이 말에서 무엇을 알 수 있나요?'} (필수)</label>
+        <label htmlFor="reflection-meaning">{hasClassroomDialogue(view.edition) ? '이 대목에서 누가 무엇을 말하거나 했나요?' : '이 말에서 무엇을 알 수 있나요?'} (필수)</label>
         {princeEnding ? <p id="reflection-meaning-hint" className="small">한 문장으로 가볍게 써 보세요.</p> : null}
         <textarea id="reflection-meaning" name="meaning" className={princeEnding ? 'reflection-meaning--brief' : undefined} maxLength={500} rows={princeEnding ? 2 : 3} required aria-describedby={princeEnding ? 'reflection-evidence-title reflection-evidence reflection-question reflection-meaning-hint' : 'reflection-evidence-title reflection-evidence reflection-question'} value={draft.meaning} onChange={event => store.setMeaning(event.currentTarget.value)} />
         <label htmlFor="reflection-text">{secondPromptLabel}</label>
@@ -167,6 +170,18 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     setStudy(true);
     store.open('reading');
   }} />;
+  if (currentEnding && reflection?.kind === 'choice' && !showStudyRecord) return <div className="paper-book paper-book--scene">
+    <PaperEdges /><div className="paper-spread paper-ending ending-overview">
+      {endingIllustration}
+      <section className="paper-leaf paper-copy saved-thought" aria-labelledby="submitted-thought">
+        {submission}{teacherReply}
+        <div className="footer-actions">
+          <button type="button" onClick={() => { setShowStudyRecord(true); requestAnimationFrame(() => document.getElementById('stage-title')?.focus()); }}>결말과 체험 기록 열기</button>
+          {solo && <a href="index.html#solo">책장으로</a>}
+        </div>
+      </section>
+    </div>
+  </div>;
   return <>
     <div className={`paper-book paper-book--scene${!art ? ' paper-book--text' : ''}`}>
       <PaperEdges />
@@ -206,7 +221,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
       <blockquote>{commonPassage.blocks.map(block => <p key={block}>{block}</p>)}</blockquote>
       <p>{commonPassage.question}</p>
     </details> : null}
-    {view.read && !view.comparisons ? <p className="waiting">{princeEnding ? view.edition === 'ensemble-v15' ? '친구들도 원작 대목을 읽거나 감상을 제출하면 모둠 질문이 열려요.' : '모두 원작을 읽으면 모둠에서 이야기할 질문이 열려요.' : '다른 쌍도 원작을 읽으면 결과를 함께 비교해요.'}</p> : null}
+    {view.read && !view.comparisons ? <p className="waiting">{princeEnding ? hasClassroomDialogue(view.edition) ? '친구들도 원작 대목을 읽거나 감상을 제출하면 모둠 질문이 열려요.' : '모두 원작을 읽으면 모둠에서 이야기할 질문이 열려요.' : '다른 쌍도 원작을 읽으면 결과를 함께 비교해요.'}</p> : null}
     {view.comparisons ? (
       connected ? <>
         {princeEnding && !solo ? <section aria-labelledby="pair-discussion-title">

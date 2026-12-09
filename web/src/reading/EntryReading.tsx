@@ -64,11 +64,12 @@ export function EntryReading({ config, reading, briefing, legacyReading, compact
           {frame ? <div className="first-reading-role-boundary first-reading-situation">
             <h2 className="first-reading-situation-title">인물이 놓인 처지</h2>
             <dl className="role-briefing-facts" data-role-briefing>
-              <div><dt>내가 아는 일</dt><dd>{frame.known}</dd></div>
+              {!simplified && <div><dt>내가 아는 일</dt><dd>{frame.known}</dd></div>}
               <div><dt>해 보고 싶은 일</dt><dd>{frame.purpose}</dd></div>
-              <div><dt>걸리는 것</dt><dd>{frame.constraint}</dd></div>
+              {!simplified && <div><dt>걸리는 것</dt><dd>{frame.constraint}</dd></div>}
               <div><dt>아직 모르는 일</dt><dd data-role-unknown>{frame.unknown}</dd></div>
             </dl>
+            {simplified && <details className="first-reading-more"><summary>앞에서 본 인물의 처지</summary><dl className="role-briefing-facts"><div><dt>내가 아는 일</dt><dd>{frame.known}</dd></div><div><dt>걸리는 것</dt><dd>{frame.constraint}</dd></div></dl></details>}
             {!simplified && briefing.lines.length ? <details className="first-reading-more first-reading-situation-lines">
               <summary>장면 상황 더 읽기</summary>
               {briefing.lines.map((line, i) => <p key={i} className="small-note">{line}</p>)}

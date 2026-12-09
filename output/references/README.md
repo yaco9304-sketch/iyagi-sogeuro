@@ -6,6 +6,8 @@
 
 ## 조사·적용 이력
 
+2026-12-09 Agy Hydrogen이 Storyteller, Elsinore, Tick Tock의 공개 소개와 개발자 글을 다시 확인했다. 그림 속 물건을 건드리고, 들은 말을 옮기고, 토끼와 자라가 서로의 자리를 확인하는 놀이를 다섯 작품의 시안으로 연결했다. [작품별 장면과 열람 범위](../../docs/planning/문학체험-게임요소-설계안.md#10-그림을-건드리면-누가-무엇을-보고-들을까).
+
 2026-12-01 [Agy Hydrogen 엔딩 조작 조사](../development/ending-crossmedia-references-2026-12-01/hydrogen-interaction-report.md) 5건을 추가했다. 게임은 공개 플레이 영상, 웹 작품은 조사자가 직접 조작한 범위다. [홍길동전 적용 판단](../development/ending-interaction-references-2026-12-01/report.md#hydrogen-후속-조사).
 
 2026-12-01 [마지막 장면과 선택의 흔적을 보여 주는 레퍼런스](../development/ending-interaction-references-2026-12-01/report.md)에 게임 두 편과 웹 서사 두 편의 확인 화면, 조작과 엔딩의 연결, 홍길동전 적용 후보를 기록했다.

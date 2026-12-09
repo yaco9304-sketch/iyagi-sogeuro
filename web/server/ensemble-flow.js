@@ -3,8 +3,8 @@ import { dialogueLine } from '../dist/ensemble-content-v13.js';
 import { ensembleReadings } from '../dist/ensemble-readings.js';
 import { ensembleEvidence, ensembleSourceExcerpt, ensembleSourcePages } from '../dist/ensemble-learning.js';
 import { createHash } from 'node:crypto';
-import { ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, canReflectIndividually, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, hasReadEndingExcerpt, validEnsembleWorld, validReflectionParts, validEndingLens, isRecalledQuote, ownDecisions, reflectionChoices, reflectionChoice, validSourceAddition } from '../dist/ensemble-engine.js';
+import { hasClassroomDialogue, ensembleVersion, ensembleWork, isEnsemble, asksLensAtEnding, canReflectIndividually, ensembleReflectionForm as reflectionForm } from '../dist/ensemble-content.js';
+import { createEnsembleWorld, acceptsEnsembleRevision, ensembleStep, ensembleWorldView, ensembleNode, ensembleSceneTitle, ensembleSceneMap, ensembleObservedEvent, ensembleBoard, ensembleEnding, hasReadEndingExcerpt, validEnsembleWorld, validReflectionParts, validEndingLens, isRecalledQuote, ownDecisions, reflectionChoices, reflectionChoice, validSourceAddition } from '../dist/ensemble-engine.js';
 import { RoomError } from './room-store.js';
 import { choiceLenses } from '../dist/reading-support.js';
 const need=(ok,text='상황이 바뀌었어요. 다시 확인해 주세요.',status=409)=>{if(!ok)throw new RoomError(status,text);};
@@ -16,7 +16,7 @@ export const ensembleDigest=(episode, edition=ensembleVersion)=>{
   const work = ensembleWork(episode, edition);
   if (!work) return null;
   const manuscript = {version:edition, work, readings:ensembleReadings(episode,edition)};
-  if (edition === 'ensemble-v15') manuscript.evidence = work.scenes.map((_, scene) => ensembleSourcePages(episode, edition, scene));
+  if (hasClassroomDialogue(edition)) manuscript.evidence = work.scenes.map((_, scene) => ensembleSourcePages(episode, edition, scene));
   digests.set(key, createHash('sha256').update(JSON.stringify(manuscript)).digest('hex'));
  }
  return digests.get(key);
@@ -49,7 +49,7 @@ export function ensembleCommand(room,player,input){
  need(room.phase==='playing'&&!room.paused,room.paused?'선생님이 잠시 멈췄어요.':'활동을 시작한 뒤 해 주세요.');
  const index=room.worlds.findIndex(w=>w.members.includes(player.id));need(index>=0,'이 모둠의 인물이 아니에요.',403);
  const world=room.worlds[index];
- need(input.ensembleRevision===world.revision,'상대의 응답이 도착했어요. 현재 상황을 확인해 주세요.');
+ need(acceptsEnsembleRevision(world,world.members.indexOf(player.id),input.action,input.ensembleRevision),'상대의 응답이 도착했어요. 현재 상황을 확인해 주세요.');
  if (input.action !== 'reflect-choice') need(input.choiceEvent === undefined && input.reasonMode === undefined && input.quote === undefined, '요청 형식을 확인해 주세요.', 400);
  if(input.action==='read-original'){
   need(input.speech===undefined&&input.sourceScene===undefined&&input.sourceMark===undefined&&input.meaning===undefined&&input.extra===undefined&&input.lens===undefined&&input.lensEvent===undefined,'요청 형식을 확인해 주세요.',400);
@@ -116,7 +116,8 @@ export function ensembleTeacherProgress(room){
    number: index + 1,
    title: ensembleSceneTitle(work, world),
    ended,
-   waitingFor: node ? world.members[node.actor] : null,
+   waitingFor: node && !node.paired ? world.members[node.actor] : null,
+   ...(node?.paired ? {simultaneous:true} : {}),
    ...(ended ? { members: world.members.map(id => {
     const reflection = world.reflections[id];
     const basis = reflection?.kind === 'choice' && !reflection.addition ? 'choice'
@@ -150,7 +151,7 @@ function exchangesForReflection(room, world, id, seat) {
  if (!first) return [];
  const work = ensembleWork(room.episode, room.activityVersion);
  const seen = ensembleWorldView(world, id).events;
- const choices = room.activityVersion === 'ensemble-v15' ? reflectionChoices(room.episode, room.activityVersion, seen, seat) : ownDecisions(room.episode, room.activityVersion, seen, seat);
+ const choices = hasClassroomDialogue(room.activityVersion) ? reflectionChoices(room.episode, room.activityVersion, seen, seat) : ownDecisions(room.episode, room.activityVersion, seen, seat);
  const selected = first.kind === 'choice' ? reflectionChoice(room.episode, room.activityVersion, seen, seat, first.choiceEvent) : null;
  const ordered = selected ? [selected, ...choices.filter(e => e.id !== selected.id)] : choices;
  const exchanges = ordered.map(choice => choiceExchange(room.episode, room.activityVersion, seen, choice, work.scenes[choice.scene].title));

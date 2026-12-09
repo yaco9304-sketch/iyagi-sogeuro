@@ -48,9 +48,13 @@ function RoleSheet({ state, store, onSynopsis, onPerspective }: { state: BookSta
   const others = !parent && work.roles.some(item => item.reading) ? <nav className="role-briefing-others" aria-label="다른 인물 원작 읽기"><span>다른 인물은 원작에서 읽기</span>{work.roles.filter(item => item.reading).map(item => <button type="button" key={item.id} className="story-button quiet" data-action="perspective-reading" data-role={item.id} data-episode={work.id} aria-haspopup="dialog" onClick={() => onPerspective(item)}>{item.name} 읽기 →</button>)}</nav> : null;
   const heading = isScene ? `지금, 나 · ${role.name}` : parent ? `지난번에는 ${parent.name}${particle(parent.name) === '이' ? '이었어요' : '였어요'}` : '누가 되어 볼까요?';
   const nav = <ChapterNav to="shelf" onBack={store.pick} backAttributes={{ 'data-action': 'pick-book' }} label="인물 고르기 이동" titleClassName="chapter-eyebrow" title={`${work.title}${isScene ? ' · 한 장면' : ''}`} />;
-  const startLabel = preview ? '저장한 이야기 열기' : isScene ? '이 장면에서 시작' : `${role.name}${particle(role.name)} 되어 시작`;
+  const playFromHere = !preview && !parent && !isScene && role.connected;
+  const startLabel = preview ? '저장한 이야기 열기' : isScene ? '이 장면에서 시작' : playFromHere ? '원작 대목 먼저 읽기' : `${role.name}${particle(role.name)} 되어 시작`;
   const frame = (role.connectedBriefing ?? role.briefing)?.frame;
-  const start = <StoryButton action={isScene ? 'start-scene' : 'start-solo'} onClick={() => { dialog.current?.close(); store.start(isScene ? 'scene' : 'story'); }} quiet={false} disabled={state.started}>{startLabel}</StoryButton>;
+  const start = <>
+    <StoryButton action={isScene ? 'start-scene' : 'start-solo'} onClick={() => { dialog.current?.close(); store.start(isScene ? 'scene' : 'story'); }} variant={playFromHere ? 'quiet' : 'primary'} disabled={state.started}>{startLabel}</StoryButton>
+    {playFromHere && <StoryButton action="play-now" variant="primary" disabled={state.started} onClick={() => { dialog.current?.close(); store.start('play'); }}>{role.name}{particle(role.name)} 되어 시작</StoryButton>}
+  </>;
   if (isScene) return <>{nav}<header className="chapter-header preparation-heading" data-ui-layer="heading"><h1 id="chapter-title" tabIndex={-1}>{heading}</h1></header>
     <div className="role-briefing-portrait" aria-hidden="true"><span className="portrait-stamp" data-portrait={role.id}>{role.name[0]}</span><span>{role.name}</span></div><div className="role-briefing-layout"><section className="role-detail" aria-label="인물의 처지"><Facts facts={briefing?.frame} role={role} preview={null} lines={briefing?.lines ?? []} />{others}</section></div>
     <nav className="role-briefing-reading" aria-label="작품 다시 보기">{readingLinks}</nav><div className="chapter-actions" data-ui-layer="start"><StoryButton action="choose-role" variant="secondary" onClick={() => store.entry('roles')}>← 인물 다시 고르기</StoryButton>{start}</div><p role="status">{state.error}</p></>;

@@ -1,4 +1,5 @@
-import { ensembleWork, ensembleVersion, isEnsemble, supportsEnsembleEvidence, hasPartnerResponses, asksLensAtEnding } from './ensemble-content.js';
+import { heardFather, pictureView } from './ensemble-picture-scenes.js';
+import { hasClassroomDialogue, ensembleWork, ensembleVersion, isEnsemble, supportsEnsembleEvidence, hasPartnerResponses, asksLensAtEnding } from './ensemble-content.js';
 import { choiceExchange, containsQuote } from './feedback-exchange.js';
 import { rememberedDialogueReply } from './ensemble-content-v13.js';
 import { ensembleEvidence, ensembleSourceExcerpt } from './ensemble-learning.js';
@@ -31,7 +32,18 @@ export const ensembleSceneTitle=(work, world)=>{
  const node=work.nodes[world.node] ?? work.nodes[world.events.at(-1)?.node], scene=work.scenes[node?.scene ?? world.events.at(-1)?.scene ?? 0];
  return node?.title ?? scene.title;
 };
-export const ensembleChoices=world=>(ensembleNode(world)?.choices || []).filter(c=>matches(world.facts,c.when));
+export function ensembleChoices(world, actor = ensembleNode(world)?.actor) {
+ const node = ensembleNode(world);
+ return (node?.choices || []).filter(choice => (!node.paired || choice.actor === actor) && matches(world.facts, choice.when));
+}
+// Two simultaneous placements may arrive from the same revision, in either order.
+// Only the remaining seat and its matching placement can finish that exact pair.
+export function acceptsEnsembleRevision(world, actor, action, revision) {
+ if (revision === world.revision) return true;
+ const node = ensembleNode(world), last = world.events.at(-1);
+ return revision === world.revision - 1 && Boolean(node?.finishesPair && last?.node === node.finishesPair
+  && last.actor !== actor && node.actor === actor && ensembleChoices(world, actor).some(c => c.id === action));
+}
 export function ensemblePartnerChoice(world) {
  const choices=ensembleChoices(world);
  if(!choices.length)return null;
@@ -48,19 +60,24 @@ export function ensemblePartnerChoice(world) {
  if(choices.some(choice=>choice.id===fallback))return fallback;
  throw Error('상대 인물의 행동을 찾을 수 없어요.');
 }
+// Both readers draw the same state board. Remember its preceding facts on the
+// new world so painting either page does not replay the entire story.
+const precedingFacts = new WeakMap();
 export function ensembleStep(world, actor, action, speech, revision=world.revision, requestId=null, lens) {
- const work=ensembleWork(world.episode, world.edition), n=ensembleNode(world), c=ensembleChoices(world).find(c=>c.id===action);
- if(!isEnsemble({activityVersion:world.edition}) || !work || !n || n.actor!==actor || !matches(world.facts,n.requires) || revision!==world.revision || !c) throw Error('상황이 바뀌었어요. 내 차례와 행동을 다시 확인해 주세요.');
+ const work=ensembleWork(world.episode, world.edition), n=ensembleNode(world), c=ensembleChoices(world,actor).find(c=>c.id===action);
+ if(!isEnsemble({activityVersion:world.edition}) || !work || !n || (actor!==0 && actor!==1) || (!n.paired && n.actor!==actor) || !matches(world.facts,n.requires) || !acceptsEnsembleRevision(world,actor,action,revision) || !c) throw Error('상황이 바뀌었어요. 내 차례와 행동을 다시 확인해 주세요.');
  if(lens!==undefined && (!Object.hasOwn(choiceLenses,lens) || !supportsEnsembleEvidence(world.edition) || asksLensAtEnding(world.edition) || !lensScene(world.episode,n.scene))) throw Error('행동을 고른 까닭을 다시 골라 주세요.');
  if(speech!==undefined && (typeof speech!=='string' || [...speech].length>500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(speech))) throw Error('전할 말은 500자 안으로 적어 주세요.');
  const next=structuredClone(world);
  next.events.push({id:world.revision+1,node:world.node,scene:n.scene,actor,action,role:work.scenes[n.scene].roles[actor],label:c.eventLabel ?? c.label,...(speech?.trim()?{speech:speech.trim()}:{}),private:Boolean(n.private && !c.public),requestId,...(lens===undefined?{}:{lens})});
  applySet(next.facts,c.set,work.meters);
+ if(speech?.trim() && c.spokenSet) applySet(next.facts,c.spokenSet,work.meters);
  next.node=c.next; next.revision++;
  if(next.node!=='end') {
   const destination=work.nodes[next.node];
   if(!destination || !matches(next.facts,destination.requires)) throw Error('다음 사건에 필요한 조건을 확인할 수 없어요.');
  }
+ precedingFacts.set(next, {...world.facts});
  return next;
 }
 export function ensembleObservedEvent(work, event) {
@@ -77,9 +94,12 @@ export function ensembleWorldView(world, participant) {
  const sceneIndex=n?.scene ?? world.events.at(-1)?.scene ?? 0, scene=work.scenes[sceneIndex];
  const text=n?.variants?.find(v=>matches(world.facts,v.when))?.text || n?.text;
  const wording=value=>studentWording(world.edition,world.episode,value);
- return {edition:world.edition,episode:world.episode,node:world.node,revision:world.revision,seat,scene:sceneIndex,title:wording(ensembleSceneTitle(work,world)),role:scene.roles[seat],partnerRole:scene.roles[1-seat],actor:n?.actor??null,
-  myTurn:n?.actor===seat, text:!n?studentSceneText(world,world.facts.outcome)||'체험을 마쳤어요. 원작과 함께 읽어 보세요.':n.actor===seat?studentSceneText(world,text):`${scene.roles[n.actor]}의 답을 기다려요. 방금 오간 말을 확인할 수 있어요.`,
-  choices:n?.actor===seat?ensembleChoices(world).map(c=>({id:c.id,label:wording(c.label),private:Boolean(n.private&&!c.public),...(work.meters?{costs:choiceCosts(work,c,world.facts)}:{})})):[],
+ const actor = n?.paired ? seat : n?.actor ?? null;
+ const father = actor === seat ? heardFather(world) : '';
+ const sceneText = father ? text + '\n\n뜰에서 아버지가 하신 말씀은 이랬다. “' + father + '”' : text;
+ return {edition:world.edition,episode:world.episode,node:world.node,revision:world.revision,seat,scene:sceneIndex,title:wording(ensembleSceneTitle(work,world)),role:scene.roles[seat],partnerRole:scene.roles[1-seat],actor,...pictureView(world, seat),
+  myTurn:actor===seat, text:!n?studentSceneText(world,world.facts.outcome)||'체험을 마쳤어요. 원작과 함께 읽어 보세요.':actor===seat?studentSceneText(world,sceneText):`${scene.roles[n.actor]}의 답을 기다려요. 방금 오간 말을 확인할 수 있어요.`,
+  choices:actor===seat?ensembleChoices(world,seat).map(c=>({id:c.id,label:wording(c.label),private:Boolean(n.private&&!c.public),...(work.meters?{costs:choiceCosts(work,c,world.facts)}:{})})):[],
   events:world.events.filter(e=>!e.private || e.actor===seat).map(e=>{
    const event=structuredClone(e.actor===seat?e:ensembleObservedEvent(work,e));
    return {...event,label:wording(event.label)};
@@ -99,8 +119,10 @@ const choiceCosts=(work,choice,facts)=>work.meters.flatMap(meter=>{
 const factText=(fact,facts)=>fact.cases.find(c=>matches(facts,c.when))?.text ?? fact.otherwise;
 function factsBefore(world) {
  if(!world.events.length)return null;
+ if(precedingFacts.has(world))return precedingFacts.get(world);
  let replay=createEnsembleWorld(world.episode,world.members,world.edition);
- for(const event of world.events.slice(0,-1))replay=ensembleStep(replay,event.actor,event.action,undefined,replay.revision);
+ for(const event of world.events.slice(0,-1))replay=ensembleStep(replay,event.actor,event.action,event.speech,replay.revision);
+ precedingFacts.set(world,replay.facts);
  return replay.facts;
 }
 export function ensembleBoard(world) {
@@ -120,7 +142,7 @@ export function ownDecisions(episode, edition, events, seat) {
  return events.filter(e => e.actor === seat && nodes[e.node]?.kind !== 'bridge' && nodes[e.node]?.choices.length > 1);
 }
 export function reflectionChoices(episode, edition, events, seat) {
- if (edition !== 'ensemble-v15') return [];
+ if (!hasClassroomDialogue(edition)) return [];
  const choices = ownDecisions(episode, edition, events, seat);
  if (choices.length) return choices;
  // Some paths end before this seat has a decision. Only offer an action the student saw.
@@ -136,7 +158,7 @@ export function lastReflectionChoice(episode, edition, events, seat) {
  return reflectionChoice(episode, edition, events, seat, undefined);
 }
 export function validSourceAddition(episode, edition, addition) {
- return edition === 'ensemble-v15' && isObject(addition) && Number.isInteger(addition.scene)
+ return hasClassroomDialogue(edition) && isObject(addition) && Number.isInteger(addition.scene)
   && Object.keys(addition).every(key => ['scene', 'sourceMark', 'text'].includes(key))
   && Boolean(ensembleWork(episode, edition)?.scenes[addition.scene])
   && Boolean(ensembleSourceExcerpt(episode, edition, addition.scene, addition.sourceMark))

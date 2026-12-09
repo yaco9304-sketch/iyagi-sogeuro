@@ -84,6 +84,12 @@ const result = await build({
     },
   ],
 });
+const startup = result.metafile.outputs["dist/react/story-runtime.js"];
+const dependencies = startup.imports
+  .filter(item => item.kind === "import-statement" && !item.external)
+  .map(item => "./react/" + basename(item.path));
+await writeFile(resolve(output, "story-intent.js"), "export const dependencies = " + JSON.stringify(dependencies) + ";\n");
+
 // Keep the existing module URLs usable by older pages and saved browser tabs.
 for (const [name, names] of Object.entries(workspaceExports)) {
   await writeFile(resolve(output, name + ".js"), `export { ${names} } from "./story-workspaces.js";\n`);

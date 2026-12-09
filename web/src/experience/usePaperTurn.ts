@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { RefObject, TouchEvent } from 'react';
-import type { FittedPassage } from './prince-passages.js';
 
 type Direction = -1 | 1;
 type Turn = { layer: HTMLElement; width: number; height: number; direction: Direction; progress: number; frame: number };
@@ -49,8 +48,8 @@ function paint(turn: Turn, progress: number) {
   layer.style.setProperty('--fold-light', String(lift));
 }
 
-export function usePaperTurn(pane: RefObject<HTMLElement | null>, key: string, pages: FittedPassage[], index: number,
-  reading: boolean, turnPage: (index: number) => void, choose: () => void) {
+export function usePaperTurn(pane: RefObject<HTMLElement | null>, key: string, pages: readonly object[], index: number,
+  reading: boolean, turnPage: (index: number) => void, choose?: () => void) {
   const active = useRef<Turn | null>(null);
   const finger = useRef<{ x: number; y: number; time: number } | null>(null);
 
@@ -65,11 +64,11 @@ export function usePaperTurn(pane: RefObject<HTMLElement | null>, key: string, p
     const reset = () => { finger.current = null; clear(); };
     window.addEventListener('resize', reset);
     return () => { window.removeEventListener('resize', reset); reset(); };
-  }, [key, pages, reading]);
+  }, [key, pages.length, reading]);
 
   function prepare(direction: Direction) {
     const destination = pages[index + direction];
-    if (!destination || !pane.current) return null;
+    if (!destination || !('text' in destination) || typeof destination.text !== 'string' || !pane.current) return null;
     if (active.current?.direction !== direction || active.current.frame) {
       clear();
       active.current = makeTurn(pane.current, destination.text, direction);
@@ -95,7 +94,7 @@ export function usePaperTurn(pane: RefObject<HTMLElement | null>, key: string, p
   function go(direction: Direction) {
     if (!pages[index + direction]) {
       clear();
-      if (direction === 1) choose();
+      if (direction === 1) choose?.();
       return;
     }
     prepare(direction);
@@ -113,7 +112,7 @@ export function usePaperTurn(pane: RefObject<HTMLElement | null>, key: string, p
       onTouchStart(event: TouchEvent<HTMLElement>) {
         const target = event.target, touch = event.touches[0];
         if (event.touches.length !== 1 || !touch || !(target instanceof Element) || !event.currentTarget.contains(target) ||
-            target.closest('button:not(.scene-open), a, input, textarea, select, summary, dialog, .dialogue-receipt')) {
+            target.closest('button:not(.scene-open, .ending-memory-link), a, input, textarea, select, summary, dialog, .dialogue-receipt')) {
           if (finger.current) cancel();
           return;
         }

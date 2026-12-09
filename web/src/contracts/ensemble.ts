@@ -1,7 +1,7 @@
 import { parseNotice } from './writing-feedback.ts';
 import { array, logical, numeric, object, text, workId } from './common.ts';
 import type { WorkId } from './common.js';
-import { ensembleEditions, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
+import { hasClassroomDialogue, ensembleEditions, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
 import { restoreEnsembleWorld } from '../../dist/ensemble-engine.js';
 import { validFirstReading } from '../../dist/first-reading.js';
 import { validConnectedReading, connectedEntry } from '../../dist/connected-entry.js';
@@ -80,16 +80,24 @@ export function solo(value: unknown) {
   const w = world(restored), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
   if (entry) { const [id, role] = entry.key.split('/'), context = connectedEntry(id, role); if (id !== w.episode || context?.seat !== w.members.indexOf('me')) throw new Error('처음 읽은 대목과 내 인물을 확인해 주세요.'); }
   if (s.proseEdition !== undefined && (s.proseEdition !== 'prince-prose-v1' || w.episode !== 'happy-prince-v1' || !supportsEnsembleEvidence(w.edition))) throw new Error('이야기 원고 판본을 확인해 주세요.');
-  return { ...s, ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), ...(typeof s.previousId === 'string' ? { previousId: s.previousId } : {}), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
+  return { ...s, ...(s.playFirst === true ? { playFirst: true } : {}), ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), ...(typeof s.previousId === 'string' ? { previousId: s.previousId } : {}), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
 }
 export type Solo = ReturnType<typeof solo>;
+function shorePositions(value: unknown) {
+  if (value == null) return null;
+  const positions = object(value);
+  const {rabbit, turtle, distance} = positions;
+  if ((rabbit !== 'water' && rabbit !== 'grass') || (turtle !== 'water' && turtle !== 'sand') ||
+      (distance !== 'near' && distance !== 'far')) throw new Error('물가에서 정한 자리를 확인해 주세요.');
+  return {rabbit, turtle, distance} as const;
+}
 export function current(value: unknown) {
   const v = object(value);
-  return { form: v.form === 'evidence-v1' ? 'evidence-v1' as const : null, edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private), ...(c.costs == null ? {} : { costs: array(c.costs, cost) }) }; }), board: board(v.board), ending: ending(v.ending), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event), ...(p.meters == null ? {} : { meters: array(p.meters, meter) }), ...(p.ending == null ? {} : { ending: ending(p.ending) }) }; }) };
+  return { ...(v.pictureMemory ? {pictureMemory: text(v.pictureMemory)} : {}), ...(v.shorePositions ? {shorePositions: shorePositions(v.shorePositions)} : {}), form: v.form === 'evidence-v1' ? 'evidence-v1' as const : null, edition: edition(v.edition), episode: workId(v.episode), node: text(v.node), revision: numeric(v.revision), seat: seat(v.seat), scene: numeric(v.scene), title: text(v.title), role: text(v.role), partnerRole: text(v.partnerRole), actor: v.actor == null ? null : seat(v.actor), myTurn: logical(v.myTurn), text: text(v.text), choices: array(v.choices, item => { const c = object(item); return { id: text(c.id), label: text(c.label), private: logical(c.private), ...(c.costs == null ? {} : { costs: array(c.costs, cost) }) }; }), board: board(v.board), ending: ending(v.ending), events: array(v.events, event), read: logical(v.read), reflection: v.reflection == null ? null : reflection(v.reflection), world: v.world == null ? 1 : numeric(v.world), partner: v.partner == null ? null : text(v.partner), question: v.question == null ? '' : text(v.question), comparisons: v.comparisons == null ? null : array(v.comparisons, item => { const p = object(item); return { pair: numeric(p.pair), outcome: text(p.outcome), events: array(p.events, event), ...(p.meters == null ? {} : { meters: array(p.meters, meter) }), ...(p.ending == null ? {} : { ending: ending(p.ending) }) }; }) };
 }
 export type Current = ReturnType<typeof current>;
 export function canAddChoiceSource(view: Current) {
-  return view.edition === 'ensemble-v15' && view.reflection?.kind === 'choice' && !view.reflection.addition;
+  return hasClassroomDialogue(view.edition) && view.reflection?.kind === 'choice' && !view.reflection.addition;
 }
 export function roomSnapshot(value: unknown) {
   const s = object(value);

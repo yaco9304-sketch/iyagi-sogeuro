@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { sceneLine } from '../../dist/prince-scene-lines.js';
 import { ownDecisions } from '../../dist/ensemble-engine.js';
 import { ensembleEndingPassage } from '../../dist/ensemble-learning.js';
 import { KeepLastWords } from '../components/KeepLastWords.js';
 import { PaperEdges } from '../components/PaperEdges.js';
 import { SceneImage } from './Elements.js';
+import { ChoiceMoment, choiceMoment, decisionConsequence } from './ChoiceMoment.js';
+import { usePaperTurn } from './usePaperTurn.js';
 import { useFittedPassages } from './useFittedPassages.js';
 import type { StoryEvent } from '../contracts/ensemble.js';
 import type { ExtractScreen, ScreenProps } from './Student.js';
@@ -34,6 +37,19 @@ export function EndingBook({ screen, store, position, onRead, onWrite, onRemembe
   const excerpt = source?.text.trim() ?? '';
   const passages = useMemo(() => [outcome, excerpt], [outcome, excerpt]);
   const choices = useMemo<StoryEvent[]>(() => ownDecisions(episode, edition, events, seat), [edition, episode, events, seat]);
+  const moment = choiceMoment(view, true);
+  const previousEnding = scene.solo ? screen.previous?.ending : null;
+  // Compare two played attempts at their first different decision in the same situation.
+  const previous = scene.solo && screen.previous?.edition === edition ? screen.previous : null;
+  const changed = previous && choices.find(choice => previous.own.some(old =>
+    old.id === choice.id && old.node === choice.node && old.actor === choice.actor && old.action !== choice.action));
+  const oldChoice = changed && previous?.own.find(old => old.id === changed.id);
+  function playedPath(label: string, choice: StoryEvent, events: StoryEvent[], ending: string) {
+    const after = choice.private ? undefined : events.find(event => event.id === choice.id + 1 && event.actor !== choice.actor && !event.private);
+    const consequence = decisionConsequence(episode, choice, after);
+    const result = consequence ?? (after ? after.role + ' · ' + sceneLine(episode, after, edition).text : ending);
+    return <div><dt>{label}</dt><dd>{choice.speech || choice.label}</dd><dd>{result}</dd></div>;
+  }
   const highlights = [...new Set([learning?.own?.id, choices.at(-1)?.id])];
   const keyChoices = choices.filter(event => highlights.includes(event.id));
   const [reading, setReading] = useState(Boolean(position?.page));
@@ -118,6 +134,7 @@ export function EndingBook({ screen, store, position, onRead, onWrite, onRemembe
         (selected.kind === 'outcome' || selected.kind === 'source') &&
         candidate.kind === selected.kind && candidate.offset <= selected.offset) index = candidateIndex;
   });
+  const swipe = usePaperTurn(layout.leaf, scene.readingKey, pages, index, reading, next => turn(pages[next]));
   const page = pages[index] ?? { kind: 'ending' };
   const last = index === pages.length - 1;
   useLayoutEffect(() => {
@@ -138,6 +155,7 @@ export function EndingBook({ screen, store, position, onRead, onWrite, onRemembe
     setReading(true);
   }
   const recapTitle = page.kind === 'ending' ? endingTitle : page.kind === 'history' ? '내 선택들' : page.kind === 'outcome' ? '그 뒤에 일어난 일' : '원작과 비교하기';
+  const comparison = previousEnding && <p className="ending-previous"><strong>지난번 결말</strong> {previousEnding.title}</p>;
   const actions = keyChoices.length ? <ul className="ending-key-actions">{keyChoices.map(choice => <li key={choice.id}>{choice.speech ? '“' + choice.speech + '”' : choice.label}</li>)}</ul> : null;
   useLayoutEffect(() => {
     if (position && !position.page && track.current) track.current.scrollTop = position.top;
@@ -151,9 +169,16 @@ export function EndingBook({ screen, store, position, onRead, onWrite, onRemembe
   }
   return <div className={`paper-book paper-book--scene ending-book${!art ? ' paper-book--text' : ''}`}>
     <PaperEdges />
-    <div className="paper-spread paper-ending" data-ending={view.ending?.id}>
+    <div className="paper-spread paper-ending" data-ending={view.ending?.id} {...(reading ? swipe.handlers : {})}>
       {art && <div className="paper-leaf paper-illustration ending-art" data-image-fit={art.src.endsWith('/gildong-annex.webp') ? 'contain' : undefined}>
         <SceneImage art={art} scopeKey={`ending:${scene.readingKey}`} store={store} />
+        {moment && <div className="ending-fork"><div className="ending-fork-result">{changed && oldChoice && previous
+            ? <dl className="played-paths" aria-label="같은 순간에 다르게 고른 두 선택">
+                {playedPath('지난번 선택', oldChoice, previous.events, previousEnding?.title ?? previous.outcome)}
+                {playedPath('이번 선택', changed, events, title)}
+              </dl> : <ChoiceMoment view={view} moment={moment} solo={scene.solo} />}</div>
+          {scene.solo && <button type="button" className="text-button" data-replay-choice={changed?.id ?? moment.choice.id} onClick={() => store.replayChoice(changed?.id ?? moment.choice.id)}>이 선택부터 다시 해 보기</button>}
+        </div>}
       </div>}
       <section className="paper-leaf paper-copy ending-book-copy" aria-label={reading ? '결말 기록' : '결말 크레딧'}>
         {reading ? <div className="ending-book-pages">
@@ -166,14 +191,14 @@ export function EndingBook({ screen, store, position, onRead, onWrite, onRemembe
               : <p className="ending-source-label">{source.title}</p> : null}</div>
           </header>
           <div className="ending-overview-content" ref={layout.leaf}>
-            {page.kind === 'ending' ? <><h2>내가 고른 행동</h2>{actions}</> : null}
+            {page.kind === 'ending' ? <>{comparison}<h2>내가 고른 행동</h2>{actions}</> : null}
             {page.kind === 'outcome' || page.kind === 'source' ? <p className="ending-roll-prose">{page.text}</p> : null}
             {page.kind === 'history' ? history(page.start, page.end) : null}
             <p ref={layout.probe} className="ending-roll-prose ending-fit-probe" aria-hidden="true" />
           </div>
         </div> : <div className="ending-roll" ref={track} tabIndex={0} role="region" aria-label="결말 읽기" data-playing={playing || undefined} onFocus={e => { if (e.target === e.currentTarget || e.target instanceof HTMLButtonElement) setPlaying(false); }} onWheel={() => setPlaying(false)} onTouchStart={() => setPlaying(false)}>
           <div className="ending-roll-content">
-            <header className="ending-roll-intro"><p>이번 이야기의 {view.role}</p><h1 id="stage-title" tabIndex={-1}>{endingTitle}</h1></header>
+            <header className="ending-roll-intro"><p>이번 이야기의 {view.role}</p><h1 id="stage-title" tabIndex={-1}>{endingTitle}</h1>{comparison}</header>
             <section><h2>내가 고른 행동</h2>{actions}<p className="ending-roll-prose">{outcome}</p></section>
             {choices.length ? <section><h2>내 선택들</h2>{history(0, choices.length)}</section> : null}
             {excerpt ? <section><h2>원작과 비교하기</h2><p className="ending-source-label">{source?.title}</p><blockquote className="ending-roll-prose">{excerpt}</blockquote></section> : null}
@@ -181,7 +206,7 @@ export function EndingBook({ screen, store, position, onRead, onWrite, onRemembe
         </div>}
         {reading ? <nav className="ending-book-nav" aria-label="결말 쪽 넘기기">
           <button type="button" disabled={index === 0} onClick={() => turn(pages[index - 1])}>앞쪽</button>
-          {teacherReply}<span aria-live="polite">{index + 1} / {pages.length}쪽</span>
+          {teacherReply}<div className="ending-page-index"><span aria-live="polite">{index + 1} / {pages.length}쪽</span>{choices.length > 0 && page.kind !== 'history' && <button type="button" className="ending-history-jump" onClick={() => turn(pages.find(item => item.kind === 'history'))}>내 선택들</button>}</div>
           {last && onWrite && source
             ? <button type="button" className="primary" key="write" id="write-from-play" onClick={() => onWrite(currentPosition('write-from-play'))}>감상 쓰기</button>
             : last ? <button type="button" className="primary" key="open-reading" id="open-reading" onClick={onRead}>원작 더 읽기</button>

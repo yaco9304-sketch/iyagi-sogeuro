@@ -6845,6 +6845,14 @@
           "read_scope": "HTML 본문 단락 전부. 보이는 서명 Connor Fallon, November 3, 2014. schema.org datePublished·dateModified를 같은 HTML에서 확인. dateModified 시각에 본문이 바뀌었는지는 미확인. 글 안 이미지와 Twine 도표는 열지 않음. 게임 미실행. 영상 미재생.",
           "limitations": "2019-07-22 출시보다 앞선 개발 중 글. 출시 화면의 메뉴·한 줄 분량을 증명하지 않음. 종이책·초등 수업·학습 효과 근거 아님.",
           "evidence_path": "output/development/intrinsic-g0-g1-2026-11-04/cursor/sources.json"
+        },
+        {
+          "date": "2026-12-09",
+          "investigator": "Agy Gemini 4 Hydrogen High",
+          "read_scope": "개발자의 설계 글 본문에서 들은 말을 다른 인물에게 전해 사건에 개입하는 방식을 확인했다.",
+          "design_use": "벌거벗은 임금님·홍길동전·만년 샤쓰에서 실제로 들은 대사를 누구에게 옮길지 고르는 시안.",
+          "limitations": "공개 문서 열람. 작품별 규칙은 설계 제안이며 게임 실행과 학생 사용성 검증은 별도다.",
+          "evidence_path": "docs/planning/문학체험-게임요소-설계안.md"
         }
       ],
       "subsequent_uses": [
@@ -7162,6 +7170,14 @@
           "read_scope": "페이지 본문 전부. 제목, 소개 세 문단, Released March 23 2023, Developer Daniel Benmergui, 내용 표시 Blood / Sexual Themes / Use of Alcohol / Violence. 상단 이미지 URL은 도구가 표시했으나 파일을 저장하지 않음. 트레일러 없음.",
           "evidence_path": "output/development/gamification-2026-11-04/cursor/sources.json",
           "coordinator_review": "output/development/gamification-2026-11-04/coordinator-review.md"
+        },
+        {
+          "date": "2026-12-09",
+          "investigator": "Agy Gemini 4 Hydrogen High",
+          "read_scope": "배급사 소개 본문에서 배경과 인물을 배치하면 관계와 반응이 달라지는 방식을 확인했다.",
+          "design_use": "행복한 왕자의 재봉사 방에서 물건을 직접 누르면 이후 왕자에게 전할 말이 바뀌는 시안.",
+          "limitations": "공개 문서 열람. 작품별 규칙은 설계 제안이며 게임 실행과 학생 사용성 검증은 별도다.",
+          "evidence_path": "docs/planning/문학체험-게임요소-설계안.md"
         }
       ],
       "access_history": [
@@ -7290,6 +7306,14 @@
           "read_scope": "프레스킷 본문. Factsheet(개발사, March 7th 2019, 플랫폼 문구, 웹사이트, 연락처), Description 두 문단, 2016년 2인용 서사 연구라는 경위, 출시 문장, Awards and Recognition 목록, Eurogamer·TouchArcade·VentureBeat·Pocket Gamer 인용 각 한 줄, 팀 명단. Images 항목의 파일명만 보였고 이미지 파일은 내려받지 않음. Facebook, Twitter, 외부 기사 원문은 열지 않음.",
           "evidence_path": "output/development/gamification-2026-11-04/cursor/sources.json",
           "coordinator_review": "output/development/gamification-2026-11-04/coordinator-review.md"
+        },
+        {
+          "date": "2026-12-09",
+          "investigator": "Agy Gemini 4 Hydrogen High",
+          "read_scope": "개발사 프레스킷의 소개·제작 경위에서 두 화면에 나뉜 정보를 대화로 합치는 방식을 확인했다.",
+          "design_use": "토끼와 자라가 둘 다 뭍에 닿은 뒤 각자 위치를 고르고, 두 위치에 따라 들을 수 있는 말이 달라지는 시안.",
+          "limitations": "공개 문서 열람. 작품별 규칙은 설계 제안이며 게임 실행과 학생 사용성 검증은 별도다.",
+          "evidence_path": "docs/planning/문학체험-게임요소-설계안.md"
         }
       ]
     },
@@ -21588,7 +21612,7 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-12-07T22:51:29+09:00",
+  "updated_at": "2026-12-09T13:10:19+09:00",
   "implementation_records": [
     {
       "id": "FULL-STORY-20261129",

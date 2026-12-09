@@ -16,6 +16,8 @@ pub struct Manuscript {
 #[derive(Deserialize)]
 struct Node {
     actor: u8,
+    #[serde(default)]
+    paired: bool,
     choices: Vec<Choice>,
     #[serde(default)]
     private: bool,
@@ -28,6 +30,8 @@ struct Node {
 struct Meter {
     key: String,
     start: i64,
+    min: i64,
+    max: i64,
 }
 
 #[derive(Deserialize)]
@@ -39,6 +43,9 @@ struct Partner {
 #[derive(Deserialize)]
 struct Choice {
     id: String,
+    actor: Option<u8>,
+    #[serde(default, rename = "spokenSet")]
+    spoken_set: Fields,
     next: String,
     #[serde(default)]
     when: Fields,
@@ -51,6 +58,7 @@ struct Choice {
 #[derive(Deserialize)]
 pub struct Action {
     actor: u8,
+    speech: Option<String>,
     node: String,
     action: String,
 }
@@ -95,8 +103,9 @@ impl Choice {
         satisfies(facts, &self.when)
     }
 
-    fn apply(&self, facts: &mut Fields) -> Result<(), String> {
-        for (key, effect) in &self.set {
+    fn apply(&self, facts: &mut Fields, meters: &[Meter], spoken: bool) -> Result<(), String> {
+        let spoken_fields = self.spoken_set.iter().filter(|_| spoken);
+        for (key, effect) in self.set.iter().chain(spoken_fields) {
             let next = if effect.is_object() {
                 let delta = effect
                     .get("add")
@@ -115,7 +124,15 @@ impl Choice {
             } else {
                 effect.clone()
             };
-            facts.insert(key.clone(), next);
+            let value = if let Some(meter) = meters.iter().find(|meter| &meter.key == key) {
+                let number = next
+                    .as_i64()
+                    .ok_or_else(|| format!("invalid meter {key}"))?;
+                Value::from(number.clamp(meter.min, meter.max))
+            } else {
+                next
+            };
+            facts.insert(key.clone(), value);
         }
         Ok(())
     }
@@ -126,10 +143,8 @@ impl Manuscript {
         let responses = match edition {
             "ensemble-v1" | "ensemble-v2" | "ensemble-v3" => false,
             "ensemble-v4" | "ensemble-v5" | "ensemble-v6" | "ensemble-v7" | "ensemble-v8"
-            | "ensemble-v9"
-            | "ensemble-v10"
-            | "ensemble-v11"
-            | "ensemble-v12" => true,
+            | "ensemble-v9" | "ensemble-v10" | "ensemble-v11" | "ensemble-v12" | "ensemble-v13"
+            | "ensemble-v14" | "ensemble-v15" | "ensemble-v16" => true,
             _ => return Err(format!("unknown edition: {edition}")),
         };
         let mut facts = Fields::from([
@@ -147,7 +162,8 @@ impl Manuscript {
                 .get(node)
                 .ok_or_else(|| format!("no turn at action {index}"))?;
             if action.node != node
-                || action.actor != turn.actor
+                || action.actor > 1
+                || (!turn.paired && action.actor != turn.actor)
                 || !satisfies(&facts, &turn.requires)
             {
                 return Err(format!("unexpected turn at action {index}"));
@@ -155,9 +171,20 @@ impl Manuscript {
             let choice = turn
                 .choices
                 .iter()
-                .find(|c| c.id == action.action && c.available(&facts))
+                .find(|c| {
+                    c.id == action.action
+                        && (!turn.paired || c.actor == Some(action.actor))
+                        && c.available(&facts)
+                })
                 .ok_or_else(|| format!("unavailable action at {index}"))?;
-            choice.apply(&mut facts)?;
+            choice.apply(
+                &mut facts,
+                &self.meters,
+                action
+                    .speech
+                    .as_deref()
+                    .is_some_and(|text| !text.trim().is_empty()),
+            )?;
             history.push(Played {
                 action,
                 private: turn.private && !choice.public,
@@ -177,27 +204,49 @@ impl Manuscript {
             choices = turn
                 .choices
                 .iter()
-                .filter(|c| c.available(&facts))
+                .filter(|c| (!turn.paired || c.actor == Some(turn.actor)) && c.available(&facts))
                 .map(|c| c.id.clone())
                 .collect();
             if !choices.is_empty() {
-                partner_choice = if responses {
-                    let rule = turn.partner.as_ref().ok_or("missing partner rule")?;
-                    let reply = history
+                let remembered = if matches!(edition, "ensemble-v15" | "ensemble-v16")
+                    && node == "next-explain"
+                {
+                    let yesterday = actions
                         .iter()
-                        .rev()
-                        .filter(|e| !e.private || e.action.actor == turn.actor)
-                        .filter_map(|e| {
-                            rule.after
-                                .get(&format!("{}/{}", e.action.node, e.action.action))
-                        })
-                        .find(|reply| choices.contains(reply))
-                        .or_else(|| choices.contains(&rule.fallback).then_some(&rule.fallback))
-                        .ok_or("no available partner response")?;
-                    Some(reply.clone())
+                        .find(|e| e.node == "today")
+                        .map(|e| e.action.as_str());
+                    let question = actions
+                        .last()
+                        .filter(|e| e.node == "tomorrow")
+                        .map(|e| e.action.as_str());
+                    match (yesterday, question) {
+                        (Some("fire"), Some("ask-tell")) => Some("neighbors"),
+                        (Some("wait"), Some("ask-tell" | "ask-invite")) => Some("limit"),
+                        _ => None,
+                    }
                 } else {
-                    choices.first().cloned()
+                    None
                 };
+                partner_choice =
+                    if let Some(reply) = remembered.filter(|r| choices.iter().any(|c| c == r)) {
+                        Some(reply.to_string())
+                    } else if responses {
+                        let rule = turn.partner.as_ref().ok_or("missing partner rule")?;
+                        let reply = history
+                            .iter()
+                            .rev()
+                            .filter(|e| !e.private || e.action.actor == turn.actor)
+                            .filter_map(|e| {
+                                rule.after
+                                    .get(&format!("{}/{}", e.action.node, e.action.action))
+                            })
+                            .find(|reply| choices.contains(reply))
+                            .or_else(|| choices.contains(&rule.fallback).then_some(&rule.fallback))
+                            .ok_or("no available partner response")?;
+                        Some(reply.clone())
+                    } else {
+                        choices.first().cloned()
+                    };
             }
         }
         Ok(State {
@@ -239,6 +288,7 @@ mod tests {
         .unwrap();
         let actions = [Action {
             actor: 1,
+            speech: None,
             node: "look".into(),
             action: "observe".into(),
         }];
@@ -282,6 +332,7 @@ mod tests {
                     "ensemble-v1",
                     &[Action {
                         actor,
+                        speech: None,
                         node: node.into(),
                         action: action.into()
                     }]

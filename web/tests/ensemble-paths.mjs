@@ -10,10 +10,13 @@ import { ensembleFutureConditionKeys } from './ensemble-state-key.js';
 export function surveyPaths(episode, edition, from = createEnsembleWorld(episode, ['a', 'b'], edition)) {
   const work = ensembleWork(episode, edition), last = work.scenes.length - 1;
   const fields = ensembleFutureConditionKeys(work);
+  const meters = new Map((work.meters || []).map(meter => [meter.key, meter]));
   const apply = (facts, set) => {
     const next = { ...facts };
     for (const [key, value] of Object.entries(set ?? {})) {
-      next[key] = value && typeof value === 'object' ? (next[key] ?? 0) + value.add : value;
+      const effect = value && typeof value === 'object' ? (next[key] ?? 0) + value.add : value;
+      const meter = meters.get(key);
+      next[key] = meter ? Math.max(meter.min, Math.min(meter.max, effect)) : effect;
     }
     return next;
   };
@@ -44,8 +47,8 @@ export function surveyPaths(episode, edition, from = createEnsembleWorld(episode
         sum.chars += total.chars + total.paths * size;
         sum.choices += total.choices + total.paths;
         for (const seat of [0, 1]) {
-          sum.roleChars[seat] += total.roleChars[seat] + (node.actor === seat ? total.paths * size : 0);
-          sum.roleChoices[seat] += total.roleChoices[seat] + (node.actor === seat ? total.paths : 0);
+          sum.roleChars[seat] += total.roleChars[seat] + ((item.actor ?? node.actor) === seat ? total.paths * size : 0);
+          sum.roleChoices[seat] += total.roleChoices[seat] + ((item.actor ?? node.actor) === seat ? total.paths : 0);
         }
       }
     }

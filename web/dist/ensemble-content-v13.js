@@ -66,8 +66,10 @@ marchReport.opening = '폐하, 행진 날이 다가옵니다. ';
 marchReport.lines[0].end = '백성들에게 예정대로 나가신다고 전할까요?';
 marchReport.lines[1].end = '행진을 알리기 전에 베틀을 직접 살펴보시겠습니까?';
 
+export const hasClassroomDialogue = edition => edition === 'ensemble-v15' || edition === 'ensemble-v16';
+
 export const dialogueScene = (episode, edition) => {
- if (edition === 'ensemble-v15') return classroomScenes[episode];
+ if (hasClassroomDialogue(edition)) return classroomScenes[episode];
  if (edition === 'ensemble-v14') return revisedScenes[episode];
  if (edition === 'ensemble-v13') return scenes[episode];
 };
@@ -77,7 +79,7 @@ export function dialogueLine(episode, edition, node, action) {
 }
 // Only the program playing Changnam uses this memory. A student chooses their own reply.
 export function rememberedDialogueReply(world) {
- if (world.edition !== 'ensemble-v15' || world.episode !== 'everlasting-shirt-v1' || world.node !== 'next-explain') return;
+ if (!hasClassroomDialogue(world.edition) || world.episode !== 'everlasting-shirt-v1' || world.node !== 'next-explain') return;
  const last = world.events.at(-1);
  if (last?.node !== 'tomorrow' || !dialogueLine(world.episode, world.edition, last.node, last.action)) return;
  const yesterday = world.events.find(event => event.node === 'today')?.action;

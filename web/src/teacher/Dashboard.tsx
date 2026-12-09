@@ -30,6 +30,7 @@ function Controls({ store, locked, command, children, disabled = false }: { stor
 function groupStatus(g: TeacherGroup) { return g.phase === 'closed' ? '수업 마침' : g.paused ? '잠시 멈춤' : g.phase === 'playing' ? '체험 중' : g.canStart ? '시작 준비됨' : '입장 중'; }
 function pairProgress(group: TeacherGroup, pair: NonNullable<TeacherGroup['ensemble']>['pairs'][number]) {
   if (pair.ended) return '체험 마침';
+  if (pair.simultaneous) return '두 인물이 각자 고르는 중';
   const player = group.players.find(member => member.id === pair.waitingFor);
   return player ? `${player.nickname} 차례${player.connected ? '' : ' · 연결 끊김'}` : '다음 차례 확인 중';
 }
@@ -245,7 +246,10 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
       <details><summary>내 자리로 돌아가기</summary><p>쓰던 브라우저에서 다시 들어가요. 자리를 찾지 못하면 ‘복구코드로 돌아가기’를 누르고 선생님이 알려 준 방 코드와 복구코드를 입력해요.</p></details>
     </section>
   );
-  const managementHeader = <>{back}<h2 id="teacher-section-title" tabIndex={-1}>수업 관리</h2>{modePicker}{quick}</>;
+  const live = (mode === 'ensemble' ? view : shared.navigation.at(-1)) ?? 'home';
+  const managementHeader = (live === 'during' || live === 'monitor') && lesson ? <div className="teacher-live-toolbar">
+    {back}<details><summary id="teacher-section-title" tabIndex={-1}>{mode === 'ensemble' ? '서로 다른 인물 맡기' : '같은 인물 맡기'} · 수업 방식</summary>{modePicker}</details>
+  </div> : <>{back}<h2 id="teacher-section-title" tabIndex={-1}>수업 관리</h2>{modePicker}{quick}</>;
   if (mode === 'classroom') return <>{managementHeader}<ClassTeacher store={classStore} studentBase={studentBase} /></>;
   const workGuide = (episode: typeof forms.episode) => {
     const title = works.find(w => w.id === episode)?.title ?? '작품';

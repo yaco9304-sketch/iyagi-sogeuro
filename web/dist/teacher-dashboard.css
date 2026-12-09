@@ -404,3 +404,7 @@ html[data-contrast="contrast"] .teacher-dashboard{--teacher-paper:#fff;--teacher
 .teacher-feedback-form :is(textarea, select) { font: inherit; inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; }
 .teacher-dashboard .feedback-context select { min-block-size: 44px; border: 1px solid var(--shell-border); border-radius: 4px; background-color: var(--shell-paper-raised); color: inherit; }
 .teacher-dashboard .feedback-context blockquote, .teacher-dashboard .feedback-context dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.teacher-live-toolbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; }
+.teacher-live-toolbar summary { cursor: pointer; min-block-size: 44px; align-content: center; }
+.teacher-live-toolbar .teacher-menu-back { margin: 0; }

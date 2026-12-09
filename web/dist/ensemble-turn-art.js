@@ -1,8 +1,9 @@
+import { picturePlate } from './ensemble-picture-scenes.js';
 import { ensembleArt } from './ensemble-art.js';
 import { ensembleArtCatalog as art } from './ensemble-art-catalog.js';
 import { turnPlates as plate } from './ensemble-turn-plates.js';
 import { reactionVideos } from './reaction-videos.js';
-import { dialogueScene } from './ensemble-content-v13.js';
+import { dialogueScene, hasClassroomDialogue } from './ensemble-content-v13.js';
 
 function rabbit(view, base, last) {
   const { node, seat, scene, ending } = view;
@@ -127,18 +128,36 @@ const illustrations = {
   'everlasting-shirt-v1': shirt, 'emperor-clothes-v1': emperor,
 };
 
+// A second view of the same place lets two successive actions change the plate
+// without disclosing a distant character's choice.
+const companionPlates = {
+  shore: art.t04, t04: art.shore, 'tokki-shore-reply': art.shore,
+  'tokki-shore-separation-v1': art.t04, 'tokki-court-v1': plate['turtle-court-pov-v1'],
+  'seamstress-arrival': plate['seamstress-at-work'], 'seamstress-at-work': plate['seamstress-lamp'],
+  'shirt-exercise': art.s01, 'shirt-friend-v1': art.s04,
+  'ruby-room': plate['seamstress-lamp'], 'seamstress-lamp': art['ruby-room'],
+  'ruby-away': art['prince-night-roofs'], 'ruby-returned': plate['prince-stone-ledge'],
+  'prince-night-roofs': art['ruby-away'], 'gildong-mother-listens': art['gildong-mother'],
+  mother: plate['gildong-mother-listens'], 'gildong-mother': plate['gildong-mother-listens'],
+  'shirt-quiet-talk': plate['teacher-changnam-pov-v2'], 'teacher-changnam-pov-v2': plate['shirt-quiet-talk'],
+  procession: plate['emperor-listening'], 'emperor-listening': art.procession,
+  king: plate['emperor-listening'], 'emperor-weavers': plate['emperor-empty-loom'],
+};
+
 // Only events visible to this reader reach the illustrator. A solo turn can include
 // several partner answers, so compare with the plate shown before the whole turn.
 export function turnIllustrations(view) {
+  const picture = picturePlate(view);
+  if (picture) return [plate[picture] || art[picture], companionPlates[picture]].filter(Boolean);
   const base = ensembleArt(view);
-  if (view.edition !== 'ensemble-v15') return [base];
+  if (!hasClassroomDialogue(view.edition)) return [base];
   return illustrations[view.episode](view, base, view.events.at(-1));
 }
 
 // Memories inside a long passage have their own plate. The decision always returns
 // to the present scene. Match the first sentence on the fitted page after reflow.
 export function passageIllustration(view, start, fallback) {
-  if (view.edition !== 'ensemble-v15' || !view.myTurn || start < 0) return fallback;
+  if (!hasClassroomDialogue(view.edition) || !view.myTurn || start < 0) return fallback;
   const cues = passageCues[view.episode]?.[view.node];
   if (!cues) return fallback;
   let chosen = fallback;

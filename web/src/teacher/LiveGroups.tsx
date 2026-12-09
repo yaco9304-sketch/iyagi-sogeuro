@@ -19,8 +19,9 @@ type LiveProps = {
 };
 
 export function LiveGroups({ groups, checkOnly, onFilter, openGroup }: LiveProps) {
-  const check = groups.filter(group => group.disconnected.length || group.teacherTurn);
-  const visible = checkOnly ? check : groups;
+  const needsTeacher = (group: GroupSummary) => group.disconnected.length > 0 || group.teacherTurn;
+  const check = groups.filter(needsTeacher);
+  const visible = checkOnly ? check : [...check, ...groups.filter(group => !needsTeacher(group))];
   return (
     <section className="live-groups" aria-label="모둠별 진행">
       <div className="teacher-filters" role="group" aria-label="모둠 표시">

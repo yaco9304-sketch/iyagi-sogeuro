@@ -40,4 +40,5 @@ export type BookConfig = {
   parent: { id: string; name: string } | null;
   resume: { id: string; title: string; kind: 'record' | 'resume' } | null;
 };
-export type BookActions = { select(work: string, role: string): void; start(work: string, role: string, mode: 'story' | 'scene'): void; resume(kind: 'record' | 'resume', id: string): void; cancelRetry(): void };
+export type BookStartMode = 'story' | 'scene' | 'play';
+export type BookActions = { select(work: string, role: string): void; start(work: string, role: string, mode: BookStartMode): void; resume(kind: 'record' | 'resume', id: string): void; cancelRetry(): void };

@@ -51,6 +51,9 @@ try{
  assert.equal(await p.locator('.solo-book-stage').getAttribute('data-stage'),'details');
  const gildongStake=await sheet.locator('.prince-role-stakes').innerText();
  await sheet.locator('[name=role][value=father]').check();
+ const profile=p.locator('.role-facts-dialog[open]');
+ await profile.locator('[data-action=play-now]').waitFor();
+ await profile.getByRole('button',{name:'다른 인물 보기'}).click();
  const fatherStake=await sheet.locator('.prince-role-stakes').innerText();
  assert.notEqual(fatherStake,gildongStake);
  await p.setViewportSize({width:768,height:1024});
@@ -60,7 +63,7 @@ try{
  await p.evaluate(()=>{window.qaRoleNode=document.querySelector('#chapter-title');document.documentElement.style.setProperty('--read-scale','1.25');});
  await p.waitForFunction(()=>document.querySelector('.solo-book-stage').dataset.large==='true');
  assert(await p.evaluate(()=>window.qaRoleNode===document.querySelector('#chapter-title')));
- for(const [width,height]of [[1024,768],[768,1024],[1366,600],[390,844]]){await p.setViewportSize({width,height});assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));await sheet.locator('[data-action=start-solo]').scrollIntoViewIfNeeded();const box=await sheet.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=height+1);}
+ for(const [width,height]of [[1024,768],[768,1024],[1366,600],[844,390],[390,844]]){await p.setViewportSize({width,height});assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));await sheet.locator('[data-action=start-solo]').scrollIntoViewIfNeeded();const box=await sheet.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=0&&box.y+box.height<=height+1);}
  await sheet.locator('[name=role][value=father]:checked').waitFor();
  await p.locator('#solo-role-dialog [data-action=pick-book]').click();await p.locator('.solo-book-stage[data-stage=pick]').waitFor();await noDuplicates(p);
  await p.getByRole('button',{name:'설정',exact:true}).click();await p.locator('#settings-dialog[open]').waitFor();await p.keyboard.press('Escape');await p.getByRole('button',{name:'메뉴 모음',exact:true}).click();await p.locator('#teacher-dialog:modal').waitFor();await p.keyboard.press('Escape');

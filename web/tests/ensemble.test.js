@@ -137,8 +137,11 @@ test('all reachable choices lead to a finite, valid world with scene evidence; e
    const key=stateKey(w);assert(!path.has(key),`${id}: non-progressing cycle at ${w.node}`);
    assert(w.revision<65,`${id}: excessive path`);if(seen.has(key))return;seen.add(key);
    if(w.node==='end'){assert(w.facts.outcome);return;}
-   const n=ensembleNode(w);nodes.add(w.node);actors.add(n.actor);assert(work.scenes[n.scene].source);assert(ensembleChoices(w).length);
-   for(const c of ensembleChoices(w)){assert(!c.set.outcome||c.next==='end');walk(ensembleStep(w,n.actor,c.id),new Set([...path,key]));}
+   const n=ensembleNode(w);nodes.add(w.node);assert(work.scenes[n.scene].source);
+   for(const actor of n.paired ? [0,1] : [n.actor]){
+    actors.add(actor);const choices=ensembleChoices(w,actor);assert(choices.length);
+    for(const c of choices){assert(!c.set.outcome||c.next==='end');walk(ensembleStep(w,actor,c.id),new Set([...path,key]));}
+   }
   }
   walk(createEnsembleWorld(id,['a','b']));assert.equal(nodes.size,Object.keys(work.nodes).length,`${id}: unreachable node`);assert.equal(actors.size,2);
  }

@@ -50,6 +50,7 @@ export function parseSnapshot(value: unknown) {
             const p = object(item);
             return {
               number: number(p.number), title: text(p.title), ended: boolean(p.ended),
+              simultaneous: p.simultaneous === true,
               waitingFor: p.waitingFor == null ? null : text(p.waitingFor),
               members: p.members == null ? [] : list(p.members, item => {
                 const member = object(item);
