@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말 한마디가 닿은 곳 · 이야기 속으로</title>
+<style>
+@font-face{font-family:Book;src:url("../../../web/dist/assets/fonts/nanummyeongjo/NanumMyeongjo-Bold.woff2");font-weight:700}
+:root{--ink:#243b34;--red:#933c27;--line:#bcb39b;--paper:#faf6ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) url("../../../web/dist/assets/paper/book-paper.svg");color:var(--ink);font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{width:min(92%,1280px);margin:2.6vh auto}
+header,footer,nav,.byline,#modes,.paging{display:flex;align-items:center;gap:clamp(.5rem,1.4vw,1.5rem)}
+header{justify-content:space-between;padding-bottom:.7rem}
+.byline{font:700 clamp(1.1rem,2.1vw,1.85rem)/1.4 Book,serif;margin:0}
+.byline span{font:500 .88rem/1.35 system-ui,sans-serif;color:#665b4b}
+button{font:inherit;border:0;min-height:44px;padding:.3rem .5rem;cursor:pointer;color:inherit;background:none;line-height:1.45}
+button:hover{text-decoration:underline;text-underline-offset:5px}
+button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button[aria-pressed=true]{color:var(--red);font-weight:700}
+#modes{gap:0;border:1px solid var(--ink);background:var(--paper)}
+#modes button{padding-inline:1rem;font-size:.9rem}
+#modes button[aria-pressed=true]{background:var(--ink);color:#fffcf1}
+nav{flex-wrap:wrap;border-block:1px solid var(--line)}
+nav button{position:relative;margin-block:.25rem}
+nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 calc(-.25rem - 1px);height:3px;background:currentcolor}
+article{display:grid;grid-template-columns:1.68fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:center;padding-block:3.6vh}
+figure{margin:0;min-width:0}
+#plate{display:grid;place-items:center;min-height:min(38vw,54vh);background:#ede6d5 url("../../../web/dist/assets/paper/book-paper.svg");box-shadow:0 1px 0 #94846933}
+img, video{display:block;max-height:55vh;width:100%;object-fit:contain}
+figcaption{padding-block:.8rem 0;min-height:4em;display:flex;align-items:baseline;gap:1.1em}
+#description{flex:1;font:700 clamp(1rem,1.4vw,1.22rem)/1.75 Book,serif}
+#replay{color:var(--red);font-weight:600;font-size:.92rem}
+#locator{font-size:.94rem;color:var(--red);margin:0 0 .8rem}
+h2{font:700 clamp(1.6rem,3.1vw,2.75rem)/1.4 Book,serif;margin:0 0 1.2rem;letter-spacing:-.03em}
+#variants{border-top:1px solid var(--line)}
+#variants button{display:flex;align-items:center;width:100%;gap:.65rem;min-height:3.65rem;text-align:left;border-bottom:1px solid var(--line);padding-inline:0}
+#variants button::before{content:"";width:.56rem;height:.56rem;flex:none;margin-inline:.2em;border:1px solid var(--line);border-radius:50%}
+#variants button[aria-pressed=true]::before{background:var(--red);border-color:var(--red)}
+footer{border-top:1px solid var(--line);justify-content:space-between}
+footer a{font-size:.9rem;color:inherit;text-underline-offset:4px}
+.paging{gap:.6em;margin-block:.45rem}
+.paging span{font-variant-numeric:tabular-nums;color:#6f553c}
+@media(max-height:550px) and (orientation:landscape){
+  main{width:96%;margin:0 auto}header{padding-bottom:0}nav{gap:.4rem}nav button{margin-block:0}
+  nav button[aria-pressed=true]:after{bottom:-1px}
+  article{gap:1rem;padding-block:.12rem;grid-template-columns:1.22fr 1fr}
+  body,#description{font-size:.86rem}h2{font-size:1.25rem;margin-bottom:.3rem}#locator{margin-bottom:.2rem}
+  #plate{min-height:41vh}img,video{max-height:41vh}#variants button{min-height:44px}
+  figcaption{padding-top:0;gap:.4rem;min-height:42px}#replay,.paging{margin:0}.byline span{display:none}
+}
+@media(max-width:660px) and (orientation:portrait){.byline span{display:none}article{grid-template-columns:1fr;gap:.75rem}#modes button{padding-inline:.5rem}nav{gap:.1rem}nav button{font-size:.9rem}footer{flex-wrap:wrap;gap:0}}
+</style>
+<main>
+  <header>
+    <h1 class="byline">이야기 속으로 <span>선택에 따라 달라지는 장면</span></h1>
+    <div id="modes" role="group" aria-label="자료 종류">
+      <button>반응 영상</button><button>삽화</button>
+    </div>
+  </header>
+  <nav id="shelf" aria-label="작품"></nav>
+  <article>
+    <figure>
+      <div id="plate"></div>
+      <figcaption><span id="description" aria-live="polite"></span><button id="replay">↻ 다시 보기</button></figcaption>
+    </figure>
+    <section aria-labelledby="chapter">
+      <p id="locator"></p><h2 id="chapter"></h2>
+      <div id="variants" role="group" aria-label="장면 고르기"></div>
+    </section>
+  </article>
+  <footer>
+    <a href="영상-연출.md">참고 영상과 연출 기록</a>
+    <div class="paging"><button id="prev">← 앞 장면</button><span id="number"></span><button id="next">다음 장면 →</button></div>
+  </footer>
+</main>
+<script>
+'use strict';
+const works=[
+ [
+  "토끼전",
+  [
+   [
+    "토끼의 말에 자라가 답하다",
+    [
+     [
+      "swear-demand",
+      "“나를 육지로 데려다주시오.”",
+      "mission"
+     ],
+     [
+      "swear-ask",
+      "“나를 육지로 데려다주시겠소?”",
+      "scope"
+     ]
+    ]
+   ],
+   [
+    "돌아갈 조건",
+    [
+     [
+      "scope",
+      "돌아온 뒤의 일은 약속하지 않기"
+     ],
+     [
+      "mission",
+      "용왕의 명을 전하고 출발하기"
+     ],
+     [
+      "hold",
+      "함께 나가는 일을 잠시 미루기"
+     ]
+    ]
+   ],
+   [
+    "육지에서",
+    [
+     [
+      "shore",
+      "자라에게만 조용히 말하기"
+     ],
+     [
+      "grass",
+      "아무 말 없이 풀숲으로 들어가기"
+     ]
+    ]
+   ]
+  ],
+  [
+   [
+    "돌아갈 조건",
+    [
+     [
+      "turtle-turns",
+      "“데려다주시오.”"
+     ],
+     [
+      "turtle-hears",
+      "“데려다주시겠소?”"
+     ],
+     [
+      "turtle-throne",
+      "자라와 함께라면 가겠다고 하기"
+     ]
+    ]
+   ],
+   [
+    "육지에서",
+    [
+     [
+      "rabbit-grass",
+      "토끼는 풀숲 어귀, 자라는 물가"
+     ],
+     [
+      "turtle-water",
+      "토끼가 숨고 난 뒤"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "홍길동전",
+  [
+   [
+    "달밤의 부자",
+    [
+     [
+      "listen",
+      "무엇이 가장 서러운지 더 묻기"
+     ]
+    ]
+   ]
+  ],
+  [
+   [
+    "달밤의 부자",
+    [
+     [
+      "gildong-hurt",
+      "길동이 눈을 내리깐다"
+     ],
+     [
+      "gildong-asks",
+      "길동이 아버지를 올려다본다"
+     ],
+     [
+      "father-pauses",
+      "아버지가 대답을 기다린다"
+     ]
+    ]
+   ],
+   [
+    "어머니 방에서",
+    [
+     [
+      "mother-cloth",
+      "뜰에서 들은 말을 옮긴다"
+     ],
+     [
+      "gildong-seated",
+      "어머니 곁에 조용히 앉는다"
+     ],
+     [
+      "wick-mother",
+      "어머니가 심지를 고친다"
+     ]
+    ]
+   ],
+   [
+    "어디에 머물까",
+    [
+     [
+      "gildong-gate",
+      "길동이 대문을 나선다"
+     ],
+     [
+      "family-night",
+      "어머니 곁에 남는다"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "행복한 왕자",
+  [
+   [
+    "첫 번째 밤, 루비",
+    [
+     [
+      "request",
+      "루비를 전해 달라고 부탁하기"
+     ],
+     [
+      "ask",
+      "어머니와 아이의 사정을 더 묻기"
+     ],
+     [
+      "accept",
+      "하룻밤 머물러 맡겠다고 답하기"
+     ],
+     [
+      "decline",
+      "여행을 계속하려고 거절하기"
+     ]
+    ]
+   ],
+   [
+    "돌턱에서",
+    [
+     [
+      "depart",
+      "루비를 물고 어머니의 집으로 가기"
+     ],
+     [
+      "rest",
+      "날개를 접고 잠시 쉬기"
+     ],
+     [
+      "fly",
+      "인사하고 여행을 계속하기"
+     ]
+    ]
+   ],
+   [
+    "두 눈의 사파이어",
+    [
+     [
+      "first",
+      "첫 번째 보석을 전해 달라고 하기"
+     ],
+     [
+      "roof",
+      "작가의 다락방으로 가기"
+     ],
+     [
+      "last",
+      "남은 눈의 보석을 부탁하기"
+     ],
+     [
+      "match",
+      "소녀의 손에 보석을 건네기"
+     ]
+    ]
+   ],
+   [
+    "보이지 않는 도시",
+    [
+     [
+      "gold",
+      "몸의 금박을 나누어 달라고 하기"
+     ]
+    ]
+   ]
+  ],
+  [
+   [
+    "창가에서 들은 말",
+    [
+     [
+      "ruby-palm",
+      "어머니의 손에 루비를 건네기"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "만년 샤쓰",
+  [
+   [
+    "낡은 구두",
+    [
+     [
+      "shoe",
+      "고쳐 신은 신발 이야기를 하기"
+     ]
+    ]
+   ]
+  ],
+  [
+   [
+    "다음 날, 바지와 짚신",
+    [
+     [
+      "welcome-changnam",
+      "친구가 옆자리를 내준다"
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  "벌거벗은 임금님",
+  [
+   [
+    "옷감 확인",
+    [
+     [
+      "loom",
+      "신하의 제안을 듣고 직접 확인하기"
+     ]
+    ]
+   ]
+  ],
+  [
+   [
+    "행렬 곁에서 온 신하",
+    [
+     [
+      "march-minister",
+      "신하가 임금에게 다가간다"
+     ]
+    ]
+   ]
+  ]
+ ]
+];
+const texts={
+  "scope": "자라가 고개를 들고 토끼가 귀를 기울인다.",
+  "mission": "육지로 가는 길에 자라가 앞서고 토끼가 뒤따른다.",
+  "hold": "용왕이 용궁 마루에 남은 토끼와 자라를 굽어본다.",
+  "match": "소녀가 두 손에 받은 푸른 보석을 내려다본다.",
+  "grass": "토끼가 풀숲으로 사라지고 자라가 그 자리를 바라본다.",
+  "shore": "가까이 선 자라가 토끼 쪽으로 목을 낮춘다.",
+  "listen": "달빛 아래 아버지가 잠시 눈길을 내린다.",
+  "shoe": "창남이 구두를 내려다보며 손으로 고쳐 신는 모습이 떠오른다.",
+  "loom": "임금의 눈길이 직공의 손끝에서 빈 베틀로 옮겨 간다.",
+  "accept": "제비가 고개를 돌려 앞을 바라본다.",
+  "decline": "제비가 고개를 돌려 지붕 너머를 본다.",
+  "request": "왕자의 칼자루에 박힌 루비가 가까이 보인다.",
+  "first": "왕자의 두 눈에 푸른 보석이 빛난다.",
+  "last": "왕자의 한쪽 눈에 남은 푸른 보석이 가까이 보인다.",
+  "gold": "달빛 속 왕자의 금빛 어깨가 가까이 보인다.",
+  "depart": "제비가 루비를 물고 돌턱을 떠난다.",
+  "roof": "제비가 보석을 물고 지붕 틈으로 날아간다.",
+  "fly": "제비가 돌턱을 박차고 날아간다.",
+  "rest": "제비가 돌턱 위에 날개를 접고 앉아 쉰다.",
+  "ask": "제비가 고개를 기울이고 위를 올려다본다.",
+  "march-minister": "행진 중 신하가 임금에게 바짝 다가와 길가에서 들은 말을 전한다.",
+  "ruby-palm": "잠든 아이 곁에서 어머니가 손바닥 위의 루비를 바라본다.",
+  "turtle-hears": "자라가 답했다. “육지까지는 내가 데려다주겠소. 돌아온 뒤의 일까지 약속할 수는 없소.”",
+  "turtle-turns": "자라가 답했다. “토끼 공, 내 등에 오르시오. 용왕께서는 그대와 함께 다녀오라 하셨소.”",
+  "turtle-throne": "용궁 마루에 선 자라 앞에 용왕이 앉아 있다.",
+  "welcome-changnam": "겨울 운동장에서 친구가 창남에게 손을 내밀며 옆자리를 내준다.",
+  "wick-mother": "어머니가 등잔 심지를 다듬으며 길동의 말을 기다린다.",
+  "father-pauses": "아버지가 길동을 향해 한 손을 내밀고 대답을 기다린다.",
+  "gildong-asks": "두 손을 모은 길동이 고개를 들어 아버지를 바라본다.",
+  "gildong-hurt": "길동이 달빛 아래 눈을 내리깐 채 옷자락을 만진다.",
+  "gildong-gate": "길동이 문을 나선 뒤 담 앞에 서 있는 모습.",
+  "rabbit-grass": "풀숲 어귀에 선 토끼와 앞발을 물에 담근 자라.",
+  "turtle-water": "토끼가 사라진 풀숲 쪽을 바라보는 자라.",
+  "mother-cloth": "길동이 아버지와 나눈 말을 전하자 어머니가 무릎에 갠 옷을 놓고 길동을 바라본다.",
+  "gildong-seated": "길동은 뜰에서 들은 말을 꺼내지 않고 어머니 곁에 앉는다.",
+  "family-night": "집에 남은 길동이다. 달이 뜬 저녁에 어머니와 보자기를 펼쳐 놓고 마주 앉았다.",
+  "swear-demand": "자라 “토끼 공, 내 등에 오르시오. 용왕께서는 그대와 함께 다녀오라 하셨소.”",
+  "swear-ask": "자라 “육지까지는 내가 데려다주겠소. 돌아온 뒤의 일까지 약속할 수는 없소.”"
+};
+const get=id=>document.getElementById(id);
+const buttons=(parent,labels,choose)=>get(parent).replaceChildren(...labels.map((label,i)=>{
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>choose(i);
+  return button;
+}));
+const pick=(parent,active)=>Array.from(get(parent).children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));
+const path='../../../web/dist/assets/';
+let selected=0,kind=1,group=0,option=0;
+function display(index){
+  const old=get('plate').querySelector('video');
+  if(old)old.pause();
+  if(index===-1){
+    const name='turtle-throne', image=new Image();
+    image.alt=texts[name];
+    image.src=path+'scenes/'+name+'-v17.webp';
+    get('plate').replaceChildren(image);
+    get('replay').hidden=true;
+    get('description').textContent='토끼의 말을 골라 보세요. 자라는 뭐라고 답할까요?';
+    pick('variants',-1);
+    return;
+  }
+  option=index;
+  const [name,,clip=name]=works[selected][kind][group][1][index];
+  const view=document.createElement(kind===1?'video':'img');
+  get('description').textContent=texts[name];
+  get('plate').replaceChildren(view);
+  pick('variants',index);
+  get('replay').hidden=kind!==1;
+  const error=()=>{ get('description').textContent='이 자료를 열 수 없습니다. 프로젝트 폴더에서 열어 주세요.'; };
+  view.onerror=()=>{if(view.isConnected)error()};
+  if(kind===1){
+    view.defaultMuted=true;
+    view.muted=true;
+    view.playsInline=true;
+    view.preload='auto';
+    get('replay').textContent='▷ 재생';
+    view.onplaying=()=>{if(view.isConnected)get('replay').textContent='↻ 다시 보기'};
+    view.setAttribute('aria-label',texts[name]);
+    view.src=path+'reactions/cue-'+clip+'.mp4';
+    const start=()=>{
+      view.currentTime=0;
+      view.play().catch(()=>{if(view.isConnected)view.controls=true});
+    };
+    get('replay').onclick=start;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+  }else{
+    get('replay').onclick=null;
+    view.alt=texts[name];
+    view.src=path+'scenes/'+name+'-v17.webp';
+  }
+  history.replaceState(null,'','#'+name);
+}
+function render(index=0) {
+  const [chapter,variants]=works[selected][kind][group];
+  pick('shelf',selected);
+  pick('modes',kind-1);
+  get('locator').textContent=works[selected][0]+'　'+(kind===1&&selected===0&&!group?'혼자 하기':kind===1?'반응 영상':'삽화');
+  get('chapter').textContent=chapter;
+  const groups=works.map(w=>w[kind].length);
+  get('number').textContent=(group+1+groups.slice(0,selected).reduce((a,b)=>a+b,0))+' / '+groups.reduce((a,b)=>a+b,0);
+  buttons('variants',variants.map(x=>x[1]),display);
+  display(index);
+}
+function turn(delta){
+  group+=delta;
+  if(group<0||group>=works[selected][kind].length){
+    selected=(selected+delta+works.length)%works.length;
+    group=delta>0 ? 0 : works[selected][kind].length-1;
+  }
+  render();
+}
+get('prev').onclick=()=>turn(-1);
+get('next').onclick=()=>turn(1);
+for(const [i,btn]of Array.from(get('modes').children).entries()) btn.onclick=()=>{kind=i+1;group=0;render()};
+buttons('shelf',works.map(w=>w[0]),i=>{selected=i;group=0;render()});
+const target=location.hash.slice(1);
+if(target)works.forEach((w,i)=>w.slice(1).forEach((groups,j)=>groups.forEach(([,options],k)=>{
+  const n=options.findIndex(([key])=>key===target);
+  if(n>=0){selected=i;kind=j+1;group=k;option=n}
+})));
+render(target?option:-1);
+</script>
+</html>

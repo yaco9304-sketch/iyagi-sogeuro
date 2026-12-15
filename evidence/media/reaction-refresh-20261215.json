@@ -1,0 +1,4487 @@
+{
+  "date": "2026-12-15",
+  "edition": "ensemble-v18",
+  "license": "미확인 — 생성 서비스와 참조 자료의 이용 조건, 배포 및 출품 권리 별도 확인 필요",
+  "copyright": "프로젝트용 AI 생성물. 권리 귀속 미확인",
+  "flow": {
+    "father-rule": {
+      "path": "output/development/flow-kling-20261215/flow/originals/father-rule.png",
+      "sha256": "e783eba0ee6ee27888b401584970825b9f5335380ae8b0f9708704067f53f967",
+      "bytes": 2259676,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Same middle-aged father in black headwear, ivory robe and beard as references, in moonlit courtyard, shoulders squared, hands tucked deep inside wide sleeves, looking aside to the main hall, tight mouth. Son's view, no other characters. Full bleed watercolor and ink, no borders or writing, head and hands within central 55% so they remain visible on landscape screens, anatomically natural hands. All characters fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/ensemble/h01.webp",
+        "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow/record.md",
+        "output/development/flow-kling-20261215/flow/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:29:37+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/h01.webp",
+          "sha256": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        }
+      ],
+      "selected": true,
+      "usage": "Kling 첫 화면 참조용 원화"
+    },
+    "gildong-room": {
+      "path": "output/development/flow-kling-20261215/flow/originals/gildong-room.png",
+      "sha256": "7f1364883d10e370cfd006903fc218cd7bf192edc85da8bfe0bfd98c486f00e6",
+      "bytes": 2267142,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Mother's view of the same boy in green-grey hanbok from the first reference kneeling in the dim room, silent, looking down at his hands in his lap. A brass lamp on a low table, bedding in the background as in references. No mother visible. Full bleed 4:3 watercolor and ink, no borders or writing; head and hands within central 55% so they remain visible on landscape screens. All characters fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/mother-gildong-pov-v1.webp",
+        "web/dist/assets/scenes/gildong-mother-pov-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow/record.md",
+        "output/development/flow-kling-20261215/flow/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:32:01+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/mother-gildong-pov-v1.webp",
+          "sha256": "6ba8aa7d89ee35a93b8c6ca757c8afd8c449100e36369c0220a0e70dc99f2bc2"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "mother-receives": {
+      "path": "output/development/flow-kling-20261215/flow/originals/mother-receives.png",
+      "sha256": "117b8841df83280917938ff7503af94472133107479e0d47f81146aaa1127cc0",
+      "bytes": 2398300,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Son's view of the same mother, youthful face as first reference, stopped mid-task, looking straight at her son beyond the frame with parted lips, hands still resting on a small white folded cloth, dim oil lamp. No son visible. Full bleed 4:3 watercolor and ink, no borders or writing; head and hands within central 55% so they remain visible on landscape screens. All characters fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+        "web/dist/assets/scenes/gildong-mother-listens.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow/record.md",
+        "output/development/flow-kling-20261215/flow/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:33:37+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-listens.webp",
+          "sha256": "b58d4f1c8ef64a3c23f8e780c6bf8d75248025033bc456679acb805901cca8bb"
+        }
+      ],
+      "selected": false,
+      "usage": "앞뒤 장면의 어머니보다 나이 들어 보인다. mother-listens로 다시 제작했다."
+    },
+    "father-news": {
+      "path": "output/development/flow-kling-20261215/flow/originals/father-news.png",
+      "sha256": "865092bedd14070bf792b917876971169b444e7a33241ae741b4c9014efb942d",
+      "bytes": 2546423,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "The same father older-looking, in the same scholar cap and robe, seated in profile on his wooden veranda listening toward his empty courtyard at dawn, nobody else. Empty courtyard dominates, keep face fully visible near center. He cannot see his son's deeds elsewhere. Full bleed 4:3 watercolor and ink, no borders or writing; head and hands within central 55% so they remain visible on landscape screens. All characters fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/ensemble/h01.webp",
+        "web/dist/assets/scenes/gildong-empty-courtyard-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow/record.md",
+        "output/development/flow-kling-20261215/flow/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:34:55+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/h01.webp",
+          "sha256": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-empty-courtyard-v1.webp",
+          "sha256": "8cacfff3d9fb6fe14a41f6c9a61933cd65fb8f2f1b401df35cfef414c445cc81"
+        }
+      ],
+      "selected": false,
+      "usage": "해 질 무렵의 뜰과 아버지의 연령이 다르다. father-dusk를 선택했다."
+    },
+    "granary-bundles": {
+      "path": "output/development/flow-kling-20261215/flow/originals/granary-bundles.png",
+      "sha256": "e6c5d8586bea0c6cf626395b8c2057225830997705b3a8d2adef3057876ac9ad",
+      "bytes": 2545548,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Several sturdy straw sacks of grain and baskets are carried through the open gate by Joseon commoners under the early dawn light, centered on the weight of one load supported by two men. No fighting, no implements, no money or text, no resolution nor distribution yet. Full bleed 4:3 watercolor and ink matching the references, no borders or writing; heads and hands within central 55% so they remain visible on landscape screens. All characters fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-storehouse.webp",
+        "web/dist/assets/scenes/gildong-hwalbin.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow/record.md",
+        "output/development/flow-kling-20261215/flow/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:36:47+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-storehouse.webp",
+          "sha256": "6b7f1ab66a78ac8d8d91594b606b624dc4fa58b915702665a7f9e44254878abd"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-hwalbin.webp",
+          "sha256": "341277645e7faf89553d332d76c18d2034554462369012e60598a1ffc593ff48"
+        }
+      ],
+      "selected": false,
+      "usage": "짐을 나르는 수레가 없어 곡식의 행선지를 고르기 어렵다. grain-cart로 바꿨다."
+    },
+    "mother-listens": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/mother-listens.png",
+      "sha256": "d91c08e7a4b1522f5abc8d9c01a501539473d28873cec3365e05592f2e074701",
+      "bytes": 2272588,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Use only the reference for this mother's exact age and appearance, a still young woman, smooth face and neat center-parted black hair with the same plain pin, light rose hanbok. Eye-level medium shot from her seated son's viewpoint. Hearing his words, she pauses over a folded ivory garment on her lap and looks directly at him off camera, lips just parted, her fingers at rest. Keep the lamp to her left, bedding at right and blue moonlit paper door. No grey hair or deep lines, no child visible. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-mother-pov-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:40:46+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        }
+      ],
+      "selected": true,
+      "usage": "Kling 첫 화면 참조용 원화"
+    },
+    "father-dusk": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/father-dusk.png",
+      "sha256": "59a399a6c59f3e63a7bf63c54872267d26ccd45d6795b2aa0b90c3d1430d174b",
+      "bytes": 2349965,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Several months later. The EXACT same middle-aged father with trimmed black beard and black scholar cap, ivory robe, small in the frame, at the near edge of his deserted veranda. Seen in side profile looking into the empty stone courtyard as evening falls. Hands folded in wide sleeves, his watchful face near the left of center. Dark indigo blue hillside after sunset, single warm lamp glow behind paper windows. No son, visitors, messenger, letters or sunrise. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+        "web/dist/assets/scenes/gildong-empty-courtyard-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:42:40+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-empty-courtyard-v1.webp",
+          "sha256": "8cacfff3d9fb6fe14a41f6c9a61933cd65fb8f2f1b401df35cfef414c445cc81"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "grain-cart": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/grain-cart.png",
+      "sha256": "5e1138c09abcb06299b05e4cd5cd7637477fe186d3b6ba1ba1a4b747c9867bc5",
+      "bytes": 2408683,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "A low wooden two-wheeled handcart loaded with heavy tied straw sacks of grain passes through the OPEN wooden north gate, late at night, before dawn, same gate, same sturdy cart as reference. View from a traveler beside it, big wooden wheel beside a stone threshold, the load tilting with the uneven ground. One man in Joseon commoner's clothes seen from behind pulls, another pushes, bags never leave the cart. Outside is dark and empty. No crowd or handout, no labels or lettering. Keep the cart and men together near center. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-north-gate.webp",
+        "web/dist/assets/scenes/gildong-storehouse.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:44:24+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-north-gate.webp",
+          "sha256": "c22baba551559fb4815d26727b58736a2abe006cc3b2a8f347a088dee7a3cc55"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-storehouse.webp",
+          "sha256": "6b7f1ab66a78ac8d8d91594b606b624dc4fa58b915702665a7f9e44254878abd"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "king-asks": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/king-asks.png",
+      "sha256": "20263406b070b19775c5c3ec033a121f54dc6e48292eeb852b6d0972c05ac0b6",
+      "bytes": 2387473,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Minister's eye view in the palace. Only the same crowned adult ruler, fully dressed in the same high-collared red and gold court coat with every button closed, turns to the minister off camera. He raises one eyebrow and leans forward with a questioning look and one open palm at waist height turned upwards. Keep face, crown shape and moustache identical. Warm side light from the same window; preserve red curtain at right. No other figure, document, cloth samples or loom. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/ensemble/e02.webp",
+        "web/dist/assets/scenes/emperor-private-report.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:46:23+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/e02.webp",
+          "sha256": "f7ed8f39440d90814395d26b20296d74b85db38144ecafd9f5a5a92f76b6e156"
+        },
+        {
+          "path": "web/dist/assets/scenes/emperor-private-report.webp",
+          "sha256": "34cfaa2e57434d4bfef4dc36f3b60d349ccc742920f3f9173abd1c251b333005"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "king-considers": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/king-considers.png",
+      "sha256": "b6f8fca6af784354954e26fe7a3ddc708bafb76e1a39a4d8653e71c85ddc79d5",
+      "bytes": 2351203,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "The same adult crowned monarch in the same completely fastened red velvet court coat and high white collar. Side view in the palace. Having heard two different accounts he pauses, eyes down, thoughtful, one hand with curled fingers resting on his chin, other arm folded at waist height. Keep the exact curled moustache and crown. Omit the minister, no textile or loom, no documents. Pale daylight, small red drape at right. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/ensemble/e02.webp",
+        "web/dist/assets/scenes/emperor-private-report.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:47:38+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/e02.webp",
+          "sha256": "f7ed8f39440d90814395d26b20296d74b85db38144ecafd9f5a5a92f76b6e156"
+        },
+        {
+          "path": "web/dist/assets/scenes/emperor-private-report.webp",
+          "sha256": "34cfaa2e57434d4bfef4dc36f3b60d349ccc742920f3f9173abd1c251b333005"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "school-listen": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/school-listen.png",
+      "sha256": "a6010996d2ce0ed53b322072d4334a4c5835f7ece641915982552fd3251fd706",
+      "bytes": 2177386,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "From the fully dressed Korean child's eye height, the exact same short-haired teacher in his brown period suit and tie steps aside to listen quietly, bending slightly toward us, one ear turned toward the speaker, hands behind his back. A white winter wall, bare tree and one very distant row of schoolchildren in dark buttoned winter uniforms looking away. The foreground is the teacher alone. No blackboard, no printed lettering, no pointing. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/shirt-teacher-aside.webp",
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:49:34+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/shirt-teacher-aside.webp",
+          "sha256": "a77c52fd17bea16478172a598e34023f64b8767553fa46bf80d50f3901de6bd9"
+        },
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "shirt-gift": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/shirt-gift.png",
+      "sha256": "b423b30a86f3639751867bb1c2d9d141eff59fa0a9b1dd00ab8ee78647baf445",
+      "bytes": 2412684,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Remembered winter evening. Inside the small room in the first reference, the fully clothed mother in a white hanbok and dark blue vest sits beside a low table. Her fully dressed young son in his buttoned brown winter jacket from the second reference quietly offers her a single folded white collared shirt with both hands. They look at each other. Soft yellow light on the folded garment. Just those two, no neighbors, tears or text. Clothes worn throughout. Keep the boy, mother and parcel centered. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/shirt-home-v1.webp",
+        "web/dist/assets/full-story/shirt-clothes-sharing-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:51:26+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/shirt-home-v1.webp",
+          "sha256": "0f30bd3a8949c718bc65caf041390a899e459c3a3430966bdf138b00e9d29a2f"
+        },
+        {
+          "path": "web/dist/assets/full-story/shirt-clothes-sharing-v1.webp",
+          "sha256": "56877cbaa895c13c5acd59a9969a566934ed4ca9941dcf9a0e24034324312541"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "reed-companions": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/reed-companions.png",
+      "sha256": "501bf88a5c5d26af2fc6b70583b6c305a67c435d4397c406162eb063e933d508",
+      "bytes": 2219953,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "The same little dark-blue barn swallow with orange throat and long forked tail perches with two other swallows on three distinct reed stems by the same broad river. All three have folded wings, natural feet and small dark bills. They are studying the direction of the river, the two friends looking back at the main bird. Sunset gold on water, palms in distance, emerald and ochre washes. Exactly three small birds, full bodies and tails visible as one central group. No city, people or lettering. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/prince-nile-v1.webp",
+        "web/dist/assets/scenes/prince-nile-reeds.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:53:26+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/prince-nile-v1.webp",
+          "sha256": "6e291032bd659fc1df65e9ef8dab0f6e27edf6d42a5ea401a91e7b29353d8d31"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-nile-reeds.webp",
+          "sha256": "065113a9211d104615bb0aef548d8f1f0af401761d12da24a52dcea530621ba5"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "reed-landmark": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/reed-landmark.png",
+      "sha256": "de20511af8033185c3bc0f361046c87ab4e3c825ec966463a32cdd94853c28ff",
+      "bytes": 2125544,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "The same single swallow seen from behind and a little to the side, small on a tall reed, looking north over the clear distant bend of the river and the distinctive clump of palms. Its forked tail, folded wings and navy back are clearly visible; perched feet grasp the reed. The curve of the water path is the focal point, sweeping toward the horizon. A quiet landscape, warm gold reflected light. No other birds, people or text. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/prince-nile-v1.webp",
+        "web/dist/assets/scenes/prince-nile-reeds.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:54:43+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/prince-nile-v1.webp",
+          "sha256": "6e291032bd659fc1df65e9ef8dab0f6e27edf6d42a5ea401a91e7b29353d8d31"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-nile-reeds.webp",
+          "sha256": "065113a9211d104615bb0aef548d8f1f0af401761d12da24a52dcea530621ba5"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "turtle-explains": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/turtle-explains.png",
+      "sha256": "451116f2d7913b6f11a5da2bc292188c2f5ff6835cced5481d037d1414062c5b",
+      "bytes": 2421156,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Rabbit's eye-level view of the exact same olive softshell turtle in the same underwater palace. The softshell has just indicated the distant sick king behind it. Its long neck bends back to the seated rabbit just offscreen, its narrow tubular nostrils point a little left and its mouth is slightly open mid-explanation. Feet planted on the floor, smooth flat shell without scales or geometric plates. Keep the distant crowned dragon in red on his throne small and soft in the background, cool blue pillars. No rabbit, symbols or extra animals. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/turtle-hears-v17.webp",
+        "web/dist/assets/scenes/turtle-throne-v17.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:56:37+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-throne-v17.webp",
+          "sha256": "afcc9128ef42c3065c973637913034e90075438792ca7c44263a770b99f9446d"
+        }
+      ],
+      "selected": false,
+      "usage": "자라 등에 딱딱한 등판 무늬가 보인다. 얼굴을 가까이 잡은 turtle-speaks를 선택했다."
+    },
+    "turtle-report": {
+      "path": "output/development/flow-kling-20261215/flow2/originals/turtle-report.png",
+      "sha256": "4240158b86cb32cc73c50d00785b72c255428537dc1f06b7c08159b3fa9abb1d",
+      "bytes": 2453216,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "From the rabbit's low point of view a few steps away, we see the softshell turtle turning to report to the king. Seen from slightly behind, its slim olive neck reaches toward the seated sick dragon in red, tiny tubular nostrils seen in profile. Soft smooth flat shell without any pattern or hexagons. Both remain at a respectful distance, not touching. The king has inclined his head to listen. Keep the same underwater throne, screen and teal pillars. Only these two, no rabbit, no evidence or objects being offered. Full-bleed landscape 4:3 illustrated book in the exact watercolor and fine ink line style of the reference, grounded perspective, natural proportions. All key faces and gestures inside the middle 55%, no panels, letters, words or frames. People fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/turtle-turns-v17.webp",
+        "web/dist/assets/scenes/turtle-throne-v17.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow2/record.md",
+        "output/development/flow-kling-20261215/flow2/settings.png"
+      ],
+      "downloaded": "2026-12-15T00:58:13+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/turtle-turns-v17.webp",
+          "sha256": "62b87e4712a5f22137ce3a221e801880ca3a846c6b2fb170991b1ee0f2bd8c13"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-throne-v17.webp",
+          "sha256": "afcc9128ef42c3065c973637913034e90075438792ca7c44263a770b99f9446d"
+        }
+      ],
+      "selected": false,
+      "usage": "기존 용왕 그림과 같은 구도이고 자라가 가장자리에 걸린다. turtle-bows로 바꿨다."
+    },
+    "turtle-speaks": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/turtle-speaks.png",
+      "sha256": "4abd659246fff30dfd84d7332a8416b8a09db49e645fbfdb0de9545cd4741b50",
+      "bytes": 2244300,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Show the olive SOFTSHELL turtle from the first reference, from a rabbit's low eye level in the blue palace. Close three-quarter view. Its face, flexible smooth neck and chest fill the middle of the image. The snout points LEFT toward the rabbit outside the frame. Mouth just open, explaining what the king asked. Behind it, far to the right softly out of focus, the red-clad king sits on his throne. The smooth leathery softshell back falls outside the frame. No visible shell plates or scales. No rabbit. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/turtle-hears-v17.webp",
+        "web/dist/assets/reading/tokki-king-ill-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:03:40+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78"
+        },
+        {
+          "path": "web/dist/assets/reading/tokki-king-ill-v1.webp",
+          "sha256": "84e55e7f50358574e2d8358a0349573fe4213264c325f4bfd64eedc803f01105"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "turtle-bows": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/turtle-bows.png",
+      "sha256": "00963a4b2e7bf0e531ddd15594cffb4e90c3cc95ca13a7f6e260246e470daece",
+      "bytes": 2481308,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "A new, intimate side view across the turquoise throne room. A small olive SOFTSHELL turtle in the lower LEFT faces RIGHT with its neck stretched, speaking up to the dragon king on the RIGHT who inclines his red-robed upper body towards it. Clear eye contact, a gap of air between the two profiles. Only the back of the turtle's head, the long neck and a glimpse of a smooth unmarked olive shoulder. No visible shell plates, no tortoise. The king's face and long brows fill the right half, throne partly cropped. No rabbit and no other figures. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/turtle-hears-v17.webp",
+        "web/dist/assets/reading/tokki-king-ill-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:05:24+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78"
+        },
+        {
+          "path": "web/dist/assets/reading/tokki-king-ill-v1.webp",
+          "sha256": "84e55e7f50358574e2d8358a0349573fe4213264c325f4bfd64eedc803f01105"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "minister-at-loom": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/minister-at-loom.png",
+      "sha256": "95920e7dd15a6bab7e9a5cfdbe3ff6ffffc61bb0df1c305b53a90a9a5ee58d43",
+      "bytes": 2373164,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "The ruler's point of view across the EMPTY wooden loom inside the weavers' workshop. The EXACT same elderly minister with short silver hair, thin face and high-buttoned navy blue coat with gold buttons is standing at the loom in a medium shot. His eyes turn from the empty space between two timber beams to the ruler just outside the frame. One open palm just above the empty cloth beam, honestly answering. Warm light through one arched window behind. No thread or cloth on the loom. No weavers, court, monarch, companions or any other people. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/ensemble/e01.webp",
+        "web/dist/assets/scenes/emperor-weavers-first-visit.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:07:21+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/e01.webp",
+          "sha256": "758494aa4428e57ca24057879973856383bbac99e0cabeb0427b87cc6054dedc"
+        },
+        {
+          "path": "web/dist/assets/scenes/emperor-weavers-first-visit.webp",
+          "sha256": "1bf6d6e9af4d7e24b6712eea061c8811430713237494a65731108bb931dc00a3"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "shirt-step": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/shirt-step.png",
+      "sha256": "78eefe222be426404a203bf5171cc1ef76a34aca2370c940e75eb837f5962dac",
+      "bytes": 2112197,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "On the same 1920s Korean winter school playground in front of a pale plaster wall, the same child in a russet high-collared school jacket buttoned all the way up and long dark trousers tests how he can move in his jacket. Standing fully visible, he takes a modest step sideways on the packed earth in repaired dark shoes, arms reaching slightly away from his torso for balance, head turned up toward his unseen teacher. Both shoes touch the ground. No other foreground figures. Bare winter branches. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+        "web/dist/assets/scenes/shirt-teacher-aside.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:08:54+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        },
+        {
+          "path": "web/dist/assets/scenes/shirt-teacher-aside.webp",
+          "sha256": "a77c52fd17bea16478172a598e34023f64b8767553fa46bf80d50f3901de6bd9"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "shirt-silence": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/shirt-silence.png",
+      "sha256": "f1a8f34ae576374be145f9b59fd70dcc20dc5cbbe57c285d09fde555fbdf9cbd",
+      "bytes": 2092317,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "From his teacher's standing viewpoint the same Korean schoolboy with short black hair and a brown high-buttoned 1920s school jacket pauses after speaking. His hands rest at his sides. Three-quarter medium close-up as he raises his gaze to his teacher, face calmer, lips closed, dignified. They are standing a little apart from the class in the quiet snow-dusted schoolyard near the same wall and leafless tree. Fellow students far away, indistinct, facing away and occupied with exercise. No tears, no staged smiles, no teacher in frame. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:10:17+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "mother-stay": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/mother-stay.png",
+      "sha256": "ecf8394eb6d0d8cb1ef8ac96ec0096588e4c7817afd9060851d7fc771307462f",
+      "bytes": 2265810,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "The same young Korean mother in her pale rose jeogori with smooth face and hair gathered behind, seated on the floor of her room. She has just heard that her son is frightened. She inclines her body toward the empty place beside her, indicating that he can sit a little longer. One palm faces down, touching the mat at her side, other hand rests in her lap. Seated son’s eye-level view. Same lit oil lamp at the LEFT, blue moonlight through paper lattice behind, folded bedding at the right. Only the mother appears. Compassionate, not crying. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+        "output/development/flow-kling-20261215/flow2/originals/mother-listens.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:12:00+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        },
+        {
+          "path": "output/development/flow-kling-20261215/flow2/originals/mother-listens.png",
+          "sha256": "d91c08e7a4b1522f5abc8d9c01a501539473d28873cec3365e05592f2e074701"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "lamp-pause": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/lamp-pause.png",
+      "sha256": "64c7d45ac923f0edc840f617186d4e4f610eec0b1205a231bbf4dd169a129784",
+      "bytes": 2201037,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Close still life from a young boy's seated perspective inside a Joseon room. The boy and his mother have fallen silent, gazing into the flame. An old brass oil lamp with a SINGLE tapered yellow flame on its low wooden stand is now large and central, wick clearly visible. Quiet circle of reflected warm light on woven floor mat. To the right are an ivory garment neatly folded and just the hem of a soft rose hanbok, behind them soft cool blue paper lattice doors. No faces, hands, figures, books or lettering. Calm, subdued late-night light. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "output/development/flow-kling-20261215/flow2/originals/mother-listens.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:13:03+09:00",
+      "references": [
+        {
+          "path": "output/development/flow-kling-20261215/flow2/originals/mother-listens.png",
+          "sha256": "d91c08e7a4b1522f5abc8d9c01a501539473d28873cec3365e05592f2e074701"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "ruby-breeze": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/ruby-breeze.png",
+      "sha256": "c67f93615a24d6101b655027738d3b08a87514426e793e4cf16b662aafdcce41",
+      "bytes": 2190286,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Keep the same room seen through the open window with the same young boy lying tucked up to his shoulders under the blankets in his narrow iron bed on the right, damp white cloth on forehead, eyes just closed in relief, firelit face. At center a single small dark-blue and russet swallow hovers beside his forehead, wings lifted to fan the child, forked tail. On the left the little ruby glints on the wooden table beside the silver sewing thimble and the white embroidery with purple flowers. Keep the same amber lamp, shadows, and blue night window behind. No second bird, no other characters. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/seamstress-table-pov-v6.webp",
+        "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:14:58+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/seamstress-table-pov-v6.webp",
+          "sha256": "90e691a1842fb644df7f978f090521be829a31a02d6700bd81b3ab4f7aef7e65"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+          "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "gold-return": {
+      "path": "output/development/flow-kling-20261215/flow3/originals/gold-return.png",
+      "sha256": "9a5b79c4dd84f253a4ed46e9a3ba5f7afbe482abaf06490d24b407f765e3307e",
+      "bytes": 2461815,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "A close quiet moment at the feet of the same motionless prince STATUE after the gold has been given away. Composition at the level of the stone plinth. One small navy swallow with russet throat has just returned and folds its wings, looking up beside the much larger DULL GREY LEAD feet and draped hem of the statue. Only the boots and lower hem of the metal statue are in the frame, no upper body. Worn matte grey, no gold or jewels left anywhere. Behind are the same slate rooftops and glow of far-off windows in winter blue twilight. Show the bird clearly, slim beak, two feet resting on the stone, forked tail. One full-bleed horizontal 4:3 storybook illustration in the reference’s soft watercolor washes and precise fine ink outlines. Keep faces, hands and the action in the central two thirds, with breathing room around them. Anatomically natural. No text, no inset or border, no caption. Everyone is fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/ensemble/p04.webp",
+        "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow3/record.md",
+        "output/development/flow-kling-20261215/flow3/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:16:37+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/p04.webp",
+          "sha256": "d840bd6e2672543734a034caddf2d83d95f81e6944f154f27375544572f3fec4"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+          "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "shore-foam": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/shore-foam.png",
+      "sha256": "3264ff3c9f005eae9d165e89e2965459eabeaee12ed3fcc6cdff7a095be10f8d",
+      "bytes": 2313871,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. In bright daylight at a Korean beach, a rabbit and a Korean softshell turtle have BOTH stayed right at the waterline. Only two animals in the entire painting. A very thin line of white sea foam simultaneously washes over the tips of the rabbit paws on left and the front feet of the turtle at right. The rabbit has stopped and turned to listen at a distance of one head; long ears upright. Profile view low at shore level. Softshell has smooth low olive shell without hexagon plates, fleshy extended neck and small slightly protruding snorkel nose, NO tortoise scales. Compact pair in middle third, blue sea and distant wooded rocky hills. No clothes. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/reading/tokki-shore-v1.webp",
+        "web/dist/assets/scenes/turtle-hears-v17.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:24:33+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/reading/tokki-shore-v1.webp",
+          "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "shore-footprints": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/shore-footprints.png",
+      "sha256": "46426dd394053b9c3eddbc59957cdf37744adc0fb267d22bc129f0184a0f2729",
+      "bytes": 2252631,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. A wide curving strip of sand at the same Korean shore. Only a brown rabbit and a small softshell turtle. Looking diagonally DOWN across the tide line. At left, rabbit is paused with hind feet just in wet sand at the water edge, looking back over its shoulder. At right, the turtle has just stepped UP the beach and is fully out of the water on DRY sand, a short line of paired flipper impressions in the sand behind it. The animals are still very close, within reach of a quiet voice. Waves along left edge only. Smooth low olive shell with no hexagonal plates, long soft neck and small snorkel nose, not a tortoise. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/reading/tokki-shore-v1.webp",
+        "web/dist/assets/scenes/turtle-hears-v17.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:26:02+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/reading/tokki-shore-v1.webp",
+          "sha256": "fc49266fc539fd444ed5858161655ad4e5fcd77ab2be5ea30465392c7e120ea0"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78"
+        }
+      ],
+      "selected": false,
+      "usage": "자라 등에 단단한 판처럼 보이는 무늬가 있다. 매끈한 등판이 보이는 shore-tracks로 교체했다."
+    },
+    "dawn-son": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/dawn-son.png",
+      "sha256": "5b7c5f641019e5d825614fa4a4de60eae35258cbec9ebd53d78bcbec3bd0c85b",
+      "bytes": 2549044,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. From the seated father’s point of view, the same youthful son with long black braid, fine angular cheeks and muted sage hanbok is alone in the frame in a Joseon domestic courtyard. It is the NEXT MORNING, sunlight strikes the low stone wall, tiled roof, pine and the right side of the boy’s face. He looks directly towards his seated father with restrained resolve, explaining that he will need to go. Head and torso, folded hands tucked in sleeves, low eye level. No moon, night, hat, other person, bag or props. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+        "web/dist/assets/scenes/gildong-morning-detail.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:28:32+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+          "sha256": "86b9fbbf22f80a99add464188c879eabbe2e52533bf62703b602641e6537389f"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-morning-detail.webp",
+          "sha256": "0b46d1f580ee06b36eb5f275ab0b03982b609812ac36692de6b16e55d11684db"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "dawn-father": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/dawn-father.png",
+      "sha256": "7931ab8ba4b38e1d7e9af1374bc87a92db129ab657c8ecd47f8ab52703daaa3c",
+      "bytes": 2569616,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. From the departing son’s eye level in a Joseon courtyard, his father in the same soft off-white robe, neat black scholar cap, short dark beard with grey strands and familiar eyebrows as reference 1 looks directly toward his son. Just ONE person in the frame. The father’s face softens a little as he wishes the son a safe journey, his lips barely parted, one hand hesitantly extended within his sleeve. Medium shot, father fills the central half. Warm EARLY MORNING sunlight on paper doors and stone wall as in reference 2. No moon or night. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/ensemble/h01.webp",
+        "web/dist/assets/scenes/gildong-morning-detail.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:30:06+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/h01.webp",
+          "sha256": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-morning-detail.webp",
+          "sha256": "0b46d1f580ee06b36eb5f275ab0b03982b609812ac36692de6b16e55d11684db"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "gate-notice": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/gate-notice.png",
+      "sha256": "dac380e50098bde369fbb2746c7904278248be2fdf25cb533614f54128fff6a1",
+      "bytes": 2426200,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. On the SAME wooden plank gate below grey roof tiles AFTER the handcart has gone, a single long narrow strip of pale mulberry paper pinned to the gate at eye level. This is the first quiet hour before dawn. Oblique angle, ink brush calligraphy painted VERTICALLY exactly “활빈당 행수 홍길동” in Korean, three small vertical clusters with narrow spaces down the paper. Only this heading, no other signs or writing. No humans in frame. One central narrow strip of paper must be fully in view. Emphasize coarse timber, the loose lower corner lifted slightly by a breeze, faint glow beyond the compound. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-north-gate.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:31:15+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-north-gate.webp",
+          "sha256": "c22baba551559fb4815d26727b58736a2abe006cc3b2a8f347a088dee7a3cc55"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "gate-bare": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/gate-bare.png",
+      "sha256": "08047f5f4dff17c610f79e0ebd04a25389cae4efdad1014d8a1c50a97a89873e",
+      "bytes": 2433674,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. Same North Gate with cart GONE. The wooden leaves are closed, bare timber. Below the gate two parallel handcart wheel ruts lead away across packed earth to the lower right edge, a few scattered grains of rice. Wide, quiet view from across the path. First pale pre-dawn light behind the grey tile roofs. No paper, marks on the gate, sign, writing, people, sacks, or cart. Preserve the distinctive gate and plaster wall. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-north-gate.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:32:24+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-north-gate.webp",
+          "sha256": "c22baba551559fb4815d26727b58736a2abe006cc3b2a8f347a088dee7a3cc55"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "last-jewel": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/last-jewel.png",
+      "sha256": "4041f91059b85787b95f673e5262c37528a0b6b0eee6b8b885b0b8660530ffaa",
+      "bytes": 2368756,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. Moments AFTER the last blue jewel has been given away. From a close perch at the top of the column, one barn swallow seen in three quarter back view with one small rust-red cheek and long forked tail looks UP at his friend. The prince is an immobile cast metal statue with a simple crown. His cloak, golden face, hair and arms are still covered with gold leaf. Both eyes are now smooth empty gold eyelids, NO BLUE JEWEL OR COLOURED EYES. No jewels anywhere. Medium close shot of the GOLDEN face with eyes closed, noble brow on right, the perched swallow on the stone ledge on left. Deep blue early winter sky over a distant old European city. Exactly two subjects, no other people. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/reactions/gold-leaf-request-v2.webp",
+        "web/dist/assets/scenes/prince-swallow-pov-v1.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:34:19+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/reactions/gold-leaf-request-v2.webp",
+          "sha256": "3879c7c20205fd14a5f6465238538c752e96836ad47398e54fc3aae30a636553"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+          "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "winter-yard": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/winter-yard.png",
+      "sha256": "f824fcd49e91d05df1fe14341b12ef85ed4c7e4f8badff43d631e68e07f17e08",
+      "bytes": 2097338,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. A calm full-figure view from the teacher’s eye level in the same early twentieth century Korean school courtyard the next morning. The same schoolboy stands with both feet together, his short brown school jacket buttoned all the way, his grey trousers patched and worn just below his knees, wearing the two handwoven straw sandals from reference 2. His hands hang relaxed, he has just finished speaking and looks up at his teacher. Supportive respectful portrait, composed, no tears and no dramatic distress. Both feet and his whole head MUST be comfortably inside the central 72% height. Far behind, a few indistinct pupils doing exercises and leafless trees. No hats, school bags, signs or modern items. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+        "web/dist/assets/ensemble/s05b.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:36:09+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        },
+        {
+          "path": "web/dist/assets/ensemble/s05b.webp",
+          "sha256": "d822a1f9b2ac22f57833b1b2f43c0ffad5377bbfa478ed603d806effaa44e10e"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "street-sleeve": {
+      "path": "output/development/flow-kling-20261215/flow4/originals/street-sleeve.png",
+      "sha256": "c4aa607e115ba824d9ace79b1db965256a667626a597fa980724c85dcfd54dff",
+      "bytes": 2693297,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "Paint an original single full-bleed 4:3 illustration for a Korean literary reader. Handmade transparent watercolor on cream paper, delicate varied dark ink contours and soft granulation. Match the uploaded references closely for characters and place, but compose the new moment. Same European town during the parade. From the minister’s eye level, a single adult villager in a plain grey wool cap and muted olive medieval tunic has just caught hold of the silver-haired minister’s blue sleeve. Only the minister’s deep blue fabric sleeve is visible, diagonally from the lower left, and the villager gently holds the cloth at center. The villager turns to his right to tell the next person what he has just heard. Faces in a crowd behind him, banners and half-timbered houses in warm daylight. Focus on the villager’s face and the hand holding cloth. Ordinary people talking, not a fight. No king, no child, no ceremonial cape, no writing. Keep all narrative details together within the middle 78% of the picture, especially clear of the bottom-right corner. No caption, logo, border, split panels, CG or anime.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/march-minister-v17.webp",
+        "web/dist/assets/scenes/emperor-listening.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow4/record.md",
+        "output/development/flow-kling-20261215/flow4/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:38:26+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/march-minister-v17.webp",
+          "sha256": "3badb85e1325f5d9971fe8f5840bb6f871f3b4c2bc364f8a15272b281eeff21e"
+        },
+        {
+          "path": "web/dist/assets/scenes/emperor-listening.webp",
+          "sha256": "f1464625ecf286bd6e2c56721670f27dce3c881690601fab7a1c8182f8ae0630"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "jacket-offer": {
+      "path": "output/development/flow-kling-20261215/flow5/originals/jacket-offer.png",
+      "sha256": "4b8be1f51d00678a16df9059eca2ed0985b8797831752a0e495f768c337994db",
+      "bytes": 2149598,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "One original full-bleed 4:3 picture for a literary reader. Delicate watercolor washes on warm paper, subtle varied ink lines, natural anatomy and perspective, same hand-painted style, characters, location and clothing as the provided references. It is the moment AFTER the shoe test. Seen from his teacher's position on a 1920s winter Korean school playground, Changnam is now standing still and asking whether he can join the exercise line WITHOUT taking off his jacket. The same boy, exactly the same black hair and brown buttoned high-collar winter school jacket, facing us. A fresh waist-up composition, his left hand gently touches the front of his closed jacket at chest level. He is looking past us toward the teacher, slightly parted lips. The other hand is at his side out of frame. Three classmates in white and grey practicing arm stretches in the distance beside the same pale stone wall. No visible teacher, no one is undressing. Keep all faces, hands and important details within the central 68 percent, the bottom right corner is empty scenery. No labels, type, decorative border, watermark or panels, no modern items, everyone fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/shirt-step-v18.webp",
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow5/record.md",
+        "output/development/flow-kling-20261215/flow5/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:48:09+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/shirt-step-v18.webp",
+          "sha256": "c861d34ede24e004a0a5ea80bd6fe125de7cd49eea78ac4eff17f3aaa6310af2"
+        },
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "shore-tracks": {
+      "path": "output/development/flow-kling-20261215/flow5/originals/shore-tracks.png",
+      "sha256": "6aec0ae9f270c4e3235160442662b1133bd541722033c311dafbb2a80d28f271",
+      "bytes": 2201377,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "One original full-bleed 4:3 picture for a literary reader. Delicate watercolor washes on warm paper, subtle varied ink lines, natural anatomy and perspective, same hand-painted style, characters, location and clothing as the provided references. The two animals have changed position. A small brown rabbit facing right has stopped IN a very shallow wet ripple, seawater touching all four paws. The Korean softshell turtle faces left towards the rabbit, already up on DRY light tan sand, four short tracks trailing behind. The water edge runs between them from top center to bottom left. Set the rabbit at 32% width, turtle at 66% width. Diagonal view slightly from above. A gently sloping empty Korean seashore with a pine bough from the far left. Most important detail is the very low, FLAT, SOFT, perfectly PLAIN olive-grey LEATHERY back blending into the turtle's skin, a single smooth wash like a wet leaf, no plates, no scales, no mosaic, NO hexagonal pattern anywhere. Snorkel-like nose. Just one rabbit and one softshell turtle of equal visual weight at speaking distance. Show the whole bodies. Keep all faces, hands and important details within the central 68 percent, the bottom right corner is empty scenery. No labels, type, decorative border, watermark or panels, no modern items, everyone fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "output/development/flow-kling-20261215/flow4/originals/shore-foam.png",
+        "web/dist/assets/scenes/turtle-hears-v17.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow5/record.md",
+        "output/development/flow-kling-20261215/flow5/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:49:57+09:00",
+      "references": [
+        {
+          "path": "output/development/flow-kling-20261215/flow4/originals/shore-foam.png",
+          "sha256": "3264ff3c9f005eae9d165e89e2965459eabeaee12ed3fcc6cdff7a095be10f8d"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "shore-tide": {
+      "path": "output/development/flow-kling-20261215/flow5/originals/shore-tide.png",
+      "sha256": "63bfd41c1fa5c56e600bcc6fb65fb77aac8035b73dbf0c0aac074311c49c23ad",
+      "bytes": 2189382,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "One original full-bleed 4:3 picture for a literary reader. Delicate watercolor washes on warm paper, subtle varied ink lines, natural anatomy and perspective, same hand-painted style, characters, location and clothing as the provided references. Same Korean bay. Two small animals gazing at each other face to face at the WATER'S EDGE. Paint a single shallow ripple of sea foam passing across and overlapping BOTH the rabbit's paws and the turtle's front toes in the foreground. Brown rabbit sitting on LEFT one third, whiskers and ears upright. Smaller Korean softshell turtle on RIGHT, at two thirds of the width, with a low, smooth, plain leathery olive back and snorkel nose, reaching its neck towards the rabbit. No shell markings or hexagons. Do not crop any body part. Low view at the waterline. Include a quiet stretch of blue sea and one distant pine tree. The scene is calm, only these two animals. Keep all faces, hands and important details within the central 68 percent, the bottom right corner is empty scenery. No labels, type, decorative border, watermark or panels, no modern items, everyone fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "output/development/flow-kling-20261215/flow4/originals/shore-foam.png",
+        "web/dist/assets/scenes/turtle-hears-v17.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow5/record.md",
+        "output/development/flow-kling-20261215/flow5/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:50:53+09:00",
+      "references": [
+        {
+          "path": "output/development/flow-kling-20261215/flow4/originals/shore-foam.png",
+          "sha256": "3264ff3c9f005eae9d165e89e2965459eabeaee12ed3fcc6cdff7a095be10f8d"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78"
+        }
+      ],
+      "selected": false,
+      "usage": "두 동물이 물가에 있지만 자라의 등에 각진 무늬가 나타났다. 바위와 소나무가 이어지고 등판이 매끈한 shore-foam을 유지했다."
+    },
+    "brother-reply": {
+      "path": "output/development/flow-kling-20261215/flow5/originals/brother-reply.png",
+      "sha256": "be0cdbbf28242d6c137b043b24d689325df639527480acdfdc8242c99adae3fc",
+      "bytes": 2479618,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "One original full-bleed 4:3 picture for a literary reader. Delicate watercolor washes on warm paper, subtle varied ink lines, natural anatomy and perspective, same hand-painted style, characters, location and clothing as the provided references. Joseon Korea. Hong Gildong is allowed to address his older brother as brother for the first time. Matching exactly the two boys at their desks in the reference, Gildong, sage-green hanbok, long black plait, in soft profile on the LEFT is addressing the slightly older brother in slate blue hanbok on the RIGHT. That brother has just stopped reading and is looking up at Gildong from a seated position, a moment of mild surprise and hesitation. A short wooden table and a single open thread-bound book, no discernible text. Both faces in focus, modest daylight through pale hanji lattice windows. Exactly two boys in the foreground, no father, no other person. Preserve subdued gestures. Neither child is kneeling to bow. Keep all faces, hands and important details within the central 68 percent, the bottom right corner is empty scenery. No labels, type, decorative border, watermark or panels, no modern items, everyone fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/full-story/gildong-brothers.webp",
+        "output/development/flow-kling-20261215/flow4/originals/dawn-son.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow5/record.md",
+        "output/development/flow-kling-20261215/flow5/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:52:33+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/full-story/gildong-brothers.webp",
+          "sha256": "d9d2fb0476fd7fb3592478a9707bd58f1cc7b579223e6fbb2690ab23d12482bc"
+        },
+        {
+          "path": "output/development/flow-kling-20261215/flow4/originals/dawn-son.png",
+          "sha256": "5b7c5f641019e5d825614fa4a4de60eae35258cbec9ebd53d78bcbec3bd0c85b"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "father-study": {
+      "path": "output/development/flow-kling-20261215/flow5/originals/father-study.png",
+      "sha256": "4dd4bd97b87a0fa43a6ccb9ab08b2023bdfbcd0f1efc94740f03faba83862d2e",
+      "bytes": 2430545,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "One original full-bleed 4:3 picture for a literary reader. Delicate watercolor washes on warm paper, subtle varied ink lines, natural anatomy and perspective, same hand-painted style, characters, location and clothing as the provided references. Joseon Korea. The first time his father has come privately to ask Gildong why he keeps studying. A modest quiet study, low floor table and open ink-brush book, without legible letters. Child Gildong with a dark plait and muted green hanbok on the left turns from his book to look at his father. His father in cream hanbok with black traditional scholar hat and neatly trimmed dark beard, seated cross-legged facing the child on the right, thoughtful, silently listening. Both of them seated on the same floor, natural line of sight between them. A single small oil lamp by the paper window; dusk. No additional persons. Keep all faces, hands and important details within the central 68 percent, the bottom right corner is empty scenery. No labels, type, decorative border, watermark or panels, no modern items, everyone fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "output/development/flow-kling-20261215/flow4/originals/dawn-father.png",
+        "web/dist/assets/full-story/gildong-crow.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow5/record.md",
+        "output/development/flow-kling-20261215/flow5/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:54:09+09:00",
+      "references": [
+        {
+          "path": "output/development/flow-kling-20261215/flow4/originals/dawn-father.png",
+          "sha256": "7931ab8ba4b38e1d7e9af1374bc87a92db129ab657c8ecd47f8ab52703daaa3c"
+        },
+        {
+          "path": "web/dist/assets/full-story/gildong-crow.webp",
+          "sha256": "7397fd99ccef77813b199e75f54882be422acc1797b4c65df473edd50d0afdfa"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "match-lane": {
+      "path": "output/development/flow-kling-20261215/flow5/originals/match-lane.png",
+      "sha256": "14fce1f7492b96b8e0bd6f0689dd2c553795946b085885efd4382e564679e644",
+      "bytes": 2600936,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "One original full-bleed 4:3 picture for a literary reader. Delicate watercolor washes on warm paper, subtle varied ink lines, natural anatomy and perspective, same hand-painted style, characters, location and clothing as the provided references. A recollection from the swallow's viewpoint high above a 19th century European town street, moments AFTER the match girl received the brilliant blue stone. Same young match seller as the reference, fully dressed in long brown dress and wool shawl, child with dark loose hair and bare feet, smiling, seen well from the SIDE hurrying home along the wintry stone lane, her hands gently closed together against her chest, hidden inside the shawl as she keeps the jewel safe. Cool evening sky, warm light from windows and a small pool of lamplight on damp paving stones, no rain. One figure only, full figure in mid stride, shawl slightly fluttering. Do not introduce other figures, bird, statue, captions or lettering. Keep all faces, hands and important details within the central 68 percent, the bottom right corner is empty scenery. No labels, type, decorative border, watermark or panels, no modern items, everyone fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/prince-match-look.webp",
+        "web/dist/assets/scenes/prince-matchgirl-observation-v5.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow5/record.md",
+        "output/development/flow-kling-20261215/flow5/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:55:53+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/prince-match-look.webp",
+          "sha256": "dcaf6f544a9bbfe5eb41a299ab8dfcbb624b54c3dc51f4d71e39d0d2b08badc9"
+        },
+        {
+          "path": "web/dist/assets/scenes/prince-matchgirl-observation-v5.webp",
+          "sha256": "ec9cb449ff41018175d3cafbc768da7f018a9614795d087e60931ffe0d8c956d"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    },
+    "royal-return": {
+      "path": "output/development/flow-kling-20261215/flow5/originals/royal-return.png",
+      "sha256": "ce31eec29e989560bcf45a75ea6ec73c3b861cae13b05b738f51783077e24442",
+      "bytes": 2354270,
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "setting": "1K · 4:3 · x1 · 0 credits displayed",
+      "prompt": "One original full-bleed 4:3 picture for a literary reader. Delicate watercolor washes on warm paper, subtle varied ink lines, natural anatomy and perspective, same hand-painted style, characters, location and clothing as the provided references. A private audience. From the point of view of the silver-haired minister entering the royal study after leaving the weavers to report. Seen past the edge of an open door, the moustached King in the same red brocade coat and modest crown stands by tall windows and red curtains, hands still behind his back, watching and waiting gravely. The painting shows exactly ONE person, the King. He has not yet heard a word. Daylight from left, doorway framing the right edge. The minister and the weavers are outside the frame. No loom, no cloth sample, no paper, no letters. Keep all faces, hands and important details within the central 68 percent, the bottom right corner is empty scenery. No labels, type, decorative border, watermark or panels, no modern items, everyone fully clothed.",
+      "source_page": "https://flow.google.com/",
+      "reference_input": [
+        "web/dist/assets/scenes/emperor-private-report.webp",
+        "web/dist/assets/scenes/king-asks-v18.webp"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/flow5/record.md",
+        "output/development/flow-kling-20261215/flow5/settings.png"
+      ],
+      "downloaded": "2026-12-15T01:57:24+09:00",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/emperor-private-report.webp",
+          "sha256": "34cfaa2e57434d4bfef4dc36f3b60d349ccc742920f3f9173abd1c251b333005"
+        },
+        {
+          "path": "web/dist/assets/scenes/king-asks-v18.webp",
+          "sha256": "e1cf9b7f1bb0560a95dacef93569f984e9eebb129ef4778fa30213c539739134"
+        }
+      ],
+      "selected": true,
+      "usage": "장면 삽화용 원화"
+    }
+  },
+  "kling": {
+    "turtle-hears": {
+      "path": "output/development/flow-kling-20261215/kling/originals/turtle-hears.mp4",
+      "sha256": "5bff536845fe6d299728951a769e8d8115fabe16e33680dbf5383f05d22e3435",
+      "bytes": 2761072,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "Locked camera, a single three-second hand-painted watercolor shot. The same olive softshell turtle has just heard a question from the left. Keeping both forefeet, its shell, and the palace fixed, it blinks once, tips its slender snout slightly toward the unseen speaker on the left, then raises its chin a little and holds that attentive listening pose. Very subtle movement of the eye, throat and long neck. The mouth stays shut, no nod of agreement. Preserve the narrow nostrils and ink edges precisely, unchanged proportions, still paper texture. No pan, zoom, camera shake, bubbles, text, speech, new creatures or objects.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/turtle-hears.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:29:30+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/turtle-hears.png",
+        "sha256": "0b3b332c4792d4b7349dfa3c6cc63410aef6ce8800b00ea919225689270cf546",
+        "bytes": 1203126
+      },
+      "reference": {
+        "path": "web/dist/assets/scenes/turtle-hears-v17.webp",
+        "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78",
+        "bytes": 196212
+      },
+      "crop": null,
+      "selected": true,
+      "usage": "선택에 따른 반응 영상 원본"
+    },
+    "father-rule": {
+      "path": "output/development/flow-kling-20261215/kling/originals/father-rule.mp4",
+      "sha256": "5ce329335a2c6dc79d187312af7de3a99bd07091ce4eba43fa01f104da73c7b6",
+      "bytes": 2724074,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "In the moonlit courtyard the father has just invoked the strict rule of his household. Keep this same single middle-aged Joseon scholar in his ivory robe. With his hands folded inside the sleeves, he looks a little farther toward the lit window on the right, pauses, closes his eyes for a beat, then lowers his gaze. He is conflicted, quiet, not angry. A very small breath moves his shoulders. Three seconds in one locked-off shot. The brush lines, beard, cap, clothing, tree, tiles, moon and light stay faithful to this watercolor illustration. No talking, no bowing, no extra people or lettering, no camera movement or cut.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/father-rule.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:35:05+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/father-rule.png",
+        "sha256": "f033446d35ab3a4f3d4598221e5001f76465fb99ea806acae5380079694e872b",
+        "bytes": 1480792
+      },
+      "reference": {
+        "path": "output/development/flow-kling-20261215/flow/originals/father-rule.png",
+        "sha256": "e783eba0ee6ee27888b401584970825b9f5335380ae8b0f9708704067f53f967",
+        "bytes": 2259676
+      },
+      "crop": [
+        8,
+        0,
+        960,
+        816
+      ],
+      "selected": true,
+      "usage": "선택에 따른 반응 영상 원본"
+    },
+    "swallow-route": {
+      "path": "output/development/flow-kling-20261215/kling/originals/swallow-route.mp4",
+      "sha256": "9aaf90a386f2c532868e8e1aebbfd6114cf196c12d2e245fea51888a289bad2d",
+      "bytes": 3075946,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "On a high stone ledge a small barn swallow has just been asked where it is going. Its feet keep their grip while it pivots its head from the sky to look over the moonlit roofs to the right. It lifts its folded wings a fraction, settles them again, then looks up toward the speaker, without taking off. Keep the red throat, slender bill, two long forked tail feathers and exact blue plumage. Only this swallow moves. Steady tripod, one continuous three-second shot, the same quiet watercolor wash and fine ink drawing throughout. No camera move, cuts, text, extra birds, changes to the moon or architecture, or objects in the bill.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/swallow-route.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:35:32+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/swallow-route.png",
+        "sha256": "14a682dc86874169c3ca86741d7bf031f352611f215ac57009670b7d7ece4b7f",
+        "bytes": 2283337
+      },
+      "reference": {
+        "path": "web/dist/assets/scenes/prince-swallow-pov-v1.webp",
+        "sha256": "be41c17977a01fe54060e39d78f5a39ee1bab30546c4c997a1411e10707fc3af",
+        "bytes": 308136
+      },
+      "crop": null,
+      "selected": true,
+      "usage": "선택에 따른 반응 영상 원본"
+    },
+    "welcome": {
+      "path": "output/development/flow-kling-20261215/kling/originals/welcome.mp4",
+      "sha256": "052d2efc1fc52d6c17dd9bd5eef94227b5fb8177ba8e3642a9caf27ebd956df4",
+      "bytes": 2828166,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "Two fully dressed Korean schoolboys stand in the snowy schoolyard in winter. The child in grey on the right takes a single small step toward the right to make room. With his open hand he gestures gently to the space next to him. The hesitant child in brown follows that hand with his eyes and looks back up at his friend. The children do not touch. Keep them both fully in frame and preserve the exact anatomy, dark buttoned winter jackets and age of the boys. The adult in the background stays where he is. A still tripod shot in hand-painted watercolor, only three seconds. No change in viewpoint, no waving to camera, no bow, no running, no dialogue, no other people or text.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/welcome.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:37:12+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/welcome.png",
+        "sha256": "ce9d54ceb07985dd137cfc047597befabd303d77036a909047ee7b71becff313",
+        "bytes": 1064633
+      },
+      "reference": {
+        "path": "web/dist/assets/scenes/welcome-changnam-v17.webp",
+        "sha256": "7034ed557349be07846b110b5b0e86e1a58972e8434a34b70f6808fdf8a63d91",
+        "bytes": 173306
+      },
+      "crop": null,
+      "selected": false,
+      "usage": "친구가 자리를 내주는 대신 창남이 쪽으로 다가간다. make-room을 다시 생성했다."
+    },
+    "minister": {
+      "path": "output/development/flow-kling-20261215/kling/originals/minister.mp4",
+      "sha256": "6ed486411bd2ee5d370417eba68dad14013a33dbdc73dfa19adecefd2453af89",
+      "bytes": 4009938,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "Under the procession canopy this elderly court minister quietly delivers news he heard on the street. In one restrained motion he glances toward the townsfolk on the left, turns his eyes back toward the listener and leans slightly forward, lips moving a little. His hand stays against his own chest. Keep exactly the same face, hair, high dark-blue collar and gold buttons. The onlookers stay in their places. A single fixed point of view; no zoom, pan, shake or cut. Three seconds of hand-drawn watercolor and fine ink on paper with only the minister moving. No other foreground people, no crown, no lettering or subtitles.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/minister.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:37:41+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/minister.png",
+        "sha256": "82a61627721d0e6c4909c96206a1dfd0deeecdbdf089df2d302589482852a386",
+        "bytes": 1536767
+      },
+      "reference": {
+        "path": "web/dist/assets/scenes/march-minister-v17.webp",
+        "sha256": "3badb85e1325f5d9971fe8f5840bb6f871f3b4c2bc364f8a15272b281eeff21e",
+        "bytes": 291408
+      },
+      "crop": null,
+      "selected": true,
+      "usage": "선택에 따른 반응 영상 원본"
+    },
+    "make-room": {
+      "path": "output/development/flow-kling-20261215/kling/originals/make-room.mp4",
+      "sha256": "69d765deffd592d3e2009054a8628645b2fc16d14f64dcd641ddaffe98c9bb1f",
+      "bytes": 2672251,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "A small space opens between two classmates. Static camera, no following the motion. At the beginning the two boys in the foreground each take ONE short step AWAY from one another, opening a clear gap at center. The smiling boy in gray on our right motions with one open palm to that empty patch of ground BETWEEN them, inviting the brown-jacketed boy. The boy in brown looks down at that spot and then up with a small smile. Leave a visible arm's length of empty space between them as they pause. Keep both boys on screen, upright, separated, wearing their same buttoned winter uniforms. The background wall, tree, and distant figures are perfectly stationary. Ink and translucent watercolor, exact original faces and clothing. No touching, no handshakes, no talking, no camera move, no zoom, no text.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/make-room.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:40:32+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/make-room.png",
+        "sha256": "ce9d54ceb07985dd137cfc047597befabd303d77036a909047ee7b71becff313",
+        "bytes": 1064633
+      },
+      "reference": {
+        "path": "web/dist/assets/scenes/welcome-changnam-v17.webp",
+        "sha256": "7034ed557349be07846b110b5b0e86e1a58972e8434a34b70f6808fdf8a63d91",
+        "bytes": 173306
+      },
+      "crop": null,
+      "selected": true,
+      "usage": "선택에 따른 반응 영상 원본"
+    },
+    "mother-listens": {
+      "path": "output/development/flow-kling-20261215/kling/originals/mother-listens.mp4",
+      "sha256": "01c540517b4f475d64ff4d22cbbb5503ebe9e72a49552d33cc0712db005361b0",
+      "bytes": 2443333,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "The mother is listening to her son's account of a conversation in the courtyard. The same young Korean woman in a dusty rose hanbok stops folding the ivory garment on her lap, lifts her eyebrows with quiet concern and leans forward a little toward the unseen seated boy. She looks at him intently. A small flame trembles on her left. Her two hands remain resting on the same folded fabric. No new gestures or people enter the room. Keep the face, hairpin, hand-drawn fine ink edges, paper and watercolor texture faithfully intact. One completely stationary three-second shot. No tears, no smiles, speech, camera motion, captions, zoom or cuts.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/mother-listens.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:42:17+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/mother-listens.png",
+        "sha256": "0e94307f76047b03f309c836652288db48f8571010cd407487ee6359964a5b8f",
+        "bytes": 1371425
+      },
+      "reference": {
+        "path": "output/development/flow-kling-20261215/flow2/originals/mother-listens.png",
+        "sha256": "d91c08e7a4b1522f5abc8d9c01a501539473d28873cec3365e05592f2e074701",
+        "bytes": 2272588
+      },
+      "crop": [
+        30,
+        0,
+        936,
+        824
+      ],
+      "selected": true,
+      "usage": "선택에 따른 반응 영상 원본"
+    },
+    "mother-waits": {
+      "path": "output/development/flow-kling-20261215/kling/originals/mother-waits.mp4",
+      "sha256": "22771dd8e21feefcf4d37c2fb3593fe4ceb3d8a1bde596c4105eca917afe41d4",
+      "bytes": 2292246,
+      "tool": "Kling AI",
+      "model": "Kling 4.0 Flash",
+      "source_page": "https://kling.ai/app/creations/grid",
+      "prompt": "This mother is giving her son a moment of silence. Close-up of the very same quietly seated woman, keeping her eyes lowered. She makes a tiny careful adjustment at the lamp wick with the little pick already between her fingertips. Her hands then stop and she waits. The small flame bends and settles. One subtle blink. The flame stays attached to the single wick the whole time. Keep the camera locked, with the original anatomically correct hands, composed face, black hairpin, soft rose hanbok, thin ink contours and warm watercolor washes unchanged. Nothing else moves. No reaching toward the viewer, no child appearing, smoke, flare, subtitles, voices, zoom or cut.",
+      "reference_input": [
+        "output/development/flow-kling-20261215/kling/inputs/mother-waits.png"
+      ],
+      "evidence": [
+        "evidence/media/reaction-refresh-20261215.json",
+        "output/development/flow-kling-20261215/kling/settings.png",
+        "output/development/flow-kling-20261215/kling/submissions.json",
+        "output/development/flow-kling-20261215/kling/receipt.json"
+      ],
+      "submitted": "2026-12-15T00:42:47+09:00",
+      "setting": "Keyframes 720p · 3s · Adaptive · 1",
+      "displayedPrice": 18,
+      "firstFrame": {
+        "path": "output/development/flow-kling-20261215/kling/inputs/mother-waits.png",
+        "sha256": "5f40b741d0c21d3367142dcdd7eaa2a3dcdfd6bdd57250e2ab1e29b847270218",
+        "bytes": 1199224
+      },
+      "reference": {
+        "path": "web/dist/assets/scenes/wick-mother-v17.webp",
+        "sha256": "60b56f97b07582cfdc6f327cb9f7565f1e6931f019c5bb68c9bf46d032ec76ff",
+        "bytes": 196028
+      },
+      "crop": null,
+      "selected": true,
+      "usage": "선택에 따른 반응 영상 원본"
+    }
+  },
+  "clips": {
+    "web/dist/assets/reactions/cue-turtle-hears.mp4": {
+      "original": "output/development/flow-kling-20261215/kling/originals/turtle-hears.mp4",
+      "source_sha256": "5bff536845fe6d299728951a769e8d8115fabe16e33680dbf5383f05d22e3435",
+      "first": 0,
+      "count": 60,
+      "description": "자라가 눈을 깜박이고 토끼 쪽으로 고개를 든다.",
+      "tool": "ffmpeg",
+      "flags": [
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/turtle-hears.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "trim=start_frame=0:end_frame=60,setpts=PTS-STARTPTS,scale=896:-2:flags=lanczos,setsar=1",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "slow",
+        "-crf",
+        "24",
+        "-movflags",
+        "+faststart",
+        "web/dist/assets/reactions/cue-turtle-hears.mp4"
+      ],
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 896,
+        "height": 762,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "2.500000",
+        "nb_frames": "60"
+      },
+      "path": "web/dist/assets/reactions/cue-turtle-hears.mp4",
+      "sha256": "7f17b5c5e999b0ec52564a176686184d2c5febdc5094605321228787774f255d",
+      "bytes": 256736
+    },
+    "web/dist/assets/reactions/cue-father-rule.mp4": {
+      "original": "output/development/flow-kling-20261215/kling/originals/father-rule.mp4",
+      "source_sha256": "5ce329335a2c6dc79d187312af7de3a99bd07091ce4eba43fa01f104da73c7b6",
+      "first": 9,
+      "count": 59,
+      "description": "아버지가 안채 쪽으로 시선을 돌린 뒤 눈을 감고 고개를 숙인다.",
+      "tool": "ffmpeg",
+      "flags": [
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/father-rule.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "trim=start_frame=9:end_frame=68,setpts=PTS-STARTPTS,scale=896:-2:flags=lanczos,setsar=1",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "slow",
+        "-crf",
+        "24",
+        "-movflags",
+        "+faststart",
+        "web/dist/assets/reactions/cue-father-rule.mp4"
+      ],
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 896,
+        "height": 762,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "2.458333",
+        "nb_frames": "59"
+      },
+      "path": "web/dist/assets/reactions/cue-father-rule.mp4",
+      "sha256": "a475a8adc1cd6ab5df1d59f735b00ad4bfa58d827013ba71c83378653e0cc8ed",
+      "bytes": 205731
+    },
+    "web/dist/assets/reactions/cue-swallow-route.mp4": {
+      "original": "output/development/flow-kling-20261215/kling/originals/swallow-route.mp4",
+      "source_sha256": "9aaf90a386f2c532868e8e1aebbfd6114cf196c12d2e245fea51888a289bad2d",
+      "first": 0,
+      "count": 64,
+      "description": "제비가 지붕 쪽으로 몸을 기울여 날개를 살짝 폈다가 다시 왕자를 올려다본다.",
+      "tool": "ffmpeg",
+      "flags": [
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/swallow-route.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "trim=start_frame=0:end_frame=64,setpts=PTS-STARTPTS,scale=896:-2:flags=lanczos,setsar=1",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "slow",
+        "-crf",
+        "24",
+        "-movflags",
+        "+faststart",
+        "web/dist/assets/reactions/cue-swallow-route.mp4"
+      ],
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 896,
+        "height": 504,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "2.666667",
+        "nb_frames": "64"
+      },
+      "path": "web/dist/assets/reactions/cue-swallow-route.mp4",
+      "sha256": "9c43c99f14d018b38d339cc439b1c2b803552b019464c7ff995cdac072574998",
+      "bytes": 238182
+    },
+    "web/dist/assets/reactions/cue-minister.mp4": {
+      "original": "output/development/flow-kling-20261215/kling/originals/minister.mp4",
+      "source_sha256": "6ed486411bd2ee5d370417eba68dad14013a33dbdc73dfa19adecefd2453af89",
+      "first": 0,
+      "count": 65,
+      "description": "신하가 길가를 흘끗 보고 임금에게 몸을 기울여 말한다.",
+      "tool": "ffmpeg",
+      "flags": [
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/minister.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "trim=start_frame=0:end_frame=65,setpts=PTS-STARTPTS,scale=896:-2:flags=lanczos,setsar=1",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "slow",
+        "-crf",
+        "24",
+        "-movflags",
+        "+faststart",
+        "web/dist/assets/reactions/cue-minister.mp4"
+      ],
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 896,
+        "height": 670,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "2.708333",
+        "nb_frames": "65"
+      },
+      "path": "web/dist/assets/reactions/cue-minister.mp4",
+      "sha256": "0f04ae0e9e8c26fe8279bfcf52df9d5a0a376106d243d824c8b519ea5044ea12",
+      "bytes": 379543
+    },
+    "web/dist/assets/reactions/cue-make-room.mp4": {
+      "original": "output/development/flow-kling-20261215/kling/originals/make-room.mp4",
+      "source_sha256": "69d765deffd592d3e2009054a8628645b2fc16d14f64dcd641ddaffe98c9bb1f",
+      "first": 0,
+      "count": 55,
+      "description": "친구가 손을 내밀며 옆으로 비켜서고 창남이와 눈을 맞춘다.",
+      "tool": "ffmpeg",
+      "flags": [
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/make-room.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "trim=start_frame=0:end_frame=55,setpts=PTS-STARTPTS,scale=896:-2:flags=lanczos,setsar=1",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "slow",
+        "-crf",
+        "24",
+        "-movflags",
+        "+faststart",
+        "web/dist/assets/reactions/cue-make-room.mp4"
+      ],
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 896,
+        "height": 762,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "2.291667",
+        "nb_frames": "55"
+      },
+      "path": "web/dist/assets/reactions/cue-make-room.mp4",
+      "sha256": "6a5f25d3a2912a8e73d202a81f04edb33b42370a352d288cafb9ff3fd8b86c30",
+      "bytes": 296791
+    },
+    "web/dist/assets/reactions/cue-mother-listens.mp4": {
+      "original": "output/development/flow-kling-20261215/kling/originals/mother-listens.mp4",
+      "source_sha256": "01c540517b4f475d64ff4d22cbbb5503ebe9e72a49552d33cc0712db005361b0",
+      "first": 0,
+      "count": 56,
+      "description": "어머니가 옷 위에 손을 멈추고 길동 쪽으로 고개를 기울인다.",
+      "tool": "ffmpeg",
+      "flags": [
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/mother-listens.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "trim=start_frame=0:end_frame=56,setpts=PTS-STARTPTS,scale=896:-2:flags=lanczos,setsar=1",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "slow",
+        "-crf",
+        "24",
+        "-movflags",
+        "+faststart",
+        "web/dist/assets/reactions/cue-mother-listens.mp4"
+      ],
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 896,
+        "height": 790,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "2.333333",
+        "nb_frames": "56"
+      },
+      "path": "web/dist/assets/reactions/cue-mother-listens.mp4",
+      "sha256": "89023bff66132a543b8dc79f315de36e3cad2e08a223e6408016a9620a1bd3d7",
+      "bytes": 236396
+    },
+    "web/dist/assets/reactions/cue-mother-waits.mp4": {
+      "original": "output/development/flow-kling-20261215/kling/originals/mother-waits.mp4",
+      "source_sha256": "22771dd8e21feefcf4d37c2fb3593fe4ceb3d8a1bde596c4105eca917afe41d4",
+      "first": 0,
+      "count": 65,
+      "description": "어머니가 등잔에 눈을 둔 채 심지를 다듬는다.",
+      "tool": "ffmpeg",
+      "flags": [
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/mother-waits.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "trim=start_frame=0:end_frame=65,setpts=PTS-STARTPTS,scale=896:-2:flags=lanczos,setsar=1",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "slow",
+        "-crf",
+        "24",
+        "-movflags",
+        "+faststart",
+        "web/dist/assets/reactions/cue-mother-waits.mp4"
+      ],
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 896,
+        "height": 762,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "2.708333",
+        "nb_frames": "65"
+      },
+      "path": "web/dist/assets/reactions/cue-mother-waits.mp4",
+      "sha256": "e376e54050e0f73bf6ffa34b6e3f369ba4a1b8a6b5c1a273e49f76724ce633bf",
+      "bytes": 210598
+    }
+  },
+  "stills": {
+    "web/dist/assets/scenes/turtle-looks-up-v18.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/turtle-hears.mp4",
+      "source_sha256": "5bff536845fe6d299728951a769e8d8115fabe16e33680dbf5383f05d22e3435",
+      "frame": 59,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/turtle-hears.mp4",
+        "-vf",
+        "select=eq(n\\,59)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/turtle-looks-up-v18.webp",
+        "--",
+        "-"
+      ],
+      "width": 1040,
+      "height": 884,
+      "path": "web/dist/assets/scenes/turtle-looks-up-v18.webp",
+      "sha256": "4253f682d5d9116c1f17a965a0b0672b2e83227239e206df503a4e00af4a89d8",
+      "bytes": 102704
+    },
+    "web/dist/assets/scenes/turtle-looks-up-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/turtle-hears.mp4",
+      "source_sha256": "5bff536845fe6d299728951a769e8d8115fabe16e33680dbf5383f05d22e3435",
+      "frame": 59,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/turtle-hears.mp4",
+        "-vf",
+        "select=eq(n\\,59)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/turtle-looks-up-v18-640.webp",
+        "--",
+        "-"
+      ],
+      "width": 640,
+      "height": 544,
+      "path": "web/dist/assets/scenes/turtle-looks-up-v18-640.webp",
+      "sha256": "ce1ce38f974ddd8dc1e35e313dfbf3c664da9131497af46ae8e475a81d25ab8e",
+      "bytes": 53856
+    },
+    "web/dist/assets/scenes/father-lowers-v18.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/father-rule.mp4",
+      "source_sha256": "5ce329335a2c6dc79d187312af7de3a99bd07091ce4eba43fa01f104da73c7b6",
+      "frame": 67,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/father-rule.mp4",
+        "-vf",
+        "select=eq(n\\,67)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/father-lowers-v18.webp",
+        "--",
+        "-"
+      ],
+      "width": 1040,
+      "height": 884,
+      "path": "web/dist/assets/scenes/father-lowers-v18.webp",
+      "sha256": "30bb7e6d7b9bc2a015ab8aa2b5b65b56ef435fd2856349b30cea3795fa90be5a",
+      "bytes": 133280
+    },
+    "web/dist/assets/scenes/father-lowers-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/father-rule.mp4",
+      "source_sha256": "5ce329335a2c6dc79d187312af7de3a99bd07091ce4eba43fa01f104da73c7b6",
+      "frame": 67,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/father-rule.mp4",
+        "-vf",
+        "select=eq(n\\,67)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/father-lowers-v18-640.webp",
+        "--",
+        "-"
+      ],
+      "width": 640,
+      "height": 544,
+      "path": "web/dist/assets/scenes/father-lowers-v18-640.webp",
+      "sha256": "573fa65d92b3ffaca80238f1fa8dc69da97fd81c2ca612da3ea721df886df330",
+      "bytes": 70018
+    },
+    "web/dist/assets/scenes/swallow-route-v18.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/swallow-route.mp4",
+      "source_sha256": "9aaf90a386f2c532868e8e1aebbfd6114cf196c12d2e245fea51888a289bad2d",
+      "frame": 63,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/swallow-route.mp4",
+        "-vf",
+        "select=eq(n\\,63)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/swallow-route-v18.webp",
+        "--",
+        "-"
+      ],
+      "width": 1280,
+      "height": 720,
+      "path": "web/dist/assets/scenes/swallow-route-v18.webp",
+      "sha256": "48208eec4c045f4f0ab02af2312d4785a9cf0b1046b196e0d7e29cbce173899e",
+      "bytes": 133756
+    },
+    "web/dist/assets/scenes/swallow-route-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/swallow-route.mp4",
+      "source_sha256": "9aaf90a386f2c532868e8e1aebbfd6114cf196c12d2e245fea51888a289bad2d",
+      "frame": 63,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/swallow-route.mp4",
+        "-vf",
+        "select=eq(n\\,63)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/swallow-route-v18-640.webp",
+        "--",
+        "-"
+      ],
+      "width": 640,
+      "height": 360,
+      "path": "web/dist/assets/scenes/swallow-route-v18-640.webp",
+      "sha256": "9a669909df4c20672a38d75058149996276f701ea12c7179571fbffe74c10e0c",
+      "bytes": 55126
+    },
+    "web/dist/assets/scenes/minister-news-v18.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/minister.mp4",
+      "source_sha256": "6ed486411bd2ee5d370417eba68dad14013a33dbdc73dfa19adecefd2453af89",
+      "frame": 64,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/minister.mp4",
+        "-vf",
+        "select=eq(n\\,64)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/minister-news-v18.webp",
+        "--",
+        "-"
+      ],
+      "width": 1108,
+      "height": 828,
+      "path": "web/dist/assets/scenes/minister-news-v18.webp",
+      "sha256": "99f5dd57b91162cd49b5a6d4bfba0b820dcce0b852bdd4a5ddcd92a6ece8f6ae",
+      "bytes": 167004
+    },
+    "web/dist/assets/scenes/minister-news-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/minister.mp4",
+      "source_sha256": "6ed486411bd2ee5d370417eba68dad14013a33dbdc73dfa19adecefd2453af89",
+      "frame": 64,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/minister.mp4",
+        "-vf",
+        "select=eq(n\\,64)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/minister-news-v18-640.webp",
+        "--",
+        "-"
+      ],
+      "width": 640,
+      "height": 479,
+      "path": "web/dist/assets/scenes/minister-news-v18-640.webp",
+      "sha256": "59c9379be7d3bcd633fd83a5bd7c882355776cd7207c4bbfcf379c80aba61ae4",
+      "bytes": 77516
+    },
+    "web/dist/assets/scenes/welcome-changnam-v18.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/make-room.mp4",
+      "source_sha256": "69d765deffd592d3e2009054a8628645b2fc16d14f64dcd641ddaffe98c9bb1f",
+      "frame": 54,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/make-room.mp4",
+        "-vf",
+        "select=eq(n\\,54)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/welcome-changnam-v18.webp",
+        "--",
+        "-"
+      ],
+      "width": 1040,
+      "height": 884,
+      "path": "web/dist/assets/scenes/welcome-changnam-v18.webp",
+      "sha256": "4fcc5859c862db36404345ffafa1b5015cd68b395cd7095b1b699103ff1b749e",
+      "bytes": 91622
+    },
+    "web/dist/assets/scenes/welcome-changnam-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/make-room.mp4",
+      "source_sha256": "69d765deffd592d3e2009054a8628645b2fc16d14f64dcd641ddaffe98c9bb1f",
+      "frame": 54,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/make-room.mp4",
+        "-vf",
+        "select=eq(n\\,54)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/welcome-changnam-v18-640.webp",
+        "--",
+        "-"
+      ],
+      "width": 640,
+      "height": 544,
+      "path": "web/dist/assets/scenes/welcome-changnam-v18-640.webp",
+      "sha256": "c2d1470b1e2a90ff02511714cae2c185f9e01ebb5597603c660eead21bbd266d",
+      "bytes": 48216
+    },
+    "web/dist/assets/scenes/mother-inclines-v18.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/mother-listens.mp4",
+      "source_sha256": "01c540517b4f475d64ff4d22cbbb5503ebe9e72a49552d33cc0712db005361b0",
+      "frame": 55,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/mother-listens.mp4",
+        "-vf",
+        "select=eq(n\\,55)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/mother-inclines-v18.webp",
+        "--",
+        "-"
+      ],
+      "width": 1020,
+      "height": 900,
+      "path": "web/dist/assets/scenes/mother-inclines-v18.webp",
+      "sha256": "f0d07ad850b350c3f0d505685d726e31df70605cf7cca736d50efaf80ac00dad",
+      "bytes": 109014
+    },
+    "web/dist/assets/scenes/mother-inclines-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/mother-listens.mp4",
+      "source_sha256": "01c540517b4f475d64ff4d22cbbb5503ebe9e72a49552d33cc0712db005361b0",
+      "frame": 55,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/mother-listens.mp4",
+        "-vf",
+        "select=eq(n\\,55)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/mother-inclines-v18-640.webp",
+        "--",
+        "-"
+      ],
+      "width": 640,
+      "height": 565,
+      "path": "web/dist/assets/scenes/mother-inclines-v18-640.webp",
+      "sha256": "4a49476b99f62c79c73d9ea22d18beaadf66118fe76745e0855e85f0177f1346",
+      "bytes": 56290
+    },
+    "web/dist/assets/scenes/wick-mother-v18.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/mother-waits.mp4",
+      "source_sha256": "22771dd8e21feefcf4d37c2fb3593fe4ceb3d8a1bde596c4105eca917afe41d4",
+      "frame": 64,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/mother-waits.mp4",
+        "-vf",
+        "select=eq(n\\,64)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/wick-mother-v18.webp",
+        "--",
+        "-"
+      ],
+      "width": 1040,
+      "height": 884,
+      "path": "web/dist/assets/scenes/wick-mother-v18.webp",
+      "sha256": "3bce4ce49dc0b1918c5308184100f6aee7413e7951648b8bc71a6ec1a3f6cad7",
+      "bytes": 108288
+    },
+    "web/dist/assets/scenes/wick-mother-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/kling/originals/mother-waits.mp4",
+      "source_sha256": "22771dd8e21feefcf4d37c2fb3593fe4ceb3d8a1bde596c4105eca917afe41d4",
+      "frame": 64,
+      "ffmpeg": [
+        "-v",
+        "error",
+        "-i",
+        "output/development/flow-kling-20261215/kling/originals/mother-waits.mp4",
+        "-vf",
+        "select=eq(n\\,64)",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-"
+      ],
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/wick-mother-v18-640.webp",
+        "--",
+        "-"
+      ],
+      "width": 640,
+      "height": 544,
+      "path": "web/dist/assets/scenes/wick-mother-v18-640.webp",
+      "sha256": "16798847dd874f5341b6f8b978fee4b732a359fc71e3143a9316e995fc4019fc",
+      "bytes": 55176
+    },
+    "web/dist/assets/scenes/winter-yard-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/winter-yard.png",
+      "source_sha256": "f824fcd49e91d05df1fe14341b12ef85ed4c7e4f8badff43d631e68e07f17e08",
+      "crop": [
+        0,
+        0,
+        764,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "764",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/winter-yard-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/winter-yard.png"
+      ],
+      "width": 764,
+      "height": 864,
+      "path": "web/dist/assets/scenes/winter-yard-v18.webp",
+      "sha256": "e071e1df8910b13c04c1b02afca1e58048e2b2822dcbea6134cb7eb5101f27c6",
+      "bytes": 124130
+    },
+    "web/dist/assets/scenes/winter-yard-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/winter-yard.png",
+      "source_sha256": "f824fcd49e91d05df1fe14341b12ef85ed4c7e4f8badff43d631e68e07f17e08",
+      "crop": [
+        0,
+        0,
+        764,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "764",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/winter-yard-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/winter-yard.png"
+      ],
+      "width": 640,
+      "height": 724,
+      "path": "web/dist/assets/scenes/winter-yard-v18-640.webp",
+      "sha256": "814b024864de19c1cfd0a5694a46fd1d8c8afee5ef77c44b3c0de2f5141b9619",
+      "bytes": 81654
+    },
+    "web/dist/assets/scenes/street-sleeve-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/street-sleeve.png",
+      "source_sha256": "c4aa607e115ba824d9ace79b1db965256a667626a597fa980724c85dcfd54dff",
+      "crop": [
+        0,
+        0,
+        968,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "968",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/street-sleeve-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/street-sleeve.png"
+      ],
+      "width": 968,
+      "height": 864,
+      "path": "web/dist/assets/scenes/street-sleeve-v18.webp",
+      "sha256": "0e4226ac83f814546606c357e47c57c812601edaee2c2a6ba2dbf09451ba8195",
+      "bytes": 281262
+    },
+    "web/dist/assets/scenes/street-sleeve-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/street-sleeve.png",
+      "source_sha256": "c4aa607e115ba824d9ace79b1db965256a667626a597fa980724c85dcfd54dff",
+      "crop": [
+        0,
+        0,
+        968,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "968",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/street-sleeve-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/street-sleeve.png"
+      ],
+      "width": 640,
+      "height": 572,
+      "path": "web/dist/assets/scenes/street-sleeve-v18-640.webp",
+      "sha256": "c7aa40cee81554e0a27b3f73177bf50219bf049eae794a85f50817f5bb38e76b",
+      "bytes": 122148
+    },
+    "web/dist/assets/scenes/shore-foam-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/shore-foam.png",
+      "source_sha256": "3264ff3c9f005eae9d165e89e2965459eabeaee12ed3fcc6cdff7a095be10f8d",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/shore-foam-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/shore-foam.png"
+      ],
+      "width": 1152,
+      "height": 864,
+      "path": "web/dist/assets/scenes/shore-foam-v18.webp",
+      "sha256": "7ba9360c9c31f3021ca45c46ed3a27d3eca109092a45d4ebd3a58956a0d049d0",
+      "bytes": 264906
+    },
+    "web/dist/assets/scenes/shore-foam-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/shore-foam.png",
+      "source_sha256": "3264ff3c9f005eae9d165e89e2965459eabeaee12ed3fcc6cdff7a095be10f8d",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/shore-foam-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/shore-foam.png"
+      ],
+      "width": 640,
+      "height": 480,
+      "path": "web/dist/assets/scenes/shore-foam-v18-640.webp",
+      "sha256": "1ad96b394dc21b4614389d5cc5a5b9e8a4f7966d8fb86c5cdb09d809e6fb85dd",
+      "bytes": 85888
+    },
+    "web/dist/assets/scenes/shore-footprints-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/shore-tracks.png",
+      "source_sha256": "6aec0ae9f270c4e3235160442662b1133bd541722033c311dafbb2a80d28f271",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/shore-footprints-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/shore-tracks.png"
+      ],
+      "width": 1152,
+      "height": 864,
+      "path": "web/dist/assets/scenes/shore-footprints-v18.webp",
+      "sha256": "c13492459976768c766a923730b6bdc221a4199702e59bfd66a3731ce9fbd0c8",
+      "bytes": 221638
+    },
+    "web/dist/assets/scenes/shore-footprints-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/shore-tracks.png",
+      "source_sha256": "6aec0ae9f270c4e3235160442662b1133bd541722033c311dafbb2a80d28f271",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/shore-footprints-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/shore-tracks.png"
+      ],
+      "width": 640,
+      "height": 480,
+      "path": "web/dist/assets/scenes/shore-footprints-v18-640.webp",
+      "sha256": "f1aa2829189485fed83e745962b65b76ba576dd1971653d6b6ee292e5dc001a9",
+      "bytes": 73758
+    },
+    "web/dist/assets/scenes/gate-notice-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/gate-notice.png",
+      "source_sha256": "dac380e50098bde369fbb2746c7904278248be2fdf25cb533614f54128fff6a1",
+      "crop": [
+        0,
+        0,
+        976,
+        838
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "838",
+        "-o",
+        "web/dist/assets/scenes/gate-notice-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/gate-notice.png"
+      ],
+      "width": 976,
+      "height": 838,
+      "path": "web/dist/assets/scenes/gate-notice-v18.webp",
+      "sha256": "788af9d0229c10650043dd662126e3aa9af5dccd5c6a47e29e8da24c285739dc",
+      "bytes": 225530
+    },
+    "web/dist/assets/scenes/gate-notice-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/gate-notice.png",
+      "source_sha256": "dac380e50098bde369fbb2746c7904278248be2fdf25cb533614f54128fff6a1",
+      "crop": [
+        0,
+        0,
+        976,
+        838
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "838",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/gate-notice-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/gate-notice.png"
+      ],
+      "width": 640,
+      "height": 550,
+      "path": "web/dist/assets/scenes/gate-notice-v18-640.webp",
+      "sha256": "29173b0fef41bf645ed9a83faa43f5698fa81b4791fd7b4ecda9d9853b37534a",
+      "bytes": 94090
+    },
+    "web/dist/assets/scenes/gate-bare-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/gate-bare.png",
+      "source_sha256": "08047f5f4dff17c610f79e0ebd04a25389cae4efdad1014d8a1c50a97a89873e",
+      "crop": [
+        0,
+        0,
+        976,
+        838
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "838",
+        "-o",
+        "web/dist/assets/scenes/gate-bare-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/gate-bare.png"
+      ],
+      "width": 976,
+      "height": 838,
+      "path": "web/dist/assets/scenes/gate-bare-v18.webp",
+      "sha256": "f277547703d41096765c293b4a1a7a0094508166895d82385cef099444321446",
+      "bytes": 225878
+    },
+    "web/dist/assets/scenes/gate-bare-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/gate-bare.png",
+      "source_sha256": "08047f5f4dff17c610f79e0ebd04a25389cae4efdad1014d8a1c50a97a89873e",
+      "crop": [
+        0,
+        0,
+        976,
+        838
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "838",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/gate-bare-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/gate-bare.png"
+      ],
+      "width": 640,
+      "height": 550,
+      "path": "web/dist/assets/scenes/gate-bare-v18-640.webp",
+      "sha256": "eef3ff1b0133337e86c56e489c8df01747b490ac14228730b5d60fb4c30043a4",
+      "bytes": 95432
+    },
+    "web/dist/assets/scenes/dawn-son-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/dawn-son.png",
+      "source_sha256": "5b7c5f641019e5d825614fa4a4de60eae35258cbec9ebd53d78bcbec3bd0c85b",
+      "crop": [
+        88,
+        0,
+        880,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "88",
+        "0",
+        "880",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/dawn-son-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/dawn-son.png"
+      ],
+      "width": 880,
+      "height": 864,
+      "path": "web/dist/assets/scenes/dawn-son-v18.webp",
+      "sha256": "2cd76733ae4fc56468a40d80b0dd99b5daa56688cd6a91848dae1fc9a8ec90a3",
+      "bytes": 221996
+    },
+    "web/dist/assets/scenes/dawn-son-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/dawn-son.png",
+      "source_sha256": "5b7c5f641019e5d825614fa4a4de60eae35258cbec9ebd53d78bcbec3bd0c85b",
+      "crop": [
+        88,
+        0,
+        880,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "88",
+        "0",
+        "880",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/dawn-son-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/dawn-son.png"
+      ],
+      "width": 640,
+      "height": 629,
+      "path": "web/dist/assets/scenes/dawn-son-v18-640.webp",
+      "sha256": "0259e97a5431d8c166d585366e494dd38d43b730ccef6b7520ea30f7eed806d6",
+      "bytes": 109148
+    },
+    "web/dist/assets/scenes/brother-reply-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/brother-reply.png",
+      "source_sha256": "be0cdbbf28242d6c137b043b24d689325df639527480acdfdc8242c99adae3fc",
+      "crop": [
+        0,
+        0,
+        966,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "966",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/brother-reply-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/brother-reply.png"
+      ],
+      "width": 966,
+      "height": 864,
+      "path": "web/dist/assets/scenes/brother-reply-v18.webp",
+      "sha256": "5cd7d2047b8ef04bcea4a00b5ec0070ff4cfda3ed93b2d0ff1dd861bdd7109a7",
+      "bytes": 209916
+    },
+    "web/dist/assets/scenes/brother-reply-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/brother-reply.png",
+      "source_sha256": "be0cdbbf28242d6c137b043b24d689325df639527480acdfdc8242c99adae3fc",
+      "crop": [
+        0,
+        0,
+        966,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "966",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/brother-reply-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/brother-reply.png"
+      ],
+      "width": 640,
+      "height": 573,
+      "path": "web/dist/assets/scenes/brother-reply-v18-640.webp",
+      "sha256": "7c6a11b976c990cb8895e3d441b2496b05f73ca24093437d0dd407e44e2c47f4",
+      "bytes": 88106
+    },
+    "web/dist/assets/scenes/father-study-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/father-study.png",
+      "source_sha256": "4dd4bd97b87a0fa43a6ccb9ab08b2023bdfbcd0f1efc94740f03faba83862d2e",
+      "crop": [
+        0,
+        0,
+        968,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "968",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/father-study-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/father-study.png"
+      ],
+      "width": 968,
+      "height": 864,
+      "path": "web/dist/assets/scenes/father-study-v18.webp",
+      "sha256": "c1b193bcae7c9e688d31a7c75c838a7b6b9d4be80d6775654db98319a30285f7",
+      "bytes": 211356
+    },
+    "web/dist/assets/scenes/father-study-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/father-study.png",
+      "source_sha256": "4dd4bd97b87a0fa43a6ccb9ab08b2023bdfbcd0f1efc94740f03faba83862d2e",
+      "crop": [
+        0,
+        0,
+        968,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "968",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/father-study-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/father-study.png"
+      ],
+      "width": 640,
+      "height": 572,
+      "path": "web/dist/assets/scenes/father-study-v18-640.webp",
+      "sha256": "34047e2c799bf787e9716adb13a83d698fb0ab2f38868222510c543be3f647fc",
+      "bytes": 89072
+    },
+    "web/dist/assets/scenes/dawn-father-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/dawn-father.png",
+      "source_sha256": "7931ab8ba4b38e1d7e9af1374bc87a92db129ab657c8ecd47f8ab52703daaa3c",
+      "crop": [
+        0,
+        0,
+        976,
+        848
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "848",
+        "-o",
+        "web/dist/assets/scenes/dawn-father-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/dawn-father.png"
+      ],
+      "width": 976,
+      "height": 848,
+      "path": "web/dist/assets/scenes/dawn-father-v18.webp",
+      "sha256": "ddbeef62428fe4220e87040579f2dc43110ab0d1cc83e76abf3e50233546a8d0",
+      "bytes": 216090
+    },
+    "web/dist/assets/scenes/dawn-father-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/dawn-father.png",
+      "source_sha256": "7931ab8ba4b38e1d7e9af1374bc87a92db129ab657c8ecd47f8ab52703daaa3c",
+      "crop": [
+        0,
+        0,
+        976,
+        848
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "848",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/dawn-father-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/dawn-father.png"
+      ],
+      "width": 640,
+      "height": 557,
+      "path": "web/dist/assets/scenes/dawn-father-v18-640.webp",
+      "sha256": "a612044dcb6885462342fe8bf54f7d0bfbdd8e49b946f1acca3153b4bd067c39",
+      "bytes": 90742
+    },
+    "web/dist/assets/scenes/turtle-speaks-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/turtle-speaks.png",
+      "source_sha256": "4abd659246fff30dfd84d7332a8416b8a09db49e645fbfdb0de9545cd4741b50",
+      "crop": [
+        0,
+        0,
+        1152,
+        684
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1152",
+        "684",
+        "-o",
+        "web/dist/assets/scenes/turtle-speaks-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/turtle-speaks.png"
+      ],
+      "width": 1152,
+      "height": 684,
+      "path": "web/dist/assets/scenes/turtle-speaks-v18.webp",
+      "sha256": "4d2c7907d9e3b69ff6c76faec0e5a3a63033861c8431df2f4443cdd08564e18c",
+      "bytes": 162332
+    },
+    "web/dist/assets/scenes/turtle-speaks-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/turtle-speaks.png",
+      "source_sha256": "4abd659246fff30dfd84d7332a8416b8a09db49e645fbfdb0de9545cd4741b50",
+      "crop": [
+        0,
+        0,
+        1152,
+        684
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1152",
+        "684",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/turtle-speaks-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/turtle-speaks.png"
+      ],
+      "width": 640,
+      "height": 380,
+      "path": "web/dist/assets/scenes/turtle-speaks-v18-640.webp",
+      "sha256": "a1e890f113ffe77d8c17db4faaced5616d34f4f55b610fbbc7a6974c3519ae78",
+      "bytes": 56382
+    },
+    "web/dist/assets/scenes/turtle-bows-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/turtle-bows.png",
+      "source_sha256": "00963a4b2e7bf0e531ddd15594cffb4e90c3cc95ca13a7f6e260246e470daece",
+      "crop": [
+        0,
+        0,
+        978,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "978",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/turtle-bows-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/turtle-bows.png"
+      ],
+      "width": 978,
+      "height": 864,
+      "path": "web/dist/assets/scenes/turtle-bows-v18.webp",
+      "sha256": "17e985df3a4b46d6c1ddf717f213873b86efc2ab703d1327f11ed2373f7df29d",
+      "bytes": 236636
+    },
+    "web/dist/assets/scenes/turtle-bows-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/turtle-bows.png",
+      "source_sha256": "00963a4b2e7bf0e531ddd15594cffb4e90c3cc95ca13a7f6e260246e470daece",
+      "crop": [
+        0,
+        0,
+        978,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "978",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/turtle-bows-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/turtle-bows.png"
+      ],
+      "width": 640,
+      "height": 566,
+      "path": "web/dist/assets/scenes/turtle-bows-v18-640.webp",
+      "sha256": "0edbe9469811397a2462343c40ff9dca6984dbc7b5ed079dc1d8ca4e7fb31299",
+      "bytes": 100594
+    },
+    "web/dist/assets/scenes/gildong-room-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow/originals/gildong-room.png",
+      "source_sha256": "7f1364883d10e370cfd006903fc218cd7bf192edc85da8bfe0bfd98c486f00e6",
+      "crop": [
+        24,
+        0,
+        948,
+        852
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "24",
+        "0",
+        "948",
+        "852",
+        "-o",
+        "web/dist/assets/scenes/gildong-room-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow/originals/gildong-room.png"
+      ],
+      "width": 948,
+      "height": 852,
+      "path": "web/dist/assets/scenes/gildong-room-v18.webp",
+      "sha256": "5c882741693961978e4b3e7ca361c1e685e9c2ef3d71a72f5f447ac06f44c188",
+      "bytes": 171266
+    },
+    "web/dist/assets/scenes/gildong-room-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow/originals/gildong-room.png",
+      "source_sha256": "7f1364883d10e370cfd006903fc218cd7bf192edc85da8bfe0bfd98c486f00e6",
+      "crop": [
+        24,
+        0,
+        948,
+        852
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "24",
+        "0",
+        "948",
+        "852",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/gildong-room-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow/originals/gildong-room.png"
+      ],
+      "width": 640,
+      "height": 576,
+      "path": "web/dist/assets/scenes/gildong-room-v18-640.webp",
+      "sha256": "9756e71ebb8e7f5ecdb744953ad40973bea50eb97348033cb53762e9ff3aa10b",
+      "bytes": 75890
+    },
+    "web/dist/assets/scenes/lamp-pause-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/lamp-pause.png",
+      "source_sha256": "64c7d45ac923f0edc840f617186d4e4f610eec0b1205a231bbf4dd169a129784",
+      "crop": [
+        0,
+        0,
+        972,
+        852
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "972",
+        "852",
+        "-o",
+        "web/dist/assets/scenes/lamp-pause-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/lamp-pause.png"
+      ],
+      "width": 972,
+      "height": 852,
+      "path": "web/dist/assets/scenes/lamp-pause-v18.webp",
+      "sha256": "ee905044828b9159fcfbc670189a0f36dc6e7658325e307f26c815e65ecf4a98",
+      "bytes": 148534
+    },
+    "web/dist/assets/scenes/lamp-pause-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/lamp-pause.png",
+      "source_sha256": "64c7d45ac923f0edc840f617186d4e4f610eec0b1205a231bbf4dd169a129784",
+      "crop": [
+        0,
+        0,
+        972,
+        852
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "972",
+        "852",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/lamp-pause-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/lamp-pause.png"
+      ],
+      "width": 640,
+      "height": 561,
+      "path": "web/dist/assets/scenes/lamp-pause-v18-640.webp",
+      "sha256": "acd1c3873a3adb331739cd0563ce4ffc92b6b90523373d077aa385d4283775d7",
+      "bytes": 66294
+    },
+    "web/dist/assets/scenes/mother-stay-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/mother-stay.png",
+      "source_sha256": "ecf8394eb6d0d8cb1ef8ac96ec0096588e4c7817afd9060851d7fc771307462f",
+      "crop": [
+        80,
+        0,
+        892,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "80",
+        "0",
+        "892",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/mother-stay-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/mother-stay.png"
+      ],
+      "width": 892,
+      "height": 864,
+      "path": "web/dist/assets/scenes/mother-stay-v18.webp",
+      "sha256": "930c48a5a32326f5a242ae6c6054673e46fc0abae3eb6f896a07d310e306bb5a",
+      "bytes": 147802
+    },
+    "web/dist/assets/scenes/mother-stay-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/mother-stay.png",
+      "source_sha256": "ecf8394eb6d0d8cb1ef8ac96ec0096588e4c7817afd9060851d7fc771307462f",
+      "crop": [
+        80,
+        0,
+        892,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "80",
+        "0",
+        "892",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/mother-stay-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/mother-stay.png"
+      ],
+      "width": 640,
+      "height": 620,
+      "path": "web/dist/assets/scenes/mother-stay-v18-640.webp",
+      "sha256": "935bd2e04d4f34fdd0aed5d2852d8937f92bdb23b06f657352faa60b5f70f355",
+      "bytes": 74756
+    },
+    "web/dist/assets/scenes/father-dusk-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/father-dusk.png",
+      "source_sha256": "59a399a6c59f3e63a7bf63c54872267d26ccd45d6795b2aa0b90c3d1430d174b",
+      "crop": [
+        0,
+        0,
+        1024,
+        862
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1024",
+        "862",
+        "-o",
+        "web/dist/assets/scenes/father-dusk-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/father-dusk.png"
+      ],
+      "width": 1024,
+      "height": 862,
+      "path": "web/dist/assets/scenes/father-dusk-v18.webp",
+      "sha256": "01b73433cd92a713a1ccddda9727dc2ec887a1bcd6c5004024a82e06803ecd79",
+      "bytes": 218232
+    },
+    "web/dist/assets/scenes/father-dusk-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/father-dusk.png",
+      "source_sha256": "59a399a6c59f3e63a7bf63c54872267d26ccd45d6795b2aa0b90c3d1430d174b",
+      "crop": [
+        0,
+        0,
+        1024,
+        862
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1024",
+        "862",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/father-dusk-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/father-dusk.png"
+      ],
+      "width": 640,
+      "height": 539,
+      "path": "web/dist/assets/scenes/father-dusk-v18-640.webp",
+      "sha256": "637624949c3365ae69e3ed80c2fa3fb2c67ee342b43a79f5ad5265a0d4064c12",
+      "bytes": 93018
+    },
+    "web/dist/assets/scenes/grain-cart-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/grain-cart.png",
+      "source_sha256": "5e1138c09abcb06299b05e4cd5cd7637477fe186d3b6ba1ba1a4b747c9867bc5",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/grain-cart-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/grain-cart.png"
+      ],
+      "width": 1152,
+      "height": 864,
+      "path": "web/dist/assets/scenes/grain-cart-v18.webp",
+      "sha256": "988277ea3ea9e3224e44f37492a2d8ccbc3de2f1822d53d23c81b451358e3cc5",
+      "bytes": 248260
+    },
+    "web/dist/assets/scenes/grain-cart-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/grain-cart.png",
+      "source_sha256": "5e1138c09abcb06299b05e4cd5cd7637477fe186d3b6ba1ba1a4b747c9867bc5",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/grain-cart-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/grain-cart.png"
+      ],
+      "width": 640,
+      "height": 480,
+      "path": "web/dist/assets/scenes/grain-cart-v18-640.webp",
+      "sha256": "cc6a1c302351380a94f2b6453824d8f6824379fafba06262f7110bc86f04d299",
+      "bytes": 75626
+    },
+    "web/dist/assets/scenes/school-listen-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/school-listen.png",
+      "source_sha256": "a6010996d2ce0ed53b322072d4334a4c5835f7ece641915982552fd3251fd706",
+      "crop": [
+        0,
+        0,
+        1024,
+        844
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1024",
+        "844",
+        "-o",
+        "web/dist/assets/scenes/school-listen-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/school-listen.png"
+      ],
+      "width": 1024,
+      "height": 844,
+      "path": "web/dist/assets/scenes/school-listen-v18.webp",
+      "sha256": "349989596ca54679ec5bd173cea03ba994db07d3b3b9be92341bb8514a52531e",
+      "bytes": 162362
+    },
+    "web/dist/assets/scenes/school-listen-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/school-listen.png",
+      "source_sha256": "a6010996d2ce0ed53b322072d4334a4c5835f7ece641915982552fd3251fd706",
+      "crop": [
+        0,
+        0,
+        1024,
+        844
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1024",
+        "844",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/school-listen-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/school-listen.png"
+      ],
+      "width": 640,
+      "height": 528,
+      "path": "web/dist/assets/scenes/school-listen-v18-640.webp",
+      "sha256": "5ebda83c0ff71acffbd6fd80b4592363c058232226c6db1d82766a0cd14b8c71",
+      "bytes": 65402
+    },
+    "web/dist/assets/scenes/shirt-gift-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/shirt-gift.png",
+      "source_sha256": "b423b30a86f3639751867bb1c2d9d141eff59fa0a9b1dd00ab8ee78647baf445",
+      "crop": [
+        0,
+        0,
+        1032,
+        836
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1032",
+        "836",
+        "-o",
+        "web/dist/assets/scenes/shirt-gift-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/shirt-gift.png"
+      ],
+      "width": 1032,
+      "height": 836,
+      "path": "web/dist/assets/scenes/shirt-gift-v18.webp",
+      "sha256": "767116d7346aa7cc84861a5776a6c53e8422e7c5fdf6330325f2262cf9da1aeb",
+      "bytes": 203754
+    },
+    "web/dist/assets/scenes/shirt-gift-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/shirt-gift.png",
+      "source_sha256": "b423b30a86f3639751867bb1c2d9d141eff59fa0a9b1dd00ab8ee78647baf445",
+      "crop": [
+        0,
+        0,
+        1032,
+        836
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1032",
+        "836",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/shirt-gift-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/shirt-gift.png"
+      ],
+      "width": 640,
+      "height": 519,
+      "path": "web/dist/assets/scenes/shirt-gift-v18-640.webp",
+      "sha256": "9675286ea165f7a24f71202ae2a6876b478698a2aea5271e11a01069625ff4d1",
+      "bytes": 71458
+    },
+    "web/dist/assets/scenes/shirt-step-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/shirt-step.png",
+      "source_sha256": "78eefe222be426404a203bf5171cc1ef76a34aca2370c940e75eb837f5962dac",
+      "crop": [
+        116,
+        0,
+        936,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "116",
+        "0",
+        "936",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/shirt-step-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/shirt-step.png"
+      ],
+      "width": 936,
+      "height": 864,
+      "path": "web/dist/assets/scenes/shirt-step-v18.webp",
+      "sha256": "c861d34ede24e004a0a5ea80bd6fe125de7cd49eea78ac4eff17f3aaa6310af2",
+      "bytes": 141198
+    },
+    "web/dist/assets/scenes/shirt-step-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/shirt-step.png",
+      "source_sha256": "78eefe222be426404a203bf5171cc1ef76a34aca2370c940e75eb837f5962dac",
+      "crop": [
+        116,
+        0,
+        936,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "116",
+        "0",
+        "936",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/shirt-step-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/shirt-step.png"
+      ],
+      "width": 640,
+      "height": 591,
+      "path": "web/dist/assets/scenes/shirt-step-v18-640.webp",
+      "sha256": "dfd6227a46fd79bb99d27cc42bf3fe4d04619ca0bf5cf54183db4daba1dc4537",
+      "bytes": 66072
+    },
+    "web/dist/assets/scenes/jacket-offer-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/jacket-offer.png",
+      "source_sha256": "4b8be1f51d00678a16df9059eca2ed0985b8797831752a0e495f768c337994db",
+      "crop": [
+        56,
+        0,
+        912,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "56",
+        "0",
+        "912",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/jacket-offer-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/jacket-offer.png"
+      ],
+      "width": 912,
+      "height": 864,
+      "path": "web/dist/assets/scenes/jacket-offer-v18.webp",
+      "sha256": "1e1dd449dc0fc8a889b53e44e8c2471d2a858d95f913da279a0103dd6d93c050",
+      "bytes": 153446
+    },
+    "web/dist/assets/scenes/jacket-offer-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/jacket-offer.png",
+      "source_sha256": "4b8be1f51d00678a16df9059eca2ed0985b8797831752a0e495f768c337994db",
+      "crop": [
+        56,
+        0,
+        912,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "56",
+        "0",
+        "912",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/jacket-offer-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/jacket-offer.png"
+      ],
+      "width": 640,
+      "height": 607,
+      "path": "web/dist/assets/scenes/jacket-offer-v18-640.webp",
+      "sha256": "1b736033934a656225b8d3aa426006532d557cbf8c87d888be60e7ed8e439580",
+      "bytes": 77920
+    },
+    "web/dist/assets/scenes/shirt-silence-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/shirt-silence.png",
+      "source_sha256": "f1a8f34ae576374be145f9b59fd70dcc20dc5cbbe57c285d09fde555fbdf9cbd",
+      "crop": [
+        0,
+        0,
+        1024,
+        844
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1024",
+        "844",
+        "-o",
+        "web/dist/assets/scenes/shirt-silence-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/shirt-silence.png"
+      ],
+      "width": 1024,
+      "height": 844,
+      "path": "web/dist/assets/scenes/shirt-silence-v18.webp",
+      "sha256": "3f299f3595c5035fdc86f138a250906c3ccecf75cde1924ce64a7b79d4b6e917",
+      "bytes": 153846
+    },
+    "web/dist/assets/scenes/shirt-silence-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/shirt-silence.png",
+      "source_sha256": "f1a8f34ae576374be145f9b59fd70dcc20dc5cbbe57c285d09fde555fbdf9cbd",
+      "crop": [
+        0,
+        0,
+        1024,
+        844
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1024",
+        "844",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/shirt-silence-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/shirt-silence.png"
+      ],
+      "width": 640,
+      "height": 528,
+      "path": "web/dist/assets/scenes/shirt-silence-v18-640.webp",
+      "sha256": "03b8b4a4a312a7f11832e4cb2efd90403da3789b75106e5e53a8f5bbc2830857",
+      "bytes": 63848
+    },
+    "web/dist/assets/scenes/ruby-breeze-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/ruby-breeze.png",
+      "source_sha256": "c67f93615a24d6101b655027738d3b08a87514426e793e4cf16b662aafdcce41",
+      "crop": [
+        80,
+        16,
+        896,
+        832
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "80",
+        "16",
+        "896",
+        "832",
+        "-o",
+        "web/dist/assets/scenes/ruby-breeze-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/ruby-breeze.png"
+      ],
+      "width": 896,
+      "height": 832,
+      "path": "web/dist/assets/scenes/ruby-breeze-v18.webp",
+      "sha256": "09409ad4a490a38594018b9245bfcf1c0003d0edfefd36e4334e847d98d17fa7",
+      "bytes": 150202
+    },
+    "web/dist/assets/scenes/ruby-breeze-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/ruby-breeze.png",
+      "source_sha256": "c67f93615a24d6101b655027738d3b08a87514426e793e4cf16b662aafdcce41",
+      "crop": [
+        80,
+        16,
+        896,
+        832
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "80",
+        "16",
+        "896",
+        "832",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/ruby-breeze-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/ruby-breeze.png"
+      ],
+      "width": 640,
+      "height": 595,
+      "path": "web/dist/assets/scenes/ruby-breeze-v18-640.webp",
+      "sha256": "49fc1747aa375a1052e3b0003d65999dd6fd460a89bf7f5e6a9707be2df14c23",
+      "bytes": 76316
+    },
+    "web/dist/assets/scenes/last-jewel-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/last-jewel.png",
+      "source_sha256": "4041f91059b85787b95f673e5262c37528a0b6b0eee6b8b885b0b8660530ffaa",
+      "crop": [
+        0,
+        0,
+        976,
+        844
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "844",
+        "-o",
+        "web/dist/assets/scenes/last-jewel-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/last-jewel.png"
+      ],
+      "width": 976,
+      "height": 844,
+      "path": "web/dist/assets/scenes/last-jewel-v18.webp",
+      "sha256": "9c504058b15268aa2ff53520f60c532018cfdba60cc0a59abf615ebc610fd714",
+      "bytes": 222898
+    },
+    "web/dist/assets/scenes/last-jewel-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow4/originals/last-jewel.png",
+      "source_sha256": "4041f91059b85787b95f673e5262c37528a0b6b0eee6b8b885b0b8660530ffaa",
+      "crop": [
+        0,
+        0,
+        976,
+        844
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "844",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/last-jewel-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow4/originals/last-jewel.png"
+      ],
+      "width": 640,
+      "height": 554,
+      "path": "web/dist/assets/scenes/last-jewel-v18-640.webp",
+      "sha256": "e03152124ae95ffbef46e943bc59b549f80de0ee0d76bcca150683f911cde291",
+      "bytes": 91210
+    },
+    "web/dist/assets/scenes/gold-return-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/gold-return.png",
+      "source_sha256": "9a5b79c4dd84f253a4ed46e9a3ba5f7afbe482abaf06490d24b407f765e3307e",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-o",
+        "web/dist/assets/scenes/gold-return-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/gold-return.png"
+      ],
+      "width": 1152,
+      "height": 864,
+      "path": "web/dist/assets/scenes/gold-return-v18.webp",
+      "sha256": "c2b2791e131ca9b042123bd1f640f0971a747c1b321336bf804adf94648b0c25",
+      "bytes": 274632
+    },
+    "web/dist/assets/scenes/gold-return-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/gold-return.png",
+      "source_sha256": "9a5b79c4dd84f253a4ed46e9a3ba5f7afbe482abaf06490d24b407f765e3307e",
+      "crop": null,
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/gold-return-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/gold-return.png"
+      ],
+      "width": 640,
+      "height": 480,
+      "path": "web/dist/assets/scenes/gold-return-v18-640.webp",
+      "sha256": "b8e859f3775529e0106f223a58db8ceb4f5343da84e01742a0bbe7afac622ead",
+      "bytes": 84216
+    },
+    "web/dist/assets/scenes/match-lane-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/match-lane.png",
+      "source_sha256": "14fce1f7492b96b8e0bd6f0689dd2c553795946b085885efd4382e564679e644",
+      "crop": [
+        24,
+        0,
+        942,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "24",
+        "0",
+        "942",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/match-lane-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/match-lane.png"
+      ],
+      "width": 942,
+      "height": 864,
+      "path": "web/dist/assets/scenes/match-lane-v18.webp",
+      "sha256": "c945dafe7d6df98f9af516a052dd03910f6539084e65fcb42ddc263721a8220c",
+      "bytes": 287766
+    },
+    "web/dist/assets/scenes/match-lane-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/match-lane.png",
+      "source_sha256": "14fce1f7492b96b8e0bd6f0689dd2c553795946b085885efd4382e564679e644",
+      "crop": [
+        24,
+        0,
+        942,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "24",
+        "0",
+        "942",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/match-lane-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/match-lane.png"
+      ],
+      "width": 640,
+      "height": 588,
+      "path": "web/dist/assets/scenes/match-lane-v18-640.webp",
+      "sha256": "420ed8e9e1aa8b2b3b995ac9869c77ac05e987e5621349f7b10715ea6515721b",
+      "bytes": 135912
+    },
+    "web/dist/assets/scenes/reed-companions-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/reed-companions.png",
+      "source_sha256": "501bf88a5c5d26af2fc6b70583b6c305a67c435d4397c406162eb063e933d508",
+      "crop": [
+        0,
+        0,
+        972,
+        816
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "972",
+        "816",
+        "-o",
+        "web/dist/assets/scenes/reed-companions-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/reed-companions.png"
+      ],
+      "width": 972,
+      "height": 816,
+      "path": "web/dist/assets/scenes/reed-companions-v18.webp",
+      "sha256": "39466118624cbffb8111a98eee4a14c5164d86a058e6b39b1e4e455782b31b2f",
+      "bytes": 172974
+    },
+    "web/dist/assets/scenes/reed-companions-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/reed-companions.png",
+      "source_sha256": "501bf88a5c5d26af2fc6b70583b6c305a67c435d4397c406162eb063e933d508",
+      "crop": [
+        0,
+        0,
+        972,
+        816
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "972",
+        "816",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/reed-companions-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/reed-companions.png"
+      ],
+      "width": 640,
+      "height": 538,
+      "path": "web/dist/assets/scenes/reed-companions-v18-640.webp",
+      "sha256": "ced16060906e74f5fc00b7390f450b63a9d5e0d976dbf71af246bdd18407c78f",
+      "bytes": 79338
+    },
+    "web/dist/assets/scenes/reed-landmark-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/reed-landmark.png",
+      "source_sha256": "de20511af8033185c3bc0f361046c87ab4e3c825ec966463a32cdd94853c28ff",
+      "crop": [
+        0,
+        0,
+        960,
+        818
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "960",
+        "818",
+        "-o",
+        "web/dist/assets/scenes/reed-landmark-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/reed-landmark.png"
+      ],
+      "width": 960,
+      "height": 818,
+      "path": "web/dist/assets/scenes/reed-landmark-v18.webp",
+      "sha256": "f5bd0e3d955619130d52fec7f1696b73717a71cf753a49e9fa54f185ff79b9d0",
+      "bytes": 157590
+    },
+    "web/dist/assets/scenes/reed-landmark-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/reed-landmark.png",
+      "source_sha256": "de20511af8033185c3bc0f361046c87ab4e3c825ec966463a32cdd94853c28ff",
+      "crop": [
+        0,
+        0,
+        960,
+        818
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "960",
+        "818",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/reed-landmark-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/reed-landmark.png"
+      ],
+      "width": 640,
+      "height": 546,
+      "path": "web/dist/assets/scenes/reed-landmark-v18-640.webp",
+      "sha256": "6329d7f298ad2f3c5d5debacde8f965a0304fada7463a88b3ace8d5fe3b62861",
+      "bytes": 72978
+    },
+    "web/dist/assets/scenes/royal-return-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/royal-return.png",
+      "source_sha256": "ce31eec29e989560bcf45a75ea6ec73c3b861cae13b05b738f51783077e24442",
+      "crop": [
+        0,
+        0,
+        964,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "964",
+        "864",
+        "-o",
+        "web/dist/assets/scenes/royal-return-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/royal-return.png"
+      ],
+      "width": 964,
+      "height": 864,
+      "path": "web/dist/assets/scenes/royal-return-v18.webp",
+      "sha256": "e3912ea92436605373a1eacdfa9407ce1a68db04675e7619f2860372ec3b0fc4",
+      "bytes": 138808
+    },
+    "web/dist/assets/scenes/royal-return-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow5/originals/royal-return.png",
+      "source_sha256": "ce31eec29e989560bcf45a75ea6ec73c3b861cae13b05b738f51783077e24442",
+      "crop": [
+        0,
+        0,
+        964,
+        864
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "964",
+        "864",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/royal-return-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow5/originals/royal-return.png"
+      ],
+      "width": 640,
+      "height": 574,
+      "path": "web/dist/assets/scenes/royal-return-v18-640.webp",
+      "sha256": "c1305914bfc6b0de2ce7e7bd5db016c31980dc8c01163292dc9b67112c5cfd1e",
+      "bytes": 67190
+    },
+    "web/dist/assets/scenes/king-asks-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/king-asks.png",
+      "source_sha256": "20263406b070b19775c5c3ec033a121f54dc6e48292eeb852b6d0972c05ac0b6",
+      "crop": [
+        0,
+        0,
+        1032,
+        846
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1032",
+        "846",
+        "-o",
+        "web/dist/assets/scenes/king-asks-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/king-asks.png"
+      ],
+      "width": 1032,
+      "height": 846,
+      "path": "web/dist/assets/scenes/king-asks-v18.webp",
+      "sha256": "e1cf9b7f1bb0560a95dacef93569f984e9eebb129ef4778fa30213c539739134",
+      "bytes": 176312
+    },
+    "web/dist/assets/scenes/king-asks-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/king-asks.png",
+      "source_sha256": "20263406b070b19775c5c3ec033a121f54dc6e48292eeb852b6d0972c05ac0b6",
+      "crop": [
+        0,
+        0,
+        1032,
+        846
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1032",
+        "846",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/king-asks-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/king-asks.png"
+      ],
+      "width": 640,
+      "height": 525,
+      "path": "web/dist/assets/scenes/king-asks-v18-640.webp",
+      "sha256": "1157f50c69deb1e82a8bbbda1d9a330728df74f65ed8e361a0b83c5e0347f890",
+      "bytes": 72472
+    },
+    "web/dist/assets/scenes/king-considers-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/king-considers.png",
+      "source_sha256": "b6f8fca6af784354954e26fe7a3ddc708bafb76e1a39a4d8653e71c85ddc79d5",
+      "crop": [
+        0,
+        0,
+        1032,
+        846
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1032",
+        "846",
+        "-o",
+        "web/dist/assets/scenes/king-considers-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/king-considers.png"
+      ],
+      "width": 1032,
+      "height": 846,
+      "path": "web/dist/assets/scenes/king-considers-v18.webp",
+      "sha256": "b9c46d28367b9f1138b87dd5e21bc93b4edb4637b2a5ac81579c740f00bcedcb",
+      "bytes": 168348
+    },
+    "web/dist/assets/scenes/king-considers-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow2/originals/king-considers.png",
+      "source_sha256": "b6f8fca6af784354954e26fe7a3ddc708bafb76e1a39a4d8653e71c85ddc79d5",
+      "crop": [
+        0,
+        0,
+        1032,
+        846
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "1032",
+        "846",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/king-considers-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow2/originals/king-considers.png"
+      ],
+      "width": 640,
+      "height": 525,
+      "path": "web/dist/assets/scenes/king-considers-v18-640.webp",
+      "sha256": "f428a41f574aabbbc77c1c74dd3827686ee095da3eecaf60de1f0473a39a0bda",
+      "bytes": 70284
+    },
+    "web/dist/assets/scenes/minister-at-loom-v18.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/minister-at-loom.png",
+      "source_sha256": "95920e7dd15a6bab7e9a5cfdbe3ff6ffffc61bb0df1c305b53a90a9a5ee58d43",
+      "crop": [
+        0,
+        0,
+        976,
+        842
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "842",
+        "-o",
+        "web/dist/assets/scenes/minister-at-loom-v18.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/minister-at-loom.png"
+      ],
+      "width": 976,
+      "height": 842,
+      "path": "web/dist/assets/scenes/minister-at-loom-v18.webp",
+      "sha256": "ee25b83ed2af044ae2b616f9b30a1653558ff15e546e1c59a19e08adb8c44211",
+      "bytes": 192118
+    },
+    "web/dist/assets/scenes/minister-at-loom-v18-640.webp": {
+      "original": "output/development/flow-kling-20261215/flow3/originals/minister-at-loom.png",
+      "source_sha256": "95920e7dd15a6bab7e9a5cfdbe3ff6ffffc61bb0df1c305b53a90a9a5ee58d43",
+      "crop": [
+        0,
+        0,
+        976,
+        842
+      ],
+      "ffmpeg": null,
+      "cwebp": [
+        "-quiet",
+        "-m",
+        "6",
+        "-q",
+        "88",
+        "-crop",
+        "0",
+        "0",
+        "976",
+        "842",
+        "-resize",
+        "640",
+        "0",
+        "-o",
+        "web/dist/assets/scenes/minister-at-loom-v18-640.webp",
+        "--",
+        "output/development/flow-kling-20261215/flow3/originals/minister-at-loom.png"
+      ],
+      "width": 640,
+      "height": 553,
+      "path": "web/dist/assets/scenes/minister-at-loom-v18-640.webp",
+      "sha256": "ac4eaaa90d6a18e1a41b6ad262ee8055577e027ae3916f43564da7c26134617d",
+      "bytes": 82540
+    }
+  }
+}

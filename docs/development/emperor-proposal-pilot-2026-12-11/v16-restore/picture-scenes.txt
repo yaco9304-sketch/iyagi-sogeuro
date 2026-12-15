@@ -1,0 +1,16 @@
+palace-draft-v4 1024×768 rabbit-water → shore
+palace-draft-v4 844×390 rabbit-grass → shore
+palace-draft-v4 1366×768 rabbit-water → shore
+honggildong-v3 1024×768 relay-father → gildong-mother-answer
+honggildong-v3 844×390 keep-word → gildong-mother-answer
+honggildong-v3 1366×768 relay-father → gildong-mother-answer
+happy-prince-v1 1024×768 thimble → ruby-bedside
+happy-prince-v1 844×390 sill → ruby-mother-message
+happy-prince-v1 1366×768 thimble → ruby-bedside
+everlasting-shirt-v1 1024×768 invite-line → tomorrow
+everlasting-shirt-v1 844×390 keep-between → tomorrow
+everlasting-shirt-v1 1366×768 invite-line → tomorrow
+emperor-clothes-v1 1024×768 to-crowd → street-listener
+emperor-clothes-v1 844×390 to-king → minister-public
+emperor-clothes-v1 1366×768 to-crowd → street-listener
+함께하기 · 두 학생의 자리가 양쪽 화면에 나타남

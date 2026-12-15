@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-10",
+  "service": "Google Flow",
+  "visible_model": "Nano Banana 2.1",
+  "settings": "landscape x1; 1K original download",
+  "purpose": "만년 샤쓰의 창남 시점과 벌거벗은 임금님의 첫 베틀 방문 장면 교체",
+  "previous_attempt": "evidence/media/scene-continuity-20261210.json",
+  "generation_logs": [
+    "output/assets/scene-continuity-2026-12-10/flow-retry/generation.json",
+    "output/assets/scene-continuity-2026-12-10/flow-retry/teacher-pov-generation.json"
+  ],
+  "original_note": "Flow에서 받은 PNG 파일을 가공 전 상태로 따로 보관했다. 도구에 올린 참조 이미지는 각 후보의 references에 기록했다.",
+  "rights": "학교 출판물의 그림을 직접 첨부하지 않았다. 참조는 이 프로젝트의 기존 원화와 이번에 생성한 후보다. 개별 출력의 공개 배포 권리를 별도로 확인한 기록은 없다.",
+  "derivative_method": "Pillow 12.3.0. 좌표는 원본에서의 left, top, right, bottom(끝점 제외). 작은 파일만 LANCZOS로 가로 640픽셀로 줄였다. WebP method=6. 손짓, 얼굴, 담장을 살리고 오른쪽 아래의 Flow 표시는 웹용 파생본 가장자리 밖으로 뺐다.",
+  "generations": [
+    {
+      "file": "output/assets/scene-continuity-2026-12-10/flow-retry/teacher-original.png",
+      "sha256": "cc20d3e138e387da9ee75d17cdd1e1d75555c02d92689ac68e1cd5f47ab27b5c",
+      "size": [
+        1200,
+        896
+      ],
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/s03.webp",
+          "sha256": "71b10329342f998759362734ee0d658dcafbb72416c83681993bfd129ddaa9f6"
+        },
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        }
+      ],
+      "prompt": "A single horizontal illustration for a Korean literary schoolbook, seen from Changnam’s eye height in a 1930s Korean schoolyard just before a gymnastics lesson. Match the attached reference images: the same teacher’s face, neatly parted hair, brown suit and tie, same dry dirt yard, wall, bare winter trees, and gentle light from the side; match Changnam to the second reference. A little apart from the other pupils, the teacher turns slightly toward Changnam and leans gently to his eye level to speak quietly, his soft expression and gaze making the private, caring intention clear; Changnam looks back. Classmates wait in the background. No scolding or theatrical gesture. Natural anatomy and grounded feet. Restrained watercolor and fine ink lines on matte book paper, subtle paper texture, natural light, no glossy rendering or overly smooth gradient. Horizontal landscape composition, both characters and key action safely within the central square. One cohesive picture, no letters, logos, panels or borders.",
+      "selected": false,
+      "review": "선생님 곁에 창남의 얼굴과 몸이 나란히 보여 1인칭 체험에 맞지 않는다."
+    },
+    {
+      "file": "output/assets/scene-continuity-2026-12-10/flow-retry/weavers-original.png",
+      "sha256": "c0e01d448dbaaa5b3e196230cc198bb79cb4b227bcf9255698f0ec509b907eb2",
+      "size": [
+        1200,
+        896
+      ],
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/emperor-check-v1.webp",
+          "sha256": "d9d379ab63a6f2496bd6bcb06fe4dfe72c470c5c2c40f262c4eaa68c95bb4f74"
+        }
+      ],
+      "prompt": "A single horizontal storybook illustration: the minister’s first visit to the weavers’ workshop in The Emperor’s New Clothes, seen from the minister’s eye level and position. No emperor in the scene. Match the two distinct weavers’ faces and clothing, the workshop and the loom in the attached reference. Both are intent on pretending to work: one points at the empty wooden loom frame and the other delicately pinches an imaginary thread between thumb and forefinger. The loom contains no cloth and no actual threads; the background can be seen through its open frame. Their hands have natural fingers and coherent anatomy, the empty loom has plausible construction and perspective. A quiet candid scene, not frontal posing. Restrained watercolor and fine ink on matte book paper, gentle light and paper texture, no glossy finish or uniform gradient. Horizontal composition; both weavers, hands and the loom’s essential action fit safely within the central square. No text, logos, panels or borders.",
+      "selected": false,
+      "review": "나이 든 직공이 관객을 바라보고 양손을 펴서 작업하는 동작이 모호하다."
+    },
+    {
+      "file": "output/assets/scene-continuity-2026-12-10/flow-retry/weavers-edit.png",
+      "sha256": "16fbdd4931d59355e4691afa99dd1abf918ff3187b59b43f8dac3405b0e1f1c2",
+      "size": [
+        1200,
+        896
+      ],
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/emperor-check-v1.webp",
+          "sha256": "d9d379ab63a6f2496bd6bcb06fe4dfe72c470c5c2c40f262c4eaa68c95bb4f74"
+        },
+        {
+          "path": "output/assets/scene-continuity-2026-12-10/flow-retry/weavers-original.png",
+          "sha256": "c0e01d448dbaaa5b3e196230cc198bb79cb4b227bcf9255698f0ec509b907eb2"
+        }
+      ],
+      "prompt": "Keep the referenced scene, two distinct weavers, clothing, empty open loom, watercolor and ink on matte paper. Both weavers look down at their own hands and the empty loom, absorbed in pretending to work; neither looks at the viewer or poses. The older weaver points with one natural index finger at the empty frame. The younger weaver delicately pinches invisible thread between thumb and forefinger. Correct natural hands, five fingers per hand, coherent wooden structure and perspective. No emperor, no visible thread or cloth, no text. Horizontal storybook composition with all key action in the central square.",
+      "selected": true,
+      "review": "직공 둘의 시선과 손 모양이 다르고 손가락 아래로 베틀의 빈 공간이 보인다.",
+      "work": "벌거벗은 임금님",
+      "scene": "신하가 처음 본 빈 베틀. 나이 든 직공은 틈을 가리키고 젊은 직공은 빈손으로 실을 잡는다.",
+      "crop_xyxy": [
+        124,
+        0,
+        1016,
+        892
+      ],
+      "derivatives": [
+        {
+          "file": "web/dist/assets/scenes/emperor-weavers-first-visit.webp",
+          "size": [
+            892,
+            892
+          ],
+          "quality": 83,
+          "bytes": 103646,
+          "sha256": "1bf6d6e9af4d7e24b6712eea061c8811430713237494a65731108bb931dc00a3"
+        },
+        {
+          "file": "web/dist/assets/scenes/emperor-weavers-first-visit-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "quality": 80,
+          "bytes": 53266,
+          "sha256": "23a4bcba048063e697ad1b080f1b8203adbafc5d6e62b3bb35ba173bbb727c85"
+        }
+      ]
+    },
+    {
+      "file": "output/assets/scene-continuity-2026-12-10/flow-retry/teacher-pov.png",
+      "sha256": "ec83362eeb5abe50ce1650574f35d34d067ae9de87ef7ee22ed6d52af0d8b65e",
+      "size": [
+        1200,
+        896
+      ],
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/s03.webp",
+          "sha256": "71b10329342f998759362734ee0d658dcafbb72416c83681993bfd129ddaa9f6"
+        },
+        {
+          "path": "web/dist/assets/ensemble/s02.webp",
+          "sha256": "be56ad08f160d57988320811fc33df68835dd035a744ced6bdedb78ca533fd0c"
+        }
+      ],
+      "prompt": "First-person view: the viewer IS a Korean school pupil. The ONLY foreground person is the adult teacher. No foreground child whatsoever, no back of a head, hands, shoulder or outline of the viewer, no portrait of the pupil. A quietly observed medium view at a child’s standing eye level: the adult teacher stands at arm’s length, turned slightly away from a distant group so the conversation is private, soft attentive eyebrows, lips slightly parted mid-question; one hand resting by his side, the other relaxed at his jacket edge. Natural small asymmetry; no pointing, stiff frontal pose, looming bent torso or studio pose. Copy the teacher’s specific face, clean-shaven hair part, brown suit and plain tie from the attached originals. Match their winter playground, bare tree, muted school wall and restrained matte watercolor with fine ink. Foreground teacher’s face comfortably inside central half of page, medium shot with some of the yard, spare background, no text, logos or panels.",
+      "selected": false,
+      "review": "창남은 화면 밖에 있지만 선생님이 정면에서 양팔을 곧게 내린 자세여서 첫 대목의 자세와 흡사하다."
+    },
+    {
+      "file": "output/assets/scene-continuity-2026-12-10/flow-retry/teacher-pov-2.png",
+      "sha256": "0af1f932dc6bc3e3d88e1f6356e59d352f1cd8934e995f3dc5117b4f89045590",
+      "size": [
+        1200,
+        896
+      ],
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/s03.webp",
+          "sha256": "71b10329342f998759362734ee0d658dcafbb72416c83681993bfd129ddaa9f6"
+        },
+        {
+          "path": "web/dist/assets/ensemble/s02.webp",
+          "sha256": "be56ad08f160d57988320811fc33df68835dd035a744ced6bdedb78ca533fd0c"
+        }
+      ],
+      "prompt": "First-person view: the viewer is a Korean school pupil. Only the adult teacher appears in the foreground; no child, head, shoulder, hands or body belonging to the viewer. In a 1930s winter Korean schoolyard, viewed from the child’s standing eye level, the teacher is close enough for a quiet conversation. He stands in a relaxed three-quarter stance, shoulders angled away from distant classmates, head gently turned toward the viewer, with soft attentive eyes and a slight reassuring smile. His weight rests naturally on one leg, one hand at his side and the other loosely touching his jacket. No severe expression, no stiff straight-on portrait, no looming or pointing. Match the same clean-shaven face, parted black hair, brown suit and tie of the attached reference images; match the bare tree, muted school wall and dry yard. A medium view with his face and upper body safely in the central square. Natural anatomy. Restrained matte watercolor and fine ink on paper, soft side light, a single illustration with no words, logos or panels.",
+      "selected": true,
+      "review": "갈색 양복과 운동장 담장이 앞 장면과 이어지고, 선생님이 돌아서서 창남의 눈을 바라본다.",
+      "work": "만년 샤쓰",
+      "scene": "창남이 친구들 곁을 떠나 선생님과 단둘이 말하는 대목. 담장 앞에 선 선생님의 얼굴과 자세를 창남의 자리에서 본다.",
+      "crop_xyxy": [
+        60,
+        0,
+        1012,
+        878
+      ],
+      "derivatives": [
+        {
+          "file": "web/dist/assets/scenes/shirt-teacher-aside.webp",
+          "size": [
+            952,
+            878
+          ],
+          "quality": 83,
+          "bytes": 93460,
+          "sha256": "a77c52fd17bea16478172a598e34023f64b8767553fa46bf80d50f3901de6bd9"
+        },
+        {
+          "file": "web/dist/assets/scenes/shirt-teacher-aside-640.webp",
+          "size": [
+            640,
+            590
+          ],
+          "quality": 80,
+          "bytes": 41644,
+          "sha256": "e42307444f5fea5d45cd95d6961571eb2ecccfc3aa0f5109160e3e86f864096c"
+        }
+      ]
+    }
+  ]
+}

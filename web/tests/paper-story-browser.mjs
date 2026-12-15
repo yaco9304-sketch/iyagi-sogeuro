@@ -210,7 +210,7 @@ try {
     const phoneDecision = await geometry(page);
     const phonePane = page.getByRole('region', { name: '장면 본문' });
     await phonePane.evaluate(pane => pane.scrollTop = pane.scrollHeight);
-    assert(await phonePane.evaluate(pane => pane.scrollTop > 0), `${work}: the phone's right-hand page scrolls internally`);
+    assert(await phonePane.evaluate(pane => pane.scrollHeight <= pane.clientHeight + 1 || pane.scrollTop > 0), `${work}: the phone's right-hand page is fully visible or can scroll to the end`);
     assert.deepEqual(await geometry(page), phoneDecision, `${work}: scrolling a long page keeps the book still`);
     await page.getByRole('button', { name: '장면 다시 읽기', exact: true }).click();
     assert.deepEqual(await geometry(page), phoneDecision, `${work}: returning to reading keeps the same mobile frame`);
@@ -280,11 +280,16 @@ try {
     const picker = page.locator('#reflection-choice');
     if (!await picker.inputValue()) await picker.selectOption({index: 1});
     const reasons = page.locator('.reflection-reasons button');
-    assert.equal(await reasons.count(), 2, work + ' offers two optional reasons');
-    const reason = await reasons.first().innerText();
-    await reasons.first().click();
-    assert.equal(await page.locator('#reflection-text').inputValue(), reason);
-    const ownWords = reason + ' 다시 읽어 보니 다른 마음도 이해돼요.';
+    let pickedReason = '';
+    if (await reasons.count()) {
+      assert.equal(await reasons.count(), 2, work + ' offers a pair tied to this choice');
+      pickedReason = await reasons.first().innerText();
+      await reasons.first().click();
+    } else {
+      assert(await page.locator('.feedback-quotes[open]').isVisible());
+    }
+    assert.equal(await page.locator('#reflection-text').inputValue(), '');
+    const ownWords = '다시 읽어 보니 다른 마음도 이해돼요.';
     await page.locator('#reflection-text').fill(ownWords);
     await page.getByRole('button', {name:'결말로 돌아가기'}).click();
     await page.locator('#write-from-play').click();
@@ -337,7 +342,8 @@ try {
     await page.locator('#reflection-text').fill(ownWords);
     await page.getByRole('button', {name:'내 생각 보관하기'}).click();
     await page.getByRole('heading', {name:'내가 남긴 생각'}).waitFor();
-    assert(await page.getByText(ownWords, {exact:true}).isVisible());
+    assert((await page.locator('.saved-thought').innerText()).includes(ownWords));
+    if (pickedReason) assert((await page.locator('.saved-thought').innerText()).includes(pickedReason));
     assert.deepEqual(errors, []);
     results.push({ work, seat, landscape, tablet, phone, draftSurvivesRotation: true,
       stableFrame: true, sourceComparison: true, fullStoryNavigation: true, highContrast: true,

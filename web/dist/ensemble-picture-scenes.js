@@ -1,3 +1,4 @@
+import { echoEdition, hasPictureScenes } from './ensemble-picture-editions.js';
 import { classroomDialogueWorks } from './ensemble-content-v13.js';
 
 // Only copy the turns this edition edits. Published rooms replay their original manuscript.
@@ -249,9 +250,74 @@ linkReading(shore, ['whisper','call','silent'], '원작에서 뭍에 선 토끼�
 linkReading(rabbit.nodes['shore-report'], ['heard-quiet','heard-call','saw'], '원작에서 자라가 뭍에서 직접 들은 말은 무엇인가요? 용왕에게 옮긴다면 어느 말까지 할 수 있을까요?');
 linkReading(rabbit.nodes['shore-part'], ['look','run'], '원작에서 뭍에 닿은 토끼는 자라와 어떻게 헤어지나요? 내가 떠난 모습과 함께 보세요.');
 
+// These turns keep the whole passage on the right page. The same controls move
+// outside the illustration if a restored alternate has different sight lines.
+function onPage(plates, question, ...points) {
+ return {...picture(plates[0],question,question,...points), inStory:plates};
+}
+export const illustratedTurns = {
+ 'palace-draft-v4':{
+  'evidence-report':onPage(['turtle-court-pov-v1'],'자라는 용왕께 어디까지 아뢸까요?',
+   point('both','간은 못 봤다고 덧붙이기',34,69),point('quote','토끼 말만 아뢰기',75,32)),
+  'shore-part':onPage(['turtle-water-v17','t04'],'산길로 뛸까요, 자라가 떠나는 모습을 더 볼까요?',
+   point('look','자라 지켜보기',71,29),point('run','산길로 뛰기',25,62))
+ },
+ 'honggildong-v3':{
+  'shelter-choice':onPage(['gildong-annex','gildong-empty-courtyard-v1'],'오늘 밤 어디에서 지낼까요?',
+   point('stay','방에 머물기',75,63),point('leave','집 떠나기',29,30)),
+  granary:onPage(['gildong-north-gate'],'수레에 실은 곡식을 어디로 가져갈까요?',
+   point('share','백성에게 나누기',31,40),point('keep','소굴로 옮기기',72,73))
+ },
+ 'happy-prince-v1':{
+  'ruby-bedside':onPage(['seamstress-table-pov-v6'],'아이 곁에서 제비는 무엇을 할까요?',
+   point('fan','바람 보내기',73,65),point('watch','살펴보고 돌아가기',29,36)),
+  'nile-memory':onPage(['prince-nile-v1','prince-nile-reeds'],'강가에서 만난 친구와 어느 길을 살필까요?',
+   point('landmark','돌아갈 길 알려 주기',71,29),point('companions','같이 갈 길 찾기',30,72))
+ },
+ 'everlasting-shirt-v1':{
+  'teacher-entrusted':onPage(['teacher-changnam-pov-v2','s04','shirt-friend-v1'],'창남이가 부탁한 한마디를 친구들에게 전할까요?',
+   point('pass','한마디 전하기',75,32),point('between','둘만 간직하기',29,67)),
+  'classroom-practice':onPage(['shirt-exercise'],'어디에서 첫 동작을 할까요?',
+   point('line','친구들 사이에서',71,25),point('place','내 자리에서',28,71))
+ },
+ 'emperor-clothes-v1':{
+  'loom-notes':onPage(['emperor-weavers','emperor-weavers-first-visit'],'빈 베틀 앞에서 무엇을 기억해 둘까요?',
+   point('empty','빈 베틀만',34,69),point('both','직공의 말까지',74,43)),
+  'king-rumor':onPage(['march-minister-v17'],'누구의 이야기를 먼저 들어 볼까요?',
+   point('source','신하에게 묻기',76,73),point('street','거리의 말 듣기',24,33))
+ }
+};
+
 export function pictureAt(view) {
- if (view.edition !== 'ensemble-v16' || !view.myTurn) return null;
+ if (!hasPictureScenes(view.edition) || !view.myTurn) return null;
+ const spread = view.edition === echoEdition && illustratedTurns[view.episode]?.[view.node];
+ // When Changnam asks for privacy there is only one permitted action.
+ if (spread && view.choices?.length === spread.points.length &&
+     spread.points.every(p => view.choices.some(c => c.id === p.action))) {
+  // illustratedTurns belongs to the saved manuscript. Additional artwork with
+  // compatible touch positions is presentation data only.
+  const extra = {
+   'shore-part':['tokki-shore-v1'],
+   granary:['grain-cart-v18'],
+   'nile-memory':['nile-talk-v18','nile-drink-v18'],
+   'king-rumor':['minister-news-v18'],
+   'teacher-entrusted':['boy-to-line-v18'],
+   'classroom-practice':['teacher-line-v18']
+  }[view.node];
+  if (!extra) return spread;
+  const last = view.events?.at(-1);
+  // On the invitation plate Changnam's open spot is beside the teacher's hand.
+  const points = view.node==='classroom-practice' && last?.node==='last' && last.action==='revise'
+    ? spread.points.map(p => p.action==='place' ? {...p,x:55,y:74} : p)
+    : spread.points;
+  return {...spread,points,inStory:[...spread.inStory,...extra]};
+ }
  const node = pictureWorks[view.episode]?.nodes[view.node];
+ // Keep presentation overrides out of the published manuscript used to resume classrooms.
+ if (node === exposed && view.edition === echoEdition && view.events.at(-1)?.action === 'confirm') {
+  return {...node.picture, controls:'below'};
+ }
+ if (node === mother || node === recess) return {...node.picture, art:picturePlate(view), controls:'below'};
  return (node?.paired && view.seat === 1 ? node.partnerPicture : node?.picture) ?? null;
 }
 
@@ -260,7 +326,7 @@ function princeAtTheColumn(episode, node, seat) {
 }
 
 export function picturePlate(view) {
- if (view.edition !== 'ensemble-v16') return null;
+ if (!hasPictureScenes(view.edition)) return null;
  const node = pictureWorks[view.episode]?.nodes[view.node];
  // A stationary statue cannot see inside the room until the swallow reports back.
  if (princeAtTheColumn(view.episode, view.node, view.seat)) return 'ruby-away';
@@ -268,13 +334,15 @@ export function picturePlate(view) {
  const last = view.events.at(-1);
  if (view.node === 'gildong-mother-answer' && last?.node === 'mother-heard') return 'mother';
  if (view.node === 'gildong-mother-answer' && last?.node === 'mother-quiet') return 'gildong-mother';
+ if (view.episode === 'everlasting-shirt-v1' && view.node === 'today') return view.seat === 0 ? 'shirt-teacher-aside' : 'teacher-changnam-pov-v2';
+ if (view.node === 'teacher-entrusted' && view.seat === 0) return 's02';
  if (view.node === 'tomorrow' && last?.node === 'teacher-entrusted') return last.action === 'pass' ? 'shirt-exercise' : 'shirt-friend-v1';
  if (view.node === 'minister-public' && last?.node === 'king-rumor') return 'king';
  return node?.picture?.art ?? node?.plate ?? null;
 }
 
 export function pictureView(world, seat) {
- if (world.edition !== 'ensemble-v16') return {};
+ if (!hasPictureScenes(world.edition)) return {};
  if (princeAtTheColumn(world.episode, world.node, seat)) return {node:'ruby-observe',title:'제비를 기다리는 밤'};
  if (world.episode === 'honggildong-v3' && world.node === 'mother' && seat === 0) {
   const father = world.events.findLast(e=>!e.private && e.actor === 1 && fatherTopics[e.node]);
@@ -290,7 +358,7 @@ export function pictureView(world, seat) {
 }
 
 export function heardFather(world) {
- if (world.edition !== 'ensemble-v16' || world.episode !== 'honggildong-v3' || world.facts.fatherWord !== 'spoken') return '';
+ if (!hasPictureScenes(world.edition) || world.episode !== 'honggildong-v3' || world.facts.fatherWord !== 'spoken') return '';
  if (world.node !== 'mother' && (world.node !== 'mother-heard' || world.facts.gildongRelay !== 'spoken')) return '';
  return world.events.findLast(e=>!e.private && e.actor===1 && fatherTopics[e.node])?.speech?.trim() || '';
 }
@@ -315,3 +383,9 @@ const outcomes = {
 export function pictureConsequence(episode, event) {
  return outcomes[episode]?.[event.node]?.[event.action];
 }
+
+const pilotEmperor = {...emperor, nodes: {...emperor.nodes}};
+showAfter(edit(pilotEmperor, 'king-plan-response'),
+ [{verificationPlan:'inspect'}, '베틀에 다녀온 신하의 보고를 들었다. 나는 아직 베틀을 보지 못했다. 신하와 함께 가면 거기에 무엇이 있는지 내 눈으로 볼 수 있다. 다만 직공들은 내가 무슨 말을 할지 기다릴 것이다. 지금 가 볼지, 행진 준비를 미룰지는 내가 정한다.'],
+ [{verificationPlan:'hold'}, '베틀에 다녀온 신하의 보고를 들었다. 나는 아직 옷감이 있는지 직접 확인하지 못했다. 행진 준비를 미루면 베틀을 살펴볼 시간이 생긴다. 대신 행진을 기다리는 사람들에게 까닭을 말해야 한다. 준비를 미룰지, 지금 베틀에 가 볼지는 내가 정한다.']);
+export const emperorProposalWorks = {'emperor-clothes-v1': pilotEmperor};

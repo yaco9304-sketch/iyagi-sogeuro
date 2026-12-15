@@ -1,5 +1,6 @@
+import { studentNotice } from './reading-coach.js';
 import { isEnsemble } from '../dist/ensemble-content.js';
-import { ensembleDigest, ensemblePublic, ensembleCommand, startEnsemble } from './ensemble-flow.js';
+import { ensembleContentMatches, ensemblePublic, ensembleCommand, startEnsemble } from './ensemble-flow.js';
 import { isDialogueActivity, dialogueDefinitionFor, acceptsDialogueProtocol, roomProtocol } from '../dist/dialogue-activity.js';
 import { activeRoster, sharedRoster, markShared, everyActive, isActive, isExcluded, sees, participationView } from './class-roster.js';
 import { startDialogue, publicDialogueRound, dialogueCommand, settleDialogue } from './dialogue-flow.js';
@@ -21,7 +22,7 @@ export function digestFor(id) {
   if (!digests.has(id)) digests.set(id, hash(JSON.stringify(episode)));
   return digests.get(id);
 }
-export const discussionContentMatches = room => isEnsemble(room) ? Boolean(room.classroom && ensembleDigest(room.episode,room.activityVersion) === room.contentDigest) : isDialogueActivity(room) ? Boolean(room.classroom && dialogueDefinitionFor(room)?.digest === room.contentDigest) : isReadingActivity(room) ? room.episode === 'happy-prince-v1' && room.contentDigest === readingDigestFor(room.activityVersion) : room.activityVersion === activityVersion && Boolean(getEpisode(room.episode)) && room.contentDigest === digestFor(room.episode);
+export const discussionContentMatches = room => isEnsemble(room) ? Boolean(room.classroom && ensembleContentMatches(room)) : isDialogueActivity(room) ? Boolean(room.classroom && dialogueDefinitionFor(room)?.digest === room.contentDigest) : isReadingActivity(room) ? room.episode === 'happy-prince-v1' && room.contentDigest === readingDigestFor(room.activityVersion) : room.activityVersion === activityVersion && Boolean(getEpisode(room.episode)) && room.contentDigest === digestFor(room.episode);
 export function guardDiscussion(room) { need(discussionContentMatches(room), '작품 자료가 바뀌었어요. 진행자에게 알려 주세요.'); }
 export const recoveryError = () => new RoomError(400, '방과 복구코드를 확인해 주세요.');
 const seat = (name, key) => ({ id: randomUUID(), nickname: name, token: randomBytes(32).toString('hex'), joinKey: key, ready: false, left: false });
@@ -71,6 +72,7 @@ export function discussionView(store, room, player) {
     ...(room.writingVersion ? {writingVersion:room.writingVersion,retentionUntil:room.retentionUntil} : {}), ...(room.reflectionForm ? {reflectionForm:room.reflectionForm} : {}), ...(room.rosterVersion ? { rosterVersion: room.rosterVersion, participation: participationView(room, player) } : {}), classroom: room.classroom || null, group: room.group || null, phase: room.phase, stage: room.stage, round: room.round, beat: room.beat, configEpoch: room.configEpoch, sharedRole: room.sharedRole,
     paused: room.paused, pauseReason: room.pauseReason, host: room.hostId === player.id, me: player.id,
     ...classTimer(store, room),
+    ...(room.classroom && room.writingVersion ? {readingNotice:studentNotice(store.classrooms[room.classroom],room,player.id)} : {}),
     ...(room.writingVersion ? {teacherFeedback: note ? {revision: note.revision, answered: !note.text || Boolean(note.responses?.some(r => r.feedbackRevision === note.revision))} : null} : {}),
     players: livePlayers(room).map(item => ({ id: item.id, nickname: item.nickname, ready: item.ready, connected: store.connected(item), host: item.id === room.hostId, role: isEnsemble(room) ? ensemblePublic(room, item)?.role || null : room.sharedRole, done: Boolean(room.acks.done[item.id]) })),
     current: isEnsemble(room) ? ensemblePublic(room, player) : isDialogueActivity(room) ? room.roster.length ? publicDialogueRound(room, player) : null : isReadingActivity(room) ? readingPublic(room, player) : room.roster.length ? publicRound(room, player) : null,

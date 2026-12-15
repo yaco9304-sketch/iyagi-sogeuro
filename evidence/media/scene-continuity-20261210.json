@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-10",
+  "source": "기존 프로그램 삽화의 재배치 및 화면용 축소본",
+  "subsequent_flow_generation": "evidence/media/scene-flow-20261210.json",
+  "flow_attempt": {
+    "date": "2026-12-10",
+    "status": "blocked_before_generation",
+    "service": "Google Flow via ego-browser",
+    "visible_default_model": "Nano Banana 2.1",
+    "visible_default_settings": "landscape, x1",
+    "warning_as_displayed": "Google Flow 크레딧이 부족합니다. 크레딧은 매월 재설정됩니다. 또는 지금 충전하여 더 많은 크레딧을 받아 보세요.",
+    "action": "Stopped upon credit warning; no upload, prompt submission, generation, download, or payment performed.",
+    "reference_files_not_uploaded": [
+      {
+        "path": "web/dist/assets/ensemble/s03.webp",
+        "sha256": "71b10329342f998759362734ee0d658dcafbb72416c83681993bfd129ddaa9f6"
+      },
+      {
+        "path": "web/dist/assets/ensemble/s02.webp",
+        "sha256": "be56ad08f160d57988320811fc33df68835dd035a744ced6bdedb78ca533fd0c"
+      },
+      {
+        "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+        "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+      },
+      {
+        "path": "web/dist/assets/scenes/emperor-check-v1.webp",
+        "sha256": "d9d379ab63a6f2496bd6bcb06fe4dfe72c470c5c2c40f262c4eaa68c95bb4f74"
+      }
+    ],
+    "outputs": [],
+    "remaining": "After credits are available, attach the actual reference images and generate and assess both scenes; record actual prompts, model, outputs and hashes."
+  },
+  "redisplay": [
+    {
+      "path": "web/dist/assets/ensemble/s01.webp",
+      "sha256": "070ee9550ffed1933604838a001e2822cdc3d82887995148f703191d77584e87"
+    },
+    {
+      "path": "web/dist/assets/ensemble/s02.webp",
+      "sha256": "be56ad08f160d57988320811fc33df68835dd035a744ced6bdedb78ca533fd0c"
+    },
+    {
+      "path": "web/dist/assets/ensemble/s03.webp",
+      "sha256": "71b10329342f998759362734ee0d658dcafbb72416c83681993bfd129ddaa9f6"
+    },
+    {
+      "path": "web/dist/assets/ensemble/s04.webp",
+      "sha256": "0904ac7ec102e5fbf64647322a98c691c103a8e47f2232d28d44f312a250003c"
+    },
+    {
+      "path": "web/dist/assets/ensemble/t02b.webp",
+      "sha256": "3072244c745168843b8be4767e503e916e04c2834a828c04a687f11389977730"
+    },
+    {
+      "path": "web/dist/assets/pov/court-immersive-v4.webp",
+      "sha256": "4d2b99cb403b1faac299ac9618a4b6fd602f0fa950d1532a3f2257647871d014"
+    },
+    {
+      "path": "web/dist/assets/reading/tokki-court-v1.webp",
+      "sha256": "025844de335f51cdf29a7eb2f8ed621bc9d1dc8dc77f9abf2775001892ac57fd"
+    },
+    {
+      "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+      "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+    },
+    {
+      "path": "web/dist/assets/scenes/gildong-mother-listens.webp",
+      "sha256": "b58d4f1c8ef64a3c23f8e780c6bf8d75248025033bc456679acb805901cca8bb"
+    },
+    {
+      "path": "web/dist/assets/scenes/shirt-friend-v1.webp",
+      "sha256": "a2852534cda3605ea8429d1c3269473f24077661e74a6e6bc05971a1c114b9a5"
+    },
+    {
+      "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+      "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+    },
+    {
+      "path": "web/dist/assets/scenes/emperor-report-v1.webp",
+      "sha256": "0de205c67c8230b3bb8702a2af9480395bd5a5e59db512a466526c88314cced7"
+    },
+    {
+      "path": "web/dist/assets/scenes/emperor-report-v1-640.webp",
+      "sha256": "682092593722eb0f54017fd9e80149912457d60a67be16332d981dd7f60a4837"
+    }
+  ],
+  "derivative": {
+    "source": "web/dist/assets/scenes/emperor-report-v1.webp",
+    "file": "web/dist/assets/scenes/emperor-report-v1-640.webp",
+    "command": "cwebp -quiet -sharp_yuv -q 80 -resize 640 0",
+    "size": [
+      640,
+      361
+    ],
+    "processing": "크기 조정과 WebP 인코딩",
+    "tool": "libwebp cwebp",
+    "generation": false
+  }
+}

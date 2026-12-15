@@ -37,7 +37,10 @@ export function sourcePage(owner: LegacyOwner, original: boolean) {
 export type SourcePage = ReturnType<typeof sourcePage>;
 export function history(owner: LegacyOwner, attempt: unknown = owner.attempt) {
   const speakers = owner instanceof CharacterExperience ? object(owner.work.speakers) : { king: '용왕', turtle: '자라' };
-  return array(object(object(attempt).state).history, value => { const h = heard(editorialData(value)); return { ...h, speaker: text(speakers[h.speaker]) }; });
+  return array(object(object(attempt).state).history, value => {
+    const h = heard(editorialData(value)), speaker = text(speakers[h.speaker]);
+    return { ...h, speaker, hasPartner: Boolean(speaker) && h.speaker !== 'observation' };
+  });
 }
 function mark(value: unknown) {
   if (value == null) return null;

@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-15",
+  "edition": "ensemble-v18",
+  "baseline": "ensemble-v17",
+  "scope": "Same role and first reachable prefix per decision. Excludes the outgoing label from responses.",
+  "surveySHA256": "acc01883f12aa0b51cdcf41283ddda64c091ea1056375a4d9c69e52d5aafebaa",
+  "books": [
+    {
+      "name": "토끼전",
+      "episode": "palace-draft-v4",
+      "turns": 20,
+      "pairs": 55,
+      "sameTurn": 40,
+      "visualBefore": 28,
+      "visualAfter": 31,
+      "otherBefore": 10,
+      "otherAfter": 9,
+      "deferred": 0,
+      "unresolvedBefore": 2,
+      "unresolvedAfter": 0,
+      "updatedNodes": 2,
+      "updatedActions": 4
+    },
+    {
+      "name": "홍길동전",
+      "episode": "honggildong-v3",
+      "turns": 27,
+      "pairs": 89,
+      "sameTurn": 61,
+      "visualBefore": 25,
+      "visualAfter": 32,
+      "otherBefore": 25,
+      "otherAfter": 29,
+      "deferred": 0,
+      "unresolvedBefore": 11,
+      "unresolvedAfter": 0,
+      "updatedNodes": 7,
+      "updatedActions": 16
+    },
+    {
+      "name": "행복한 왕자",
+      "episode": "happy-prince-v1",
+      "turns": 53,
+      "pairs": 101,
+      "sameTurn": 83,
+      "visualBefore": 55,
+      "visualAfter": 57,
+      "otherBefore": 19,
+      "otherAfter": 22,
+      "deferred": 4,
+      "unresolvedBefore": 5,
+      "unresolvedAfter": 0,
+      "updatedNodes": 5,
+      "updatedActions": 10
+    },
+    {
+      "name": "만년 샤쓰",
+      "episode": "everlasting-shirt-v1",
+      "turns": 25,
+      "pairs": 73,
+      "sameTurn": 52,
+      "visualBefore": 27,
+      "visualAfter": 29,
+      "otherBefore": 20,
+      "otherAfter": 22,
+      "deferred": 1,
+      "unresolvedBefore": 4,
+      "unresolvedAfter": 0,
+      "updatedNodes": 4,
+      "updatedActions": 8
+    },
+    {
+      "name": "벌거벗은 임금님",
+      "episode": "emperor-clothes-v1",
+      "turns": 24,
+      "pairs": 61,
+      "sameTurn": 28,
+      "visualBefore": 15,
+      "visualAfter": 16,
+      "otherBefore": 10,
+      "otherAfter": 11,
+      "deferred": 1,
+      "unresolvedBefore": 2,
+      "unresolvedAfter": 0,
+      "updatedNodes": 2,
+      "updatedActions": 4
+    }
+  ],
+  "editions": [
+    "ensemble-v1",
+    "ensemble-v2",
+    "ensemble-v3",
+    "ensemble-v4",
+    "ensemble-v5",
+    "ensemble-v6",
+    "ensemble-v7",
+    "ensemble-v8",
+    "ensemble-v9",
+    "ensemble-v10",
+    "ensemble-v11",
+    "ensemble-v12",
+    "ensemble-v13",
+    "ensemble-v14",
+    "ensemble-v15",
+    "ensemble-v16",
+    "ensemble-v16-emperor-pilot",
+    "ensemble-v17"
+  ],
+  "preserved": 86,
+  "oldSurveyHash": "19ac3d7abedcfc01caafbed23e86ad0241821c0c791f1184519a5ce6067b5c79",
+  "v18": {
+    "palace-draft-v4": "9821aab8c618d426d9b16d4232914bd7c2385346ec6d0234223b0d85cbe96b8f",
+    "honggildong-v3": "244d435711921d62b07e419608ec5bb7ab043189c2b792db4cadd447de7acdfe",
+    "happy-prince-v1": "a5ec52a2cc0de880d05e53b7f2e4422aa65eaefbadbbf88e3d92a7f83d078026",
+    "everlasting-shirt-v1": "22817770fbc5c21d0d449002e96acfc478c92d8283637c152085053d289c96c4",
+    "emperor-clothes-v1": "bffb0aa1f2d7355b86fda61fca4c37e27b0ffefbbb04757d581c2b17c3fe6a20"
+  },
+  "browsers": [
+    "Chrome",
+    "WebKit"
+  ],
+  "viewports": [
+    [
+      844,
+      390
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1366,
+      768
+    ]
+  ],
+  "perBrowser": {
+    "distinctActions": 42,
+    "performedReplies": 24,
+    "fromFirstScreen": 10,
+    "legacyResumes": 20,
+    "firstSpreads": 447,
+    "passagesReadBothWays": 27,
+    "actionScreenChecks": 126,
+    "pictureActions": 60,
+    "illustrationChecks": 48,
+    "videoChecks": 99,
+    "replayAndMapChecks": 36,
+    "errors": 0
+  },
+  "unitTests": {
+    "passed": 1475,
+    "failed": 0,
+    "skipped": 0
+  },
+  "newClips": {
+    "count": 8,
+    "bytes": 2530930,
+    "verifiedFilesAndOriginals": 8
+  },
+  "limits": [
+    "Synthetic classroom",
+    "Emulated viewports",
+    "Speech engine stub",
+    "No live student data or measurements",
+    "No production deployment"
+  ]
+}

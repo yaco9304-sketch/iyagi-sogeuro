@@ -1,10 +1,11 @@
-import { readFeedbackNote, sendFeedbackReply } from '../../dist/student-feedback.js';
+import { firstPlayedFork, type PlayedFork } from './played-fork.ts';
+import { roomReadingSupport, readFeedbackNote, sendFeedbackReply } from '../../dist/student-feedback.js';
 import type { Reply, FeedbackNotice } from '../contracts/writing-feedback.js';
 import { newLocalId } from '../../dist/local-id.js';
 import { dialogueLine, dialogueScene, soloDialogueSpeech } from '../../dist/ensemble-content-v13.js';
 import { princeProseText } from '../../dist/prince-pilot-prose.js';
 import { hasClassroomDialogue, ensembleWorks, ensembleVersion, ensembleWritingVersion, ensembleWork, supportsEnsembleEvidence, asksLensAtEnding, hasDeepEnsemble, canReflectIndividually } from '../../dist/ensemble-content.js';
-import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleNode, ensemblePartnerChoice, ensembleObservedEvent, ensembleBoard, ensembleEnding, lensScene, reflectionChoices, reflectionChoice, validSourceAddition } from '../../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleWorldView, ensembleStep, ensembleNode, ensemblePartnerChoice, ensembleObservedEvent, ownDecisions, ensembleBoard, ensembleEnding, lensScene, reflectionChoices, reflectionChoice, validSourceAddition } from '../../dist/ensemble-engine.js';
 import { ensembleReadings } from '../../dist/ensemble-readings.js';
 import { turnIllustration } from '../../dist/ensemble-turn-art.js';
 import { ensembleLearning, ensembleSourcePages, ensembleEvidence, ensembleSourceExcerpt, workReflectionQuestion } from '../../dist/ensemble-learning.js';
@@ -21,7 +22,7 @@ import * as parse from '../contracts/ensemble.ts';
 import type { Art, Briefing, Current, Draft, ExtraKind, FirstConfig, LensKind, FirstReadingState, Learning, LinkedPage, Reading, RoomSnapshot, Seat, Solo, SourceMark, Work } from '../contracts/ensemble.js';
 
 export const works = Object.entries(ensembleWorks).map(([id, value]) => ({ id, ...parse.work(value) }));
-export type Scene = { feedback: {notice: FeedbackNotice; round: string; participant: string} | null; readingKey: string; view: Current; work: Work; art: Art | null; solo: boolean; playFirst: boolean; closed: boolean; paused: boolean; group: number | null; upgrade: boolean; partner: RoomSnapshot['players'][number] | null };
+export type Scene = { coaching: {round:string; notice:NonNullable<RoomSnapshot['readingNotice']>} | null; feedback: {notice: FeedbackNotice; round: string; participant: string} | null; readingKey: string; view: Current; work: Work; art: Art | null; solo: boolean; playFirst: boolean; closed: boolean; paused: boolean; group: number | null; upgrade: boolean; partner: RoomSnapshot['players'][number] | null };
 export type Screen =
   | { kind: 'entry'; classCode: string }
   | { kind: 'resume'; id: WorkId; title: string }
@@ -34,7 +35,7 @@ export type Screen =
   | { kind: 'lobby'; snapshot: RoomSnapshot; work: Work }
   | { kind: 'role-change'; scene: Scene; roleKey: string }
   | { kind: 'turn'; scene: Scene; askLens: boolean }
-  | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { edition: Current['edition']; own: Current['events']; outcome: string; events: Current['events']; ending: Current['ending']; meters: NonNullable<Current['board']>['meters'] | null } | null; bookmarks: { scene: number; title: string }[]; lensEvent: number | null };
+  | { kind: 'ending'; scene: Scene; learning: Learning; pages: LinkedPage[]; question: string; evidence: ReturnType<typeof parse.evidence>; sourceScene: number; firstThought: string; prompts: { author: string; self: string; critique: string }; previous: { fork: PlayedFork | undefined; edition: Current['edition']; own: Current['events']; outcome: string; events: Current['events']; ending: Current['ending']; meters: NonNullable<Current['board']>['meters'] | null } | null; bookmarks: { scene: number; title: string }[]; lensEvent: number | null };
 export type OpenDialog =
   | { kind: 'reading'; view: Current; page: Reading; index: number; pageIndex: number; count: number; totalCount: number; scope: 'scene' | 'all'; sourceScene: number; sceneCount: number; canContinueToWriting: boolean }
   | { kind: 'history'; view: Current; solo: boolean }
@@ -50,8 +51,15 @@ export function download(value: unknown, filename: string) {
 export function createEnsembleStore(search: string) {
   const params = new URLSearchParams(search), requested = params.get('solo'), soloId = requested && isWorkId(requested) ? requested : null;
   const requestedSeat = /^[01]$/.test(params.get('seat') ?? '') ? parse.seat(Number(params.get('seat'))) : null;
-  const oldSoloKey = `iyagi-ensemble-solo-v1:${soloId}`, soloKey = requestedSeat === null ? oldSoloKey : `${oldSoloKey}:seat${requestedSeat}`;
+  const oldSoloKey = `iyagi-ensemble-solo-v1:${soloId}`, seatKey = requestedSeat === null ? oldSoloKey : `${oldSoloKey}:seat${requestedSeat}`;
   let localWarning = '', actionError = '', solo: Solo | null = null, config: FirstConfig | null = null;
+  const branch = params.get('branch');
+  let soloKey = seatKey;
+  if (requestedSeat !== null && branch && /^[a-z0-9-]{1,80}$/i.test(branch)) {
+    const key = seatKey + ':branch:' + branch;
+    if (read(key)) soloKey = key;
+    else localWarning = '이 기기에서 그 갈림길 기록을 찾지 못했어요.';
+  }
   let resumePending = false, editingOlderOpening = false;
   let currentKey = '', draft = emptyDraft(), opened: OpenDialog | null = null, returnId = 'open-reading';
   let browseSourceScene: number | null = null;
@@ -97,7 +105,7 @@ export function createEnsembleStore(search: string) {
     const saved = read(soloKey);
     if (saved) try { solo = parse.solo(saved); if (solo.world.episode !== soloId || requestedSeat !== null && solo.world.members.indexOf('me') !== requestedSeat) throw Error(); }
     catch { keep(`iyagi-ensemble-incompatible:${soloId}:${Date.now()}`, saved); localWarning = '이 기기의 이전 체험을 읽지 못했어요. 기록은 남겨 두고 새 체험을 시작할 수 있어요.'; solo = null; }
-    if (requestedSeat !== null && !solo) {
+    if (requestedSeat !== null && !solo && !params.has('from')) {
       const previous = read(oldSoloKey); let candidate: Solo | null = null;
       if (previous) try { candidate = parse.solo(previous); } catch {}
       solo = candidate?.world.episode === soloId && candidate.world.members.indexOf('me') === requestedSeat ? candidate : freshSolo(requestedSeat === 0 ? ['me', 'partner'] : ['partner', 'me']);
@@ -111,7 +119,7 @@ export function createEnsembleStore(search: string) {
         savedDraft.selected || savedDraft.text || savedDraft.meaning || savedDraft.extraText || savedDraft.page);
     }
     // Old releases quarantined legitimate rabbit paths and left a blank attempt in their place.
-    if (!resumePending && soloId === 'palace-draft-v4' && requestedSeat !== null && !solo?.previousId) {
+    if (!resumePending && !params.has('from') && soloId === 'palace-draft-v4' && requestedSeat !== null && !solo?.previousId) {
       try {
         const prefix = `iyagi-ensemble-incompatible:${soloId}:`;
         for (const key of Object.keys(localStorage).filter(k => k.startsWith(prefix)).sort().reverse()) {
@@ -165,7 +173,7 @@ export function createEnsembleStore(search: string) {
     try { draft = parse.draft(read(`ensemble-draft:${key}`), defaults); } catch { draft = defaults; }
     if (v.node === 'end' && hasClassroomDialogue(v.edition) && !v.reflection && !draft.sourceMark && draft.text && !Object.keys(draft.choiceNotes).length) {
       const last = reflectionChoice(v.episode, v.edition, v.events, v.seat, undefined);
-      if (last) draft = { ...draft, choiceEvent: last.id, choiceNotes: { [last.id]: { text: draft.text, mode: 'written' } } };
+      if (last) draft = { ...draft, choiceEvent: last.id, choiceNotes: { [last.id]: { text: draft.text } } };
     }
     const count = parse.work(ensembleWork(v.episode, v.edition)).scenes.length;
     if (!Number.isInteger(draft.sourceScene) || draft.sourceScene < 0 || draft.sourceScene >= count) draft = { ...draft, sourceScene: defaults.sourceScene };
@@ -188,6 +196,7 @@ export function createEnsembleStore(search: string) {
     if (!old) return null;
     const work = ensembleWork(old.world.episode, old.world.edition);
     return {
+      fork: solo ? firstPlayedFork(old.world, solo.world) : undefined,
       edition: old.world.edition,
       own: old.world.events.filter(event => old.world.members[event.actor] === 'me'),
       outcome: text(old.world.facts.outcome ?? ''),
@@ -252,7 +261,7 @@ export function createEnsembleStore(search: string) {
     const v = view(); if (!v) return { kind: 'finished' };
     loadDraft(v, s);
     const work = parse.work(ensembleWork(v.episode, v.edition));
-    const scene: Scene = { feedback: !solo && s?.teacherFeedback ? {notice: s.teacherFeedback, round: s.round, participant: s.me} : null, readingKey: JSON.stringify([solo?.id ?? s?.round, v.seat, v.revision, v.node]), view: v, work, art: turnArt(v, solo?.id ?? `${roomClient.session?.code}:${s?.round}:${s?.me}`), solo: Boolean(solo), playFirst: solo?.playFirst === true, closed: !solo && s?.phase === 'closed', paused: !solo && s?.paused === true, group: solo ? null : s?.group ?? null, upgrade: Boolean(solo && solo.world.edition !== ensembleVersion), partner: s?.players.find(p => p.id === v.partner) ?? null };
+    const scene: Scene = { coaching:!solo && s?.readingNotice ? {round:s.round,notice:s.readingNotice} : null, feedback: !solo && s?.teacherFeedback ? {notice: s.teacherFeedback, round: s.round, participant: s.me} : null, readingKey: JSON.stringify([solo?.id ?? s?.round, v.seat, v.revision, v.node]), view: v, work, art: turnArt(v, solo?.id ?? `${roomClient.session?.code}:${s?.round}:${s?.me}`), solo: Boolean(solo), playFirst: solo?.playFirst === true, closed: !solo && s?.phase === 'closed', paused: !solo && s?.paused === true, group: solo ? null : s?.group ?? null, upgrade: Boolean(solo && solo.world.edition !== ensembleVersion), partner: s?.players.find(p => p.id === v.partner) ?? null };
     const roleKey = `ensemble-role:${solo ? solo.id : s?.round}:${v.seat}`, previousRole = read(roleKey);
     if (!previousRole) keep(roleKey, v.role);
     if (previousRole && previousRole !== v.role && v.node !== 'end') return { kind: 'role-change', scene, roleKey };
@@ -282,7 +291,11 @@ export function createEnsembleStore(search: string) {
   }
   function focusOn(selector: string, preventScroll = false) { focus = { revision: focus.revision + 1, selector, preventScroll }; }
   async function run(action: () => unknown | Promise<unknown>) { actionError = ''; try { await action(); } catch (error) { actionError = message(error); } refresh(); }
-  function persistSolo() { if (solo) keep(soloKey, solo); }
+  function persistSolo() {
+    if (!solo) return;
+    solo = {...solo, savedAt:Date.now()};
+    keep(soloKey, solo);
+  }
   function syncSolo(raw = storedSoloRecord()) {
     if (raw === lastSoloRecord) return;
     const latest = raw === null ? null : parse.solo(JSON.parse(raw));
@@ -397,39 +410,92 @@ export function createEnsembleStore(search: string) {
     const sourcePicker = canReflectIndividually(v.episode, v.edition) && v.form === 'evidence-v1' && !draft.sourceMark;
     focusOn(action === 'read-original' ? (sourcePicker ? '#source-picker-title' : '#reflection-title') : action.startsWith('reflect') ? '#submitted-thought' : '#stage-title');
   }
-  function replayBefore(index: number) {
-    if (!solo) throw new Error('혼자 하기 기록을 확인해 주세요.');
-    let world = createEnsembleWorld(solo.world.episode, solo.world.members, solo.world.edition);
-    for (const event of solo.world.events.slice(0, index)) {
+  function replayBefore(index: number, parent = solo) {
+    if (!parent) throw new Error('혼자 하기 기록을 확인해 주세요.');
+    let world = createEnsembleWorld(parent.world.episode, parent.world.members, parent.world.edition);
+    for (const event of parent.world.events.slice(0, index)) {
       world = ensembleStep(world, event.actor, event.action, event.speech, world.revision, null, event.lens || undefined);
     }
     return world;
   }
-  function replayChoice(eventId?: number) {
+  function forkChoice(parent:Solo, choice:Solo['world']['events'][number], id:string) {
+    const roleSeat = parent.world.members.indexOf('me');
+    const world = parse.world(replayBefore(choice.id - 1,parent));
+    if (world.node !== choice.node) throw new Error('선택한 순간을 다시 열 수 없어요.');
+    const first = parent.firstReading ?? (!parent.entryReading && !world.revision ? connectedReadingConfig(world.episode,roleSeat) : null);
+    const next:Solo = {...parent, id, world, savedAt:Date.now(), ...(parent.world.node === 'end' ? {previousId:parent.id} : {}),
+      ...(parent.entryReading ? {entryReading:{...parent.entryReading,entered:true}} : {}),
+      ...(first ? {firstReading:{version:'first-reading-v1',key:first.key,position:parent.firstReading?.position ?? 0,note:parent.firstReading?.note ?? '',entered:true}} : {})};
+    if (!keep(`iyagi-ensemble-archive:${parent.id}`,parent) || !keep(soloKey,next)) return false;
+    const positionKey = 'ensemble-scene-position:' + JSON.stringify([id,roleSeat,world.revision,world.node]);
+    try { sessionStorage.setItem(positionKey, JSON.stringify({page:0,choosing:true})); } catch { /* Page position is optional. */ }
+    solo = next;
+    resumePending = false;
+    currentKey = '';
+    opened = null;
+    prepare();
+    const restored = view();
+    if (restored) {
+      loadDraft(restored,null);
+      draft = {...draft, selected:choice.action, text:choice.speech ?? '', lens:choice.lens ?? ''};
+      saveDraft();
+    }
+    focusOn('#action-title');
+    return true;
+  }
+  function replayChoice(eventId?:number) {
     return changeSolo(() => {
-      if (!solo || !soloId) return;
-      const roleSeat = solo.world.members.indexOf('me');
-      const own = solo.world.events.filter(event => event.actor === roleSeat);
-      const choice = eventId === undefined ? own.at(-1) : own.find(event => event.id === eventId);
-      if (!choice) return;
-      const world = parse.world(replayBefore(choice.id - 1));
-      const id = newLocalId();
-      const next = { ...solo, id, world, ...(solo.world.node === 'end' ? { previousId: solo.id } : {}) };
-      if (!keep(`iyagi-ensemble-archive:${solo.id}`, solo) || !keep(soloKey, next)) return;
-      const positionKey = 'ensemble-scene-position:' + JSON.stringify([id, roleSeat, world.revision, world.node]);
-      try { sessionStorage.setItem(positionKey, JSON.stringify({ page: 0, choosing: true })); } catch { /* The story is saved independently. */ }
-      solo = next;
-      currentKey = '';
-      opened = null;
-      const restored = view();
-      if (restored) {
-        loadDraft(restored, null);
-        draft = { ...draft, selected: choice.action, text: choice.speech ?? '', lens: choice.lens ?? '' };
-        saveDraft();
-      }
-      focusOn('#action-title');
+      if (!solo) return;
+      const seat = solo.world.members.indexOf('me');
+      const own = solo.world.events.filter(event => event.actor === seat);
+      const choice = eventId === undefined ? own.at(-1) : own.find(e => e.id === eventId);
+      if (choice) forkChoice(solo, choice, newLocalId());
     });
   }
+  function openMappedChoice() {
+    const source = params.get('from'), turn = Number(params.get('turn'));
+    if (!source || !soloId || requestedSeat === null || !Number.isSafeInteger(turn) || turn < 1) return;
+    // The normal seat can have a different unfinished game. A map replay gets its own resumable slot.
+    try {
+      const forkKeys = Object.keys(localStorage).filter(key => key.startsWith(seatKey + ':branch:'));
+      for (const key of [seatKey, ...forkKeys, oldSoloKey, 'iyagi-ensemble-archive:' + source]) {
+        const saved = read(key);
+        if (!saved || object(saved).id !== source) continue;
+        const parent = parse.solo(saved), w = parent.world;
+        if (w.episode !== soloId || w.node !== 'end' || w.members.indexOf('me') !== requestedSeat) continue;
+        const decisions:Solo['world']['events'] = ownDecisions(w.episode,w.edition,w.events,requestedSeat);
+        const choice = decisions.find(e => e.id === turn);
+        if (!choice) continue;
+        const id = newLocalId();
+        soloKey = seatKey + ':branch:' + id;
+        if (forkChoice(parent,choice,id)) {
+          const url = new URL(location.href);
+          url.searchParams.delete('from'); url.searchParams.delete('turn'); url.searchParams.set('branch',id);
+          history.replaceState(history.state,'',url);
+        } else soloKey = seatKey;
+        return;
+      }
+      actionError = '이 기기의 기록에서 그 선택을 찾지 못했어요. 갈림길 지도를 다시 열어 주세요.';
+    } catch (error) { soloKey = seatKey; actionError = message(error); }
+  }
+  function restart() {
+    return changeSolo(() => {
+      if (!solo || !soloId) return;
+      const next = { ...openingForNewAttempt(freshSolo(solo.world.members)), previousId: solo.id };
+      if (!keep(`iyagi-ensemble-archive:${solo.id}`, solo) || !keep(soloKey, next)) return;
+      solo = next;
+      resumePending = false;
+      currentKey = '';
+      draft = emptyDraft();
+      opened = null;
+      browseSourceScene = null;
+      actionError = '';
+      localWarning = '';
+      prepare();
+      focusOn('#chapter-title');
+    });
+  }
+  openMappedChoice();
   refresh();
   return {
     getSnapshot: () => state,
@@ -442,7 +508,9 @@ export function createEnsembleStore(search: string) {
       refresh();
     },
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
-    start() { if (active) return; active = true; if (!soloId) { unsubscribe = roomClient.subscribe(refresh); roomClient.start(); } else { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; globalThis.window?.addEventListener?.('storage', syncOpenNote); } refresh(); },
+    start() { if (active) return; active = true; if (!soloId) { unsubscribe = roomClient.subscribe(refresh); roomClient.start(); } else { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; globalThis.window?.addEventListener?.('storage', syncOpenNote);
+      if (resumePending && solo?.world.node === 'end' && params.get('replay') === solo.id) { void restart(); }
+    } refresh(); },
     stop() { active = false; globalThis.window?.removeEventListener?.('storage', syncOpenNote); unsubscribe?.(); unsubscribe = null; if (!soloId) { clearInterval(roomClient.timer ?? undefined); roomClient.timer = null; } },
     setText(value: string) { draft = { ...draft, text: value }; if (value.trim()) actionError = ''; saveDraft(); refresh(); },
     setMeaning(value: string) { draft = { ...draft, meaning: value }; if (value.trim()) actionError = ''; saveDraft(); refresh(); },
@@ -542,13 +610,18 @@ export function createEnsembleStore(search: string) {
       actionError = ''; saveDraft(); refresh();
     },
     chooseQuote(eventId: number, quote: string) {
-      const note = draft.choiceNotes[eventId] ?? {text: '', mode: 'written' as const};
+      const note = draft.choiceNotes[eventId] ?? {text: ''};
       draft = {...draft, choiceEvent: eventId, choiceNotes: {...draft.choiceNotes, [eventId]: {...note, quote}}};
       actionError = ''; saveDraft(); refresh();
     },
-    setChoiceNote(eventId: number, text: string, mode: 'picked' | 'written' | 'quoted') {
-      draft = { ...draft, choiceEvent: eventId, choiceNotes: { ...draft.choiceNotes, [eventId]: {...draft.choiceNotes[eventId], text, mode} } };
+    setChoiceNote(eventId: number, value: string, field: 'picked' | 'text') {
+      const note = draft.choiceNotes[eventId] ?? {text: ''};
+      draft = { ...draft, choiceEvent: eventId, choiceNotes: { ...draft.choiceNotes, [eventId]: {...note, [field]: value} } };
       actionError = ''; saveDraft(); refresh();
+    },
+    async readingSupport(round:string, body?:Record<string,unknown>):Promise<unknown> {
+      if (solo) throw new Error('수업에 다시 들어와 주세요.');
+      return roomReadingSupport(roomClient,round,body);
     },
     readFeedback(round: string): Promise<unknown> { return readFeedbackNote(roomClient, round); },
     sendFeedbackReply(reply: Reply) { return sendFeedbackReply(roomClient, reply); },
@@ -558,9 +631,11 @@ export function createEnsembleStore(search: string) {
       const choices: Current['events'] = reflectionChoices(v.episode, v.edition, v.events, v.seat);
       const choice = choices.find(c => c.id === draft.choiceEvent) ?? (choices.length === 1 ? choices[0] : null);
       const note = choice ? draft.choiceNotes[choice.id] : null;
-      if (!choice || !note || !(note.text.trim() || note.quote)) throw new Error('돌아볼 장면을 고르고 떠오른 생각을 남겨 주세요.');
-      const thought = note.text.trim();
-      return act('reflect-choice', thought || note.quote, choice.scene, undefined, {choiceEvent: choice.id, reasonMode: thought ? note.mode : 'quoted', ...(thought && note.quote ? {quote: note.quote} : {})});
+      if (!choice || !note || !(note.text.trim() || note.picked || note.quote)) throw new Error('돌아볼 장면을 고르고 떠오른 생각을 남겨 주세요.');
+      const written = note.text.trim();
+      const thought = [note.picked, written !== note.picked ? written : ''].filter(Boolean).join('\n');
+      if ([...thought].length > 2000) throw new Error('고른 문장과 직접 쓴 말을 합쳐 2,000자 안으로 줄여 주세요.');
+      return act('reflect-choice', thought || note.quote, choice.scene, undefined, {choiceEvent: choice.id, reasonMode: written ? 'written' : note.picked ? 'picked' : 'quoted', ...(thought && note.quote ? {quote: note.quote} : {})});
     }); },
     setAdditionText(value: string) { draft = { ...draft, additionText: value }; actionError = ''; saveDraft(); refresh(); },
     addChoiceSource() { return run(async () => {
@@ -651,23 +726,7 @@ export function createEnsembleStore(search: string) {
       refresh();
     },
     download() { const v = view(); if (v) download(solo ?? roomClient.snapshot?.current ?? v, `${parse.work(ensembleWork(v.episode, v.edition)).title}-내기록.json`); },
-    restart() {
-      return changeSolo(() => {
-        if (!solo || !soloId) return;
-        const next = { ...openingForNewAttempt(freshSolo(solo.world.members)), previousId: solo.id };
-        if (!keep(`iyagi-ensemble-archive:${solo.id}`, solo) || !keep(soloKey, next)) return;
-        solo = next;
-        resumePending = false;
-        currentKey = '';
-        draft = emptyDraft();
-        opened = null;
-        browseSourceScene = null;
-        actionError = '';
-        localWarning = '';
-        prepare();
-        focusOn('#chapter-title');
-      });
-    },
+    restart,
     previousChoice: () => replayChoice(),
     replayChoice: (eventId: number) => replayChoice(eventId),
     restartFromScene(sceneIndex: number) {

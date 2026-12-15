@@ -1,3 +1,4 @@
+import { teacherSupport, pupilSupport, teacherGuide, sharedDialogue, submissionTag } from './reading-coach.js';
 import { containsQuote } from '../dist/feedback-exchange.js';
 import { ensembleWritingVersion } from '../dist/ensemble-content.js';
 import { ensembleWritingRecords } from './ensemble-flow.js';
@@ -123,6 +124,21 @@ function recordParticipation(store, c, r) {
  if (!room || room.round !== r.round) return undefined;
  return isExcluded(room, r.participant) ? { status: 'excluded', stage: room.excluded[r.participant].stage, at: room.excluded[r.participant].at } : { status: 'active' };
 }
+export function readingSupport(store, code, token, teacherMode, body) {
+ if (teacherMode) {
+  const c=teacher(store,code,token);
+  const result=teacherSupport(store,c,body);
+  if (body.type==='updates') {
+   // teacherSupport has checked this classroom, round and every seat. Limit
+   // text to active, requested seats, even if a roster changed mid-request.
+   const requested=new Set(body.seats.filter(s=>s.submitted===true).map(s=>s.round+':'+s.participant));
+   const seats=new Set(result.updates.map(s=>s.round+':'+s.participant).filter(key=>requested.has(key)));
+   if (seats.size) result.writing=teacherWriting(store,c,seats);
+  }
+  return result;
+ }
+ return pupilSupport(store,student(store,code,token),body);
+}
 function teacher(store, code, token) { const c = lesson(store, code); need(token && token === c.token, '교사 수업 화면에서 다시 열어 주세요.', 401); return c; }
 const lessonRooms = (store, c) => c.groups.map(code => store.rooms[code]).filter(Boolean);
 export function getTeacherWriting(store, code, token) {
@@ -149,10 +165,10 @@ function dialogueExchanges(store, c, r) {
  }
  return exchanges;
 }
-function writingRecords(store, c) {
+function writingRecords(store, c, selected) {
  if (c.writingDeleted) return [];
- if (c.writingVersion === ensembleWritingVersion) return ensembleWritingRecords(store, c);
- return Object.values(c.writings || {}).map(r => ({
+ if (c.writingVersion === ensembleWritingVersion) return ensembleWritingRecords(store, c, selected);
+ return Object.values(c.writings || {}).filter(r=>!selected || selected.has(r.round+':'+r.participant)).map(r => ({
   ...r, exchanges: [
    ...(c.writingVersion === writingVersion ? dialogueExchanges(store, c, r) : []),
    ...r.reflections.filter(v => v.mark?.text).map(v => ({
@@ -161,10 +177,47 @@ function writingRecords(store, c) {
   ]
  }));
 }
-function teacherWriting(store, c) {
- const records = flagTestRecords(writingRecords(store, c).map(r => withFeedback(c, r)), lessonRooms(store, c));
- if (!c.rosterVersion) return { version: c.writingVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), records };
- return { version: c.writingVersion, rosterVersion: c.rosterVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), participation: groupParticipation(store, c), records: records.map(r => ({ ...r, participation: recordParticipation(store, c, r) || null })) };
+function sharedSupportRows(store,c,selected) {
+ return lessonRooms(store,c).flatMap(room=>(room.roster ?? []).filter(p=>!selected || selected.has(room.round+':'+p.id)).map(p=>({
+  submissionTag:submissionTag(c,room,p.id),
+  round:room.round, group:room.group, participant:p.id, nickname:p.nickname,
+  test:room.players.some(q=>q.id===p.id && q.test), excluded:isExcluded(room,p.id),
+  aid:structuredClone(c.readingSupport?.[room.round+':'+p.id] ?? {})
+ })));
+}
+function teacherWriting(store, c, selected) {
+ const rooms=new Map(lessonRooms(store,c).map(room=>[room.round,room]));
+ const records = flagTestRecords(writingRecords(store, c, selected).map(r => {
+  if (c.writingVersion===ensembleWritingVersion) r={...r,submissionTag:submissionTag(c,rooms.get(r.round),r.participant)};
+  const aid = c.readingSupport?.[r.round + ':' + r.participant];
+  if (aid && !c.rosterVersion) r = {...r, aid:structuredClone(aid)};
+  const marks = c.observations?.[`${r.round}:${r.participant}`];
+  if (!marks) return withFeedback(c, r);
+  return { ...withFeedback(c, r), observationMask: marks[r.revision] || 0,
+   earlierObservations: Object.entries(marks).filter(([revision]) => Number(revision) < r.revision)
+    .map(([revision, mask]) => ({revision:Number(revision), mask})) };
+ }), lessonRooms(store, c));
+ if (!c.rosterVersion) return { guide:teacherGuide(c), version: c.writingVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), records };
+ return { ...(sharedDialogue(c) ? {guide:teacherGuide(c),support:sharedSupportRows(store,c,selected)} : {}), version: c.writingVersion, rosterVersion: c.rosterVersion, expiresAt: c.retentionUntil, deleted: Boolean(c.writingDeleted), participation: groupParticipation(store, c), records: records.map(r => ({ ...r, participation: recordParticipation(store, c, r) || null })) };
+}
+export function putWritingObservation(store, code, token, input) {
+ const c = teacher(store, code, token);
+ need(!c.writingDeleted, '선생님이 이 수업의 수집 글을 지웠어요.', 410);
+ fields(input, ['round', 'participant', 'writingRevision', 'index', 'checked']);
+ need(Number.isInteger(input.index) && input.index >= 0 && input.index < 4 && typeof input.checked === 'boolean', '표시할 항목을 확인해 주세요.', 400);
+ const record = writingRecords(store, c).find(r => r.round === input.round && r.participant === input.participant);
+ need(record?.reflections.length && record.revision === input.writingRevision, '학생 글을 새로 불러온 뒤 표시해 주세요.');
+ const key = `${record.round}:${record.participant}`, revision = record.revision;
+ const versions = { ...c.observations?.[key] }, old = versions[revision] || 0, bit = 1 << input.index;
+ const mask = input.checked ? old | bit : old & ~bit;
+ if (mask !== old) {
+  if (mask) versions[revision] = mask; else delete versions[revision];
+  const observations = { ...c.observations };
+  for (const v of Object.keys(versions)) if (Number(v) < revision - historyLimit) delete versions[v];
+  if (Object.keys(versions).length) observations[key] = versions; else delete observations[key];
+  store.commitClassrooms(store.rooms, { ...store.classrooms, [code]: { ...c, observations } });
+ }
+ return {observationMask: mask};
 }
 export function putTeacherFeedback(store, code, token, input) {
  fields(input, ['requestId', 'round', 'participant', 'writingRevision', 'expectedRevision', 'text', 'exchangeId']);
@@ -241,7 +294,7 @@ function appendFeedbackContext(lines, note) {
 export function deleteTeacherWriting(store, code, token, input) {
  fields(input, ['requestId']); requestId(input.requestId); const c = teacher(store, code, token);
  need(c.closed, '수업을 마친 뒤 수집 글을 지울 수 있어요.');
- const next = { ...c, writings: {}, writingReceipts: {}, feedback: {}, feedbackReceipts: {}, writingDeleted: true };
+ const next = { ...c, writings: {}, writingReceipts: {}, observations: {}, readingSupport: {}, feedback: {}, feedbackReceipts: {}, writingDeleted: true };
  const rooms = c.writingVersion === ensembleWritingVersion ? structuredClone(store.rooms) : store.rooms;
  if (c.writingVersion === ensembleWritingVersion) for (const id of c.groups) for (const world of rooms[id]?.worlds || []) { world.reflections = {}; for (const event of world.events) delete event.speech; }
  store.commitClassrooms(rooms, { ...store.classrooms, [code]: next }); return { deleted: true };
@@ -256,13 +309,47 @@ export function teacherWritingText(store, code, token) {
  const c = teacher(store, code, token);
  return flagTestText(writingText(store, c), lessonRooms(store, c));
 }
+function appendReadingSupport(lines,c,aid) {
+   if (aid) {
+    const guide = teacherGuide(c);
+    for (const flag of Object.values(aid.flags ?? {})) lines.push('교사 확인 · ' + guide.scenes[flag.scene] + ' · ' + flag.status, flag.reason);
+    if (aid.first) lines.push(guide.title, guide.question, guide.options[aid.first.choice], guide.discussion, aid.first.text);
+    if (aid.latest) lines.push('다시 확인',guide.options[aid.latest.choice],aid.latest.text);
+    for (const task of aid.tasks ?? []) {
+     const kind={initial:'원작 첫 설명',guided:'도움받아 다시 읽기',baseline:'혼자 읽은 첫 글',fresh:'혼자 읽은 새 글'}[task.mode];
+     lines.push(guide.prompts[task.goal][0],kind+' ('+task.id+')',task.passage ?? (task.mode==='fresh' ? guide.fresh : guide.title),task.prompt);
+     if (task.previous) lines.push('이어지는 질문 · '+task.previous);
+     if (task.before) {
+      const prior=aid.tasks.find(t=>t.id===task.sourceId);
+      lines.push('첫 설명',...(prior?.answer ? [prior.prompt,prior.answer.quote] : []),task.before);
+     }
+     if (task.answer) lines.push(task.answer.quote,task.answer.text,task.review ?? '검토 전');
+    }
+   }
+}
+function appendSharedSupport(lines,store,c) {
+ if (sharedDialogue(c)) for (const r of sharedSupportRows(store,c)) {
+  if (!Object.keys(r.aid).length) continue;
+  lines.push('', r.group+'모둠 '+r.nickname+' · 읽기 지원');
+  appendReadingSupport(lines,c,r.aid);
+ }
+}
 function writingText(store, c) {
- if (c.writingVersion === readingWritingVersion) return readingWritingText(c, Object.values(c.writings || {}).map(r => withFeedback(c, r)), groupParticipation(store, c));
+ if (c.writingVersion === readingWritingVersion) {
+  const file=readingWritingText(c, Object.values(c.writings || {}).map(r => withFeedback(c, r)), groupParticipation(store, c));
+  const lines=[];
+  appendSharedSupport(lines,store,c);
+  if (lines.length) file.text+=lines.join('\n')+'\n';
+  return file;
+ }
  if (c.writingVersion === ensembleWritingVersion) {
   const records = c.writingDeleted ? [] : ensembleWritingRecords(store, c);
-  const lines = [`${getEpisode(c.episode).title} · 역할 분담 활동`, `수업 코드 ${c.code}`, c.writingDeleted ? '서버 수집 글을 삭제했습니다.' : '학생이 전한 말과 제출한 감상입니다.'];
+  const lines = [`${getEpisode(c.episode).title} · 역할 분담 활동`, `수업 코드 ${c.code}`, c.writingDeleted ? '서버 수집 글을 삭제했습니다.' : '학생이 전한 대사와 짝에게 전하지 않은 메모, 제출한 감상입니다.'];
   for (const r of records) {
    lines.push('', `${r.group}모둠 ${r.pair}쌍 · ${r.nickname} · ${r.role}`);
+   const aid = c.readingSupport?.[r.round + ':' + r.participant];
+   appendReadingSupport(lines,c,aid);
+   for (const note of r.privateNotes) lines.push(`[짝에게 전하지 않은 메모 · ${note.meaning}]`, note.text);
    for (const speech of r.speeches) lines.push(`[${speech.meaning}]`, speech.text);
    for (const reflection of r.reflections) {
     if (reflection.kind === 'choice') {
@@ -297,6 +384,7 @@ function writingText(store, c) {
   for (const g of groups) lines.push(`- ${g.group}모둠 · ${!g.started ? '시작하지 않음' : `${g.startedWith?.count ?? '?'}명으로 시작${g.startedWith?.decision === 'teacher-three' ? '(선생님이 3명으로 시작)' : ''}`}${g.excluded.length ? ` · 빠짐 ${g.excluded.map(x => `${x.nickname}(${stageNames[x.stage] || x.stage} 단계에서, ${when(x.at)})`).join(', ')}` : ''}`);
  }
  if (c.writingDeleted) return { filename: `수업-${c.code}-학생글.txt`, text: [...lines, '', '서버에 모은 글은 선생님이 지웠어요.'].join('\n') };
+ appendSharedSupport(lines,store,c);
  const records = Object.values(c.writings || {}).sort((a, b) => a.group - b.group || a.nickname.localeCompare(b.nickname, 'ko'));
  if (!records.length) lines.push('', '아직 제출된 글이 없어요.');
  for (const r of records) {

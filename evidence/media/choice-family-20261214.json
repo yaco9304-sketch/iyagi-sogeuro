@@ -1,0 +1,86 @@
+{
+  "web/dist/assets/scenes/mother-cloth-v17.webp": {
+    "original": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother.webp",
+    "source_sha256": "da3e3584580bffdd1c165101145c77083af57c25763690952ab77a954d63fcf7",
+    "dimensions": [
+      1440,
+      811
+    ],
+    "processing": "WebP 원화 그대로 사용",
+    "sha256": "da3e3584580bffdd1c165101145c77083af57c25763690952ab77a954d63fcf7",
+    "usage": "바느질하던 어머니가 길동이 옮긴 말을 듣는다.",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ]
+  },
+  "web/dist/assets/scenes/mother-cloth-v17-640.webp": {
+    "original": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother.webp",
+    "source_sha256": "da3e3584580bffdd1c165101145c77083af57c25763690952ab77a954d63fcf7",
+    "dimensions": [
+      640,
+      361
+    ],
+    "processing": "cwebp -quiet -resize 640 0 -q 87 output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother.webp -o web/dist/assets/scenes/mother-cloth-v17-640.webp",
+    "sha256": "d0dfeb0392a2c4a80f7f5e38c2c664df68a3f14dff57343581261ccd5f11bb36",
+    "usage": "바느질하던 어머니가 길동이 옮긴 말을 듣는다.",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ]
+  },
+  "web/dist/assets/scenes/gildong-seated-v17.webp": {
+    "original": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-reverse.webp",
+    "source_sha256": "6b807a8d6be476b9c5d325bc3213a53af60bae17db7723b50ba3af17c92cedfa",
+    "dimensions": [
+      1440,
+      811
+    ],
+    "processing": "WebP 원화 그대로 사용",
+    "sha256": "6b807a8d6be476b9c5d325bc3213a53af60bae17db7723b50ba3af17c92cedfa",
+    "usage": "뜰에서 들은 말을 옮기지 않고 어머니 곁에 앉은 길동.",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ]
+  },
+  "web/dist/assets/scenes/gildong-seated-v17-640.webp": {
+    "original": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-reverse.webp",
+    "source_sha256": "6b807a8d6be476b9c5d325bc3213a53af60bae17db7723b50ba3af17c92cedfa",
+    "dimensions": [
+      640,
+      361
+    ],
+    "processing": "cwebp -quiet -resize 640 0 -q 87 output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-reverse.webp -o web/dist/assets/scenes/gildong-seated-v17-640.webp",
+    "sha256": "02cd17f6c41415bc82512ea714b1ffc8e7ec7c49118ad46385dc9fc9efe98361",
+    "usage": "뜰에서 들은 말을 옮기지 않고 어머니 곁에 앉은 길동.",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ]
+  },
+  "web/dist/assets/scenes/family-night-v17.webp": {
+    "original": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-stay.webp",
+    "source_sha256": "99ddfccaeb81744dbb3928ee7f0e5c501ee42eead9c80cee03357aca2719696a",
+    "dimensions": [
+      1440,
+      811
+    ],
+    "processing": "WebP 원화 그대로 사용",
+    "sha256": "99ddfccaeb81744dbb3928ee7f0e5c501ee42eead9c80cee03357aca2719696a",
+    "usage": "집에 남아 어머니 곁에서 시간을 보내는 길동의 결말.",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ]
+  },
+  "web/dist/assets/scenes/family-night-v17-640.webp": {
+    "original": "output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-stay.webp",
+    "source_sha256": "99ddfccaeb81744dbb3928ee7f0e5c501ee42eead9c80cee03357aca2719696a",
+    "dimensions": [
+      640,
+      361
+    ],
+    "processing": "cwebp -quiet -resize 640 0 -q 87 output/assets/tokki-gildong-mother-2026-12-02/illustrations/mother-stay.webp -o web/dist/assets/scenes/family-night-v17-640.webp",
+    "sha256": "a2a7a0cd41e288c76fdd747549311904a086cbb633171a305b927236a3c01ea3",
+    "usage": "집에 남아 어머니 곁에서 시간을 보내는 길동의 결말.",
+    "evidence": [
+      "output/assets/tokki-gildong-mother-2026-12-02/provenance.json"
+    ]
+  }
+}

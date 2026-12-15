@@ -1,0 +1,210 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {deleteTeacherWriting} from '../server/class-writing-store.js';
+import {chromium} from 'playwright-core';
+import {mkdir} from 'node:fs/promises';
+import {createServer} from '../server.js';
+import {readingLesson,sharedLesson} from './reading-support-fixture.mjs';
+import {openTeacherTask} from './teacher-navigation.mjs';
+import {roomSessionKey} from '../dist/story-storage-keys.js';
+
+const shared=process.env.IYAGI_SHARED_SUPPORT==="1";
+const f=shared?sharedLesson():readingLesson(), server=createServer({store:f.store});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+const out=process.env.IYAGI_QA_OUTPUT, errors=[];
+if(out)await mkdir(out,{recursive:true});
+const teacher=await browser.newPage({viewport:{width:1366,height:768}});
+const pupil=await browser.newPage({viewport:{width:844,height:390},hasTouch:true});
+const capture=async(page,name)=>{if(out)await page.screenshot({path:out+'/'+name+'.jpg',quality:84,animations:'disabled'});};
+const button=(page,name)=>page.getByRole('button',{name,exact:true});
+for(const page of [teacher,pupil]){
+ page.setDefaultTimeout(10000);
+ page.on('pageerror',e=>errors.push(e.message));
+}
+try {
+ if(shared) {
+  await teacher.addInitScript(session=>sessionStorage.setItem('iyagi-teacher-class-v1',JSON.stringify({session,pending:null})),{code:f.code,token:f.teacher.token,teacherKey:'ABCD-EFGH-JKMN'});
+  await teacher.goto(base+'/');
+  await button(teacher,'메뉴 모음').click();
+  const panel=teacher.locator('#teacher-dialog');
+  await panel.getByRole('button',{name:/수업 관리/}).click();
+  await panel.getByRole('button',{name:/^수업 중/}).click();
+ } else {
+  await teacher.addInitScript(session=>sessionStorage.setItem('iyagi-ensemble-teacher-v1',JSON.stringify(session)),{code:f.code,token:f.teacher.token,key:''});
+  await teacher.goto(base+'/teacher.html');
+  await openTeacherTask(teacher,'during');
+ }
+ await pupil.addInitScript(([key,session])=>sessionStorage.setItem(key,JSON.stringify(session)),[roomSessionKey,{code:f.room,token:f.seats[0].token,protocol:f.protocol}]);
+ const clock=teacher.locator('.server-time').first();
+ await clock.getByText('서버 연결됨',{exact:true}).waitFor();
+ const initialTime=await clock.innerText();
+ await teacher.waitForFunction(time=>document.querySelector('.server-time').innerText!==time,initialTime);
+ await teacher.context().setOffline(true);
+ await clock.getByText(/새 알림 보류/).waitFor();
+ assert((await clock.innerText()).includes('마지막 확인'));
+ await teacher.context().setOffline(false);
+ await button(clock,'지금 갱신').click();
+ await clock.getByText('서버 연결됨',{exact:true}).waitFor();
+ await pupil.goto(shared ? base+'/#room' : base+'/ensemble.html?class='+f.code);
+ await button(pupil,'질문하기').click();
+ await button(pupil,'선생님께 질문하기').click();
+ await button(pupil,'질문을 보냈어요').waitFor();
+ await button(pupil,'닫기').click();
+ const help=teacher.locator('.reading-monitor li').filter({hasText:'질문 요청'});
+ await help.waitFor();
+ await button(teacher,'확인할 모둠 1').click();
+ await teacher.getByText('읽기 확인 1명',{exact:true}).waitFor();
+ await button(teacher,'전체 모둠 1').click();
+ await capture(teacher,'monitor');
+ await button(help,'기록과 발문').click();
+ const row=teacher.locator(shared ? '#writing-content > details[open][id]' : '.student-writing[open]').filter({hasText:'푸름'});
+ await button(row,'질문 확인함').click();
+ await row.getByText('저장했습니다.',{exact:true}).waitFor();
+ assert.equal(f.monitor()[0].requests.length,0);
+ await row.getByText('교사만 보는 확인 표시',{exact:true}).click();
+ const reason=row.getByLabel(/확인할 까닭/);
+ await reason.fill('직접 본 내용을 다시 물어보기');
+ await button(row,'다음 차시 재확인').click();
+ await row.getByText(/교사만 보는 확인 표시 · 다음/).waitFor();
+ f.finish();
+ await pupil.reload();
+ const draft='아직 제출하지 않은 내 감상';
+ const reflection=pupil.locator('#reflection-text');
+ if(!shared) {
+  await pupil.locator('#write-from-play').click();
+  await pupil.locator('#reflection-choice').selectOption({index:1});
+  await reflection.fill(draft);
+ } else {
+  await pupil.locator('[data-dialogue-stage="compare"]').waitFor();
+ }
+ await button(pupil,'대목 다시 보기').click();
+ const dialog=pupil.locator('dialog.reading-help[open]');
+ await button(dialog,'무늬가 아름답구나!').click();
+ await dialog.locator('textarea').fill('처음에는 무늬를 보았다고 생각했어요.');
+ await button(dialog,'선생님께 보내기').click();
+ await dialog.getByText(/처음 보낸 답/).waitFor();
+ await button(dialog,'닫기').click();
+ if(!shared) assert.equal(await reflection.inputValue(),draft);
+ assert(!JSON.stringify(f.writing()).includes(draft));
+ await row.getByText(/처음에는 무늬를/).waitFor();
+ await row.getByText('후속 질문 보내기',{exact:true}).click();
+ await row.getByLabel('읽기 목표').selectOption('2');
+ await row.getByLabel('보낼 질문').fill('신하의 속생각은 어디서 알 수 있나요?');
+ await button(row,'푸름에게만 보내기').click();
+ await row.getByText(/보냈습니다. 학생이/).waitFor();
+ assert.equal(f.pupil(1).tasks.length,0);
+ await button(pupil,'선생님 질문 1').click();
+ await dialog.getByText('신하의 속생각은 어디서 알 수 있나요?',{exact:true}).waitFor();
+ await capture(pupil,'question');
+ const updates=[];
+ let fullReloads=0;
+ teacher.on('request',request=>{
+  if(request.url().endsWith('/writing')) fullReloads++;
+  if(request.url().endsWith('/reading-support') && request.postDataJSON()?.type==='updates')
+    updates.push(request.postDataJSON().seats);
+ });
+ const prompt=row.getByLabel('보낼 질문');
+ await prompt.fill('다음 질문을 쓰고 있어요.');
+ await prompt.evaluate(el=>el.setSelectionRange(2,5));
+ const quote='아무것도 보이지 않잖아!';
+ await dialog.getByLabel('글에서 짚은 말').fill(quote);
+ await dialog.getByLabel('내 생각',{exact:true}).fill('신하가 아무것도 보지 못했다고 속으로만 말했어요.');
+ await button(dialog,'선생님께 답 보내기').click();
+ await dialog.getByText(/보낸 생각/).waitFor();
+ await row.getByText('신하가 아무것도 보지 못했다고 속으로만 말했어요.',{exact:true}).waitFor();
+ assert.equal(await prompt.inputValue(),'다음 질문을 쓰고 있어요.');
+ assert.deepEqual(await prompt.evaluate(el=>[document.activeElement===el,el.selectionStart,el.selectionEnd]),[true,2,5]);
+ assert.equal(fullReloads,0);
+ assert.deepEqual(updates.flat(),[{round:f.round,participant:f.state(0).me}]);
+ await button(dialog,'닫기').click();
+ if(!shared) assert.equal(await reflection.inputValue(),draft);
+ assert(!JSON.stringify(f.writing()).includes(draft));
+ await row.getByLabel(/같은 목표와 기준/).check();
+ await row.getByLabel('교사 확인',{exact:true}).scrollIntoViewIfNeeded();
+ await capture(teacher,'evidence');
+ await row.getByLabel('교사 확인',{exact:true}).selectOption('새로 관찰');
+ await row.getByText(/원작 근거 · 신하의 말, 임금의 말 · 새로 관찰/).waitFor();
+ // One teacher judgment, one unanswered task, one unreviewed answer, and one unmatched pair.
+ const groupTask={type:'assign',goal:2,mode:'guided',group:true,prompt:'신하의 속생각은 어디서 알 수 있나요?'};
+ f.teach(0,groupTask);
+ f.teach(0,groupTask);
+ for(const i of [1,2])f.pupil(i,{type:'answer',id:'guided-2',quote,text:'신하는 속으로 놀랐어요.'});
+ f.teach(1,{type:'review',id:'guided-2',review:'비교 불가'});
+ await teacher.getByText(/학습 결과 · 교사가/).click();
+ const result=teacher.getByText(/원작 근거.*전후 비교 1명 중 새로 관찰 1명/);
+ await result.click();
+ const counts=teacher.getByText(/미발송 0명 · 미제출 1명 · 검토 전 1명 · 비교 제외 1명/);
+ await counts.waitFor();
+ await counts.scrollIntoViewIfNeeded();
+ await capture(teacher,'result');
+ async function checkEvidence(label,id,passage,selection) {
+  const origin=button(teacher,'1모둠 푸름 · '+label);
+  await origin.click();
+  const task=row.locator('details[data-reading-task="'+id+'"][open]');
+  assert(await task.locator(':scope > summary').evaluate(el=>el===document.activeElement));
+  assert.equal(await task.locator('.reading-comparison > div').count(),id==='guided-2'?2:1);
+  assert(await task.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  const reveal=task.locator('.reading-passage > summary');
+  await reveal.click();
+  const passageText=task.locator('.reading-passage blockquote');
+  assert.equal(await passageText.textContent(),passage);
+  assert.equal(await passageText.locator('mark').first().textContent(),selection);
+  await capture(teacher,'review-'+id);
+  await button(task,'학습 결과로 돌아가기').click();
+  assert(await origin.evaluate(el=>el===document.activeElement));
+ }
+ await checkEvidence('새로 관찰','guided-2',f.writing().guide.excerpt,quote);
+ await row.getByLabel('읽을 글').selectOption('fresh');
+ await button(row,'1모둠 모두에게 보내기').click();
+ await row.getByText(/원작 근거 · 새 글 · 보냄/).waitFor();
+ await pupil.setViewportSize({width:1024,height:768});
+ await button(pupil,'선생님 질문 1').click();
+ await dialog.getByText('새 글 혼자 읽기',{exact:true}).waitFor();
+ const fresh=dialog.locator('details[open]').filter({hasText:'새 글 혼자 읽기'});
+ await fresh.getByRole('button',{name:/문지기는/}).first().click();
+ await fresh.getByLabel('내 생각',{exact:true}).fill('마당에 발자국이 없어서 다시 살펴보려 했어요.');
+ await button(fresh,'선생님께 답 보내기').click();
+ await dialog.getByText(/새 글 · 답을 보냈어요/).waitFor();
+ await button(dialog,'닫기').click();
+ if(!shared) assert.equal(await reflection.inputValue(),draft);
+ await teacher.getByText('새 글에 답함 1명',{exact:true}).waitFor();
+ await result.waitFor();
+ await counts.waitFor();
+ await teacher.setViewportSize({width:1024,height:768});
+ await checkEvidence('새 글 보기','fresh-2',f.writing().guide.fresh,f.pupil(0).tasks.find(t=>t.mode==='fresh').answer.quote);
+ await teacher.setViewportSize({width:844,height:390});
+ await button(teacher,'1모둠 푸름 · 새로 관찰').click();
+ const guided=row.locator('details[data-reading-task="guided-2"][open]');
+ assert(await guided.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ assert(await guided.locator(':scope > summary').evaluate(el=>el===document.activeElement));
+ await capture(teacher,'review-phone');
+ assert.equal(f.pupil(1).tasks.find(t=>t.mode==='fresh').answer,undefined);
+ // Two assignments arrive while a student is still drafting a response.
+ f.teach(0,{type:'assign',goal:1,mode:'guided',prompt:'신하의 말로 달라진 일은 무엇인가요?'});
+ await button(pupil,'선생님 질문 1').click();
+ const firstTask=dialog.locator('details[data-question="guided-1"]');
+ await firstTask.getByLabel('글에서 짚은 말').fill(quote);
+ await firstTask.getByLabel('내 생각',{exact:true}).fill('아직 고치는 중');
+ f.teach(0,{type:'assign',goal:3,mode:'guided',prompt:'임금은 어떤 생각을 했을까요?'});
+ await button(dialog,'새로 온 질문 보기').click();
+ await dialog.getByText('임금은 어떤 생각을 했을까요?',{exact:true}).waitFor();
+ assert.equal(await firstTask.getByLabel('글에서 짚은 말').inputValue(),quote);
+ assert.equal(await firstTask.locator('textarea').inputValue(),'아직 고치는 중');
+ assert(!JSON.stringify(f.writing()).includes('아직 고치는 중'));
+ await button(dialog,'닫기').click();
+ if(shared) {
+  f.manage('close');
+  deleteTeacherWriting(f.store,f.code,f.teacher.token,{requestId:randomUUID()});
+  await teacher.getByText('서버 수집 글을 지웠습니다.',{exact:true}).waitFor();
+  assert.equal(await teacher.locator('.reading-review').count(),0);
+  await pupil.locator('.reading-help-open').waitFor({state:'detached'});
+ }
+ assert.deepEqual(errors,[]);
+ console.log('PASS · student request, review, teacher flag, first response, assignment, evidence, teacher judgment');
+} catch(e) {
+ console.log(errors);
+ await capture(pupil,'failed-pupil');await capture(teacher,'failed-teacher');
+ throw e;
+} finally {await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

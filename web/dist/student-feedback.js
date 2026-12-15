@@ -1,3 +1,13 @@
+export async function roomReadingSupport(room,round,body) {
+ const session=room.session;
+ if (!session || room.snapshot?.round!==round) throw new Error('수업에 다시 들어와 주세요.');
+ const value=await room.request('/api/rooms/'+session.code+'/reading-support',{
+  token:session.token, method:body?'POST':'GET', ...(body ? {body:{...body,round}} : {})
+ });
+ if (session!==room.session || room.snapshot?.round!==round) throw new Error('수업 연결을 확인해 주세요.');
+ if (body) void room.poll();
+ return value;
+}
 export async function readFeedbackNote(room, round) {
  const session = room.session;
  if (!session || room.snapshot?.round !== round) throw new Error('이 수업의 답장을 다시 열어 주세요.');

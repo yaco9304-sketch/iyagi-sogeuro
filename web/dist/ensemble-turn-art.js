@@ -1,3 +1,4 @@
+import { responsiveIllustrations } from './ensemble-responsive-art.js';
 import { picturePlate } from './ensemble-picture-scenes.js';
 import { ensembleArt } from './ensemble-art.js';
 import { ensembleArtCatalog as art } from './ensemble-art-catalog.js';
@@ -9,13 +10,14 @@ function rabbit(view, base, last) {
   const { node, seat, scene, ending } = view;
   if (node === 'turtle-resolve' && last?.node === 'court-presses') {
     if (last.action === 'swear-ask') return [plate['tokki-turtle-listens'], art.t02b];
-    if (last.action === 'swear-demand') return [plate['tokki-turtle-hesitates'], art.t02b];
+    if (last.action === 'swear-demand') return [plate['tokki-court-v1'], art.t02b];
   }
   if (node === 'shore' && last?.node === 'turtle-resolve') {
     return last.action === 'scope' ? [plate['tokki-shore-reply'], art.t04] : [art.shore, art.t04];
   }
   if (node === 'palace-rabbit' || ending?.id.startsWith('held-')) {
     if (seat === 0) return [base, plate['chamber-v1']];
+    if (base === art.court) return [base, art.t03b];
     return [base, base.src.includes('solitary') ? art.t04 : art.t02b];
   }
   if (node === 'palace-kept' || node === 'court-presses' || node === 'turtle-resolve') {
@@ -61,12 +63,16 @@ function shirt(view, base, last) {
   const { node, seat } = view;
   if (node === 'end' && last?.node === 'after-class') return [plate['shirt-classroom-bench'], plate['shirt-friend-v1']];
   if (node === 'after-class') return [plate['shirt-class-v1'], plate['shirt-exercise']];
+  if (node === 'teacher-movement' && seat === 1) return [plate['shirt-friend-v1'], art.s04];
   if (node === 'classroom-practice' || node === 'classroom-reply') return [node === 'classroom-practice' ? plate['shirt-exercise'] : art.s01, plate['teacher-changnam-pov-v2'], art.s01];
   if (node === 'explain' && seat === 0) return [art['shirt-repaired-shoe'], plate['teacher-changnam-pov-v2']];
   if (last?.node === 'teacher') return [base, plate['teacher-changnam-pov-v2'], art.s02];
   if (last?.action === 'join' || last?.action === 'line' || last?.action === 'place') return [plate['shirt-exercise'], plate['shirt-class-v1']];
   if (seat === 0 && ['neighbor-response','shirt-remainder'].includes(node) && view.events.some(e => e.action === 'fire')) return [plate['shirt-clothes-sharing-v1'], art.s04];
-  if (node === 'quiet-question' || node === 'teacher-private' || node === 'quiet-answer') return [plate['shirt-quiet-talk'], art.s02, art.s04];
+  if (node === 'quiet-question' || node === 'teacher-private' || node === 'quiet-answer') {
+    if (seat === 1) return [plate['teacher-changnam-pov-v2'], art.s04];
+    return node === 'quiet-question' ? [art.s02, art.s03] : [art['shirt-teacher-aside'], art.s02];
+  }
   if (view.scene === 2 && ['next-explain','last'].includes(node)) return [base, art.s04, plate['teacher-changnam-pov-v2']];
   if (last) return [last.actor === 0 ? plate['teacher-changnam-pov-v2'] : art.teacher, last.actor === 0 ? art.s04 : art.s02, plate['shirt-class-v1']];
   return [base, plate['shirt-class-v1']];
@@ -80,8 +86,9 @@ function emperor(view, base, last) {
     if (node === 'last' || node === 'king-hears') return [plate['emperor-listening'], art.procession];
     return [base, plate['emperor-listening'], plate['parent-child-pov-v1']];
   }
-  if (node === 'loom-notes' || node === 'weavers-press' || node === 'exposed-weavers') return [plate['emperor-weavers'], plate['emperor-empty-loom'], art.loom];
-  if (base === art.loom || node.startsWith('inspection') || node === 'minister-witness') return [base, plate['emperor-empty-loom'], plate['emperor-report-v1']];
+  if (node === 'loom-notes' || node === 'weavers-press' || node === 'exposed-weavers') return [plate['emperor-weavers'], art.loom];
+  if (base === art.loom) return [base, plate['emperor-weavers']];
+  if (node.startsWith('inspection') || node === 'minister-witness') return [base, plate['emperor-weavers'], plate['emperor-report-v1']];
   if (node === 'report') return [plate['emperor-private-report'], base, art.minister];
   if (last?.node === 'report') return [last.action === 'truth' ? art.e01 : art.e02, plate['emperor-private-report']];
   return [base, last?.actor === 0 ? art.king : art.minister, art.e03b];
@@ -139,7 +146,7 @@ const companionPlates = {
   'ruby-away': art['prince-night-roofs'], 'ruby-returned': plate['prince-stone-ledge'],
   'prince-night-roofs': art['ruby-away'], 'gildong-mother-listens': art['gildong-mother'],
   mother: plate['gildong-mother-listens'], 'gildong-mother': plate['gildong-mother-listens'],
-  'shirt-quiet-talk': plate['teacher-changnam-pov-v2'], 'teacher-changnam-pov-v2': plate['shirt-quiet-talk'],
+  s02: art.s01, 'shirt-teacher-aside': art.s02, 'teacher-changnam-pov-v2': art.s04,
   procession: plate['emperor-listening'], 'emperor-listening': art.procession,
   king: plate['emperor-listening'], 'emperor-weavers': plate['emperor-empty-loom'],
 };
@@ -147,6 +154,8 @@ const companionPlates = {
 // Only events visible to this reader reach the illustrator. A solo turn can include
 // several partner answers, so compare with the plate shown before the whole turn.
 export function turnIllustrations(view) {
+  const response = responsiveIllustrations(view);
+  if (response) return response;
   const picture = picturePlate(view);
   if (picture) return [plate[picture] || art[picture], companionPlates[picture]].filter(Boolean);
   const base = ensembleArt(view);
@@ -184,7 +193,7 @@ const passageCues = {
     shoes: [['그렇다고 뭐든', plate['shirt-class-v1']], ['추운 아침', plate['shirt-exercise']], ['처음에는 신발', null]],
   },
   'emperor-clothes-v1': {
-    loom: [['그 옷감을 보려면', plate['emperor-wardrobe']], ['임금의 명을 받고', plate['emperor-empty-loom']], ['아무것도 보이지', null]],
+    loom: [['그 옷감을 보려면', plate['emperor-wardrobe']], ['임금의 명을 받고', plate['emperor-report-v1']], ['아무것도 보이지', null]],
   },
 };
 

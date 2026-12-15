@@ -1,3 +1,5 @@
+import { ensembleArtCatalog as art } from './ensemble-art-catalog.js';
+
 // Additional views of a place, a remembered moment, or a confirmed action.
 const image = (path, width, height, alt) => ({ src: `assets/${path}.webp`, width, height, alt });
 const flow = (name, alt, width = 1120) => ({ ...image(`scenes/${name}`, width, width * 3 / 4, alt), small: `assets/scenes/${name}-640.webp` });
@@ -14,7 +16,7 @@ export const turnPlates = {
   'shirt-friend-v1': image('scenes/shirt-friend-v1', 1168, 652, '운동장 한쪽에 선 창남이 너머로 아이들이 보인다.'),
   'shirt-clothes-sharing-v1': image('full-story/shirt-clothes-sharing-v1', 1080, 720, '창남이가 이웃 사람의 손에 옷을 건넨다.'),
   'emperor-empty-loom': image('full-story/emperor-empty-loom', 1200, 800, '궁 사람들이 지켜보는 가운데 직공들이 빈 베틀 앞에서 손을 움직인다.'),
-  'emperor-report-v1': image('scenes/emperor-report-v1', 1168, 658, '빈 베틀 너머로 두 직공이 서로 다른 쪽을 가리킨다.'),
+  'emperor-report-v1': art.loom,
   'parent-child-pov-v1': image('scenes/parent-child-pov-v1', 1672, 941, '길가의 아이가 행렬을 보다가 어른 쪽을 올려다본다.'),
   'prince-swallow-pov-v1': image('scenes/prince-swallow-pov-v1', 1672, 941, '높은 돌턱에 날개를 접은 제비가 앉아 있다.'),
   'prince-writer-observation-v1': image('scenes/prince-writer-observation-v1', 1672, 941, '달빛 아래 다락방 창가에 젊은 작가가 있다.'),
@@ -39,7 +41,6 @@ export const turnPlates = {
   'gildong-morning-detail': image('scenes/gildong-morning-detail', 576, 432, '마루에 나란히 앉은 길동과 아버지가 서로를 바라본다.'),
   'gildong-share': flow('gildong-share', '활빈당 사람들이 곡식을 덜어 백성들의 그릇에 담아 준다.'),
   'prince-ruby-fan': { ...flow('prince-ruby-fan', '탁자 위에 루비를 두고 제비가 아픈 아이 곁에서 날갯짓한다.'), focus: '94% 50%' },
-  'shirt-quiet-talk': flow('shirt-quiet-talk', '친구들과 떨어진 운동장 한편에서 창남과 선생님이 마주 서서 이야기한다.'),
   'tokki-meet': image('full-story/tokki-meet', 1200, 800, '산골 시냇가에서 자라가 그림을 꺼내 토끼를 살핀다.'),
   'tokki-rabbit-ride-v2': image('reading/tokki-rabbit-ride-v2', 1672, 941, '토끼가 자라 등에 올라 용궁 쪽으로 간다.'),
   'emperor-wardrobe': image('full-story/emperor-wardrobe', 1200, 800, '임금이 옷이 걸린 방에서 천을 만져 본다.'),
@@ -50,7 +51,6 @@ export const turnPlates = {
   'prince-gold-shoulder': image('reactions/gold-leaf-request-v2', 1280, 720, '높은 받침대 위에 금박이 남은 왕자와 곁의 제비가 있다.'),
   'tokki-foyer': image('reading/tokki-foyer-v1', 1448, 1086, '닫힌 병풍 앞에서 토끼와 자라가 서로를 바라본다.'),
   'tokki-turtle-listens': flow('tokki-turtle-listens', '용궁 안에서 자라가 토끼에게 고개를 기울여 말을 듣는다.'),
-  'tokki-turtle-hesitates': { ...flow('tokki-turtle-hesitates', '용궁 안에서 자라가 걸음을 멈추고 용왕 쪽으로 돌아본다.', 1056), keepTogether: true },
   'gildong-decoys': flow('gildong-decoys', '길동이 산속 안마당에 자기와 같은 차림의 허수아비들을 세운다.'),
   'emperor-private-report': { ...flow('emperor-private-report', '베틀방에서 돌아온 신하가 임금 앞에서 자신이 본 것을 이야기한다.'), keepTogether: true },
 };

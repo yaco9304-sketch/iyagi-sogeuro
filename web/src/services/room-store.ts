@@ -3,7 +3,7 @@ import {selectDiscussion,discussionSelection,turnDiscussion,toggleDiscussionRevi
 import {ClassReadingWriting} from '../../dist/class-reading-writing.js';
 import {soloThoughts,appendSoloThought} from '../../dist/solo-to-class.js';
 import {array,object,text} from '../contracts/common.ts';
-export type RoomBridge={read():unknown;navigate(hash:string):void;command(type:string,fields:Record<string,string|number|boolean>):Promise<unknown>;retry():Promise<unknown>;leave():void;forget():void;reload():void;hideRecovery():void;confirm(message:string):boolean;update(values:{reading?:{passageId:string;interpretation:string};reflection?:string}):void;finish():void;syncShort(touched:boolean):void;storage():Storage|null;refreshTools():void;retrySave():void};
+export type RoomBridge={read():unknown;readingSupport?(round:string,body?:Record<string,unknown>):Promise<unknown>;navigate(hash:string):void;command(type:string,fields:Record<string,string|number|boolean>):Promise<unknown>;retry():Promise<unknown>;leave():void;forget():void;reload():void;hideRecovery():void;confirm(message:string):boolean;update(values:{reading?:{passageId:string;interpretation:string};reflection?:string}):void;finish():void;syncShort(touched:boolean):void;storage():Storage|null;refreshTools():void;retrySave():void};
 type ImportedThought={label:string;text:string;role:string;roleName:string;edition:string;attempt:number};
 type ThoughtPicker={scope:string;items:ImportedThought[];unreadable:boolean;selected:string;excerpt:string;consent:boolean;error:string};
 export function createRoomStore(bridge:RoomBridge,writer:ClassReadingWriting){
@@ -23,7 +23,10 @@ export function createRoomStore(bridge:RoomBridge,writer:ClassReadingWriting){
  function currentPassage(){const a=model.attempt;return a?.passages[Math.max(0,Math.min(reading.index,(a?.passages.length??1)-1))]??null;}
  function interpret(rebind=false){const a=model.attempt,p=currentPassage();if(!a||!p||p.readingOnly)return;if(!a.reading||!a.record.reflection.trim()||rebind)update({reading:{passageId:p.id,interpretation:''}});reading={...reading,step:2};refresh();}
  function command(type:string,fields:Record<string,string|number|boolean>={}){const r=room();if(blocked()||!r||r.phase==='closed'||(r.paused&&!['resume','reclaim-seat','npc','abort-round'].includes(type)))return;if(type==='abort-round'&&!bridge.confirm('이번 활동을 미완료로 남기고 대기실로 돌아갈까요?'))return;if(['first','final'].includes(type)){if(!state.selected)return;fields={...fields,action:state.selected};}if(type==='action'){if(!choice)return;fields={...fields,action:choice};}if(type==='set-role'&&typeof fields.role==='string'){roleSelection=fields.role;refresh();}void bridge.command(type,fields).finally(()=>{if(type==='set-role'){roleSelection='';refresh();}});}
- return{getSnapshot:()=>state,subscribe(l:()=>void){listeners.add(l);return()=>{listeners.delete(l);};},refresh,dispose(){disposed=true;writer.composing=false;writer.deferredRender=null;disconnect();listeners.clear();},
+ return{async readingSupport(round:string,body?:Record<string,unknown>){
+  if (!bridge.readingSupport) throw new Error('수업에 다시 들어와 주세요.');
+  return bridge.readingSupport(round,body);
+ },getSnapshot:()=>state,subscribe(l:()=>void){listeners.add(l);return()=>{listeners.delete(l);};},refresh,dispose(){disposed=true;writer.composing=false;writer.deferredRender=null;disconnect();listeners.clear();},
   command,select(id:string){const s=model.screen;if(s.kind==='discussion'){if(!s.discussion.choice.choices.some(c=>c.id===id))return;selectDiscussion(id);}else if(s.kind==='classic'){if(!s.scene.choices.some(c=>c.id===id))return;choice=id;}else return;refresh();},
   turn(delta:number){const s=model.screen;if(s.kind==='discussion'||s.kind==='compare'){if(s.room.paused)return;turnDiscussion(delta);focusOn();refresh();bridge.refreshTools();}else{reading={...reading,index:Math.max(0,Math.min((model.attempt?.experienced.length??1)-1,reading.index+delta))};focusOn();refresh();}},
   review(){toggleDiscussionReview();focusOn();refresh();},

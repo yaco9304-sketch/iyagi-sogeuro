@@ -47,8 +47,11 @@ export async function checkTeacherFeedback({teacher, student, peer, store, code,
   assert.equal(store.classrooms[code].feedback[scope].revision,1,'lost reply retry does not duplicate feedback');
   assert(await form.locator('button[type=submit]').evaluate(el=>document.activeElement===el),'send button keeps keyboard focus after success');
   await student.goto(roomURL);await student.locator('[data-writing-own]').click();
+  const letter=student.getByRole('button',{name:'선생님 답장 보기'});
+  await letter.click();
   const received=student.locator('[data-teacher-feedback-received]');await received.waitFor();assert((await received.innerText()).includes(note));
   await peer.locator('[data-writing-own]').click();assert.equal(await peer.locator('[data-teacher-feedback-received]').count(),0,'peer cannot read teacher feedback');
+  assert.equal(await peer.getByRole('button',{name:'선생님 답장 보기'}).count(),0);
   assert(await received.locator('.user-text').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=20),'student feedback uses reading-size type');
   for(const size of [{width:1180,height:820},{width:1366,height:768},{width:390,height:844}]) {
     await student.setViewportSize(size);
@@ -59,9 +62,11 @@ export async function checkTeacherFeedback({teacher, student, peer, store, code,
     if(size.width===1366) await writeFile(`${out}/${role}-feedback-layout.json`,JSON.stringify(await student.evaluate(()=>[...document.querySelectorAll('[data-shared-device-note], .teacher-feedback-received, .experience-record-actions')].map(el=>({tag:el.className,text:el.textContent.slice(0,80),rect:el.getBoundingClientRect().toJSON(),visible:el.checkVisibility(),parents:[el.parentElement?.className,el.parentElement?.parentElement?.className,el.parentElement?.parentElement?.parentElement?.className]}))),null,2));
   }
   await student.setViewportSize({width:1366,height:900});
+  await student.getByRole('dialog',{name:'선생님이 보낸 답장'}).getByRole('button',{name:/닫기/}).click();
   const thought = student.locator('#character-reflection'), revised = (await thought.inputValue()) + '\n작품의 말을 다시 읽고 근거를 보완했어요.';
   await thought.fill(revised); await student.locator('[data-writing-submit]').click();
   await student.locator('[data-writing-status]').filter({hasText:'2회 제출'}).waitFor();
+  await letter.click();
   assert((await received.innerText()).includes('앞서 1회째 제출한 글'),'feedback remains linked to previous submission');
   const changedNote = note+' 다른 대목과도 견주어 볼까요?';
   await input.fill(changedNote); await form.locator('button[type=submit]').click();

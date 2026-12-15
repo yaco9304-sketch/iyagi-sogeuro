@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
-import { createEnsembleWorld, ensembleChoices, ensembleNode, ensemblePartnerChoice, ensembleStep, validEnsembleWorld } from '../dist/ensemble-engine.js';
+import { createEnsembleWorld, ensembleChoices, ensembleNode, ensemblePartnerChoice, ensembleStep, ensembleWorldView, validEnsembleWorld } from '../dist/ensemble-engine.js';
 import { soloDialogueSpeech } from '../dist/ensemble-content-v13.js';
 
 const forks = [
@@ -100,6 +100,14 @@ try {
   await page.goto(origin + '/ensemble.html?solo=' + episode + '&seat=0');
   await page.getByRole('button', { name: '이어하기', exact: true }).click();
   const forkId = completed.events.find(event => event.node === node).id;
+  const finalChoice = completed.events.findLast(event => event.actor === seat);
+  assert(await page.locator('.ending-fork [data-replay-choice="' + finalChoice.id + '"]').isVisible());
+  assert.equal(await page.locator('.ending-fork-result .moment-consequence').innerText(), ensembleWorldView(completed, 'me').text);
+  await page.getByRole('button', { name: '전체 기록 보기', exact: true }).click();
+  await page.locator('.ending-history-jump').click();
+  const earlier = page.locator('[data-remember-choice="' + forkId + '"]');
+  for (let i = 0; i < completed.events.length && !await earlier.isVisible(); i++) await page.locator('.ending-book-nav .primary').click();
+  await earlier.click();
   await page.locator('[data-replay-choice="' + forkId + '"]').click();
   assert(await page.locator('#choice-hold-out').isChecked());
   assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).world.node, key), node);
@@ -117,8 +125,8 @@ try {
     }
     if (await page.locator('[data-do=npc]').isVisible()) { await page.locator('[data-do=npc]').click(); continue; }
     if (await page.locator('#act').isVisible()) { await send(page, await page.locator('#act input[name=action]').first().getAttribute('value')); continue; }
-    const picture = page.locator('[data-picture-action]').first();
-    if (await picture.isVisible()) { await picture.click(); continue; }
+    const pictureMenu = page.getByRole('button',{name:'글로 행동 고르기'});
+    if (await pictureMenu.isVisible()) { await pictureMenu.click(); continue; }
     await page.locator('.scene-reading-nav button').last().click();
   }
   const paths = page.locator('.played-paths');

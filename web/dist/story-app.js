@@ -1,4 +1,4 @@
-import { readFeedbackNote, sendFeedbackReply } from './student-feedback.js';
+import { roomReadingSupport, readFeedbackNote, sendFeedbackReply } from './student-feedback.js';
 import { discussionReadLimit } from './discussion-ui.js';
 import { recordText } from './literature.js';
 import { createAttempt, validAttempt, episodeFor } from './story-engine.js';
@@ -131,7 +131,7 @@ function renderRooms() {
     utilityNav.remove(); notice.remove(); container.replaceChildren();
     roomWorkspace = mountRoomWorkspace(container, { writer:readingWriting, utility:utilityNav, notice, bridge:{
       read() { const attempt=roomAttempt(); return {room,attempt,warning:room.snapshot?.activityVersion?discussionLog.warning||'':storageBlocked?'기록을 보관하지 못했어요. 새로고침 전에 글을 따로 옮겨 주세요.':'',canRetrySave:room.snapshot?.activityVersion?discussionLog.dirty&&!discussionLog.preserve:storageBlocked,canCompare:Boolean(attempt&&!unreadBranch(attempt)&&comparisonCandidates(attempt,peers(attempt)).length),compareLabel:attempt&&roleComparisonParent(attempt,peers(attempt))?'역할 전후 비교':'다른 시도와 비교'}; },
-      navigate:go,command:(type,fields)=>room.command(type,fields),retry:()=>room.retry(),leave:leaveRoom,forget(){room.forget();go('#group');},reload:()=>location.reload(),hideRecovery(){room.recoveryCode=null;},confirm:message=>confirm(message),
+      readingSupport:(round,body)=>roomReadingSupport(room,round,body),navigate:go,command:(type,fields)=>room.command(type,fields),retry:()=>room.retry(),leave:leaveRoom,forget(){room.forget();go('#group');},reload:()=>location.reload(),hideRecovery(){room.recoveryCode=null;},confirm:message=>confirm(message),
       update(values){const attempt=roomAttempt();if(attempt)updateAttempt({...attempt,...values});},finish:finishRoom,syncShort(touched){readingWriting.short(roomAttempt(),touched);},storage:()=>safeLocalStorage(),refreshTools(){activityTools?.refresh();},retrySave(){if(room.snapshot?.activityVersion)discussionLog.retry();else save();},
     }});
   } else roomWorkspace.refresh();
@@ -266,12 +266,12 @@ function renderLegacyScene(owner) {
   } else legacyScene.refresh();
   refreshTools();
 }
-function startBook(work, role, mode) {
+function startBook(work, role, mode, replayOf) {
   selectedEpisodeId = work; chosenRole = role; episode = getEpisode(work);
   const seat = ensembleWorks[work]?.roles.indexOf(roleById(role).name) ?? -1;
   if ((mode === 'story' || mode === 'play') && !pendingParent && seat >= 0) {
     const target = `ensemble.html?solo=${encodeURIComponent(work)}&seat=${seat}`;
-    location.assign(mode === 'play' ? target + '&opening=play' : target); return;
+    location.assign(mode === 'play' ? target + '&opening=play' + (replayOf ? '&replay=' + encodeURIComponent(replayOf) : '') : target); return;
   }
   if (work === defaultEpisode.id && role === 'rabbit' && !pendingParent) {
     tokkiExperience.reset(); tokkiExperience.page = 'opening'; go('#tokki-experience');
@@ -443,9 +443,26 @@ function render() {
   const isDialogueClass = hash === '#room' && isDialogueActivity(room.snapshot);
   const isPalaceExperience = hash === '#tokki-experience';
   const isCharacterExperience = hash.startsWith(characterRoute);
+  if (!isCharacterExperience && location.search) {
+    const url = new URL(location.href);
+    if (url.searchParams.has('attempt') || (url.searchParams.has('from') && url.searchParams.has('turn'))) {
+      url.searchParams.delete('attempt');
+      url.searchParams.delete('from');
+      url.searchParams.delete('turn');
+      history.replaceState(history.state,'',url);
+    }
+  }
   if (isCharacterExperience) characterExperience.configure(...characterTarget(hash));
   if (isCharacterExperience && !characterExperience.entered) {
+    const url = new URL(location.href), from = url.searchParams.get('from'), turn = url.searchParams.get('turn');
+    characterExperience.resumeId = from || url.searchParams.get('attempt') || characterExperience.resumeId;
     characterExperience.enter();
+    if (from && turn !== null && /^\d+$/.test(turn) && characterExperience.attempt?.id === from &&
+        characterExperience.forkChoice(Number(turn))) {
+      url.searchParams.delete('from'); url.searchParams.delete('turn');
+      url.searchParams.set('attempt',characterExperience.attempt.id);
+      history.replaceState(history.state,'',url);
+    }
   }
   if (isPalaceExperience && !tokkiExperience.entered) tokkiExperience.enter();
   const isDialogueExperience = isPalaceExperience || isCharacterExperience || isDialogueClass;

@@ -1,3 +1,4 @@
+import { retryCharacter } from './character-experience-engine.js';
 import { editorialData } from './editorial-copy.js';
 import { firstReadingFor, newFirstReading, restoreFirstReading, firstReadingSnapshot } from './first-reading.js';
 import { readingMark, literaryReadingQuestion, thoughtChanges, discussionChanges } from './reading-support.js';
@@ -23,7 +24,7 @@ export class CharacterExperience {
     this.attempt = this.work ? createCharacterAttempt(this.work) : null;
     this.comparisonPane = 'source'; this.presentedRevision = null; this.annotations = {}; this.markNotice = '';
     this.firstReading = this.firstReadingEnabled ? newFirstReading(this.firstReadingConfig()) : null;
-    this.page = 'opening'; this.completed = []; this.selected = ''; this.editing = false;
+    this.page = 'opening'; this.completed = []; this.selected = ''; this.editing = false; this.rereadRoot = null;
     this.draft = ''; this.draftEdited = false; this.sourcePage = 0; this.responses = {}; this.originalIndex = 0; this.topic = 0; this.readReturn = null; this.comparedPage = null;
     this.readThrough = new Set(); // passages read from their first page to their last in this session
     this.entered = false; this.entry = null; this.resumeId = null; this.confirm = false; this.deleted = false; this.deleteFailed = false;
@@ -37,7 +38,8 @@ export class CharacterExperience {
     this.resumeId = null;
     if (requested && requested.work === this.work.episode && this.restorable(requested)) { this.restore(requested); return; }
     const active = this.store.activeFor(this.work.episode);
-    const saved = active?.role === this.work.role ? active : this.store.list().find(r => r.work === this.work.episode && r.role === this.work.role && r.kind === 'character-experience' && r.status === 'active');
+    const sameRole = this.store.list().filter(r => r.work === this.work.episode && r.role === this.work.role && r.kind === 'character-experience' && r.status === 'active');
+    const saved = active?.role === this.work.role ? active : sameRole.find(r => !r.ui.rereadRoot) ?? sameRole[0];
     if (saved) this.entry = saved.id;
   }
   restorable(record) { return Boolean(this.work && record?.work === this.work.episode && record.role === this.work.role && characterRecordRestorable(record)); }
@@ -48,6 +50,7 @@ export class CharacterExperience {
     this.completed = this.store.chain(record.id).slice(0, -1).filter(item => this.restorable(item))
       .map(item => ({ attempt: replayCharacterAttempt(w, item.attempt), responses: { ...item.responses }, annotations: structuredClone(item.annotations || {}) }));
     this.attempt = attempt; this.responses = { ...record.responses }; this.annotations = structuredClone(record.annotations || {}); this.entry = null;
+    this.rereadRoot = typeof ui.rereadRoot === 'string' ? ui.rereadRoot : null;
     this.presentedRevision = attempt.state.revision; // a reloaded reply is not a new one
     this.firstReading = restoreFirstReading(record,this.store.chain(record.id));
     const pages = ended ? ['ending', 'original', 'finish'] : ['opening', 'play', ...(this.firstReading && !this.firstReading.entered ? ['first-reading'] : [])];
@@ -76,19 +79,42 @@ export class CharacterExperience {
       readings: [...w.readings.map((_, i) => { const p = this.passage(i), a = annotations[p.id] || {}; return { title: p.title, label: p.readingLabel, text: p.reading, response: responses[p.id] || '', ...(a?.memory?.saved ? {memory: (attempt.state.history[a?.memory.turn]?.gist || '') + ' · ' + a?.memory.text} : {}), ...(readingMark(w, attempt, p, a.mark) ? { marked: `${a.mark.turn === undefined ? '원작 대목' : '가상 체험'} · ${readingMark(w, attempt, p, a.mark).text}` } : {}), ...(thoughtChanges[a.change] ? { thoughtChange: thoughtChanges[a.change], ...(this.reflectionMeaning(p, attempt) ? { thoughtBasis: this.reflectionMeaning(p, attempt) } : {}) } : {}), ...(discussionChanges[a.discussionChange] ? { discussionChange: discussionChanges[a.discussionChange] } : {}) }; }), ...firstReadingSnapshot(this.firstReadingConfig(), this.firstReading)],
       drafts: attempt === this.attempt && this.draft.trim() && (!w.flexibleMeaning || this.hasOwnDraft()) ? [this.draft] : [] };
   }
+  forkChoice(index, singleExchange = false) {
+    const parent = this.attempt, picked = parent?.state.history[index];
+    if (!picked) return false;
+    const next = retryCharacter(this.work, parent, index);
+    if (next === parent) return false;
+    if (!singleExchange) delete next.retryFrom;
+    const saved = this.store?.get(parent.id);
+    if (!saved || !['finished','retried'].includes(saved.status)) this.store?.put(this.record('retried'), {active:false});
+    this.completed.push({attempt:parent, responses:{...this.responses}, annotations:structuredClone(this.annotations)});
+    this.attempt = next; this.responses = {}; this.annotations = {};
+    if (!singleExchange) this.rereadRoot = next.id;
+    this.topic = 0; this.sourcePage = 0; this.page = 'play'; this.entry = null;
+    this.selected = singleExchange ? '' : picked.action;
+    this.editing = false; this.draft = picked.authored && !singleExchange ? picked.speech : ''; this.draftEdited = Boolean(this.draft);
+    this.readThrough.clear(); this.readReturn = null; this.comparedPage = null;
+    this.persist();
+    return true;
+  }
   record(status, attempt = this.attempt, responses = this.responses, annotations = this.annotations) {
     const now = Date.now(), current = attempt === this.attempt;
     return { id: attempt.id, kind: 'character-experience', work: this.work.episode, role: this.work.role, script: characterScript(this.work), parentId: attempt.parentId,
       status, createdAt: now, updatedAt: now, attempt, responses: { ...responses }, annotations: structuredClone(annotations), snapshot: this.snapshot(attempt, responses, annotations),
-      ui: current ? { page: this.page, selected: this.selected, editing: this.editing, draft: this.draft, draftEdited: this.draftEdited, sourcePage: this.sourcePage, topic: this.topic, originalIndex: this.originalIndex, readReturn: this.readReturn, ...(this.firstReading ? {firstReading:structuredClone(this.firstReading)} : {}) } : { page: 'finish' } };
+      ui: current ? { page: this.page, selected: this.selected, editing: this.editing, draft: this.draft, draftEdited: this.draftEdited, sourcePage: this.sourcePage, topic: this.topic, originalIndex: this.originalIndex, readReturn: this.readReturn, ...(this.rereadRoot ? {rereadRoot:this.rereadRoot} : {}), ...(this.firstReading ? {firstReading:structuredClone(this.firstReading)} : {}) } : { page: 'finish' } };
   }
   persist() {
     if (!this.work || !this.store || this.entry || this.page === 'done') return;
     const meaningful = (this.firstReading && (this.page==='first-reading' || this.firstReading.entered)) || this.attempt.state.history.length || this.selected || this.draft || this.completed.length || Object.values(this.responses).some(Boolean);
     if (!meaningful && !this.store.get(this.attempt.id)) return;
-    this.store.put(this.record('active'), { active: true });
+    this.store.put(this.record('active'), this.rereadRoot ? {} : { active: true });
   }
-  chainIds() { return [...this.completed.map(item => item.attempt.id), this.attempt.id]; }
+  chainIds() {
+    const ids = [...this.completed.map(item => item.attempt.id), this.attempt.id];
+    if (!this.rereadRoot) return ids;
+    const start = ids.indexOf(this.rereadRoot);
+    return start < 0 ? [this.attempt.id] : ids.slice(start);
+  }
   // The whole activity from memory, so writing can be taken even when this device did not keep it.
   downloadCurrent() {
     const current = this.record(this.page === 'done' ? 'finished' : 'active');

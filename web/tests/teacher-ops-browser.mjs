@@ -13,7 +13,6 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { chromium } from 'playwright-core';
 import { choiceScene } from '../dist/discussion-engine.js';
-import { waitForAsyncCondition } from './wait-async-condition.mjs';
 
 const run = process.argv[2];
 assert(run, 'usage: node web/tests/teacher-ops-browser.mjs <run>');
@@ -50,7 +49,10 @@ const snap = seat => api(`/api/rooms/${seat.room}?protocol=${seat.protocol}`, { 
 const act = async (seat, type, fields = {}) => { const v = await snap(seat); return api(`/api/rooms/${v.code}/commands`, { method: 'POST', token: seat.token, body: { protocol: seat.protocol, type, requestId: crypto.randomUUID(), version: v.version, activityVersion: v.activityVersion, instanceId: v.instanceId, contentDigest: v.contentDigest, round: v.round, beat: v.beat, configEpoch: v.configEpoch, ...fields } }); };
 const seatOf = async p => { const s = await p.evaluate(() => JSON.parse(sessionStorage.getItem('iyagi-room-v1'))); return { room: s.code, token: s.token, protocol: s.protocol }; };
 const teacherView = async teacher => { const s = await teacher.evaluate(() => JSON.parse(sessionStorage.getItem('iyagi-teacher-class-v1')).session); return (await api(`/api/classes/${s.code}`, { token: s.token })).snapshot; };
-const studentRoom = p => p.evaluate(async () => { const c = (await import('/room-client.js')).roomClient; await c.poll(); return { code: c.snapshot?.code, group: c.snapshot?.group, phase: c.snapshot?.phase, stage: c.snapshot?.stage, saved: JSON.parse(sessionStorage.getItem('iyagi-room-v1')).code }; });
+const studentRoom = async p => {
+  const seat = await seatOf(p);
+  return {...await snap(seat), saved:seat.room};
+};
 const card = (teacher, n) => teacher.locator('.class-group').nth(n - 1);
 const report = teacher => teacher.locator('.class-ops-report');
 const sizes = view => view.groups.map(g => g.players.length);
@@ -107,7 +109,7 @@ try {
   for (const g of [1, 3]) { await teacher.locator(`[data-do=test-fill][data-group="${g}"]`).click(); await teacher.locator(`[data-test-group="${g}"] [data-test-seat]`).nth(g === 1 ? 1 : 3).waitFor(); }
   for (const p of [a, b]) { await p.locator('[data-command=ready]').click(); await p.locator('[data-command=ready]', { hasText: '준비 취소' }).waitFor(); }
   await teacher.locator('.class-actions [data-class-command=start]', { hasText: '준비된 2모둠 시작' }).click();
-  await waitForAsyncCondition(a, async () => { const c = (await import('/room-client.js')).roomClient; await c.poll(); return c.snapshot?.phase === 'playing'; });
+  await a.locator('[data-class-command=ready], [data-command=ready]').first().waitFor({state:'hidden'});
   const started = await teacherView(teacher);
   assert.deepEqual(started.groups.map(g => g.phase), ['playing', 'lobby', 'playing']);
   step('groups 1 and 3 started with four each');
@@ -135,6 +137,7 @@ try {
   step('both groups reached the discussion step; 나래 has not finished talking');
 
   // 6. Stage timer: teacher and student both see the remaining time.
+  await teacher.waitForFunction(()=>document.querySelector('.class-timer-setter select')?.value === '8');
   await teacher.locator('.class-timer-setter select').selectOption('5');
   await teacher.locator('.class-timer-setter [data-class-command=timer]').click();
   await teacher.locator('[data-class-timer=running]').waitFor();

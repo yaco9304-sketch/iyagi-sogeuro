@@ -3,6 +3,8 @@ import { chromium } from 'playwright-core';
 import { ensembleVersion, ensembleWork, ensembleWorks } from '../dist/ensemble-content.js';
 import { createEnsembleWorld, ensembleChoices, ensembleNode, ensemblePartnerChoice, ensembleStep, ensembleWorldView } from '../dist/ensemble-engine.js';
 import { ensembleEndingPassage } from '../dist/ensemble-learning.js';
+import { sceneLine } from '../dist/prince-scene-lines.js';
+import { simpleChoice } from '../src/experience/choice-language.ts';
 import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 
@@ -52,10 +54,12 @@ try {
       const track = page.locator('.ending-roll');
       assert.equal(await track.getAttribute('data-playing'), null);
       const log = view.events.filter(event => event.actor === seat && ensembleWork(episode, ensembleVersion).nodes[event.node].kind !== 'bridge' && ensembleWork(episode, ensembleVersion).nodes[event.node].choices.length > 1);
-      assert.deepEqual(await page.locator('.ending-roll .ending-history li').allTextContents(), log.map(event => {
+      const expectedHistory = log.map(event => {
         const scene = ensembleWork(episode, ensembleVersion).scenes[event.scene].title;
-        return scene + (episode === 'honggildong-v3' && seat === 1 ? ` · ${event.role}` : '') + event.label;
-      }));
+        const line = sceneLine(episode,event,ensembleVersion);
+        return scene + (episode === 'honggildong-v3' && seat === 1 ? ` · ${event.role}` : '') + (line.speech ? '“' + line.text + '”' : simpleChoice(line.text));
+      });
+      assert.deepEqual(await page.locator('.ending-roll .ending-history li').allTextContents(),expectedHistory);
       if (desired) {
         const image = page.locator('.ending-art [data-scene-image]');
         await image.waitFor();
@@ -93,8 +97,7 @@ try {
           if (!await next.count()) break;
           await next.click();
         }
-        assert.equal(decisions.length, log.length, episode);
-        assert(decisions.every((decision, index) => decision.endsWith(log[index].label)));
+        assert.deepEqual(decisions,expectedHistory,episode);
         assert.equal(prose['그 뒤에 일어난 일'].join('').replace(/\s/g, ''), view.ending.text.replace(/\s/g, ''));
         assert.equal(prose['원작과 비교하기'].join('').replace(/\s/g, ''), source.text.replace(/\s/g, ''));
         assert.equal(await stage.textContent(), '원작과 비교하기');

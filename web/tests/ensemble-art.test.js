@@ -1,3 +1,4 @@
+import { hasPictureScenes } from '../dist/ensemble-picture-editions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
@@ -77,7 +78,8 @@ test('reachable nodes use existing art, with private observations shown only to 
     }
     if(id==='palace-draft-v4' && hasSpringEdition(v.edition) && (v.node==='palace-rabbit'||v.ending?.id.startsWith('held-'))){
      const scene=v.seat===0?'palace-wait':w.facts.palaceTurtle==='plead'?'court-discussion':'solitary-shore';
-     assert.equal(art?.src,`assets/scenes/tokki-${scene}-v1.webp`);
+     const expected = scene === 'court-discussion' && hasPictureScenes(v.edition) ? ensembleArtCatalog.court.src : `assets/scenes/tokki-${scene}-v1.webp`;
+     assert.equal(art?.src,expected);
     }
     if(id==='everlasting-shirt-v1' && v.node==='explain'){
      assert.equal(art===ensembleArtCatalog['shirt-repaired-shoe'],v.seat===0,'Only Changnam remembers repairing his shoe on the road');

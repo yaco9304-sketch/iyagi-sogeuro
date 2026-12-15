@@ -35,3 +35,29 @@ test('unknown cues and malformed volume do not cause unwanted media requests', (
   f.controller.play('unknown'); assert.equal(f.created(), 0);
   assert.equal(f.controller.state().volume, 25);
 });
+
+test('a slow scene never plays late and an old play rejection cannot cancel a later page turn', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const f = fixture(), attempts = [];
+  f.audio.play = () => new Promise((resolve, reject) => { attempts.push({resolve,reject}); });
+  f.controller.play('story-flight');
+  assert.match(f.audio.src, /story-flight\.mp3$/);
+  t.mock.timers.tick(551);
+  assert.equal(f.audio.src, null);
+  f.controller.play('page');
+  attempts[0].reject(new Error('aborted'));
+  await Promise.resolve();
+  f.controller.stopScene();
+  assert.match(f.audio.src, /page-turn\.mp3$/);
+  f.controller.play('story-surf');
+  attempts.at(-1).resolve();
+  await Promise.resolve();
+  t.mock.timers.tick(1000);
+  assert.match(f.audio.src, /story-surf\.mp3$/);
+  f.controller.stopScene();
+  assert.equal(f.audio.src,null);
+  f.controller.play('story-sleeve');
+  attempts.at(-1).reject(new Error('blocked'));
+  await Promise.resolve();
+  assert.equal(f.audio.src, null);
+});

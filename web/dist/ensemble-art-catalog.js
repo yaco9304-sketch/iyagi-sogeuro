@@ -99,6 +99,14 @@ export const ensembleArtCatalog = {
     "height": 768,
     "alt": "선생님이 몸을 돌려 따로 이야기할 쪽을 가리킨다."
   },
+  "shirt-teacher-aside": {
+    "src": "assets/scenes/shirt-teacher-aside.webp",
+    "small": "assets/scenes/shirt-teacher-aside-640.webp",
+    "width": 952,
+    "height": 878,
+    "focus": "58% 0%",
+    "alt": "운동장 담장 곁에서 갈색 양복을 입은 선생님이 몸을 살짝 돌려 나를 바라본다."
+  },
   "s03": {
     "src": "assets/ensemble/s03.webp",
     "small": "assets/ensemble/s03-640.webp",
@@ -273,12 +281,13 @@ export const ensembleArtCatalog = {
     "alt": "궁전 안에서 신하가 임금 앞에 서 있다."
   },
   "loom": {
+    "src": "assets/scenes/emperor-weavers-first-visit.webp",
+    "small": "assets/scenes/emperor-weavers-first-visit-640.webp",
+    "width": 892,
+    "height": 892,
     "keepTogether": true,
-    "src": "assets/scenes/emperor-check-v1.webp",
-    "width": 1168,
-    "height": 658,
-    "alt": "직공들이 아무 옷감도 없는 베틀을 가리킨다.",
-    "small": "assets/ensemble/base-loom-640.webp"
+    "focus": "50% 28%",
+    "alt": "나이 든 직공이 빈 베틀 안을 가리킨다. 젊은 직공은 실을 잡은 듯 손가락을 오므린다."
   },
   "procession": {
     "src": "assets/scenes/child-procession-pov-v1.webp",

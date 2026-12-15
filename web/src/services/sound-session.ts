@@ -6,7 +6,7 @@ export function createSoundSession(assetBase: URL, changed: () => void) {
   const source = preferences && typeof preferences === 'object' ? Object.fromEntries(Object.entries(preferences)) : {};
   const listeners = new AbortController(), options = { signal: listeners.signal };
   const audibleVideo = () => [...document.querySelectorAll('video')].some(video => !video.paused && !video.ended && !video.muted && video.volume > 0);
-  const allowed = () => document.visibilityState === 'visible' && !location.hash.startsWith('#class') && !['#group', '#room', '#lobby'].includes(location.hash) && document.body.dataset.bgmContext !== 'group' && document.body.dataset.bgmDiscussion !== 'true' && !audibleVideo();
+  const allowed = () => document.visibilityState === 'visible' && !location.hash.startsWith('#class') && !['#group', '#room', '#lobby'].includes(location.hash) && document.body.dataset.bgmContext !== 'group' && document.body.dataset.bgmDiscussion !== 'true' && !window.speechSynthesis?.speaking && !audibleVideo();
   let audio: HTMLAudioElement | undefined, notice = '';
   const effects = createSoundEffects({
     preferences: { enabled: source.enabled !== false, volume: typeof source.volume === 'number' ? source.volume : 25 }, allowed,
@@ -14,7 +14,12 @@ export function createSoundSession(assetBase: URL, changed: () => void) {
     createAudio() { audio = document.createElement('audio'); audio.id = 'interface-sound'; audio.hidden = true; document.body.append(audio); return audio; },
   });
   const stopForVideo = () => { if (audibleVideo()) effects.stop(); };
-  document.addEventListener('iyagi-sound', event => { if (event instanceof CustomEvent && typeof event.detail === 'string') event.detail === 'stop' ? effects.stop() : effects.play(event.detail); }, options);
+  document.addEventListener('iyagi-sound', event => {
+    if (!(event instanceof CustomEvent) || typeof event.detail !== 'string') return;
+    if (event.detail === 'stop') effects.stop();
+    else if (event.detail === 'stop-scene') effects.stopScene();
+    else effects.play(event.detail);
+  }, options);
   document.addEventListener('visibilitychange', () => { if (document.hidden) effects.stop(); }, options);
   window.addEventListener('pagehide', effects.stop, options);
   window.addEventListener('hashchange', effects.stop, options);

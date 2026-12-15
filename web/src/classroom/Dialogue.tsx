@@ -1,3 +1,7 @@
+import {ReadingHelpButton} from '../experience/ReadingHelp.tsx';
+import { ReadAloud } from '../components/ReadAloud.js';
+import { simpleChoice } from '../experience/choice-language.js';
+import { LegacyFeedbackEnvelope } from '../components/FeedbackEnvelope.js';
 import { StudentFeedback } from '../components/FeedbackNote.js';
 import { PaperEdges } from "../components/PaperEdges.js";
 import { getEpisode } from "../../dist/episode-registry.js";
@@ -211,7 +215,7 @@ function Choices({ state, store }: Props) {
             onChange={() => store.select(c.id)}
           />
           <span data-choice-speech={c.speech}>
-            {state.room.stage === "first" ? c.label : c.speech || c.label}
+            {state.room.stage === "first" ? simpleChoice(c.label) : c.speech || simpleChoice(c.label)}
           </span>
         </label>
       ))}
@@ -532,6 +536,7 @@ function Conversation({ state, store, before, after }: Props & { before?: ReactN
             <Heading>{s.title}</Heading>
           </div>
           <nav className="conversation-footer" aria-label="대화 다시 보기">
+            {frame && !s.editing && <ReadAloud text={frame.kind === "introduction" ? frame.paragraphs.join(" ") : frame.text}/>}
             {state.index ? (
               <button
                 type="button"
@@ -1026,6 +1031,8 @@ export function WritingTools({ state, store }: Props) {
       !["branch", "compare", "wrap"].includes(state.room.excludedAt))
   )
     return null;
+  const waitingForSource = state.evidence.form && state.room.phase === "playing"
+    && state.room.stage !== "wrap" && !w.pending;
   const content = (
     <section
       className="class-writing-tools"
@@ -1045,7 +1052,9 @@ export function WritingTools({ state, store }: Props) {
       <p className="small-note" data-writing-cleared hidden={!w.cleared}>
         {w.cleared}
       </p>
-      <button
+      {waitingForSource ? (
+        <p className="small-note">지금 쓴 감상은 이 기기에 남아요. 마무리할 때 원작에서 근거를 짚고 함께 제출해요.</p>
+      ) : <button
         type="button"
         className="story-button"
         data-writing-submit
@@ -1055,7 +1064,7 @@ export function WritingTools({ state, store }: Props) {
         }}
       >
         {w.pending ? "보내지 못한 글 다시 보내기" : "지금 쓴 글 제출하기"}
-      </button>
+      </button>}
       <button
         type="button"
         className="story-button"
@@ -1070,7 +1079,7 @@ export function WritingTools({ state, store }: Props) {
       {w.own ? (
         <details data-writing-own-record open>
           <summary>선생님께 제출한 내 글 · {w.own.revision}회 제출</summary>
-          {w.own.feedback && state.room.legacyFeedback && !w.cleared ? (
+          {w.own.feedback && state.room.legacyFeedback && !w.cleared ? (<LegacyFeedbackEnvelope round={state.room.round} participant={state.room.me} revision={w.own.feedback.revision} message={w.own.feedback.text}>
             <section
               className="teacher-feedback-received"
               data-teacher-feedback-received
@@ -1083,7 +1092,7 @@ export function WritingTools({ state, store }: Props) {
                 에 대한 의견이에요.
               </p>
               <p className="user-text">{w.own.feedback.text}</p>
-            </section>
+            </section></LegacyFeedbackEnvelope>
           ) : null}
           {w.own.speeches.map((t, i) => (
             <p key={i} className="user-text">
@@ -1708,7 +1717,12 @@ export function Dialogue({
     <>
       <nav className="chapter-nav" aria-label="이야기 이동">
         <a href="#">← 첫 화면</a>
-        <span className="reader-nav-title">{state.room.role} · 함께 읽기</span>
+        <span className="reader-nav-title">{state.room.role} · 함께 읽기
+          {state.room.reading && <ReadingHelpButton key={state.room.round} store={store}
+            round={state.room.round} notice={state.room.reading} view={state.room.reading}
+            ended={state.room.reading.available} paused={state.room.paused && state.room.phase!=='closed'}
+            closed={state.room.phase==='closed'}/>}
+        </span>
         <span className="book-utilities" ref={attachUtility} />
       </nav>
       <div className="book-status-slot" ref={attachNotice} />

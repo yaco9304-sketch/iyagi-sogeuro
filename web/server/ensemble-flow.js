@@ -21,6 +21,21 @@ export const ensembleDigest=(episode, edition=ensembleVersion)=>{
  }
  return digests.get(key);
 };
+
+// Two local v16 builds stored illustration layout in the manuscript. Match only
+// these exact published/local digest pairs, keeping each room's original key.
+const layoutDrafts = new Map([
+ // 홍길동전
+ ['60d07867aecd02a4fa9283251ba15b556916e0027d8a225e2daf81ea7430c24b', '129d71fdf21ab582a2f467e260e8a75d3a3cf0849c22bbc971f659a3fa9ca4cd'],
+ // 만년 샤쓰
+ ['c60967028bb4846e445ce4f5743c231f7f4340180d39f50fc66ea5d7fafdc8ab', '6cc9a4de40816c611a137488f0ca63450477ba69db4e619bb737b95e08918b9e'],
+]);
+export function ensembleContentMatches(room) {
+ const digest = ensembleDigest(room.episode, room.activityVersion);
+ if (!digest || !room.contentDigest) return false;
+ return digest === room.contentDigest || layoutDrafts.get(digest) === room.contentDigest;
+}
+
 export function startEnsemble(room){
  need(room.roster.length===4,'역할 분담 활동은 네 명이 준비하면 시작해요.');
  room.worlds=[createEnsembleWorld(room.episode,room.roster.slice(0,2).map(p=>p.id),room.activityVersion),createEnsembleWorld(room.episode,room.roster.slice(2,4).map(p=>p.id),room.activityVersion)];
@@ -162,8 +177,9 @@ function exchangesForReflection(room, world, id, seat) {
  }
  return exchanges;
 }
-export function ensembleWritingRecords(store,c){
- return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.map((id,seat)=>({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWork(room.episode,room.activityVersion).roles[seat],episode:room.episode,round:room.round,revision:w.reflections[id]?.addition?2:1,
- speeches:w.events.filter(e=>e.actor===seat&&e.speech).map(e=>({text:e.speech,meaning:e.label,speaker:e.role,response:(()=>{const reply=w.events.find(next=>next.id>e.id&&next.actor!==seat&&!next.private);return reply?[reply.label,reply.speech].filter(Boolean).join(' · '):'이후 상대의 응답 없음';})(),requestId:e.requestId})),
+export function ensembleWritingRecords(store,c,selected){
+ return c.groups.flatMap(code=>{const room=store.rooms[code];return (room?.worlds||[]).flatMap((w,i)=>w.members.flatMap((id,seat)=>selected && !selected.has(room.round+':'+id) ? [] : ({participant:id,nickname:room.roster.find(p=>p.id===id)?.nickname,group:room.group,pair:i+1,role:ensembleWork(room.episode,room.activityVersion).roles[seat],episode:room.episode,round:room.round,revision:w.reflections[id]?.addition?2:1,
+ privateNotes:w.events.filter(e=>e.actor===seat&&e.private&&e.speech).map(e=>({text:e.speech,meaning:e.label,requestId:e.requestId})),
+ speeches:w.events.filter(e=>e.actor===seat&&!e.private&&e.speech).map(e=>({text:e.speech,meaning:e.label,speaker:e.role,response:(()=>{const reply=w.events.find(next=>next.id>e.id&&next.actor!==seat&&!next.private);return reply?[reply.label,reply.speech].filter(Boolean).join(' · '):'이후 상대의 응답 없음';})(),requestId:e.requestId})),
  exchanges:exchangesForReflection(room,w,id,seat),reflections:submittedReflection(room,w,id,seat),history:[]})));});
 }

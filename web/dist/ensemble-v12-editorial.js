@@ -1,3 +1,4 @@
+import { echoEdition } from './ensemble-picture-editions.js';
 import { hasSpringEdition } from './ensemble-content.js';
 const manuscriptEdits = {
  'palace-draft-v4': [
@@ -77,6 +78,12 @@ export function studentSceneText(world, text) {
     return text.replace('사람들이 지붕 아래에서 무엇을 하는지, 이 돌에 내려앉은 나에게는 창들이 멀다.', '이 돌 위에서는 창들이 멀어 지붕 아래 사람들이 무엇을 하는지 보이지 않는다.');
    return text;
   case 'everlasting-shirt-v1':
+   if (edition === echoEdition && node === 'last' && world.events.at(-1)?.node === 'teacher-rethink') {
+    if (facts.sightResponse === 'revised')
+     return '창남의 차림을 처음 보았을 때 나는 겉옷만 보고 아이의 집안 사정까지 다 아는 듯이 물었다. 잘못 짐작했다는 내 말을 창남이 조용히 듣고 있다.\n\n내가 무엇을 잘못 짚었는지 한 가지 더 말해 줄까? 아니면 여기서 아이에게 말할 틈을 줄까?';
+    if (facts.sightResponse === 'heard')
+     return '잠시 말이 끊겼다. 옆에서 체조하는 아이들의 발소리가 들린다. 창남이 천천히 눈을 들어 나를 바라본다.\n\n아이의 이야기를 듣고 내 생각이 어떻게 달라졌는지 말해 줄까? 창남이 먼저 말을 꺼낼 때까지 곁에 있어도 된다.';
+   }
    return text.replaceAll('창남이 쪽으로', '창남 쪽으로').replaceAll('창남이 앞에', '창남 앞에');
   default:
    return text;

@@ -23,3 +23,29 @@ test('unreadable saved credentials are preserved and invalid groups do not send 
 test('legacy pending bodies retain optional fields, and writing documents retain opaque export metadata',()=>{const body={episode:'happy-prince-v1',role:'prince-swallow',groups:1,activityVersion:'literary-class-v2',requestId:crypto.randomUUID()};const s=parseClassSession({session:null,pending:{path:'/api/classes',body}});assert.equal(s.pending.body,body);assert.equal(JSON.stringify(s.pending.body),JSON.stringify(body));const raw={deleted:false,expiresAt:1,opaque:'kept',records:[{round:'r',participant:'p',nickname:'나',group:1,revision:1,speeches:[],reflections:[],unknown:{original:true}}]},parsed=parseClassWriting(raw);assert.equal(parsed.document,raw);assert.equal(parsed.records[0].document,raw.records[0]);parsed.records[0].document.feedback={revision:1,writingRevision:1,text:'의견'};assert.equal(raw.records[0].feedback.text,'의견');assert.equal(raw.records[0].unknown.original,true);});
 
 test('accepted writing deletion clears cached private writing even when the workspace closes before its response',async t=>{const f=await fixture(t),u=f.make();u.form('groups','1');await u.create();await u.command({type:'close'});await u.writingAction('load');assert(u.getSnapshot().writing);const gate=f.gate('POST'),deletion=u.writingAction('delete');await gate.entered;u.stop();gate.release();await deletion;assert.equal(u.getSnapshot().writing,null);assert.deepEqual(u.getSnapshot().feedbacks,[]);assert.equal(u.getSnapshot().writingLoading,false);u.start();await u.writingAction('load');assert.equal(u.getSnapshot().writing.deleted,true);});
+
+test('a delayed writing response cannot restore records deleted in a second tab',async t=>{
+ const f=await fixture(t),u=f.make();
+ u.form('groups','1');
+ await u.create();
+ await u.command({type:'close'});
+ await u.writingAction('load');
+ assert.equal(u.getSnapshot().writing.deleted,false);
+ const gate=f.gate(),oldRead=u.writingAction('load');
+ await gate.entered;
+ try {
+  const {code,token}=u.getSnapshot().session;
+  const response=await fetch(f.origin+'/api/classes/'+code+'/writing/delete',{
+   method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+   body:JSON.stringify({requestId:crypto.randomUUID()})
+  });
+  assert(response.ok);
+  await u.refresh();
+  assert(u.getSnapshot().snapshot.writingDeleted);
+ } finally {gate.release();}
+ await oldRead;
+ assert.equal(u.getSnapshot().writing,null);
+ assert.equal(u.getSnapshot().writingLoading,false);
+ await u.writingAction('load');
+ assert.equal(u.getSnapshot().writing.deleted,true);
+});

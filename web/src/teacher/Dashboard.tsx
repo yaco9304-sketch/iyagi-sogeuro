@@ -1,3 +1,6 @@
+import { ServerTime, ReadingMonitor, learningReasons } from './ReadingMonitor.js';
+import { ReadingReview, ReadingResults, focusReadingRecord, type ReadingTarget } from './ReadingReview.js';
+import { ClassDiscoveries } from './ClassDiscoveries.js';
 import { ExchangeSelect, ResponseHistory } from '../components/FeedbackNote.js';
 import { canRecoverReply } from '../contracts/writing-feedback.js';
 import type { Writing } from '../contracts/teacher.js';
@@ -5,6 +8,7 @@ import {ClassTeacher, ObservationGuide, Reflection} from './ClassTeacher.tsx';
 import { ClassArrival } from "./ClassArrival.tsx";
 import { ClassInvitation } from './ClassInvitation.tsx';
 import { LiveGroups } from './LiveGroups.tsx';
+import { WritingObservations } from './LessonSupport.js';
 import { TeacherPrinceSynopsis } from './TeacherPrinceSynopsis.tsx';
 import { TestSeats } from './TestSeats.tsx';
 import type {ClassTeacherStore} from '../services/class-teacher-store.ts';
@@ -37,11 +41,14 @@ function pairProgress(group: TeacherGroup, pair: NonNullable<TeacherGroup['ensem
 function During({ state, store, checkOnly, onFilter }: { state: State; store: TeacherStore; checkOnly: boolean; onFilter: (value: boolean) => void }) {
   const groups = state.snapshot?.groups ?? [];
   return <>
+    <ServerTime at={state.checkedAt} offline={state.offline} refresh={store.refresh} />
+    {state.snapshot && <ReadingMonitor snapshot={state.snapshot} offline={state.offline} store={store} />}
     <LiveGroups checkOnly={checkOnly} onFilter={onFilter} groups={groups.map(group => ({
       number: group.number,
       status: groupStatus(group),
+      readingChecks:state.offline ? 0 : group.live.filter(live=>learningReasons(live).length>0).length,
       progress: group.ensemble?.pairs.map(pair => ({ label: `${pair.number}쌍 · ${pair.title}`, detail: pairProgress(group, pair) })) ?? [],
-      disconnected: group.phase === 'closed' ? [] : group.players.filter(player => !player.connected).map(player => player.nickname),
+      disconnected: state.offline || group.phase === 'closed' ? [] : group.players.filter(player => !player.connected).map(player => player.nickname),
       writing: `감상 ${group.ensemble?.done ?? 0}/4명 제출`,
       insight: group.insight,
     }))} openGroup={group => store.navigate('group', group)} />
@@ -56,6 +63,8 @@ function Monitor({ state, store, locked, group, studentBase }: { state: State; s
   const s = state.snapshot;
   if (!s) return null;
   return <>
+    <ServerTime at={state.checkedAt} offline={state.offline} refresh={store.refresh} />
+    {group && <ReadingMonitor snapshot={{...s,groups:[group]}} offline={state.offline} store={store} />}
     <button id="teacher-live-writing" type="button" data-teacher-view="writing" onClick={() => {
       store.navigate('writing', group?.number);
     }}>{group ? `${group.number}모둠 학생 글 확인` : '학생 글 바로 확인'}</button>
@@ -103,6 +112,15 @@ function WritingPanel({ state, store, locked }: { state: State; store: TeacherSt
   const writing = state.writing, group = state.writingGroup;
   const records = writing?.records.filter(record => group === null || record.group === group) ?? [];
   const [filter, setFilter] = useState<'all' | 'submitted' | 'waiting'>('all');
+  const [target,setTarget]=useState<ReadingTarget|null>(state.focusStudent ? {participant:state.focusStudent} : null);
+  useLayoutEffect(()=>{
+    if (!target || locked) return;
+    const details=document.getElementById('teacher-writing-'+target.participant);
+    if (details instanceof HTMLDetailsElement) {
+      focusReadingRecord(details,target.taskId);
+      setTarget(null);
+    }
+  },[target,locked,writing]);
   const submitted = records.filter(record => record.reflections.length).length;
   const visible = records.filter(record => filter === 'all' || Boolean(record.reflections.length) === (filter === 'submitted'));
   return <section className="teacher-writing" id="teacher-writing" tabIndex={-1}>
@@ -111,12 +129,13 @@ function WritingPanel({ state, store, locked }: { state: State; store: TeacherSt
       <p>방 코드 {state.recovery.room} / 복구코드 {state.recovery.code}</p>
       <p>학생이 5분 안에 ‘함께 하기’의 ‘복구코드로 이어하기’에서 입력하면 내 기록이 열립니다.</p>
     </aside>}
-    <div className="teacher-section-heading"><p>학생이 전한 대사와 결말에서 남긴 생각</p><button type="button" data-do="writing-load" disabled={locked} onClick={() => { void store.writingAction('load'); }}>{writing ? '새로 불러오기' : '학생 글 보기'}</button></div>
-    {!writing ? <p className="small">{locked ? '학생 글을 불러오고 있어요.' : '작성 중인 초안은 수집하지 않습니다.'}</p> : writing.deleted ? <p>서버 수집 글을 지웠습니다.</p> : <>
+    <div className="teacher-section-heading"><p>학생이 전한 대사와 메모, 결말에서 남긴 생각{writing?.guide && ' · 새 글과 답은 자동으로 나타납니다.'}</p><button type="button" data-do="writing-load" disabled={locked || state.snapshot?.deleted || writing?.deleted} onClick={() => { void store.writingAction('load'); }}>{writing ? '새로 불러오기' : '학생 글 보기'}</button></div>
+    {state.snapshot?.deleted || writing?.deleted ? <p role="status">서버 수집 글을 지웠습니다.</p> : !writing ? <p className="small">{locked ? '학생 글을 불러오고 있어요.' : '작성 중인 초안은 수집하지 않습니다.'}</p> : <>
       {group === null && <div className="footer-actions">
         <button type="button" data-do="writing-download" disabled={locked} onClick={() => { void store.writingAction('json'); }}>전체 기록 내려받기</button>
         <button type="button" data-do="writing-text" disabled={locked} onClick={() => { void store.writingAction('text'); }}>읽기용 문서 내려받기</button>
       </div>}
+      {writing.guide && records.length>0 && <ReadingResults guide={writing.guide} records={records} open={next=>{setFilter('all');setTarget(next);}} />}
       {records.some(r => r.reflections.some(x => x.meaning)) && <ObservationGuide />}
       {records.length > 0 && <div className="teacher-filters" role="group" aria-label="학생 글 표시">
         <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>전체 학생 {records.length}</button>
@@ -125,11 +144,15 @@ function WritingPanel({ state, store, locked }: { state: State; store: TeacherSt
       </div>}
       {!visible.length && <p role="status">{filter === 'waiting' && records.length ? '모든 학생이 감상을 제출했습니다.' : '아직 제출한 글이 없습니다. 학생이 제출한 뒤 새로 불러오세요.'}</p>}
       {visible.map(record => <details key={record.participant} className="student-writing" id={`teacher-writing-${record.participant}`}>
-        <summary>{record.group}모둠 {record.pair ? `${record.pair}쌍 · ` : ''}{record.nickname}<span>대사 {record.speeches.length} · 감상 {record.reflections.length}</span></summary>
+        <summary>{record.group}모둠 {record.pair ? `${record.pair}쌍 · ` : ''}{record.nickname}<span>대사 {record.speeches.length}{record.privateNotes.length > 0 && ` · 메모 ${record.privateNotes.length}`} · 감상 {record.reflections.length}</span></summary>
         {record.speeches.map((speech, i) => <div key={i}><p className="small">{speech.meaning}</p><blockquote>{speech.text}</blockquote></div>)}
+        {record.privateNotes.map((note, i) => <div key={i}><p className="small">짝에게 전하지 않은 메모 · {note.meaning}</p><blockquote>{note.text}</blockquote></div>)}
         {record.reflections.map((value, i) => <Reflection value={value} key={i} />)}
-        {!record.speeches.length && !record.reflections.length && <p>아직 전한 대사나 제출한 감상이 없습니다.</p>}
-        {record.reflections.length > 0 && <PairFeedback store={store} record={record} locked={locked}/>}
+        {!record.speeches.length && !record.privateNotes.length && !record.reflections.length && <p>아직 전한 대사나 제출한 감상이 없습니다.</p>}
+        {writing.guide && state.snapshot?.groups.find(g=>g.number===record.group)?.live.filter(l=>l.id===record.participant).map(live=>
+          <ReadingReview key={live.id} row={record} guide={writing.guide!} store={store} live={live} locked={locked || state.offline} />)}
+        {record.reflections.length > 0 && <WritingObservations key={[state.snapshot?.code,record.round,record.participant,record.revision].join('/')} checks={record.observationMask} earlier={record.earlierObservations} save={(i,checked) => store.saveObservation(record,i,checked)} disabled={locked} />}
+                {record.reflections.length > 0 && <PairFeedback store={store} record={record} locked={locked}/>}
         {canRecoverReply(state.snapshot?.groups,record.group,record.participant,record.feedback) && <Controls store={store} locked={locked}
           command={{type:'recover',group:record.group,player:record.participant}}>답장을 다시 열 복구코드 받기</Controls>}
       </details>)}
@@ -247,7 +270,7 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
     </section>
   );
   const live = (mode === 'ensemble' ? view : shared.navigation.at(-1)) ?? 'home';
-  const managementHeader = (live === 'during' || live === 'monitor') && lesson ? <div className="teacher-live-toolbar">
+  const managementHeader = (['during','monitor','writing','group'].includes(live)) && lesson ? <div className="teacher-live-toolbar">
     {back}<details><summary id="teacher-section-title" tabIndex={-1}>{mode === 'ensemble' ? '서로 다른 인물 맡기' : '같은 인물 맡기'} · 수업 방식</summary>{modePicker}</details>
   </div> : <>{back}<h2 id="teacher-section-title" tabIndex={-1}>수업 관리</h2>{modePicker}{quick}</>;
   if (mode === 'classroom') return <>{managementHeader}<ClassTeacher store={classStore} studentBase={studentBase} /></>;
@@ -284,5 +307,5 @@ export function Dashboard({ classStore,store, container, errorElement, studentBa
   else if (view === 'writing') body = <WritingPanel state={state} store={store} locked={locked} />;
   else if (view === 'storage') body = <section id="teacher-storage">{state.writing?.deleted ? <p role="status">서버 수집 글을 지웠습니다.</p> : null}<p>제출한 글은 30일 보관합니다. 수업을 마친 뒤 내려받고 삭제할 수 있습니다.</p>{s.closed ? <><button type="button" data-do="writing-delete" disabled={locked} onClick={() => { void store.writingAction('delete'); }}>서버 수집 글 삭제</button><button type="button" data-do="teacher-new" disabled={locked} onClick={store.newClass}>새 수업 준비</button></> : null}</section>;
   else body = null;
-  return <>{managementHeader}<div className="teacher-view" data-teacher-screen={view}>{parent ? <button type="button" id="teacher-view-back" className="teacher-back" data-teacher-back onClick={store.back}>← {teacherViewLabels[parent]}</button> : null}<h1 id="teacher-view-title" tabIndex={-1}>{view === 'group' ? `${state.group}모둠 진행·연결 복구` : view === 'writing' && state.writingGroup ? `${state.writingGroup}모둠 학생 글` : view === 'home' ? '수업 운영' : teacherViewLabels[view]}</h1>{s ? <p className="teacher-context">{works.find(w => w.id === s.episode)?.title} · 수업 {s.code} · {s.closed ? '마침' : '진행 중'}</p> : null}{state.session.pending ? <><p className="connection-note" role="status">전송 결과를 확인하지 못했습니다. 같은 요청을 다시 전하면 중복 실행하지 않습니다.</p><button type="button" data-do="teacher-retry" disabled={state.busy} onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button></> : null}<div className="teacher-function-content">{body}</div></div></>;
+  return <>{managementHeader}<div className="teacher-view" data-teacher-screen={view}>{parent ? <button type="button" id="teacher-view-back" className="teacher-back" data-teacher-back onClick={store.back}>← {teacherViewLabels[parent]}</button> : null}<h1 id="teacher-view-title" tabIndex={-1}>{view === 'group' ? `${state.group}모둠 진행·연결 복구` : view === 'writing' && state.writingGroup ? `${state.writingGroup}모둠 학생 글` : view === 'home' ? '수업 운영' : teacherViewLabels[view]}</h1>{s ? <p className="teacher-context">{works.find(w => w.id === s.episode)?.title} · 수업 {s.code} · {s.closed ? '마침' : '진행 중'}</p> : null}{state.session.pending ? <><p className="connection-note" role="status">전송 결과를 확인하지 못했습니다. 같은 요청을 다시 전하면 중복 실행하지 않습니다.</p><button type="button" data-do="teacher-retry" disabled={state.busy} onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button></> : null}<div className="teacher-function-content">{body}{(view === 'during' || view === 'after') && s && <ClassDiscoveries map={s.discoveries}/>}</div></div></>;
 }

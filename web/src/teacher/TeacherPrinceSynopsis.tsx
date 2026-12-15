@@ -3,6 +3,7 @@ import { workIntroductions } from '../../dist/work-introduction-data.js';
 import { workReadingRoutes } from '../../dist/work-reading-route.js';
 import type { WorkId } from '../contracts/common.js';
 import { array, object, text } from '../contracts/common.js';
+import { LessonGuide } from './LessonSupport.js';
 import { Synopsis } from '../books/Synopsis.js';
 
 function synopsisBookFor(episode: WorkId) {
@@ -64,6 +65,7 @@ export function TeacherPrinceSynopsis({
     >
       {label ?? `${book.title} 줄거리 열기`}
     </button>
+    <LessonGuide episode={episode} title={book.title}/>
     <dialog
       ref={dialog}
       className="teacher-synopsis-dialog"

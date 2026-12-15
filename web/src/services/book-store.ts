@@ -47,10 +47,10 @@ export function createBookStore({ config, actions }: { config: BookConfig; actio
       playEffect('confirm'); update({ role }); actions.select(state.work.id, role.id);
       const announcement = document.querySelector('#role-announcement'); if (announcement) announcement.textContent = `${role.name} 선택`;
     },
-    start(mode: BookStartMode) {
+    start(mode: BookStartMode, replayOf?: string) {
       if (state.phase.kind !== 'details' || state.phase.entry !== 'roles' && state.phase.entry !== 'scene-briefing' || state.started) return;
       update({ started: true });
-      try { actions.start(state.work.id, state.role.id, mode); }
+      try { actions.start(state.work.id, state.role.id, mode, replayOf); }
       catch (error) { update({ started: false, error: error instanceof Error ? error.message : '다시 시작해 주세요.' }); }
     },
     resume() { if (state.resume) actions.resume(state.resume.kind, state.resume.id); },

@@ -117,7 +117,7 @@ const scenes: Record<WorkId, Record<string, Moment>> = {
     'quiet-question': {
       opening: '친구들의 줄에서 조금 떨어져 창남과 마주 섰다. 이제 내 물음은 이 아이에게만 들린다.',
       targets: [
-        { touch: '고쳐 신은 구두 보기', detail: '창남과 따로 이야기할 틈이 생겼다. 이제는 친구들 앞에서 구두를 가리키지 않아도 된다.', action: 'shoes', image: plates['shirt-quiet-talk'] },
+        { touch: '창남이의 발끝 보기', detail: '창남이가 내 앞에 섰다. 친구들은 저쪽에 있으니, 신발 이야기는 우리 둘이서 할 수 있다.', action: 'shoes', image: plates['shirt-friend-v1'] },
         { touch: '등굣길 떠올리기', detail: '내가 본 것은 운동장에 들어서는 순간부터다. 여기까지 어떤 길을 걸어왔을까?', action: 'school' },
       ],
     },
@@ -125,7 +125,7 @@ const scenes: Record<WorkId, Record<string, Moment>> = {
       opening: '선생님이 친구들과 조금 떨어진 곳에서 기다려 주신다. 어디까지 말씀드릴까?',
       targets: [
         { touch: '내 발끝 내려다보기', detail: '먼 길에서 고쳐 신은 구두가 내 발에 있다. 지금은 선생님 한 분께 그 길 이야기를 할 수 있다.', action: 'shoes', image: art['shirt-repaired-shoe'] },
-        { touch: '선생님 쪽 바라보기', detail: '선생님이 따로 기다려 주신다. 오늘 하기 어려운 이야기까지 지금 다 할 필요는 없다.', action: 'later', image: plates['shirt-quiet-talk'] },
+        { touch: '선생님 쪽 바라보기', detail: '선생님이 조금 떨어져 기다리신다. 오늘 하기 어려운 말은 다음에 해도 되겠다.', action: 'later', image: art.s03 },
       ],
     },
     tomorrow: {

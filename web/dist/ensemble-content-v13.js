@@ -1,3 +1,4 @@
+import { hasPictureScenes } from './ensemble-picture-editions.js';
 import { springWorks } from './ensemble-content-v12.js';
 
 // Each pair keeps the initiating action's effects. Only the listener chooses what happens next.
@@ -66,7 +67,7 @@ marchReport.opening = '폐하, 행진 날이 다가옵니다. ';
 marchReport.lines[0].end = '백성들에게 예정대로 나가신다고 전할까요?';
 marchReport.lines[1].end = '행진을 알리기 전에 베틀을 직접 살펴보시겠습니까?';
 
-export const hasClassroomDialogue = edition => edition === 'ensemble-v15' || edition === 'ensemble-v16';
+export const hasClassroomDialogue = edition => edition === 'ensemble-v15' || hasPictureScenes(edition);
 
 export const dialogueScene = (episode, edition) => {
  if (hasClassroomDialogue(edition)) return classroomScenes[episode];

@@ -3,6 +3,7 @@ const valid = note => note?.version === 1 && typeof note.memo === 'string' && no
 export const noteBlocks = passage => passage.blocks || [{ label: '이전 기록 · 출처 구분 미기록', text: passage.text }];
 
 export class ReadingNotes {
+  /** @param {(() => Storage) | null} [storage] */
   constructor(storage = null) { this.storage = storage; this.entries = new Map(); }
   key(scope, slot) { return readingNotePrefix + encodeURIComponent(JSON.stringify([scope, slot])); }
   entry(scope, slot) {

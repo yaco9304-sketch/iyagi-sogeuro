@@ -11,10 +11,13 @@ import { revisedWorks } from './ensemble-content-v10.js';
 import { continuedWorks } from './ensemble-content-v11.js';
 import { springWorks } from './ensemble-content-v12.js';
 import { dialogueWorks, revisedDialogueWorks, classroomDialogueWorks, hasClassroomDialogue } from './ensemble-content-v13.js';
-import { pictureWorks } from './ensemble-picture-scenes.js';
+import { emperorProposalPilot, responsiveEdition, echoEdition } from './ensemble-picture-editions.js';
+import { pictureWorks, emperorProposalWorks } from './ensemble-picture-scenes.js';
+import { responsiveWorks } from './ensemble-responses.js';
+import { echoWorks } from './ensemble-echoes.js';
 export { hasClassroomDialogue };
 import { reflectionForm } from './reading-support.js';
-export const ensembleVersion = 'ensemble-v16';
+export const ensembleVersion = echoEdition;
 export const ensembleWritingVersion = 'ensemble-writing-v1';
 // New classes require a marked source line and its meaning in the ending reflection.
 export const ensembleReflectionForm = reflectionForm;
@@ -34,9 +37,12 @@ export const ensembleEditions = {
  'ensemble-v13': dialogueWorks,
  'ensemble-v14': revisedDialogueWorks,
  'ensemble-v15': classroomDialogueWorks,
- 'ensemble-v16': pictureWorks
+ 'ensemble-v16': pictureWorks,
+ [emperorProposalPilot]: emperorProposalWorks,
+ [responsiveEdition]: responsiveWorks,
+ [echoEdition]: echoWorks
 };
-export const ensembleWorks = pictureWorks;
+export const ensembleWorks = echoWorks;
 export const ensembleWork = (episode, edition = ensembleVersion) => ensembleEditions[edition]?.[episode];
 export const isEnsemble = value => Object.hasOwn(ensembleEditions, value?.activityVersion);
 // ensemble-v10 rewrote the solo partner, endings and shared original passage; later editions keep that design.

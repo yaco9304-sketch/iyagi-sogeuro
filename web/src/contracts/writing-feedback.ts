@@ -1,5 +1,12 @@
 import { array, numeric, object, text } from './common.ts';
 
+export type ObservationTarget = {round:string | number; participant:string; revision:number};
+export function observationMarks(value: Record<string,unknown>) {
+  return {observationMask:numeric(value.observationMask ?? 0), earlierObservations:array(value.earlierObservations ?? [], item => {
+    const entry = object(item);
+    return {revision:numeric(entry.revision), mask:numeric(entry.mask)};
+  })};
+}
 export function parseExchange(value: unknown) {
   const e = object(value);
   return { id: text(e.id), title: text(e.title), lines: array(e.lines, value => {

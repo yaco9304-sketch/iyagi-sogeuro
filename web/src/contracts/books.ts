@@ -7,9 +7,9 @@ import { roleActivityInfo } from '../../dist/role-activity-info.js';
 import { workIntroductions } from '../../dist/work-introduction-data.js';
 import { workReadingRoutes } from '../../dist/work-reading-route.js';
 import { editorialData } from '../../dist/editorial-copy.js';
-import { bindings, entryArt } from '../../dist/book-selection.js';
-import { array, object, text, workId } from './common.js';
-import { briefing } from './ensemble.js';
+import { bindings, entryArt } from '../../dist/book-binding-data.js';
+import { array, object, text, workId } from './common.ts';
+import { briefing } from './ensemble.ts';
 
 function perspective(value: unknown) {
   return array(value, item => {
@@ -41,4 +41,4 @@ export type BookConfig = {
   resume: { id: string; title: string; kind: 'record' | 'resume' } | null;
 };
 export type BookStartMode = 'story' | 'scene' | 'play';
-export type BookActions = { select(work: string, role: string): void; start(work: string, role: string, mode: BookStartMode): void; resume(kind: 'record' | 'resume', id: string): void; cancelRetry(): void };
+export type BookActions = { select(work: string, role: string): void; start(work: string, role: string, mode: BookStartMode, replayOf?: string): void; resume(kind: 'record' | 'resume', id: string): void; cancelRetry(): void };

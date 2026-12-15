@@ -1,0 +1,248 @@
+{
+  "web/dist/assets/scenes/gildong-gate-v17.webp": {
+    "original": "output/assets/flow-recap-keyframes-2026-11-13/videos/H02-departure-quality-v1.mp4",
+    "source_sha256": "5f6a834bc9b4ddc283ba229f3b0714c66dd927a97b6ccef834ea519b552218dd",
+    "seconds": 4.15,
+    "shot": "output/assets/flow-recap-keyframes-2026-11-13/videos/H02-departure-quality-v1.mp4",
+    "shot_sha256": "5f6a834bc9b4ddc283ba229f3b0714c66dd927a97b6ccef834ea519b552218dd",
+    "usage": "길동이 문을 나선 뒤 담 앞에 서 있는 모습.",
+    "flags": [
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "4.15",
+      "-i",
+      "output/assets/flow-recap-keyframes-2026-11-13/videos/H02-departure-quality-v1.mp4",
+      "-frames:v",
+      "1",
+      "-c:v",
+      "png",
+      "-f",
+      "image2pipe",
+      "-"
+    ],
+    "encode": [
+      "-quiet",
+      "-q",
+      "90",
+      "-m",
+      "6",
+      "-o",
+      "web/dist/assets/scenes/gildong-gate-v17.webp",
+      "--",
+      "-"
+    ],
+    "sha256": "71c2ee8720f4edb40450b3405517085087abc9812f6f9ce3af3693f0c8dbb4c1",
+    "dimensions": [
+      1280,
+      720
+    ]
+  },
+  "web/dist/assets/scenes/gildong-gate-v17-640.webp": {
+    "original": "output/assets/flow-recap-keyframes-2026-11-13/videos/H02-departure-quality-v1.mp4",
+    "source_sha256": "5f6a834bc9b4ddc283ba229f3b0714c66dd927a97b6ccef834ea519b552218dd",
+    "seconds": 4.15,
+    "shot": "output/assets/flow-recap-keyframes-2026-11-13/videos/H02-departure-quality-v1.mp4",
+    "shot_sha256": "5f6a834bc9b4ddc283ba229f3b0714c66dd927a97b6ccef834ea519b552218dd",
+    "usage": "길동이 문을 나선 뒤 담 앞에 서 있는 모습.",
+    "flags": [
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "4.15",
+      "-i",
+      "output/assets/flow-recap-keyframes-2026-11-13/videos/H02-departure-quality-v1.mp4",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:-2:flags=lanczos",
+      "-c:v",
+      "png",
+      "-f",
+      "image2pipe",
+      "-"
+    ],
+    "encode": [
+      "-quiet",
+      "-q",
+      "86",
+      "-m",
+      "6",
+      "-o",
+      "web/dist/assets/scenes/gildong-gate-v17-640.webp",
+      "--",
+      "-"
+    ],
+    "sha256": "0ed1848d8cebfabedc2416644bbfdd520b8219e24fd04f7b72c5c3229f3f8b40",
+    "dimensions": [
+      640,
+      360
+    ]
+  },
+  "web/dist/assets/scenes/rabbit-grass-v17.webp": {
+    "original": "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+    "source_sha256": "3cfe7d1b477fc2b3ea3cfc841d34cff78b4610d315776ad3cc6ce6ed9c84139e",
+    "seconds": 71.75,
+    "shot": "output/assets/tokki-recap-kling-2026-11-05/clips/S8-shore-take1.mp4",
+    "shot_sha256": "0d376cf9fbba1de49931fecc623ebfbc0daa031bfe9e789f4c3dcaf53b2c15ea",
+    "usage": "풀숲 어귀에 선 토끼와 앞발을 물에 담근 자라.",
+    "flags": [
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "71.75",
+      "-i",
+      "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+      "-frames:v",
+      "1",
+      "-c:v",
+      "png",
+      "-f",
+      "image2pipe",
+      "-"
+    ],
+    "encode": [
+      "-quiet",
+      "-q",
+      "90",
+      "-m",
+      "6",
+      "-o",
+      "web/dist/assets/scenes/rabbit-grass-v17.webp",
+      "--",
+      "-"
+    ],
+    "sha256": "ff72d793d4cb3b9347347878a320a732cfa5e4d71f9a035637d53f7cdc308dd5",
+    "dimensions": [
+      1280,
+      720
+    ]
+  },
+  "web/dist/assets/scenes/rabbit-grass-v17-640.webp": {
+    "original": "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+    "source_sha256": "3cfe7d1b477fc2b3ea3cfc841d34cff78b4610d315776ad3cc6ce6ed9c84139e",
+    "seconds": 71.75,
+    "shot": "output/assets/tokki-recap-kling-2026-11-05/clips/S8-shore-take1.mp4",
+    "shot_sha256": "0d376cf9fbba1de49931fecc623ebfbc0daa031bfe9e789f4c3dcaf53b2c15ea",
+    "usage": "풀숲 어귀에 선 토끼와 앞발을 물에 담근 자라.",
+    "flags": [
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "71.75",
+      "-i",
+      "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:-2:flags=lanczos",
+      "-c:v",
+      "png",
+      "-f",
+      "image2pipe",
+      "-"
+    ],
+    "encode": [
+      "-quiet",
+      "-q",
+      "86",
+      "-m",
+      "6",
+      "-o",
+      "web/dist/assets/scenes/rabbit-grass-v17-640.webp",
+      "--",
+      "-"
+    ],
+    "sha256": "f8e27bf75ad56a092a4b8496e964a66f58ef472f6e878c2d2c2897c77421e4a5",
+    "dimensions": [
+      640,
+      360
+    ]
+  },
+  "web/dist/assets/scenes/turtle-water-v17.webp": {
+    "original": "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+    "source_sha256": "3cfe7d1b477fc2b3ea3cfc841d34cff78b4610d315776ad3cc6ce6ed9c84139e",
+    "seconds": 74.25,
+    "shot": "output/assets/tokki-recap-kling-2026-11-05/clips/S8-shore-take1.mp4",
+    "shot_sha256": "0d376cf9fbba1de49931fecc623ebfbc0daa031bfe9e789f4c3dcaf53b2c15ea",
+    "usage": "토끼가 사라진 풀숲 쪽을 바라보는 자라.",
+    "flags": [
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "74.25",
+      "-i",
+      "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+      "-frames:v",
+      "1",
+      "-c:v",
+      "png",
+      "-f",
+      "image2pipe",
+      "-"
+    ],
+    "encode": [
+      "-quiet",
+      "-q",
+      "90",
+      "-m",
+      "6",
+      "-o",
+      "web/dist/assets/scenes/turtle-water-v17.webp",
+      "--",
+      "-"
+    ],
+    "sha256": "2b6ed359401028f6a91d39d80e03a3a8d3f301f906b3d33b252a8b7970b1030f",
+    "dimensions": [
+      1280,
+      720
+    ]
+  },
+  "web/dist/assets/scenes/turtle-water-v17-640.webp": {
+    "original": "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+    "source_sha256": "3cfe7d1b477fc2b3ea3cfc841d34cff78b4610d315776ad3cc6ce6ed9c84139e",
+    "seconds": 74.25,
+    "shot": "output/assets/tokki-recap-kling-2026-11-05/clips/S8-shore-take1.mp4",
+    "shot_sha256": "0d376cf9fbba1de49931fecc623ebfbc0daa031bfe9e789f4c3dcaf53b2c15ea",
+    "usage": "토끼가 사라진 풀숲 쪽을 바라보는 자라.",
+    "flags": [
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "74.25",
+      "-i",
+      "web/dist/assets/video/tokki-recap-seek-v4.mp4",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:-2:flags=lanczos",
+      "-c:v",
+      "png",
+      "-f",
+      "image2pipe",
+      "-"
+    ],
+    "encode": [
+      "-quiet",
+      "-q",
+      "86",
+      "-m",
+      "6",
+      "-o",
+      "web/dist/assets/scenes/turtle-water-v17-640.webp",
+      "--",
+      "-"
+    ],
+    "sha256": "8f68641256e25d2f9c90911b72e1c3946f3517b288b8795149153f10b3e5330e",
+    "dimensions": [
+      640,
+      360
+    ]
+  }
+}

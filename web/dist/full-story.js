@@ -52,8 +52,8 @@ export const fullStories = {
  'emperor-clothes-v1': {
   chapters: emperor, source: '한스 크리스티안 안데르센, Keiserens nye Klæder · 덴마크어 보관본을 바탕으로 우리말로 옮김',
   illustrations: [
-   { at: '한 사람이 빈 베틀의 한쪽을 가리키며', src: 'assets/ensemble/base-loom-640.webp',
-     alt: '두 사람이 아무 천도 없는 베틀을 손짓으로 가리킨다.', width: 640, height: 361 },
+   { at: '한 사람이 빈 베틀의 한쪽을 가리키며', src: 'assets/scenes/emperor-weavers-first-visit-640.webp',
+     alt: '나이 든 직공이 빈 베틀을 가리키고 젊은 직공이 실을 집은 시늉을 한다.', width: 640, height: 640 },
    { at: '임금이 천막 아래로 거리에 나섰습니다', src: 'assets/ensemble/base-procession-640.webp',
      alt: '길 양쪽에 모인 사람들이 천막 아래 지나가는 임금의 행렬을 바라본다.', width: 640, height: 360 },
    ...expandedIllustrations['emperor-clothes-v1'],

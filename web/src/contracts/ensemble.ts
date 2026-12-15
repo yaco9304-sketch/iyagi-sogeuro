@@ -1,3 +1,4 @@
+import { parseReadingNotice } from './reading-coach.ts';
 import { parseNotice } from './writing-feedback.ts';
 import { array, logical, numeric, object, text, workId } from './common.ts';
 import type { WorkId } from './common.js';
@@ -80,7 +81,7 @@ export function solo(value: unknown) {
   const w = world(restored), entry = s.entryReading == null ? null : connectedReadingState(s.entryReading);
   if (entry) { const [id, role] = entry.key.split('/'), context = connectedEntry(id, role); if (id !== w.episode || context?.seat !== w.members.indexOf('me')) throw new Error('처음 읽은 대목과 내 인물을 확인해 주세요.'); }
   if (s.proseEdition !== undefined && (s.proseEdition !== 'prince-prose-v1' || w.episode !== 'happy-prince-v1' || !supportsEnsembleEvidence(w.edition))) throw new Error('이야기 원고 판본을 확인해 주세요.');
-  return { ...s, ...(s.playFirst === true ? { playFirst: true } : {}), ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), ...(typeof s.previousId === 'string' ? { previousId: s.previousId } : {}), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
+  return { ...s, ...(typeof s.savedAt === 'number' ? {savedAt:s.savedAt} : {}), ...(s.playFirst === true ? { playFirst: true } : {}), ...(s.proseEdition === 'prince-prose-v1' ? { proseEdition: s.proseEdition } : {}), id: text(s.id), ...(typeof s.previousId === 'string' ? { previousId: s.previousId } : {}), world: w, ...(s.firstReading == null ? {} : { firstReading: firstReadingState(s.firstReading) }), ...(entry ? { entryReading: entry } : {}) };
 }
 export type Solo = ReturnType<typeof solo>;
 function shorePositions(value: unknown) {
@@ -102,7 +103,7 @@ export function canAddChoiceSource(view: Current) {
 export function roomSnapshot(value: unknown) {
   const s = object(value);
   if (!isEdition(s.activityVersion)) return { kind: 'other' } satisfies { kind: 'other' };
-  return { kind: 'ensemble', teacherFeedback: parseNotice(s.teacherFeedback), episode: workId(s.episode), edition: edition(s.activityVersion), code: text(s.code), group: numeric(s.group), round: text(s.round), me: text(s.me), phase: text(s.phase), paused: logical(s.paused), contentChanged: s.contentChanged === true, players: array(s.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: logical(p.ready), connected: p.connected !== false }; }), current: s.current == null ? null : current(s.current) } satisfies { kind: 'ensemble'; teacherFeedback: ReturnType<typeof parseNotice>; episode: WorkId; edition: Edition; code: string; group: number; round: string; me: string; phase: string; paused: boolean; contentChanged: boolean; players: { id: string; nickname: string; ready: boolean; connected: boolean }[]; current: Current | null };
+  return { kind: 'ensemble', readingNotice:parseReadingNotice(s.readingNotice), teacherFeedback: parseNotice(s.teacherFeedback), episode: workId(s.episode), edition: edition(s.activityVersion), code: text(s.code), group: numeric(s.group), round: text(s.round), me: text(s.me), phase: text(s.phase), paused: logical(s.paused), contentChanged: s.contentChanged === true, players: array(s.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: logical(p.ready), connected: p.connected !== false }; }), current: s.current == null ? null : current(s.current) } satisfies { kind: 'ensemble'; readingNotice:ReturnType<typeof parseReadingNotice>; teacherFeedback: ReturnType<typeof parseNotice>; episode: WorkId; edition: Edition; code: string; group: number; round: string; me: string; phase: string; paused: boolean; contentChanged: boolean; players: { id: string; nickname: string; ready: boolean; connected: boolean }[]; current: Current | null };
 }
 export type RoomSnapshot = Extract<ReturnType<typeof roomSnapshot>, { kind: 'ensemble' }>;
 export function work(value: unknown) {
@@ -128,6 +129,7 @@ export function art(value: unknown) {
   return {
     src: text(a.src), small: a.small == null ? null : text(a.small),
     width: numeric(a.width), height: numeric(a.height), alt: text(a.alt),
+    ...(a.frameGesture === true ? { frameGesture: true } : {}),
     ...(a.keepTogether === true ? { keepTogether: true } : {}),
     ...(typeof a.focus === 'string' ? { focus: a.focus } : {}),
     ...(a.motion == null ? {} : { motion: text(a.motion) }),
@@ -146,7 +148,7 @@ export function briefing(value: unknown) {
   return { lines: array(b.lines, text), frame: f ? { known: text(f.known), purpose: text(f.purpose), constraint: text(f.constraint), unknown: text(f.unknown) } : null };
 }
 export type Briefing = ReturnType<typeof briefing>;
-type ChoiceNote = { quote?: string; text: string; mode: 'picked' | 'written' | 'quoted' };
+type ChoiceNote = { quote?: string; picked?: string; text: string };
 export type Draft = { choiceEvent: number | null; choiceNotes: Record<string, ChoiceNote>; additionText: string; speechDrafts: Record<string, string>; selected: string; text: string; page: number; originalFinished: boolean; sourceScene: number; sourceMark: SourceMark | null; meaning: string; extraKind: ExtraKind | ''; extraText: string; lens: LensKind | '' };
 export function draft(value: unknown, defaults: Draft): Draft {
   if (value == null) return defaults;
@@ -164,7 +166,10 @@ export function draft(value: unknown, defaults: Draft): Draft {
     for (const [id, note] of Object.entries(d.choiceNotes)) {
       if (!/^\d+$/.test(id) || !note || typeof note !== 'object') continue;
       const n = object(note);
-      if (typeof n.text === 'string' && (n.mode === 'picked' || n.mode === 'written' || n.mode === 'quoted')) choiceNotes[id] = {text: n.text, mode: n.mode, ...(typeof n.quote === 'string' ? {quote: n.quote} : {})};
+      if (typeof n.text !== 'string') continue;
+      // Older drafts stored the chosen sentence in the writing field.
+      const picked = typeof n.picked === 'string' ? n.picked : n.mode === 'picked' ? n.text : '';
+      choiceNotes[id] = {text: n.mode === 'picked' ? '' : n.text, ...(picked ? {picked} : {}), ...(typeof n.quote === 'string' ? {quote: n.quote} : {})};
     }
   }
   return { choiceNotes, choiceEvent: typeof d.choiceEvent === 'number' ? d.choiceEvent : null, additionText: typeof d.additionText === 'string' ? d.additionText : '', speechDrafts, lens: lensKind(d.lens), meaning: typeof d.meaning === 'string' ? d.meaning : '', extraKind: extraKind(d.extraKind), extraText: typeof d.extraText === 'string' ? d.extraText : '', selected: typeof d.selected === 'string' ? d.selected : '', text: typeof d.text === 'string' ? d.text : '', page: typeof d.page === 'number' ? d.page : defaults.page, originalFinished: d.originalFinished === true, sourceScene: typeof d.sourceScene === 'number' ? d.sourceScene : defaults.sourceScene, sourceMark };

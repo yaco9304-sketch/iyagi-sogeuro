@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; img-src data:">
+<title>선택 뒤의 장면 | 이야기 속으로</title>
+<style>
+:root{--paper:#faf8f1;--ink:#20302b;--green:#244d42;--rust:#883923;--soft:#585a4c;--line:#cec9b9;--book:"AppleMyungjo","Nanum Myeongjo",Batang,serif;--g:clamp(16px,3vw,54px)}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:min(100% - var(--g) * 2,1340px);margin:auto;height:100svh;min-height:340px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2.4vh,32px);padding-block:clamp(7px,1.8vh,20px)}
+header,nav,footer,.pages,.controls{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px)}
+header,footer{justify-content:space-between;border-block-end:1px solid var(--line);padding-bottom:10px}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(1.1rem,1.6vw,1.5rem)/1.4 var(--book)}
+h1 span{display:block;font:500 .86rem/1.5 sans-serif;letter-spacing:.12em;color:var(--rust)}
+button,select{background:transparent;color:inherit;border:0;min-height:44px;min-width:44px;padding:6px 11px;cursor:pointer;font:inherit;touch-action:manipulation}
+button{border-radius:2px}
+button:hover,select:hover{background-color:#ebe6da}
+:is(button,select):focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+button[aria-pressed=true]{color:var(--rust);box-shadow:inset 0 -2px currentColor}
+nav button{font-weight:600;padding-inline:4px}
+article{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);height:100%;align-items:stretch;background:#fcfaf2;border:1px solid #c6beaa;box-shadow:0 4px 0 #e2dbc9,0 5px 0 #a99576,0 11px 20px #3a301510;position:relative}
+figure{display:grid;background:#eee8db;min-height:0;place-items:center;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom}
+figure img,figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+figure video{visibility:hidden}
+figure video.live{visibility:visible}
+figure button{position:absolute;inset:0;width:100%;border-radius:0}
+figure button:hover{background:transparent}
+figure button:focus-visible{outline-offset:-5px}
+figure span{position:absolute;top:14px;left:16px;color:#fffaf0;background:#1c2b25ed;font-size:.88rem;padding:4px 10px}
+section{padding:clamp(16px,4.5vh,58px) var(--g);background:linear-gradient(90deg,#4a320e1c,transparent 6%);display:flex;flex-flow:column;justify-content:safe center;gap:clamp(14px,2.7vh,27px);min-height:0;overflow:auto}
+#chapter{color:var(--rust);font-size:clamp(.93rem,1.2vw,1.1rem);font-weight:600}
+h2{font:700 clamp(1.55rem,2.7vw,2.85rem)/1.35 var(--book);text-wrap:balance;letter-spacing:-.025em}
+#action{color:var(--soft);line-height:1.45;text-wrap:pretty}
+#body{font:clamp(1.05rem,1.5vw,1.5rem)/1.85 var(--book);text-wrap:pretty}
+.controls{flex-wrap:wrap;gap:8px;margin-top:8px}
+.controls button,.select{border:1px solid #948e7d;background:#f9f6eb;border-radius:3px}
+.controls button{padding-inline:16px;font-weight:600}
+.controls button:hover{background:#ebe6da}
+#play{border-color:var(--green);background:var(--green);color:white}
+#play:hover{background:#193c33}
+#compare[aria-pressed=true]{background:#ede5d6;border-color:currentColor;box-shadow:none}
+#status{font-size:.88rem;color:var(--soft)}
+footer{border:0;padding:0;color:var(--soft)}
+#filter{padding-inline:2px}
+.pages{gap:4px}
+#back,#next{font-size:1.55rem;line-height:1;padding:0}
+.select{position:relative;display:block}
+select{border-radius:3px;appearance:none;padding-right:32px;max-width:min(48vw,360px);text-overflow:ellipsis;color:var(--ink)}
+.select:after{position:absolute;content:"";width:6px;height:6px;right:14px;top:16px;transform:rotate(45deg);border-right:2px solid;border-bottom:2px solid;pointer-events:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1040px){body{font-size:15px}header,nav{gap:7px}h1 span,#status{display:none}}
+@media(max-height:590px) and (orientation:landscape){
+ body{font-size:14px}main{padding:3px 0;gap:6px;min-height:310px;width:96%}
+ h1 span,#status{display:none}header{gap:5px;padding-bottom:1px}nav{gap:5px}
+ article{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);box-shadow:0 2px 0 #e2dbc9}
+ section{padding:9px 4.6%;gap:7px}h2{font-size:clamp(1.15rem,3vw,1.7rem)}#body{font-size:clamp(.94rem,1.94vw,1.12rem);line-height:1.48}
+ #chapter{font-size:.86rem}.controls{margin-top:1px}.controls button{padding:3px 11px}select{padding-block:2px}
+}
+@media(max-width:773px){nav{gap:4px}nav button{padding-inline:2px}h1{display:none}header{justify-content:center}#chapter{font-size:.81rem}}
+@media(orientation:portrait){main{height:auto;min-height:100svh}header,nav,footer{flex-wrap:wrap;justify-content:center}article{grid-template-columns:100%;height:auto}figure{height:46svh}section{background:none}.controls{margin-top:0}select{max-width:58vw}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><span>이야기 속으로</span>선택 뒤의 장면</h1><nav id="books" aria-label="작품"></nav></header>
+<article aria-labelledby="heading">
+ <figure id="scene">
+   <img alt="" id="still">
+   <audio id="sound" hidden preload="none"></audio>
+   <video id="film" muted playsinline aria-hidden="true" preload="none"></video>
+   <button type="button" id="enlarge" aria-label="삽화 크게 보기" aria-haspopup="dialog"></button>
+   <span id="edition" hidden>구판 그림</span>
+ </figure>
+ <section>
+  <p id="chapter"></p>
+  <h2 id="heading" aria-live="polite" aria-atomic="true"></h2>
+  <p id="action" hidden></p>
+  <p id="body"></p>
+  <div class="controls">
+   <button id="play" type="button"></button>
+   <button id="compare" type="button" aria-pressed="false">구판 그림 보기</button>
+  </div>
+  <p id="status"></p>
+  <span class="sr" role="status" id="live"></span>
+ </section>
+</article>
+<footer>
+ <button id="filter" type="button" aria-pressed="false">영상만 보기</button>
+ <div class="pages">
+  <button id="back" type="button" aria-label="앞 장면">‹</button>
+  <label class="select"><select id="node" aria-label="살펴볼 장면"></select></label>
+  <button id="next" type="button" aria-label="다음 장면">›</button>
+ </div>
+</footer>
+</main>
+<dialog id="zoom" aria-label="장면 크게 보기" style="max-width:98vw;max-height:98svh;padding:0;border:none;background:var(--paper)">
+ <form method="dialog"><button style="float:right" autofocus>닫기 ×</button></form>
+ <img id="large" style="display:block;max-width:96vw;max-height:82svh;object-fit:contain;clear:both" alt="">
+</dialog>
+<script>
+'use strict';
+const library=/*MEDIA*/[];
+const el=id=>document.getElementById(id);
+const sound=el('sound');
+sound.volume=.25;
+const film=el('film'),still=el('still'),play=el('play'),compare=el('compare'),filter=el('filter'),menu=el('node');
+const all=library.flatMap((book,i)=>book.pages.map(page=>({...page,book:i})));
+let item=all[0],movies=false,old=false,playing=false;
+const visible=()=>movies?all.filter(x=>x.movie):all;
+const buttons=library.map(({title},i)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.textContent=title;
+ b.onclick=()=>selectPage(visible().find(x=>x.book===i));
+ el('books').append(b);
+ return b;
+});
+function stop(){
+ playing=false;
+ if(sound.hasAttribute('src')){
+  sound.pause();
+  sound.removeAttribute('src');
+  sound.load();
+ }
+ film.pause();
+ film.classList.remove('live');
+ film.removeAttribute('src');
+ film.load();
+ play.textContent=item.sound?'▶ 소리와 보기':'▶ 영상 보기';
+}
+function showStill(){
+ still.src=old?item.before:item.still;
+ still.alt=old?item.oldAlt:item.alt;
+ el('edition').hidden=!old;
+ compare.setAttribute('aria-pressed',String(old));
+ compare.textContent=old?'새 그림 보기':'구판 그림 보기';
+ el('status').textContent=old?'같은 갈래에서 본 이전 판본의 삽화예요.':'그림을 누르면 크게 볼 수 있어요.';
+ el('live').textContent=still.alt;
+}
+function selectPage(p){
+ stop();
+ old=false;
+ item=p;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(p.book===i)));
+ const pages=visible().filter(x=>x.book===p.book);
+ const title=library[p.book].title;
+ menu.replaceChildren(...pages.map((x,i)=>new Option((i+1)+' / '+pages.length+'　'+x.title,x.name)));
+ menu.value=p.name;
+ el('chapter').textContent=p.role+'의 시점　·　'+p.chapter;
+ el('heading').textContent=p.title;
+ el('action').hidden=!p.action;
+ el('action').textContent=p.action?'고른 행동　'+p.action:'';
+ el('body').textContent=p.body;
+ play.textContent=p.sound?'▶ 소리와 보기':'▶ 영상 보기';
+ play.hidden=!p.movie;
+ showStill();
+ document.querySelector('section').scrollTop=0;
+ document.title=p.title+' | '+title+' | 이야기 속으로';
+}
+compare.onclick=()=>{
+ stop();
+ old=!old;
+ showStill();
+};
+play.onclick=async()=>{
+ if (playing) {stop();showStill();return}
+ old=false;
+ showStill();
+ playing=true;
+ film.muted=true;
+ film.src=item.movie;
+ const current=item;
+ play.textContent='Ⅱ 멈추기';
+ el('live').textContent=item.description;
+ if(item.sound){
+  sound.src=item.sound;
+  void sound.play().catch(()=>{
+   if(item===current&&playing)el('status').textContent='소리 없이 영상을 보여 드려요.';
+  });
+ }
+ try{await film.play()}
+ catch{
+  if(item!==current||!playing)return;
+  stop();
+  el('status').textContent='재생할 수 없어 마지막 장면을 띄웠어요.';
+  el('live').textContent=el('status').textContent;
+ }
+};
+film.onplaying=()=>{if(playing)film.classList.add('live')};
+film.onended=()=>{
+ if(!playing)return;
+ stop();
+ play.textContent='▶ 다시 보기';
+ el('live').textContent=still.alt;
+};
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&playing){stop();showStill()}
+});
+filter.onclick=()=>{
+ movies=!movies;
+ filter.setAttribute('aria-pressed',String(movies));
+ filter.textContent=movies?'모든 장면 보기':'영상만 보기 ('+all.filter(x=>x.movie).length+'편)';
+ selectPage(visible().includes(item)?item:visible().find(x=>x.book===item.book));
+};
+function move(n){
+ const xs=visible();
+ selectPage(xs[(xs.indexOf(item)+xs.length+n)%xs.length]);
+}
+el('back').onclick=()=>move(-1);
+el('next').onclick=()=>move(1);
+menu.onchange=()=>selectPage(visible().find(p=>p.name===menu.value));
+document.addEventListener('keydown',e=>{
+ if(el('zoom').open||e.target===menu||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();
+  move(e.key==='ArrowRight'?1:-1);
+ }
+});
+let start, blockTapUntil=0;
+el('scene').onpointerdown=e=>{start=e.isPrimary&&!playing?[e.clientX,e.clientY]:null};
+el('scene').onpointercancel=()=>{start=null};
+el('scene').onpointerup=e=>{
+ if(!start||!e.isPrimary)return;
+ const x=e.clientX-start[0],y=e.clientY-start[1];
+ start=null;
+ if(Math.abs(x)>50 && Math.abs(x)>2*Math.abs(y)){
+  blockTapUntil=performance.now()+320;
+  move(x<0?1:-1);
+ }
+};
+el('enlarge').onclick=e=>{
+ if(e.defaultPrevented || (e.detail && performance.now()<blockTapUntil))return;
+ if(playing){stop();showStill();return}
+ el('large').src=still.src;
+ el('large').alt=still.alt;
+ el('zoom').showModal();
+};
+filter.textContent='영상만 보기 ('+all.filter(x=>x.movie).length+'편)';
+selectPage(item);
+</script>
+</body>
+</html>

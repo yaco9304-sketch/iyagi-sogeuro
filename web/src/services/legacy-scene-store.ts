@@ -1,6 +1,7 @@
+import { kingComparison } from '../books/choice-comparison.ts';
 import { CharacterExperience } from '../../dist/character-experience.js';
 import { TokkiExperience } from '../../dist/tokki-experience.js';
-import { characterChoices, characterResult, retryExchangeRead, retryCharacter, validAuthoredSpeech, speechLimit } from '../../dist/character-experience-engine.js';
+import { characterChoices, characterResult, retryExchangeRead, validAuthoredSpeech, speechLimit } from '../../dist/character-experience-engine.js';
 import { applyAction, availableActions, enterCourt, outcome, turnPrompt, observe, retryExperience } from '../../dist/tokki-experience-engine.js';
 import { actions, opening, sceneArt } from '../../dist/tokki-experience-data-v5.js';
 import { stageFor, splitLine } from '../../dist/tokki-stage.js';
@@ -48,12 +49,17 @@ export function characterScene(owner: CharacterOwner) {
     }
     if (history.length && observation.trim()) frames.push(narration(observation));
   }
+  const turns = Array.isArray(state.history) ? state.history : [];
+  const compareIndex = turns.findIndex(t => t.node === 'start');
+  const matched = turns[compareIndex];
+  const comparison = work.role === 'king' && matched && ending ? kingComparison(matched.action, text(object(object(work.nodes)[matched.node]).title), '“' + matched.speech + '”') : null;
   return {
+    comparison, compareIndex,
     title: text(opening ? work.title : ending?.title || node.title), role: text(work.roleName), workTitle: text(object(getEpisode(text(work.episode))).title),
     art: opening ? art(roleSceneArt(owner.work, work.art, 'opening')) : currentArt, previousArt, frames, history: history.map(h => ({ ...h, speaker: text(object(work.speakers)[h.speaker]) })),
     mine: !opening && previous ? { text: previous.speech, action: previous.action } : null,
     question: text(node.question ?? ''), choices: array(characterChoices(owner.work, owner.attempt), choice), flexible: work.flexibleMeaning === true,
-    ending: Boolean(ending), enter: false, beginLabel: owner.readReturn ? '내 장면으로 돌아가기' : owner.firstReading && !owner.firstReading.entered ? '원작 대목 먼저 읽기' : '이 인물이 되어 말해 보기',
+    outcome: state.place === 'ended' ? text(ending?.text ?? '') : '', ending: Boolean(ending), enter: false, beginLabel: owner.readReturn ? '내 장면으로 돌아가기' : owner.firstReading && !owner.firstReading.entered ? '원작 대목 먼저 읽기' : '이 인물이 되어 말해 보기',
     readingPrompt: text(work.readingPrompt || '작품에서는 어떻게 했을까?'), readingQuestion: text(editorialText(owner.readingQuestion())), observation: '',
   };
 }
@@ -67,13 +73,15 @@ function rabbitScene(owner: RabbitOwner) {
     if (after.trim()) frames.push(narration(after, text(scene.afterLabel)));
     if (typeof scene.condition === 'string' && scene.condition.trim()) frames.push(narration(scene.condition));
   }
+  const actualEnding = outcome(owner.attempt);
   const history = array(state.history, heard), mine = scene.mine ? object(scene.mine) : null;
   return {
-    title: text(open ? opening.title : scene.title), role: '토끼', workTitle: '토끼전', frames, previousArt: null,
+    comparison:null, compareIndex:-1,
+    title: text(open ? opening.title : actualEnding?.title || scene.title), role: '토끼', workTitle: '토끼전', frames, previousArt: null,
     art: open ? art(sceneArt.arrival) : art(rabbitTurnIllustration(scene.place, array(state.history, object), { src: scene.background, alt: scene.label, width: 1672, height: 941 })),
     history: history.map(h => ({ ...h, speaker: h.speaker === 'king' ? '용왕' : '자라' })), mine: !open && mine ? { text: text(mine.speech), action: false } : null,
     question: text(object(turnPrompt(owner.attempt) ?? {}).question ?? ''), choices: array(availableActions(owner.attempt), id => choice({ ...object(object(actions)[text(id)]), id })), flexible: true,
-    ending: owner.page === 'ending', enter: state.place === 'foyer', beginLabel: owner.readReturn ? '내 장면으로 돌아가기' : owner.firstReading && !owner.firstReading.entered ? '원작 대목 먼저 읽기' : '토끼가 되어 말해 보기 →',
+    outcome: text(actualEnding?.text ?? ''), ending: owner.page === 'ending', enter: state.place === 'foyer', beginLabel: owner.readReturn ? '내 장면으로 돌아가기' : owner.firstReading && !owner.firstReading.entered ? '원작 대목 먼저 읽기' : '토끼가 되어 말해 보기 →',
     readingPrompt: '작품의 토끼는 어떻게 했을까?', readingQuestion: text(editorialText(owner.readingQuestion(array(owner.originalPages, object).find(p => p.id === 'claim')))), observation: text(observe(owner.attempt)),
   };
 }
@@ -106,6 +114,15 @@ export function createLegacySceneStore(owner: LegacyOwner, onBoundary: () => voi
   function refresh() { if (!supportsLegacyScene(owner)) { onBoundary(); return; } state = snapshot(); listeners.forEach(l => l()); }
   function focusOn(selector: string) { focus = { revision: focus.revision + 1, selector }; }
   function save() { owner.persist(); refresh(); }
+  function forkCharacterTurn(index: number, singleExchange = false) {
+    if (!(owner instanceof CharacterExperience) || !owner.forkChoice(index,singleExchange)) return false;
+    if (owner.rereadRoot && typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('attempt',owner.attempt.id);
+      window.history.replaceState(window.history.state,'',url);
+    }
+    return true;
+  }
   const editSelector = () => owner instanceof CharacterExperience ? '#character-authored' : '#palace-authored';
   function sourceTurn(delta: number, original = false) {
       const old = owner instanceof CharacterExperience ? owner.sourcePage : original ? owner.originalIndex : owner.sourcePage;
@@ -187,12 +204,15 @@ export function createLegacySceneStore(owner: LegacyOwner, onBoundary: () => voi
       if (owner instanceof CharacterExperience) { owner.sourcePage = owner.comparedPage ?? owner.comparePage(); owner.comparedPage = null; }
       if (writingReturn) { pendingDialogs = ['write']; focusOn('[data-reflection-editor]'); } else focusOn('#chapter-title'); writingReturn = false; save();
     },
+    replayEndingChoice(index:number) {
+      if (owner.page === 'ending' && forkCharacterTurn(index)) {
+        focusOn('#chapter-title'); refresh();
+      }
+    },
     retry(index = 0) {
       if (owner.page !== 'finish') return;
       if (owner instanceof CharacterExperience) {
-        const next = retryCharacter(owner.work, owner.attempt, index); if (next === owner.attempt) return;
-        owner.store?.put(owner.record('retried'), { active: false }); owner.completed = [...owner.completed ?? [], { attempt: owner.attempt, responses: structuredClone(owner.responses), annotations: structuredClone(owner.annotations) }];
-        owner.attempt = next; owner.responses = {}; owner.annotations = {}; owner.topic = 0; owner.sourcePage = 0; owner.draft = ''; owner.draftEdited = false;
+        if (!forkCharacterTurn(index,true)) return;
       } else {
         const next = retryExperience(owner.attempt); if (next === owner.attempt) return;
         owner.store?.put(owner.record('retried'), { active: false }); owner.completed = [...owner.completed ?? [], { attempt: owner.attempt, responses: structuredClone(owner.responses), annotations: structuredClone(owner.annotations), marked: owner.marked }];

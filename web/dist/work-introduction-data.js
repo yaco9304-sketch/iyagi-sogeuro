@@ -152,7 +152,7 @@ export const workIntroductions = {
       "어리석거나 자기 일을 못하면 볼 수 없다는 옷감.",
       "아무것도 보이지 않는데, 모두 아름답다고 말해요."
     ],
-    "art": "assets/scenes/emperor-check-v1.webp",
+    "art": "assets/scenes/emperor-weavers-first-visit.webp",
     "source": "H. C. Andersen, Keiserens nye Klæder · 1837 덴마크어 기존 위키문헌 전사본",
     "scope": "시작부터 결말까지 주요 사건을 간추렸어요. 원작 전문이나 발췌문은 아니에요.",
     "parts": [

@@ -1,3 +1,4 @@
+import { recalledLine } from './ensemble-echoes.js';
 import { heardFather, pictureView } from './ensemble-picture-scenes.js';
 import { hasClassroomDialogue, ensembleWork, ensembleVersion, isEnsemble, supportsEnsembleEvidence, hasPartnerResponses, asksLensAtEnding } from './ensemble-content.js';
 import { choiceExchange, containsQuote } from './feedback-exchange.js';
@@ -92,11 +93,20 @@ export function ensembleWorldView(world, participant) {
  const work=ensembleWork(world.episode, world.edition), seat=world.members.indexOf(participant), n=ensembleNode(world);
  if(seat<0) throw Error('이 사건의 인물이 아니에요.');
  const sceneIndex=n?.scene ?? world.events.at(-1)?.scene ?? 0, scene=work.scenes[sceneIndex];
- const text=n?.variants?.find(v=>matches(world.facts,v.when))?.text || n?.text;
+ const last = world.events.at(-1);
+ const reply = last && !last.private && last.actor !== n?.actor
+  ? n?.arrivals?.[last.node]?.[last.action] : undefined;
+ const text=reply || n?.variants?.find(v=>matches(world.facts,v.when))?.text || n?.text;
  const wording=value=>studentWording(world.edition,world.episode,value);
  const actor = n?.paired ? seat : n?.actor ?? null;
  const father = actor === seat ? heardFather(world) : '';
- const sceneText = father ? text + '\n\n뜰에서 아버지가 하신 말씀은 이랬다. “' + father + '”' : text;
+ const recall=actor===seat && recalledLine(world,seat,scene.roles[seat]);
+ const passage = father ? text + '\n\n뜰에서 아버지가 하신 말씀은 이랬다. “' + father + '”' : text;
+ // Preserve the immediate arrival before looking back, and keep the final question last.
+ const breakAt = recall && passage.indexOf('\n\n');
+ const sceneText = !recall ? passage : breakAt > 0
+  ? passage.slice(0,breakAt)+'\n\n'+recall+passage.slice(breakAt)
+  : passage+'\n\n'+recall;
  return {edition:world.edition,episode:world.episode,node:world.node,revision:world.revision,seat,scene:sceneIndex,title:wording(ensembleSceneTitle(work,world)),role:scene.roles[seat],partnerRole:scene.roles[1-seat],actor,...pictureView(world, seat),
   myTurn:actor===seat, text:!n?studentSceneText(world,world.facts.outcome)||'체험을 마쳤어요. 원작과 함께 읽어 보세요.':actor===seat?studentSceneText(world,sceneText):`${scene.roles[n.actor]}의 답을 기다려요. 방금 오간 말을 확인할 수 있어요.`,
   choices:actor===seat?ensembleChoices(world,seat).map(c=>({id:c.id,label:wording(c.label),private:Boolean(n.private&&!c.public),...(work.meters?{costs:choiceCosts(work,c,world.facts)}:{})})):[],
@@ -166,7 +176,10 @@ export function validSourceAddition(episode, edition, addition) {
 }
 export function isRecalledQuote(world, id, eventId, text) {
  const seen = ensembleWorldView(world, id).events, choice = seen.find(e => e.id === eventId);
- return choice && containsQuote(choiceExchange(world.episode, world.edition, seen, choice, ''), text);
+ if (!choice) return false;
+ const hasQuote = seat => containsQuote(choiceExchange(world.episode, world.edition, seen, choice, '', seat), text);
+ // Earlier solo notes may quote the recorded action instead of its performed line.
+ return hasQuote(-1) || (id === 'me' && hasQuote(world.members.indexOf(id)));
 }
 function reflectionReady(world, id, r) {
  if (r?.kind !== 'choice') return world.readers.includes(id) && r?.addition === undefined && r?.choiceEvent === undefined && r?.reasonMode === undefined && r?.quote === undefined;

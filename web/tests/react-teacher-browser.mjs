@@ -6,6 +6,7 @@ import { createServer } from '../server.js';
 import { RoomStore } from '../server/room-store.js';
 import { createClassroom, joinClassroom, classroomCommand } from '../server/classroom-store.js';
 import { ensembleVersion, ensembleWritingVersion } from '../dist/ensemble-content.js';
+import { dialogueLine } from '../dist/ensemble-content-v13.js';
 import { getTeacherWriting } from '../server/class-writing-store.js';
 import { openTeacherTask } from './teacher-navigation.mjs';
 
@@ -83,7 +84,9 @@ try {
     for (let turn = 0; turn < 70; turn++) {
       const s = store.get(students[pair * 2].snapshot.code, students[pair * 2].token, 9); if (s.current.node === 'end') break;
       const actor = pair * 2 + s.current.actor, current = store.get(students[actor].snapshot.code, students[actor].token, 9).current;
-      action(actor, 'ensemble-action', { action: current.choices[0].id, ensembleRevision: current.revision, ...(turn === 0 ? { speech: '교사 전환 검사 대사' } : {}) });
+      const choice = current.choices[0];
+      const speech = turn === 0 ? '교사 전환 검사 대사' : dialogueLine(current.episode, current.edition, current.node, choice.id) ? choice.label : undefined;
+      action(actor, 'ensemble-action', { action: choice.id, ensembleRevision: current.revision, ...(speech ? { speech } : {}) });
       assert(turn < 69);
     }
   }
@@ -92,7 +95,7 @@ try {
   const raw = getTeacherWriting(store, writing.code, writing.token), reader = await pageFor({ code: writing.code, token: writing.token, key: writing.key });
   await reader.goto(base + '/ensemble.html?teacher=1'); await openTeacherTask(reader, 'writing'); await reader.locator('[data-do=writing-load]').click();
   await reader.locator('details.student-writing').last().waitFor(); assert.equal(await reader.locator('details.student-writing').count(), 4);
-  await reader.locator('details.student-writing').first().locator('summary').click(); assert((await reader.locator('body').innerText()).includes('원작을 읽고 유지한 나의 생각'));
+  await reader.locator('details.student-writing > summary').filter({hasText:'검사학생1'}).click(); assert((await reader.locator('body').innerText()).includes('원작을 읽고 유지한 나의 생각'));
   for (const [button, filename] of [['writing-download', 'writing.json'], ['writing-text', 'writing.txt']]) {
     const pending = reader.waitForEvent('download'); await reader.locator(`[data-do=${button}]`).click(); const file = await pending; await file.saveAs(`${out}/${filename}`);
   }

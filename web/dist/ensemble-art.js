@@ -1,3 +1,4 @@
+import { hasPictureScenes } from './ensemble-picture-editions.js';
 import { hasSpringEdition } from './ensemble-content.js';
 import { supportsEnsembleEvidence, isRevisedEdition } from './ensemble-content.js';
 import { ensembleArtCatalog as art } from './ensemble-art-catalog.js';
@@ -11,7 +12,7 @@ const endingArt = {
  palaceSteps: ['emperor-palace-steps-v1', '임금이 궁 밖 계단에 서서 길가 사람들에게 말한다.'],
 };
 
-function endingIllustration(key) {
+export function endingIllustration(key) {
  const [name,alt]=endingArt[key];
  return {src:`assets/scenes/${name}.webp`,small:`assets/scenes/${name}-640.webp`,width:1440,height:811,alt};
 }
@@ -28,7 +29,8 @@ export function ensembleArt(view) {
    if(revised && ['escort','travel-condition','turtle-condition'].includes(view.node))return pick('tokki-doorway');
    if(revised && (view.node==='palace-rabbit'||ending?.startsWith('held-'))){
     if(view.seat===0)return endingIllustration('palaceWait');
-    return endingIllustration(has('palace-kept','plead-king')?'courtDiscussion':'solitaryShore');
+    if(has('palace-kept','plead-king'))return hasPictureScenes(view.edition)?pick('court'):endingIllustration('courtDiscussion');
+    return endingIllustration('solitaryShore');
    }
    // ensemble-v11: the rabbit kept in the palace never reaches the shore.
    if(view.node?.startsWith('palace-')||has('palace-kept'))return pick('t03b');

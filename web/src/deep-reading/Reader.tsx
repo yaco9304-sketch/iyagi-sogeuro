@@ -1,3 +1,4 @@
+import { LegacyFeedbackEnvelope } from '../components/FeedbackEnvelope.js';
 import {
   useCallback,
   useLayoutEffect,
@@ -725,7 +726,7 @@ export function Writing(props: Props) {
         >
           제출한 글·선생님 의견 보기
         </button>
-        {feedback?.text ? (
+        {feedback?.text ? (<LegacyFeedbackEnvelope round={r.round ?? w.id} participant={r.me ?? w.id} revision={feedback.writingRevision} message={feedback.text}>
           <section
             className="teacher-feedback-received"
             data-teacher-feedback-received
@@ -745,7 +746,7 @@ export function Writing(props: Props) {
                 ? "마친 수업의 제출 글과 함께 다시 읽어 보세요."
                 : "글을 고쳤다면 다시 제출해야 선생님께 전해져요."}
             </p>
-          </section>
+          </section></LegacyFeedbackEnvelope>
         ) : null}
         {w.own?.reflections.map((v, i) => (
           <div key={i}>

@@ -12,17 +12,8 @@ bindingSheet.rel = 'stylesheet';
 bindingSheet.href = new URL('./book-bindings.css', import.meta.url).href;
 document.head.append(bindingSheet);
 
-export const bindings = {
-  'palace-draft-v4': 'tokki', 'honggildong-v3': 'gildong',
-  'happy-prince-v1': 'prince', 'everlasting-shirt-v1': 'shirt', 'emperor-clothes-v1': 'emperor'
-};
-export const entryArt = {
-  'palace-draft-v4': 'assets/reading/tokki-king-ill-v1.webp',
-  'honggildong-v3': 'assets/scenes/S05.webp',
-  'happy-prince-v1': 'assets/scenes/prince-request-v1.webp',
-  'everlasting-shirt-v1': 'assets/scenes/shirt-class-v1.webp',
-  'emperor-clothes-v1': 'assets/scenes/emperor-check-v1.webp'
-};
+import { bindings, entryArt } from './book-binding-data.js';
+export { bindings, entryArt };
 export const bindingAttribute = item => `data-binding="${bindings[item.id] || ''}"`;
 export const bindingTitle = item => `<span class="binding-title">${safe(item.title)}</span>`;
 export const shelfNeighbours = () => `<div class="shelf-neighbours" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<span class="neighbour-cluster cluster-${i}"><i></i><i></i><i></i></span>`).join('')}</div>`;

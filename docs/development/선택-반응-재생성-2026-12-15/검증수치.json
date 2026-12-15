@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-15",
+  "edition": "ensemble-v18",
+  "baseline": "local v18 prior to this illustration refresh",
+  "sha256": {
+    "before.json": "acc01883f12aa0b51cdcf41283ddda64c091ea1056375a4d9c69e52d5aafebaa",
+    "after.json": "b5ced64a1e17f9c90a94cda564c52f606a309843448a955b102dd27be134a271",
+    "continuity.json": "cdf5dff1aaab8b173cfe3c5b19093f2b177496410bb26d9df0cf5ac1ae207007",
+    "routes.json": "f776c703a401344d82acf37250d5f26c2afb17dee6d9f34305c381a1f19b5c1b",
+    "선택-반응-미리보기.html": "1ecadb6a2e6a83907f8a14c7fbd0def33ad49eec2713289c64e3c5dbf3845519"
+  },
+  "total": {
+    "decisions": 149,
+    "actions": 395,
+    "changed": 77,
+    "pairs": 379,
+    "comparable": 264,
+    "visibleBefore": 165,
+    "visibleNow": 209,
+    "otherImmediate": 50,
+    "states": 11266,
+    "solo": 2651,
+    "withPeer": 13611,
+    "sameImage": 0,
+    "endings": 24,
+    "early": 0,
+    "plates": 39,
+    "clips": 7,
+    "deferred": 5
+  },
+  "books": [
+    {
+      "episode": "palace-draft-v4",
+      "title": "토끼전",
+      "digest": "9821aab8c618d426d9b16d4232914bd7c2385346ec6d0234223b0d85cbe96b8f",
+      "decisions": 20,
+      "actions": 55,
+      "changed": 12,
+      "pairs": 55,
+      "comparable": 40,
+      "visibleBefore": 31,
+      "visibleNow": 36,
+      "otherImmediate": 4,
+      "deferred": [],
+      "states": 1848,
+      "solo": 526,
+      "withPeer": 2441,
+      "sameImage": 0,
+      "endings": 5,
+      "early": 0,
+      "plates": 5,
+      "clips": 1
+    },
+    {
+      "episode": "honggildong-v3",
+      "title": "홍길동전",
+      "digest": "244d435711921d62b07e419608ec5bb7ab043189c2b792db4cadd447de7acdfe",
+      "decisions": 27,
+      "actions": 80,
+      "changed": 21,
+      "pairs": 89,
+      "comparable": 61,
+      "visibleBefore": 32,
+      "visibleNow": 45,
+      "otherImmediate": 16,
+      "deferred": [],
+      "states": 1255,
+      "solo": 506,
+      "withPeer": 1630,
+      "sameImage": 0,
+      "endings": 6,
+      "early": 0,
+      "plates": 14,
+      "clips": 3
+    },
+    {
+      "episode": "happy-prince-v1",
+      "title": "행복한 왕자",
+      "digest": "a5ec52a2cc0de880d05e53b7f2e4422aa65eaefbadbbf88e3d92a7f83d078026",
+      "decisions": 53,
+      "actions": 127,
+      "changed": 17,
+      "pairs": 101,
+      "comparable": 83,
+      "visibleBefore": 57,
+      "visibleNow": 64,
+      "otherImmediate": 15,
+      "deferred": [
+        {
+          "node": "prince-winter",
+          "actions": [
+            "watch",
+            "hope"
+          ],
+          "continued": [
+            [
+              "me",
+              "watch",
+              "watch"
+            ]
+          ],
+          "fields": [
+            "text"
+          ]
+        },
+        {
+          "node": "prince-winter",
+          "actions": [
+            "watch",
+            "regret"
+          ],
+          "continued": [
+            [
+              "me",
+              "watch",
+              "watch"
+            ]
+          ],
+          "fields": [
+            "text"
+          ]
+        },
+        {
+          "node": "prince-winter",
+          "actions": [
+            "hope",
+            "regret"
+          ],
+          "continued": [
+            [
+              "me",
+              "watch",
+              "watch"
+            ]
+          ],
+          "fields": [
+            "text"
+          ]
+        },
+        {
+          "node": "winter-window",
+          "actions": [
+            "watch",
+            "tell"
+          ],
+          "continued": [
+            [
+              "me",
+              "remember-town",
+              "remember-town"
+            ]
+          ],
+          "fields": [
+            "text"
+          ]
+        }
+      ],
+      "states": 3131,
+      "solo": 733,
+      "withPeer": 3215,
+      "sameImage": 0,
+      "endings": 4,
+      "early": 0,
+      "plates": 7,
+      "clips": 1
+    },
+    {
+      "episode": "everlasting-shirt-v1",
+      "title": "만년 샤쓰",
+      "digest": "22817770fbc5c21d0d449002e96acfc478c92d8283637c152085053d289c96c4",
+      "decisions": 25,
+      "actions": 70,
+      "changed": 18,
+      "pairs": 73,
+      "comparable": 52,
+      "visibleBefore": 29,
+      "visibleNow": 38,
+      "otherImmediate": 13,
+      "deferred": [
+        {
+          "node": "teacher-rethink",
+          "actions": [
+            "revise",
+            "hear"
+          ],
+          "continued": [
+            [
+              "me",
+              "ask",
+              "ask"
+            ]
+          ],
+          "fields": [
+            "partner",
+            "text"
+          ]
+        }
+      ],
+      "states": 1597,
+      "solo": 496,
+      "withPeer": 2123,
+      "sameImage": 0,
+      "endings": 3,
+      "early": 0,
+      "plates": 7,
+      "clips": 1
+    },
+    {
+      "episode": "emperor-clothes-v1",
+      "title": "벌거벗은 임금님",
+      "digest": "bffb0aa1f2d7355b86fda61fca4c37e27b0ffefbbb04757d581c2b17c3fe6a20",
+      "decisions": 24,
+      "actions": 63,
+      "changed": 9,
+      "pairs": 61,
+      "comparable": 28,
+      "visibleBefore": 16,
+      "visibleNow": 26,
+      "otherImmediate": 2,
+      "deferred": [],
+      "states": 3435,
+      "solo": 390,
+      "withPeer": 4202,
+      "sameImage": 0,
+      "endings": 6,
+      "early": 0,
+      "plates": 6,
+      "clips": 1
+    }
+  ],
+  "unitTests": 1484,
+  "browsers": [
+    "Chrome",
+    "WebKit"
+  ],
+  "perBrowser": {
+    "fullJourney": 9,
+    "cues": 7,
+    "interactiveSpreads": 596,
+    "plates": 220,
+    "passages": 54,
+    "echoes": 168,
+    "pictureActions": 60,
+    "videoModes": {
+      "play": 132,
+      "saving": 4,
+      "slow": 4,
+      "interrupt": 4,
+      "failure": 4,
+      "reduced": 4
+    },
+    "pairedClips": 21,
+    "pictureScenes": 54,
+    "preview": 156
+  },
+  "flow": {
+    "generated": 41,
+    "selected": 34
+  },
+  "kling": {
+    "generated": 8,
+    "selected": 7
+  },
+  "files": {
+    "still": 78,
+    "stillBytes": 10203638,
+    "clip": 7,
+    "clipBytes": 1823977
+  },
+  "scope": "Local synthetic sessions and landscape browser viewports. Deferred means a difference exists on a subsequent path. No classroom trial or production deployment."
+}

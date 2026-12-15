@@ -1,4 +1,6 @@
-import { parseExchange, parseNote } from './writing-feedback.ts';
+import { parseGuide, parseAid, parseLiveReading } from './reading-coach.ts';
+import { parseDiscoveries } from './class-discoveries.ts';
+import { observationMarks, parseExchange, parseNote } from './writing-feedback.ts';
 import { parseReflection } from './class-reflection.ts';
 import { isWorkId, object, text, workId } from './common.ts';
 import { parseClassInsight } from './class-insight.ts';
@@ -38,12 +40,13 @@ function phase(value: unknown): 'lobby' | 'playing' | 'closed' {
 export function parseSnapshot(value: unknown) {
   const s = object(value);
   return {
-    code: classCode(s.code), episode: workId(s.episode), closed: boolean(s.closed),
+    deleted:s.writingDeleted===true, code: classCode(s.code), episode: workId(s.episode), discoveries:parseDiscoveries(s.discoveries), closed: boolean(s.closed),
     groups: list(s.groups, item => {
       const g = object(item), ensemble = g.ensemble == null ? null : object(g.ensemble);
       return {
         number: number(g.number), phase: phase(g.phase), paused: boolean(g.paused), canStart: boolean(g.canStart),
         players: list(g.players, item => { const p = object(item); return { id: text(p.id), nickname: text(p.nickname), ready: boolean(p.ready), connected: boolean(p.connected) }; }),
+        live:list(g.liveReading ?? [],parseLiveReading),
         ensemble: ensemble ? {
           done: number(ensemble.done),
           pairs: list(ensemble.pairs, item => {
@@ -76,16 +79,21 @@ export function parseResult(value: unknown) {
   const r = object(value);
   return { snapshot: r.snapshot == null ? null : parseSnapshot(r.snapshot), token: r.token == null ? null : teacherToken(r.token), recovery: r.recovery == null ? null : parseRecovery(r.recovery), deleted: r.deleted === true };
 }
+function parseStudentLine(item: unknown) {
+  const line = object(item);
+  return { meaning: text(line.meaning), text: text(line.text) };
+}
 export function parseWriting(value: unknown) {
   const w = object(value);
   return {
-    document: value, deleted: w.deleted === true,
+    guide:parseGuide(w.guide), document: value, deleted: w.deleted === true,
     records: list(w.records, item => {
       const r = object(item);
       return {
-        round: text(r.round), revision: number(r.revision), feedback: parseNote(r.feedback), exchanges: list(r.exchanges ?? [], parseExchange),
+        ...observationMarks(r), round: text(r.round), revision: number(r.revision), feedback: parseNote(r.feedback), exchanges: list(r.exchanges ?? [], parseExchange),
         participant: text(r.participant), group: number(r.group), pair: r.pair == null ? null : number(r.pair), nickname: text(r.nickname),
-        speeches: list(r.speeches, item => { const s = object(item); return { meaning: text(s.meaning), text: text(s.text) }; }),
+        test:r.test===true, submissionTag:text(r.submissionTag ?? ''), aid:parseAid(r.aid), speeches: list(r.speeches, parseStudentLine),
+        privateNotes: list(r.privateNotes ?? [], parseStudentLine),
         reflections: list(r.reflections, parseReflection),
       };
     }),

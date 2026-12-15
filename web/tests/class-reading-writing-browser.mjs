@@ -8,7 +8,7 @@ import { episodes } from '../dist/episode-registry.js';
 import { dialogueForRole } from '../dist/dialogue-activity.js';
 import { choiceScene } from '../dist/discussion-engine.js';
 import { readingWritingVersion } from '../dist/class-writing-policy.js';
-import { getTeacherWriting } from '../server/class-writing-store.js';
+import { getTeacherWriting, readingSupport } from '../server/class-writing-store.js';
 import {experienceFixture} from './record-fixtures.mjs';
 import {experienceStorageKey} from '../dist/experience-records.js';
 import { legacyShortCases } from './legacy-short-cases.mjs';
@@ -44,7 +44,7 @@ async function create(episode, role, deep = false) {
   if (deep) await teacher.locator('[name=activityVersion][value="literary-class-v3"]').check();
   await teacher.fill('#teacher-groups', '1'); await teacher.locator('#teacher-create button[type=submit]').click();}
   const code = (await teacher.locator('.join-code').innerText()).trim(); assert.equal(store.classrooms[code].writingVersion, readingWritingVersion);
-  const student = await page(390, 844); await student.goto(origin); await student.locator('[data-class-entry]').click();
+  const student = await page(1024, 768); await student.goto(origin); await student.locator('[data-class-entry]').click();
   await student.fill('#class-code-input', code); await student.locator('#class-code button').click(); await student.fill('#class-name', '검증학생'); await student.selectOption('#class-group', '1'); await student.locator('#class-join button').click();
   await student.locator(deep ? '[data-reading-room=ready]' : '[data-command=ready]').click(); await idle(student);
   const peers = [];
@@ -59,15 +59,29 @@ try {
   for (const [index, [e, role]] of cases.slice(0, limit).entries()) {
     const f = await create(e.id, role.id), { teacher: t, student: p, peers, code } = f;
     await stage(p, 'first');
+    const current=!dialogueForRole(e.id,role.id);
+    if(current) {
+      await p.locator('.reading-help-open').click();
+      const dialog=p.locator('dialog.reading-help[open]');
+      await dialog.getByRole('button',{name:'선생님께 질문하기'}).click();
+      await dialog.getByText('질문을 보냈어요',{exact:true}).waitFor();
+      await dialog.getByRole('button',{name:'닫기'}).click();
+    }
+    await p.locator('[name=discussion-choice], [data-action=discussion-next]').first().waitFor({state:'attached'});
     for (let n = 0; n < 30 && !await p.locator('[name=discussion-choice]').count(); n++) await p.locator('[data-action=discussion-next]').click();
     const choice = choiceScene(e.id, role.id).choices[0].id;
     await p.locator(`[name=discussion-choice][value="${choice}"]`).check(); await command(p, 'first'); for (const s of peers) await act(s, 'first', { action: choice });
-    await stage(p, 'discuss'); if (await p.locator('[data-action=discussion-next]').count()) await p.locator('[data-action=discussion-next]').click(); await command(p, 'discussion-done'); for (const s of peers) await act(s, 'discussion-done');
+    await stage(p, 'discuss');
+    await p.locator('[data-action=discussion-next], [data-command=discussion-done]').first().waitFor();
+    if (await p.locator('[data-action=discussion-next]').count()) await p.locator('[data-action=discussion-next]').click();
+    await command(p, 'discussion-done'); for (const s of peers) await act(s, 'discussion-done');
     await command(p, 'open-final'); await stage(p, 'final');
     await p.locator(`[name=discussion-choice][value="${choice}"]`).check(); await command(p, 'final'); for (const s of peers) await act(s, 'final', { action: choice });
     await stage(p, 'branch');
+    await p.locator('[data-command=read], [data-action=discussion-next]').first().waitFor();
     for (let n = 0; n < 30 && !await p.locator('[data-command=read]').count(); n++) await p.locator('[data-action=discussion-next]').click();
     await command(p, 'read'); for (const s of peers) await act(s, 'read'); await stage(p, 'compare');
+    await p.locator('[data-command=compare-done], [data-command=compare-page]').first().waitFor();
     for (let n = 0; n < 10 && !await p.locator('[data-command=compare-done]').count(); n++) await command(p, 'compare-page');
     await command(p, 'compare-done'); for (const s of peers) await act(s, 'compare-done'); await command(p, 'open-wrap'); await stage(p, 'wrap');
     await p.locator('[data-action=open-original]').click();
@@ -83,6 +97,23 @@ try {
     await p.locator('[data-action=interpret]').click();
     const thought = `${role.id}_원작을_읽은_감상`, count = posts.length;
     await p.fill('#room-reflection', thought);
+    if(current) {
+      const key=store.classrooms[code].token;
+      const {round,participant,aid}=getTeacherWriting(store,code,key).support.find(r=>r.aid.requests?.[0]);
+      assert(aid.requests[0]);
+      readingSupport(store,code,key,true,{type:'assign',round,participant,mode:'guided',goal:2,prompt:'어떤 말이 마음에 남았나요?'});
+      await p.setViewportSize({width:844,height:390});
+      await p.getByRole('button',{name:'선생님 질문 1'}).click();
+      const dialog=p.locator('dialog.reading-help[open]');
+      await dialog.getByText('어떤 말이 마음에 남았나요?').waitFor();
+      await dialog.locator('section button').first().click();
+      await dialog.getByLabel('내 생각',{exact:true}).fill('토끼가 꾀를 내는 말이 마음에 남았어요.');
+      await dialog.getByRole('button',{name:'선생님께 답 보내기'}).click();
+      await dialog.getByText(/보낸 생각/).waitFor();
+      await dialog.getByRole('button',{name:'닫기'}).click();
+      assert.equal(await p.inputValue('#room-reflection'),thought);
+      await p.setViewportSize({width:1366,height:768});
+    }
     await p.waitForTimeout(1800); assert.equal(posts.length, count, 'typing sends no writing');
     if(archived){
       await p.locator('#room-reflection').focus();await p.evaluate(()=>{window.reactRoomEditor=document.querySelector('#room-reflection');});const cdp=await p.context().newCDPSession(p);

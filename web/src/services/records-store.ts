@@ -1,3 +1,4 @@
+import { shelfHistory } from './rereading.ts';
 import type { Reply } from '../contracts/writing-feedback.js';
 import { recordInput, event } from '../contracts/records.ts';
 import type { SavedAttempt } from '../contracts/records.ts';
@@ -12,6 +13,8 @@ export function createRecordsStore(bridge: RecordBridge, initialHash: string) {
   let data = recordInput(bridge.read()), hash = initialHash, page = 0, selected = experienceComparisonIds(initialHash)[1] ?? '', deleted = false, deletion: 'idle' | 'confirm' | 'failed' = 'idle', focus = { revision: 0, selector: '' };
   const listeners = new Set<() => void>();
   let keepPartnerFocus=false;
+  // Only the comparison route needs to read archived solo worlds.
+  let projected: ReturnType<typeof shelfHistory>['trails'] | undefined;
   const missing = (message: string) => ({ kind: 'missing', message } satisfies { kind: 'missing'; message: string });
   function listing() {
     const cards = [...data.experiences.map((record,index) => ({ kind: 'experience', record, index, total: data.experiences.length } satisfies { kind: 'experience' } & Record<string, unknown>)), ...data.attempts.slice().reverse().map(record => ({ kind: 'attempt', record } satisfies { kind: 'attempt' } & Record<string, unknown>))];
@@ -25,9 +28,11 @@ export function createRecordsStore(bridge: RecordBridge, initialHash: string) {
       return record ? { kind: 'experience', record, children: data.experiences.filter(r => r.parentId === record.id).length, deletion } satisfies { kind: 'experience' } & Record<string, unknown> : listing();
     }
     if (hash.startsWith('#experience-compare:')) {
-      const ids = experienceComparisonIds(hash), current = data.experiences.find(r => r.id === ids[0]);
+      projected ??= shelfHistory().trails.filter(t => t.record.id.startsWith('ensemble/'));
+      const candidates = [...data.experiences, ...projected.map(t => t.record)];
+      const ids = experienceComparisonIds(hash), current = candidates.find(r => r.id === ids[0]);
       if (!current || current.kind === 'classroom-dialogue' || current.status !== 'finished') return missing('함께 읽을 기록이 없어요');
-      const partners = array(perspectivePartners(current,data.experiences), value => { const id = text(object(value).id); const found = data.experiences.find(r => r.id === id); if (!found) throw new Error('기록을 다시 골라 주세요.'); return found; }), partner = partners.find(r => r.id === ids[1]) ?? null;
+      const partners = array(perspectivePartners(current,candidates), value => { const id = text(object(value).id); const found = candidates.find(r => r.id === id); if (!found) throw new Error('기록을 다시 골라 주세요.'); return found; }), partner = partners.find(r => r.id === ids[1]) ?? null;
       return { kind: 'perspectives', current, partners, partner, selected, missing: Boolean(ids[1] && !partner) } satisfies { kind: 'perspectives' } & Record<string, unknown>;
     }
     const comparing = hash.startsWith('#compare:');
@@ -49,7 +54,7 @@ export function createRecordsStore(bridge: RecordBridge, initialHash: string) {
   }
   const snapshot = () => ({ inbox: data.inbox, screen: screen(), warning: data.warning, discussionWarning: data.discussionWarning, canRetry: data.canRetry, focus, hash });
   let state = snapshot();
-  function refresh(nextHash = hash) { data = recordInput(bridge.read()); if(nextHash !== hash) { hash = nextHash; page = 0; deletion = 'idle'; selected = experienceComparisonIds(hash)[1] ?? ''; focusOn(keepPartnerFocus?'[name="comparison-partner"]:checked':'#chapter-title');keepPartnerFocus=false; } state = snapshot(); listeners.forEach(l=>l()); }
+  function refresh(nextHash = hash) { projected = undefined; data = recordInput(bridge.read()); if(nextHash !== hash) { hash = nextHash; page = 0; deletion = 'idle'; selected = experienceComparisonIds(hash)[1] ?? ''; focusOn(keepPartnerFocus?'[name="comparison-partner"]:checked':'#chapter-title');keepPartnerFocus=false; } state = snapshot(); listeners.forEach(l=>l()); }
   function focusOn(selector: string) { focus = { revision: focus.revision + 1, selector }; }
   return { getSnapshot: () => state, subscribe(listener: () => void) { listeners.add(listener); return ()=>{listeners.delete(listener);}; }, refresh, dispose() { listeners.clear(); },
     turn(delta: number) { const s=state.screen; if (!['list','attempt','comparison'].includes(s.kind)) return;page+=delta;focusOn('#chapter-title');refresh(); },

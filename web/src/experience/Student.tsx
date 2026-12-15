@@ -1,3 +1,11 @@
+import { ReadingHelp } from './ReadingHelp.js';
+import { useChoiceClip } from './ChoiceClip.js';
+import { echoEdition, hasProposalScenes, hasPictureScenes, hasResponsiveScenes } from '../../dist/ensemble-picture-editions.js';
+import { choiceEcho, soloResponse } from '../../dist/ensemble-echoes.js';
+import { turnLine } from './partner-line.js';
+import { choiceWords, simpleChoice } from './choice-language.js';
+import { readingQuestions } from '../books/reading-inquiry.js';
+import { ReadAloud } from '../components/ReadAloud.js';
 import { books } from '../contracts/books.js';
 import { FullStoryButton } from '../books/FullStory.js';
 import { ensembleSourceExcerpt } from '../../dist/ensemble-learning.js';
@@ -59,11 +67,62 @@ function restoreScene(key: string, solo: boolean): ScenePosition {
 }
 
 function ExchangeLine({ view, event, program = false }: { view: Current; event: StoryEvent; program?: boolean }) {
-  const line = sceneLine(view.episode, event, view.edition);
+  const line = turnLine(view, event, program);
   return <div className="exchange-entry" data-event-id={event.id}>
-    <h3>{program ? '프로그램의 ' : ''}{event.role}{event.private ? ' · 나만 본 일' : ''}</h3>
+    <h3>{event.role}{event.private ? ' · 나만 본 일' : !line.speech ? ' · 행동' : ''}</h3>
     {line.speech ? <blockquote className="exchange-speech student-text">“{line.text}”</blockquote> : <p className="exchange-action">{line.text}</p>}
   </div>;
+}
+
+// Only the published reaction and character script may accompany the page.
+// The exchange can contain a classmate's or reader's own words. Never pass it to speech synthesis.
+function pageNarration(view: Current, solo: boolean, body: string, choice?: StoryEvent, response?: StoryEvent | null) {
+  if (!body || !choice || view.edition !== echoEdition || (!solo && choice.private)) return body;
+  const change = choiceEcho(view, choice, solo);
+  if (!change) return body;
+  const answer = solo && response && response.actor !== view.seat &&
+    soloResponse(view.episode, view.edition, response, view.events);
+  const line = answer && response && (answer.speech ? response.role + '. ' + answer.text : answer.text);
+  return [change, line, body].filter(Boolean).join('\n\n');
+}
+
+function HistoryTurn({ view, event, solo }: { view: Current; event: StoryEvent; solo: boolean }) {
+  const program = solo && isRevisedEdition(view.edition) && event.actor !== view.seat;
+  const change = choiceEcho(view, event, solo);
+  const answer = program && soloResponse(view.episode, view.edition, event, view.events);
+  const entry = view.episode === 'happy-prince-v1'
+    ? <ExchangeLine view={view} event={event} program={program} />
+    : <div>
+      <p><strong>{program ? '프로그램의 ' : ''}{event.role}</strong> · {event.label}{event.private ? ' · 내가 본 일' : ''}</p>
+      {event.speech && <p>{event.speech}</p>}
+      {answer && <p>{answer.speech ? '“' + answer.text + '”' : answer.text}</p>}
+    </div>;
+  return change ? <div>{entry}<p className="history-consequence">{change}</p></div> : entry;
+}
+
+function MinisterProposal({ event }: { event: StoryEvent }) {
+  const quote = useRef<HTMLParagraphElement>(null);
+  const [clipped, setClipped] = useState(false);
+  useLayoutEffect(() => {
+    const preview = quote.current;
+    if (!preview) return;
+    const measure = () => setClipped(preview.scrollHeight > preview.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(preview);
+    return () => observer.disconnect();
+  }, [event.speech]);
+  return <section className="minister-proposal" aria-label="신하의 제안">
+    <p className="proposal-action"><strong>신하가 고른 행동</strong> <span>{event.label}</span></p>
+    {event.speech && <>
+      <div className="proposal-words"><strong>신하가 덧붙인 말</strong>
+        {clipped && <InformationDialog title="신하가 덧붙인 말" label="말 전체">
+          <p className="proposal-full-text">{event.speech}</p>
+        </InformationDialog>}
+      </div>
+      <p className="proposal-preview" ref={quote}>{event.speech}</p>
+    </>}
+  </section>;
 }
 
 function RecentExchange({ view, solo }: { view: Current; solo: boolean }) {
@@ -91,7 +150,7 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   const choosing = staged && position.choosing;
   const reading = staged && view.myTurn && !choosing;
   const picture: Picture | null = reading ? pictureAt(view) : null;
-  const pictureOpening = picture && !position.opened;
+  const pictureOpening = picture && !picture.inStory && !position.opened;
   const discovery = reading && !picture && hasClassroomDialogue(view.edition) ? sceneDiscovery(view.episode, view.node, view.choices) : undefined;
   const discoveries = discovery?.targets ?? [];
   const [inspection, setInspection] = useState<{ key: string; action: string } | null>(null);
@@ -102,19 +161,33 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   const exchange = dialogueExchange(view);
   const lastOwn = view.events.filter(event => event.actor === view.seat).at(-1);
   const reply = view.events.at(-1);
+  const proposal = hasProposalScenes(view.edition) && view.node === 'king-plan-response' && view.myTurn
+    && reply?.node === 'minister-plan' && reply.actor !== view.seat && !reply.private ? reply : null;
   const peerLine = !solo && hasClassroomDialogue(view.edition) && reply && reply.actor !== view.seat && !reply.private && reply.speech?.trim() ? reply : null;
-  const recent = exchange && (!peerLine || exchange.said.id === peerLine.id || exchange.reply?.id === peerLine.id)
+  // The reply belongs to the previous conversation when I answered it
+  // and the next chapter has begun. It stays in the conversation history.
+  const incoming = reply && reply.actor !== view.seat && !reply.private && reply.id === view.revision ? reply : null;
+  const recent = exchange && (view.edition !== echoEdition ||
+    ((exchange.reply ?? exchange.said).id === view.revision && (incoming || reply?.scene === view.scene)))
+    && (!peerLine || exchange.said.id === peerLine.id || exchange.reply?.id === peerLine.id)
     && (exchange.reply ? (lastOwn?.id ?? 0) <= exchange.reply.id : view.node === exchange.scene.replyNode);
-  const showActionReply = reading && !recent && (peerLine || (lastOwn && reply && !reply.private && !lastOwn.private
+  const partnerJustActed = solo && hasPictureScenes(view.edition) && reply && !reply.private &&
+    reply.actor !== view.seat && reply.id === view.revision && reply.scene === view.scene;
+  const showActionReply = reading && !proposal && !recent && (peerLine || partnerJustActed || (lastOwn && reply && !reply.private && !lastOwn.private
     && reply.actor !== view.seat && reply.id === lastOwn.id + 1 && reply.scene === lastOwn.scene));
-  const layout = useFittedScenePassages(passages, readingText, true, Boolean(showActionReply));
+  // The exchange takes space on the first page only. Measure it with the
+  // passage so the next page can use the whole leaf, including on phones.
+  const fitExchange = view.edition === echoEdition && readingText && Boolean(recent);
+  const layout = useFittedScenePassages(passages, readingText, true, fitExchange || Boolean(showActionReply));
   const authoredPage = Math.min(position.page, passages.length - 1);
   const afterAnchor = layout.pages.findIndex(page => page.page > authoredPage || (page.page === authoredPage && page.offset > position.offset));
   const index = Math.max(0, (afterAnchor < 0 ? layout.pages.length : afterAnchor) - 1);
   const active = layout.pages[index];
   const passageStart = active ? passages.slice(0, active.page).join('').length + active.offset : 0;
   const illustratedPage = inspected?.image ? parseArt(inspected.image)
-    : reading && (index > 0 || !view.revision) ? passageIllustration(view, passageStart, art) : art;
+    : readingText && (index > 0 || !view.revision) ? passageIllustration(view, passageStart, art) : art;
+  const cue = useChoiceClip(view, solo, Boolean(illustratedPage && index === 0 && !choosing && !inspected &&
+    !paused && !closed && !state.dialog));
   const focusNext = useRef('');
   const paper = useRef<HTMLElement>(null);
   const updatePosition = (next: ScenePosition, target: string) => {
@@ -164,7 +237,7 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
   function commitPicture(action: string) {
     if (blocked || !view.myTurn || !view.choices.some(choice => choice.id === action)) return;
     store.select(action);
-    if (screen.askLens || draft.text.trim()) choose();
+    if (picture?.inStory ? prepareAction : screen.askLens || draft.text.trim()) choose();
     else void store.submit(view.revision);
   }
   function actOnDiscovery() {
@@ -174,17 +247,23 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
     else void store.submit(view.revision);
   }
   const RightPage = showActions ? 'form' : 'div';
-  const moment = choiceMoment(view);
+  const moment = choiceMoment(view, solo);
   const exchangeVisible = Boolean(moment && (
     (recent && (exchange?.said.id === moment.choice.id || exchange?.reply?.id === moment.choice.id))
     || (showActionReply && lastOwn?.id === moment.choice.id && index === 0)));
   const phase = view.myTurn ? choosing ? 'decision' : 'reading' : 'partner';
-  const firstReply = showActionReply && <section className="dialogue-receipt" tabIndex={0} aria-label={peerLine ? '짝이 보낸 말' : '내 행동에 돌아온 반응'}>
-    {peerLine ? <ExchangeLine view={view} event={peerLine} /> : <RecentExchange view={view} solo={solo} />}
+  const response = peerLine || (view.edition === echoEdition ? incoming : null);
+  const pageText = active?.text ?? '';
+  const narration = index === 0 && !proposal
+    ? pageNarration(view, solo, pageText, moment?.choice, showActionReply || recent ? response : null)
+    : pageText;
+  const conversation = recent && !inspected && <section className="dialogue-receipt" tabIndex={0} aria-label="이 장면에서 오간 말"><SpokenExchange view={view} solo={solo} exchange={exchange} /></section>;
+  const firstReply = fitExchange ? conversation : showActionReply && <section className="dialogue-receipt" data-arrival={view.edition === echoEdition && response ? "single" : undefined} tabIndex={0} aria-label={peerLine ? '짝이 보낸 말' : '내 행동에 돌아온 반응'}>
+    {response ? <ExchangeLine view={view} event={response} program={solo} /> : <RecentExchange view={view} solo={solo} />}
   </section>;
-  const passage = <ScenePassage text={active?.text ?? ''} layout={layout} sample={passages[0] ?? ''} first={index === 0}
+  const passage = <ScenePassage text={pageText} layout={layout} sample={passages[0] ?? ''} first={index === 0}
     firstPageReply={firstReply} />;
-  const referenceLinks = <div className="footer-actions">{upgrade ? <Button action="restart" store={store}>확장판으로 새로 시작</Button> : null}<Button action="history" store={store}>지금까지 오간 말</Button><Button action="reading" store={store}>원작 찾아보기</Button>{canGoBack && <button type="button" onClick={store.previousChoice}>← 이전 선택으로</button>}</div>;
+  const referenceLinks = <div className="footer-actions" onClickCapture={e => { if (e.target instanceof Element && e.target.closest("button")) e.currentTarget.closest("dialog")?.close(); }}>{upgrade ? <Button action="restart" store={store}>확장판으로 새로 시작</Button> : null}<button type="button" id="open-history" data-do="history" aria-haspopup="dialog" aria-controls="reading" onClick={() => store.open("history", undefined, "scene-help")}>지금까지 오간 말</button>{canGoBack && <button type="button" onClick={store.previousChoice}>← 이전 선택으로</button>}</div>;
 
   const context = <>
               <StateBoard board={board} motionKey={String(view.revision)} compact={staged && (view.myTurn ? choosing : streamlinedTurn)} folded={choosing && hasDeepEnsemble(view.edition)} />
@@ -193,19 +272,18 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
 
   return <div className="paper-book paper-book--scene">
       <PaperEdges />
-      <div className={`stage${art ? ' scene-stage' : ''}${staged ? ' staged-turn' : ''} paper-spread`} data-turn-phase={staged ? phase : undefined} data-inspecting={inspected || opening || pictureOpening ? '' : undefined} {...(readingText ? turn.handlers : {})}>
-        {readingText && <ScenePageNavigation count={layout.pages.length} index={index} previous={turn.previous} next={turn.next} />}
+      <div className={`stage${art ? ' scene-stage' : ''}${staged ? ' staged-turn' : ''} paper-spread`} data-turn-phase={staged ? phase : undefined} data-proposal-response={proposal ? '' : undefined} data-inspecting={inspected || opening || pictureOpening ? '' : undefined} {...(readingText ? turn.handlers : {})}>
         <aside className={`scene-aside paper-leaf paper-illustration${art ? '' : ' paper-portrait'}`} aria-label={work.title}>
-          {illustratedPage && (picture || view.shorePositions) ? <PictureScene art={illustratedPage} picture={picture} view={view}
+          {illustratedPage && (picture || view.shorePositions) ? <PictureScene cue={cue} art={illustratedPage} picture={picture} view={view}
             disabled={blocked} commit={commitPicture} enlarge={() => store.open('scene', illustratedPage)} />
-            : illustratedPage ? <SceneImage art={illustratedPage} scopeKey={`${view.episode}:${view.seat}`} store={store} />
+            : illustratedPage ? <SceneImage cue={cue?.video} art={illustratedPage} scopeKey={`${view.episode}:${view.seat}`} store={store} />
             : image ? <img src={`assets/portraits/${image}`} alt="" /> : null}
           {discoveries.length > 0 && <div className="scene-discovery-options" role="group" aria-label="장면에서 해 보기">
             {discoveries.map(target => <button type="button" key={target.action} data-inspect={target.action}
               aria-pressed={inspected === target} aria-controls="scene-reading-area" disabled={blocked}
               onClick={() => { setInspection(inspected === target ? null : { key: cacheKey, action: target.action }); }}>{target.touch}</button>)}
           </div>}
-          {moment && (!reading || index === 0) && <ChoiceMoment view={view} moment={moment} solo={solo} exchangeVisible={exchangeVisible} />}
+          {proposal ? <MinisterProposal event={proposal} /> : moment && (!reading || index === 0) && <ChoiceMoment view={view} moment={moment} solo={solo} exchangeVisible={exchangeVisible} replyOnly={Boolean(response && showActionReply)} />}
         </aside>
         <RightPage className="paper-leaf paper-right-page" id={showActions ? 'act' : undefined}
           onSubmit={showActions ? event => {
@@ -223,19 +301,20 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
                 {choosing && view.myTurn && <button type="button" onClick={read}>장면 다시 읽기</button>}
                 {(inspected || opening || pictureOpening) && <button type="button" onClick={read}>장면 읽기</button>}
                 {readingText && hasClassroomDialogue(view.edition) && index < layout.pages.length - 1 && <button type="button" data-act-now onClick={choose} disabled={blocked}>지금 행동하기</button>}
-                <FullStoryButton work={view.episode} title={work.title} />
-                {reading && <div className="scene-reading-context"><InformationDialog title="장면 기록">
+                {readingText && <ReadAloud text={narration} />}
+                <div className="scene-reading-context"><InformationDialog title="읽기 도움" label="도움" triggerId="scene-help">
+                  {context}
+                  {solo && hasClassroomDialogue(view.edition) && <p>혼자 하기에서는 상대 인물의 차례를 프로그램이 맡아요.</p>}
+                  {view.choices.some(c => simpleChoice(c.label) !== c.label) && <details><summary>행동을 자세히 보기</summary><dl>{view.choices.filter(c => simpleChoice(c.label) !== c.label).map(c => <div key={c.id}><dt>{simpleChoice(c.label)}</dt><dd>{c.label}</dd></div>)}</dl></details>}
+                  {Object.entries(choiceWords).filter(([word]) => view.choices.some(c => (c.label + simpleChoice(c.label)).includes(word))).map(([word,meaning]) => <p key={word}><strong>{word}</strong> · {meaning}</p>)}
                   <StateChangeNote board={board} motionKey={String(view.revision)} />
-                  {view.events.length ? <RecentExchange view={view} solo={solo} /> : null}
-                  <StateBoard board={board} motionKey={String(view.revision)} folded />
                   {referenceLinks}
-                  {closed && <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></div>}
-                </InformationDialog></div>}
+                </InformationDialog></div>
               </div>
             </header>
             {closed && <p className="waiting">선생님이 수업을 마쳤어요. 지금까지의 기록을 읽거나 내려받을 수 있어요.</p>}
             {paused && <p className="waiting">선생님이 잠시 멈췄어요.</p>}
-            {recent && !inspected && <section className="dialogue-receipt" tabIndex={0} aria-label="이 장면에서 오간 말"><SpokenExchange view={view} solo={solo} exchange={exchange} /></section>}
+            {!fitExchange && conversation}
             {pictureOpening ? <div className="scene-discovery scene-picture-prompt" data-picture-turn={view.node}>
               {firstReply}
               <p className="scene-discovery-detail">{picture.prompt}</p>
@@ -245,7 +324,7 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
               <p className="scene-discovery-detail" ref={observation} tabIndex={-1}>{inspected.detail}</p>
               <div className="scene-discovery-moves">
                 <button type="button" className="primary" data-discovery-action={offeredAction.id} disabled={blocked}
-                  onClick={actOnDiscovery}>{offeredAction.label}</button>
+                  onClick={actOnDiscovery}>{simpleChoice(offeredAction.label)}</button>
                 <button type="button" className="text-button" onClick={choose} disabled={blocked}>다른 행동 고르기</button>
               </div>
             </div> : opening ? <>
@@ -255,14 +334,14 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
                 <button type="button" className="text-button" data-act-now onClick={choose} disabled={blocked}>지금 행동 고르기</button>
               </div>
             </> : reading ? passage : <>
-              {!showActions && context}
+
               {view.myTurn && !staged && <p className="prose">{view.text}</p>}
             </>}
             {view.myTurn ? showActions && <div className="scene-action-fields">
               <fieldset className={atFork ? "actions dialogue-choices" : "actions"}><legend id="action-title" tabIndex={-1}>{choicePrompt(view, moment)}</legend>
                 <div className="action-options">{view.choices.map(choice => {
                   const line = dialogueLine(view.episode, view.edition, view.node, choice.id);
-                  return <label key={choice.id} htmlFor={`choice-${choice.id}`}><input id={`choice-${choice.id}`} type="radio" name="action" value={choice.id} checked={draft.selected === choice.id} required disabled={blocked} onChange={() => { store.setLens(''); store.select(choice.id); setLensFor(-1); }} />{!revised && choice.costs?.length ? <span className="choice-with-costs">{choice.label}<span className="choice-costs">{choice.costs.map(cost => `${cost.label} ${signed(cost.change)}`).join(' · ')}</span></span> : line && dialogue ? <span>{dialogue.opening}<strong>{line.end}</strong></span> : choice.label}</label>; })}
+                  return <label key={choice.id} htmlFor={`choice-${choice.id}`}><input id={`choice-${choice.id}`} type="radio" name="action" value={choice.id} checked={draft.selected === choice.id} required disabled={blocked} onChange={() => { store.setLens(''); store.select(choice.id); setLensFor(-1); }} />{!revised && choice.costs?.length ? <span className="choice-with-costs">{choice.label}<span className="choice-costs">{choice.costs.map(cost => `${cost.label} ${signed(cost.change)}`).join(' · ')}</span></span> : line && dialogue ? <span>{dialogue.opening}<strong>{line.end}</strong></span> : simpleChoice(choice.label)}</label>; })}
                 </div>
               </fieldset>
               {atFork && !selected ? null : chosenLine || (!solo && answering) ? (!solo && <div className="dialogue-editor"><label htmlFor="speech">{chosenLine ? '친구에게 전할 말' : '친구에게 답할 말 · 선택'}</label>
@@ -273,15 +352,14 @@ function Turn({ screen, state, store }: ScreenProps<ExtractScreen<'turn'>>) {
                 <p id="speech-hint" className="small">선택한 행동으로 이야기가 이어져요. {solo ? '내가 쓴 말은 내 기록에 남아요.' : privateAction ? '혼자 살핀 내용은 선생님과 내 기록에 남아요.' : '내가 쓴 말은 같은 쌍의 상대와 선생님에게 보여요.'}</p>
               </SceneComposer>}
               {askingLens ? <div className="lens-choice" role="group" aria-labelledby="lens-question"><span id="lens-question" tabIndex={-1}>이 행동을 고른 까닭은?</span>{lensOptions.map(([id, label]) => <button key={id} type="button" data-lens={id} disabled={blocked} onClick={() => { store.setLens(id); void store.submit(view.revision); }}>{label}</button>)}<button type="button" className="text-button" onClick={() => { setLensFor(-1); document.getElementById('action-title')?.focus(); }}>행동 다시 고르기</button></div> : null}
-            </div> : <section className="turn-handoff" aria-label="다음 반응"><span className="handoff-person" aria-hidden="true">{portraits[view.partnerRole] ? <img src={`assets/portraits/${portraits[view.partnerRole]}`} width={56} height={56} alt="" /> : view.partnerRole}</span><div className="handoff-copy"><h2>{view.partnerRole}의 차례</h2>{!solo || !streamlinedTurn ? <p>{solo ? '어떤 반응이 돌아오는지 확인해 보세요.' : scene.partner?.connected === false ? '연결이 끊겼어요. 선생님에게 복구코드를 부탁해요.' : view.events.some(event => !event.private) ? '아래 ‘지금까지 오간 말’에서 짝과 나눈 마지막 말을 찾아보세요. 내 인물이라면 어떻게 답할까요?' : '아직 짝과 주고받은 말이 없어요. 첫마디가 오면 내 인물의 입장에서 들어 보세요.'}</p> : null}</div>{solo ? <Button action="npc" store={store} primary disabled={blocked}>{view.partnerRole}의 반응 보기</Button> : null}</section>}
-            {showActions && context}
-            {!reading && referenceLinks}
+            </div> : <section className="turn-handoff" aria-label="다음 반응">{partnerJustActed && !recent && <div className="handoff-last-line"><ExchangeLine view={view} event={reply} program /></div>}<span className="handoff-person" aria-hidden="true">{portraits[view.partnerRole] ? <img src={`assets/portraits/${portraits[view.partnerRole]}`} width={56} height={56} alt="" /> : view.partnerRole}</span><div className="handoff-copy"><h2>{view.partnerRole}의 차례</h2>{!solo || !streamlinedTurn ? <p>{solo ? '어떤 반응이 돌아오는지 확인해 보세요.' : scene.partner?.connected === false ? '연결이 끊겼어요. 선생님에게 복구코드를 부탁해요.' : view.events.some(event => !event.private) ? '‘도움’의 ‘지금까지 오간 말’에서 짝과 나눈 마지막 말을 찾아보세요. 내 인물이라면 어떻게 답할까요?' : '아직 짝과 주고받은 말이 없어요. 첫마디가 오면 내 인물의 입장에서 들어 보세요.'}</p> : null}</div>{solo ? <Button action="npc" store={store} primary disabled={blocked}>{view.partnerRole}의 반응 보기</Button> : null}</section>}
             {!reading && closed && <div className="footer-actions"><Button action="download" store={store}>내 기록 내려받기</Button><Button action="forget" store={store}>다른 수업으로</Button></div>}
           </section>
           {showActions && !askingLens && <footer className="scene-action-footer">
             <button type="submit" className="primary" disabled={blocked}>{chosenLine ? '이 말 전하기' : '이 행동 전하기'}</button>
           </footer>}
         </RightPage>
+        {readingText && <ScenePageNavigation count={layout.pages.length} index={index} previous={turn.previous} next={turn.next} />}
       </div>
     </div>;
 }
@@ -338,7 +416,7 @@ function Body({ state, store }: { state: State; store: EnsembleStore }) {
         <header className="paper-scene-heading"><p className="eyebrow">{work.title} · {s.group}모둠</p><h1 id="lobby-title" tabIndex={-1}>두 명씩 인물이 되어 만나요</h1></header>
         {myIndex >= 0 && <p><strong>내 인물 · {work.roles[myIndex % 2]}</strong><br />
           내 짝 · {partner ? partner.nickname : '입장을 기다리고 있어요'}</p>}
-        <ul>{s.players.map((player, i) => <li key={player.id}>{player.nickname}{player.id === s.me ? ' · 나' : ''} · {i < 2 ? '첫째' : '둘째'} 쌍 · {player.ready ? '준비됨' : '준비 전'}</li>)}</ul>
+        <p>{readingQuestions[s.episode]}</p><ul>{s.players.map((player, i) => <li key={player.id}>{player.nickname}{player.id === s.me ? ' · 나' : ''} · {i < 2 ? '첫째' : '둘째'} 쌍 · {player.ready ? '준비됨' : '준비 전'}</li>)}</ul>
         <p className="small">전한 말은 상대와 선생님에게 보여요. 마지막 감상은 선생님만 봐요. 수업을 연 날부터 30일 동안 보관하며 선생님이 삭제할 수 있어요.</p>
         <p>네 명 모두 준비하면 선생님이 시작해요.</p>
         <div className="footer-actions"><Button action="leave" store={store}>대기실 나가기</Button><Button action="ready" store={store} primary disabled={state.busy}>{s.players.find(p => p.id === s.me)?.ready ? '준비 취소' : '준비됐어요'}</Button></div>
@@ -347,7 +425,7 @@ function Body({ state, store }: { state: State; store: EnsembleStore }) {
     case 'role-change': {
       const { scene, roleKey } = screen;
       const { view } = scene;
-      const previous = choiceMoment(view);
+      const previous = choiceMoment(view, scene.solo);
       return <Interlude illustration={hasClassroomDialogue(view.edition) && scene.art && <>
         <SceneImage art={scene.art} scopeKey={scene.readingKey} store={store} />
         {previous && <ChoiceMoment view={view} moment={previous} solo={scene.solo} />}
@@ -384,10 +462,10 @@ function DialogBody({ state, store }: { state: State; store: EnsembleStore }) {
     </details>}
   </>;
   if (d.kind === 'history') {
-    const program = (event: StoryEvent) => d.solo && isRevisedEdition(d.view.edition) && event.actor !== d.view.seat;
-    return <><h2 id="reading-title">지금까지 오간 말</h2>{d.view.events.length ? d.view.events.map(event => d.view.episode === 'happy-prince-v1'
-      ? <ExchangeLine key={event.id} view={d.view} event={event} program={program(event)} />
-      : <div key={event.id}><p><strong>{program(event) ? '프로그램의 ' : ''}{event.role}</strong> · {event.label}{event.private ? ' · 내가 본 일' : ''}</p>{event.speech ? <p>{event.speech}</p> : null}</div>) : <p>아직 전한 말이 없어요.</p>}
+    return <><h2 id="reading-title">지금까지 오간 말</h2>
+      {d.view.events.length ? d.view.events.map(event =>
+        <HistoryTurn key={event.id} view={d.view} event={event} solo={d.solo} />
+      ) : <p>아직 전한 말이 없어요.</p>}
       <button type="button" data-history-download onClick={store.download}>내 기록 내려받기</button>
     </>;
   }
@@ -402,7 +480,7 @@ function DialogBody({ state, store }: { state: State; store: EnsembleStore }) {
     (d.scope === 'scene' ? d.index === 0 : d.page.title === '돌아갈 조건') && dialogueExchange(d.view)?.reply;
   const addition = state.screen.kind === 'ending' && !state.screen.scene.closed && canAddChoiceSource(state.screen.scene.view);
   const picked = addition ? ensembleSourceExcerpt(d.view.episode, d.view.edition, state.draft.sourceScene, state.draft.sourceMark) : null;
-  const original = <>{d.view.node === 'end' && <FullStoryButton work={d.view.episode} title={books.find(book => book.id === d.view.episode)?.title ?? d.view.title} />}<p className="eyebrow">{scopeLabel} · {d.index + 1}/{d.count}쪽</p><h2 id="reading-title" tabIndex={-1}>{d.page.title}</h2>{d.view.node === 'end' && supportsEnsembleEvidence(d.view.edition) ? <SourceBlocks view={d.view} page={d.page} index={d.pageIndex} sourceScene={d.sourceScene} sourceMark={state.draft.sourceMark} sceneCount={d.sceneCount} store={store} prefix="dialog" {...(canWrite ? { afterMark: () => store.closeDialog('#reflection-title') } : {})} /> : <p className="prose">{editorialText(d.page.text)}</p>}
+  const original = <>{d.view.node === 'end' && <FullStoryButton personal={state.screen.kind === 'ending' && state.screen.scene.solo} work={d.view.episode} title={books.find(book => book.id === d.view.episode)?.title ?? d.view.title} />}<p className="eyebrow">{scopeLabel} · {d.index + 1}/{d.count}쪽</p><h2 id="reading-title" tabIndex={-1}>{d.page.title}</h2>{d.view.node === 'end' && supportsEnsembleEvidence(d.view.edition) ? <SourceBlocks view={d.view} page={d.page} index={d.pageIndex} sourceScene={d.sourceScene} sourceMark={state.draft.sourceMark} sceneCount={d.sceneCount} store={store} prefix="dialog" {...(canWrite ? { afterMark: () => store.closeDialog('#reflection-title') } : {})} /> : <p className="prose">{editorialText(d.page.text)}</p>}
     {turtleQuestion && <p>원작에서 자라는 뭍으로 가는 길에 한 번 더 수고하겠다고 해요. 자라가 생각한 “서로 좋은 일”은 토끼에게도 좋은 일이었을까요?</p>}
     <div className="footer-actions"><button type="button" data-page="-1" disabled={d.index === 0} onClick={() => store.page(-1)}>앞 대목</button><button type="button" data-page="1" disabled={d.index === d.count - 1} onClick={() => store.page(1)}>다음 대목</button>{explicitWriting && d.view.node === 'end' && d.totalCount > d.count ? <button type="button" data-reading-scope="all" onClick={() => store.setReadingScope('all')}>전체 원작 둘러보기 ({d.totalCount}쪽)</button> : null}{explicitWriting && d.view.node === 'end' && d.scope === 'all' ? <button type="button" data-reading-scope="scene" onClick={() => store.setReadingScope('scene')}>이번 장면 원작만 보기</button> : null}</div>
     {picked && <form className="source-addition" aria-labelledby="addition-title" onSubmit={e => { e.preventDefault(); void store.addChoiceSource(); }}>
@@ -478,11 +556,11 @@ export function Student({ store, dialog, dialogBody, notice, error }: { store: E
   }, [state.focus, state.dialog, state.screen.kind]);
   const scene = 'scene' in state.screen ? state.screen.scene : null;
   const canGoBack = scene?.solo && scene.view.events.some(event => event.actor === scene.view.seat);
-  const reaction = useReactionFilm(scene?.view ?? null, state.dialog !== null, canGoBack ? store.previousChoice : undefined);
+  const reaction = useReactionFilm(hasResponsiveScenes(scene?.view.edition) ? null : scene?.view ?? null, state.dialog !== null, canGoBack ? store.previousChoice : undefined);
   const wasPlaying = useRef(false);
   useLayoutEffect(() => {
     if (!reaction && wasPlaying.current) (document.getElementById('action-title') ?? document.getElementById('stage-title'))?.focus({ preventScroll: true });
     wasPlaying.current = Boolean(reaction);
   }, [reaction]);
-  return <>{reaction}<div hidden={Boolean(reaction)}><Body state={state} store={store} /></div>{state.retry ? <button id="retry-room" type="button" onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button> : null}<dialog ref={leaveDialog} id="leave-class-dialog" className="leave-class-dialog" aria-labelledby="leave-class-title" onClose={event => { const modal = event.currentTarget; const value = modal.returnValue; modal.returnValue = ''; if (value === 'leave') location.assign(leaveHref.current); }}><h2 id="leave-class-title">수업 화면에서 나갈까요?</h2><p>지금 모둠 수업에 참여하고 있어요. 책장으로 나가도 수업 자리는 남아요. 나중에 ‘함께 하기’에서 방으로 돌아오거나 이 화면으로 다시 들어올 수 있어요.</p><form method="dialog" className="leave-class-actions"><button type="submit" value="cancel" className="primary" autoFocus>수업에 머무르기</button><button type="submit" value="leave">책장으로 나가기</button></form></dialog>{createPortal(<DialogBody state={state} store={store} />, dialogBody)}</>;
+  return <>{scene?.coaching && !reaction && <ReadingHelp key={scene.coaching.round} scene={scene} store={store} />}{reaction}<div hidden={Boolean(reaction)}><Body state={state} store={store} /></div>{state.retry ? <button id="retry-room" type="button" onClick={() => { void store.retry(); }}>같은 요청 다시 전하기</button> : null}<dialog ref={leaveDialog} id="leave-class-dialog" className="leave-class-dialog" aria-labelledby="leave-class-title" onClose={event => { const modal = event.currentTarget; const value = modal.returnValue; modal.returnValue = ''; if (value === 'leave') location.assign(leaveHref.current); }}><h2 id="leave-class-title">수업 화면에서 나갈까요?</h2><p>지금 모둠 수업에 참여하고 있어요. 책장으로 나가도 수업 자리는 남아요. 나중에 ‘함께 하기’에서 방으로 돌아오거나 이 화면으로 다시 들어올 수 있어요.</p><form method="dialog" className="leave-class-actions"><button type="submit" value="cancel" className="primary" autoFocus>수업에 머무르기</button><button type="submit" value="leave">책장으로 나가기</button></form></dialog>{createPortal(<DialogBody state={state} store={store} />, dialogBody)}</>;
 }

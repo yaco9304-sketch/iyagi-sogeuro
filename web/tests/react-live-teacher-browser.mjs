@@ -234,6 +234,7 @@ try {
         assert.equal(record.revision,2);
         assert.equal(record.history[0].reflections[0].text,privateText);
         await student.goto(origin + '/#room');
+        await student.getByRole('button',{name:'선생님 답장 보기'}).click();
         await student.locator('[data-teacher-feedback-received] .feedback-response').getByText('다시 읽으니 이 말이 마음에 남아요.').waitFor();
         await peer.getByRole('heading',{name:/수업을 마쳤어요/}).first().waitFor();
         assert.equal(await peer.locator('[data-teacher-feedback-received]').count(),0);

@@ -14,7 +14,7 @@ const cases = [
   ['honggildong-v3', 'assets/scenes/S05.webp'],
   ['happy-prince-v1', 'assets/scenes/prince-request-v1.webp'],
   ['everlasting-shirt-v1', 'assets/scenes/shirt-class-v1.webp'],
-  ['emperor-clothes-v1', 'assets/scenes/emperor-check-v1.webp'],
+  ['emperor-clothes-v1', 'assets/scenes/emperor-weavers-first-visit.webp'],
 ];
 const server = createServer({ store: new RoomStore() });
 await new Promise(done => server.listen(0, '127.0.0.1', done));

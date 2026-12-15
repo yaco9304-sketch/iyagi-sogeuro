@@ -24,6 +24,33 @@ function fixture(episode,edition=ensembleVersion,reflectionForm){
 }
 // Fields with undefined still count in direct store calls; use an HTTP-shaped request.
 function clean(o){return JSON.parse(JSON.stringify(o));}
+// Recorded v18 digests from the first five-book replay. Presentation edits
+// must not cause RoomStore to reject an existing classroom.
+const v18Digests = {
+  'palace-draft-v4':'9821aab8c618d426d9b16d4232914bd7c2385346ec6d0234223b0d85cbe96b8f',
+  'honggildong-v3':'244d435711921d62b07e419608ec5bb7ab043189c2b792db4cadd447de7acdfe',
+  'happy-prince-v1':'a5ec52a2cc0de880d05e53b7f2e4422aa65eaefbadbbf88e3d92a7f83d078026',
+  'everlasting-shirt-v1':'22817770fbc5c21d0d449002e96acfc478c92d8283637c152085053d289c96c4',
+  'emperor-clothes-v1':'bffb0aa1f2d7355b86fda61fca4c37e27b0ffefbbb04757d581c2b17c3fe6a20'
+ };
+for (const [episode,digest] of Object.entries(v18Digests)) test(episode+' v18 restores both pairs with the original room digest',()=>{
+ const f=fixture(episode,'ensemble-v18');
+ assert.equal(f.state(0).contentDigest,digest);
+ const actions=episode==='honggildong-v3' ? ['wish','rule','leave'] : [null];
+ for (const action of actions) {
+  const i=f.state(0).current.actor;
+  f.cmd(i,f.body(i,action ?? f.state(i).current.choices[0].id));
+ }
+ const snapshot=clean({version:3,rooms:f.store.rooms,classrooms:f.store.classrooms});
+ const restored=new RoomStore({snapshot,pauseOnRestore:false});
+ f.students.forEach(({snapshot:{code},token},i)=>{
+  const state=restored.get(code,token,9);
+  assert.equal(state.contentDigest,digest);
+  assert(!state.contentChanged);
+  assert.deepEqual(state.current,f.state(i).current);
+ });
+});
+
 for(const episode of Object.keys(ensembleWorks))test(`${episode}: four students share two isolated worlds; reading, private reflection, export, deletion`,()=>{
  const f=fixture(episode);
  assert.equal(f.state(0).current.world,1);assert.equal(f.state(2).current.world,2);
@@ -174,6 +201,62 @@ test('read and reflection gate, changed duplicate bodies, and tampered saved wor
  assert.throws(()=>new RoomStore({snapshot}),e=>e.status===500);
 });
 
+
+test('teacher records keep private observations separate from messages and replies', () => {
+ const f = fixture('emperor-clothes-v1','ensemble-v16');
+ const note = '내 눈에 보이는 것을 따로 적었다.';
+ const speech = '저와 함께 베틀을 보러 가시지요.';
+ for (const action of ['separate-notes','both','compare','plan','together','inspect']) {
+  const actor = f.state(0).current.actor;
+  const message = action === 'both' ? note : action === 'together' ? speech : undefined;
+  f.cmd(actor,f.body(actor,action,{speech:message}));
+ }
+ const args = [f.store,f.t.snapshot.code,f.t.token];
+ const [minister, ...others] = getTeacherWriting(...args).records;
+ assert.deepEqual(minister.privateNotes.map(n=>n.text),[note]);
+ assert(!('response' in minister.privateNotes[0]));
+ assert.deepEqual(minister.speeches.map(s=>s.text),[speech]);
+ assert(!JSON.stringify(others).includes(note));
+ for (const i of [1,2,3]) assert(!JSON.stringify(f.state(i)).includes(note));
+ const {text} = teacherWritingText(...args);
+ assert(text.includes(`[짝에게 전하지 않은 메모 · ${minister.privateNotes[0].meaning}]\n${note}`));
+ assert(text.includes(`[${minister.speeches[0].meaning}]\n${speech}`));
+});
+
+test('all five v16 books keep the classroom digests published at 30bc0b2', () => {
+ const digests = JSON.parse(readFileSync(new URL('./fixtures/ensemble-v16-digests.json', import.meta.url)));
+ assert.deepEqual(Object.keys(digests).sort(), Object.keys(roles).sort());
+ for (const [episode,digest] of Object.entries(digests)) assert.equal(ensembleDigest(episode,'ensemble-v16'),digest,episode);
+});
+
+test('only the matching v16 layout draft can resume a saved classroom and submit the next choice', () => {
+ const drafts = [
+  ['honggildong-v3', '129d71fdf21ab582a2f467e260e8a75d3a3cf0849c22bbc971f659a3fa9ca4cd', 'wish'],
+  ['everlasting-shirt-v1', '6cc9a4de40816c611a137488f0ca63450477ba69db4e619bb737b95e08918b9e', 'ask'],
+ ];
+ for (const [episode,digest,action] of drafts) {
+  const f = fixture(episode,'ensemble-v16');
+  const {code} = f.students[0].snapshot;
+  const room = f.store.rooms[code];
+  const actor = f.state(0).current.actor;
+  const command = f.body(actor,action);
+  room.contentDigest = digest;
+  const snapshot = clean({version:3,rooms:f.store.rooms,classrooms:f.store.classrooms});
+  const restored = new RoomStore({snapshot,pauseOnRestore:false});
+  const token = f.students[actor].token;
+  assert.equal(restored.get(code,token,9).contentDigest,digest);
+  assert.throws(() => restored.command(code,token,command), {status:409});
+  const submitted = {...command,contentDigest:digest,requestId:randomUUID()};
+  restored.command(code,token,submitted);
+  restored.command(code,token,submitted);
+  assert.deepEqual(restored.get(code,token,9).current.events.map(e=>e.action),[action]);
+  room.contentDigest = drafts.find(([other])=>other!==episode)[1];
+  assert.equal(f.state(0).contentChanged,true);
+  room.contentDigest = digest;
+  room.activityVersion = 'ensemble-v15';
+  assert.equal(f.state(0).contentChanged,true);
+ }
+});
 
 test('a changed manuscript is held read-only and can still be closed by its teacher',()=>{
  const f=fixture('happy-prince-v1'),room=f.store.rooms[f.students[0].snapshot.code];room.contentDigest='old-edition';

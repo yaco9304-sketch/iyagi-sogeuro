@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { fullStories, fullStoryEdition } from '../../dist/full-story.js';
 import { KeepLastWords } from '../components/KeepLastWords.js';
+import { SentencePicker } from './SentencePicker.js';
 import { OriginalPages } from './OriginalPages.js';
 import { fullStoryPages } from './full-story-pages.js';
 import { fitStoryPages, leafAt } from './fit-story-pages.js';
@@ -31,7 +32,7 @@ function Plate({art}: {art: Illustration}) {
   </figure>;
 }
 
-function ModernStory({work, close}: {work: WorkId; close(): void}) {
+function ModernStory({work, close, personal}: {work: WorkId; close(): void; personal: boolean}) {
   const book = fullStories[work], key = 'iyagi-' + fullStoryEdition + ':' + work;
   const source = useMemo(() => fullStoryPages(book.chapters), [book]);
   const [place, setPlace] = useState(() => savedPlace(key, source.length));
@@ -45,6 +46,8 @@ function ModernStory({work, close}: {work: WorkId; close(): void}) {
   const countBefore = (end: number) => pages.slice(0, end).reduce((count, parts) => count + (parts?.length ?? 0), 0);
   const folio = complete ? countBefore(place.page) + index + 1 : null;
   const id = useId();
+  const [collect, setCollect] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   useLayoutEffect(() => {
     const box = pane.current, sample = probe.current, font = fontSize.current;
@@ -141,7 +144,10 @@ function ModernStory({work, close}: {work: WorkId; close(): void}) {
         {leaf.illustration && <Plate art={leaf.illustration}/>}
       </article>}
     </div>
+    {personal && collect && leaf && <SentencePicker work={work} chapter={leaf.chapter} firstWords={leaf.paragraphs[0] ?? ''} close={() => setCollect(false)} onSaved={() => setSaved(true)}/>}
     <nav aria-label="전체 이야기 쪽 넘기기">
+      {personal && <><button type="button" aria-haspopup="dialog" disabled={!leaf} onClick={() => {setCollect(true);setSaved(false);}}>문장 담기</button>
+      <span className="reread-sr" role="status">{saved ? '문장 수첩에 담았어요.' : ''}</span></>}
       <button type="button" disabled={!leaf || (place.page === 0 && index === 0)} onClick={() => move(-1)}>앞쪽</button>
       <details className="modern-story-contents" ref={contents}>
         <summary>목차</summary>
@@ -157,7 +163,7 @@ function ModernStory({work, close}: {work: WorkId; close(): void}) {
   </>;
 }
 
-export function FullStoryButton({ work, title }: { work: WorkId; title: string }) {
+export function FullStoryButton({ work, title, personal = true }: { work: WorkId; title: string; personal?: boolean }) {
   const [original, setOriginal] = useState(false), [opened, setOpened] = useState(false);
   const id = useId(), dialog = useRef<HTMLDialogElement>(null), trigger = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
@@ -174,7 +180,7 @@ export function FullStoryButton({ work, title }: { work: WorkId; title: string }
         <button type="button" className="original-switch" onClick={() => setOriginal(!original)}>{original ? '현대어로 읽기' : '판본 원문 보기'}</button>
         <button type="button" onClick={close}>닫기</button>
       </header>
-      {opened && (original ? <OriginalPages key={work} work={work} close={close}/> : <ModernStory key={work} work={work} close={close}/>)}
+      {opened && (original ? <OriginalPages key={work} work={work} close={close}/> : <ModernStory key={work} work={work} close={close} personal={personal}/>)}
     </dialog>, document.body)}
   </>;
 }

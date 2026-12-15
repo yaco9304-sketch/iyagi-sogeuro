@@ -1,3 +1,5 @@
+import { readingUpdates } from './reading-updates.ts';
+import { observationMarks, type ObservationTarget } from '../contracts/writing-feedback.ts';
 import { TeacherFeedback } from '../../dist/teacher-feedback.js';
 import { parseFeedbackResult } from '../contracts/class-teacher.ts';
 import { parseNote } from '../contracts/writing-feedback.ts';
@@ -17,7 +19,7 @@ export const teacherViewLabels = {
 export type TeacherView = keyof typeof teacherViewLabels;
 export const works = Object.entries(ensembleWorks).map(([id, w]) => ({ id: workId(id), title: w.title }));
 export const sessionKey = 'iyagi-ensemble-teacher-v1';
-type State = { session: Session; snapshot: ClassroomSnapshot | null; test: { seats: TestSeat[] } | null; writing: Writing | null; recovery: Recovery | null; navigation: TeacherView[]; group: number | null; writingGroup: number | null; busy: boolean; error: string; navigationRevision: number; returnTo: string | null };
+type State = { checkedAt:number; offline:boolean; focusStudent:string | null; session: Session; snapshot: ClassroomSnapshot | null; test: { seats: TestSeat[] } | null; writing: Writing | null; recovery: Recovery | null; navigation: TeacherView[]; group: number | null; writingGroup: number | null; busy: boolean; error: string; navigationRevision: number; returnTo: string | null };
 class ApiError extends Error { constructor(message: string, readonly status: number) { super(message); } }
 function errorMessage(error: unknown) { return error instanceof Error ? error.message : '다시 연결해 주세요.'; }
 function download(value: unknown, filename: string) {
@@ -29,7 +31,7 @@ export function createTeacherStore() {
   let session: Session = { credentials: null, pending: null }, initialError = '';
   try { const saved = sessionStorage.getItem(sessionKey); if (saved) session = parseSession(JSON.parse(saved)); }
   catch { initialError = '이 탭의 수업 정보를 읽지 못했어요. 수업 코드와 교사 복구 열쇠로 이어받아 주세요.'; }
-  let state: State = { session, snapshot: null, test: null, writing: null, recovery: null, navigation: ['home'], group: null, writingGroup: null, busy: false, error: initialError, navigationRevision: 0, returnTo: null };
+  let state: State = { checkedAt:0, offline:false, focusStudent:null, session, snapshot: null, test: null, writing: null, recovery: null, navigation: ['home'], group: null, writingGroup: null, busy: false, error: initialError, navigationRevision: 0, returnTo: null };
   const listeners = new Set<() => void>();
   let active = false, polling = false, mutation = 0, timer: ReturnType<typeof setInterval> | undefined;
   function update(patch: Partial<State>) { state = { ...state, ...patch }; for (const listener of listeners) listener(); }
@@ -66,9 +68,27 @@ export function createTeacherStore() {
     polling = true;
     try {
       const raw = await request(`/api/classes/${credentials.code}`, undefined, credentials.token), result = parseResult(raw);
-      if (state.session.credentials !== credentials || state.busy || mutation !== startedBefore) return;
-      update({ snapshot: result.snapshot, test: parseTestMode(object(object(raw).snapshot).test) });
-    } catch (error) { if (active && state.session.credentials === credentials) update({ error: errorMessage(error) }); }
+      if (!active || state.session.credentials !== credentials || state.busy || mutation !== startedBefore) return;
+      if (result.snapshot?.deleted) feedback.drafts.clear();
+      update({ checkedAt:Date.now(), offline:false, ...(state.offline ? {error:''} : {}),
+        ...(result.snapshot?.deleted ? {writing:null} : {}), snapshot: result.snapshot, test: parseTestMode(object(object(raw).snapshot).test) });
+      const {writing,writingGroup,navigationRevision}=state;
+      if (writing?.guide && state.navigation.at(-1)==='writing' && result.snapshot && !state.session.pending) {
+        const records=await readingUpdates(writing.records,result.snapshot.groups,writingGroup,
+          body=>request('/api/classes/'+credentials.code+'/reading-support',body,credentials.token),
+          raw=>parseWriting(raw).records);
+        if (records && active && startedBefore===mutation && state.session.credentials===credentials &&
+            state.writing===writing && navigationRevision===state.navigationRevision) {
+          update({writing:{...writing,records}});
+        }
+      }
+    } catch (error) {
+      if (active && state.session.credentials === credentials && mutation===startedBefore) {
+        const revoked=error instanceof ApiError && [401,403,404,410].includes(error.status);
+        if (revoked) feedback.drafts.clear();
+        update({offline:true,error:errorMessage(error),...(revoked ? {snapshot:null,writing:null,recovery:null,test:null} : {})});
+      }
+    }
     finally { polling = false; }
   }
   async function send(next?: Pending) {
@@ -86,7 +106,7 @@ export function createTeacherStore() {
         credentials = { code: result.snapshot.code, token: result.token, key: pending.body.teacherKey };
       }
       const navigation: TeacherView[] = result.token ? ['home', 'before', 'prepare'] : pending.kind === 'command' && pending.body.type === 'start' ? ['home', 'during', 'monitor'] : pending.kind === 'command' && pending.body.type === 'close' ? ['home', 'after', 'writing'] : state.navigation;
-      update({ snapshot: result.snapshot ?? state.snapshot, ...(result.snapshot ? { test: parseTestMode(object(object(raw).snapshot).test) } : {}), recovery: result.recovery, ...(result.token ? { writing: null, group: null } : {}), ...(result.deleted ? { writing: { document: { deleted: true, records: [] }, deleted: true, records: [] } } : {}), ...(navigation !== state.navigation ? { navigation, writingGroup: null, navigationRevision: state.navigationRevision + 1, returnTo: null } : {}) });
+      update({ ...(result.snapshot ? {checkedAt:Date.now(),offline:false} : {}), snapshot: result.snapshot ?? state.snapshot, ...(result.snapshot ? { test: parseTestMode(object(object(raw).snapshot).test) } : {}), recovery: result.recovery, ...(result.token ? { writing: null, group: null } : {}), ...(result.deleted ? { writing: { guide:null, document: { deleted: true, records: [] }, deleted: true, records: [] } } : {}), ...(navigation !== state.navigation ? { navigation, writingGroup: null, navigationRevision: state.navigationRevision + 1, returnTo: null } : {}) });
       remember({ credentials, pending: null });
     } catch (error) {
       update({ error: errorMessage(error) });
@@ -97,10 +117,11 @@ export function createTeacherStore() {
     const credentials = state.session.credentials;
     if (!credentials || state.busy || state.session.pending) return;
     if (type === 'delete') {
-      if (confirm('서버에 모은 대사와 감상을 삭제할까요? 학생 기기의 초안은 남아요.')) await send({ kind: 'delete', path: `/api/classes/${credentials.code}/writing/delete`, body: { requestId: newLocalId() } });
+      if (confirm('서버에 모은 대사, 감상, 답장과 읽기 지원 기록을 삭제할까요? 학생 기기의 초안은 남아요.')) await send({ kind: 'delete', path: `/api/classes/${credentials.code}/writing/delete`, body: { requestId: newLocalId() } });
       return;
     }
 
+    mutation++;
     update({ busy: true, error: '' });
     try {
       if (type === 'json') { const fresh = parseWriting(await request(`/api/classes/${credentials.code}/writing`, undefined, credentials.token)); if (state.session.credentials === credentials) { update({writing: fresh}); download(fresh.document, `수업-${credentials.code}-글.json`); } }
@@ -114,9 +135,9 @@ export function createTeacherStore() {
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     start() { if (active) return; active = true; void poll(); timer = setInterval(() => { void poll(); }, 1500); },
     stop() { active = false; clearInterval(timer); timer = undefined; },
-    navigate(view: TeacherView, group?: number) {
+    navigate(view: TeacherView, group?: number, focusStudent?:string) {
       if (state.navigation.at(-1) === view) return;
-      update({ navigation: [...state.navigation, view], ...(view === 'group' ? { group: group ?? null } : {}), ...(view === 'writing' ? { writingGroup: group ?? null } : {}), navigationRevision: state.navigationRevision + 1, returnTo: null });
+      update({ focusStudent:focusStudent ?? null, navigation: [...state.navigation, view], ...(view === 'group' ? { group: group ?? null } : {}), ...(view === 'writing' ? { writingGroup: group ?? null } : {}), navigationRevision: state.navigationRevision + 1, returnTo: null });
       if (view === 'writing') void writingAction('load');
     },
     back() {
@@ -150,14 +171,36 @@ export function createTeacherStore() {
       return {text: text(d.text), exchangeId: typeof d.exchangeId === 'string' ? d.exchangeId : '', message: typeof d.message === 'string' ? d.message : '',
         busy: d.busy === true, pending: Boolean(d.pending), changed: feedback.changed(d, record)};
     },
+    async saveObservation(target: ObservationTarget, index:number, checked:boolean) {
+      const session = state.session.credentials;
+      if (!session) throw new Error('수업을 다시 열어 주세요.');
+      const result = await request(`/api/classes/${session.code}/writing/observations`, {
+        round:target.round, participant:target.participant, writingRevision:target.revision, index, checked
+      }, session.token);
+      const mask = observationMarks(object(result)).observationMask;
+      if (state.session.credentials !== session) return;
+      const row = state.writing?.records.find(r => r.round === target.round && r.participant === target.participant && r.revision === target.revision);
+      if (row) { row.observationMask = mask; update({}); }
+    },
     feedbackExchange(key: string, id: string) { feedback.selectExchange(key, id); },
     feedbackWrite(key: string, value: string) { feedback.write(key, value); update({}); },
     feedbackComposition(active: boolean) { feedback.composing = active; },
     feedbackReview(key: string) { feedback.review(key); },
     feedbackSend(key: string) { return feedback.send(key); },
     notify(error: string) { update({ error }); },
+    async readingSupport(record: Pick<Writing['records'][number],'round'|'participant'>, body: Record<string,unknown>) {
+      const creds=state.session.credentials;
+      if (!creds || state.offline || state.busy || state.session.pending) throw new Error('연결을 확인하고 다시 보내 주세요.');
+      mutation++;
+      update({busy:true});
+      try {
+        await request('/api/classes/'+creds.code+'/reading-support',{...body,round:record.round,participant:record.participant},creds.token);
+        const writing=parseWriting(await request('/api/classes/'+creds.code+'/writing',undefined,creds.token));
+        if (state.session.credentials===creds) update({writing});
+      } finally {update({busy:false}); void poll();}
+    },
     retry: () => send(), refresh: poll, writingAction,
-    newClass() { if (state.busy || state.session.pending) return; remember({ credentials: null, pending: null }); update({ snapshot: null, test: null, writing: null, recovery: null, group: null, writingGroup: null, navigation: ['home', 'before'], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
+    newClass() { if (state.busy || state.session.pending) return; remember({ credentials: null, pending: null }); update({ checkedAt:0,offline:false,focusStudent:null,snapshot: null, test: null, writing: null, recovery: null, group: null, writingGroup: null, navigation: ['home', 'before'], navigationRevision: state.navigationRevision + 1, returnTo: null }); },
   };
 }
 export type TeacherStore = ReturnType<typeof createTeacherStore>;

@@ -79,6 +79,8 @@ try {
           assert(mine.reflections[0].source.text);
           assert.equal(mine.reflections[0].additionText,'다시 읽은 뒤에만 선생님께 낸 생각');
         }
+        const overview = p.getByRole('button',{name:'결말과 체험 기록 열기'});
+        if (await overview.isVisible()) await overview.click();
         const shared=p.locator('[data-class-fork]');
         await shared.waitFor();
         const own = await shared.locator('dl').first().locator('dd').allTextContents();
@@ -92,11 +94,23 @@ try {
       pages.push(teacherPage);
       await teacherPage.addInitScript(credentials=>sessionStorage.setItem('iyagi-ensemble-teacher-v1',JSON.stringify(credentials)),{code,token:teacher.token,key:''});
       await teacherPage.goto(base+'/teacher.html');
+      await openTeacherTask(teacherPage,'during');
+      const map = teacherPage.getByRole('region',{name:'우리 반이 찾은 길'});
+      await map.waitFor();
+      assert((await map.locator('strong').innerText()).startsWith(String(new Set([snap(0).current.ending.id,snap(2).current.ending.id]).size)+' / '));
+      assert(!(await map.innerText()).includes('독자1'));
       await openTeacherTask(teacherPage,'writing');
       const writing=teacherPage.locator('#teacher-writing');
       await writing.getByRole('button',{name:'감상 제출 1',exact:true}).click();
       assert.equal(await writing.locator('.student-writing').count(),1);
       await writing.locator('.student-writing > summary').filter({hasText:'독자1'}).click();
+      const observations = writing.locator('.writing-observations');
+      await observations.locator(':scope > summary').click();
+      assert.equal(await observations.getByRole('checkbox').count(),4);
+      const storedMark = teacherPage.waitForResponse(r=>r.url().endsWith('/writing/observations') && r.status()===200);
+      await observations.getByRole('checkbox').first().check();
+      await storedMark;
+      assert.equal(getTeacherWriting(store,code,teacher.token).records.find(record=>record.nickname==='독자1').observationMask,1);
       const submitted=getTeacherWriting(store,code,teacher.token).records.find(record=>record.nickname==='독자1').reflections[0];
       await writing.getByText('돌아본 선택 · '+submitted.choiceLabel,{exact:true}).waitFor();
       await writing.getByText('예시 문장을 고름',{exact:true}).waitFor();
@@ -115,21 +129,28 @@ try {
       const otherStudentDraft = 'iyagi-feedback-draft:' + JSON.stringify([snap(0).round, snap(1).me, feedback.writingRevision, feedback.revision]);
       await recipient.evaluate(key => localStorage.setItem(key, JSON.stringify({quote:'', thought:'다른 학생이 쓰던 생각'})), otherStudentDraft);
       await recipient.reload();
-      await recipient.getByRole('button', {name:'선생님 답장 보기'}).click();
+      const letter = recipient.getByRole('button',{name:'선생님 답장 보기'});
+      await letter.waitFor();
+      assert.equal(await letter.getAttribute('data-unread'),'true');
+      await letter.click();
       const inbox = recipient.getByRole('dialog', {name:'선생님이 보낸 답장'});
       await inbox.getByText(question, {exact:true}).waitFor();
       await inbox.getByText('한 줄 덧붙이기', {exact:true}).click();
       assert.equal(await inbox.getByRole('textbox').inputValue(), '', 'a shared pad keeps the other student’s draft private');
       await inbox.getByRole('textbox').fill('보내기 전에 이어 쓸 내 생각');
       await recipient.reload();
-      await recipient.getByRole('button', {name:'선생님 답장 보기'}).click();
+      await letter.waitFor();
+      assert.equal(await letter.getAttribute('data-unread'),'false');
+      await letter.click();
       assert.equal(await inbox.getByRole('textbox').inputValue(), '보내기 전에 이어 쓸 내 생각');
       assert.equal(getTeacherWriting(store,code,teacher.token).records.find(r => r.participant === snap(0).me).feedback.responses?.length ?? 0, 0);
       question += ' 한 구절만 골라도 좋아.';
       putTeacherFeedback(store,code,teacher.token,{round:snap(0).round, participant:snap(0).me, writingRevision:feedback.writingRevision,
         expectedRevision:feedback.revision, requestId:randomUUID(), text:question, exchangeId:'event-' + target.id});
       await recipient.reload();
-      await recipient.getByRole('button',{name:'선생님 답장 보기'}).click();
+      await letter.waitFor();
+      assert.equal(await letter.getAttribute('data-unread'),'true');
+      await letter.click();
       await inbox.getByText(question,{exact:true}).waitFor();
       await inbox.getByText('선생님이 답장을 고쳤어요. 이전 초안 보기', {exact:true}).click();
       await inbox.getByText('보내기 전에 이어 쓸 내 생각', {exact:true}).waitFor();
@@ -194,6 +215,7 @@ try {
       await writing.getByRole('button',{name:'감상 제출 전 3',exact:true}).click();
       assert.equal(await writing.locator('.student-writing').count(),3);
       assert(!(await writing.innerText()).includes(submitted.additionText));
+      assert.equal(await recipient.locator('.writing-observations').count(),0);
       await recipient.context().close();
       const participant = students[0].snapshot.me;
       store.seen.delete(participant);
@@ -201,6 +223,19 @@ try {
       await teacherPage.reload();
       await openTeacherTask(teacherPage,'writing');
       await writing.locator('.student-writing > summary').filter({hasText:'독자1'}).click();
+      await observations.locator(':scope > summary').click();
+      assert(await observations.getByRole('checkbox').first().isChecked());
+      const recoveredWindow = await browser.newContext();
+      try {
+        const nextTeacher = await recoveredWindow.newPage();
+        await nextTeacher.addInitScript(credentials=>sessionStorage.setItem('iyagi-ensemble-teacher-v1',JSON.stringify(credentials)),{code,token:teacher.token,key:''});
+        await nextTeacher.goto(base+'/teacher.html');
+        await openTeacherTask(nextTeacher,'writing');
+        await nextTeacher.locator('.student-writing > summary').filter({hasText:'독자1'}).click();
+        const reloaded = nextTeacher.locator('.student-writing[open] .writing-observations');
+        await reloaded.locator(':scope > summary').click();
+        assert(await reloaded.getByRole('checkbox').first().isChecked());
+      } finally { await recoveredWindow.close(); }
       await openReplyFromNewBrowser(browser,writing,base,students[0].snapshot.code,index===0?'원작에서 네가 짚은 구절을 다시 읽어 볼래?':question);
       assert(store.classrooms[code].closed);
       console.log(episode,same?'same actions':'different actions','teacher and student replies, original thought, private records and both pairs OK');

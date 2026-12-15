@@ -89,6 +89,7 @@ function Credits() {
       </details>
       <details>
         <summary>효과음</summary>
+        <p>파도와 날갯짓, 옷자락, 발소리 등 이야기 속 효과음 11가지는 제작진이 직접 합성했어요.</p>
         <p><Link url="https://opengameart.org/content/10-book-page-flips">책장 녹음 — StarNinjas</Link> · CC0 · 음량 조정</p>
         <p><Link url="https://kenney.nl/assets/interface-sounds">클릭 — Kenney</Link> · CC0 · 음량 조정</p>
       </details>

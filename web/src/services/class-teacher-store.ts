@@ -1,3 +1,5 @@
+import { mergeSeats, readingUpdates } from './reading-updates.ts';
+import { observationMarks, type ObservationTarget } from '../contracts/writing-feedback.ts';
 import { episodes } from "../../dist/episode-registry.js";
 import { reflectionForm } from "../../dist/reading-support.js";
 import {
@@ -63,6 +65,7 @@ type Forms = {
   key: string;
 };
 type State = {
+  checkedAt: number;
   session: Credentials | null;
   pending: ClassPending | null;
   snapshot: ClassSnapshot | null;
@@ -75,6 +78,7 @@ type State = {
   navigation: ClassView[];
   group: number | null;
   writingGroup: number | null;
+  focusStudent: string | null;
   focus: { revision: number; selector: string };
   busy: boolean;
   error: string;
@@ -150,6 +154,7 @@ export function createClassTeacherStore({
         location.hash === "#reclaim" &&
         !saved.session);
   let state: State = {
+    checkedAt: 0,
     ...saved,
     snapshot: null,
     writing: null,
@@ -157,7 +162,7 @@ export function createClassTeacherStore({
     writingError: "",
     feedbacks: [],
     group: null,
-    writingGroup: null,
+    writingGroup: null, focusStudent: null,
     recovery: null,
     forms: {
       episode: pendingCreate?.episode ?? workId(first.id),
@@ -364,26 +369,57 @@ export function createClassTeacherStore({
         !state.error &&
         !state.unavailable &&
         JSON.stringify(state.snapshot) === JSON.stringify(value.snapshot)
-      )
-        return;
-      publish({
-        snapshot: value.snapshot,
-        error: "",
-        unavailable: false,
-        revoked: false,
-        stageNotice:
-          state.snapshot?.code === value.snapshot.code
-            ? stageNotice(value.snapshot) || state.stageNotice
-            : "",
-      });
+      ) {
+        publish({ checkedAt:Date.now() });
+      } else {
+        const removed=value.snapshot.writingDeleted && !state.snapshot?.writingDeleted;
+        if (removed) {
+          feedback.drafts.clear();
+          cursors.clear();
+        }
+        publish({
+          ...(removed ? {writing:state.writing?.deleted ? state.writing : null,writingError:"",focusStudent:null} : {}),
+          checkedAt:Date.now(),
+          snapshot: value.snapshot,
+          error: "",
+          unavailable: false,
+          revoked: false,
+          stageNotice:
+            state.snapshot?.code === value.snapshot.code
+              ? stageNotice(value.snapshot) || state.stageNotice
+              : "",
+        });
+      }
+      const {writing,writingGroup,navigation}=state;
+      if (writing?.guide && navigation.at(-1)==='writing' && !state.writingLoading && !state.pending && !value.snapshot.writingDeleted) {
+        const epoch=writingEpoch;
+        let records=writing.records;
+        const support=await readingUpdates(writing.support,value.snapshot.groups,writingGroup,
+          body=>request('/api/classes/'+session.code+'/reading-support',body,session.token),
+          raw=>{
+            const fresh=parseClassWriting(raw);
+            records=mergeSeats(records,fresh.records,item=>item.document);
+            return fresh.support;
+          });
+        if (support && start===life && sequence===mutation && state.session===session &&
+            state.writing===writing && epoch===writingEpoch && state.navigation===navigation) {
+          publish({writing:{...writing,support,records}});
+        }
+      }
     } catch (e) {
-      if (start !== life || state.session !== session) return;
+      if (start !== life || state.session !== session || sequence!==mutation) return;
+      const revoked=e instanceof ApiError && [401,403,404,410].includes(e.status);
+      if (revoked) {
+        ++writingEpoch;
+        feedback.drafts.clear();
+        cursors.clear();
+      }
       publish({
         error: e instanceof ApiError ? e.message : "연결을 확인하고 있습니다.",
         unavailable: true,
-        revoked: e instanceof ApiError && e.status === 401,
-        ...(e instanceof ApiError && e.status === 401
-          ? { writing: null, writingError: "", recovery: null }
+        revoked,
+        ...(revoked
+          ? { writing: null, writingLoading:false, writingError: "", recovery: null, snapshot:null, focusStudent:null }
           : {}),
       });
     } finally {
@@ -461,7 +497,7 @@ export function createClassTeacherStore({
           ? {
               writing: null,
               group: null,
-              writingGroup: null,
+              writingGroup: null, focusStudent: null,
               stageNotice: "",
               writingError: "",
               navigation: standalone
@@ -507,7 +543,7 @@ export function createClassTeacherStore({
       writingError: "",
       recovery: null,
       group: null,
-      writingGroup: null,
+      writingGroup: null, focusStudent: null,
       stageNotice:'',notice:'',report:null,
       error: "",
       revoked: false,
@@ -522,7 +558,7 @@ export function createClassTeacherStore({
     publish({
       navigation: view==='home'?['home']:[...state.navigation, view],
       ...(view === "group" ? { group: group ?? null } : {}),
-      ...(view === "writing" ? { writingGroup: group ?? null } : {}),
+      ...(view === "writing" ? { writingGroup: group ?? null } : {focusStudent:null}),
       error: "",
       focus: focusOn(
         view === "recover" ? "#reclaim-code" : "#class-view-title",
@@ -577,7 +613,8 @@ export function createClassTeacherStore({
         if (
           state.session === session &&
           seq === writingEpoch &&
-          readLife === life
+          readLife === life &&
+          !state.snapshot?.writingDeleted
         )
           download(text(v.text), text(v.filename), "text/plain;charset=utf-8");
       } else {
@@ -606,7 +643,8 @@ export function createClassTeacherStore({
           state.session === session &&
           seq === writingEpoch &&
           readLife === life &&
-          !state.revoked
+          !state.revoked &&
+          (value.deleted || !state.snapshot?.writingDeleted)
         ) {
           publish({ writing: value });
           if (action === "json") download(value.document, `수업-${session.code}-학생글.json`, "application/json");
@@ -866,7 +904,22 @@ export function createClassTeacherStore({
       }
     },
     writingAction,
-    async openWriting(group?: number) {
+    async readingSupport(record:{round:string;participant:string},body:Record<string,unknown>) {
+      const session=state.session;
+      if (!session || state.unavailable || state.revoked || state.busy || state.writingLoading || state.pending || state.snapshot?.writingDeleted)
+        throw new Error('수업 연결을 확인해 주세요.');
+      const seq=++mutation;
+      publish({busy:true});
+      try {
+        await request('/api/classes/'+session.code+'/reading-support', {...body,round:record.round,participant:record.participant}, session.token);
+        const writing=parseClassWriting(await request('/api/classes/'+session.code+'/writing',undefined,session.token));
+        if (seq===mutation && state.session===session && !state.revoked) publish({writing});
+      } finally {
+        if (seq===mutation) {publish({busy:false});void poll();}
+      }
+    },
+    async openWriting(group?: number, focusStudent?:string) {
+      publish({focusStudent:focusStudent ?? null});
       navigate("writing", group);
       await writingAction("load");
     },
@@ -874,6 +927,17 @@ export function createClassTeacherStore({
       if (start !== undefined && end !== undefined)
         cursors.set(key, { start, end });
       return cursors.get(key);
+    },
+    async saveObservation(target: ObservationTarget, index:number, checked:boolean) {
+      const session = state.session;
+      if (!session) throw new Error('수업을 다시 열어 주세요.');
+      const result = await request(`/api/classes/${session.code}/writing/observations`, {
+        round:target.round, participant:target.participant, writingRevision:target.revision, index, checked
+      }, session.token);
+      const mask = observationMarks(object(result)).observationMask;
+      if (state.session !== session) return;
+      const row = state.writing?.records.find(r => r.document.round === target.round && r.document.participant === target.participant && r.document.revision === target.revision);
+      if (row) { row.observationMask = mask; publish(); }
     },
     feedbackExchange(key: string, value: string) { feedback.selectExchange(key, value); },
     feedbackWrite(key: string, value: string) {

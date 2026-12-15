@@ -1,0 +1,48 @@
+// Film and final plate share a name. The last two fields reproduce the
+// same arrival when a solo action includes the other character's reply.
+export const gestures = [
+  ['shore-startle','palace-draft-v4',0,'stop relay swear-demand mission rabbit-water turtle-sand reveal plead','last','stop relay swear-demand mission rabbit-water turtle-sand','reveal'],
+  ['father-concern','honggildong-v3',0,'ask explain-fear','gildong-rule-answer','','ask'],
+  ['spring-guest','happy-prince-v1',0,'ask tell withdraw leave city wonder watch landmark watch hear-journey return','spring-meeting','ask tell withdraw leave city wonder watch landmark watch','hear-journey'],
+  ['school-wait','everlasting-shirt-v1',1,'greet fire private listen invite-line pass remember separate listen tell hear','last','greet fire private listen invite-line pass remember separate listen tell','hear'],
+  ['loom-protest','emperor-clothes-v1',0,'look truth inspect check witness heard admit confirm','exposed-weavers','look truth inspect check witness heard admit','confirm'],
+];
+export const gesturePlates = gestures.map(([id,book,seat,path,node])=>[id,book,seat,path,node,id]);
+
+export const gestureStills = [
+  ["winter-ledge","happy-prince-v1",0,"ask tell withdraw leave city wonder hope landmark","winter-window"],
+  ["winter-ruby","happy-prince-v1",0,"ask tell withdraw leave city wonder regret landmark","winter-window"],
+  ["window-lit","happy-prince-v1",0,"ask tell withdraw leave city wonder watch landmark watch","winter-memory"],
+  ["teacher-admit","everlasting-shirt-v1",1,"greet fire private listen invite-line pass remember separate listen tell revise","last"],
+  ["palace-passage","emperor-clothes-v1",0,"return","report"],
+  ["palace-door","palace-draft-v4",0,"ask question return","answer"],
+  ["shore-question","palace-draft-v4",1,"liver quote escort heard ask-safety","turtle-condition"],
+  ["gildong-return-look","honggildong-v3",0,"wish rule question","mother"],
+  ["gildong-silent","honggildong-v3",0,"wish rule leave","mother"],
+  ["mother-question","honggildong-v3",0,"wish rule reason threat why","gildong-mother-answer"],
+  ["gildong-homeward","honggildong-v3",0,"wish rule reason wish stay tell safe-tell wish","den"],
+  ["temple-courtyard","honggildong-v3",0,"wish rule reason wish stay tell safe-tell thanks temple","hwalbin"],
+  ["father-sorrow","honggildong-v3",0,"hurt comfort reason wish stay ask-shelter offer stay expel leave-deaths safe-tell","farewell"],
+  ["son-distance","honggildong-v3",1,"wish comfort reason relay-father ask-sorry threat stay sit ask-shelter offer stay hide leave-status","permission"],
+  ["study-question","honggildong-v3",1,"wish comfort reason relay-father ask-sorry threat stay sit ask-shelter offer stay hear stay-again talk study","household-evening"],
+  ["swallow-echo","happy-prince-v1",0,"request question explain accept deliver thimble fan child-word ask-child stay","eye-request"],
+  ["southward","happy-prince-v1",0,"ask tell withdraw leave bird wonder","prince-winter"],
+  ["stone-touch","happy-prince-v1",0,"request question explain accept deliver thimble fan child-word ask-child stay request-tell object ask deliver detail heard stay request deliver detail grateful stay tell ask able","gold-request"],
+  ["stone-wing","happy-prince-v1",0,"request question explain accept deliver thimble fan child-word ask-child stay request-tell object ask deliver detail heard stay request deliver detail grateful stay tell report-back give detail","gold-reply"],
+  ["ruby-quiet","happy-prince-v1",1,"request accept deliver watch","ruby-report"],
+  ["nile-talk","happy-prince-v1",1,"request question explain decline bird tell hope","nile-memory"],
+  ["nile-drink","happy-prince-v1",1,"request question explain decline bird forget hope","nile-memory"],
+  ["prince-answer","happy-prince-v1",1,"request accept deliver fan child-word ask-child","ruby-next-plan"],
+  ["attic-outside","happy-prince-v1",1,"request accept deliver fan report stay request-tell ask-purpose ask","eye-final"],
+  ["writer-desk","happy-prince-v1",1,"request accept deliver fan report stay request-tell deliver detail heard","eye-travel-choice"],
+  ["village-ashes","everlasting-shirt-v1",0,"quiet shoes fire","jacket"],
+  ["teacher-looks","everlasting-shirt-v1",0,"quiet shoes later","jacket"],
+  ["teacher-line","everlasting-shirt-v1",0,"quiet shoes shoes tell question fire ask-invite mother revise","classroom-practice"],
+  ["boy-to-line","everlasting-shirt-v1",1,"greet fire private listen invite-line","teacher-entrusted"],
+  ["boy-quiet","everlasting-shirt-v1",1,"greet fire private listen invite-line pass remember separate ask limit","teacher-boundary"],
+  ["jacket-close","everlasting-shirt-v1",1,"ask show-movement join propose private mother","teacher-private"],
+  ["winter-pause","everlasting-shirt-v1",1,"greet fire private listen invite-line pass space limit","last"],
+  ["waiting-hand","everlasting-shirt-v1",1,"ask show-movement join propose private mother time keep-between","teacher-entrusted"],
+  ["shore-caution","palace-draft-v4",0,"stop relay swear-ask scope","shore-positions"],
+  ["turtle-appeal","palace-draft-v4",0,"stop relay swear-demand mission rabbit-water turtle-sand hear plead","last"],
+];

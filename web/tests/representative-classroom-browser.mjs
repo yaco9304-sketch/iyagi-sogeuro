@@ -23,10 +23,28 @@ async function page(existingContext){const c=existingContext||await browser.newC
 async function ref(p){await p.evaluate(async()=>{window.__classClient=(await import('/room-client.js')).roomClient;});}
 const snap=p=>p.evaluate(()=>window.__classClient.snapshot);
 async function poll(p){await p.evaluate(()=>window.__classClient.poll());}
-async function stage(p,value){await ref(p);await poll(p);await p.waitForFunction(v=>window.__classClient.snapshot?.stage===v,value);await p.waitForFunction(()=>!window.__classClient.busy);}
+async function setGroupPaused(teacher, student, paused) {
+  const command = paused ? 'pause' : 'resume';
+  const response = teacher.waitForResponse(r => r.url().endsWith('/commands') && r.request().method() === 'POST');
+  await teacher.locator('[data-class-command=' + command + '][data-group="1"]').click();
+  assert((await response).ok());
+  await poll(student);
+  await student.locator('[data-character=commit]' + (paused ? ':disabled' : ':enabled')).waitFor();
+}
+async function stage(p,value){await ref(p);await poll(p);await p.waitForFunction(v=>window.__classClient.snapshot?.stage===v,value);await p.waitForFunction(()=>!window.__classClient.busy);await p.locator('[data-dialogue-stage="'+value+'"]').waitFor();}
 async function action(p,id){await p.locator(`[data-dialogue=${id}]`).click();await p.waitForFunction(()=>!window.__classClient.busy);}
-async function readToAction(p){const next=p.locator('[data-conversation=next]:visible');for(let n=0;await next.count();n++){assert(n<40,'conversation reaches an action');await next.click();}}
-async function choose(p,id){const begin=p.locator('[data-character=begin]');if(await begin.isVisible())await begin.click();await readToAction(p);const chooser=p.locator('[data-conversation=choose]:visible');if(await chooser.count())await chooser.click();await p.locator(`[name=character-action][value="${id}"]`).check();const reason=p.locator('[name=lens]:visible').first();if(await reason.count())await reason.check();await p.locator('[data-character=commit]').click();await p.waitForFunction(()=>!window.__classClient.busy);}
+async function readToAction(p,target='[name=character-action]:visible, [data-conversation=choose]:visible') {
+  const next=p.locator('[data-conversation=next]:visible'), done=p.locator(target).first();
+  for(let n=0;n<40;n++) {
+    await next.or(done).first().waitFor();
+    if(await done.isVisible()) return;
+    await next.click();
+  }
+  assert.fail('conversation did not reach '+target);
+}
+async function choose(p,id){const begin=p.locator('[data-character=begin]');if(await begin.isVisible())await begin.click();const radio=`[name=character-action][value="${id}"]`;
+ await readToAction(p,radio+':visible');
+ await p.locator(radio).check();const reason=p.locator('[name=lens]:visible').first();if(await reason.count())await reason.check();await p.locator('[data-character=commit]').click();await p.waitForFunction(()=>!window.__classClient.busy);}
 async function measure(p,tag){await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));const g=await p.evaluate(()=>{const pane=document.querySelector('#experience'),grid=document.querySelector('.palace-compare-grid'),control=document.querySelector('[data-dialogue=compare-done]'),r=control?.getBoundingClientRect(),box=pane.getBoundingClientRect();return{width:innerWidth,height:innerHeight,horizontal:Math.max(document.documentElement.scrollWidth-innerWidth,pane.scrollWidth-pane.clientWidth),vertical:pane.scrollHeight-pane.clientHeight,columns:grid?getComputedStyle(grid).gridTemplateColumns:null,primaryActionInViewport:Boolean(r&&r.top>=Math.max(0,box.top)&&r.bottom<=Math.min(innerHeight,box.bottom)),sourcePage:document.querySelector('.palace-source-text')?.dataset.sourcePage};});geometry.push({tag,...g});assert(g.horizontal<=1,tag+' horizontal overflow');if(process.env.IYAGI_RESPONSIVE==='1'&&g.width>=768)assert(g.primaryActionInViewport,tag+' primary action remains visible');}
 async function activate(p, selector) { const button=p.locator(selector);if(hasTouch)await button.tap();else await button.click(); }
 async function compareInteraction(p,size,privateText) {
@@ -69,7 +87,7 @@ try{
   if(oldFrontendRoot){oldFrontend=false;await teacher.reload();await teacher.locator('.join-code').waitFor();assert.equal((await teacher.locator('.join-code').innerText()).trim(),code,'the current teacher frontend recovers the old class');assert.equal(store.classrooms[code].activityVersion,d.activityVersion);}
   const all=paths(d),picked=[all[0],all.at(-1),all[Math.floor(all.length/2)],all[1]],students=[];
   let soloRecord;const initial=picked.map(p=>p[0].action);if(integration||d.roleLearning)initial[1]=all.find(p=>p[0].action!==picked[1][0].action)[0].action;
-  for(let i=0;i<4;i++){const p=await page();students.push(p);if(integration&&i===0)soloRecord=await prepareSolo(p,origin,d.episode,d.role);await p.goto(origin);await p.locator('[data-class-entry]').click();await p.fill('#class-code-input',code);await p.locator('#class-code button').click();await p.fill('#class-name','친구'+i);await p.selectOption('#class-group','1');await p.locator('#class-join button').click();await p.locator('[data-dialogue=ready]').waitFor();await ref(p);assert.equal((await snap(p)).sharedRole,d.role);await action(p,'ready');}
+  for(let i=0;i<4;i++){const p=await page();students.push(p);if(integration&&i===0)soloRecord=await prepareSolo(p,origin,d.episode,d.role);await p.goto(origin);await p.locator('[data-class-entry]').click();await p.fill('#class-code-input',code);await p.locator('#class-code button').click();await p.fill('#class-name','친구'+i);await p.selectOption('#class-group','1');await p.locator('#class-join button').click();await p.locator('[data-dialogue=ready]').waitFor();await ref(p);await p.waitForFunction(()=>Boolean(window.__classClient.snapshot));assert.equal((await snap(p)).sharedRole,d.role);await action(p,'ready');}
   const paper = process.env.IYAGI_CLASS_PAPER === '1';
   const lobbyFrame = paper ? await paperFrame(students[0],d.role+'-lobby') : null;
   await teacher.locator('[data-class-command=start]').click();for(const p of students){await stage(p,'first');await p.locator('[data-character=begin]').click();await readToAction(p);assert(await p.locator('.palace-choices').isVisible(),'first choice is reachable after the visible narration');assert((await p.locator('.palace-choices').innerText()).includes(d.labels.firstSpeaker+'의 대답은 토의 뒤에 나와요.')); }
@@ -87,7 +105,10 @@ try{
   }
   if(integration){await checkMemory(students[0],soloRecord,out,d.role,'first');await students[0].reload();await stage(students[0],'first');assert.equal(await students[0].locator('[data-solo-memory]').count(),1);}
   for(let i=0;i<4;i++){await choose(students[i],initial[i]);if(i<3){assert.equal((await snap(students[0])).current.firstChoices,undefined);assert.equal((await snap(students[0])).current.paths,undefined);}}
-  for(const p of students)await stage(p,'discuss');assert.equal(await students[0].locator('.dialogue-first-choices li').count(),4);
+  for(const p of students)await stage(p,'discuss');
+  const sharedChoices=students[0].locator('.dialogue-first-choices li');
+  await sharedChoices.nth(3).waitFor();
+  assert.equal(await sharedChoices.count(),4);
   if(paper) assert.deepEqual(await paperFrame(students[0],d.role+'-discuss'),lobbyFrame);
   if(integration){await checkMemory(students[0],soloRecord,out,d.role,'discuss');assert(!requests.some(r=>r.body.includes(soloRecord.note)),'recall is never uploaded');assert(!(await students[1].locator('body').textContent()).includes(soloRecord.note));}
   for(const p of students)await action(p,'discussion-done');for(const p of students){await stage(p,'final');assert.equal(await p.locator('[name=character-action]:checked').count(),0);}
@@ -95,12 +116,21 @@ try{
   let a=students[0];const privateText='실제작성_'+d.role;let thought='내느낌_'+d.role;
   await readToAction(a);await a.locator(`[name=character-action][value="${picked[0][0].action}"]`).check();await a.locator('[data-character=edit]').click();if(process.env.IYAGI_EMPTY_SPEECH==='1'){await a.fill('#character-authored','');assert(await a.locator('[data-character=commit]').isDisabled());assert.equal(await a.locator('#character-authored').getAttribute('aria-invalid'),'true');assert((await a.locator('#class-speech-error').innerText()).includes('할 말을 써 주세요.'));}await a.fill('#character-authored',privateText);
   let ime;if(process.env.IYAGI_REAL_IME==='1'){await a.locator('#character-authored').focus();await a.evaluate(()=>{window.classroomEditor=document.querySelector('#character-authored');});ime=await a.context().newCDPSession(a);await ime.send('Input.imeSetComposition',{text:'함',selectionStart:1,selectionEnd:1});}
-  await teacher.locator('[data-class-command=pause][data-group="1"]').click();await poll(a);if(ime){assert(await a.evaluate(()=>window.classroomEditor===document.querySelector('#character-authored')&&document.activeElement===window.classroomEditor));await ime.send('Input.insertText',{text:'함'});await a.fill('#character-authored',privateText);}assert.equal(await a.inputValue('#character-authored'),privateText);assert(await a.locator('[data-character=commit]').isDisabled());await teacher.locator('[data-class-command=resume][data-group="1"]').click();await poll(a);if(ime){assert(await a.evaluate(()=>window.classroomEditor===document.querySelector('#character-authored')));imeChecks.push({activity:d.activityVersion,realKoreanComposition:true,stableEditorAndFocusOnPause:true,stableEditorOnResume:true});await ime.detach();}
+  await setGroupPaused(teacher, a, true);
+  if(ime){assert(await a.evaluate(()=>window.classroomEditor===document.querySelector('#character-authored')&&document.activeElement===window.classroomEditor));await ime.send('Input.insertText',{text:'함'});await a.fill('#character-authored',privateText);}assert.equal(await a.inputValue('#character-authored'),privateText);assert(await a.locator('[data-character=commit]').isDisabled());await setGroupPaused(teacher, a, false);
+  if(ime){assert(await a.evaluate(()=>window.classroomEditor===document.querySelector('#character-authored')));imeChecks.push({activity:d.activityVersion,realKoreanComposition:true,stableEditorAndFocusOnPause:true,stableEditorOnResume:true});await ime.detach();}
   for(let i=1;i<4;i++)await choose(students[i],picked[i][0].action);await poll(a);assert.equal(await a.inputValue('#character-authored'),privateText);await a.locator('[data-character=commit]').click();await a.waitForFunction(()=>!window.__classClient.busy);for(const p of students)await stage(p,'branch');
   const visibleOwnLine=a.locator('.conversation-mine:visible');
   assert.equal(await visibleOwnLine.count(),1,'one visible sent line, excluding the closed history dialog');
   assert((await visibleOwnLine.innerText()).includes(privateText));
-  for(let i=0;i<4;i++){const p=students[i];for(let n=1;n<picked[i].length;n++)await choose(p,picked[i][n].action);await readToAction(p);await p.locator('[data-dialogue=read]').waitFor();assert.equal(await p.locator('[data-original-kind]').count(),0);if(i===0)await p.fill('#character-reflection',thought);await action(p,'read');}
+  for(let i=0;i<4;i++){const p=students[i];for(let n=1;n<picked[i].length;n++)await choose(p,picked[i][n].action);await readToAction(p,'[data-dialogue=read]:visible');assert.equal(await p.locator('[data-original-kind]').count(),0);if(i===0){
+    await p.fill('#character-reflection',thought);
+    if(store.classrooms[code].reflectionForm){
+      assert.equal(await p.locator('[data-writing-submit]').count(),0);
+      await p.getByText(/지금 쓴 감상은 이 기기에/).waitFor();
+    }
+  }
+  await action(p,'read');}
   for(const p of students)await stage(p,'compare');assert.equal(await a.locator('#character-reflection').count(),0);assert.equal(await a.locator('.palace-comparison').count(),1);const compared=characterMoment(d.work,replayDialogue(picked[0],(_item,n)=>n===0?privateText:undefined,d),d.work.readings[0].passage);await a.locator('[data-comparison-pane=experience]').click();const shown=await a.locator('.palace-comparison').innerText();await a.locator('[data-comparison-pane=source]').click();assert(shown.includes(compared.speech)&&shown.includes(compared.response));assert.equal(await a.locator('.dialogue-peer-moments').count(),1);
   const shared = a.locator('[data-class-fork]');
   assert.equal(await shared.count(), 1);

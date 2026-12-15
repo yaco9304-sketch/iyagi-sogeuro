@@ -1,4 +1,3 @@
-import { InformationDialog } from '../components/InformationDialog.js';
 import { StudentFeedback } from '../components/FeedbackNote.js';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { hasClassroomDialogue, canReflectIndividually, hasSpringEdition, hasDeepEnsemble, hasExpandedStory, isRevisedEdition, supportsEnsembleEvidence } from '../../dist/ensemble-content.js';
@@ -46,9 +45,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
   const fork = !solo ? sharedPairFork(view) : null;
   const reflection = view.reflection;
   const inbox = scene.feedback;
-  const teacherReply = inbox && <InformationDialog title="선생님이 보낸 답장" label="선생님 답장">
-    <StudentFeedback key={inbox.round + inbox.participant + inbox.notice.revision} round={inbox.round} participant={inbox.participant} notice={inbox.notice} read={store.readFeedback} send={store.sendFeedbackReply}/>
-  </InformationDialog>;
+  const teacherReply = inbox && <StudentFeedback key={inbox.round + inbox.participant + inbox.notice.revision} round={inbox.round} participant={inbox.participant} notice={inbox.notice} read={store.readFeedback} send={store.sendFeedbackReply}/>;
   const currentEnding = hasSpringEdition(view.edition) && view.ending !== null;
   const [study, setStudy] = useState(view.read || reflection !== null || closed);
   const bookPosition = useRef<EndingPosition | null>(null);
@@ -87,7 +84,7 @@ export function Ending({ screen, store, state }: ScreenProps<ExtractScreen<'endi
     {savedChoice && <p className="small">{reflection.reasonMode === 'quoted' ? '체험에서 내가 짚은 구절' : '선택을 돌아보며 남긴 생각'}</p>}
     <blockquote className="student-text">{reflection.text}</blockquote>
     <p className="small">{solo ? '이 기기에 보관했어요.' : '선생님에게 제출했어요. 상대에게는 보이지 않아요.'}</p>
-    {savedChoice && <details><summary>이 생각을 남긴 선택</summary><RememberedExchange view={view} choice={savedChoice} /></details>}
+    {savedChoice && <details><summary>이 생각을 남긴 선택</summary><RememberedExchange view={view} choice={savedChoice} solo={scene.solo} /></details>}
     {reflection.addition && evidence && <section className="source-selection" aria-label="덧붙인 원작 대목"><p className="small">나중에 짚은 말 · {evidence.title}</p>
       <blockquote>{evidence.text}</blockquote>{reflection.addition.text && <><p className="small">다시 읽고 든 생각</p><p className="student-text">{reflection.addition.text}</p></>}</section>}
     {!closed && canAddChoiceSource(view) && <button type="button" id="append-reading" onClick={() => store.open('reading', undefined, 'append-reading')}>원작 한 줄 덧붙이기</button>}

@@ -1,6 +1,6 @@
 // Use only the events this reader actually saw. An action can stand alone.
 import { dialogueScene } from './ensemble-content-v13.js';
-import { sceneLine } from './prince-scene-lines.js';
+import { performedLine } from './ensemble-performed-lines.js';
 
 export function recalledEvents(episode, edition, events, choice) {
  if (choice.private) return [choice];
@@ -9,9 +9,9 @@ export function recalledEvents(episode, edition, events, choice) {
  if (before && (choice.node === dialogueScene(episode, edition)?.replyNode || !after)) return [before, choice];
  return after ? [choice, after] : [choice];
 }
-export function choiceExchange(episode, edition, events, choice, title) {
+export function choiceExchange(episode, edition, events, choice, title, soloSeat = -1) {
  return {id: 'event-' + choice.id, title, lines: recalledEvents(episode, edition, events, choice).map(e => ({
-  speaker: e.role, text: sceneLine(episode, e, edition).text
+  speaker: e.role, text: performedLine(episode, edition, e, soloSeat >= 0 && e.actor !== soloSeat, events).text
  }))};
 }
 export function quoteFragments(text) {

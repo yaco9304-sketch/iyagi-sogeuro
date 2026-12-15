@@ -1,3 +1,4 @@
+import { stageMinutes } from './LessonSupport.js';
 import { useEffect, useId, useState } from "react";
 import { isDialogueActivity } from "../../dist/dialogue-activity.js";
 import type { ClassCommand, ClassSnapshot } from "../contracts/class-teacher.ts";
@@ -250,11 +251,14 @@ export function TimerNotice(props: StateProps) {
 // Class action bar additions: open the next step for all groups, and start a timer.
 export function ClassProgress(props: StateProps) {
   const s = props.state.snapshot,
-    [minutes, setMinutes] = useState("5"),
+    [override, setOverride] = useState<{key:string; minutes:string}>(),
     id = useId();
   if (!s || s.closed) return null;
   const open = s.groups.filter((g) => g.canOpenNext).map((g) => g.number),
     playing = s.groups.some((g) => g.phase === "playing");
+  const stage = s.groups.find(g => g.phase === "playing")?.stage;
+  const timerKey = s.code + "/" + stage;
+  const minutes = override?.key === timerKey ? override.minutes : String(stageMinutes(stage));
   return (
     <>
       {teacherAdvances(s) ? (
@@ -271,9 +275,9 @@ export function ClassProgress(props: StateProps) {
             id={id}
             value={minutes}
             disabled={locked(props.state)}
-            onChange={(e) => setMinutes(e.currentTarget.value)}
+            onChange={(e) => setOverride({key:timerKey, minutes:e.currentTarget.value})}
           >
-            {[3, 5, 7, 10, 15, 20].map((m) => (
+            {[3, 5, 7, 8, 10, 15, 20].map((m) => (
               <option key={m} value={m}>
                 {m}분
               </option>

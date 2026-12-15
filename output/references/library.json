@@ -6,6 +6,72 @@
   "unknown_fields": "미확인 값은 null. 등록일을 열람일·발행일로 대신하지 않음.",
   "records": [
     {
+      "id": "REREAD-BEACON-PINES-20261209",
+      "category": "ui_reference",
+      "organization": "Hiding Spot Games / Fellow Traveller",
+      "title": "Beacon Pines",
+      "year": null,
+      "urls": [
+        "https://www.fellowtravellerpresskit.com/beacon-pines",
+        "https://www.fellowtraveller.games/games/beacon-pines/"
+      ],
+      "accessed_on": "2026-12-09",
+      "read_level": "official_description",
+      "read_scope": "배급사 프레스킷의 Description과 Key Features, 작품 소개.",
+      "design_use": "선택 뒤 자라나는 이야기 나무를 참고해 걸어 본 길을 책장에 표시한다.",
+      "application_status": "다섯 작품의 재독 기능에 적용",
+      "limitations": "공식 소개를 열람했다. 제품 실행과 초등학생의 학습 효과는 검증 범위 밖이다.",
+      "rights": "상호작용을 참고했다. 원본 코드와 이미지를 사용하지 않았다.",
+      "evidence_paths": [
+        "output/references/rereading-2026-12-09/hydrogen.md",
+        "docs/planning/문학체험-게임요소-설계안.md"
+      ]
+    },
+    {
+      "id": "REREAD-428-20261209",
+      "category": "ui_reference",
+      "organization": "Spike Chunsoft",
+      "title": "428: Shibuya Scramble",
+      "year": null,
+      "urls": [
+        "https://www.spike-chunsoft.com/428/",
+        "https://store.steampowered.com/app/648580/428_Shibuya_Scramble/"
+      ],
+      "accessed_on": "2026-12-09",
+      "read_level": "official_description",
+      "read_scope": "공식 제품 안내의 Story, Cast & Characters, System, Info와 Steam 소개.",
+      "design_use": "같은 사건에서 인물을 바꾸어 읽고 자기 기록을 나란히 본다.",
+      "application_status": "다섯 작품의 재독 기능에 적용",
+      "limitations": "공식 소개를 열람했다. 제품 실행과 초등학생의 학습 효과는 검증 범위 밖이다.",
+      "rights": "상호작용을 참고했다. 원본 코드와 이미지를 사용하지 않았다.",
+      "evidence_paths": [
+        "output/references/rereading-2026-12-09/hydrogen.md",
+        "docs/planning/문학체험-게임요소-설계안.md"
+      ]
+    },
+    {
+      "id": "REREAD-NOWCOMMENT-20261209",
+      "category": "ui_reference",
+      "organization": "NowComment",
+      "title": "NowComment Help and FAQ",
+      "year": null,
+      "urls": [
+        "https://nowcomment.com/help",
+        "https://nowcomment.com/faq"
+      ],
+      "accessed_on": "2026-12-09",
+      "read_level": "official_description",
+      "read_scope": "공식 도움말의 문서 보기와 표시 안내, FAQ의 문장과 단락에 의견 남기기.",
+      "design_use": "학생이 고른 현대어판 문장과 메모를 기기에 함께 보관한다.",
+      "application_status": "다섯 작품의 재독 기능에 적용",
+      "limitations": "공식 소개를 열람했다. 제품 실행과 초등학생의 학습 효과는 검증 범위 밖이다.",
+      "rights": "상호작용을 참고했다. 원본 코드와 이미지를 사용하지 않았다.",
+      "evidence_paths": [
+        "output/references/rereading-2026-12-09/hydrogen.md",
+        "docs/planning/문학체험-게임요소-설계안.md"
+      ]
+    },
+    {
       "id": "BOOK-TURN-APPLE-BOOKS-CURL-20261206",
       "category": "ui_reference",
       "organization": "Apple",
@@ -21056,6 +21122,1010 @@
       "issue": "2",
       "pages": "234–276",
       "doi": "10.1007/s40593-020-00236-w"
+    },
+    {
+      "id": "CHOICE-FILM-20261214-WxssH8Yi8yg",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Весёлый Пёсель. Видео и компьютерные игры.",
+      "title": "Nighty Night! (Android) [2012] longplay",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=WxssH8Yi8yg"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 83~88.5초를 0.5초 간격으로 확인했다. 85초에는 등이 꺼져 있고 86.5초에는 양이 몸을 낮춰 있다. 구도는 그대로다.",
+      "design_use": "행동 직후 한 가지 변화가 생기고 멎는다. 등잔 앞에서 심지를 고치던 손이 멈추는 정도가 알맞다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-F0VPVd0YSI8",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "단정국",
+      "title": "할머니의 비밀 정원｜따뜻한 수채화감성 애니메이션 단편｜ Korean Short Animation",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=F0VPVd0YSI8"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 71~76초에 같은 방, 같은 크기의 얼굴에서 입과 눈이 움직인다. 77초에는 마당으로 바뀐다. Hydrogen 브라우저 표본. 직접 재생·연속 표본 프레임(15·45·72·75·76·79·82·94·105·108·111·120s) + 설명란",
+      "design_use": "말이 없어도 시선을 어디에 두는지 보인다. 길동 어머니가 아들의 말을 들을 때 고개를 드는 동작에 적용할 수 있다. 다음 장소로 바뀌는 부분은 생략한다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md",
+        "output/development/choice-film-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-MqiVPoZjn8I",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "fgw",
+      "title": "BEHIND THE FRAME: THE FINEST SCENERY Gameplay Walkthrough FULL GAME (PC 4K 60FPS) - No Commentary",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=MqiVPoZjn8I"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 133초에 탁상, 134~138초에 잔과 주전자가 가까이 보인다. 커피가 잔에 담기고 흐름이 멎는다.",
+      "design_use": "중요한 물건이 바뀔 때는 손과 물건을 크게 잡는다. 루비가 놓인 곳, 베틀 사이로 보이는 빈 곳이 여기에 해당한다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-VS3gJRljfcA",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "fgw",
+      "title": "FLORENCE Gameplay Walkthrough FULL GAME (PC 4K 60FPS) - No Commentary",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=VS3gJRljfcA"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 569~607초에 식탁 맞은편 두 사람의 자리는 유지되고 말풍선 조각과 색이 바뀐다.",
+      "design_use": "선택 전후의 인물 크기와 방향을 유지한다. 말풍선 퍼즐은 추가하지 않는다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-ICLnRTGlrF4",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "IGN",
+      "title": "Pentiment: The First 16 Minutes of Gameplay",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=ICLnRTGlrF4"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 219~233초에 같은 마당에서 발화 위치가 번갈아 바뀌고 응답 후보가 열린다. Hydrogen 브라우저 표본. 직접 재생·다수 표본 프레임(95·220·235·285·410·515·530·560·580·610·650s) + 설명란",
+      "design_use": "누구의 말인지 구분한다. 게임에 보이는 긴 말풍선은 작은 지면에서 인물이 가려지므로 오른쪽에 실제 대사를 둔다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md",
+        "output/development/choice-film-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-_W9iNdhjnaE",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "EBS 키즈",
+      "title": "🐰🐢토끼와 거북이｜EBS 스토리북📖 ｜만화로 즐기는 동화 시간｜어린이 동화｜키즈｜[EBS놀이터]",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=_W9iNdhjnaE"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 116~118초에 토끼의 얼굴과 표정이 크게 보인다. 120초에는 달리는 무리로 바뀐다.",
+      "design_use": "표정의 크기만 참고한다. 이 작품의 거북과 《토끼전》의 자라는 생김새가 다르다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-g9N_tyMyMOw",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Ludophiles",
+      "title": "Gorogoa - Full Playthrough + Ending / Longplay / Walkthrough (no commentary)",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=g9N_tyMyMOw"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 63~71초에 창틀이 있는 그림이 두 칸으로 갈라지고 한쪽 방이 보인다.",
+      "design_use": "좌우 공간을 분리해 한쪽이 바뀔 때 다른 쪽의 맥락을 남긴다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-DL0vFRTvdC0",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "TheWalkthroughHQ",
+      "title": "OXENFREE Gameplay Walkthrough Part 1 (4K 60FPS) - FULL GAME No Commentary",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=DL0vFRTvdC0"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "메인 브라우저 표본. 58~65초 배 위로 여러 대답이 떴다가 사라진다.",
+      "design_use": "비교 사례다. 선택지에 시간 제한을 붙이거나 읽을 문장을 자동으로 지우지 않는다.",
+      "application_status": "다섯 작품의 반응과 읽기 화면 설계에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-nmxuhGF1yj8",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "kindlefirereviews",
+      "title": "The Fantastic Flying Books of Mr. Morris Lessmore iPad App - now available on the App Store",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=nmxuhGF1yj8"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·표본 프레임(10·20·28·32·36·42·48·56s) + 설명란",
+      "design_use": "본문 쪽과 움직이는 그림 쪽을 분리한다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-Mu0QmR7giM0",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Children's Technology Review",
+      "title": "Cinderella by Nosy Crow on iPad",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=Mu0QmR7giM0"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·표본 프레임(12·35s)",
+      "design_use": "표정에 대사나 안내가 겹치지 않게 한다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-Wc3fghSJvBM",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Harper Collins Children's Books",
+      "title": "Oliver Jeffers - Heart and the Bottle - iPad Picture Book App",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=Wc3fghSJvBM",
+        "https://www.youtube.com/watch?v=Dgb9nqQYuzw"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·표본 프레임(8·22·38s) *(보완: Dgb9nqQYuzw 15s)*",
+      "design_use": "작은 물건을 쥔 손을 통해 마음을 상상할 단서를 남긴다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-PvO5PFHOZ7Y",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "RadenWA",
+      "title": "Illustrating my inner struggle with watercolor animation - A Short Film -",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=PvO5PFHOZ7Y"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·표본 프레임(18·45·75s) + 설명란",
+      "design_use": "색이 번지는 동안 손이나 눈이 움직이는 한 동작을 남긴다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-AhSrBFFz8RU",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Skazka Studios",
+      "title": "Happy Time. Short film. Watercolor animation",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=AhSrBFFz8RU"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·표본 프레임(15·40·85s) + 설명란",
+      "design_use": "등장인물이 없는 컷에서는 사물 하나의 변화에 집중한다. 완전 암전은 피한다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-B_mQejFOYd8",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "THECLUBMASTER",
+      "title": "FLORENCE Gameplay Walkthrough FULL GAME【4K 60FPS】No Commentary",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=B_mQejFOYd8"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·다수 표본 프레임(275·290·318·520·640s)",
+      "design_use": "학생이 직접 쓰지 않은 말은 만들지 않고 표정과 동작만 보여 준다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-6plWwxtkAjQ",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "밀키베이비 스튜디오",
+      "title": "우리 가족이 그림책으로 쏙! 찐 인터랙티브 그림책 앱, 스토리셀프 #광고 | 밀키베이비",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=6plWwxtkAjQ"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·표본 프레임(45·90·140·195·250s) + 설명란",
+      "design_use": "자막을 삽화 밖으로 두어 선택한 인물의 몸짓을 가리지 않는다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "CHOICE-FILM-20261214-h3-HZu0HXzs",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "겜알못 LEE양",
+      "title": "언더월드오피스(UNDERWORLD OFFICE)선택형 스토리 게임",
+      "year": null,
+      "urls": [
+        "https://www.youtube.com/watch?v=h3-HZu0HXzs"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "Hydrogen 브라우저 표본. 직접 재생·다수 표본 프레임(40·120·360·480·620·660·700·750·810s)",
+      "design_use": "대화 기록과 인물의 표정이 동시에 읽히도록 구분한다.",
+      "application_status": "연출 검토에 참고",
+      "limitations": "기재한 구간에서 화면 구성을 확인했다. 소리, 직접 조작과 학습 효과는 확인 범위 밖이다.",
+      "rights": "연출 참고. 영상과 음원을 제품에 넣지 않았다.",
+      "evidence_paths": [
+        "output/development/choice-film-2026-12-14/hydrogen.md",
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-MG9Qv1rtk-M",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Academy of Interactive Arts & Sciences",
+      "title": "Narrative Design in DISPATCH with Director Nick Herman | Game Maker's Notebook Podcast",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=MG9Qv1rtk-M"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "44분 27초부터 44분 51초까지 자막과 인터뷰 화면. 닉 허먼은 내 선택을 겪은 상대가 나중에 스스로 결정하게 하려던 의도와 실제 전달의 어려움을 설명한다.",
+      "design_use": "길동이 말을 마치면 아버지가 먼저 반응하게 한다. 함께 하기에서는 상대 학생이 답할 자리를 지킨다.",
+      "application_status": "학생용 웹 v18에 적용",
+      "limitations": "감독이 말한 기획 의도다. 출시판의 정확한 모든 조건을 확인할 수 없다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "혼자 하기에서 길동이 마지막으로 내놓은 말과 물러선 발걸음에 아버지가 서로 다르게 반응한다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-upISAkPBahQ",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Yarn Spinner",
+      "title": "Get started with Yarn Spinner for Godot!",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=upISAkPBahQ"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "1분 38초부터 1분 53초까지 재생과 자막. 같은 대화에서 두 선택을 각각 고른 뒤 두 답을 보여 준다.",
+      "design_use": "한 장면의 두 갈래를 연달아 실행하고 상대의 첫 답을 대조한다.",
+      "application_status": "경로 검증에 적용",
+      "limitations": "Godot의 예제다. 다른 엔진을 도입할 근거로 삼지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "같은 기록에서 선택만 바꾼 42개 행동을 실행해 상대의 반응을 비교했다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-O2UOWdz4lxE",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "NDC",
+      "title": "[NDC26-게임기획] 어이쿠 손이 미끄러져 스킵해 버렸네 - 숏폼 시대의 [마비노기 모바일] 메인 퀘스트 제작기",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=O2UOWdz4lxE"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "8분 29초와 9분 7초에 말풍선의 길이와 한 가지 주제, 18분 53초에 선택해서 읽는 정보, 27분 2초에 반복 구간의 변주를 설명한다. 화면과 자막을 확인했다.",
+      "design_use": "선택 직후 한 문장에 반응을 담고 긴 배경 설명은 장면 기록에 둔다.",
+      "application_status": "학생용 웹 v18에 적용",
+      "limitations": "원작의 호흡과 대상 독자가 다르다. 발표 사례의 평균 글자 수를 고정 상한으로 쓰지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "선택한 행동과 그 뒤에 일어난 일을 짧게 나누어 보여 준다. 세부 대화는 도움에서 다시 읽는다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-LkGGBXcONHg",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Thinky Games",
+      "title": "Narration in Thinky Games - Guillaume Rincel (ThinkyCon 2026)",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=LkGGBXcONHg",
+        "https://thinkygames.com/events/thinkycon/"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "26분 20초부터 27분 12초까지 자막과 발표 화면에서 여러 풀이가 서로 다른 서사로 이어지는 사례를 소개한다.",
+      "design_use": "같은 행진 장면에 이르러도 신하가 공개한 근거에 따라 다른 말이 돌아오게 한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "퍼즐 설계에서 가져온 비유다. 문학 선택의 옳고 그름을 판정하지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-lDwMkE5JiEM",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Thinky Games",
+      "title": "Finding the Puzzle in the Artwork - Jeanne Aubry (ThinkyCon 2026)",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=lDwMkE5JiEM",
+        "https://thinkygames.com/events/thinkycon/"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "7분 49초부터 8분 29초까지 자막과 발표 화면. 작품에서 요소를 골라 목록으로 만들고 인물과 사물의 기능을 조합한다.",
+      "design_use": "제비가 골무를 누르면 조용히 내려놓고 창틀을 누르면 소리가 난다. 이미 있는 장면을 후속 반응의 기준으로 쓴다.",
+      "application_status": "학생용 웹 v18에 적용",
+      "limitations": "그림을 통해 행동을 고르는 설계에 참고했다. 삽화와 자산은 사용하지 않았다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "골무와 창틀에서 쓰던 그림 선택을 다섯 작품의 열 장면으로 넓혔다. 본문과 같은 행동을 손이나 키보드로 고른다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-YoiyQkM2dHM",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Thinky Games",
+      "title": "Varying Difficulty in Narrative Puzzles - Gwen C. Katz (ThinkyCon 2026)",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=YoiyQkM2dHM",
+        "https://thinkygames.com/events/thinkycon/"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "9분 21초부터 10분 13초까지 자막과 두 퍼즐 화면. 문장 전체를 조립하는 과제에서 일부 말을 미리 채운 시안을 비교한다.",
+      "design_use": "자라가 왕에게 보고할 때 누가 한 말인지 먼저 밝혀 두고 전할 범위 하나만 결정하게 한다.",
+      "application_status": "학생용 웹 v18에 적용",
+      "limitations": "퍼즐 난도를 조정한 사례다. 한국어 독해 수준의 근거로 쓰지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "자라가 이미 들은 일은 그대로 두고 용왕에게 어디까지 보고할지 고르게 했다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-0iBTHiVi9RA",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Annapurna Interactive",
+      "title": "Storyteller: Special Edition | Steam Update Trailer",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=0iBTHiVi9RA"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "10초와 13초의 장면 배열과 22초부터 25초의 목록 화면을 살폈다.",
+      "design_use": "두 번 해 본 학생에게 갈림길 지도에서 처음 다른 반응이 나온 대목만 나란히 보여 준다.",
+      "application_status": "학생용 웹 v18에 적용",
+      "limitations": "예고편의 화면 구성만 확인했다. 원작과 같은 길을 해답으로 만들지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "이미 읽은 두 기록에서 처음 다르게 행동한 대목과 반응을 결말과 갈림길 지도에 함께 보여 준다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-RCEvJUmaddM",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Total Mayhem Games",
+      "title": "We Were Here Tomorrow - Launch Trailer | Steam, PlayStation & XBOX",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=RCEvJUmaddM"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "31초와 39초의 공간과 손에 든 도구를 보고 두 사람이 다른 정보를 갖는다는 제작사 설명을 확인했다.",
+      "design_use": "서로 다른 인물을 맡은 쌍에서 본 사실을 먼저 보존하고, 상대가 보낸 말만 새로운 단서로 쓴다.",
+      "application_status": "학생용 웹 v18에 적용",
+      "limitations": "예고편과 설명을 확인했다. 실제 둘의 협상 과정까지 검증하지 않았다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "두 학생이 다른 인물로 대화할 때 직접 보낸 말을 구별한다. 고치는 동안에는 짝에게 보이지 않는다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-JaB-nrBJFYo",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Total Mayhem Games",
+      "title": "We Were Here Tomorrow - Release Date Reveal Trailer | Steam, PlayStation & XBOX",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=JaB-nrBJFYo"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "28초부터 36초까지 손에 든 도구와 기둥, 책이 바뀌는 모습을 비교했다.",
+      "design_use": "토끼가 아는 정보와 자라가 전달받은 정보를 각자 가진 자료로 구별한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "같은 게임의 다른 예고편이다. 독립된 효과 근거로 중복 계산하지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-T_ZeZAS1myc",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Formal Bat",
+      "title": "TwinLock – Official Trailer | 2-Player Co-op Puzzle Game | Free Demo Nov 10",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=T_ZeZAS1myc"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "8초와 24초, 28초에 색이 다른 물체와 기호, 도구가 놓인 공간을 확인했다.",
+      "design_use": "각 역할이 가진 단서를 말로 전하고 상대가 선택하도록 둔다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "말이 없는 예고편이다. 두 사람이 실제로 어떤 대화를 했는지는 알 수 없다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-sUw6p501FQo",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Ben Again",
+      "title": "Bokura Planet - The Co-op Game Where You Can't Trust Your Own Friend",
+      "year": 2025,
+      "urls": [
+        "https://www.youtube.com/watch?v=sUw6p501FQo"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "40초와 6분 23초의 플레이 화면, 조사 기록의 역할별 시야 설명을 대조했다.",
+      "design_use": "다른 인물의 화면을 그대로 보여 주지 않고 두 사람이 알고 있는 사실이 어떻게 다른지 드러낸다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "2025년 비교 자료다. 제작자 인터뷰가 아니며 학생 간 불신을 조장하는 장치는 제외한다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-SOOw9r6DXk4",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "PlayStation Access",
+      "title": "Blue Prince is The Best Puzzle Game of This Generation",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=SOOw9r6DXk4"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "2분 16초부터 2분 40초까지 자막과 플레이 화면. 진행자가 여러 방에서 본 단서를 메모한 과정을 말한다.",
+      "design_use": "기존 장면 기록에서 상대의 말 한 줄을 다시 찾아갈 수 있게 한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "한 진행자의 경험이다. 학생에게 메모를 의무화할 근거가 되지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-NgrcyNhJujs",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Thinky Games",
+      "title": "Open Up and Say Aha! Cognitive Accessibility in Thinky Games - Kylie Southwell (ThinkyCon 2026)",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=NgrcyNhJujs",
+        "https://thinkygames.com/events/thinkycon/"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "16분 48초부터 17분 24초까지 자막과 발표 화면. 대화를 천천히 읽거나 다시 볼 수 없을 때 생기는 부담을 다룬다.",
+      "design_use": "반응 동작이 끝나도 글을 남긴다. 읽어 주기와 장면 기록에서 그 문장을 다시 만날 수 있게 한다.",
+      "application_status": "학생용 웹 v18에 적용",
+      "limitations": "접근성 논점으로 참고했다. 한국 초등학생의 효과를 검증한 자료는 아니다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "영상이 늦거나 재생되지 않아도 반응과 그림을 남긴다. 선택으로 달라진 한 줄을 기록에서 다시 읽는다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-ygqpRhHxkhY",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Pixel Principles",
+      "title": "I Upgraded the User Interface for My Point & Click Game [Devlog]",
+      "year": 2025,
+      "urls": [
+        "https://www.youtube.com/watch?v=ygqpRhHxkhY"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "4분 55초와 5분 26초의 같은 부엌에서 문 옆에 나타나는 눈과 손 표시를 비교했다.",
+      "design_use": "그림을 만지기 전에 무엇을 할 수 있는지 짧은 동사로 알린다. 같은 행동은 글로도 고르게 한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "2025년 마우스 조작 사례다. 터치 환경에서 포인터를 올려야만 보이는 힌트는 제외한다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-SZVYH-7z7Bo",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Soulstices Dev.",
+      "title": "StoryFlow Editor v2.0.0 - Release Trailer",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=SZVYH-7z7Bo"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "48초와 1분에 대사를 글로 편집하는 화면과 화면 속성을 조정하는 도구를 확인했다.",
+      "design_use": "학생에게 보이는 짧은 말과 사건 조건을 한 화면에서 검토하되 저장 판본은 분리한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "편집 도구 홍보 영상이다. 별도 구매나 연동을 검증하지 않았다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-zo-5oEgGGA8",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "BizzleStudios™",
+      "title": "Dialogue Graph Toolkit Pro for Unity | Visual Node Editor, Live Debugger & 1-Click Scene Setup",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=zo-5oEgGGA8"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "40초의 연결 그래프와 1분 9초부터 1분 30초 사이 대화 편집 및 실행 화면을 확인했다.",
+      "design_use": "어디에서 다른 선택이 같은 장면으로 모이는지 필터로 찾고 직후 반응을 대조한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "Unity용 제품의 시연이다. 성능과 호환성은 확인하지 않았다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-uZgCpi3ANXA",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "SLIME STUDIO",
+      "title": "선택지가 있는 게임, 어떻게 기획하고 만들까? | 개발일지 3",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=uZgCpi3ANXA"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "6분 10초부터 6분 54초까지 자막과 6분 19초, 21초, 24초, 42초, 45초 화면. 사건을 연결하고 원하는 지점의 대사를 바로 확인한다.",
+      "design_use": "같은 진입 기록으로 두 행동을 각각 실행한다. 화면 비교와 재현 절차만 검수 자료에 적용했다.",
+      "application_status": "경로 검증에 적용",
+      "limitations": "개인 개발 과정이다. 저장된 교실 기록에 개발용 건너뛰기를 넣지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "원고의 앞선 사건을 재생해 같은 선택 지점을 두 차례 열고 실제로 한 말과 다음 화면을 대조했다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-sANGsAI3Uis",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "StraySpark Studio",
+      "title": "Godot Dialog System 1.0: write dialogue as text, edit it as a graph (Godot 4.6+)",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=sANGsAI3Uis"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "5초에 글과 그래프를 소개하고 18초에 분기 조건이 든 대본, 35초에 말풍선을 보여 준다.",
+      "design_use": "장면과 선택 ID를 그대로 두고 대사와 반응 조건을 대조한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "도구 소개 영상이다. 왕복 저장의 안정성을 독립 검증하지 않았다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-ybJtvCkionA",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Interactive Fiction Technology Foundation",
+      "title": "NarraScope 2025 - Yarn Spinner Toolbox: Making Your Narratives Sparkle with Free, Open-Source Tools",
+      "year": 2025,
+      "urls": [
+        "https://www.youtube.com/watch?v=ybJtvCkionA"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "15분 50초에 조건이 있는 대사 묶음, 21분에 대본과 그래프를 나란히 표시한다.",
+      "design_use": "같은 장면에 다시 합류할 때 필요한 사실만 골라 첫 문장을 바꾼다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "2025년 강연이다. 예제 조건과 무작위 대사 선택을 그대로 옮기지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-L8KXzyRQIps",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Thinky Games",
+      "title": "Designing with Constraint Solvers - Moritz Laass (ThinkyCon 2026)",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=L8KXzyRQIps",
+        "https://thinkygames.com/events/thinkycon/"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "13분 24초부터 13분 47초까지 자막과 시연. 가능한 풀이가 많이 생기면 비슷한 결과를 걸러 내는 과정을 다룬다.",
+      "design_use": "여러 조합 중 학생에게 다르게 읽힐 근거를 찾기 어려운 쌍을 추렸다.",
+      "application_status": "경로 검증에 적용",
+      "limitations": "격자 퍼즐 풀이를 분류한 사례다. 같은 결과가 나와야 하는 문학적 이유까지 자동 판정할 수 없다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ],
+      "application_history": [
+        {
+          "date": "2026-12-14",
+          "actor": "main",
+          "scope": "조사 당시 상태는 “개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.”였다. 앞서 확인한 구간을 활용했다.",
+          "application": "같은 조건에서 선택의 차이가 곧바로 나타나는지, 뒤늦게 드러나는지 분리해 살폈다.",
+          "evidence": "docs/development/선택의-여파-2026-12-14/검증결과.md"
+        }
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-brUAfP_J6yc",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "NDC",
+      "title": "[NDC26-게임기획] '오딘', '카르누타', '아브라카후' 사례로 보는 보드게임 코어 메커니즘 디자인",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=brUAfP_J6yc"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "16분 38초부터 17분 28초까지 자막과 발표 화면. 작성한 규칙이 실제 플레이에서 어떤 경험을 만드는지 시험한다.",
+      "design_use": "작품마다 두 갈래의 실제 화면을 대조하고 학생이 차이를 자기 말로 설명하는지 별도로 확인한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "보드게임 기획 사례다. 실제 학습 효과는 교실에서 확인해야 한다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-cifu-m73gkU",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "NDC",
+      "title": "[NDC26-인공지능] [AI는 스토리텔링의 꿈을 꾸는가?] 게임 내러티브 기획에서 생성형 AI 활용과 인간의 재미 판단",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=cifu-m73gkU"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "20분 41초부터 22분 10초까지 자막과 발표 화면. 플레이 감각을 확인하며 고치는 일과 반복 데이터 작업을 구별한다.",
+      "design_use": "비슷한 결과 찾기와 재생은 자동화하고 인물의 말투, 사실과 짐작, 재미는 원고와 화면을 보고 판단한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "발표자의 제작 경험이다. 학생 대사 생성이나 학생 글의 외부 전송 근거로 사용하지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-1OfHPADyB6s",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "Godot Engine",
+      "title": "That UI looks dope, wish it wasn’t so hard to read tho – Henni – GodotCon 2026",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=1OfHPADyB6s"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "25분 1초에 배경 위 글자의 굵기 비교, 26분 53초에 글자 크기와 사용 조건을 설명하는 슬라이드를 확인했다.",
+      "design_use": "삽화 바깥 여백에 한 문장을 두고 배경 대비, 확대, 긴 한글 문장의 줄바꿈을 함께 본다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "영문 활자 시연을 한글 크기 수치로 환산하지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-grlT05JkAJ0",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "GameDistribution",
+      "title": "Are You Optimizing Your Web Game for the Wrong Players?",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=grlT05JkAJ0"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "6분 3초부터 6분 20초까지 자막과 화면에서 기기 모의 시험의 한계를 설명한다. 11분 38초의 터치 영역 안내도 봤다.",
+      "design_use": "반응 영상 요청을 막은 검사와 교실 패드에서 실제 첫 반응을 재는 검사를 나눈다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "인터뷰의 기준 수치를 우리 앱의 성능 보장치로 사용하지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
+    },
+    {
+      "id": "GAME-YT-20261214-d8HF2WPcHqU",
+      "category": "ui_reference",
+      "document_type": "youtube_video",
+      "organization": "",
+      "title": "Where Every Millisecond Counts: Optimizing Godot for Low-Spec Devices",
+      "year": 2026,
+      "urls": [
+        "https://www.youtube.com/watch?v=d8HF2WPcHqU"
+      ],
+      "accessed_on": "2026-12-14",
+      "read_level": "sampled_video_frames",
+      "read_scope": "46분부터 47분 사이 질의응답 화면과 자막에서 기기별 측정 조건을 고정하는 문제를 다룬다.",
+      "design_use": "같은 가로 기기와 경로, 캐시 조건을 맞춰 변경 전후를 비교한다.",
+      "application_status": "개발 기법 비교와 검수 자료에 참고. 학생용 앱 미적용.",
+      "limitations": "XR과 Godot 중심의 질의응답이다. 웹 기기에서 속도가 개선됐다는 근거가 되지 않는다.",
+      "rights": "공개 영상 링크와 관찰 요약만 기록했다. 영상·자막·음원을 앱이나 검수 자료에 복제하지 않았다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/게임-개발-기법-2026-12-14/README.md",
+        "output/development/game-techniques-2026-12-14/hydrogen.md"
+      ]
     }
   ],
   "archived_catalogs": [
@@ -21612,7 +22682,7 @@
     "LD20261106-FAIL-SHAREDINQUIRY: 없음. HTTP 403. 근거로 사용하지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json",
     "LD20261106-FAIL-GREEN2014: 검색 미리보기의 초록. Oxford PDF URL은 시간 초과. 전문을 읽기 전에는 설계 근거로 쓰지 않음. 원기록 output/development/learning-design-cursor-2026-11-06/sources.json"
   ],
-  "updated_at": "2026-12-09T13:10:19+09:00",
+  "updated_at": "2026-12-14T23:57:43+09:00",
   "implementation_records": [
     {
       "id": "FULL-STORY-20261129",
@@ -22368,6 +23438,61 @@
         "web/tests/remembered-class-browser.mjs"
       ],
       "limits": "로컬 서버 및 Chrome 가로 화면 검증. 공식·학교 자료와 교사 리뷰의 근거 수준을 구분함."
+    },
+    {
+      "id": "CHOICE-FILM-20261214",
+      "date": "2026-12-14",
+      "reference_ids": [
+        "CHOICE-FILM-20261214-WxssH8Yi8yg",
+        "CHOICE-FILM-20261214-F0VPVd0YSI8",
+        "CHOICE-FILM-20261214-MqiVPoZjn8I",
+        "CHOICE-FILM-20261214-VS3gJRljfcA",
+        "CHOICE-FILM-20261214-ICLnRTGlrF4",
+        "CHOICE-FILM-20261214-_W9iNdhjnaE",
+        "CHOICE-FILM-20261214-g9N_tyMyMOw",
+        "CHOICE-FILM-20261214-DL0vFRTvdC0",
+        "CHOICE-FILM-20261214-nmxuhGF1yj8",
+        "CHOICE-FILM-20261214-Mu0QmR7giM0",
+        "CHOICE-FILM-20261214-Wc3fghSJvBM",
+        "CHOICE-FILM-20261214-PvO5PFHOZ7Y",
+        "CHOICE-FILM-20261214-AhSrBFFz8RU",
+        "CHOICE-FILM-20261214-B_mQejFOYd8",
+        "CHOICE-FILM-20261214-6plWwxtkAjQ",
+        "CHOICE-FILM-20261214-h3-HZu0HXzs"
+      ],
+      "implemented": "다섯 작품에서 선택이 확인된 뒤 왼쪽 그림에 무음 동작을 한 번 재생한다. 그림을 눌러야 하는 장면에서는 빈 모서리를 쓴다.",
+      "evidence_paths": [
+        "docs/development/선택과-반응-2026-12-14/영상-연출.md",
+        "evidence/media/choice-clips-20261214.json",
+        "web/tests/choice-clips-browser.mjs"
+      ],
+      "limits": "기존에 제작한 16개 구간에 한한다. 웹 브라우저로 확인했고 실제 수업에서의 반응은 조사하지 않았다."
+    },
+    {
+      "id": "CHOICE-ECHOES-20261214",
+      "date": "2026-12-14",
+      "reference_ids": [
+        "GAME-YT-20261214-MG9Qv1rtk-M",
+        "GAME-YT-20261214-upISAkPBahQ",
+        "GAME-YT-20261214-uZgCpi3ANXA",
+        "GAME-YT-20261214-lDwMkE5JiEM",
+        "GAME-YT-20261214-YoiyQkM2dHM",
+        "GAME-YT-20261214-O2UOWdz4lxE",
+        "GAME-YT-20261214-0iBTHiVi9RA",
+        "GAME-YT-20261214-RCEvJUmaddM",
+        "GAME-YT-20261214-NgrcyNhJujs",
+        "GAME-YT-20261214-L8KXzyRQIps"
+      ],
+      "implemented": "다섯 작품에서 선택을 받은 인물의 반응, 그림으로 고르는 행동, 뒤에 떠오르는 기억과 이미 본 두 길의 비교를 연결했다.",
+      "evidence_paths": [
+        "docs/development/게임-개발-기법-2026-12-14/영상.md",
+        "docs/development/선택의-여파-2026-12-14/개발계획.md",
+        "docs/development/선택의-여파-2026-12-14/검증결과.md",
+        "web/tests/choice-echoes-browser.mjs",
+        "web/tests/played-fork-browser.mjs",
+        "evidence/media/choice-echoes-20261214.json"
+      ],
+      "limits": "유튜브는 연출과 검증 방법을 비교할 때 참고했다. 새 구간은 프로젝트가 보관한 영상에서 편집했다. 브라우저 검사는 수업 효과를 나타내지 않는다."
     }
   ]
 }

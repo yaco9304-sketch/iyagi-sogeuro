@@ -15,7 +15,7 @@ export function connectedResume({ work, role }: { work: WorkId; role: string }) 
       if (!value.world.revision) return null;
       const rawView = ensembleWorldView(value.world, 'me');
       const view = current({ ...rawView, text: princeProseText(rawView, value.proseEdition) });
-      return { role: view.role, text: view.text, title: view.title, complete: view.node === 'end' };
+      return { id:value.id, role: view.role, text: view.text, title: view.title, complete: view.node === 'end' };
     } catch { /* Opening the destination keeps its existing recovery path. */ }
   }
   return null;

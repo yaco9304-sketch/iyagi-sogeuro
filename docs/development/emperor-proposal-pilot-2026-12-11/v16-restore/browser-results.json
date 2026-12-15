@@ -1,0 +1,176 @@
+{
+  "browser": "158.0.8127.108",
+  "sizes": {
+    "tablet": {
+      "width": 1024,
+      "height": 768
+    },
+    "phone": {
+      "width": 844,
+      "height": 390
+    },
+    "smallPhone": {
+      "width": 667,
+      "height": 375
+    },
+    "laptop": {
+      "width": 1366,
+      "height": 768
+    }
+  },
+  "results": [
+    {
+      "edition": "ensemble-v16",
+      "offer": "together",
+      "speech": "폐하, 저와 함께 베틀을 보러 가시지요.",
+      "text": "신하가 옷감을 확인해 볼 방법을 내놓았다. 아까는 보고를 받고 곧장 준비를 이어 갈 생각이었는데, 이제는 그 준비를 언제 시작할지도 내가 정할 일이다. 방법을 정했다고 해서 직공들의 베틀을 살핀 것은 아니다.\n\n내가 직접 가면 신하가 보았다는 자리 앞에 서게 된다. 지금은 출발하지 않고, 확인되기 전까지 준비를 멈추도록 할 수도 있다. 내 말이 떨어지면 주변 사람들도 그에 맞춰 움직인다.",
+      "action": "inspect",
+      "next": "inspection",
+      "pages": {
+        "tablet": 1,
+        "phone": 3,
+        "smallPhone": 4,
+        "laptop": 1
+      },
+      "offlineCheck": false
+    },
+    {
+      "edition": "ensemble-v16",
+      "offer": "hold",
+      "speech": "폐하, 옷감을 볼 때까지 행진 준비를 미루면 어떨까요?",
+      "text": "신하가 옷감을 확인해 볼 방법을 내놓았다. 아까는 보고를 받고 곧장 준비를 이어 갈 생각이었는데, 이제는 그 준비를 언제 시작할지도 내가 정할 일이다. 방법을 정했다고 해서 직공들의 베틀을 살핀 것은 아니다.\n\n내가 직접 가면 신하가 보았다는 자리 앞에 서게 된다. 지금은 출발하지 않고, 확인되기 전까지 준비를 멈추도록 할 수도 있다. 내 말이 떨어지면 주변 사람들도 그에 맞춰 움직인다.",
+      "action": "hold",
+      "next": "weavers-press",
+      "pages": {
+        "tablet": 1,
+        "phone": 3,
+        "smallPhone": 4,
+        "laptop": 1
+      },
+      "offlineCheck": false
+    },
+    {
+      "edition": "ensemble-v16-emperor-pilot",
+      "offer": "together",
+      "speech": "폐하, 저와 함께 베틀을 보러 가시지요.",
+      "text": "베틀에 다녀온 신하의 보고를 들었다. 나는 아직 베틀을 보지 못했다. 신하와 함께 가면 거기에 무엇이 있는지 내 눈으로 볼 수 있다. 다만 직공들은 내가 무슨 말을 할지 기다릴 것이다. 지금 가 볼지, 행진 준비를 미룰지는 내가 정한다.",
+      "action": "inspect",
+      "next": "inspection",
+      "pages": {
+        "tablet": 1,
+        "phone": 2,
+        "smallPhone": 2,
+        "laptop": 1
+      },
+      "offlineCheck": false
+    },
+    {
+      "edition": "ensemble-v16-emperor-pilot",
+      "offer": "hold",
+      "speech": "폐하, 옷감을 볼 때까지 행진 준비를 미루면 어떨까요?",
+      "text": "베틀에 다녀온 신하의 보고를 들었다. 나는 아직 옷감이 있는지 직접 확인하지 못했다. 행진 준비를 미루면 베틀을 살펴볼 시간이 생긴다. 대신 행진을 기다리는 사람들에게 까닭을 말해야 한다. 준비를 미룰지, 지금 베틀에 가 볼지는 내가 정한다.",
+      "action": "hold",
+      "next": "weavers-press",
+      "pages": {
+        "tablet": 1,
+        "phone": 2,
+        "smallPhone": 2,
+        "laptop": 1
+      },
+      "offlineCheck": false
+    },
+    {
+      "downstream": {
+        "action": "inspect",
+        "ending": "끝까지 걸은 행진",
+        "source": "신하의 말, 임금의 말",
+        "choice": "임금 · 제안을 듣고 직접 옷감을 확인하러 가기",
+        "pairActions": [
+          {
+            "pair": 1,
+            "proposal": "together",
+            "decision": "inspect",
+            "label": "제안을 듣고 직접 옷감을 확인하러 가기"
+          },
+          {
+            "pair": 2,
+            "proposal": "hold",
+            "decision": "hold",
+            "label": "확인 전에는 준비를 진행하지 않기"
+          }
+        ]
+      }
+    },
+    {
+      "edition": "ensemble-v16-emperor-pilot",
+      "offer": "together",
+      "speech": "행진 준비를 먼저 미루고 싶습니다.",
+      "text": "베틀에 다녀온 신하의 보고를 들었다. 나는 아직 베틀을 보지 못했다. 신하와 함께 가면 거기에 무엇이 있는지 내 눈으로 볼 수 있다. 다만 직공들은 내가 무슨 말을 할지 기다릴 것이다. 지금 가 볼지, 행진 준비를 미룰지는 내가 정한다.",
+      "action": "hold",
+      "next": "weavers-press",
+      "pages": {
+        "tablet": 1,
+        "phone": 2,
+        "smallPhone": 2,
+        "laptop": 1
+      },
+      "offlineCheck": true
+    },
+    {
+      "edition": "ensemble-v16-emperor-pilot",
+      "offer": "hold",
+      "speech": "지금 함께 베틀을 보러 가시지요.",
+      "text": "베틀에 다녀온 신하의 보고를 들었다. 나는 아직 옷감이 있는지 직접 확인하지 못했다. 행진 준비를 미루면 베틀을 살펴볼 시간이 생긴다. 대신 행진을 기다리는 사람들에게 까닭을 말해야 한다. 준비를 미룰지, 지금 베틀에 가 볼지는 내가 정한다.",
+      "action": "inspect",
+      "next": "inspection",
+      "pages": {
+        "tablet": 1,
+        "phone": 2,
+        "smallPhone": 2,
+        "laptop": 1
+      },
+      "offlineCheck": true
+    },
+    {
+      "downstream": {
+        "action": "hold",
+        "ending": "끝까지 걸은 행진",
+        "source": "신하의 말, 임금의 말",
+        "choice": "임금 · 확인 전에는 준비를 진행하지 않기",
+        "pairActions": [
+          {
+            "pair": 1,
+            "proposal": "together",
+            "decision": "hold",
+            "label": "확인 전에는 준비를 진행하지 않기"
+          },
+          {
+            "pair": 2,
+            "proposal": "hold",
+            "decision": "inspect",
+            "label": "제안을 듣고 직접 옷감을 확인하러 가기"
+          }
+        ]
+      }
+    },
+    {
+      "speechLength": 0,
+      "pages": {
+        "tablet": 1,
+        "phone": 2,
+        "smallPhone": 2,
+        "laptop": 1
+      }
+    },
+    {
+      "speechLength": 500,
+      "pages": {
+        "tablet": 1,
+        "phone": 2,
+        "smallPhone": 2,
+        "laptop": 1
+      }
+    }
+  ],
+  "errors": []
+}

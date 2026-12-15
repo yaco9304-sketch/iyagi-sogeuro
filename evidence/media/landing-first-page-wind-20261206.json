@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-06",
+  "title": "첫 장의 바람",
+  "status": "랜딩 청취 시안",
+  "creator": "Codex가 이 작업에서 선율·화성·리듬을 쓰고 편곡·렌더링",
+  "brief": "들어오자마자 인상적인 첫 소절, 수채화 삽화와 책을 고르는 랜딩에 어울리는 음악",
+  "tool": "Codex original composition; VSCO 2 CE single-note recordings, NumPy, SciPy, FFmpeg and LAME",
+  "model": "실제 음원을 별도 생성 모델에 요청하지 않음. 악보 작성과 샘플 및 합성 음색 렌더링.",
+  "reference": "현재 랜딩과 Amberlight의 120.70초 시작 큐. 사용자가 보낸 history-war의 타이틀 음원 도입부는 음량 비교에만 사용했다. 두 기존 음원에서 샘플이나 선율을 가져오지 않았다.",
+  "format": "48초, 6/8박자 32마디, 점4분음표=80, D장조, 44.1kHz 스테레오 MP3 192kbit/s",
+  "file": {
+    "path": "output/development/landing-score-2026-12-06/first-page-wind.mp3",
+    "bytes": 1153724,
+    "sha256": "10fe26f7a54c922061eedf579e03f84f5b667c2761df2937507a4a97dea63e0f"
+  },
+  "sources": {
+    "single_notes": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "sample_license": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+    "recording_credit": "Sam Gossner and Simon Dalzell; sample cutting by Elan Hickler / Soundemote",
+    "files_with_hashes": "output/development/landing-score-2026-12-06/samples.json",
+    "second_plucked_timbre": "직접 설계한 배음·감쇠·미세한 음높이 굴곡으로 합성. 실제 국악기 녹음으로 표시하지 않는다."
+  },
+  "rights": "악기 녹음의 CC0-1.0은 그 입력 샘플에 적용된다. 곡의 별도 공개 라이선스는 지정하지 않았다.",
+  "score": "output/development/landing-score-2026-12-06/compose.py",
+  "input_fetch": "output/development/landing-score-2026-12-06/instruments.py",
+  "mastering": "먼저 compose.py로 44.1kHz PCM 렌더. FFmpeg gain linear 1.57 first 2 s → 1.26 at 5 s, then 1.26; limiter 0.84, attack 3ms release 70ms, latency compensation. libmp3lame 192k CBR, Xing gapless.",
+  "measurements": {
+    "source": "최종 MP3를 디코드한 FFmpeg EBU R128 측정, 프리뷰 재생 음량 배율 적용 전",
+    "opening_0_to_2s_LUFS": -11.82,
+    "from_12s_6s_LUFS": -20.5,
+    "whole_LUFS": -15.95,
+    "whole_dBTP": -1.64,
+    "duration_after_gapless_decode_s": 48,
+    "first_10ms_RMS_dBFS": -12.9,
+    "loop_boundary_sample_difference_dBFS": -46.95
+  },
+  "comparison": {
+    "local_page": "output/development/landing-score-2026-12-06/listen.html",
+    "current_landing_volume": 0.3,
+    "old_cue_seconds": 120.7,
+    "old_title": "Amberlight",
+    "old_author": "Scott Buckley",
+    "old_source": "https://www.scottbuckley.com.au/library/amberlight/",
+    "old_license": "https://creativecommons.org/licenses/by/4.0/",
+    "user_reference": "https://history-war.onrender.com",
+    "other_recording_in_new_composition": false
+  },
+  "tested": [
+    {
+      "engine": "Chromium",
+      "a": {
+        "start": 0.157801,
+        "vol": 0.3,
+        "duration": 48,
+        "video": 1694
+      },
+      "old": {
+        "start": 120.713619,
+        "vol": 0.3
+      }
+    },
+    {
+      "engine": "WebKit",
+      "a": {
+        "start": 0.17896683333674446,
+        "vol": 0.3,
+        "duration": 48.03918367346939,
+        "video": 540
+      },
+      "old": {
+        "start": 120.73596441668924,
+        "vol": 0.3
+      }
+    }
+  ],
+  "http_preview_verification": [
+    {
+      "engine": "Chromium",
+      "a": {
+        "start": 0.156297,
+        "vol": 0.3,
+        "duration": 48,
+        "video": 1694
+      },
+      "old": {
+        "start": 120.71219,
+        "vol": 0.3
+      }
+    },
+    {
+      "engine": "WebKit",
+      "a": {
+        "start": 0.1812189816702926,
+        "vol": 0.3,
+        "duration": 48.03918367346939,
+        "video": 540
+      },
+      "old": {
+        "start": 120.71587058336009,
+        "vol": 0.3
+      }
+    }
+  ]
+}

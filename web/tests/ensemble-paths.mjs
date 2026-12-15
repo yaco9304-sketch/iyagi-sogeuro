@@ -23,13 +23,13 @@ export function surveyPaths(episode, edition, from = createEnsembleWorld(episode
   const empty = paths => ({ paths, chars: 0, choices: 0, roleChars: [0, 0], roleChoices: [0, 0] });
   const problems = [], reached = new Set(), memo = new Map();
   let early = 0;
-  const walk = (id, facts) => {
-    const key = id + JSON.stringify(fields[id].map(field => facts[field]));
+  const walk = (id, facts, arrival) => {
+    const key = id + '/' + (arrival?.length ?? 0) + JSON.stringify(fields[id].map(field => facts[field]));
     if (memo.has(key)) return memo.get(key);
     const node = work.nodes[id], result = {};
     reached.add(id);
     if (!matches(facts, node.requires)) problems.push(`requires fails at ${id}`);
-    const size = ((node.variants ?? []).find(item => matches(facts, item.when))?.text ?? node.text).length;
+    const size = arrival?.length ?? ((node.variants ?? []).find(item => matches(facts, item.when))?.text ?? node.text).length;
     const choices = node.choices.filter(item => matches(facts, item.when));
     if (!choices.length) problems.push(`no choice at ${id}`);
     for (const item of choices) {
@@ -40,7 +40,12 @@ export function surveyPaths(episode, edition, from = createEnsembleWorld(episode
         const ending = work.endings.find(candidate => matches(after, candidate.when));
         if (!ending) problems.push(`no ending after ${id}/${item.id}`);
         sub = { [ending?.id ?? 'none']: empty(1) };
-      } else sub = walk(item.next, after);
+      } else {
+        const destination = work.nodes[item.next];
+        const arrival = (!node.private || item.public) && (item.actor ?? node.actor) !== destination.actor
+          ? destination.arrivals?.[id]?.[item.id] : undefined;
+        sub = walk(item.next, after, arrival);
+      }
       for (const [ending, total] of Object.entries(sub)) {
         const sum = result[ending] ??= empty(0);
         sum.paths += total.paths;

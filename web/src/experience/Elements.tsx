@@ -15,7 +15,7 @@ export function Button({ action, store, children, primary = false, disabled = fa
   return <button id={target} type="button" className={primary ? 'primary' : undefined} data-do={action} aria-haspopup={['reading', 'history', 'scene'].includes(action) ? 'dialog' : undefined} aria-controls={['reading', 'history', 'scene'].includes(action) ? 'reading' : undefined} disabled={disabled} onClick={() => { void commands[action](); }}>{children}</button>;
 }
 let lastLoadedArt: { scopeKey: string; art: Art } | null = null;
-export function SceneImage({ art, role = '', store, scopeKey = '' }: { art: Art | null; role?: string; store: EnsembleStore; scopeKey?: string }) {
+export function SceneImage({ art, role = '', store, scopeKey = '', cue }: { cue?: ReactNode; art: Art | null; role?: string; store: EnsembleStore; scopeKey?: string }) {
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState<{ scopeKey: string; art: Art } | null>(() => {
     if (!art) return null;
@@ -40,12 +40,13 @@ export function SceneImage({ art, role = '', store, scopeKey = '' }: { art: Art 
   const pending = active.src !== art.src ? art : null;
   return <figure className="scene-figure">
     <button id="open-scene" type="button" className="scene-open" data-do="scene" aria-label={`장면 크게 보기: ${active.alt}`} aria-haspopup="dialog" disabled={failed} onClick={() => store.open('scene', active)}>
-      <img data-scene-image data-whole-composition={active.keepTogether || undefined} style={active.focus ? { objectPosition: active.focus } : undefined} src={active.small ?? active.src} srcSet={active.small ? `${active.small} 640w, ${active.src} ${active.width}w` : undefined} sizes={active.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} width={active.width} height={active.height} alt={active.alt} fetchPriority="high" hidden={failed}
+      <img data-scene-image data-plate={active.frameGesture ? (active.width / active.height > 1.5 ? 'wide' : 'standard') : undefined} data-whole-composition={active.keepTogether || undefined} style={active.focus ? { objectPosition: active.focus } : undefined} src={active.small ?? active.src} srcSet={active.small ? `${active.small} 640w, ${active.src} ${active.width}w` : undefined} sizes={active.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} width={active.width} height={active.height} alt={active.alt} fetchPriority="high" hidden={failed}
         onLoad={() => { if (scopeKey) lastLoadedArt = { scopeKey, art: active }; setShown({ scopeKey, art: active }); }}
         onError={() => setFailed(true)} />
       {pending ? <img key={pending.src} className="scene-image-preload" src={pending.small ?? pending.src} srcSet={pending.small ? `${pending.small} 640w, ${pending.src} ${pending.width}w` : undefined} sizes={pending.small ? '(min-width: 1000px) 46vw, 90vw' : undefined} alt="" aria-hidden="true"
         onLoad={() => { if (scopeKey) lastLoadedArt = { scopeKey, art: pending }; setFailed(false); setShown({ scopeKey, art: pending }); }}
         onError={() => { setShown({ scopeKey, art: pending }); setFailed(true); }} /> : null}
+      {cue}
       <span className="scene-image-fallback" hidden={!failed}>장면 그림을 불러오지 못했어요.</span>
       <span className="scene-expand" aria-hidden="true" hidden={failed}>⤢</span>
     </button>
@@ -60,7 +61,7 @@ export function Heading({ scene, inBook = false }: { scene: Scene; inBook?: bool
   const heading = <h1 id="stage-title" tabIndex={-1}>{view.title}</h1>;
   return <>
     {inBook ? <header className="paper-scene-heading">
-      <div className="paper-page-meta"><p className="progress">나, {view.role}{!solo && ` · ${mode}`}</p><FullStoryButton work={view.episode} title={work.title} /></div>
+      <div className="paper-page-meta"><p className="progress">나, {view.role}{!solo && ` · ${mode}`}</p><FullStoryButton work={view.episode} title={work.title} personal={solo} /></div>
       {heading}
       <p className="paper-progress">{progress} · 가상 체험</p>
     </header> : <div className="stage-head">

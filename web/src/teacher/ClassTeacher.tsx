@@ -1,3 +1,6 @@
+import { ReadingReview, ReadingResults, focusReadingRecord, type ReadingTarget } from "./ReadingReview.js";
+import { ReadingMonitor, learningReasons, ServerTime } from "./ReadingMonitor.js";
+import { ClassDiscoveries } from './ClassDiscoveries.js';
 import { ExchangeSelect, ResponseHistory } from '../components/FeedbackNote.js';
 import { canRecoverReply } from '../contracts/writing-feedback.js';
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -6,6 +9,7 @@ import { ClassArrival } from "./ClassArrival.tsx";
 import { ClassInvitation } from "./ClassInvitation.tsx";
 import { LiveGroups } from "./LiveGroups.tsx";
 import { ChoiceDistribution } from "./ChoiceDistribution.tsx";
+import { WritingObservations } from './LessonSupport.js';
 import { TeacherPrinceSynopsis } from "./TeacherPrinceSynopsis.tsx";
 import { TestSeats } from "./TestSeats.tsx";
 import { MoveStudent, GroupingTools, Assignments, TimerNotice, ClassProgress, OpsReport } from "./ClassOps.tsx";
@@ -356,6 +360,16 @@ function During({ state, store, checkOnly, onFilter }: StateProps & { checkOnly:
   const reading = isReadingActivity(snapshot);
   return (
     <>
+      <ServerTime at={state.checkedAt} offline={state.unavailable} refresh={store.refresh} />
+      {snapshot.groups[0]?.readingStages.length ?
+        <ReadingMonitor snapshot={snapshot} offline={state.unavailable}
+          store={{navigate(view,number,id) {
+            if (view==="writing") void store.openWriting(number,id);
+            else store.navigate("group",number);
+          }}} /> : <div className="reading-totals"><b>입장 {snapshot.groups.reduce((n,g)=>n+g.players.length,0)}명</b>
+        {[...new Set(snapshot.groups.map(g=>g.phase==="playing" ? g.stage : g.phase))].map(stage=>
+          <span key={stage}>{stage==="lobby"?"입장 중":labels[stage] ?? stage} {snapshot.groups.filter(g=>(g.phase==="playing"?g.stage:g.phase)===stage).reduce((n,g)=>n+g.players.filter(p=>!g.participation?.excluded.some(x=>x.id===p.id)).length,0)}명</span>)}
+      </div>}
       <LiveGroups checkOnly={checkOnly} onFilter={onFilter} groups={snapshot.groups.map(group => {
         const playing = group.phase === "playing";
         const waiting = group.waiting.join(", ");
@@ -365,10 +379,11 @@ function During({ state, store, checkOnly, onFilter }: StateProps & { checkOnly:
         const detail = waiting ? `다음 행동 · ${waiting}` : !group.canAdvance && !definition && !reading && facilitator ? `${facilitator.nickname} · 쪽 넘김` : "";
         return {
           number: group.number,
+          readingChecks:state.unavailable ? 0 : group.live.filter(row=>learningReasons(row).length).length,
           status,
           teacherTurn: playing && !group.paused && group.canAdvance,
           progress: playing ? [{ label: activity, detail }].filter(item => item.label || item.detail) : [],
-          disconnected: group.phase === "closed" ? [] : group.players.filter(player => !player.connected && !group.participation?.excluded.some(seat => seat.id === player.id)).map(player => player.nickname),
+          disconnected: state.unavailable || group.phase === "closed" ? [] : group.players.filter(player => !player.connected && !group.participation?.excluded.some(seat => seat.id === player.id)).map(player => player.nickname),
           writing: !snapshot.writingVersion ? "학생 기기에 글 보관" : group.writingSubmitted === null ? "학생 글 보기에서 제출 확인" : `학생 글 ${group.writingSubmitted}명 제출`,
           insight: group.insight,
         };
@@ -888,9 +903,32 @@ function WritingPanel(props: StateProps) {
     group = s.navigation.at(-1) === "writing" ? s.writingGroup : null,
     records = w?.records.filter(record => group === null || record.group === group) ?? [];
   const [filter, setFilter] = useState<'all' | 'pending' | 'sent'>('all');
+  const rows = w?.support.filter(row=>!row.excluded && (group===null || row.group===group)) ?? [];
+  const [target,setTarget]=useState<ReadingTarget|null>(s.focusStudent ? {participant:s.focusStudent} : null);
+  useLayoutEffect(()=>{
+    if (!target || s.writingLoading || !w) return;
+    const row=rows.find(item=>item.participant===target.participant);
+    const details=row && document.getElementById('writing-'+row.round+'-'+row.participant);
+    if (details instanceof HTMLDetailsElement) {
+      focusReadingRecord(details,target.taskId);
+      setTarget(null);
+    }
+  },[target,s.writingLoading,w]);
+  function review(id:string) {
+    const row=rows.find(item=>item.participant===id);
+    const live=s.snapshot?.groups.find(g=>g.number===row?.group)?.live.find(item=>item.id===id);
+    return row && live && w?.guide && <ReadingReview guide={w.guide} row={row} live={live} store={store}
+      locked={s.busy || s.writingLoading || s.revoked || s.unavailable}/>;
+  }
   const hasFeedback = (record: RecordView) => Boolean(record.document.feedback?.text && record.document.feedback.writingRevision === record.document.revision);
   const sent = records.filter(hasFeedback).length;
-  const visible = records.filter(record => filter === 'all' || hasFeedback(record) === (filter === 'sent'));
+  // Render one stable details element per seat. The first submission can
+  // arrive while the teacher is still composing a question in that element.
+  const seats = rows.map(row=>({...row,record:records.find(r=>r.document.participant===row.participant)}));
+  const visible = [
+    ...seats,
+    ...records.filter(r=>!seats.some(row=>row.record===r)).map(record=>({...record.document,group:record.group,record})),
+  ].filter(({record})=>filter==='all' || (record && hasFeedback(record)===(filter==='sent')));
   return (
     <section id="teacher-writing">
       {s.recovery && s.snapshot?.groups.some(g => g.number === s.recovery?.group && g.phase === 'closed') && <RecoveryCode {...props}/>}
@@ -904,6 +942,7 @@ function WritingPanel(props: StateProps) {
       >
         {w ? "학생 글 새로 불러오기" : "학생 글 보기"}
       </button>
+      {w?.guide && <p className="small">학생이 보낸 글과 답은 이 화면에 자동으로 나타납니다.</p>}
       <div id="writing-content">
         {s.writingError ? (
           <p className="problem" role="alert">
@@ -913,12 +952,12 @@ function WritingPanel(props: StateProps) {
         {s.writingLoading ? (
           <p role="status">학생 글을 불러오고 있어요.</p>
         ) : null}
-        {!w ? null : w.deleted ? (
+        {s.snapshot?.writingDeleted || w?.deleted ? (
           <>
             <p role="status">서버 수집 글을 지웠습니다.</p>
             <p className="small">학생 기기에 남은 글은 지우지 않았습니다.</p>
           </>
-        ) : (
+        ) : !w ? null : (
           <>
             <p>
               제출 {records.length}건 · 보관 종료{" "}
@@ -970,15 +1009,15 @@ function WritingPanel(props: StateProps) {
               <button type="button" aria-pressed={filter === 'sent'} onClick={() => setFilter('sent')}>피드백 보냄 {sent}</button>
             </div>}
             {records.length > 0 && !visible.length && <p role="status">{filter === 'pending' ? '모든 글의 최신 제출본에 피드백을 보냈습니다.' : '최신 제출본에 피드백을 보낸 글이 없습니다.'}</p>}
-            {visible.map((r) => (
+            {visible.map(({record:r,round,participant,nickname,group:groupNumber}) => (
               <details
-                key={`${r.document.round}:${r.document.participant}`}
-                id={`writing-${r.document.round}-${r.document.participant}`}
+                key={`${round}:${participant}`}
+                id={`writing-${round}-${participant}`}
               >
                 <summary>
-                  {r.group}모둠 {r.document.nickname} · 제출{" "}
-                  {r.document.revision}회 · {hasFeedback(r) ? '피드백 보냄' : '피드백 전'}
+                  {groupNumber}모둠 {nickname} · {r ? <>제출 {r.document.revision}회 · {hasFeedback(r) ? '피드백 보냄' : '피드백 전'}</> : '제출 전'}
                 </summary>
+                {r && <>
                 {s.snapshot?.writingVersion !== readingWritingVersion ? (
                   <>
                     <h3>직접 쓴 대사</h3>
@@ -1020,11 +1059,17 @@ function WritingPanel(props: StateProps) {
                     ))}
                   </>
                 ) : null}
+                {r.reflections.length > 0 && <WritingObservations key={[s.snapshot?.code,r.document.round,r.document.participant,r.document.revision].join('/')} checks={r.observationMask} earlier={r.earlierObservations} save={(i,checked) => store.saveObservation(r.document,i,checked)} disabled={s.busy || s.writingLoading || s.revoked || s.unavailable} />}
+                </>}
+                {review(participant)}
+                {r && <>
                 <FeedbackForm {...props} record={r} />
                 {canRecoverReply(s.snapshot?.groups,r.group,r.document.participant,r.note) &&
                   <Command {...props} command={{type:"recover",group:r.group,player:r.document.participant}}>답장을 다시 열 복구코드 받기</Command>}
+                </>}
               </details>
             ))}
+            {w.guide && rows.length>0 && <ReadingResults guide={w.guide} records={rows} open={next=>{setFilter('all');setTarget(next)}}/>}
           </>
         )}
       </div>
@@ -1341,7 +1386,7 @@ export function ClassTeacher({ store, studentBase = "" }: Props) {
           )}
         </>
       ) : null}
-      {body}
+      {body}{(view === 'during' || view === 'after') && s && <ClassDiscoveries map={s.discoveries}/>}
       {state.session && s && !state.revoked && operational ? (
         <>
           {state.session.teacherKey ? (

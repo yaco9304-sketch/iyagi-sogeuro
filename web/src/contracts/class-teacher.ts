@@ -1,4 +1,6 @@
-import { parseExchange, parseNote } from './writing-feedback.ts';
+import { parseGuide, parseLiveReading, parseAid } from "./reading-coach.ts";
+import { parseDiscoveries } from './class-discoveries.ts';
+import { observationMarks, parseExchange, parseNote } from './writing-feedback.ts';
 import { parseReflection } from "./class-reflection.ts";
 import { array, object, text, numeric, logical, workId, isWorkId } from "./common.ts";
 import { classCode, teacherToken } from "./teacher.ts";
@@ -163,7 +165,7 @@ export function parseClassSnapshot(value: unknown) {
   const s = object(value);
   return {
     code: classCode(s.code),
-    episode: workId(s.episode),
+    episode: workId(s.episode), discoveries:parseDiscoveries(s.discoveries),
     role: text(s.role),
     activityVersion: optional(s.activityVersion),
     writingVersion: optional(s.writingVersion),
@@ -187,6 +189,8 @@ export function parseClassSnapshot(value: unknown) {
         counts = object(g.counts ?? {});
       return {
         number: numeric(g.number),
+        live: array(g.liveReading ?? [], parseLiveReading),
+        readingStages: array(g.readingStages ?? [], text),
         phase: classPhase(g.phase),
         stage: optional(g.stage),
         paused: logical(g.paused),
@@ -201,6 +205,7 @@ export function parseClassSnapshot(value: unknown) {
           return {
             id: text(r.id),
             nickname: text(r.nickname),
+            excluded: r.excluded === true,
             connected: logical(r.connected),
             ready: logical(r.ready),
             facilitator: r.facilitator === true,
@@ -382,24 +387,41 @@ export function parseClassWriting(value: unknown) {
   return {
     document: value,
     deleted: logical(w.deleted),
+    guide: parseGuide(w.guide),
+    support: array(w.support ?? [], v => {
+      const r=object(v);
+      return { round:text(r.round), participant:text(r.participant), nickname:text(r.nickname),
+        group:numeric(r.group), test:r.test===true, excluded:r.excluded===true, submissionTag:text(r.submissionTag ?? ''), aid:parseAid(r.aid) };
+    }),
     expiresAt: typeof w.expiresAt === "number" ? w.expiresAt : null,
     records: array(w.records, (v) => {
       if (!isFeedbackRecord(v))
         throw Error("학생 글의 제출 정보를 확인해 주세요.");
       const r = object(v);
+      const titles = new Map<string, string>();
+      const reflections = array(r.reflections ?? [], (item) => {
+        const entry = object(item), reflection = parseReflection(entry);
+        if (typeof entry.passage === "string") titles.set(entry.passage, reflection.title);
+        return reflection;
+      });
       return {
-        document: v,
+        ...observationMarks(r), document: v,
         exchanges: array(r.exchanges ?? [], parseExchange),
         note: parseNote(r.feedback),
         group: numeric(r.group),
         speeches: array(r.speeches ?? [], speech),
-        reflections: array(r.reflections ?? [], parseReflection),
+        reflections,
         history: array(r.history ?? [], (v) => {
           const h = object(v);
           return {
             revision: numeric(h.revision),
             speeches: array(h.speeches ?? [], speech),
-            reflections: array(h.reflections ?? [], parseReflection),
+            reflections: array(h.reflections ?? [], (item) => {
+              const entry = object(item);
+              // Early dialogue editions kept just the passage id and text in submission history.
+              const title = entry.title ?? (typeof entry.passage === "string" ? titles.get(entry.passage) : undefined);
+              return parseReflection({ ...entry, title: title ?? "앞서 쓴 감상" });
+            }),
           };
         }),
       };

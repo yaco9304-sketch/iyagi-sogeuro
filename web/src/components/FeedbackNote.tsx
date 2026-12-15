@@ -1,13 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { FeedbackEnvelope } from './FeedbackEnvelope.js';
 import { containsQuote, quoteFragments } from '../../dist/feedback-exchange.js';
 import { newLocalId } from '../../dist/local-id.js';
 import { object } from '../contracts/common.ts';
 import { parseNote } from '../contracts/writing-feedback.ts';
 import type { Exchange, FeedbackNotice, Reply, WritingNote } from '../contracts/writing-feedback.js';
 
-export function QuotePicker({exchange, selected, onChoose}: {exchange: Exchange; selected: string; onChoose(text: string): void}) {
+export function QuotePicker({exchange, selected, onChoose, startOpen = false}: {exchange: Exchange; selected: string; startOpen?: boolean; onChoose(text: string): void}) {
   const [words, setWords] = useState(false);
-  return <details className="feedback-quotes"><summary>한 구절 고르기</summary>
+  return <details className="feedback-quotes" open={startOpen || undefined}><summary>한 구절 고르기</summary>
     <button type="button" aria-pressed={words} onClick={() => setWords(!words)}>낱말로 고르기</button>
     {exchange.lines.map((line, i) => <fieldset key={i}><legend>{line.speaker}</legend>
       {(words ? line.text.split(/\s+/u) : quoteFragments(line.text)).map((phrase: string, j: number) => <button key={j} type="button" aria-pressed={selected === phrase}
@@ -48,8 +49,8 @@ function feedbackError(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback;
 }
 
-export function StudentFeedback({notice, round, participant, revision, read, send}: {
-  notice: FeedbackNotice; round: string; participant: string; revision?: number | undefined;
+export function StudentFeedback({notice, round, participant, revision, read, send, title = '선생님이 보낸 답장'}: {
+  title?: string; notice: FeedbackNotice; round: string; participant: string; revision?: number | undefined;
   read(round: string): Promise<unknown>; send(reply: Reply): Promise<void>;
 }) {
   const request = JSON.stringify([round, participant, notice.revision]);
@@ -65,13 +66,18 @@ export function StudentFeedback({notice, round, participant, revision, read, sen
     }).catch(err => { if (active) setError(feedbackError(err, '답장을 다시 열어 주세요.')); });
     return () => { active = false; };
   }, [request, round, notice.answered, read, attempt]);
-  if (error) return <p role="status">{error} <button type="button" onClick={() => setAttempt(n => n + 1)}>답장 다시 불러오기</button></p>;
-  if (note === undefined) return <p role="status">선생님 답장을 불러오고 있어요.</p>;
-  if (!note) return <p role="status">지금 볼 답장이 없어요.</p>;
-  if (!note.text) return <ResponseHistory responses={note.responses}/>;
-  const scope = 'iyagi-feedback-draft:' + JSON.stringify([round, participant, note.writingRevision]).slice(0, -1) + ',';
-  const draftKey = scope + note.revision + ']';
-  return <FeedbackNote key={draftKey} scope={scope} draftKey={draftKey} note={note} round={round} revision={revision} send={send}/>;
+  let content;
+  if (error) content = <p role="status">{error} <button type="button" onClick={() => setAttempt(n => n + 1)}>답장 다시 불러오기</button></p>;
+  else if (note === undefined) content = <p role="status">선생님 답장을 불러오고 있어요.</p>;
+  else if (!note) content = <p role="status">지금 볼 답장이 없어요.</p>;
+  else if (!note.text) content = <ResponseHistory responses={note.responses}/>;
+  else {
+    const scope = 'iyagi-feedback-draft:' + JSON.stringify([round, participant, note.writingRevision]).slice(0, -1) + ',';
+    const draftKey = scope + note.revision + ']';
+    content = <FeedbackNote key={draftKey} scope={scope} draftKey={draftKey} note={note} round={round} revision={revision} send={send}/>;
+  }
+  const stamp = JSON.stringify([round,participant,note?.revision ?? notice.revision]);
+  return <FeedbackEnvelope key={stamp} stamp={stamp} title={title} ready={Boolean(note && !error)} answered={notice.answered}>{content}</FeedbackEnvelope>;
 }
 function savedDraft(key: string) {
   try {

@@ -1,0 +1,84 @@
+{
+  "baseline": "30bc0b22dc750db69b6abfccb5b0765e1b0c0563",
+  "runs": {
+    "release-with-pilot": {
+      "defaultEdition": "ensemble-v16",
+      "unchangedManuscripts": 80,
+      "historicalEditions": 16,
+      "pilotWorks": [
+        "emperor-clothes-v1"
+      ],
+      "emperorV16Digest": "26d322c723fa6e52e9a0a7cfa49a7fe8d76afffabba1e7739be3ae12426e8b06",
+      "emperorPilotDigest": "1474f0450aa08612d18ed4cd11401d40d091879e3ea6832409445bdfed644610",
+      "restoredEmperorSeats": [
+        {
+          "role": "신하",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        },
+        {
+          "role": "임금",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        },
+        {
+          "role": "신하",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        },
+        {
+          "role": "임금",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        }
+      ],
+      "differencesFromRelease": []
+    },
+    "current-workspace": {
+      "defaultEdition": "ensemble-v16",
+      "unchangedManuscripts": 80,
+      "historicalEditions": 16,
+      "pilotWorks": [
+        "emperor-clothes-v1"
+      ],
+      "emperorV16Digest": "26d322c723fa6e52e9a0a7cfa49a7fe8d76afffabba1e7739be3ae12426e8b06",
+      "emperorPilotDigest": "1474f0450aa08612d18ed4cd11401d40d091879e3ea6832409445bdfed644610",
+      "restoredEmperorSeats": [
+        {
+          "role": "신하",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        },
+        {
+          "role": "임금",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        },
+        {
+          "role": "신하",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        },
+        {
+          "role": "임금",
+          "scene": "king-plan-response",
+          "edition": "ensemble-v16"
+        }
+      ],
+      "differencesFromRelease": [
+        {
+          "edition": "ensemble-v16",
+          "episode": "honggildong-v3"
+        },
+        {
+          "edition": "ensemble-v16",
+          "episode": "everlasting-shirt-v1"
+        }
+      ]
+    }
+  },
+  "comparisonScreenshots": {
+    "class-pair-comparison": "084bb7bd641bba30ab48bea840379a33bc9a5528ad5bbc1cbfee8fd147b6548d",
+    "class-pair-comparison-hold": "c6531410ad01c522b1e0c2a5a25c5cba9d32d71fadbb53b8eaa8b1d85b9de20d"
+  }
+}

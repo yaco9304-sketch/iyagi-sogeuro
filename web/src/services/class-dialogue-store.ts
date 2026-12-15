@@ -1,4 +1,5 @@
-import { readFeedbackNote, sendFeedbackReply } from '../../dist/student-feedback.js';
+import {parseSharedNotice} from '../contracts/reading-coach.ts';
+import { roomReadingSupport, readFeedbackNote, sendFeedbackReply } from '../../dist/student-feedback.js';
 import { parseNotice, type Reply } from '../contracts/writing-feedback.ts';
 import { ClassroomDialogue } from "../../dist/classroom-dialogue.js";
 import {
@@ -96,6 +97,7 @@ export function classDialogueModel(owner: ClassroomDialogue) {
   const room = {
     instance: text(s.instanceId),
     me: text(s.me),
+    reading:parseSharedNotice(s.readingNotice),
     teacherFeedback: parseNotice(s.teacherFeedback),
     legacyFeedback: s.teacherFeedback === undefined,
     round: text(s.round),
@@ -566,6 +568,9 @@ export function createClassDialogueStore(owner: ClassroomDialogue) {
     save();
   }
   const api = {
+    async readingSupport(round:string, body?:Record<string,unknown>):Promise<unknown> {
+      return roomReadingSupport(owner.room,round,body);
+    },
     getSnapshot: () => state,
     subscribe(listener: () => void) {
       listeners.add(listener);

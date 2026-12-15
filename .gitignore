@@ -28,6 +28,9 @@ node_modules/
 !/output/references/
 /output/references/*
 !/output/references/분류별-목록.md
+!/output/references/rereading-2026-12-09/
+/output/references/rereading-2026-12-09/*
+!/output/references/rereading-2026-12-09/hydrogen.md
 /제출용/
 /reports/
 /research_notes/

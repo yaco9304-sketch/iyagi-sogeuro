@@ -56,7 +56,7 @@ for p in sorted((root/'output').rglob('*.zip')):
    if Path(n).suffix.lower() in exts:
     h=sha(z.read(n));archives.append({'archive':str(p.relative_to(root)),'member':n,'sha256':h,'matching_files':[x['path'] for x in byhash.get(h,[])],'status':'해시 일치 파일의 이력 참조' if h in byhash else '해시 불일치 — 출처 확인 필요'})
 (out/'inventory.json').write_text(json.dumps({'files':items,'archive_members':archives},ensure_ascii=False,indent=2))
-for name,cats in [('downloads',['download','download_font']),('ai-history',['ai_image','ai_assisted_code']),('unresolved',['unresolved','capture_candidate'])]:
+for name,cats in [('downloads',['download','download_font']),('ai-history',['ai_image','ai_video','ai_assisted_code']),('unresolved',['unresolved','capture_candidate'])]:
  rows=[x for x in items if x['category'] in cats];(out/(name+'.json')).write_text(json.dumps(rows,ensure_ascii=False,indent=2))
  rowsmd=['| 파일 | 분류 | 출처/도구 | 저작권·라이선스 |','|---|---|---|---|']
  for x in rows:rowsmd.append('| '+ ' | '.join(str(v).replace('|','/').replace('\n',' ') for v in [x['path'],x['category'],x.get('source_page',x.get('tool','미확인')),x['copyright']+' / '+x['license']])+' |')

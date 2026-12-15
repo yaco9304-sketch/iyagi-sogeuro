@@ -1,4 +1,5 @@
 import {createClassDialogueStore} from '../src/services/class-dialogue-store.ts';
+import {parseClassWriting} from '../src/contracts/class-teacher.ts';
 import {renderClassDialogue} from './render-class-dialogue.mjs';
 // Phase B review (2026-11-07, actual Claude Opus 5.5): the collection boundary of new teacher classes.
 // Server: malformed input, authority, source anchors, limits, duplicates and lost replies, revision history,
@@ -11,8 +12,9 @@ import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { RoomStore } from '../server/room-store.js';
+import { decodePartition, encodePartition } from '../server/cloud-partitions.js';
 import { createClassroom, joinClassroom, classroomCommand, recoverTeacher, classroomInfo, getClassroom } from '../server/classroom-store.js';
-import { putFeedbackResponse, getFeedbackNote, putTeacherFeedback, teacherWritingText, putStudentWriting, getStudentWriting, getTeacherWriting, deleteTeacherWriting, writingVersion, writingRetentionMs, historyLimit } from '../server/class-writing-store.js';
+import { putWritingObservation, putFeedbackResponse, getFeedbackNote, putTeacherFeedback, teacherWritingText, putStudentWriting, getStudentWriting, getTeacherWriting, deleteTeacherWriting, writingVersion, writingRetentionMs, historyLimit } from '../server/class-writing-store.js';
 import { createServer, writingBodyLimit } from '../server.js';
 import { dialogueDefinitions, dialogueNextIds, replayDialogue } from '../dist/dialogue-activity.js';
 import { ClassroomDialogue, classWritingPendingKey, classroomRecordKey } from '../dist/classroom-dialogue.js';
@@ -71,6 +73,10 @@ test('the same words under a new request keep the revision; changed words keep t
   const r2 = f.put(0, changed);
   assert.equal(r2.revision, 2); assert.equal(r2.record.history.length, 1);
   assert.equal(r2.record.history[0].reflections[0].text, '학생0_감상');
+  const record = parseClassWriting(getTeacherWriting(f.store, f.code, f.teacher.token)).records[0];
+  assert.equal(record.history[0].reflections[0].text, '학생0_감상');
+  assert.equal(record.history[0].reflections[0].title, record.reflections[0].title);
+  assert.equal(record.reflections[0].text, '다시 읽고 바꾼 감상');
   // A lost reply to the first request: replaying it answers from the receipt, nothing changes.
   const replay = f.put(0, first);
   assert.equal(replay.acceptedRevision, 1); assert.equal(replay.revision, 2);
@@ -349,4 +355,36 @@ test('a closed lesson can recover only a disconnected student with a saved reply
   const last = recover(id).recovery;
   deleteTeacherWriting(f.store,f.code,f.teacher.token,{requestId:randomUUID()});
   assert.throws(() => join(last.code));
+});
+
+test('teacher observation marks follow each submitted revision, recovery, deletion and expiry', () => {
+  const f=lesson(); f.toBranch();
+  const initial=f.body(0); f.put(0,initial);
+  const pupil=f.students[0], round=f.state(0).round, participant=f.state(0).me;
+  const set=(index,checked,revision=1,token=f.teacher.token)=>putWritingObservation(f.store,f.code,token,{round,participant,writingRevision:revision,index,checked});
+  assert.throws(()=>set(0,true,1,pupil.token),status(401));
+  assert.deepEqual(set(0,true),{observationMask:1});
+  assert.deepEqual(set(1,true),{observationMask:3});
+  assert.deepEqual(set(0,true),{observationMask:3});
+  assert.deepEqual(set(0,false),{observationMask:2});
+  assert.throws(()=>set(4,true),status(400));
+  f.put(0,{...initial,expectedRevision:1,requestId:randomUUID(),reflections:{[passages[0]]:'다시 읽고 든 생각'}});
+  assert.throws(()=>set(2,true),status(409));
+  assert.deepEqual(set(3,true,2),{observationMask:8});
+  const recovered=recoverTeacher(f.store,f.code,{teacherKey:'ABCD-EFGH-JKMN',requestId:randomUUID()});
+  const record=getTeacherWriting(f.store,f.code,recovered.token).records[0];
+  assert.equal(record.observationMask,8);
+  assert.deepEqual(record.earlierObservations,[{revision:1,mask:2}]);
+  const reopened = decodePartition(JSON.parse(JSON.stringify(encodePartition(f.store))));
+  assert.deepEqual(getTeacherWriting(reopened,f.code,recovered.token).records[0],record);
+  assert.throws(()=>set(0,true,2),status(401));
+  for(const studentView of [getStudentWriting(f.store,pupil.snapshot.code,pupil.token),f.state(0),classroomInfo(f.store,f.code)]) {
+    assert.doesNotMatch(JSON.stringify(studentView),/observationMask|earlierObservations|"observations"/);
+  }
+  f.command('close',recovered.token);
+  deleteTeacherWriting(f.store,f.code,recovered.token,{requestId:randomUUID()});
+  assert.deepEqual(f.store.classrooms[f.code].observations,{});
+  assert.throws(()=>set(0,true,2,recovered.token),status(410));
+  f.store.clock=()=>f.store.classrooms[f.code].retentionUntil+1;
+  assert.throws(()=>getTeacherWriting(f.store,f.code,recovered.token),status(404));
 });

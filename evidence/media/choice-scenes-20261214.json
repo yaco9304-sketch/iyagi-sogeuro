@@ -1,0 +1,1173 @@
+{
+  "date": "2026-12-14",
+  "source": "Google Flow",
+  "model": "Nano Banana 3",
+  "settings": "1K 4:3 x1, UI 0 credits",
+  "records": {
+    "1/march-minister": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Crowned ruler's first-person view outdoors on the procession street in the second reference, the same old man in dark blue high collar minister's coat from the first leans in close and speaks quietly with a concerned glance, townspeople farther away. No king, no palace interior. Match the reference character and street. Storybook watercolor with fine ink lines, focus on hands and gaze. Place the main action in the central 55% of the image. No captions, text or frame.",
+      "reference_input": [
+        "web/dist/assets/ensemble/e01.webp",
+        "web/dist/assets/ensemble/e04d.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/production-record.md"
+      ],
+      "usage": "행진 중 신하가 임금에게 바짝 다가와 길가에서 들은 말을 전한다.",
+      "original": "output/development/flow-refresh-2026-12-14/originals/march-minister.png",
+      "source_sha256": "813d534c85e52270a62e452630e449c9ef7fc80c2a39b1d13ef81763348c7d1a",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/e01.webp",
+          "sha256": "758494aa4428e57ca24057879973856383bbac99e0cabeb0427b87cc6054dedc"
+        },
+        {
+          "path": "web/dist/assets/ensemble/e04d.webp",
+          "sha256": "57befb4da3ffdc42b27b5ff38f2a427fce8f0442dbb8602d523472f75280d7eb"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/march-minister-v17.webp": {
+          "dimensions": [
+            1088,
+            816
+          ],
+          "sha256": "3badb85e1325f5d9971fe8f5840bb6f871f3b4c2bc364f8a15272b281eeff21e",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "1088",
+            "816",
+            "output/development/flow-refresh-2026-12-14/originals/march-minister.png",
+            "-o",
+            "web/dist/assets/scenes/march-minister-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/march-minister-v17-640.webp": {
+          "dimensions": [
+            640,
+            480
+          ],
+          "sha256": "9176ec77b0e04404453eb6a5bd2b9359170394057778facc6c7f9785b5d5b132",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "1088",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/originals/march-minister.png",
+            "-o",
+            "web/dist/assets/scenes/march-minister-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "1/ruby-palm": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "A swallow's view from the window sill, a tired Victorian seamstress has set down the embroidery and is looking down with surprise at a small deep red ruby resting on her open palm extended towards us, sick son tucked in bed behind, warm oil lamp, moonlit night. Only the mother and her son, no bird visible. Match the characters and room in the two reference images. Storybook watercolor with fine ink lines, focus on hands and gaze. Place the main action in the central 55% of the image. No captions, text or frame.",
+      "reference_input": [
+        "web/dist/assets/reading/seamstress-interior-flow-v1.webp",
+        "web/dist/assets/scenes/seamstress-arrival-pov-v6.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/production-record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 화면을 둘러싼 창틀과 넓은 흰 테두리.",
+      "original": "output/development/flow-refresh-2026-12-14/originals/ruby-palm.png",
+      "source_sha256": "09076e1bc441326a2758096510c739030c36b0a0b1bd54f6acbdf9097244dde7",
+      "references": [
+        {
+          "path": "web/dist/assets/reading/seamstress-interior-flow-v1.webp",
+          "sha256": "6e097c82936ef8e7e49b1bdf1ab05cf90ff6a15ab3f08930dcf531e7eb830452"
+        },
+        {
+          "path": "web/dist/assets/scenes/seamstress-arrival-pov-v6.webp",
+          "sha256": "d2300714502953fc4cff9af3c41ca778759154b9230ca92c75370b98e4876074"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "1/turtle-hesitation": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "From a rabbit's eye level, a real Asian softshell turtle with a long tubular snout on the marble floor of the same turquoise underwater palace, front flipper halfway forward, head turned slightly back toward the distant sick blue dragon king in a red robe, a worried pause before leaving. No rabbit visible, no human. Match the palace and dragon king in the reference images. Storybook watercolor with fine ink lines, focus on hands and gaze. Place the main action in the central 55% of the image. No captions, text or frame.",
+      "reference_input": [
+        "web/dist/assets/scenes/turtle-court-pov-v1.webp",
+        "web/dist/assets/scenes/tokki-threshold.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/production-record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 짧은 주둥이와 등딱지 모양이 기준 초상과 다르다.",
+      "original": "output/development/flow-refresh-2026-12-14/originals/turtle-hesitation.png",
+      "source_sha256": "234d746cf41a14d00e9b7352aa01eae633ca1c65ac9178388cfce85bf2331201",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/turtle-court-pov-v1.webp",
+          "sha256": "fdaf9d1961345b981956bd046286ad340b54c5f41b499dbbad1b682a50681e84"
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold.webp",
+          "sha256": "a8b3b9d2be6c3f986e9f2ff24ae1f098bcd1fa927206e2159b4f63f0b7d1c9e2"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "1/turtle-listening": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "From the rabbit's eye level a close view of the same Asian softshell turtle, long soft snout, head raised attentively towards the viewer, front feet planted on the floor, ready to listen at the palace exit, opening in the doors leads into blue water, no other character. Match the underwater palace in the reference images. Storybook watercolor with fine ink lines, focus on hands and gaze. Place the main action in the central 55% of the image. No captions, text or frame.",
+      "reference_input": [
+        "web/dist/assets/scenes/tokki-threshold.webp",
+        "web/dist/assets/scenes/turtle-court-pov-v1.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/production-record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 딱딱한 등딱지와 뭉툭한 주둥이.",
+      "original": "output/development/flow-refresh-2026-12-14/originals/turtle-listening.png",
+      "source_sha256": "03c4ed544f3beba4dc8f251080c2d8117f12d67c7c263904719f8885f68170b3",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold.webp",
+          "sha256": "a8b3b9d2be6c3f986e9f2ff24ae1f098bcd1fa927206e2159b4f63f0b7d1c9e2"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-court-pov-v1.webp",
+          "sha256": "fdaf9d1961345b981956bd046286ad340b54c5f41b499dbbad1b682a50681e84"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "1/welcome-changnam": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Teacher's viewpoint in a 1920s Korean schoolyard, one classmate steps sideways to make space in the exercise line and turns with a warm glance and an open hand towards Changnam (boy in brown, fully dressed) who is about to step into the space, prominent centered pair and varied natural poses, winter light. Match the reference character and schoolyard. Storybook watercolor with fine ink lines, focus on hands and gaze. Place the main action in the central 55% of the image. No captions, text or frame.",
+      "reference_input": [
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+        "web/dist/assets/scenes/shirt-exercise.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/production-record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 인물이 작고 어느 아이가 창남인지 분명하지 않다.",
+      "original": "output/development/flow-refresh-2026-12-14/originals/welcome-changnam.png",
+      "source_sha256": "3978d3afddd9eb3b0bb8b4e29ac92367858666ca8c305e3c1fdf74a979efb185",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        },
+        {
+          "path": "web/dist/assets/scenes/shirt-exercise.webp",
+          "sha256": "e4b5dca566f564da6a2ea0a5733efab74c36aeaf9598879134620c6c836d6843"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "1/wick-mother": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "A seated boy's low viewpoint, his Joseon mother in the same faded pink hanbok silently tends the wick of the little brass oil lamp with a wick tool at her side, looking down, contemplative pause, paper doors and bedding, no boy shown. Match the mother and room in the reference images. Storybook watercolor with fine ink lines, focus on hands and gaze. Place the main action in the central 55% of the image. No captions, text or frame.",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+        "web/dist/assets/scenes/gildong-mother-listens.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/production-record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 기준 초상에 비해 나이가 많아 보인다.",
+      "original": "output/development/flow-refresh-2026-12-14/originals/wick-mother.png",
+      "source_sha256": "a78c3544e388744acc9b4f3b5a541a34357a6df08ab00d48cd49ccde7d04932e",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-listens.webp",
+          "sha256": "b58d4f1c8ef64a3c23f8e780c6bf8d75248025033bc456679acb805901cca8bb"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "2/ruby-palm": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "From just inside the open window at a swallow's height, Victorian seamstress from the first reference holds a single deep red ruby on her palm, gaze onto the gemstone. The natural open hand and the surprised face are the main composition. Sick child blurred in bed behind as in the second reference, lamplight. No frame, no window edges, no embroidery in hand. No bird. Pencil lines and watercolor, full bleed color to every edge, no white decorative border, no text. Center the action.",
+      "reference_input": [
+        "web/dist/assets/reading/seamstress-interior-flow-v1.webp",
+        "web/dist/assets/scenes/seamstress-arrival-pov-v6.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "잠든 아이 곁에서 어머니가 손바닥 위의 루비를 바라본다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/ruby-palm.png",
+      "source_sha256": "8b138ae3569d128aff217e031bb6d0366b2e885def9ce24c405801fc8a5b463f",
+      "references": [
+        {
+          "path": "web/dist/assets/reading/seamstress-interior-flow-v1.webp",
+          "sha256": "6e097c82936ef8e7e49b1bdf1ab05cf90ff6a15ab3f08930dcf531e7eb830452"
+        },
+        {
+          "path": "web/dist/assets/scenes/seamstress-arrival-pov-v6.webp",
+          "sha256": "d2300714502953fc4cff9af3c41ca778759154b9230ca92c75370b98e4876074"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/ruby-palm-v17.webp": {
+          "dimensions": [
+            1120,
+            680
+          ],
+          "sha256": "2ac8f1da9a5abe1d1def208635c668b0025a88dd53829e1bb3647fef0e7e967b",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "1120",
+            "680",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/ruby-palm.png",
+            "-o",
+            "web/dist/assets/scenes/ruby-palm-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/ruby-palm-v17-640.webp": {
+          "dimensions": [
+            640,
+            389
+          ],
+          "sha256": "92ef5765726bff3c90347f57152aee9505bc6fe2deca5973b3ca2b633c8d1dd5",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "1120",
+            "680",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/ruby-palm.png",
+            "-o",
+            "web/dist/assets/scenes/ruby-palm-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "2/turtle-close-retry": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Extreme close side profile at floor level of the softshell turtle from the first reference, looking upward toward the left with an open eye. Emphasize its projecting long thin snorkel snout and soft smooth grey neck; its flat olive leather back is unsegmented, no plates, scales or rigid shell. Teal palace posts from second reference behind, no one else. Pencil and watercolor, full bleed color through all edges, no text or white border, central face.",
+      "reference_input": [
+        "web/dist/assets/portraits/turtle.jpg",
+        "web/dist/assets/scenes/tokki-threshold.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "용궁 문 앞에서 자라가 고개를 들어 토끼를 바라본다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-close-retry.png",
+      "source_sha256": "902dbc908a992ed4a12f9b23a6cbe2b7fb1ad99e82ac72d9c322627d4dac9649",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/turtle.jpg",
+          "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc"
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold.webp",
+          "sha256": "a8b3b9d2be6c3f986e9f2ff24ae1f098bcd1fa927206e2159b4f63f0b7d1c9e2"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/turtle-hears-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "faaabb4450156c945d4153aa85636f3ee8a07d644e3f982722eef853d50cab78",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-close-retry.png",
+            "-o",
+            "web/dist/assets/scenes/turtle-hears-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/turtle-hears-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "25051c96c9f02fb6f1c705d05f61dd592aad82a8e46e9c16e84c35f5fc30ffda",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-close-retry.png",
+            "-o",
+            "web/dist/assets/scenes/turtle-hears-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "2/turtle-close": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Match exactly the animal in the first reference, Asian softshell turtle Pelodiscus sinensis, strict flat unbroken smooth leathery olive back, no hard scutes or plates, long narrow tubular snorkel snout. Close view, looking up with eyes open in a half profile from the palace floor towards the viewer at left, closer than a medium view. Background with teal posts from the second reference. No one else. Pencil lines and watercolor, full bleed color to every edge, no white decorative border, no text. Center the action.",
+      "reference_input": [
+        "web/dist/assets/portraits/turtle.jpg",
+        "web/dist/assets/scenes/tokki-threshold.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 목과 등의 경계가 재시도에 비해 덜 자연스럽다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-close.png",
+      "source_sha256": "ae423040696eee99ab072ae4d003460adb15bcc4fc61b1ef97e68ae206efa3f3",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/turtle.jpg",
+          "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc"
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold.webp",
+          "sha256": "a8b3b9d2be6c3f986e9f2ff24ae1f098bcd1fa927206e2159b4f63f0b7d1c9e2"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "2/turtle-hesitation-retry": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "A low side view across the palace floor, first reference softshell turtle pausing mid-step in the foreground, its left webbed foot lifted visibly off the ground, head turned back toward the distant sick blue king in red robes from the second reference. Asian softshell, flat smooth continuous leathery olive back without any plates or scutes, long tubular snorkel snout. No rabbit or human. Watercolor and fine pencil line, full bleed to edges, no text or white frame, central action.",
+      "reference_input": [
+        "web/dist/assets/portraits/turtle.jpg",
+        "web/dist/assets/scenes/turtle-court-pov-v1.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "자라가 한쪽 앞발을 든 채 뒤에 있는 용왕 쪽으로 목을 돌린다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-hesitation-retry.png",
+      "source_sha256": "3da5324c1681c66407f37802e4cc31b1d049fa6ad16e55f6d880838e259af1d2",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/turtle.jpg",
+          "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-court-pov-v1.webp",
+          "sha256": "fdaf9d1961345b981956bd046286ad340b54c5f41b499dbbad1b682a50681e84"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/turtle-turns-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "62b87e4712a5f22137ce3a221e801880ca3a846c6b2fb170991b1ee0f2bd8c13",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-hesitation-retry.png",
+            "-o",
+            "web/dist/assets/scenes/turtle-turns-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/turtle-turns-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "91bf7e78e7e3e7cad928898c24e30cb72402fbca0d0475b51787c6c8f66da77f",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-hesitation-retry.png",
+            "-o",
+            "web/dist/assets/scenes/turtle-turns-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "2/turtle-hesitation": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Match the animal in the first reference: Pelodiscus sinensis, flexible thin smooth flat leathery olive back with unbroken surface, long narrow tubular snorkel snout and two nostrils at the tip, smooth grey neck, webbed feet. ZERO hard scutes, ZERO segmented dome or scales. Rear three-quarter view near center in the palace interior of the second reference, head turned to face the distant sick blue dragon king in red robes, left webbed foot paused halfway off the floor. No rabbit, no human. Pencil lines and watercolor, full bleed color to every edge, no white decorative border, no text. Center the action.",
+      "reference_input": [
+        "web/dist/assets/portraits/turtle.jpg",
+        "web/dist/assets/scenes/turtle-court-pov-v1.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "용궁 마루에 선 자라 앞에 용왕이 앉아 있다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-hesitation.png",
+      "source_sha256": "236f9fb451da03e1520dcd4ce6adcec34cd592f58aa865035465b7678bb60986",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/turtle.jpg",
+          "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc"
+        },
+        {
+          "path": "web/dist/assets/scenes/turtle-court-pov-v1.webp",
+          "sha256": "fdaf9d1961345b981956bd046286ad340b54c5f41b499dbbad1b682a50681e84"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/turtle-throne-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "afcc9128ef42c3065c973637913034e90075438792ca7c44263a770b99f9446d",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-hesitation.png",
+            "-o",
+            "web/dist/assets/scenes/turtle-throne-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/turtle-throne-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "14fd7dc705d13b71a839a999f067ec75fc00544abf1451490bf0b117104859dc",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-hesitation.png",
+            "-o",
+            "web/dist/assets/scenes/turtle-throne-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "2/turtle-listening-retry": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "A low side-on close-up of the precise animal in the first reference: Asian softshell turtle Pelodiscus sinensis, with a flat, completely smooth unbroken olive leathery back, no plates or hard scutes. Its long narrow tube-like snorkel snout projects distinctly in profile, with nostrils at the tip. Smooth neck raised, webbed feet, attentive toward listener. The second reference is location only: blue palace gate. No other animals. Full-bleed watercolor and fine pencil line, color to every edge, no white border or text, main action central.",
+      "reference_input": [
+        "web/dist/assets/portraits/turtle.jpg",
+        "web/dist/assets/scenes/tokki-threshold.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 등딱지가 높고 둥근 거북에 가깝다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-listening-retry.png",
+      "source_sha256": "d3f14679d6ff4afe9da57d19d14d1ee5607cff030fa5721cab6239cc41859414",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/turtle.jpg",
+          "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc"
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold.webp",
+          "sha256": "a8b3b9d2be6c3f986e9f2ff24ae1f098bcd1fa927206e2159b4f63f0b7d1c9e2"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "2/turtle-listening": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Match exactly the first animal in three-quarter side view, Pelodiscus sinensis, flexible thin smooth flat leathery olive back with unbroken surface, the snout narrows into a distinctly LONG tiny tubular snorkel with two nostrils far ahead of the eyes, smooth grey neck stretched up, webbed feet. ZERO hard scutes, ZERO segmented dome or scales. He leans toward the listener at the blue palace gate from the second reference. Only this softshell, no rabbit. Pencil lines and watercolor, full bleed color to every edge, no white decorative border, no text. Center the action.",
+      "reference_input": [
+        "web/dist/assets/portraits/turtle.jpg",
+        "web/dist/assets/scenes/tokki-threshold.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 등에 도드라진 방패 모양 무늬가 있다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/turtle-listening.png",
+      "source_sha256": "8afb5417e0e62f4c1dc91eb4c8fe29b0f2bd8881292ec9a0a1dffa32f8e01c59",
+      "references": [
+        {
+          "path": "web/dist/assets/portraits/turtle.jpg",
+          "sha256": "5a6dcd24f0802bbf37a3eb2571fe901941c9b53745909b20097c4bd3868c22cc"
+        },
+        {
+          "path": "web/dist/assets/scenes/tokki-threshold.webp",
+          "sha256": "a8b3b9d2be6c3f986e9f2ff24ae1f098bcd1fa927206e2159b4f63f0b7d1c9e2"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "2/welcome-changnam-retry": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Side-on medium view of a winter 1920s Korean school exercise row. Changnam from first reference in brown coat stands at the left about to enter a visible gap. One grey-clad friend steps clearly sideways to the right with legs apart, opening the gap and gesturing into it with an open hand. Both faces visible, the pair centrally dominant. Exactly three schoolboys behind them in varied postures. No adult or foreground head. Match second reference schoolyard. Pencil and watercolor, full bleed color, no white edge or text.",
+      "reference_input": [
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+        "web/dist/assets/scenes/shirt-exercise.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 인물들이 신고 있는 신발이 이튿날의 짚신과 다르게 보인다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/welcome-changnam-retry.png",
+      "source_sha256": "3ccd1d6c2ec3b634b64f1205dea34b322d578b2188818dab0b796d2af108015c",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        },
+        {
+          "path": "web/dist/assets/scenes/shirt-exercise.webp",
+          "sha256": "e4b5dca566f564da6a2ea0a5733efab74c36aeaf9598879134620c6c836d6843"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "2/welcome-changnam": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Medium close framing in the winter schoolyard of the second reference. Changnam from the first reference in a brown coat and a single friend in grey jacket occupy the middle half of the picture. The friend steps sideways to make room for Changnam in the row, open hand toward the fresh gap. We see both faces. Only three other pupils behind, different postures. No head in foreground. No adult. Pencil lines and watercolor, full bleed color to every edge, no white decorative border, no text. Center the action.",
+      "reference_input": [
+        "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+        "web/dist/assets/scenes/shirt-exercise.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "겨울 운동장에서 친구가 창남에게 손을 내밀며 옆자리를 내준다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/welcome-changnam.png",
+      "source_sha256": "90aeb3599e98d85cff418c13bd55c3393093221001b3bacddf442b18258ca9b4",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/teacher-changnam-pov-v2.webp",
+          "sha256": "b3e9fd8f92d3ecc5c97f42bdbae404ea3f52f57edb09e53b3aad817bf750c080"
+        },
+        {
+          "path": "web/dist/assets/scenes/shirt-exercise.webp",
+          "sha256": "e4b5dca566f564da6a2ea0a5733efab74c36aeaf9598879134620c6c836d6843"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/welcome-changnam-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "7034ed557349be07846b110b5b0e86e1a58972e8434a34b70f6808fdf8a63d91",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/welcome-changnam.png",
+            "-o",
+            "web/dist/assets/scenes/welcome-changnam-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/welcome-changnam-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "608f25b1a6bf0f1c465669e7f7694afd90ca4ccf9060fddbfc4ecb23b2ba9411",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/welcome-changnam.png",
+            "-o",
+            "web/dist/assets/scenes/welcome-changnam-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "2/wick-mother-retry": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "A closer side three-quarter view at seated child eye level: the Joseon mother of the reference, age mid-thirties, youthful smooth cheeks and same hair, faded pink hanbok, looks down as she adjusts her brass oil lamp wick with a small tool at her side. Folded blue and white bedding behind, paper door, dark room lit by the flame. No child visible. Pencil and watercolor, color to all edges, no white border or writing, main action centered.",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-mother-pov-v1.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "어머니가 등잔 심지를 다듬으며 길동의 말을 기다린다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/wick-mother-retry.png",
+      "source_sha256": "15462c8a858ce896d1ddd52a4ac7efb74c8cc6721f0457854ce2da0fa1aeea65",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/wick-mother-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "60b56f97b07582cfdc6f327cb9f7565f1e6931f019c5bb68c9bf46d032ec76ff",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/wick-mother-retry.png",
+            "-o",
+            "web/dist/assets/scenes/wick-mother-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/wick-mother-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "535340355c098027909ec2d279a4cd44ddbdf2e33d54b4c7ac9f6f82ff4e310c",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-2/originals/wick-mother-retry.png",
+            "-o",
+            "web/dist/assets/scenes/wick-mother-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "2/wick-mother": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Exact same young mother in her mid-thirties as the reference, preserve her face, age and faded pink hanbok colors, smooth cheeks, looking down to tend the glowing wick at her side with a wick tool in a dark Joseon room, low angle at eye level seated. Same bedding in background, simple hairpin, no boy. Pencil lines and watercolor, full bleed color to every edge, no white decorative border, no text. Center the action.",
+      "reference_input": [
+        "web/dist/assets/scenes/gildong-mother-pov-v1.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-2/record.md"
+      ],
+      "usage": "보관 후보. 제외 사유 — 기준 초상과 나이 차이가 난다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-2/originals/wick-mother.png",
+      "source_sha256": "c700a1c784c870d5b71d327ee436826d46c0f245ced9ed8f92d9533bab20540e",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/gildong-mother-pov-v1.webp",
+          "sha256": "23a43196b51ca71da7fb34a7f5483d958c61bfb79143a3051fa66f178b54422a"
+        }
+      ],
+      "selected": false,
+      "derivatives": {}
+    },
+    "3/father-pauses": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Son looks up at his same middle-aged father from the references in black headwear, ivory robe, beard, gazing down at him, brow softened, one open empty hand gesturing gently for him to keep talking. No child visible, face and palm fully visible near center, moonlit same courtyard. Full bleed watercolor and ink, no borders or writing, action and expressions within central 55%, anatomically natural hands.",
+      "reference_input": [
+        "web/dist/assets/ensemble/h01.webp",
+        "web/dist/assets/scenes/gildong-father-pov-v2.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-3/record.md"
+      ],
+      "usage": "아버지가 길동을 향해 한 손을 내밀고 대답을 기다린다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-3/originals/father-pauses.png",
+      "source_sha256": "3bd588a1f0229bba27a2f20e754b532f317f7612b386db41ccb96d69c935ebb8",
+      "references": [
+        {
+          "path": "web/dist/assets/ensemble/h01.webp",
+          "sha256": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f"
+        },
+        {
+          "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+          "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/father-pauses-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "8486514b520eb9c712f9bcf9f549713b4969128ac75cf76f86b4669d38bfecdb",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-3/originals/father-pauses.png",
+            "-o",
+            "web/dist/assets/scenes/father-pauses-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/father-pauses-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "f8f99e035e582fb8498c4429cfd43859b2c58f032ead8a4713c6144866fd1ea5",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-3/originals/father-pauses.png",
+            "-o",
+            "web/dist/assets/scenes/father-pauses-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "3/gildong-courtyard-ask": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "A father's view, same Joseon boy in his muted sage jacket and long braid from the first reference. His hands folded in front, chin slightly up and eyes fixed on his father just beyond the camera, an expectant pause after asking a question, moonlit stone yard and warm light through paper doors as in references. Only the boy. Full bleed watercolor and ink, no borders or writing, action and expressions within central 55%, anatomically natural hands.",
+      "reference_input": [
+        "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+        "web/dist/assets/ensemble/h01.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-3/record.md"
+      ],
+      "usage": "두 손을 모은 길동이 고개를 들어 아버지를 바라본다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-3/originals/gildong-courtyard-ask.png",
+      "source_sha256": "683083d84603860c5e8e4f61ca2b3dc7d9cee51c8b4b6ec9d8c3cc1d4b366155",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+          "sha256": "86b9fbbf22f80a99add464188c879eabbe2e52533bf62703b602641e6537389f"
+        },
+        {
+          "path": "web/dist/assets/ensemble/h01.webp",
+          "sha256": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/gildong-asks-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "97b7e6e83520f8fa40f6d71fa5311c047cd20cc65cb20275752d91d2859f1a88",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-3/originals/gildong-courtyard-ask.png",
+            "-o",
+            "web/dist/assets/scenes/gildong-asks-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/gildong-asks-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "507c208c5c999726b55a6cd3bc076043fca817bc912c53e282ffa590c51d7e6c",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-3/originals/gildong-courtyard-ask.png",
+            "-o",
+            "web/dist/assets/scenes/gildong-asks-v17-640.webp"
+          ]
+        }
+      }
+    },
+    "3/gildong-courtyard-hurt": {
+      "category": "ai_image",
+      "tool": "Google Flow",
+      "model": "Nano Banana 3",
+      "created_at": "2026-12-14",
+      "source_page": "https://flow.google.com/",
+      "prompt": "Waist-up view, same Joseon boy from first reference in muted sage jacket and braid, keeping his eyes down, fingers pressing one cuff, holding back a tear in the same moonlit stone yard of the references. No modern clothes, no extra adults. Full bleed watercolor and ink, no borders or writing, action and expressions within central 55%, anatomically natural hands.",
+      "reference_input": [
+        "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+        "web/dist/assets/ensemble/h01.webp"
+      ],
+      "copyright": "프로젝트용 AI 생성 그림.",
+      "license": "미확인 — 출력의 이용 조건과 참조한 자료의 권리 범위는 별도 확인 대상",
+      "evidence": [
+        "evidence/media/choice-scenes-20261214.json",
+        "output/development/flow-refresh-2026-12-14/round-3/record.md"
+      ],
+      "usage": "길동이 달빛 아래 눈을 내리깐 채 옷자락을 만진다.",
+      "original": "output/development/flow-refresh-2026-12-14/round-3/originals/gildong-courtyard-hurt.png",
+      "source_sha256": "cc7c6fce841cf50376b3ffd41e81f7d65c959ea4003cbc7481ac7480f63dd808",
+      "references": [
+        {
+          "path": "web/dist/assets/scenes/father-gildong-pov-v1.webp",
+          "sha256": "86b9fbbf22f80a99add464188c879eabbe2e52533bf62703b602641e6537389f"
+        },
+        {
+          "path": "web/dist/assets/ensemble/h01.webp",
+          "sha256": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f"
+        }
+      ],
+      "selected": true,
+      "derivatives": {
+        "web/dist/assets/scenes/gildong-hurt-v17.webp": {
+          "dimensions": [
+            960,
+            816
+          ],
+          "sha256": "e8a5e41d574dc2caddd72cffb502e6c8073b85724a2a6ae8bb0c6fe09ee4581b",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "90",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "output/development/flow-refresh-2026-12-14/round-3/originals/gildong-courtyard-hurt.png",
+            "-o",
+            "web/dist/assets/scenes/gildong-hurt-v17.webp"
+          ]
+        },
+        "web/dist/assets/scenes/gildong-hurt-v17-640.webp": {
+          "dimensions": [
+            640,
+            544
+          ],
+          "sha256": "028af3b07d8f42cb7ad165a1ab48b4bc9482948c17556ffa3844f825eaef1a5b",
+          "tool": "cwebp",
+          "args": [
+            "-quiet",
+            "-q",
+            "86",
+            "-m",
+            "6",
+            "-crop",
+            "0",
+            "0",
+            "960",
+            "816",
+            "-resize",
+            "640",
+            "0",
+            "output/development/flow-refresh-2026-12-14/round-3/originals/gildong-courtyard-hurt.png",
+            "-o",
+            "web/dist/assets/scenes/gildong-hurt-v17-640.webp"
+          ]
+        }
+      }
+    }
+  },
+  "failure": {
+    "requested": "father-rule",
+    "status": "사용량 한도로 생성 중단. 결제·계정 변경·재요청 없음.",
+    "prompt": "Same middle-aged father in black headwear, ivory robe and beard as references, in moonlit courtyard, shoulders squared, hands tucked deep inside wide sleeves, looking aside to the main hall, tight mouth. Son's view, no other characters. Full bleed watercolor and ink, no borders or writing, action and expressions within central 55%, anatomically natural hands.",
+    "references": [
+      {
+        "path": "web/dist/assets/ensemble/h01.webp",
+        "sha256": "ef85fa45ca87fc4a74cd69c8347540d2a778de515b2ba3225e1e60c59f6e782f"
+      },
+      {
+        "path": "web/dist/assets/scenes/gildong-father-pov-v2.webp",
+        "sha256": "9ac3f180b283e4a5baffe82a4846117c4f87e908602002c1c68650059b7398e4"
+      }
+    ]
+  }
+}
